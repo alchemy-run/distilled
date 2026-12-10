@@ -473,6 +473,7 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSchemas {
   ai_gateway?: unknown | undefined;
   analytics?: unknown | undefined;
   audit_log?: unknown | undefined;
+  cdn_request?: unknown | undefined;
   connect?: unknown | undefined;
   log?: unknown | undefined;
   speed_insights?: unknown | undefined;

@@ -2550,6 +2550,8 @@ export interface NewPayPalCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** PayPal FraudNet client metadata ID (CMID) from the checkout page, sent to PayPal as the PayPal-Client-Metadata-Id header. */
+  clientMetadataId?: string | undefined;
   /** The URL to redirect the customer to after they approve the payment. If provided, cancelUrl must also be provided. Must be on one of your merchant account's whitelisted URLs, or a native-app deep link. */
   returnUrl?: string | undefined;
   /** The URL to redirect the customer to if they cancel the payment. If provided, returnUrl must also be provided. Must be on one of your merchant account's whitelisted URLs, or a native-app deep link. */
@@ -2609,6 +2611,8 @@ export interface NewVenmoCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** PayPal FraudNet client metadata ID (CMID) from the checkout page, sent to PayPal as the PayPal-Client-Metadata-Id header. */
+  clientMetadataId?: string | undefined;
   /** Return URL passed to PayPal on the Venmo order. Does not produce an approvalLink. If provided, cancelUrl must also be provided. Must be one of your merchant account's whitelisted URLs or a native-app deep link. */
   returnUrl?: string | undefined;
   /** Cancel URL passed to PayPal on the Venmo order. Does not produce an approvalLink. If provided, returnUrl must also be provided. Must be one of your merchant account's whitelisted URLs or a native-app deep link. */
@@ -2674,6 +2678,8 @@ export interface SavedPayPalCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** PayPal FraudNet client metadata ID (CMID) from the checkout page, sent to PayPal as the PayPal-Client-Metadata-Id header. */
+  clientMetadataId?: string | undefined;
   /** The URL to redirect the customer to after they approve the payment. If provided, cancelUrl must also be provided. Must be on one of your merchant account's whitelisted URLs, or a native-app deep link. */
   returnUrl?: string | undefined;
   /** The URL to redirect the customer to if they cancel the payment. If provided, returnUrl must also be provided. Must be on one of your merchant account's whitelisted URLs, or a native-app deep link. */
@@ -2721,6 +2727,8 @@ export interface SavedVenmoCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** PayPal FraudNet client metadata ID (CMID) from the checkout page, sent to PayPal as the PayPal-Client-Metadata-Id header. */
+  clientMetadataId?: string | undefined;
   /** Return URL passed to PayPal on the Venmo order. Does not produce an approvalLink. If provided, cancelUrl must also be provided. Must be one of your merchant account's whitelisted URLs or a native-app deep link. */
   returnUrl?: string | undefined;
   /** Cancel URL passed to PayPal on the Venmo order. Does not produce an approvalLink. If provided, returnUrl must also be provided. Must be one of your merchant account's whitelisted URLs or a native-app deep link. */
@@ -2832,6 +2840,8 @@ export interface VaultedPayPalCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** Required for vaulted checkouts. */
+  clientMetadataId: string;
   /** The URL to redirect the customer to after they approve the payment. If provided, cancelUrl must also be provided. Must be on one of your merchant account's whitelisted URLs, or a native-app deep link. */
   returnUrl?: string | undefined;
   /** The URL to redirect the customer to if they cancel the payment. If provided, returnUrl must also be provided. Must be on one of your merchant account's whitelisted URLs, or a native-app deep link. */
@@ -2844,8 +2854,6 @@ export interface VaultedPayPalCheckoutRequest {
   simulateRefundFailure?: boolean | undefined;
   /** The saved token of the PayPal account */
   token: string | Redacted.Redacted<string>;
-  /** The PayPal FraudNet client metadata ID (CMID) collected on the checkout page, forwarded to PayPal as the PayPal-Client-Metadata-Id header so PayPal Risk can correlate the order with the browser data FraudNet collected. */
-  clientMetadataId: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: string | Redacted.Redacted<string>;
 }
@@ -2879,6 +2887,8 @@ export interface VaultedVenmoCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** Required for vaulted checkouts. */
+  clientMetadataId: string;
   /** Return URL passed to PayPal on the Venmo order. Does not produce an approvalLink. If provided, cancelUrl must also be provided. Must be one of your merchant account's whitelisted URLs or a native-app deep link. */
   returnUrl?: string | undefined;
   /** Cancel URL passed to PayPal on the Venmo order. Does not produce an approvalLink. If provided, returnUrl must also be provided. Must be one of your merchant account's whitelisted URLs or a native-app deep link. */
@@ -2891,8 +2901,6 @@ export interface VaultedVenmoCheckoutRequest {
   simulateRefundFailure?: boolean | undefined;
   /** The saved token of the Venmo account */
   token: string | Redacted.Redacted<string>;
-  /** The PayPal FraudNet client metadata ID (CMID) collected on the checkout page, forwarded to PayPal as the PayPal-Client-Metadata-Id header so PayPal Risk can correlate the order with the browser data FraudNet collected. */
-  clientMetadataId: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: string | Redacted.Redacted<string>;
 }
@@ -5273,6 +5281,7 @@ function __c43(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           presentment: S.optional(S.String),
+          clientMetadataId: S.optional(S.String),
           returnUrl: S.optional(S.String),
           cancelUrl: S.optional(S.String),
           simulateAuthorizationFailure: S.optional(S.Boolean),
@@ -5318,6 +5327,7 @@ function __c44(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           presentment: S.optional(S.String),
+          clientMetadataId: S.optional(S.String),
           returnUrl: S.optional(S.String),
           cancelUrl: S.optional(S.String),
           simulateAuthorizationFailure: S.optional(S.Boolean),
@@ -5407,6 +5417,7 @@ function __c49(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           presentment: S.optional(S.String),
+          clientMetadataId: S.optional(S.String),
           returnUrl: S.optional(S.String),
           cancelUrl: S.optional(S.String),
           simulateAuthorizationFailure: S.optional(S.Boolean),
@@ -5451,6 +5462,7 @@ function __c50(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           presentment: S.optional(S.String),
+          clientMetadataId: S.optional(S.String),
           returnUrl: S.optional(S.String),
           cancelUrl: S.optional(S.String),
           simulateAuthorizationFailure: S.optional(S.Boolean),
@@ -5581,13 +5593,13 @@ function __c54(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           presentment: S.optional(S.String),
+          clientMetadataId: S.String,
           returnUrl: S.optional(S.String),
           cancelUrl: S.optional(S.String),
           simulateAuthorizationFailure: S.optional(S.Boolean),
           simulateCaptureFailure: S.optional(S.Boolean),
           simulateRefundFailure: S.optional(S.Boolean),
           token: S.String.pipe(T.SensitiveValue({})),
-          clientMetadataId: S.String,
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -5627,13 +5639,13 @@ function __c55(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           presentment: S.optional(S.String),
+          clientMetadataId: S.String,
           returnUrl: S.optional(S.String),
           cancelUrl: S.optional(S.String),
           simulateAuthorizationFailure: S.optional(S.Boolean),
           simulateCaptureFailure: S.optional(S.Boolean),
           simulateRefundFailure: S.optional(S.Boolean),
           token: S.String.pipe(T.SensitiveValue({})),
-          clientMetadataId: S.String,
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),

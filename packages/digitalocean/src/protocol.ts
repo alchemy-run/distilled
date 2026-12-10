@@ -1,3 +1,4 @@
+import { toBase64 } from "@distilled.cloud/core/base64";
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
@@ -132,7 +133,7 @@ export const FunctionsProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(FunctionsCredentials),
   baseUrl: (creds) => creds.apiHost,
   headers: (creds) => ({
-    Authorization: `Basic ${btoa(`${creds.user}:${Redacted.value(creds.secret)}`)}`,
+    Authorization: `Basic ${toBase64(`${creds.user}:${Redacted.value(creds.secret)}`)}`,
     "Content-Type": "application/json",
   }),
   errorEnvelope: functionsErrorEnvelope,

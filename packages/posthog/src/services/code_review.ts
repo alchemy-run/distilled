@@ -278,12 +278,13 @@ export interface CreateCodeReviewApprovalsRunRequest {
   /** A short note for the people who review, shown in Slack only and never on GitHub. Needs allow_broadcast set to true. A request that is already active keeps its note. */
   note?: string | undefined;
 }
-/** * `self_driving` - Self-driving * `bot_admission` - Bot author * `manual` - Manual * `reviewhog_clean` - Clean PostHog Review * `label` - Label * `all` - All */
+/** * `self_driving` - Self-driving * `bot_admission` - Bot author * `manual` - Manual * `reviewhog_clean` - Clean PostHog Review * `follow_up` - Follow-up * `label` - Label * `all` - All */
 export type ReviewTriggerEnum =
   | "self_driving"
   | "bot_admission"
   | "manual"
   | "reviewhog_clean"
+  | "follow_up"
   | "label"
   | "all";
 /** * `queued` - QUEUED * `gated` - GATED * `reviewing` - REVIEWING * `completed` - COMPLETED * `failed` - FAILED * `superseded` - SUPERSEDED */
@@ -390,7 +391,7 @@ export interface ReviewRun {
   head_branch: string;
   /** GitHub webhook delivery ID that triggered this run, used for deduplication. */
   delivery_id: string | null;
-  /** What caused this run to exist: self-driving inbox provenance, a manual request through the API, a clean PostHog Review run (a silent review that posts only an approval), the repo's trigger label, or the repo reviewing every PR event. * `self_driving` - Self-driving * `bot_admission` - Bot author * `manual` - Manual * `reviewhog_clean` - Clean PostHog Review * `label` - Label * `all` - All */
+  /** What caused this run to exist: self-driving inbox provenance, a manual request through the API, a clean PostHog Review run (a silent review that posts only an approval), a push to a PR whose earlier review someone asked for (silent after a refusal), the repo's trigger label, or the repo reviewing every PR event. * `self_driving` - Self-driving * `bot_admission` - Bot author * `manual` - Manual * `reviewhog_clean` - Clean PostHog Review * `follow_up` - Follow-up * `label` - Label * `all` - All */
   trigger: ReviewTriggerEnum;
   /** Current stage of the review run's lifecycle. * `queued` - QUEUED * `gated` - GATED * `reviewing` - REVIEWING * `completed` - COMPLETED * `failed` - FAILED * `superseded` - SUPERSEDED */
   status: ReviewRunStatusEnum;
@@ -1797,6 +1798,7 @@ export type ListCodeReviewApprovalsReviewerRoutingOwnersResponse =
 export type ListCodeReviewApprovalsRunsRequestTrigger =
   | "all"
   | "bot_admission"
+  | "follow_up"
   | "label"
   | "manual"
   | "reviewhog_clean"
@@ -1814,7 +1816,7 @@ export interface ListCodeReviewApprovalsRunsRequest {
   repository?: string | undefined;
   /** Filter by review run status. */
   status?: string | undefined;
-  /** Filter by what caused the run. Leave it unset to include runs from every trigger. 'all' is not a wildcard: it matches only runs in repos that review every pull request event. The other values: 'label' (the repo's trigger label opted the PR in), 'manual' (someone requested the review through the API or MCP), 'reviewhog_clean' (a clean PostHog Review run started a silent review, which posts only an approval), 'self_driving' (auto-approval reviewed a bot-authored PR from the inbox), and 'bot_admission' (the repo policy names the bot that authored the PR). */
+  /** Filter by what caused the run. Leave it unset to include runs from every trigger. 'all' is not a wildcard: it matches only runs in repos that review every pull request event. The other values: 'label' (the repo's trigger label opted the PR in), 'manual' (someone requested the review through the API or MCP), 'reviewhog_clean' (a clean PostHog Review run started a silent review, which posts only an approval), 'follow_up' (a push to a PR whose earlier review someone asked for, silent after a refusal), 'self_driving' (auto-approval reviewed a bot-authored PR from the inbox), and 'bot_admission' (the repo policy names the bot that authored the PR). */
   trigger?: ListCodeReviewApprovalsRunsRequestTrigger | (string & {}) | undefined;
 }
 export type PaginatedReviewRunListResultsList = Array<ReviewRun>;

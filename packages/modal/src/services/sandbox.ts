@@ -244,8 +244,10 @@ export interface OutboundPolicyTLSRoute {
   redirect?: OutboundPolicyRedirect | undefined;
 }
 export interface OutboundPolicyHeaderReplacement {
-  /** Secret whose keys the header value templates may reference. Empty for static values. */
+  /** Secret whose keys the header value templates may reference. Unset for static values. */
   secretId?: string | undefined;
+  /** Names an entry in the request's `outbound_policy_ephemeral_secrets`. */
+  ephemeralSecretRef?: string | undefined;
   /** Header name -> value template. A $-prefixed key name in the secret is replaced with the secret value; `$$` is a literal `$`. */
   headers?: StringMap | undefined;
 }
@@ -357,6 +359,8 @@ export interface Sandbox {
   rankedGpus?: GPUConfigList | undefined;
   /** If set, a paused Sandbox resumes when a client connects to one of its encrypted tunnels. Only persistent Sandboxes accept it, and only with an encrypted port, network access that isn't blocked, and no custom domain. */
   resumeOnConnect?: boolean | undefined;
+  /** Lifetime in seconds of the Sandbox's identity token, counted from when the token is minted, as the Sandbox's container starts. This is the token exposed as MODAL_IDENTITY_TOKEN when `include_oidc_identity_token` is set, and the one the Sandbox's cloud bucket mounts authenticate with. Must be at least the Sandbox's timeout and at most 2 days (the default). */
+  oidcIdentityTokenTtlSecs?: number | undefined;
 }
 export interface SandboxTag {
   tagName?: string | undefined;
@@ -536,13 +540,13 @@ export type SandboxStatusTerminationReasonList = Array<SandboxStatusTerminationR
 /** The public-facing Sandbox Status taxonomy. Computed server-side from the task's lifecycle timestamps and its TaskTerminationReason; clients should never reconstruct it themselves. New states/reasons carry their older classification in the *_fallbacks lists so older clients keep working. */
 export interface SandboxStatus {
   state: SandboxStatusState;
-  /** the state as a string, for clients that predate the enum value */
+  /** the state's lowercase name without its prefix ("ready"), for clients that predate the enum value */
   stateStr: string;
   /** states older servers would have reported instead, most specific first */
   stateFallbacks: SandboxStatusStateList;
   /** only set for TERMINATING / TERMINATED */
   terminationReason: SandboxStatusTerminationReason;
-  /** see state_str */
+  /** see state_str ("spend_limit") */
   terminationReasonStr: string;
   /** see state_fallbacks */
   terminationReasonFallbacks: SandboxStatusTerminationReasonList;
@@ -554,7 +558,6 @@ export interface SandboxStatus {
   since?: string | undefined;
   /** for TERMINATING, when the Sandbox will be SIGKILLed */
   deadline?: string | undefined;
-  isTerminal: boolean;
   isRunning: boolean;
   terminatedWithError?: boolean | undefined;
 }
@@ -653,6 +656,8 @@ export interface SandboxCreateV2Request {
   cloudBucketMountCredentials?: StringMap2Map | undefined;
   /** Applied in order. Cannot be combined with ephemeral_secrets. If definition.secret_ids is set, it must match the secret_id entries here. */
   secretSources?: SecretSourceList | undefined;
+  /** Values of the outbound policy's ephemeral secrets, keyed by `ephemeral_secret_ref`. Never stored. */
+  outboundPolicyEphemeralSecrets?: StringMap2Map | undefined;
 }
 export interface CommandRouterAccess {
   jwt: string;
@@ -985,12 +990,16 @@ export interface SandboxSetOutboundPolicyRequest {
   sandboxId?: string | undefined;
   /** Replaces the Sandbox's route-based outbound policy. */
   outboundPolicy?: OutboundPolicy | undefined;
+  /** Values of the policy's ephemeral secrets, keyed by `ephemeral_secret_ref`. Never stored. */
+  outboundPolicyEphemeralSecrets?: StringMap2Map | undefined;
 }
 export interface SandboxSetOutboundPolicyResponse {}
 export interface SandboxSetOutboundPolicyV2Request {
   sandboxId?: string | undefined;
   /** Replaces the Sandbox's route-based outbound policy. */
   outboundPolicy?: OutboundPolicy | undefined;
+  /** Values of the policy's ephemeral secrets, keyed by `ephemeral_secret_ref`. Never stored. */
+  outboundPolicyEphemeralSecrets?: StringMap2Map | undefined;
 }
 export interface SandboxSetOutboundPolicyV2Response {}
 export interface SandboxSnapshotRequest {
@@ -1894,11 +1903,12 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appId: S.optional(S.String),
-          definition: S.optional(__S(787, __c24, 19)),
-          ephemeralSecrets: S.optional(__S(782, __c24, 14)),
+          definition: S.optional(__S(786, __c24, 18)),
+          ephemeralSecrets: S.optional(__S(800, __c25, 0)),
           tags: S.optional(__S(641, __c20, 1)),
-          cloudBucketMountCredentials: S.optional(__S(2208, __c69, 0)),
-          secretSources: S.optional(__S(2210, __c69, 2)),
+          cloudBucketMountCredentials: S.optional(__S(2240, __c70, 0)),
+          secretSources: S.optional(__S(2209, __c69, 1)),
+          outboundPolicyEphemeralSecrets: S.optional(__S(2240, __c70, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/SandboxCreateV2", code: 200 }),
         ),
@@ -2150,7 +2160,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appId: S.optional(S.String),
-          definition: S.optional(__S(787, __c24, 19)),
+          definition: S.optional(__S(786, __c24, 18)),
           environmentName: S.optional(S.String),
           tags: S.optional(__S(641, __c20, 1)),
         }).pipe(
@@ -2379,28 +2389,22 @@ function __c24(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          contents: S.optional(__S(608, __c19, 0)),
-        }),
-      ).annotate({ identifier: "StringMap2" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
           domain: S.optional(S.String),
           secretId: S.optional(S.String),
           headers: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "ExperimentalOutboundPolicyHeaderReplacement" });
+    case 15:
+      return S.Array(__S(782, __c24, 14));
     case 16:
-      return S.Array(__S(783, __c24, 15));
-    case 17:
       return S.suspend(() =>
         S.Struct({
-          headerReplacements: S.optional(__S(784, __c24, 16)),
+          headerReplacements: S.optional(__S(783, __c24, 15)),
         }),
       ).annotate({ identifier: "ExperimentalOutboundPolicy" });
-    case 18:
+    case 17:
       return S.Array(__S(704, __c22, 0));
-    case 19:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           entrypointArgs: S.optional(__S(576, __c18, 0)),
@@ -2441,14 +2445,15 @@ function __c24(j: number): any {
           includeOidcIdentityToken: S.optional(S.Boolean),
           readinessProbe: S.optional(__S(706, __c22, 2)),
           inboundCidrAllowlist: S.optional(__S(576, __c18, 0)),
-          environmentVariables: S.optional(__S(782, __c24, 14)),
-          experimentalOutboundPolicy: S.optional(__S(785, __c24, 17)),
+          environmentVariables: S.optional(__S(800, __c25, 0)),
+          experimentalOutboundPolicy: S.optional(__S(784, __c24, 16)),
           includeX509Svid: S.optional(S.Boolean),
-          outboundPolicy: S.optional(__S(814, __c25, 14)),
+          outboundPolicy: S.optional(__S(815, __c25, 15)),
           oidcSubjectVersion: S.optional(S.String),
           drainTimeoutSecs: S.optional(S.Number),
-          rankedGpus: S.optional(__S(786, __c24, 18)),
+          rankedGpus: S.optional(__S(785, __c24, 17)),
           resumeOnConnect: S.optional(S.Boolean),
+          oidcIdentityTokenTtlSecs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Sandbox" });
   }
@@ -2458,97 +2463,104 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          contents: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "StringMap2" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           allowed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OutboundPolicyTLSDecryption" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           start: S.optional(S.Number),
           end: S.optional(S.Number),
         }),
       ).annotate({ identifier: "OutboundPolicyPortRange" });
-    case 2:
-      return S.Array(__S(801, __c25, 1));
     case 3:
+      return S.Array(__S(802, __c25, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           proxyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OutboundPolicyRedirectViaProxy" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           sidecarName: S.optional(S.String),
         }),
       ).annotate({ identifier: "OutboundPolicyRedirectViaSidecar" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          block: S.optional(__S(512, __c16, 0)),
-          viaProxy: S.optional(__S(803, __c25, 3)),
-          viaSidecar: S.optional(__S(804, __c25, 4)),
-        }),
-      ).annotate({ identifier: "OutboundPolicyRedirect" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          transport: S.optional(S.String),
-          ports: S.optional(__S(802, __c25, 2)),
-          cidrs: S.optional(__S(576, __c18, 0)),
-          redirect: S.optional(__S(805, __c25, 5)),
+          block: S.optional(__S(512, __c16, 0)),
+          viaProxy: S.optional(__S(804, __c25, 4)),
+          viaSidecar: S.optional(__S(805, __c25, 5)),
         }),
-      ).annotate({ identifier: "OutboundPolicyIPRoute" });
+      ).annotate({ identifier: "OutboundPolicyRedirect" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           transport: S.optional(S.String),
-          ports: S.optional(__S(802, __c25, 2)),
-          domains: S.optional(__S(576, __c18, 0)),
-          redirect: S.optional(__S(805, __c25, 5)),
+          ports: S.optional(__S(803, __c25, 3)),
+          cidrs: S.optional(__S(576, __c18, 0)),
+          redirect: S.optional(__S(806, __c25, 6)),
         }),
-      ).annotate({ identifier: "OutboundPolicyTLSRoute" });
+      ).annotate({ identifier: "OutboundPolicyIPRoute" });
     case 8:
       return S.suspend(() =>
         S.Struct({
+          transport: S.optional(S.String),
+          ports: S.optional(__S(803, __c25, 3)),
+          domains: S.optional(__S(576, __c18, 0)),
+          redirect: S.optional(__S(806, __c25, 6)),
+        }),
+      ).annotate({ identifier: "OutboundPolicyTLSRoute" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           secretId: S.optional(S.String),
+          ephemeralSecretRef: S.optional(S.String),
           headers: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "OutboundPolicyHeaderReplacement" });
-    case 9:
-      return S.Array(__S(808, __c25, 8));
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          transport: S.optional(S.String),
-          ports: S.optional(__S(802, __c25, 2)),
-          domains: S.optional(__S(576, __c18, 0)),
-          headerReplacements: S.optional(__S(809, __c25, 9)),
-          redirect: S.optional(__S(805, __c25, 5)),
-        }),
-      ).annotate({ identifier: "OutboundPolicyHTTPSRoute" });
+      return S.Array(__S(809, __c25, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          redirect: S.optional(__S(805, __c25, 5)),
+          transport: S.optional(S.String),
+          ports: S.optional(__S(803, __c25, 3)),
+          domains: S.optional(__S(576, __c18, 0)),
+          headerReplacements: S.optional(__S(810, __c25, 10)),
+          redirect: S.optional(__S(806, __c25, 6)),
         }),
-      ).annotate({ identifier: "OutboundPolicyAnyRoute" });
+      ).annotate({ identifier: "OutboundPolicyHTTPSRoute" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          ip: S.optional(__S(806, __c25, 6)),
-          tls: S.optional(__S(807, __c25, 7)),
-          https: S.optional(__S(810, __c25, 10)),
-          any: S.optional(__S(811, __c25, 11)),
+          redirect: S.optional(__S(806, __c25, 6)),
         }),
-      ).annotate({ identifier: "OutboundPolicyRoute" });
+      ).annotate({ identifier: "OutboundPolicyAnyRoute" });
     case 13:
-      return S.Array(__S(812, __c25, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
-          tlsDecryption: S.optional(__S(800, __c25, 0)),
-          routes: S.optional(__S(813, __c25, 13)),
+          ip: S.optional(__S(807, __c25, 7)),
+          tls: S.optional(__S(808, __c25, 8)),
+          https: S.optional(__S(811, __c25, 11)),
+          any: S.optional(__S(812, __c25, 12)),
+        }),
+      ).annotate({ identifier: "OutboundPolicyRoute" });
+    case 14:
+      return S.Array(__S(813, __c25, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          tlsDecryption: S.optional(__S(801, __c25, 1)),
+          routes: S.optional(__S(814, __c25, 14)),
         }),
       ).annotate({ identifier: "OutboundPolicy" });
   }
@@ -2855,7 +2867,8 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.optional(S.String),
-          outboundPolicy: S.optional(__S(814, __c25, 14)),
+          outboundPolicy: S.optional(__S(815, __c25, 15)),
+          outboundPolicyEphemeralSecrets: S.optional(__S(2240, __c70, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2872,7 +2885,8 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.optional(S.String),
-          outboundPolicy: S.optional(__S(814, __c25, 14)),
+          outboundPolicy: S.optional(__S(815, __c25, 15)),
+          outboundPolicyEphemeralSecrets: S.optional(__S(2240, __c70, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3247,7 +3261,6 @@ function __c65(j: number): any {
           message: S.optional(S.String),
           since: S.optional(S.String),
           deadline: S.optional(S.String),
-          isTerminal: S.Boolean,
           isRunning: S.Boolean,
           terminatedWithError: S.optional(S.Boolean),
         }),
@@ -3349,10 +3362,10 @@ function __c68(j: number): any {
         S.Struct({
           sandboxId: S.optional(S.String),
           containerName: S.optional(S.String),
-          definition: S.optional(__S(787, __c24, 19)),
-          ephemeralSecrets: S.optional(__S(782, __c24, 14)),
-          cloudBucketMountCredentials: S.optional(__S(2208, __c69, 0)),
-          secretSources: S.optional(__S(2210, __c69, 2)),
+          definition: S.optional(__S(786, __c24, 18)),
+          ephemeralSecrets: S.optional(__S(800, __c25, 0)),
+          cloudBucketMountCredentials: S.optional(__S(2240, __c70, 0)),
+          secretSources: S.optional(__S(2209, __c69, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3373,16 +3386,20 @@ function __c68(j: number): any {
 function __c69(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(782, __c24, 14));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           secretId: S.optional(S.String),
-          env: S.optional(__S(782, __c24, 14)),
+          env: S.optional(__S(800, __c25, 0)),
         }),
       ).annotate({ identifier: "SecretSource" });
-    case 2:
-      return S.Array(__S(2209, __c69, 1));
+    case 1:
+      return S.Array(__S(2208, __c69, 0));
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(800, __c25, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

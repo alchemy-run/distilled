@@ -9,6 +9,7 @@
  *    X-Amz-Content-Sha256 and X-Amz-Sha256-Tree-Hash headers
  */
 
+import { hex } from "@distilled.cloud/core/crypto";
 import type { Request } from "@distilled.cloud/s3/client/request";
 import { isStreamBody } from "@distilled.cloud/s3/util/stream";
 
@@ -71,9 +72,7 @@ export function requiresGlacierChecksums(operationName: string): boolean {
 export async function computeSha256(data: Uint8Array | string): Promise<string> {
   const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
   const hashBuffer = await crypto.subtle.digest("SHA-256", bytes as any);
-  return Array.from(new Uint8Array(hashBuffer))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+  return hex(new Uint8Array(hashBuffer));
 }
 
 /**
@@ -106,9 +105,7 @@ export async function computeTreeHash(data: Uint8Array | string): Promise<string
   // Handle empty data
   if (chunkHashes.length === 0) {
     const hashBuffer = await crypto.subtle.digest("SHA-256", new Uint8Array(0));
-    return Array.from(new Uint8Array(hashBuffer))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
+    return hex(new Uint8Array(hashBuffer));
   }
 
   // Build tree by combining hashes pairwise
@@ -132,9 +129,7 @@ export async function computeTreeHash(data: Uint8Array | string): Promise<string
   }
 
   // Return the root hash as hex
-  return Array.from(chunkHashes[0])
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+  return hex(chunkHashes[0]);
 }
 
 /**

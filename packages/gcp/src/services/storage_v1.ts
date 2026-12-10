@@ -631,7 +631,7 @@ export interface DisableAnywhereCachesRequest {
 export interface AnywhereCache {
   /** The kind of item this is. For Anywhere Cache, this is always storage#anywhereCache. */
   kind?: string | undefined;
-  /** The ID of the resource, including the project number, bucket name and anywhere cache ID. */
+  /** The ID of the resource, including the bucket name and Anywhere Cache ID, in the format {bucket}/{anywhereCacheId}. For example, example-bucket/us-east1-b. */
   id?: string | undefined;
   /** The link to this cache instance. */
   selfLink?: string | undefined;
@@ -1274,7 +1274,7 @@ export interface GetRapidCachesRequest {
 export interface RapidCache {
   /** The kind of item this is. For Rapid Cache, this is always storage#rapidCache. */
   kind?: string | undefined;
-  /** The ID of the resource, including the project number, bucket name and rapid cache ID. */
+  /** The ID of the resource, including the bucket name and Rapid Cache ID, in the format {bucket}/{rapidCacheId}. For example, example-bucket/us-east1-b. */
   id?: string | undefined;
   /** The link to this cache instance. */
   selfLink?: string | undefined;

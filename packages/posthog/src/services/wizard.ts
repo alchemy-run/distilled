@@ -699,7 +699,91 @@ export interface WizardRunPullRequestArtifact {
   /** Time when the pull request was closed or merged. Null while it is open. */
   closed_at: string | null;
 }
-export type WizardRunArtifact = WizardRunGitDiffArtifact | WizardRunPullRequestArtifact;
+/** * `notebook` - Notebook */
+export type WizardNotebookArtifactTypeEnum = "notebook";
+/** IDs of the dashboards the run created in the project. */
+export type WizardRunNotebookArtifactDashboardIdsList = Array<number>;
+/** IDs of the insights the run created in the project. */
+export type WizardRunNotebookArtifactInsightIdsList = Array<number>;
+export interface WizardRunNotebookArtifact {
+  /** Unique ID of the run artifact. */
+  id: string;
+  /** Project that owns the run artifact. */
+  team_id: number;
+  /** Wizard run that produced the artifact. */
+  run_id: string;
+  /** Format of the changes produced by the run. * `notebook` - Notebook */
+  artifact_type: WizardNotebookArtifactTypeEnum;
+  /** Short ID of the notebook the run created. */
+  short_id: string;
+  /** IDs of the dashboards the run created in the project. */
+  dashboard_ids: WizardRunNotebookArtifactDashboardIdsList;
+  /** IDs of the insights the run created in the project. */
+  insight_ids: WizardRunNotebookArtifactInsightIdsList;
+  /** Time when the artifact was stored. */
+  created_at: string;
+}
+/** * `spend_projection` - Spend projection */
+export type WizardSpendProjectionArtifactTypeEnum = "spend_projection";
+export interface WizardSpendRange {
+  /** Lower end of the range. */
+  low: number;
+  /** Upper end of the range. */
+  high: number;
+}
+export interface WizardSpendProjectionItem {
+  /** Stable ID of the recommendation within the run. */
+  id: string;
+  /** What to change, in one line. */
+  title: string;
+  /** Billed product or add-on the change reduces. */
+  billing_type: string;
+  /** Billable unit of the volume, such as events. */
+  unit: string;
+  /** Measured monthly volume before the change. */
+  volume_before: number;
+  /** Expected monthly volume after the change. */
+  volume_after: WizardSpendRange;
+  /** Monthly saving in USD, priced from the organization's billing tiers. */
+  saving_monthly: WizardSpendRange;
+  /** The measurement the saving is based on. */
+  evidence: string;
+  /** What the customer gives up with the change. */
+  tradeoff: string;
+  /** Kind of work the change takes. One of `code`, `setting` or `billing`. */
+  effort: string;
+  /** Where the change is made. `pr` for the pull request, `notebook` for the notebook. */
+  fixed_in: string;
+}
+/** Recommendations ordered by saving, largest first. */
+export type WizardRunSpendProjectionArtifactItemsList = Array<WizardSpendProjectionItem>;
+export interface WizardRunSpendProjectionArtifact {
+  /** Unique ID of the run artifact. */
+  id: string;
+  /** Project that owns the run artifact. */
+  team_id: number;
+  /** Wizard run that produced the artifact. */
+  run_id: string;
+  /** Format of the changes produced by the run. * `spend_projection` - Spend projection */
+  artifact_type: WizardSpendProjectionArtifactTypeEnum;
+  /** Currency of every amount. Always USD. */
+  currency: string;
+  /** Projected monthly bill of the organization before the changes. */
+  baseline_monthly: number;
+  /** Projected monthly saving if every recommendation ships. */
+  saving_monthly: WizardSpendRange;
+  /** Recommendations ordered by saving, largest first. */
+  items: WizardRunSpendProjectionArtifactItemsList;
+  /** Time when the savings were priced. */
+  priced_at: string;
+  /** Time when the artifact was stored. */
+  created_at: string;
+}
+export type WizardRunArtifact =
+  | WizardRunGitDiffArtifact
+  | WizardRunPullRequestArtifact
+  | WizardRunNotebookArtifact
+  | WizardRunSpendProjectionArtifact;
 export type PaginatedWizardRunArtifactListResultsList = Array<WizardRunArtifact>;
 export interface PaginatedWizardRunArtifactList {
   count: number;

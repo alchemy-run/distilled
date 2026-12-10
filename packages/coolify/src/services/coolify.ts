@@ -4511,13 +4511,13 @@ export interface User {
   /** The user email. */
   email?: string | undefined;
   /** The date when the user email was verified. */
-  email_verified_at?: string | undefined;
+  email_verified_at?: string | null | undefined;
   /** The date when the user was created. */
   created_at?: string | undefined;
   /** The date when the user was updated. */
   updated_at?: string | undefined;
   /** The date when the user two factor was confirmed. */
-  two_factor_confirmed_at?: string | undefined;
+  two_factor_confirmed_at?: string | null | undefined;
   /** The flag to force the user to reset the password. */
   force_password_reset?: boolean | undefined;
   /** The flag to receive marketing emails. */
@@ -15326,10 +15326,10 @@ function __c75(j: number): any {
           id: S.optional(S.Number),
           name: S.optional(S.String),
           email: S.optional(S.String),
-          email_verified_at: S.optional(S.String),
+          email_verified_at: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
-          two_factor_confirmed_at: S.optional(S.String),
+          two_factor_confirmed_at: S.optional(S.NullOr(S.String)),
           force_password_reset: S.optional(S.Boolean),
           marketing_emails: S.optional(S.Boolean),
         }),

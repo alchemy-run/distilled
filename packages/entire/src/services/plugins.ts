@@ -155,7 +155,7 @@ export type CreatePluginRegistrationRequestOauthRedirectUrisList = Array<string>
 export type CreatePluginRegistrationRequestPermissionsList = Array<string>;
 /** Exact redirect_uri values an install may return its receipt to. */
 export type CreatePluginRegistrationRequestPostInstallUrlsList = Array<string>;
-/** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+/** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
 export type CreatePluginRegistrationRequestPublicKeysList = Array<string>;
 export interface CreatePluginRegistrationRequest {
   description?: string | undefined;
@@ -182,7 +182,7 @@ export interface CreatePluginRegistrationRequest {
   permissions: CreatePluginRegistrationRequestPermissionsList;
   /** Exact redirect_uri values an install may return its receipt to. */
   post_install_urls?: CreatePluginRegistrationRequestPostInstallUrlsList | undefined;
-  /** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+  /** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
   public_keys?: CreatePluginRegistrationRequestPublicKeysList | undefined;
   /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
   receipt_audience?: string | undefined;
@@ -203,7 +203,7 @@ export type PluginRegistrationOauthRedirectUrisList = Array<string>;
 export type PluginRegistrationPermissionsList = Array<string>;
 /** Exact redirect_uri values an install may return its receipt to. */
 export type PluginRegistrationPostInstallUrlsList = Array<string>;
-/** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+/** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
 export type PluginRegistrationPublicKeysList = Array<string>;
 export type PluginInstallLevelsItem = "project";
 /** Where the plugin installs */
@@ -285,7 +285,7 @@ export interface PluginRegistration {
   permissions: PluginRegistrationPermissionsList;
   /** Exact redirect_uri values an install may return its receipt to. */
   post_install_urls?: PluginRegistrationPostInstallUrlsList | undefined;
-  /** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+  /** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
   public_keys?: PluginRegistrationPublicKeysList | undefined;
   /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
   receipt_audience?: string | undefined;
@@ -456,13 +456,27 @@ export interface ListPluginInstallationRepositoriesRequest {
   plugin: string;
   /** Installation id */
   id: string;
+  /** next_cursor of the previous page */
+  cursor?: string | undefined;
+  /** Page size, 1 to 100. The default is 30. */
+  per_page?: string | undefined;
+  /** Literal case-insensitive substring match on the full name (owner/repo). */
+  q?: string | undefined;
 }
 export interface PluginRepoPlacement {
+  /** Origin of this copy's API. Absent when the server cannot derive it. */
   api_base_url?: string | undefined;
+  /** HTTPS clone URL of this copy. Absent when the server cannot build it. */
+  clone_url?: string | undefined;
+  /** entire:// clone URL of this copy. Absent when the server cannot build it. */
+  entire_clone_url?: string | undefined;
+  /** The region's cell id. */
   region: string;
+  /** processing_primary or mirror. Tolerate roles you do not know. */
   role: string;
   [key: string]: unknown;
 }
+/** The regions holding a copy, the processing_primary first. Git reads work against any placement. Writes go to the processing_primary. */
 export type PluginRepositoryPlacementsList = Array<PluginRepoPlacement>;
 export interface PluginRepository {
   clone_url: string;
@@ -470,6 +484,7 @@ export interface PluginRepository {
   full_name: string;
   id: string;
   path: string;
+  /** The regions holding a copy, the processing_primary first. Git reads work against any placement. Writes go to the processing_primary. */
   placements: PluginRepositoryPlacementsList;
   [key: string]: unknown;
 }
@@ -477,8 +492,8 @@ export type PluginRepositoriesOutputBodyRepositoriesList = Array<PluginRepositor
 export interface PluginRepositoriesOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
-  /** Always null: the list is one page. */
-  next_cursor: unknown;
+  /** A cursor string, or null on the last page. Tolerate this field being omitted on the last page. */
+  next_cursor?: unknown | undefined;
   repositories: PluginRepositoriesOutputBodyRepositoriesList;
   [key: string]: unknown;
 }
@@ -614,6 +629,8 @@ export interface ListPluginUserInstallationRepositoriesRequest {
   cursor?: string | undefined;
   /** Page size, 1 to 100. The default is 30. */
   per_page?: string | undefined;
+  /** Literal case-insensitive substring match on the full name (owner/repo). */
+  q?: string | undefined;
 }
 export interface PluginUserInstallation {
   created_at: string;
@@ -667,7 +684,7 @@ export type ReplacePluginRegistrationRequestOauthRedirectUrisList = Array<string
 export type ReplacePluginRegistrationRequestPermissionsList = Array<string>;
 /** Exact redirect_uri values an install may return its receipt to. */
 export type ReplacePluginRegistrationRequestPostInstallUrlsList = Array<string>;
-/** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+/** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
 export type ReplacePluginRegistrationRequestPublicKeysList = Array<string>;
 export interface ReplacePluginRegistrationRequest {
   /** plugin_ followed by a ULID. */
@@ -696,7 +713,7 @@ export interface ReplacePluginRegistrationRequest {
   permissions: ReplacePluginRegistrationRequestPermissionsList;
   /** Exact redirect_uri values an install may return its receipt to. */
   post_install_urls?: ReplacePluginRegistrationRequestPostInstallUrlsList | undefined;
-  /** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+  /** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
   public_keys?: ReplacePluginRegistrationRequestPublicKeysList | undefined;
   /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
   receipt_audience?: string | undefined;
@@ -1058,22 +1075,32 @@ export const listManagedPluginInstallations: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginInstallationRepositoriesError = EntireOpError;
-/** List the repositories a plugin installation covers **Accepted credentials:** Plugin JWT, Plugin installation token. Called by the plugin with a JWT it signed for the installation, or with a token this core issued to the installation's automation. */
-export const listPluginInstallationRepositories: API.OperationMethod<
+/** List the repositories a plugin installation covers **Accepted credentials:** Plugin JWT, Plugin installation token. Called by the plugin with a JWT it signed for the installation, or with a token this core issued to the installation's automation. A page can be shorter than per_page while next_cursor continues the walk. A token scoped to one repository lists only that repository, on one page. */
+export const listPluginInstallationRepositories: API.PaginatedOperationMethod<
   ListPluginInstallationRepositoriesRequest,
   PluginRepositoriesOutputBody,
   ListPluginInstallationRepositoriesError,
-  EntireOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListPluginInstallationRepositoriesRequest>,
-  output: __S(61, __c7, 5) as any as S.Schema<PluginRepositoriesOutputBody>,
-  errors: [],
-  serviceErrors: EntireServiceErrors,
-  protocol: EntireCoreProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListPluginInstallationRepositories",
-}));
+  EntireOpContext,
+  PluginRepository
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(56, __c7, 0) as any as S.Schema<ListPluginInstallationRepositoriesRequest>,
+    output: __S(61, __c7, 5) as any as S.Schema<PluginRepositoriesOutputBody>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCoreProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPluginInstallationRepositories",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "repositories",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListPluginInstallationsError = EntireOpError;
 /** List the plugin's installations **Accepted credentials:** Plugin JWT. Called by the plugin with a JWT it signed. Lists the plugin's installations in every project and lifecycle state. The JWT's installation_id, if any, does not narrow the list. */
@@ -1178,7 +1205,7 @@ export const listPlugins: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginUserInstallationRepositoriesError = EntireOpError;
-/** List an installation's repositories the user can pull **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. A page can be short or empty while next_cursor continues the walk. */
+/** List an installation's repositories the user can pull **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. */
 export const listPluginUserInstallationRepositories: API.PaginatedOperationMethod<
   ListPluginUserInstallationRepositoriesRequest,
   PluginUserInstallationsOutputBody,
@@ -1206,7 +1233,7 @@ export const listPluginUserInstallationRepositories: API.PaginatedOperationMetho
 ) as any;
 
 export type ListPluginUserInstallationsError = EntireOpError;
-/** List the plugin's installations the user can read **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. Lists active project installations in projects the user can read. */
+/** List the plugin's installations in the user's projects **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. Lists active project installations in projects the user belongs to. A project role, membership of the owning organization, or forge-synced membership counts. */
 export const listPluginUserInstallations: API.PaginatedOperationMethod<
   ListPluginUserInstallationsRequest,
   PluginUserInstallationsOutputBody,
@@ -1533,6 +1560,9 @@ function __c7(j: number): any {
         S.Struct({
           plugin: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1546,6 +1576,8 @@ function __c7(j: number): any {
         S.StructWithRest(
           S.Struct({
             api_base_url: S.optional(S.String),
+            clone_url: S.optional(S.String),
+            entire_clone_url: S.optional(S.String),
             region: S.String,
             role: S.String,
           }),
@@ -1575,7 +1607,7 @@ function __c7(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            next_cursor: S.Unknown,
+            next_cursor: S.optional(S.Unknown),
             repositories: __S(60, __c7, 4),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1744,6 +1776,7 @@ function __c12(j: number): any {
           id: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

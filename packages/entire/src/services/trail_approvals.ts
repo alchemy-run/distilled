@@ -30,6 +30,8 @@ export interface GetChangeMergeabilityRequest {
   /** Trail number */
   number: string;
 }
+/** The repository's auto-merge policy: disabled, opt_in (Changes start with auto-merge off), or opt_out (Changes a person creates start with it on). */
+export type TrailMergeabilityResponseAutoMergePolicy = "disabled" | "opt_in" | "opt_out";
 /** available means a complete read, including an empty list; unavailable means missing or failed evidence; not_applicable means no applicable CI evidence. */
 export type TrailMergeabilityResponseChecksAvailability =
   | "available"
@@ -120,6 +122,8 @@ export type TrailMergeabilityResponseGatesList = Array<GateResult>;
 export interface TrailMergeabilityResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** The repository's auto-merge policy: disabled, opt_in (Changes start with auto-merge off), or opt_out (Changes a person creates start with it on). */
+  auto_merge_policy: TrailMergeabilityResponseAutoMergePolicy;
   behind_by: number;
   /** Effective bypass policy for this response. When readiness is unavailable, nobody is a fail-closed fallback, not the saved repository setting; merge actions remain unavailable. */
   bypass_policy: string;
@@ -417,6 +421,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          auto_merge_policy: S.String,
           behind_by: S.Number,
           bypass_policy: S.String,
           checks: __S(5, __c0, 5),

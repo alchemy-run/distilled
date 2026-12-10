@@ -229,8 +229,13 @@ export interface ListModelsRequest {
   /** Filter by Task Name. */
   task?: string | undefined;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
-export interface ListModelsResponse {}
+export type ModelsListResultList = Array<unknown>;
+export interface ListModelsResponse {
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ModelsListResultList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface ListTasksRequest {
   accountId: string;
 }
@@ -613,7 +618,7 @@ export const createFinetuneAsset: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<CreateFinetuneAssetRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<CreateFinetuneAssetResponse>,
+  output: __S(113, __c7, 1) as any as S.Schema<CreateFinetuneAssetResponse>,
   errors: [ModelNotSupported, AccountNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -634,8 +639,8 @@ export const getModelSchema: API.OperationMethod<
   GetModelSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetModelSchemaRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<GetModelSchemaResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetModelSchemaRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<GetModelSchemaResponse>,
   errors: [ModelNotSupported, ModelSchemaNotFound, AccountNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -654,8 +659,8 @@ export const listAuthors: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListAuthorsRequest>,
-    output: __S(177, __c11, 1) as any as S.Schema<ListAuthorsResponse>,
+    input: __S(144, __c9, 0) as any as S.Schema<ListAuthorsRequest>,
+    output: __S(161, __c10, 1) as any as S.Schema<ListAuthorsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -677,8 +682,8 @@ export const listFinetunePublics: API.PaginatedOperationMethod<
   FinetunesPublicListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c12, 0) as any as S.Schema<ListFinetunePublicsRequest>,
-    output: __S(195, __c12, 3) as any as S.Schema<ListFinetunePublicsResponse>,
+    input: __S(176, __c11, 0) as any as S.Schema<ListFinetunePublicsRequest>,
+    output: __S(179, __c11, 3) as any as S.Schema<ListFinetunePublicsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -710,21 +715,32 @@ export const listFinetunes: API.OperationMethod<
 
 export type ListModelsError = CloudflareOpError;
 /** Searches Workers AI models by name or description. */
-export const listModels: API.OperationMethod<
+export const listModels: API.PaginatedOperationMethod<
   ListModelsRequest,
   ListModelsResponse,
   ListModelsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<ListModelsRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<ListModelsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListModels",
-}));
+  CloudflareOpContext,
+  unknown
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(16, __c1, 0) as any as S.Schema<ListModelsRequest>,
+    output: __S(161, __c10, 1) as any as S.Schema<ListModelsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListModels",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListTasksError = CloudflareOpError;
 /** Searches Workers AI models by task type (e.g., text-generation, embeddings). */
@@ -737,7 +753,7 @@ export const listTasks: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(32, __c2, 0) as any as S.Schema<ListTasksRequest>,
-    output: __S(177, __c11, 1) as any as S.Schema<ListTasksResponse>,
+    output: __S(161, __c10, 1) as any as S.Schema<ListTasksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1098,17 +1114,13 @@ function __c7(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateFinetuneAssetRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
         identifier: "CreateFinetuneAssetResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1132,13 +1144,13 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          input: __S(145, __c9, 1),
-          output: __S(145, __c9, 1),
+          input: __S(129, __c8, 1),
+          output: __S(129, __c8, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetModelSchemaResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1152,20 +1164,20 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ListAuthorsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(176, __c11, 0).pipe(T.EnvelopePayload()),
+          result: __S(160, __c10, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAuthorsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1193,11 +1205,11 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "FinetunesPublicListResultItem" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(177, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(194, __c12, 2).pipe(T.EnvelopePayload()),
+          result: __S(178, __c11, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListFinetunePublicsResponse" });

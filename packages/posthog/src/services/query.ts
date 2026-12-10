@@ -6266,7 +6266,8 @@ export type MarketingAnalyticsRecommendationRule =
   | "keyword_gap"
   | "spend_without_conversions"
   | "striking_distance"
-  | "keyword_tracking";
+  | "keyword_tracking"
+  | "conversion_mismatch";
 export type MarketingAnalyticsRecommendationIdentitySourceType = "google_ads";
 export interface MarketingAnalyticsRecommendationIdentity {
   /** The Google Ads campaign id. Empty when the recommendation is not about one campaign. */
@@ -6382,6 +6383,8 @@ export interface MarketingAnalyticsRecommendationsQueryResponse {
 }
 export type MarketingAnalyticsRecommendationsSourceType = "GoogleAds" | "GoogleSearchConsole";
 export interface MarketingAnalyticsRecommendationsSource {
+  /** Google Ads ad group table, used to tell which ad groups are paused or removed. */
+  adGroupTable?: string | null | undefined;
   /** Google Ads ad table, used to read the ad copy and landing pages of each ad group. */
   adTable?: string | null | undefined;
   /** Google Ads daily campaign conversions split by conversion action. */

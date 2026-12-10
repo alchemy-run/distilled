@@ -783,6 +783,8 @@ export interface ManagedWarehouseTrinoMonitoringQuery {
   state: string;
   /** Warehouse username that ran the query. Blank when it cannot be resolved. */
   user: string;
+  /** Label of the login that ran the query, the same as the principal in query history. Falls back to the user when the control plane does not report one. */
+  principal?: string | undefined;
   /** Client-reported source of the query, such as a tool name. Blank when not set. */
   source: string;
   /** SQL text with literal values replaced by ? and comments removed. A placeholder when unavailable. */
@@ -2373,6 +2375,7 @@ function __c24(j: number): any {
           query_id: S.String,
           state: S.String,
           user: S.String,
+          principal: S.optional(S.String),
           source: S.String,
           query: S.String,
           created_at: S.NullOr(S.String),

@@ -102,10 +102,14 @@ export interface DeleteServiceAccountSecretResponse {}
 export interface GetServiceAccountRequest {
   accountId: string;
 }
+/** Permissions to hold beside the role, such as deployments:write. Repo grants only. Omit it to keep the permissions the grant holds; send [] to remove them all. */
+export type GrantServiceAccountAccessRequestPermissionsList = Array<string>;
 export type GrantServiceAccountAccessRequestResourceType = "repo" | "project";
 export type GrantServiceAccountAccessRequestRole = "reader" | "writer" | "admin";
 export interface GrantServiceAccountAccessRequest {
   accountId: string;
+  /** Permissions to hold beside the role, such as deployments:write. Repo grants only. Omit it to keep the permissions the grant holds; send [] to remove them all. */
+  permissions?: GrantServiceAccountAccessRequestPermissionsList | undefined;
   resourceId: string;
   resourceType: GrantServiceAccountAccessRequestResourceType | (string & {});
   role: GrantServiceAccountAccessRequestRole | (string & {});
@@ -139,7 +143,11 @@ export interface ListServiceAccountGrantsRequest {
   /** Opaque cursor from a previous response's nextPageToken. */
   pageToken?: string | undefined;
 }
+/** Permissions the grant holds beside its role, such as deployments:write. Empty for a project grant. A Core from before repo grant permissions omits it. */
+export type ServiceAccountGrantPermissionsList = Array<string>;
 export interface ServiceAccountGrant {
+  /** Permissions the grant holds beside its role, such as deployments:write. Empty for a project grant. A Core from before repo grant permissions omits it. */
+  permissions?: ServiceAccountGrantPermissionsList | undefined;
   resourceId: string;
   resourceName?: string | undefined;
   resourceType: string;
@@ -153,6 +161,43 @@ export interface ListServiceAccountGrantsOutputBody {
   grants: ListServiceAccountGrantsOutputBodyGrantsList;
   /** Pass back to fetch the next page; empty when no more entries. */
   nextPageToken?: string | undefined;
+  [key: string]: unknown;
+}
+export interface ListServiceAccountPermissionsRequest {}
+export interface ServiceAccountPermissionAccess {
+  /** Access, such as write. The permission is resource:access */
+  access: string;
+  /** The permission as a person reads it */
+  description: string;
+  /** Display name, such as Write */
+  name: string;
+  [key: string]: unknown;
+}
+/** Access levels from narrowest to widest. A grant may carry any of them */
+export type ServiceAccountPermissionResourceAccessesList = Array<ServiceAccountPermissionAccess>;
+/** Where a service account holds the access: on a repository grant, or on a project grant. Clients must tolerate values added later */
+export type ServiceAccountPermissionResourceScope = "repositories" | "project";
+export interface ServiceAccountPermissionResource {
+  /** Access levels from narrowest to widest. A grant may carry any of them */
+  accesses: ServiceAccountPermissionResourceAccessesList;
+  /** What the resource covers */
+  description: string;
+  /** Display name, such as Deployments */
+  name: string;
+  /** Resource, such as deployments */
+  resource: string;
+  /** Where a service account holds the access: on a repository grant, or on a project grant. Clients must tolerate values added later */
+  scope: ServiceAccountPermissionResourceScope;
+  [key: string]: unknown;
+}
+/** Resources in display order */
+export type ListServiceAccountPermissionsOutputBodyResourcesList =
+  Array<ServiceAccountPermissionResource>;
+export interface ListServiceAccountPermissionsOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** Resources in display order */
+  resources: ListServiceAccountPermissionsOutputBodyResourcesList;
   [key: string]: unknown;
 }
 export interface ListServiceAccountsRequest {
@@ -268,8 +313,8 @@ export const createServiceAccountSecret: API.OperationMethod<
   CreateServiceAccountSecretError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CreateServiceAccountSecretRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<CreateServiceAccountSecretOutputBody>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateServiceAccountSecretRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<CreateServiceAccountSecretOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -286,8 +331,8 @@ export const deleteBinding: API.OperationMethod<
   DeleteBindingError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DeleteBindingRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<DeleteBindingResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DeleteBindingRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<DeleteBindingResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -304,8 +349,8 @@ export const deleteServiceAccount: API.OperationMethod<
   DeleteServiceAccountError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DeleteServiceAccountRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<DeleteServiceAccountResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<DeleteServiceAccountRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<DeleteServiceAccountResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -322,8 +367,8 @@ export const deleteServiceAccountSecret: API.OperationMethod<
   DeleteServiceAccountSecretError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DeleteServiceAccountSecretRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<DeleteServiceAccountSecretResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<DeleteServiceAccountSecretRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<DeleteServiceAccountSecretResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -340,7 +385,7 @@ export const getServiceAccount: API.OperationMethod<
   GetServiceAccountError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetServiceAccountRequest>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetServiceAccountRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: EntireServiceErrors,
@@ -358,8 +403,8 @@ export const grantServiceAccountAccess: API.OperationMethod<
   GrantServiceAccountAccessError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GrantServiceAccountAccessRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<GrantServiceAccountAccessOutputBody>,
+  input: __S(112, __c14, 0) as any as S.Schema<GrantServiceAccountAccessRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<GrantServiceAccountAccessOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -378,8 +423,8 @@ export const listBindings: API.PaginatedOperationMethod<
   Binding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c14, 0) as any as S.Schema<ListBindingsRequest>,
-    output: __S(114, __c14, 2) as any as S.Schema<ListBindingsOutputBody>,
+    input: __S(128, __c16, 0) as any as S.Schema<ListBindingsRequest>,
+    output: __S(130, __c16, 2) as any as S.Schema<ListBindingsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -406,8 +451,8 @@ export const listServiceAccountGrants: API.PaginatedOperationMethod<
   ServiceAccountGrant
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(120, __c15, 0) as any as S.Schema<ListServiceAccountGrantsRequest>,
-    output: __S(123, __c15, 3) as any as S.Schema<ListServiceAccountGrantsOutputBody>,
+    input: __S(136, __c17, 0) as any as S.Schema<ListServiceAccountGrantsRequest>,
+    output: __S(139, __c17, 3) as any as S.Schema<ListServiceAccountGrantsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -424,6 +469,24 @@ export const listServiceAccountGrants: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListServiceAccountPermissionsError = EntireOpError;
+/** List the permissions a service account may hold **Accepted credentials:** User token. Lists the permissions a service account may hold on a grant beside its role, grouped by resource in display order. Returns the whole set in one response and takes no pagination parameters. Any signed-in account can read it. */
+export const listServiceAccountPermissions: API.OperationMethod<
+  ListServiceAccountPermissionsRequest,
+  ListServiceAccountPermissionsOutputBody,
+  ListServiceAccountPermissionsError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<ListServiceAccountPermissionsRequest>,
+  output: __S(37, __c4, 5) as any as S.Schema<ListServiceAccountPermissionsOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCoreProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListServiceAccountPermissions",
+}));
+
 export type ListServiceAccountsError = EntireOpError;
 /** List service accounts in an org or project **Accepted credentials:** User token. Lists the service accounts in one organization or one project. Pass exactly one of orgId and project_id. */
 export const listServiceAccounts: API.PaginatedOperationMethod<
@@ -434,8 +497,8 @@ export const listServiceAccounts: API.PaginatedOperationMethod<
   ServiceAccountWithGrants
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c4, 0) as any as S.Schema<ListServiceAccountsRequest>,
-    output: __S(36, __c4, 4) as any as S.Schema<ListServiceAccountsOutputBody>,
+    input: __S(40, __c5, 0) as any as S.Schema<ListServiceAccountsRequest>,
+    output: __S(43, __c5, 3) as any as S.Schema<ListServiceAccountsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -462,8 +525,8 @@ export const listServiceAccountSecrets: API.PaginatedOperationMethod<
   ServiceAccountSecret
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListServiceAccountSecretsRequest>,
-    output: __S(43, __c5, 3) as any as S.Schema<ListServiceAccountSecretsOutputBody>,
+    input: __S(48, __c6, 0) as any as S.Schema<ListServiceAccountSecretsRequest>,
+    output: __S(51, __c6, 3) as any as S.Schema<ListServiceAccountSecretsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -488,8 +551,8 @@ export const revokeServiceAccountAccess: API.OperationMethod<
   RevokeServiceAccountAccessError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<RevokeServiceAccountAccessRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<RevokeServiceAccountAccessResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<RevokeServiceAccountAccessRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<RevokeServiceAccountAccessResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -571,6 +634,54 @@ function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/api/v1/service-account-permissions", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListServiceAccountPermissionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            access: S.String,
+            description: S.String,
+            name: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ServiceAccountPermissionAccess" });
+    case 2:
+      return S.Array(__S(33, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            accesses: __S(34, __c4, 2),
+            description: S.String,
+            name: S.String,
+            resource: S.String,
+            scope: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ServiceAccountPermissionResource" });
+    case 4:
+      return S.Array(__S(35, __c4, 3));
+    case 5:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            resources: __S(36, __c4, 4),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListServiceAccountPermissionsOutputBody" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -579,14 +690,12 @@ function __c4(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/service-accounts", code: 200 })),
       ).annotate({ identifier: "ListServiceAccountsRequest" });
     case 1:
-      return S.Array(S.String);
-    case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             accountId: S.String,
             createdAt: S.String,
-            grants: __S(33, __c4, 1),
+            grants: __S(120, __c15, 0),
             name: S.String,
             orgId: S.optional(S.String),
             project_id: S.optional(S.String),
@@ -596,22 +705,22 @@ function __c4(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ServiceAccountWithGrants" });
+    case 2:
+      return S.Array(__S(41, __c5, 1));
     case 3:
-      return S.Array(__S(34, __c4, 2));
-    case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             nextPageToken: S.optional(S.String),
-            serviceAccounts: __S(35, __c4, 3),
+            serviceAccounts: __S(42, __c5, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListServiceAccountsOutputBody" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -639,21 +748,21 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ServiceAccountSecret" });
     case 2:
-      return S.Array(__S(41, __c5, 1));
+      return S.Array(__S(49, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             next_cursor: S.optional(S.String),
-            secrets: __S(42, __c5, 2),
+            secrets: __S(50, __c6, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListServiceAccountSecretsOutputBody" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -671,7 +780,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "RevokeServiceAccountAccessRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -705,7 +814,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateServiceAccountSecretOutputBody" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -722,13 +831,13 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteBindingRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteBindingResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -740,7 +849,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteServiceAccountRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -757,7 +866,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteServiceAccountSecretRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -767,12 +876,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetServiceAccountRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label()),
+          permissions: S.optional(__S(120, __c15, 0)),
           resourceId: S.String,
           resourceType: S.String,
           role: S.String,
@@ -792,7 +902,13 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GrantServiceAccountAccessOutputBody" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -815,7 +931,7 @@ function __c14(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            bindings: __S(113, __c14, 1),
+            bindings: __S(129, __c16, 1),
             nextPageToken: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -823,7 +939,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ListBindingsOutputBody" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -839,6 +955,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
+            permissions: S.optional(__S(120, __c15, 0)),
             resourceId: S.String,
             resourceName: S.optional(S.String),
             resourceType: S.String,
@@ -848,13 +965,13 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ServiceAccountGrant" });
     case 2:
-      return S.Array(__S(121, __c15, 1));
+      return S.Array(__S(137, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            grants: __S(122, __c15, 2),
+            grants: __S(138, __c17, 2),
             nextPageToken: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],

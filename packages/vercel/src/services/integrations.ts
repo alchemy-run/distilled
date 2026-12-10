@@ -1748,6 +1748,7 @@ export interface CreateIntegrationStoreDirectResponseStoreProductGuidesItem {
 }
 export type CreateIntegrationStoreDirectResponseStoreProductGuidesList =
   Array<CreateIntegrationStoreDirectResponseStoreProductGuidesItem>;
+export type CreateIntegrationStoreDirectResponseStoreProductAliasesList = Array<string>;
 export type CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesCredentialTypesCreateItemItem =
   | "oidc"
   | "static";
@@ -1774,6 +1775,7 @@ export interface CreateIntegrationStoreDirectResponseStoreProductIntegrationCapa
   mcp?: boolean | undefined;
   mcpConfiguration?: boolean | undefined;
   mcpReadonly?: boolean | undefined;
+  multipleConnectedAccounts?: boolean | undefined;
   nativeImportResource?: boolean | undefined;
   provisioning?: boolean | undefined;
   requiresBrowserInstall?: boolean | undefined;
@@ -1848,6 +1850,7 @@ export interface CreateIntegrationStoreDirectResponseStoreProduct {
   tags?: CreateIntegrationStoreDirectResponseStoreProductTagsList | undefined;
   repl?: CreateIntegrationStoreDirectResponseStoreProductRepl | undefined;
   guides?: CreateIntegrationStoreDirectResponseStoreProductGuidesList | undefined;
+  aliases?: CreateIntegrationStoreDirectResponseStoreProductAliasesList | undefined;
   integration: CreateIntegrationStoreDirectResponseStoreProductIntegration;
   integrationConfigurationId: string;
   logDrainStatus?: CreateIntegrationStoreDirectResponseStoreProductLogDrainStatus | undefined;
@@ -4603,6 +4606,7 @@ function __c7(j: number): any {
           mcp: S.optional(S.Boolean),
           mcpConfiguration: S.optional(S.Boolean),
           mcpReadonly: S.optional(S.Boolean),
+          multipleConnectedAccounts: S.optional(S.Boolean),
           nativeImportResource: S.optional(S.Boolean),
           provisioning: S.optional(S.Boolean),
           requiresBrowserInstall: S.optional(S.Boolean),
@@ -4647,6 +4651,7 @@ function __c7(j: number): any {
           tags: S.optional(__S(227, __c7, 3)),
           repl: S.optional(__S(289, __c9, 1)),
           guides: S.optional(__S(250, __c7, 26)),
+          aliases: S.optional(__S(288, __c9, 0)),
           integration: __S(252, __c7, 28),
           integrationConfigurationId: S.String,
           logDrainStatus: S.optional(S.String),

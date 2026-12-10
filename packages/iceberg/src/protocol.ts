@@ -60,6 +60,7 @@ export const baseUrlFor = (creds: Checked<Config>, uri: string): string => {
   const root = `${creds.uri.replace(/\/+$/, "")}/v1`;
   const prefix = creds.prefix?.replace(/^\/+|\/+$/g, "");
   if (UNPREFIXED_ROUTES.has(uri) || !prefix) return root;
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `check` (./credentials.ts) refused such a prefix when the layer was built
   return `${root}/${prefix.replace(UNSAFE_PATH_CHARACTER, encodeURIComponent)}`;
 };
 

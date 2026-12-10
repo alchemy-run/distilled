@@ -372,7 +372,7 @@ export interface PaymentNextActionAwaitConfirmation {
   type: PaymentNextActionAwaitConfirmationType;
 }
 export interface PaymentNextActionCollectCardPresentData {
-  /** The client secret the reader collects and confirms this payment with. Treat it as a secret. */
+  /** The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque. */
   client_secret: string | Redacted.Redacted<string>;
 }
 /** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
@@ -2470,6 +2470,7 @@ export type PaymentFeeOrigin =
   | "revshare_percentage_fee"
   | "application_fee"
   | "high_risk_merchant_fee"
+  | "dispute_insurance_fee"
   | "economic_intelligence_percentage_fee"
   | "payment_return_fee";
 /** The family the fee belongs to: `whop_fee`, `processing_fee`, `affiliate_program_fee`, or `other_fee`. */

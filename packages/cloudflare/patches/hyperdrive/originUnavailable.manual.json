@@ -1,5 +1,5 @@
 {
-  "description": "Type the transient origin connection errors observed while creating Hyperdrive: a newly provisioned Prisma database, and a newly created Workers VPC Service that has not propagated yet (destination_not_found).",
+  "description": "Type the transient origin connection errors observed while creating Hyperdrive: a newly provisioned Prisma database, and a newly created Workers VPC Service that has not propagated yet (destination_not_found), and a public origin that doesn't answer in time, which Cloudflare reports either as \"Failed to connect to the provided database: Server connection attempt failed: Timed Out\" or as \"Network connection to the provided database timed out.\" (both measured, status 400, creating a config for port 1 of a Neon host).",
   "patches": [
     {
       "op": "add",
@@ -33,6 +33,12 @@
               "status": 400,
               "message": {
                 "includes": "Failed to connect to the provided database"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "includes": "Network connection to the provided database timed out"
               }
             }
           ]

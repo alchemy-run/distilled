@@ -81,6 +81,12 @@
       "worker": "./src/services/*.ts",
       "distilled-lazy": "./lib/services.lazy/*.js",
       "default": "./lib/services/*.js"
+    },
+    "./Webhooks": {
+      "types": "./lib/webhooks.d.ts",
+      "bun": "./src/webhooks.ts",
+      "worker": "./src/webhooks.ts",
+      "default": "./lib/webhooks.js"
     }
   },
   "scripts": {
@@ -102,7 +108,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-04",
-    "specUpdatedAt": "2026-12-03"
+    "generatedAt": "2026-12-05",
+    "specUpdatedAt": "2026-12-05"
   }
 }

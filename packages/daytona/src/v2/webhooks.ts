@@ -1,3 +1,7 @@
+import * as Category from "@distilled.cloud/core/category";
+import { reveal } from "@distilled.cloud/core/redacted";
+import * as Lite from "@distilled.cloud/core/schema-lite-typed";
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Daytona v2 webhooks -- hand-written.
  *
@@ -12,9 +16,8 @@
  * `whsec_...` signing secret, and a space-separated `v1,<base64>` signature
  * list. The spec asks receivers to refuse a timestamp more than five minutes
  * from now, to deduplicate on `svix-id`, and to order one resource's events
- * by `occurred_at` (deliveries are not ordered). The HMAC runs on core's
- * `Crypto` service (`node:crypto` where the runtime has it, WebCrypto
- * elsewhere), so it runs on Node, Bun and workerd alike.
+ * by `occurred_at` (deliveries are not ordered). The check itself is core's
+ * `StandardWebhooks.verify`, which runs on Node, Bun and workerd alike.
  *
  * `WebhookEventType` is an open enum: Daytona may add event types and
  * receivers must accept the ones they don't recognize. {@link constructEvent}
@@ -34,14 +37,9 @@
  * }
  * ```
  */
-import { fromBase64 } from "@distilled.cloud/core/base64";
-import * as Category from "@distilled.cloud/core/category";
-import * as CoreCrypto from "@distilled.cloud/core/crypto";
-import * as Lite from "@distilled.cloud/core/schema-lite-typed";
-import * as Clock from "effect/Clock";
+import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 //#region Errors
@@ -561,8 +559,7 @@ export const decodeWebhookEvent: (
 /** The spec's window: refuse a delivery whose timestamp is more than five minutes from now. */
 export const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
 
-export type WebhookPayload = string | Uint8Array | ArrayBuffer;
-export type WebhookSecret = string | Redacted.Redacted<string>;
+export type { WebhookPayload, WebhookSecret } from "@distilled.cloud/core/webhooks";
 
 /** The three Svix headers, already read off the request. */
 export interface WebhookHeaders {
@@ -593,7 +590,6 @@ export interface VerifySignatureOptions {
 
 export interface ConstructEventOptions extends VerifySignatureOptions {}
 
-const textEncoder = /*@__PURE__*/ new TextEncoder();
 const textDecoder = /*@__PURE__*/ new TextDecoder("utf-8", { fatal: true });
 
 const signatureError = (message: string, cause?: unknown) =>
@@ -601,13 +597,6 @@ const signatureError = (message: string, cause?: unknown) =>
 
 const payloadParseError = (message: string, cause?: unknown) =>
   new DaytonaWebhookPayloadParseError({ message, cause });
-
-const payloadToBytes = (payload: WebhookPayload): Uint8Array =>
-  typeof payload === "string"
-    ? textEncoder.encode(payload)
-    : payload instanceof ArrayBuffer
-      ? new Uint8Array(payload)
-      : payload;
 
 const isWebhookHeaders = (source: WebhookHeaderSource): source is WebhookHeaders =>
   "id" in source && "timestamp" in source && "signature" in source;
@@ -628,60 +617,6 @@ const readHeaders = (source: WebhookHeaderSource): WebhookHeaders => {
   };
 };
 
-/** Canonical padded base64. */
-const BASE64 = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
-
-/** The bytes of a canonical base64 string, or `undefined` when it is not one. */
-const base64ToBytes = (base64: string): Uint8Array | undefined =>
-  BASE64.test(base64) ? fromBase64(base64) : undefined;
-
-const secretKeyBytes = (secret: WebhookSecret): Uint8Array | undefined => {
-  const value = Redacted.isRedacted(secret) ? Redacted.value(secret) : secret;
-  const key = base64ToBytes(value.startsWith("whsec_") ? value.slice("whsec_".length) : value);
-  return key === undefined || key.byteLength === 0 ? undefined : key;
-};
-
-const hmacSha256 = (
-  key: Uint8Array,
-  content: Uint8Array,
-): Effect.Effect<Uint8Array, DaytonaWebhookSignatureError> =>
-  Effect.flatMap(CoreCrypto.Crypto, (c) =>
-    c.importHmacKey(key).pipe(
-      Effect.flatMap((hmacKey) => c.hmacSha256(hmacKey, content)),
-      Effect.mapError((cause) =>
-        signatureError("Unable to compute the Daytona webhook signature", cause),
-      ),
-    ),
-  );
-
-const signedContent = (id: string, timestamp: string, payload: WebhookPayload): Uint8Array => {
-  const prefix = textEncoder.encode(`${id}.${timestamp}.`);
-  const body = payloadToBytes(payload);
-  const content = new Uint8Array(prefix.byteLength + body.byteLength);
-  content.set(prefix, 0);
-  content.set(body, prefix.byteLength);
-  return content;
-};
-
-const constantTimeEqual = (expected: Uint8Array, candidate: Uint8Array): boolean => {
-  // JavaScript cannot guarantee CPU-level constant time, but length mismatches
-  // are folded into the accumulator so a matching prefix can never succeed.
-  let difference = expected.byteLength ^ candidate.byteLength;
-  const byteLength = Math.max(expected.byteLength, candidate.byteLength);
-  for (let index = 0; index < byteLength; index += 1) {
-    difference |= (expected[index] ?? 0) ^ (candidate[index] ?? 0);
-  }
-  return difference === 0;
-};
-
-/** The decodable `v1,<base64>` entries of the space-separated signature header. */
-const v1Signatures = (header: string): ReadonlyArray<Uint8Array> =>
-  header
-    .split(" ")
-    .map((entry) => entry.trim())
-    .filter((entry) => entry.startsWith("v1,"))
-    .flatMap((entry) => base64ToBytes(entry.slice("v1,".length)) ?? []);
-
 /** Fails with {@link DaytonaWebhookSignatureError} unless the delivery is signed with `secret`. */
 export const verifySignature = ({
   payload,
@@ -690,46 +625,16 @@ export const verifySignature = ({
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
 }: VerifySignatureOptions): Effect.Effect<void, DaytonaWebhookSignatureError> =>
   Effect.gen(function* () {
-    const { id, timestamp, signature } = readHeaders(headers);
-    if (!id || !timestamp || !signature) {
-      return yield* signatureError(
-        "svix-id, svix-timestamp and svix-signature headers are required",
-      );
-    }
-
-    const timestampSeconds = Number(timestamp);
-    if (!Number.isSafeInteger(timestampSeconds) || String(timestampSeconds) !== timestamp) {
-      return yield* signatureError("svix-timestamp header is invalid");
-    }
-    if (!Number.isFinite(toleranceSeconds) || toleranceSeconds < 0) {
-      return yield* signatureError("Daytona webhook tolerance must be a non-negative number");
-    }
-    if (toleranceSeconds > 0) {
-      const nowSeconds = Math.floor((yield* Clock.currentTimeMillis) / 1000);
-      if (Math.abs(nowSeconds - timestampSeconds) > toleranceSeconds) {
-        return yield* signatureError(
-          `Daytona webhook timestamp is outside the tolerance window of ${toleranceSeconds} seconds`,
-        );
-      }
-    }
-
-    const key = secretKeyBytes(secret);
+    const key = StandardWebhooks.secretKey(reveal(secret));
     if (key === undefined) {
       return yield* signatureError("Daytona webhook secret is not a whsec_ base64 secret");
     }
-    const candidates = v1Signatures(signature);
-    if (candidates.length === 0) {
-      return yield* signatureError("svix-signature header has no v1 signature");
-    }
-
-    const expected = yield* hmacSha256(key, signedContent(id, timestamp, payload));
-    let matched = false;
-    for (const candidate of candidates) matched = constantTimeEqual(expected, candidate) || matched;
-    if (!matched) {
-      return yield* signatureError(
-        "No v1 signature matches the expected Daytona webhook signature",
-      );
-    }
+    yield* StandardWebhooks.verify({
+      payload,
+      headers: readHeaders(headers),
+      keys: [key],
+      toleranceSeconds,
+    }).pipe(Effect.mapError((error) => signatureError(error.message, error.cause)));
   });
 
 /**
@@ -749,7 +654,7 @@ export const constructEvent = (
   Effect.gen(function* () {
     yield* verifySignature(options);
     const parsed: unknown = yield* Effect.try({
-      try: () => JSON.parse(textDecoder.decode(payloadToBytes(options.payload))),
+      try: () => JSON.parse(textDecoder.decode(StandardWebhooks.payloadBytes(options.payload))),
       catch: (cause) =>
         payloadParseError("Unable to parse the Daytona webhook payload as JSON", cause),
     });

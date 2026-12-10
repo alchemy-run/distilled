@@ -1,6 +1,7 @@
 import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from "node:crypto";
 import { dirname, join } from "node:path";
 import { toBase64Url } from "@distilled.cloud/core/base64";
+import { reveal } from "@distilled.cloud/core/redacted";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -124,18 +125,18 @@ const saveToken = (loginSession: string, token: LoginToken) => {
         .chmod(path, 0o600)
         .pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.void)),
     ),
+    // The cache file and the refresh response are not checked member by
+    // member: a token can hold a value JSON cannot write (one nested too deep).
     Effect.andThen(
-      nodeFileSystem.writeFileString(path, JSON.stringify(token, null, 2), { mode: 0o600 }),
+      Effect.try({ try: () => JSON.stringify(token, null, 2), catch: (cause) => cause }),
     ),
+    Effect.flatMap((text) => nodeFileSystem.writeFileString(path, text, { mode: 0o600 })),
     Effect.ignore({
       log: "Warn",
       message: `Could not save the refreshed AWS login token to ${path}`,
     }),
   );
 };
-
-const unredact = (value: string | Redacted.Redacted<string>): string =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
 
 const toCredentials = (token: LoginAccessToken): AwsCredentialIdentity => ({
   accessKeyId: token.accessKeyId,
@@ -150,23 +151,6 @@ const expiresAt = (token: LoginToken): number => new Date(token.accessToken.expi
 // ---------------------------------------------------------------------------
 // DPoP
 // ---------------------------------------------------------------------------
-
-/** ES256 signatures are DER from `node:crypto` but raw `r || s` in a JWT. */
-const derToRaw = (der: Buffer): Buffer => {
-  if (der[0] !== 0x30 || der[2] !== 0x02) {
-    throw new Error("Invalid DER signature");
-  }
-  const rLength = der[3];
-  let r = der.subarray(4, 4 + rLength);
-  if (der[4 + rLength] !== 0x02) {
-    throw new Error("Invalid DER signature");
-  }
-  const sLength = der[5 + rLength];
-  let s = der.subarray(6 + rLength, 6 + rLength + sLength);
-  r = r[0] === 0x00 ? r.subarray(1) : r;
-  s = s[0] === 0x00 ? s.subarray(1) : s;
-  return Buffer.concat([Buffer.alloc(32 - r.length), r, Buffer.alloc(32 - s.length), s]);
-};
 
 type DpopProof = (method: string, endpoint: string) => string;
 
@@ -210,18 +194,31 @@ const dpopProof = (dpopKey: string): Effect.Effect<DpopProof, CredentialSourceEr
           }),
         );
         const message = `${header}.${payload}`;
-        const signature = derToRaw(sign("sha256", Buffer.from(message), privateKey));
+        // ES256 signatures are DER from `node:crypto` but raw `r || s` in a JWT.
+        const der = sign("sha256", Buffer.from(message), privateKey);
+        if (der[0] !== 0x30 || der[2] !== 0x02) {
+          throw new Error("Invalid DER signature");
+        }
+        const rLength = der[3];
+        let r = der.subarray(4, 4 + rLength);
+        if (der[4 + rLength] !== 0x02) {
+          throw new Error("Invalid DER signature");
+        }
+        const sLength = der[5 + rLength];
+        let s = der.subarray(6 + rLength, 6 + rLength + sLength);
+        r = r[0] === 0x00 ? r.subarray(1) : r;
+        s = s[0] === 0x00 ? s.subarray(1) : s;
+        const signature = Buffer.concat([
+          Buffer.alloc(32 - r.length),
+          r,
+          Buffer.alloc(32 - s.length),
+          s,
+        ]);
         return `${message}.${toBase64Url(signature)}`;
       };
     },
     catch: (cause) => invalidToken("Failed to generate a DPoP proof from the login token.", cause),
   });
-
-/** The proof covers the method and the URL without its query string. */
-const endpoint = (url: string): string => {
-  const parsed = new URL(url);
-  return `${parsed.origin}${parsed.pathname}`;
-};
 
 const withDpop =
   (proof: DpopProof) =>
@@ -234,12 +231,15 @@ const withDpop =
           // Signing the proof can fail (a bad DER signature, a URL that does
           // not parse); the request then fails to encode.
           Effect.try({
-            try: () =>
-              HttpClientRequest.setHeader(
+            try: () => {
+              // The proof covers the method and the URL without its query string.
+              const url = new URL(request.url);
+              return HttpClientRequest.setHeader(
                 request,
                 "DPoP",
-                proof(request.method, endpoint(request.url)),
-              ),
+                proof(request.method, `${url.origin}${url.pathname}`),
+              );
+            },
             catch: (cause) =>
               new HttpClientError.HttpClientError({
                 reason: new HttpClientError.EncodeError({
@@ -314,9 +314,8 @@ const refresh = (
         const accessToken = output.accessToken as Partial<typeof output.accessToken> | undefined;
         const expiry = new Date(Date.now() + (output.expiresIn || 900) * 1000);
         // The secret members arrive as Redacted.
-        const secretAccessKey =
-          accessToken?.secretAccessKey && unredact(accessToken.secretAccessKey);
-        const sessionToken = accessToken?.sessionToken && unredact(accessToken.sessionToken);
+        const secretAccessKey = accessToken?.secretAccessKey && reveal(accessToken.secretAccessKey);
+        const sessionToken = accessToken?.sessionToken && reveal(accessToken.sessionToken);
         if (
           typeof accessToken?.accessKeyId !== "string" ||
           typeof secretAccessKey !== "string" ||
@@ -336,7 +335,7 @@ const refresh = (
             sessionToken,
             expiresAt: expiry.toISOString(),
           },
-          refreshToken: unredact(output.refreshToken),
+          refreshToken: reveal(output.refreshToken),
         };
         return Effect.succeed(updated);
       }),
@@ -353,7 +352,12 @@ const refresh = (
             expiresAt(token) > Date.now()
             ? Effect.succeed(undefined)
             : Effect.fail(
-                invalidToken(`Failed to refresh the login token: ${String(cause)}.`, cause),
+                cause._tag === "AWS::CredentialSourceError"
+                  ? cause
+                  : invalidToken(
+                      `Failed to refresh the login token: ${cause._tag}${cause.message ? `: ${cause.message}` : ""}.`,
+                      cause,
+                    ),
               ),
       ),
     );

@@ -1,3 +1,6 @@
+import * as Category from "@distilled.cloud/core/category";
+import type { ConfigError } from "@distilled.cloud/core/errors";
+import { invalidLabel } from "@distilled.cloud/core/protocol-http";
 /**
  * Daytona sandbox events -- hand-written.
  *
@@ -34,9 +37,7 @@
  * );
  * ```
  */
-import * as Category from "@distilled.cloud/core/category";
-import type { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidLabel } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as Lite from "@distilled.cloud/core/schema-lite-typed";
 import type * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -44,7 +45,6 @@ import * as Exit from "effect/Exit";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
-import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Socket from "effect/socket/Socket";
@@ -495,6 +495,7 @@ const socketFailure = (error: Socket.SocketError): SandboxEventsError => {
 };
 
 const frameBytes = (frame: ClientFrame): number =>
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- a frame holds its type and the caller's ids: strings and a boolean by their types (`SubscribeId`), which always serialize
   textEncoder.encode(JSON.stringify(frame)).byteLength;
 
 /**
@@ -538,7 +539,7 @@ const batches = <A>(
 
 /** The events URL: `apiBaseUrl` (any base path kept) + `/events/{region}`, as `ws(s)://`. */
 export const sandboxEventsUrl = (apiBaseUrl: string, region: string): string =>
-  `${toWebSocketUrl(apiBaseUrl.replace(/\/+$/, ""))}/events/${encodeURIComponent(region)}`;
+  `${toWebSocketUrl(apiBaseUrl.replace(/\/+$/, ""))}/events/${encodeURIComponent(region.toWellFormed())}`;
 
 /** ASCII C0/DEL control characters (0x00-0x1f, 0x7f). */
 const hasControl = (value: string): boolean => {
@@ -573,7 +574,7 @@ export const connectSandboxEvents = (
       invalidLabel("region", region) !== undefined
     ) {
       return yield* new SandboxEventsError({
-        message: `A sandbox events region tag must be one path segment, got ${JSON.stringify(region)}`,
+        message: `A sandbox events region tag must be one path segment, got ${JSON.stringify(String(region))}`,
         code: "INVALID_REGION",
       });
     }
@@ -582,9 +583,7 @@ export const connectSandboxEvents = (
     const ticket = yield* mintSandboxEventTicket({ region }).pipe(
       Effect.provideService(Credentials, Effect.succeed(creds)),
     );
-    const ticketValue = Redacted.isRedacted(ticket.ticket)
-      ? Redacted.value(ticket.ticket)
-      : ticket.ticket;
+    const ticketValue = reveal(ticket.ticket);
     // Acquire the socket in a child scope so that when the reader terminates
     // (e.g. on BUFFER_OVERFLOW or a protocol error) the WebSocket closes at
     // once instead of staying open until the caller's outer scope ends.

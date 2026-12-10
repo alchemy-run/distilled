@@ -321,6 +321,8 @@ export type CreateSandboxesByNameForkV2RequestMountsValueMode = "snapshot" | "re
 export interface CreateSandboxesByNameForkV2RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesByNameForkV2RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -927,6 +929,8 @@ export type CreateSandboxesByNameForkV3RequestMountsValueMode = "snapshot" | "re
 export interface CreateSandboxesByNameForkV3RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesByNameForkV3RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -1355,6 +1359,8 @@ export type CreateSandboxesV2RequestMountsValueMode = "snapshot" | "read-write";
 export interface CreateSandboxesV2RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesV2RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -1687,6 +1693,8 @@ export type CreateSandboxesV3RequestMountsValueMode = "snapshot" | "read-write";
 export interface CreateSandboxesV3RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesV3RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -2017,6 +2025,8 @@ export type CreateSandboxesV4RequestMountsValueMode = "snapshot" | "read-write";
 export interface CreateSandboxesV4RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesV4RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -2719,6 +2729,8 @@ export type UpdateSandboxRequestMountsValueMode = "snapshot" | "read-write";
 export interface UpdateSandboxRequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: UpdateSandboxRequestMountsValueMode | (string & {}) | undefined;
 }
@@ -4456,6 +4468,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           drive: S.String,
+          snapshot: S.optional(S.String),
           mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSandboxesByNameForkV2RequestMountsValue" });

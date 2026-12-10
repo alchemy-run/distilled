@@ -541,7 +541,14 @@ export type PullRequestReviewCommentCopilotCodeReviewSeverity = "low" | "medium"
 export type PullRequestReviewCommentCopilotCodeReviewSourcesItemKind =
   | "SKILL"
   | "MCP"
-  | "CUSTOM_INSTRUCTIONS";
+  | "CUSTOM_INSTRUCTIONS"
+  | "CUSTOM_AGENT";
+/** Where the custom agent comes from, if known. */
+export type PullRequestReviewCommentCopilotCodeReviewSourcesItemScope =
+  | "REPOSITORY"
+  | "ORGANIZATION"
+  | "ENTERPRISE"
+  | "PLUGIN";
 export interface PullRequestReviewCommentCopilotCodeReviewSourcesItem {
   /** The kind of contributing source. */
   kind: PullRequestReviewCommentCopilotCodeReviewSourcesItemKind;
@@ -549,6 +556,12 @@ export interface PullRequestReviewCommentCopilotCodeReviewSourcesItem {
   name: string;
   /** The validated repository-relative source path, if available. Commit OIDs are not exposed. */
   path?: string | undefined;
+  /** The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers. */
+  contributor_id?: string | undefined;
+  /** Where the custom agent comes from, if known. */
+  scope?: PullRequestReviewCommentCopilotCodeReviewSourcesItemScope | undefined;
+  /** The display name of the plugin that supplied the custom agent, if known. */
+  plugin_name?: string | undefined;
 }
 /** Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events. */
 export type PullRequestReviewCommentCopilotCodeReviewSourcesList =
@@ -1051,7 +1064,17 @@ export interface ListCommentsForReviewRequest {
 /** The Copilot code review severity of this comment, or null if unavailable. */
 export type ReviewCommentCopilotCodeReviewSeverity = "low" | "medium" | "high";
 /** The kind of contributing source. */
-export type ReviewCommentCopilotCodeReviewSourcesItemKind = "SKILL" | "MCP" | "CUSTOM_INSTRUCTIONS";
+export type ReviewCommentCopilotCodeReviewSourcesItemKind =
+  | "SKILL"
+  | "MCP"
+  | "CUSTOM_INSTRUCTIONS"
+  | "CUSTOM_AGENT";
+/** Where the custom agent comes from, if known. */
+export type ReviewCommentCopilotCodeReviewSourcesItemScope =
+  | "REPOSITORY"
+  | "ORGANIZATION"
+  | "ENTERPRISE"
+  | "PLUGIN";
 export interface ReviewCommentCopilotCodeReviewSourcesItem {
   /** The kind of contributing source. */
   kind: ReviewCommentCopilotCodeReviewSourcesItemKind;
@@ -1059,6 +1082,12 @@ export interface ReviewCommentCopilotCodeReviewSourcesItem {
   name: string;
   /** The validated repository-relative source path, if available. Commit OIDs are not exposed. */
   path?: string | undefined;
+  /** The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers. */
+  contributor_id?: string | undefined;
+  /** Where the custom agent comes from, if known. */
+  scope?: ReviewCommentCopilotCodeReviewSourcesItemScope | undefined;
+  /** The display name of the plugin that supplied the custom agent, if known. */
+  plugin_name?: string | undefined;
 }
 /** Sources reported as contributing to this comment; may be incomplete. */
 export type ReviewCommentCopilotCodeReviewSourcesList =
@@ -3591,6 +3620,9 @@ function __c46(j: number): any {
           kind: S.String,
           name: S.String,
           path: S.optional(S.String),
+          contributor_id: S.optional(S.String),
+          scope: S.optional(S.String),
+          plugin_name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PullRequestReviewCommentCopilotCodeReviewSourcesItem" });
     case 1:

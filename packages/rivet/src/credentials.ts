@@ -31,23 +31,6 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("RivetCredentials") {}
 
-/**
- * Split an endpoint URL into its base URL and the token in its userinfo
- * password, if any (`https://<namespace>:<token>@host`).
- */
-const parseEndpoint = (
-  raw: string,
-): { readonly endpoint: string; readonly token: Option.Option<Redacted.Redacted<string>> } => {
-  const url = new URL(raw);
-  const token =
-    url.password === ""
-      ? Option.none()
-      : Option.some(Redacted.make(decodeURIComponent(url.password)));
-  url.username = "";
-  url.password = "";
-  return { endpoint: url.toString().replace(/\/+$/, ""), token };
-};
-
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   token: /*@__PURE__*/ EffectConfig.Redacted("RIVET_TOKEN").pipe(EffectConfig.option),
   endpoint: /*@__PURE__*/ EffectConfig.String("RIVET_ENDPOINT").pipe(
@@ -61,7 +44,18 @@ const fromEnvironment: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ envCon
   ),
   /*@__PURE__*/ Effect.flatMap(({ token, endpoint }) =>
     Effect.try({
-      try: () => parseEndpoint(endpoint),
+      // The base URL, and the token in its userinfo password, if any
+      // (`https://<namespace>:<token>@host`).
+      try: () => {
+        const url = new URL(endpoint);
+        const fromUrl: Option.Option<Redacted.Redacted<string>> =
+          url.password === ""
+            ? Option.none()
+            : Option.some(Redacted.make(decodeURIComponent(url.password)));
+        url.username = "";
+        url.password = "";
+        return { endpoint: url.toString().replace(/\/+$/, ""), token: fromUrl };
+      },
       catch: () => new ConfigError({ message: "RIVET_ENDPOINT must be a valid URL" }),
     }).pipe(
       Effect.flatMap((parsed) => {

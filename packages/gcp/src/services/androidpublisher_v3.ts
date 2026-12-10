@@ -91,35 +91,35 @@ export interface ProductPurchasesAcknowledgeRequest {
   developerPayload?: string | undefined;
 }
 export interface AcknowledgePurchasesProductsRequest extends ProductPurchasesAcknowledgeRequest {
+  /** The token provided to the user's device when the inapp product was purchased. */
+  token: string;
   /** The inapp product SKU (for example, 'com.some.thing.inapp1'). */
   productId: string;
   /** The package name of the application the inapp product was sold in (for example, 'com.some.thing'). */
   packageName: string;
-  /** The token provided to the user's device when the inapp product was purchased. */
-  token: string;
 }
 export interface AcknowledgePurchasesProductsResponse {}
 /** User account identifier in your app. */
 export interface ExternalAccountIds {
-  /** Optional. Specifies an optional obfuscated string that is uniquely associated with the purchaser's user account in your app. If you pass this value, Google Play can use it to detect irregular activity. Do not use this field to store any Personally Identifiable Information (PII) such as emails in cleartext. Attempting to store PII in this field will result in purchases being blocked. Google Play recommends that you use either encryption or a one-way hash to generate an obfuscated identifier to send to Google Play. This identifier is limited to 64 characters. This field can only be set for resubscription purchases. See https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedaccountid to set this field for purchases made using the standard in-app billing flow. */
-  obfuscatedAccountId?: string | undefined;
   /** Optional. Specifies an optional obfuscated string that is uniquely associated with the purchaser's user profile in your app. If you pass this value, Google Play can use it to detect irregular activity. Do not use this field to store any Personally Identifiable Information (PII) such as emails in cleartext. Attempting to store PII in this field will result in purchases being blocked. Google Play recommends that you use either encryption or a one-way hash to generate an obfuscated identifier to send to Google Play. This identifier is limited to 64 characters. This field can only be set for resubscription purchases. See https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedprofileid to set this field for purchases made using the standard in-app billing flow. */
   obfuscatedProfileId?: string | undefined;
+  /** Optional. Specifies an optional obfuscated string that is uniquely associated with the purchaser's user account in your app. If you pass this value, Google Play can use it to detect irregular activity. Do not use this field to store any Personally Identifiable Information (PII) such as emails in cleartext. Attempting to store PII in this field will result in purchases being blocked. Google Play recommends that you use either encryption or a one-way hash to generate an obfuscated identifier to send to Google Play. This identifier is limited to 64 characters. This field can only be set for resubscription purchases. See https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedaccountid to set this field for purchases made using the standard in-app billing flow. */
+  obfuscatedAccountId?: string | undefined;
 }
 /** Request for the purchases.subscriptions.acknowledge API. */
 export interface SubscriptionPurchasesAcknowledgeRequest {
-  /** Optional. User account identifier in your app. */
-  externalAccountIds?: ExternalAccountIds | undefined;
   /** Payload to attach to the purchase. */
   developerPayload?: string | undefined;
+  /** Optional. User account identifier in your app. */
+  externalAccountIds?: ExternalAccountIds | undefined;
 }
 export interface AcknowledgePurchasesSubscriptionsRequest extends SubscriptionPurchasesAcknowledgeRequest {
-  /** Note: Since May 21, 2025, subscription_id is not required, and not recommended for subscription with add-ons. The purchased subscription ID (for example, 'monthly001'). */
-  subscriptionId: string;
-  /** The token provided to the user's device when the subscription was purchased. */
-  token: string;
   /** The package name of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
+  /** The token provided to the user's device when the subscription was purchased. */
+  token: string;
+  /** Note: Since May 21, 2025, subscription_id is not required, and not recommended for subscription with add-ons. The purchased subscription ID (for example, 'monthly001'). */
+  subscriptionId: string;
 }
 export interface AcknowledgePurchasesSubscriptionsResponse {}
 export type ActivateOneTimeProductOfferRequestLatencyToleranceEnum =
@@ -128,85 +128,32 @@ export type ActivateOneTimeProductOfferRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for ActivateOneTimeProductOffer. */
 export interface ActivateOneTimeProductOfferRequest {
-  /** Required. The parent one-time product (ID) of the offer to activate. */
-  productId?: string | undefined;
   /** Required. The offer ID of the offer to activate. */
   offerId?: string | undefined;
+  /** Required. The parent app (package name) of the offer to activate. */
+  packageName?: string | undefined;
+  /** Required. The parent purchase option (ID) of the offer to activate. */
+  purchaseOptionId?: string | undefined;
   /** Optional. The latency tolerance for the propagation of this update. Defaults to latency-sensitive. */
   latencyTolerance?:
     | ActivateOneTimeProductOfferRequestLatencyToleranceEnum
     | (string & {})
     | undefined;
-  /** Required. The parent purchase option (ID) of the offer to activate. */
-  purchaseOptionId?: string | undefined;
-  /** Required. The parent app (package name) of the offer to activate. */
-  packageName?: string | undefined;
+  /** Required. The parent one-time product (ID) of the offer to activate. */
+  productId?: string | undefined;
 }
 export interface ActivateMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends Omit<
   ActivateOneTimeProductOfferRequest,
-  "productId" | "offerId" | "purchaseOptionId" | "packageName"
+  "offerId" | "packageName" | "purchaseOptionId" | "productId"
 > {
-  /** Required. The parent purchase option (ID) of the offer to activate. */
-  purchaseOptionId: string;
   /** Required. The parent app (package name) of the offer to activate. */
   packageName: string;
+  /** Required. The parent purchase option (ID) of the offer to activate. */
+  purchaseOptionId: string;
   /** Required. The offer ID of the offer to activate. */
   offerId: string;
   /** Required. The parent one-time product (ID) of the offer to activate. */
   productId: string;
-}
-export type OneTimeProductOfferStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "DRAFT"
-  | "ACTIVE"
-  | "CANCELLED"
-  | "INACTIVE";
-/** Configuration specific to discounted offers. */
-export interface OneTimeProductDiscountedOffer {
-  /** Optional. The number of times this offer can be redeemed. If unset or set to 0, allows for unlimited offer redemptions. Otherwise must be a number between 1 and 50 inclusive. */
-  redemptionLimit?: string | undefined;
-  /** Time when the offer will start being available. */
-  startTime?: string | undefined;
-  /** Time when the offer will stop being available. */
-  endTime?: string | undefined;
-}
-/** Represents an amount of money with its currency type. */
-export interface Money {
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
-  nanos?: number | undefined;
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
-}
-/** Options for one-time product offers without a regional price override. */
-export interface OneTimeProductOfferNoPriceOverrideOptions {}
-export type OneTimeProductOfferRegionalPricingAndAvailabilityConfigAvailabilityEnum =
-  | "AVAILABILITY_UNSPECIFIED"
-  | "AVAILABLE"
-  | "NO_LONGER_AVAILABLE";
-/** Regional pricing and availability configuration for a one-time product offer. */
-export interface OneTimeProductOfferRegionalPricingAndAvailabilityConfig {
-  /** The percentage discount subtracted from the purchase option price, specified as a fraction strictly larger than `0` and strictly smaller than `1`. For example, a value of `0.8` represents an 80% discount, meaning that if the purchase option price is $100, the offer price will be $20. The resulting price will be rounded to the nearest billable unit (e.g. cents for USD). The relative discount is considered invalid if the discounted price ends up being smaller than the minimum price allowed in this region. */
-  relativeDiscount?: number | undefined;
-  /** The absolute value of the discount that is subtracted from the purchase option price. It should be between 0 and the purchase option price. */
-  absoluteDiscount?: Money | undefined;
-  /** The price defined in the purchase option for this region will be used. */
-  noOverride?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** Required. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g., "US". */
-  regionCode?: string | undefined;
-  /** Required. The availability for this region. */
-  availability?:
-    | OneTimeProductOfferRegionalPricingAndAvailabilityConfigAvailabilityEnum
-    | (string & {})
-    | undefined;
-}
-export type OneTimeProductOfferRegionalPricingAndAvailabilityConfigList =
-  Array<OneTimeProductOfferRegionalPricingAndAvailabilityConfig>;
-/** Configuration specific to game reward offers. */
-export interface OneTimeProductGameRewardOffer {
-  /** Optional. The number of times this offer can be redeemed. If unset or set to 0, allows for unlimited offer redemptions. Otherwise must be a number between 1 and 50 inclusive. */
-  redemptionLimit?: string | undefined;
 }
 export type OneTimeProductPreOrderOfferPriceChangeBehaviorEnum =
   | "PRE_ORDER_PRICE_CHANGE_BEHAVIOR_UNSPECIFIED"
@@ -216,8 +163,6 @@ export type OneTimeProductPreOrderOfferPriceChangeBehaviorEnum =
 export interface OneTimeProductPreOrderOffer {
   /** Required. Time when the pre-order will start being available. */
   startTime?: string | undefined;
-  /** Required. Time when the pre-order will stop being available. */
-  endTime?: string | undefined;
   /** Required. Immutable. Specifies how price changes affect pre-existing pre-orders. */
   priceChangeBehavior?:
     | OneTimeProductPreOrderOfferPriceChangeBehaviorEnum
@@ -225,11 +170,8 @@ export interface OneTimeProductPreOrderOffer {
     | undefined;
   /** Required. Time on which the product associated with the pre-order will be released and the pre-order orders fulfilled. */
   releaseTime?: string | undefined;
-}
-/** The version of the available regions being used for the specified resource. */
-export interface RegionsVersion {
-  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
-  version?: string | undefined;
+  /** Required. Time when the pre-order will stop being available. */
+  endTime?: string | undefined;
 }
 /** Represents a custom tag specified for a product offer. */
 export interface OfferTag {
@@ -237,32 +179,90 @@ export interface OfferTag {
   tag?: string | undefined;
 }
 export type OfferTagList = Array<OfferTag>;
+export type OneTimeProductOfferStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "DRAFT"
+  | "ACTIVE"
+  | "CANCELLED"
+  | "INACTIVE";
+/** The version of the available regions being used for the specified resource. */
+export interface RegionsVersion {
+  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
+  version?: string | undefined;
+}
+/** Configuration specific to discounted offers. */
+export interface OneTimeProductDiscountedOffer {
+  /** Time when the offer will stop being available. */
+  endTime?: string | undefined;
+  /** Optional. The number of times this offer can be redeemed. If unset or set to 0, allows for unlimited offer redemptions. Otherwise must be a number between 1 and 50 inclusive. */
+  redemptionLimit?: string | undefined;
+  /** Time when the offer will start being available. */
+  startTime?: string | undefined;
+}
+/** Options for one-time product offers without a regional price override. */
+export interface OneTimeProductOfferNoPriceOverrideOptions {}
+export type OneTimeProductOfferRegionalPricingAndAvailabilityConfigAvailabilityEnum =
+  | "AVAILABILITY_UNSPECIFIED"
+  | "AVAILABLE"
+  | "NO_LONGER_AVAILABLE";
+/** Represents an amount of money with its currency type. */
+export interface Money {
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
+}
+/** Regional pricing and availability configuration for a one-time product offer. */
+export interface OneTimeProductOfferRegionalPricingAndAvailabilityConfig {
+  /** The price defined in the purchase option for this region will be used. */
+  noOverride?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The percentage discount subtracted from the purchase option price, specified as a fraction strictly larger than `0` and strictly smaller than `1`. For example, a value of `0.8` represents an 80% discount, meaning that if the purchase option price is $100, the offer price will be $20. The resulting price will be rounded to the nearest billable unit (e.g. cents for USD). The relative discount is considered invalid if the discounted price ends up being smaller than the minimum price allowed in this region. */
+  relativeDiscount?: number | undefined;
+  /** Required. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g., "US". */
+  regionCode?: string | undefined;
+  /** Required. The availability for this region. */
+  availability?:
+    | OneTimeProductOfferRegionalPricingAndAvailabilityConfigAvailabilityEnum
+    | (string & {})
+    | undefined;
+  /** The absolute value of the discount that is subtracted from the purchase option price. It should be between 0 and the purchase option price. */
+  absoluteDiscount?: Money | undefined;
+}
+export type OneTimeProductOfferRegionalPricingAndAvailabilityConfigList =
+  Array<OneTimeProductOfferRegionalPricingAndAvailabilityConfig>;
+/** Configuration specific to game reward offers. */
+export interface OneTimeProductGameRewardOffer {
+  /** Optional. The number of times this offer can be redeemed. If unset or set to 0, allows for unlimited offer redemptions. Otherwise must be a number between 1 and 50 inclusive. */
+  redemptionLimit?: string | undefined;
+}
 /** A single offer for a one-time product. */
 export interface OneTimeProductOffer {
-  /** Output only. The current state of this offer. This field cannot be changed by updating the resource. Use the dedicated endpoints instead. */
-  state?: OneTimeProductOfferStateEnum | (string & {}) | undefined;
-  /** A discounted offer. */
-  discountedOffer?: OneTimeProductDiscountedOffer | undefined;
-  /** Required. Immutable. The ID of the purchase option to which this offer is an extension. */
-  purchaseOptionId?: string | undefined;
-  /** Set of regional pricing and availability information for this offer. Must not have duplicate entries with the same region_code. */
-  regionalPricingAndAvailabilityConfigs?:
-    | OneTimeProductOfferRegionalPricingAndAvailabilityConfigList
-    | undefined;
-  /** A game reward offer. */
-  gameRewardOffer?: OneTimeProductGameRewardOffer | undefined;
-  /** Required. Immutable. The ID of this product offer. Must be unique within the purchase option. It must start with a number or lower-case letter, and can only contain lower-case letters (a-z), numbers (0-9), and hyphens (-). The maximum length is 63 characters. */
-  offerId?: string | undefined;
-  /** Required. Immutable. The package name of the app the parent product belongs to. */
-  packageName?: string | undefined;
   /** A pre-order offer. */
   preOrderOffer?: OneTimeProductPreOrderOffer | undefined;
   /** Required. Immutable. The ID of the parent product this offer belongs to. */
   productId?: string | undefined;
-  /** Output only. The version of the regions configuration that was used to generate the one-time product offer. */
-  regionsVersion?: RegionsVersion | undefined;
   /** Optional. List of up to 20 custom tags specified for this offer, and returned to the app through the billing library. */
   offerTags?: OfferTagList | undefined;
+  /** Output only. The current state of this offer. This field cannot be changed by updating the resource. Use the dedicated endpoints instead. */
+  state?: OneTimeProductOfferStateEnum | (string & {}) | undefined;
+  /** Required. Immutable. The ID of this product offer. Must be unique within the purchase option. It must start with a number or lower-case letter, and can only contain lower-case letters (a-z), numbers (0-9), and hyphens (-). The maximum length is 63 characters. */
+  offerId?: string | undefined;
+  /** Output only. The version of the regions configuration that was used to generate the one-time product offer. */
+  regionsVersion?: RegionsVersion | undefined;
+  /** Required. Immutable. The ID of the purchase option to which this offer is an extension. */
+  purchaseOptionId?: string | undefined;
+  /** A discounted offer. */
+  discountedOffer?: OneTimeProductDiscountedOffer | undefined;
+  /** Set of regional pricing and availability information for this offer. Must not have duplicate entries with the same region_code. */
+  regionalPricingAndAvailabilityConfigs?:
+    | OneTimeProductOfferRegionalPricingAndAvailabilityConfigList
+    | undefined;
+  /** Required. Immutable. The package name of the app the parent product belongs to. */
+  packageName?: string | undefined;
+  /** A game reward offer. */
+  gameRewardOffer?: OneTimeProductGameRewardOffer | undefined;
 }
 export type ActivateBasePlanRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_UNSPECIFIED"
@@ -270,153 +270,26 @@ export type ActivateBasePlanRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for ActivateBasePlan. */
 export interface ActivateBasePlanRequest {
-  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
-  latencyTolerance?: ActivateBasePlanRequestLatencyToleranceEnum | (string & {}) | undefined;
-  /** Required. The parent app (package name) of the base plan to activate. */
-  packageName?: string | undefined;
   /** Required. The parent subscription (ID) of the base plan to activate. */
   productId?: string | undefined;
   /** Required. The unique base plan ID of the base plan to activate. */
   basePlanId?: string | undefined;
+  /** Required. The parent app (package name) of the base plan to activate. */
+  packageName?: string | undefined;
+  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
+  latencyTolerance?: ActivateBasePlanRequestLatencyToleranceEnum | (string & {}) | undefined;
 }
 export interface ActivateMonetizationSubscriptionsBasePlansRequest extends Omit<
   ActivateBasePlanRequest,
-  "packageName" | "productId" | "basePlanId"
+  "productId" | "basePlanId" | "packageName"
 > {
   /** Required. The parent subscription (ID) of the base plan to activate. */
   productId: string;
-  /** Required. The unique base plan ID of the base plan to activate. */
-  basePlanId: string;
   /** Required. The parent app (package name) of the base plan to activate. */
   packageName: string;
+  /** Required. The unique base plan ID of the base plan to activate. */
+  basePlanId: string;
 }
-export type InstallmentsBasePlanTypeRenewalTypeEnum =
-  | "RENEWAL_TYPE_UNSPECIFIED"
-  | "RENEWAL_TYPE_RENEWS_WITHOUT_COMMITMENT"
-  | "RENEWAL_TYPE_RENEWS_WITH_COMMITMENT";
-export type InstallmentsBasePlanTypeProrationModeEnum =
-  | "SUBSCRIPTION_PRORATION_MODE_UNSPECIFIED"
-  | "SUBSCRIPTION_PRORATION_MODE_CHARGE_ON_NEXT_BILLING_DATE"
-  | "SUBSCRIPTION_PRORATION_MODE_CHARGE_FULL_PRICE_IMMEDIATELY";
-export type InstallmentsBasePlanTypeResubscribeStateEnum =
-  | "RESUBSCRIBE_STATE_UNSPECIFIED"
-  | "RESUBSCRIBE_STATE_ACTIVE"
-  | "RESUBSCRIBE_STATE_INACTIVE";
-/** Represents an installments base plan where a user commits to a specified number of payments. */
-export interface InstallmentsBasePlanType {
-  /** Required. Immutable. The number of payments the user is committed to. It is immutable after the base plan is created. */
-  committedPaymentsCount?: number | undefined;
-  /** Grace period of the subscription, specified in ISO 8601 format. Acceptable values must be in days and between P0D and the lesser of 30D and base plan billing period. If not specified, a default value will be used based on the billing period. The sum of gracePeriodDuration and accountHoldDuration must be between P30D and P60D days, inclusive. */
-  gracePeriodDuration?: string | undefined;
-  /** Required. Immutable. Subscription period, specified in ISO 8601 format. For a list of acceptable billing periods, refer to the help center. The duration is immutable after the base plan is created. */
-  billingPeriodDuration?: string | undefined;
-  /** Optional. Custom account hold period of the subscription, specified in ISO 8601 format. Acceptable values must be in days and between P0D and P60D. An empty field represents a recommended account hold, calculated as 60 days minus grace period. The sum of gracePeriodDuration and accountHoldDuration must be between P30D and P60D days, inclusive. */
-  accountHoldDuration?: string | undefined;
-  /** Required. Immutable. Installments base plan renewal type. Determines the behavior at the end of the initial commitment. The renewal type is immutable after the base plan is created. */
-  renewalType?: InstallmentsBasePlanTypeRenewalTypeEnum | (string & {}) | undefined;
-  /** The proration mode for the base plan determines what happens when a user switches to this plan from another base plan. If unspecified, defaults to CHARGE_ON_NEXT_BILLING_DATE. */
-  prorationMode?: InstallmentsBasePlanTypeProrationModeEnum | (string & {}) | undefined;
-  /** Whether users should be able to resubscribe to this base plan in Google Play surfaces. Defaults to RESUBSCRIBE_STATE_ACTIVE if not specified. */
-  resubscribeState?: InstallmentsBasePlanTypeResubscribeStateEnum | (string & {}) | undefined;
-}
-/** Configuration for a transition target base plan. */
-export interface TransitionTargetConfig {
-  /** Required. The ID of the parent subscription this transition target base plan belongs to. */
-  productId?: string | undefined;
-  /** Required. The ID of the transition target base plan. */
-  basePlanId?: string | undefined;
-}
-/** Pricing information for any new locations Play may launch in. */
-export interface OtherRegionsBasePlanConfig {
-  /** Whether the base plan is available for new subscribers in any new locations Play may launch in. If not specified, this will default to false. */
-  newSubscriberAvailability?: boolean | undefined;
-  /** Required. Price in USD to use for any new locations Play may launch in. */
-  usdPrice?: Money | undefined;
-  /** Required. Price in EUR to use for any new locations Play may launch in. */
-  eurPrice?: Money | undefined;
-}
-export type PrepaidBasePlanTypeTimeExtensionEnum =
-  | "TIME_EXTENSION_UNSPECIFIED"
-  | "TIME_EXTENSION_ACTIVE"
-  | "TIME_EXTENSION_INACTIVE";
-/** Represents a base plan that does not automatically renew at the end of the base plan, and must be manually renewed by the user. */
-export interface PrepaidBasePlanType {
-  /** Whether users should be able to extend this prepaid base plan in Google Play surfaces. Defaults to TIME_EXTENSION_ACTIVE if not specified. */
-  timeExtension?: PrepaidBasePlanTypeTimeExtensionEnum | (string & {}) | undefined;
-  /** Required. Immutable. Subscription period, specified in ISO 8601 format. For a list of acceptable billing periods, refer to the help center. The duration is immutable after the base plan is created. */
-  billingPeriodDuration?: string | undefined;
-}
-/** Configuration for a base plan specific to a region. */
-export interface RegionalBasePlanConfig {
-  /** The price of the base plan in the specified region. Must be set if the base plan is available to new subscribers. Must be set in the currency that is linked to the specified region. */
-  price?: Money | undefined;
-  /** Whether the base plan in the specified region is available for new subscribers. Existing subscribers will not have their subscription canceled if this value is set to false. If not specified, this will default to false. */
-  newSubscriberAvailability?: boolean | undefined;
-  /** Required. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g. "US". */
-  regionCode?: string | undefined;
-}
-export type RegionalBasePlanConfigList = Array<RegionalBasePlanConfig>;
-export type AutoRenewingBasePlanTypeProrationModeEnum =
-  | "SUBSCRIPTION_PRORATION_MODE_UNSPECIFIED"
-  | "SUBSCRIPTION_PRORATION_MODE_CHARGE_ON_NEXT_BILLING_DATE"
-  | "SUBSCRIPTION_PRORATION_MODE_CHARGE_FULL_PRICE_IMMEDIATELY";
-export type AutoRenewingBasePlanTypeResubscribeStateEnum =
-  | "RESUBSCRIBE_STATE_UNSPECIFIED"
-  | "RESUBSCRIBE_STATE_ACTIVE"
-  | "RESUBSCRIBE_STATE_INACTIVE";
-/** Represents a base plan that automatically renews at the end of its subscription period. */
-export interface AutoRenewingBasePlanType {
-  /** Grace period of the subscription, specified in ISO 8601 format. Acceptable values must be in days and between P0D and the lesser of 30D and base plan billing period. If not specified, a default value will be used based on the billing period. The sum of gracePeriodDuration and accountHoldDuration must be between P30D and P60D days, inclusive. */
-  gracePeriodDuration?: string | undefined;
-  /** The proration mode for the base plan determines what happens when a user switches to this plan from another base plan. If unspecified, defaults to CHARGE_ON_NEXT_BILLING_DATE. */
-  prorationMode?: AutoRenewingBasePlanTypeProrationModeEnum | (string & {}) | undefined;
-  /** Whether the renewing base plan is backward compatible. The backward compatible base plan is returned by the Google Play Billing Library deprecated method querySkuDetailsAsync(). Only one renewing base plan can be marked as legacy compatible for a given subscription. */
-  legacyCompatible?: boolean | undefined;
-  /** Optional. Custom account hold period of the subscription, specified in ISO 8601 format. Acceptable values must be in days and between P0D and P60D. An empty field represents a recommended account hold, calculated as 60 days minus grace period. The sum of gracePeriodDuration and accountHoldDuration must be between P30D and P60D days, inclusive. */
-  accountHoldDuration?: string | undefined;
-  /** Subscription offer id which is legacy compatible. The backward compatible subscription offer is returned by the Google Play Billing Library deprecated method querySkuDetailsAsync(). Only one subscription offer can be marked as legacy compatible for a given renewing base plan. To have no Subscription offer as legacy compatible set this field as empty string. */
-  legacyCompatibleSubscriptionOfferId?: string | undefined;
-  /** Required. Immutable. Subscription period, specified in ISO 8601 format. For a list of acceptable billing periods, refer to the help center. The duration is immutable after the base plan is created. */
-  billingPeriodDuration?: string | undefined;
-  /** Whether users should be able to resubscribe to this base plan in Google Play surfaces. Defaults to RESUBSCRIBE_STATE_ACTIVE if not specified. */
-  resubscribeState?: AutoRenewingBasePlanTypeResubscribeStateEnum | (string & {}) | undefined;
-}
-export type BasePlanStateEnum = "STATE_UNSPECIFIED" | "DRAFT" | "ACTIVE" | "INACTIVE";
-/** A single base plan for a subscription. */
-export interface BasePlan {
-  /** Set for installments base plans where a user is committed to a specified number of payments. */
-  installmentsBasePlanType?: InstallmentsBasePlanType | undefined;
-  /** List of up to 20 custom tags specified for this base plan, and returned to the app through the billing library. Subscription offers for this base plan will also receive these offer tags in the billing library. */
-  offerTags?: OfferTagList | undefined;
-  /** Transition target base plan information when this base plan has a transition plan. */
-  transitionTargetConfig?: TransitionTargetConfig | undefined;
-  /** Pricing information for any new locations Play may launch in the future. If omitted, the BasePlan will not be automatically available any new locations Play may launch in the future. */
-  otherRegionsConfig?: OtherRegionsBasePlanConfig | undefined;
-  /** Set when the base plan does not automatically renew at the end of the billing period. */
-  prepaidBasePlanType?: PrepaidBasePlanType | undefined;
-  /** Region-specific information for this base plan. */
-  regionalConfigs?: RegionalBasePlanConfigList | undefined;
-  /** Set when the base plan automatically renews at a regular interval. */
-  autoRenewingBasePlanType?: AutoRenewingBasePlanType | undefined;
-  /** Required. Immutable. The unique identifier of this base plan. Must be unique within the subscription, and conform with RFC-1034. That is, this ID can only contain lower-case letters (a-z), numbers (0-9), and hyphens (-), and be at most 63 characters. */
-  basePlanId?: string | undefined;
-  /** Output only. The state of the base plan, i.e. whether it's active. Draft and inactive base plans can be activated or deleted. Active base plans can be made inactive. Inactive base plans can be canceled. This field cannot be changed by updating the resource. Use the dedicated endpoints instead. */
-  state?: BasePlanStateEnum | (string & {}) | undefined;
-}
-export type BasePlanList = Array<BasePlan>;
-export type StringList = Array<string>;
-/** The consumer-visible metadata of a subscription. */
-export interface SubscriptionListing {
-  /** The description of this subscription in the language of this listing. Maximum length - 200 characters. Plain text. */
-  description?: string | undefined;
-  /** A list of benefits shown to the user on platforms such as the Play Store and in restoration flows in the language of this listing. Plain text. Ordered list of at most four benefits. */
-  benefits?: StringList | undefined;
-  /** Required. The language of this listing, as defined by BCP-47, e.g. "en-US". */
-  languageCode?: string | undefined;
-  /** Required. The title of this subscription in the language of this listing. Plain text. */
-  title?: string | undefined;
-}
-export type SubscriptionListingList = Array<SubscriptionListing>;
 export type RegionalProductAgeRatingInfoProductAgeRatingTierEnum =
   | "PRODUCT_AGE_RATING_TIER_UNKNOWN"
   | "PRODUCT_AGE_RATING_TIER_EVERYONE"
@@ -425,19 +298,15 @@ export type RegionalProductAgeRatingInfoProductAgeRatingTierEnum =
   | "PRODUCT_AGE_RATING_TIER_EIGHTEEN_AND_ABOVE";
 /** Details about the age rating for a specific geographic region. */
 export interface RegionalProductAgeRatingInfo {
+  /** Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g. "US". */
+  regionCode?: string | undefined;
   /** The age rating tier of a product for the given region. */
   productAgeRatingTier?:
     | RegionalProductAgeRatingInfoProductAgeRatingTierEnum
     | (string & {})
     | undefined;
-  /** Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g. "US". */
-  regionCode?: string | undefined;
 }
 export type RegionalProductAgeRatingInfoList = Array<RegionalProductAgeRatingInfo>;
-export type SubscriptionTaxAndComplianceSettingsEeaWithdrawalRightTypeEnum =
-  | "WITHDRAWAL_RIGHT_TYPE_UNSPECIFIED"
-  | "WITHDRAWAL_RIGHT_DIGITAL_CONTENT"
-  | "WITHDRAWAL_RIGHT_SERVICE";
 export type RegionalTaxRateInfoStreamingTaxTypeEnum =
   | "STREAMING_TAX_TYPE_UNSPECIFIED"
   | "STREAMING_TAX_TYPE_TELCO_VIDEO_RENTAL"
@@ -455,30 +324,161 @@ export type RegionalTaxRateInfoTaxTierEnum =
   | "TAX_TIER_LIVE_OR_BROADCAST_1";
 /** Specified details about taxation in a given geographical region. */
 export interface RegionalTaxRateInfo {
-  /** To collect communications or amusement taxes in the United States, choose the appropriate tax category. [Learn more](https://support.google.com/googleplay/android-developer/answer/10463498#streaming_tax). */
-  streamingTaxType?: RegionalTaxRateInfoStreamingTaxTypeEnum | (string & {}) | undefined;
   /** You must tell us if your app contains streaming products to correctly charge US state and local sales tax. Field only supported in the United States. */
   eligibleForStreamingServiceTaxRate?: boolean | undefined;
+  /** To collect communications or amusement taxes in the United States, choose the appropriate tax category. [Learn more](https://support.google.com/googleplay/android-developer/answer/10463498#streaming_tax). */
+  streamingTaxType?: RegionalTaxRateInfoStreamingTaxTypeEnum | (string & {}) | undefined;
   /** Tax tier to specify reduced tax rate. Developers who sell digital news, magazines, newspapers, books, or audiobooks in various regions may be eligible for reduced tax rates. [Learn more](https://support.google.com/googleplay/android-developer/answer/10463498). */
   taxTier?: RegionalTaxRateInfoTaxTierEnum | (string & {}) | undefined;
 }
 export type RegionalTaxRateInfoMap = { [key: string]: RegionalTaxRateInfo | undefined };
+export type SubscriptionTaxAndComplianceSettingsEeaWithdrawalRightTypeEnum =
+  | "WITHDRAWAL_RIGHT_TYPE_UNSPECIFIED"
+  | "WITHDRAWAL_RIGHT_DIGITAL_CONTENT"
+  | "WITHDRAWAL_RIGHT_SERVICE";
 /** Details about taxation, Google Play policy, and legal compliance for subscription products. */
 export interface SubscriptionTaxAndComplianceSettings {
-  /** Whether this subscription is declared as a product representing a tokenized digital asset. */
-  isTokenizedDigitalAsset?: boolean | undefined;
   /** Regional age rating information. Currently this field is only supported for region code `US`. */
   regionalProductAgeRatingInfos?: RegionalProductAgeRatingInfoList | undefined;
+  /** A mapping from region code to tax rate details. The keys are region codes as defined by Unicode's "CLDR". */
+  taxRateInfoByRegionCode?: RegionalTaxRateInfoMap | undefined;
+  /** Whether this subscription is declared as a product representing a tokenized digital asset. */
+  isTokenizedDigitalAsset?: boolean | undefined;
   /** Digital content or service classification for products distributed to users in the European Economic Area (EEA). The withdrawal regime under EEA consumer laws depends on this classification. Refer to the [Help Center article](https://support.google.com/googleplay/android-developer/answer/10463498) for more information. */
   eeaWithdrawalRightType?:
     | SubscriptionTaxAndComplianceSettingsEeaWithdrawalRightTypeEnum
     | (string & {})
     | undefined;
-  /** A mapping from region code to tax rate details. The keys are region codes as defined by Unicode's "CLDR". */
-  taxRateInfoByRegionCode?: RegionalTaxRateInfoMap | undefined;
   /** Product tax category code to assign to the subscription. Product tax category determines the transaction tax rates applied to the subscription. Refer to the [Help Center article](https://support.google.com/googleplay/android-developer/answer/16408159) for more information. */
   productTaxCategoryCode?: string | undefined;
 }
+/** Configuration for a base plan specific to a region. */
+export interface RegionalBasePlanConfig {
+  /** The price of the base plan in the specified region. Must be set if the base plan is available to new subscribers. Must be set in the currency that is linked to the specified region. */
+  price?: Money | undefined;
+  /** Whether the base plan in the specified region is available for new subscribers. Existing subscribers will not have their subscription canceled if this value is set to false. If not specified, this will default to false. */
+  newSubscriberAvailability?: boolean | undefined;
+  /** Required. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g. "US". */
+  regionCode?: string | undefined;
+}
+export type RegionalBasePlanConfigList = Array<RegionalBasePlanConfig>;
+export type PrepaidBasePlanTypeTimeExtensionEnum =
+  | "TIME_EXTENSION_UNSPECIFIED"
+  | "TIME_EXTENSION_ACTIVE"
+  | "TIME_EXTENSION_INACTIVE";
+/** Represents a base plan that does not automatically renew at the end of the base plan, and must be manually renewed by the user. */
+export interface PrepaidBasePlanType {
+  /** Whether users should be able to extend this prepaid base plan in Google Play surfaces. Defaults to TIME_EXTENSION_ACTIVE if not specified. */
+  timeExtension?: PrepaidBasePlanTypeTimeExtensionEnum | (string & {}) | undefined;
+  /** Required. Immutable. Subscription period, specified in ISO 8601 format. For a list of acceptable billing periods, refer to the help center. The duration is immutable after the base plan is created. */
+  billingPeriodDuration?: string | undefined;
+}
+export type AutoRenewingBasePlanTypeProrationModeEnum =
+  | "SUBSCRIPTION_PRORATION_MODE_UNSPECIFIED"
+  | "SUBSCRIPTION_PRORATION_MODE_CHARGE_ON_NEXT_BILLING_DATE"
+  | "SUBSCRIPTION_PRORATION_MODE_CHARGE_FULL_PRICE_IMMEDIATELY";
+export type AutoRenewingBasePlanTypeResubscribeStateEnum =
+  | "RESUBSCRIBE_STATE_UNSPECIFIED"
+  | "RESUBSCRIBE_STATE_ACTIVE"
+  | "RESUBSCRIBE_STATE_INACTIVE";
+/** Represents a base plan that automatically renews at the end of its subscription period. */
+export interface AutoRenewingBasePlanType {
+  /** The proration mode for the base plan determines what happens when a user switches to this plan from another base plan. If unspecified, defaults to CHARGE_ON_NEXT_BILLING_DATE. */
+  prorationMode?: AutoRenewingBasePlanTypeProrationModeEnum | (string & {}) | undefined;
+  /** Optional. Custom account hold period of the subscription, specified in ISO 8601 format. Acceptable values must be in days and between P0D and P60D. An empty field represents a recommended account hold, calculated as 60 days minus grace period. The sum of gracePeriodDuration and accountHoldDuration must be between P30D and P60D days, inclusive. */
+  accountHoldDuration?: string | undefined;
+  /** Whether users should be able to resubscribe to this base plan in Google Play surfaces. Defaults to RESUBSCRIBE_STATE_ACTIVE if not specified. */
+  resubscribeState?: AutoRenewingBasePlanTypeResubscribeStateEnum | (string & {}) | undefined;
+  /** Subscription offer id which is legacy compatible. The backward compatible subscription offer is returned by the Google Play Billing Library deprecated method querySkuDetailsAsync(). Only one subscription offer can be marked as legacy compatible for a given renewing base plan. To have no Subscription offer as legacy compatible set this field as empty string. */
+  legacyCompatibleSubscriptionOfferId?: string | undefined;
+  /** Whether the renewing base plan is backward compatible. The backward compatible base plan is returned by the Google Play Billing Library deprecated method querySkuDetailsAsync(). Only one renewing base plan can be marked as legacy compatible for a given subscription. */
+  legacyCompatible?: boolean | undefined;
+  /** Required. Immutable. Subscription period, specified in ISO 8601 format. For a list of acceptable billing periods, refer to the help center. The duration is immutable after the base plan is created. */
+  billingPeriodDuration?: string | undefined;
+  /** Grace period of the subscription, specified in ISO 8601 format. Acceptable values must be in days and between P0D and the lesser of 30D and base plan billing period. If not specified, a default value will be used based on the billing period. The sum of gracePeriodDuration and accountHoldDuration must be between P30D and P60D days, inclusive. */
+  gracePeriodDuration?: string | undefined;
+}
+export type BasePlanStateEnum = "STATE_UNSPECIFIED" | "DRAFT" | "ACTIVE" | "INACTIVE";
+/** Pricing information for any new locations Play may launch in. */
+export interface OtherRegionsBasePlanConfig {
+  /** Required. Price in EUR to use for any new locations Play may launch in. */
+  eurPrice?: Money | undefined;
+  /** Whether the base plan is available for new subscribers in any new locations Play may launch in. If not specified, this will default to false. */
+  newSubscriberAvailability?: boolean | undefined;
+  /** Required. Price in USD to use for any new locations Play may launch in. */
+  usdPrice?: Money | undefined;
+}
+export type InstallmentsBasePlanTypeResubscribeStateEnum =
+  | "RESUBSCRIBE_STATE_UNSPECIFIED"
+  | "RESUBSCRIBE_STATE_ACTIVE"
+  | "RESUBSCRIBE_STATE_INACTIVE";
+export type InstallmentsBasePlanTypeRenewalTypeEnum =
+  | "RENEWAL_TYPE_UNSPECIFIED"
+  | "RENEWAL_TYPE_RENEWS_WITHOUT_COMMITMENT"
+  | "RENEWAL_TYPE_RENEWS_WITH_COMMITMENT";
+export type InstallmentsBasePlanTypeProrationModeEnum =
+  | "SUBSCRIPTION_PRORATION_MODE_UNSPECIFIED"
+  | "SUBSCRIPTION_PRORATION_MODE_CHARGE_ON_NEXT_BILLING_DATE"
+  | "SUBSCRIPTION_PRORATION_MODE_CHARGE_FULL_PRICE_IMMEDIATELY";
+/** Represents an installments base plan where a user commits to a specified number of payments. */
+export interface InstallmentsBasePlanType {
+  /** Whether users should be able to resubscribe to this base plan in Google Play surfaces. Defaults to RESUBSCRIBE_STATE_ACTIVE if not specified. */
+  resubscribeState?: InstallmentsBasePlanTypeResubscribeStateEnum | (string & {}) | undefined;
+  /** Grace period of the subscription, specified in ISO 8601 format. Acceptable values must be in days and between P0D and the lesser of 30D and base plan billing period. If not specified, a default value will be used based on the billing period. The sum of gracePeriodDuration and accountHoldDuration must be between P30D and P60D days, inclusive. */
+  gracePeriodDuration?: string | undefined;
+  /** Required. Immutable. Subscription period, specified in ISO 8601 format. For a list of acceptable billing periods, refer to the help center. The duration is immutable after the base plan is created. */
+  billingPeriodDuration?: string | undefined;
+  /** Required. Immutable. Installments base plan renewal type. Determines the behavior at the end of the initial commitment. The renewal type is immutable after the base plan is created. */
+  renewalType?: InstallmentsBasePlanTypeRenewalTypeEnum | (string & {}) | undefined;
+  /** The proration mode for the base plan determines what happens when a user switches to this plan from another base plan. If unspecified, defaults to CHARGE_ON_NEXT_BILLING_DATE. */
+  prorationMode?: InstallmentsBasePlanTypeProrationModeEnum | (string & {}) | undefined;
+  /** Optional. Custom account hold period of the subscription, specified in ISO 8601 format. Acceptable values must be in days and between P0D and P60D. An empty field represents a recommended account hold, calculated as 60 days minus grace period. The sum of gracePeriodDuration and accountHoldDuration must be between P30D and P60D days, inclusive. */
+  accountHoldDuration?: string | undefined;
+  /** Required. Immutable. The number of payments the user is committed to. It is immutable after the base plan is created. */
+  committedPaymentsCount?: number | undefined;
+}
+/** Configuration for a transition target base plan. */
+export interface TransitionTargetConfig {
+  /** Required. The ID of the parent subscription this transition target base plan belongs to. */
+  productId?: string | undefined;
+  /** Required. The ID of the transition target base plan. */
+  basePlanId?: string | undefined;
+}
+/** A single base plan for a subscription. */
+export interface BasePlan {
+  /** Required. Immutable. The unique identifier of this base plan. Must be unique within the subscription, and conform with RFC-1034. That is, this ID can only contain lower-case letters (a-z), numbers (0-9), and hyphens (-), and be at most 63 characters. */
+  basePlanId?: string | undefined;
+  /** Region-specific information for this base plan. */
+  regionalConfigs?: RegionalBasePlanConfigList | undefined;
+  /** Set when the base plan does not automatically renew at the end of the billing period. */
+  prepaidBasePlanType?: PrepaidBasePlanType | undefined;
+  /** Set when the base plan automatically renews at a regular interval. */
+  autoRenewingBasePlanType?: AutoRenewingBasePlanType | undefined;
+  /** Output only. The state of the base plan, i.e. whether it's active. Draft and inactive base plans can be activated or deleted. Active base plans can be made inactive. Inactive base plans can be canceled. This field cannot be changed by updating the resource. Use the dedicated endpoints instead. */
+  state?: BasePlanStateEnum | (string & {}) | undefined;
+  /** Pricing information for any new locations Play may launch in the future. If omitted, the BasePlan will not be automatically available any new locations Play may launch in the future. */
+  otherRegionsConfig?: OtherRegionsBasePlanConfig | undefined;
+  /** List of up to 20 custom tags specified for this base plan, and returned to the app through the billing library. Subscription offers for this base plan will also receive these offer tags in the billing library. */
+  offerTags?: OfferTagList | undefined;
+  /** Set for installments base plans where a user is committed to a specified number of payments. */
+  installmentsBasePlanType?: InstallmentsBasePlanType | undefined;
+  /** Transition target base plan information when this base plan has a transition plan. */
+  transitionTargetConfig?: TransitionTargetConfig | undefined;
+}
+export type BasePlanList = Array<BasePlan>;
+export type StringList = Array<string>;
+/** The consumer-visible metadata of a subscription. */
+export interface SubscriptionListing {
+  /** The description of this subscription in the language of this listing. Maximum length - 200 characters. Plain text. */
+  description?: string | undefined;
+  /** A list of benefits shown to the user on platforms such as the Play Store and in restoration flows in the language of this listing. Plain text. Ordered list of at most four benefits. */
+  benefits?: StringList | undefined;
+  /** Required. The language of this listing, as defined by BCP-47, e.g. "en-US". */
+  languageCode?: string | undefined;
+  /** Required. The title of this subscription in the language of this listing. Plain text. */
+  title?: string | undefined;
+}
+export type SubscriptionListingList = Array<SubscriptionListing>;
 /** Countries where the purchase of this product is restricted to payment methods registered in the same country. If empty, no payment location restrictions are imposed. */
 export interface RestrictedPaymentCountries {
   /** Required. Region codes to impose payment restrictions on, as defined by ISO 3166-1 alpha-2, e.g. "US". */
@@ -486,18 +486,18 @@ export interface RestrictedPaymentCountries {
 }
 /** A single subscription for an app. */
 export interface Subscription {
-  /** The set of base plans for this subscription. Represents the prices and duration of the subscription if no other offers apply. */
-  basePlans?: BasePlanList | undefined;
   /** Immutable. Package name of the parent app. */
   packageName?: string | undefined;
-  /** Immutable. Unique product ID of the product. Unique within the parent app. Product IDs must be composed of lower-case letters (a-z), numbers (0-9), underscores (_) and dots (.). It must start with a lower-case letter or number, and be between 1 and 40 (inclusive) characters in length. */
-  productId?: string | undefined;
-  /** Output only. Deprecated: subscription archiving is not supported. */
-  archived?: boolean | undefined;
-  /** Required. List of localized listings for this subscription. Must contain at least an entry for the default language of the parent app. */
-  listings?: SubscriptionListingList | undefined;
   /** Details about taxes and legal compliance. */
   taxAndComplianceSettings?: SubscriptionTaxAndComplianceSettings | undefined;
+  /** The set of base plans for this subscription. Represents the prices and duration of the subscription if no other offers apply. */
+  basePlans?: BasePlanList | undefined;
+  /** Required. List of localized listings for this subscription. Must contain at least an entry for the default language of the parent app. */
+  listings?: SubscriptionListingList | undefined;
+  /** Output only. Deprecated: subscription archiving is not supported. */
+  archived?: boolean | undefined;
+  /** Immutable. Unique product ID of the product. Unique within the parent app. Product IDs must be composed of lower-case letters (a-z), numbers (0-9), underscores (_) and dots (.). It must start with a lower-case letter or number, and be between 1 and 40 (inclusive) characters in length. */
+  productId?: string | undefined;
   /** Optional. Countries where the purchase of this subscription is restricted to payment methods registered in the same country. If empty, no payment location restrictions are imposed. */
   restrictedPaymentCountries?: RestrictedPaymentCountries | undefined;
 }
@@ -507,38 +507,41 @@ export type ActivateSubscriptionOfferRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for ActivateSubscriptionOffer. */
 export interface ActivateSubscriptionOfferRequest {
-  /** Required. The parent app (package name) of the offer to activate. */
-  packageName?: string | undefined;
-  /** Required. The parent base plan (ID) of the offer to activate. */
-  basePlanId?: string | undefined;
-  /** Required. The unique offer ID of the offer to activate. */
-  offerId?: string | undefined;
-  /** Required. The parent subscription (ID) of the offer to activate. */
-  productId?: string | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?:
     | ActivateSubscriptionOfferRequestLatencyToleranceEnum
     | (string & {})
     | undefined;
+  /** Required. The parent subscription (ID) of the offer to activate. */
+  productId?: string | undefined;
+  /** Required. The parent base plan (ID) of the offer to activate. */
+  basePlanId?: string | undefined;
+  /** Required. The parent app (package name) of the offer to activate. */
+  packageName?: string | undefined;
+  /** Required. The unique offer ID of the offer to activate. */
+  offerId?: string | undefined;
 }
 export interface ActivateMonetizationSubscriptionsBasePlansOffersRequest extends Omit<
   ActivateSubscriptionOfferRequest,
-  "packageName" | "basePlanId" | "offerId" | "productId"
+  "productId" | "basePlanId" | "packageName" | "offerId"
 > {
+  /** Required. The parent base plan (ID) of the offer to activate. */
+  basePlanId: string;
   /** Required. The parent app (package name) of the offer to activate. */
   packageName: string;
   /** Required. The unique offer ID of the offer to activate. */
   offerId: string;
   /** Required. The parent subscription (ID) of the offer to activate. */
   productId: string;
-  /** Required. The parent base plan (ID) of the offer to activate. */
-  basePlanId: string;
 }
-/** Configuration for any new locations Play may launch in specified on a subscription offer. */
-export interface OtherRegionsSubscriptionOfferConfig {
-  /** Whether the subscription offer in any new locations Play may launch in the future. If not specified, this will default to false. */
-  otherRegionsNewSubscriberAvailability?: boolean | undefined;
+/** Configuration for a subscription offer in a single region. */
+export interface RegionalSubscriptionOfferConfig {
+  /** Required. Immutable. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g. "US". */
+  regionCode?: string | undefined;
+  /** Whether the subscription offer in the specified region is available for new subscribers. Existing subscribers will not have their subscription cancelled if this value is set to false. If not specified, this will default to false. */
+  newSubscriberAvailability?: boolean | undefined;
 }
+export type RegionalSubscriptionOfferConfigList = Array<RegionalSubscriptionOfferConfig>;
 /** Represents the targeting rule scope corresponding to any subscription in the parent app. */
 export type TargetingRuleScopeAnySubscriptionInApp = OneTimeProductOfferNoPriceOverrideOptions;
 /** Represents the targeting rule scope corresponding to the subscriptions in which this offer is defined. */
@@ -552,129 +555,126 @@ export interface TargetingRuleScope {
   /** The scope of the current targeting rule is the subscription in which this offer is defined. */
   thisSubscription?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
 }
-/** Represents a targeting rule of the form: User currently has {scope} [with billing period {billing_period}]. */
-export interface UpgradeTargetingRule {
-  /** Limit this offer to only once per user. If set to true, a user can never be eligible for this offer again if they ever subscribed to this offer. */
-  oncePerUser?: boolean | undefined;
-  /** Required. The scope of subscriptions this rule considers. Only allows "this subscription" and "specific subscription in app". */
-  scope?: TargetingRuleScope | undefined;
-  /** The specific billing period duration, specified in ISO 8601 format, that a user must be currently subscribed to to be eligible for this rule. If not specified, users subscribed to any billing period are matched. */
-  billingPeriodDuration?: string | undefined;
-}
 /** Represents a targeting rule of the form: User never had {scope} before. */
 export interface AcquisitionTargetingRule {
   /** Required. The scope of subscriptions this rule considers. Only allows "this subscription" and "any subscription in app". */
   scope?: TargetingRuleScope | undefined;
 }
+/** Represents a targeting rule of the form: User currently has {scope} [with billing period {billing_period}]. */
+export interface UpgradeTargetingRule {
+  /** Required. The scope of subscriptions this rule considers. Only allows "this subscription" and "specific subscription in app". */
+  scope?: TargetingRuleScope | undefined;
+  /** Limit this offer to only once per user. If set to true, a user can never be eligible for this offer again if they ever subscribed to this offer. */
+  oncePerUser?: boolean | undefined;
+  /** The specific billing period duration, specified in ISO 8601 format, that a user must be currently subscribed to to be eligible for this rule. If not specified, users subscribed to any billing period are matched. */
+  billingPeriodDuration?: string | undefined;
+}
 /** Represents a targeting rule for retaining existing users via Developer API. */
 export type RetentionPerUserTargetingRule = OneTimeProductOfferNoPriceOverrideOptions;
 /** Represents a targeting rule for retaining existing users. */
 export interface RetentionTargetingRule {
-  /** Optional. Whether this offer can be claimed multiple times by a user. If set to false, a user who has ever subscribed to this offer will never be eligible for it again. If set to true, a user may become eligible again after the duration specified in `min_offer_cooldown_duration` has passed since the end of the previous retention offer's discount period. Defaults to false if not specified. */
-  allowMultipleClaims?: boolean | undefined;
   /** Optional. The minimum duration that must pass after the previous retention offer's discount period ends before the user is eligible again. Specified in ISO 8601 format. Applicable only if allow_multiple_claims is true. */
   minOfferCooldownDuration?: string | undefined;
   /** Optional. The minimum duration a user must have been a paid subscriber to be eligible, specified in ISO 8601 format. If not specified, no minimum subscription time is considered for this rule. */
   minDuration?: string | undefined;
   /** Optional. The scope of subscriptions this rule considers. Only allows "this subscription". */
   scope?: TargetingRuleScope | undefined;
+  /** Optional. Whether this offer can be claimed multiple times by a user. If set to false, a user who has ever subscribed to this offer will never be eligible for it again. If set to true, a user may become eligible again after the duration specified in `min_offer_cooldown_duration` has passed since the end of the previous retention offer's discount period. Defaults to false if not specified. */
+  allowMultipleClaims?: boolean | undefined;
 }
 /** Defines the rule a user needs to satisfy to receive this offer. */
 export interface SubscriptionOfferTargeting {
-  /** Offer targeting rule for upgrading users' existing plans. */
-  upgradeRule?: UpgradeTargetingRule | undefined;
   /** Offer targeting rule for new user acquisition. */
   acquisitionRule?: AcquisitionTargetingRule | undefined;
+  /** Offer targeting rule for upgrading users' existing plans. */
+  upgradeRule?: UpgradeTargetingRule | undefined;
   /** Offer targeting rule for retaining existing users via Developer API. */
   retentionPerUserRule?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** Offer targeting rule for retaining existing users. */
   retentionRule?: RetentionTargetingRule | undefined;
-}
-/** Pricing information for any new locations Play may launch in. */
-export interface OtherRegionsSubscriptionOfferPhasePrices {
-  /** Required. Price in EUR to use for any new locations Play may launch in. */
-  eurPrice?: Money | undefined;
-  /** Required. Price in USD to use for any new locations Play may launch in. */
-  usdPrice?: Money | undefined;
-}
-/** Represents the free price override configuration for any new locations Play may launch for a single offer phase. */
-export type OtherRegionsSubscriptionOfferPhaseFreePriceOverride =
-  OneTimeProductOfferNoPriceOverrideOptions;
-/** Configuration for any new locations Play may launch in for a single offer phase. */
-export interface OtherRegionsSubscriptionOfferPhaseConfig {
-  /** The absolute price the user pays for this offer phase. The price must not be smaller than the minimum price allowed for any new locations Play may launch in. */
-  otherRegionsPrices?: OtherRegionsSubscriptionOfferPhasePrices | undefined;
-  /** Set to specify this offer is free to obtain. */
-  free?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** The percentage discount subtracted from the base plan price prorated over the phase duration, specified as a fraction strictly larger than `0` and strictly smaller than `1`. For example, a value of `0.8` represents an 80% discount, meaning that if the prorated base plan price is $100, the offer price will be $20. The resulting price will be rounded to the nearest billable unit (e.g. cents for USD). The relative discount is considered invalid if the discounted price ends up being smaller than the minimum price allowed in any new locations Play may launch in. */
-  relativeDiscount?: number | undefined;
-  /** The absolute amount of money subtracted from the base plan price prorated over the phase duration. For example, if the base plan price for this region is $12 for a period of 1 year, then a $1 absolute discount for a phase of a duration of 3 months would correspond to a price of $2. The resulting price may not be smaller than the minimum price allowed for any new locations Play may launch in. */
-  absoluteDiscounts?: OtherRegionsSubscriptionOfferPhasePrices | undefined;
 }
 /** Represents the free price override configuration for a single phase of a subscription offer */
 export type RegionalSubscriptionOfferPhaseFreePriceOverride =
   OneTimeProductOfferNoPriceOverrideOptions;
 /** Configuration for a single phase of a subscription offer in a single region. */
 export interface RegionalSubscriptionOfferPhaseConfig {
-  /** The absolute price the user pays for this offer phase. The price must not be smaller than the minimum price allowed for this region. */
-  price?: Money | undefined;
-  /** Set to specify this offer is free to obtain. */
-  free?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** The percentage discount subtracted from the base plan price prorated over the phase duration, specified as a fraction strictly larger than `0` and strictly smaller than `1`. For example, a value of `0.8` represents an 80% discount, meaning that if the prorated base plan price is $100, the offer price will be $20. The resulting price will be rounded to the nearest billable unit (e.g. cents for USD). The relative discount is considered invalid if the discounted price ends up being smaller than the minimum price allowed in this region. */
   relativeDiscount?: number | undefined;
-  /** Required. Immutable. The region to which this config applies. */
-  regionCode?: string | undefined;
+  /** Set to specify this offer is free to obtain. */
+  free?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** The absolute amount of money subtracted from the base plan price prorated over the phase duration. For example, if the base plan price for this region is $12 for a period of 1 year, then a $1 absolute discount for a phase of a duration of 3 months would correspond to a price of $2. The resulting price may not be smaller than the minimum price allowed for this region. */
   absoluteDiscount?: Money | undefined;
+  /** Required. Immutable. The region to which this config applies. */
+  regionCode?: string | undefined;
+  /** The absolute price the user pays for this offer phase. The price must not be smaller than the minimum price allowed for this region. */
+  price?: Money | undefined;
 }
 export type RegionalSubscriptionOfferPhaseConfigList = Array<RegionalSubscriptionOfferPhaseConfig>;
+/** Represents the free price override configuration for any new locations Play may launch for a single offer phase. */
+export type OtherRegionsSubscriptionOfferPhaseFreePriceOverride =
+  OneTimeProductOfferNoPriceOverrideOptions;
+/** Pricing information for any new locations Play may launch in. */
+export interface OtherRegionsSubscriptionOfferPhasePrices {
+  /** Required. Price in USD to use for any new locations Play may launch in. */
+  usdPrice?: Money | undefined;
+  /** Required. Price in EUR to use for any new locations Play may launch in. */
+  eurPrice?: Money | undefined;
+}
+/** Configuration for any new locations Play may launch in for a single offer phase. */
+export interface OtherRegionsSubscriptionOfferPhaseConfig {
+  /** Set to specify this offer is free to obtain. */
+  free?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The absolute price the user pays for this offer phase. The price must not be smaller than the minimum price allowed for any new locations Play may launch in. */
+  otherRegionsPrices?: OtherRegionsSubscriptionOfferPhasePrices | undefined;
+  /** The absolute amount of money subtracted from the base plan price prorated over the phase duration. For example, if the base plan price for this region is $12 for a period of 1 year, then a $1 absolute discount for a phase of a duration of 3 months would correspond to a price of $2. The resulting price may not be smaller than the minimum price allowed for any new locations Play may launch in. */
+  absoluteDiscounts?: OtherRegionsSubscriptionOfferPhasePrices | undefined;
+  /** The percentage discount subtracted from the base plan price prorated over the phase duration, specified as a fraction strictly larger than `0` and strictly smaller than `1`. For example, a value of `0.8` represents an 80% discount, meaning that if the prorated base plan price is $100, the offer price will be $20. The resulting price will be rounded to the nearest billable unit (e.g. cents for USD). The relative discount is considered invalid if the discounted price ends up being smaller than the minimum price allowed in any new locations Play may launch in. */
+  relativeDiscount?: number | undefined;
+}
 /** A single phase of a subscription offer. */
 export interface SubscriptionOfferPhase {
   /** Required. The duration of a single recurrence of this phase. Specified in ISO 8601 format. */
   duration?: string | undefined;
-  /** Pricing information for any new locations Play may launch in. */
-  otherRegionsConfig?: OtherRegionsSubscriptionOfferPhaseConfig | undefined;
   /** Required. The number of times this phase repeats. If this offer phase is not free, each recurrence charges the user the price of this offer phase. */
   recurrenceCount?: number | undefined;
   /** Required. The region-specific configuration of this offer phase. This list must contain exactly one entry for each region for which the subscription offer has a regional config. */
   regionalConfigs?: RegionalSubscriptionOfferPhaseConfigList | undefined;
+  /** Pricing information for any new locations Play may launch in. */
+  otherRegionsConfig?: OtherRegionsSubscriptionOfferPhaseConfig | undefined;
 }
 export type SubscriptionOfferPhaseList = Array<SubscriptionOfferPhase>;
-/** Configuration for a subscription offer in a single region. */
-export interface RegionalSubscriptionOfferConfig {
-  /** Required. Immutable. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g. "US". */
-  regionCode?: string | undefined;
-  /** Whether the subscription offer in the specified region is available for new subscribers. Existing subscribers will not have their subscription cancelled if this value is set to false. If not specified, this will default to false. */
-  newSubscriberAvailability?: boolean | undefined;
-}
-export type RegionalSubscriptionOfferConfigList = Array<RegionalSubscriptionOfferConfig>;
 export type SubscriptionOfferStateEnum = "STATE_UNSPECIFIED" | "DRAFT" | "ACTIVE" | "INACTIVE";
+/** Configuration for any new locations Play may launch in specified on a subscription offer. */
+export interface OtherRegionsSubscriptionOfferConfig {
+  /** Whether the subscription offer in any new locations Play may launch in the future. If not specified, this will default to false. */
+  otherRegionsNewSubscriberAvailability?: boolean | undefined;
+}
 /** A single, temporary offer */
 export interface SubscriptionOffer {
+  /** Optional. The timestamp when this subscription offer becomes available to eligible users. Optional. If unset, it becomes active depending on the state of the offer. */
+  startTime?: string | undefined;
+  /** Required. Immutable. The ID of the parent subscription this offer belongs to. */
+  productId?: string | undefined;
+  /** Required. The region-specific configuration of this offer. Must contain at least one entry. */
+  regionalConfigs?: RegionalSubscriptionOfferConfigList | undefined;
+  /** The requirements that users need to fulfil to be eligible for this offer. Represents the requirements that Play will evaluate to decide whether an offer should be returned. Developers may further filter these offers themselves. */
+  targeting?: SubscriptionOfferTargeting | undefined;
+  /** List of up to 20 custom tags specified for this offer, and returned to the app through the billing library. */
+  offerTags?: OfferTagList | undefined;
   /** Optional. The timestamp when this subscription offer ceases to be available regardless of the state of the offer. If unset, the offer has no end date. */
   endTime?: string | undefined;
+  /** Required. The phases of this subscription offer. Must contain at least one and at most two entries. Users will always receive all these phases in the specified order. */
+  phases?: SubscriptionOfferPhaseList | undefined;
+  /** Required. Immutable. The ID of the base plan to which this offer is an extension. */
+  basePlanId?: string | undefined;
+  /** Required. Immutable. The package name of the app the parent subscription belongs to. */
+  packageName?: string | undefined;
+  /** Output only. The current state of this offer. Can be changed using Activate and Deactivate actions. NB: the base plan state supersedes this state, so an active offer may not be available if the base plan is not active. */
+  state?: SubscriptionOfferStateEnum | (string & {}) | undefined;
   /** Required. Immutable. Unique ID of this subscription offer. Must be unique within the base plan. */
   offerId?: string | undefined;
   /** The configuration for any new locations Play may launch in the future. */
   otherRegionsConfig?: OtherRegionsSubscriptionOfferConfig | undefined;
-  /** The requirements that users need to fulfil to be eligible for this offer. Represents the requirements that Play will evaluate to decide whether an offer should be returned. Developers may further filter these offers themselves. */
-  targeting?: SubscriptionOfferTargeting | undefined;
-  /** Required. The phases of this subscription offer. Must contain at least one and at most two entries. Users will always receive all these phases in the specified order. */
-  phases?: SubscriptionOfferPhaseList | undefined;
-  /** Optional. The timestamp when this subscription offer becomes available to eligible users. Optional. If unset, it becomes active depending on the state of the offer. */
-  startTime?: string | undefined;
-  /** Required. The region-specific configuration of this offer. Must contain at least one entry. */
-  regionalConfigs?: RegionalSubscriptionOfferConfigList | undefined;
-  /** Output only. The current state of this offer. Can be changed using Activate and Deactivate actions. NB: the base plan state supersedes this state, so an active offer may not be available if the base plan is not active. */
-  state?: SubscriptionOfferStateEnum | (string & {}) | undefined;
-  /** Required. Immutable. The package name of the app the parent subscription belongs to. */
-  packageName?: string | undefined;
-  /** Required. Immutable. The ID of the base plan to which this offer is an extension. */
-  basePlanId?: string | undefined;
-  /** Required. Immutable. The ID of the parent subscription this offer belongs to. */
-  productId?: string | undefined;
-  /** List of up to 20 custom tags specified for this offer, and returned to the app through the billing library. */
-  offerTags?: OfferTagList | undefined;
 }
 /** Request to activate targeting for a specific offer. */
 export interface ActivateOfferTargetingRequest {
@@ -682,10 +682,10 @@ export interface ActivateOfferTargetingRequest {
   offerId?: string | undefined;
 }
 export interface ActivateoffertargetingPurchasesSubscriptionsv2Request extends ActivateOfferTargetingRequest {
-  /** Required. The package of the application for which this subscription was purchased. Required. */
-  packageName: string;
   /** Required. The purchase token provided to the user's device when the subscription was purchased. Required. */
   purchaseToken: string;
+  /** Required. The package of the application for which this subscription was purchased. Required. */
+  packageName: string;
 }
 /** Response for ActivateOfferTargeting. */
 export interface ActivateOfferTargetingResponse {}
@@ -699,36 +699,36 @@ export interface UsesPermission {
 export type UsesPermissionList = Array<UsesPermission>;
 /** Defines an APK available for this application that is hosted externally and not uploaded to Google Play. This function is only available to organizations using Managed Play whose application is configured to restrict distribution to the organizations. */
 export interface ExternallyHostedApk {
-  /** The sha1 checksum of this APK, represented as a base64 encoded byte array. */
-  fileSha1Base64?: string | undefined;
-  /** The permissions requested by this APK. */
-  usesPermissions?: UsesPermissionList | undefined;
-  /** The minimum SDK targeted by this APK. */
-  minimumSdk?: number | undefined;
-  /** The package name. */
-  packageName?: string | undefined;
-  /** The version name of this APK. */
-  versionName?: string | undefined;
-  /** A certificate (or array of certificates if a certificate-chain is used) used to sign this APK, represented as a base64 encoded byte array. */
-  certificateBase64s?: StringList | undefined;
-  /** The application label. */
-  applicationLabel?: string | undefined;
-  /** The sha256 checksum of this APK, represented as a base64 encoded byte array. */
-  fileSha256Base64?: string | undefined;
   /** The features required by this APK (optional). */
   usesFeatures?: StringList | undefined;
-  /** The URL at which the APK is hosted. This must be an https URL. */
-  externallyHostedUrl?: string | undefined;
-  /** The file size in bytes of this APK. */
-  fileSize?: string | undefined;
+  /** The version name of this APK. */
+  versionName?: string | undefined;
+  /** The sha256 checksum of this APK, represented as a base64 encoded byte array. */
+  fileSha256Base64?: string | undefined;
+  /** A certificate (or array of certificates if a certificate-chain is used) used to sign this APK, represented as a base64 encoded byte array. */
+  certificateBase64s?: StringList | undefined;
   /** The native code environments supported by this APK (optional). */
   nativeCodes?: StringList | undefined;
-  /** The maximum SDK supported by this APK (optional). */
-  maximumSdk?: number | undefined;
+  /** The minimum SDK targeted by this APK. */
+  minimumSdk?: number | undefined;
   /** The version code of this APK. */
   versionCode?: number | undefined;
+  /** The package name. */
+  packageName?: string | undefined;
+  /** The file size in bytes of this APK. */
+  fileSize?: string | undefined;
+  /** The permissions requested by this APK. */
+  usesPermissions?: UsesPermissionList | undefined;
+  /** The URL at which the APK is hosted. This must be an https URL. */
+  externallyHostedUrl?: string | undefined;
+  /** The sha1 checksum of this APK, represented as a base64 encoded byte array. */
+  fileSha1Base64?: string | undefined;
   /** The icon image from the APK, as a base64 encoded byte array. */
   iconBase64?: string | undefined;
+  /** The maximum SDK supported by this APK (optional). */
+  maximumSdk?: number | undefined;
+  /** The application label. */
+  applicationLabel?: string | undefined;
 }
 /** Request to create a new externally hosted APK. */
 export interface ApksAddExternallyHostedRequest {
@@ -751,24 +751,24 @@ export interface Regions {
   /** Regions targeted by the recovery action. Region codes are ISO 3166 Alpha-2 country codes. For example, US stands for United States of America. See https://www.iso.org/iso-3166-country-codes.html for the complete list of country codes. */
   regionCode?: StringList | undefined;
 }
-/** Android api level targeting data for app recovery action targeting. */
-export interface AndroidSdks {
-  /** Android api levels of devices targeted by recovery action. See https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels for different api levels in android. */
-  sdkLevels?: StringList | undefined;
-}
 /** Object representation to describe all set of users. */
 export interface AllUsers {
   /** Required. Set to true if all set of users are needed. */
   isAllUsersRequested?: boolean | undefined;
 }
+/** Android api level targeting data for app recovery action targeting. */
+export interface AndroidSdks {
+  /** Android api levels of devices targeted by recovery action. See https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels for different api levels in android. */
+  sdkLevels?: StringList | undefined;
+}
 /** Update type for targeting. Note it is always a subset Targeting. */
 export interface TargetingUpdate {
   /** Additional regions are targeted by the recovery action. */
   regions?: Regions | undefined;
-  /** Additional android sdk levels are targeted by the recovery action. */
-  androidSdks?: AndroidSdks | undefined;
   /** All users are targeted. */
   allUsers?: AllUsers | undefined;
+  /** Additional android sdk levels are targeted by the recovery action. */
+  androidSdks?: AndroidSdks | undefined;
 }
 /** Request message for AddTargeting. */
 export interface AddTargetingRequest {
@@ -776,10 +776,10 @@ export interface AddTargetingRequest {
   targetingUpdate?: TargetingUpdate | undefined;
 }
 export interface AddTargetingApprecoveryRequest extends AddTargetingRequest {
-  /** Required. ID corresponding to the app recovery action. */
-  appRecoveryId: string;
   /** Required. Package name of the app for which recovery action is to be updated. */
   packageName: string;
+  /** Required. ID corresponding to the app recovery action. */
+  appRecoveryId: string;
 }
 /** Response message for AddTargeting. */
 export interface AddTargetingResponse {}
@@ -823,12 +823,12 @@ export type DeleteOneTimeProductRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for deleting a one-time product. */
 export interface DeleteOneTimeProductRequest {
+  /** Required. The one-time product ID of the one-time product to delete. */
+  productId?: string | undefined;
   /** Required. The parent app (package name) of the one-time product to delete. */
   packageName?: string | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?: DeleteOneTimeProductRequestLatencyToleranceEnum | (string & {}) | undefined;
-  /** Required. The one-time product ID of the one-time product to delete. */
-  productId?: string | undefined;
 }
 export type DeleteOneTimeProductRequestList = Array<DeleteOneTimeProductRequest>;
 /** Request message for BatchDeleteOneTimeProduct. */
@@ -847,16 +847,16 @@ export type DeletePurchaseOptionRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for deleting a purchase option. */
 export interface DeletePurchaseOptionRequest {
-  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
-  latencyTolerance?: DeletePurchaseOptionRequestLatencyToleranceEnum | (string & {}) | undefined;
-  /** Required. The parent app (package name) of the purchase option to delete. */
-  packageName?: string | undefined;
-  /** Required. The parent one-time product (ID) of the purchase option to delete. */
-  productId?: string | undefined;
   /** Required. The purchase option ID of the purchase option to delete. */
   purchaseOptionId?: string | undefined;
   /** Optional. This field has no effect for purchase options with no offers under them. For purchase options with associated offers: * If `force` is set to false (default), an error will be returned. * If `force` is set to true, any associated offers under the purchase option will be deleted. */
   force?: boolean | undefined;
+  /** Required. The parent one-time product (ID) of the purchase option to delete. */
+  productId?: string | undefined;
+  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
+  latencyTolerance?: DeletePurchaseOptionRequestLatencyToleranceEnum | (string & {}) | undefined;
+  /** Required. The parent app (package name) of the purchase option to delete. */
+  packageName?: string | undefined;
 }
 export type DeletePurchaseOptionRequestList = Array<DeletePurchaseOptionRequest>;
 /** Request message for BatchDeletePurchaseOption. */
@@ -865,10 +865,10 @@ export interface BatchDeletePurchaseOptionsRequest {
   requests?: DeletePurchaseOptionRequestList | undefined;
 }
 export interface BatchDeleteMonetizationOnetimeproductsPurchaseOptionsRequest extends BatchDeletePurchaseOptionsRequest {
-  /** Required. The parent app (package name) of the purchase options to delete. */
-  packageName: string;
   /** Required. The product ID of the parent one-time product, if all purchase options to delete belong to the same one-time product. If this batch delete spans multiple one-time products, set this field to "-". */
   productId: string;
+  /** Required. The parent app (package name) of the purchase options to delete. */
+  packageName: string;
 }
 export interface BatchDeleteMonetizationOnetimeproductsPurchaseOptionsResponse {}
 export type DeleteOneTimeProductOfferRequestLatencyToleranceEnum =
@@ -877,19 +877,19 @@ export type DeleteOneTimeProductOfferRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for deleting an one-time product offer. */
 export interface DeleteOneTimeProductOfferRequest {
-  /** Required. The parent one-time product (ID) of the offer to delete. */
-  productId?: string | undefined;
   /** Required. The parent purchase option (ID) of the offer to delete. */
   purchaseOptionId?: string | undefined;
+  /** Required. The parent one-time product (ID) of the offer to delete. */
+  productId?: string | undefined;
+  /** Required. The parent app (package name) of the offer to delete. */
+  packageName?: string | undefined;
+  /** Required. The unique offer ID of the offer to delete. */
+  offerId?: string | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?:
     | DeleteOneTimeProductOfferRequestLatencyToleranceEnum
     | (string & {})
     | undefined;
-  /** Required. The parent app (package name) of the offer to delete. */
-  packageName?: string | undefined;
-  /** Required. The unique offer ID of the offer to delete. */
-  offerId?: string | undefined;
 }
 export type DeleteOneTimeProductOfferRequestList = Array<DeleteOneTimeProductOfferRequest>;
 /** Request message for BatchDeleteOneTimeProductOffers. */
@@ -898,12 +898,12 @@ export interface BatchDeleteOneTimeProductOffersRequest {
   requests?: DeleteOneTimeProductOfferRequestList | undefined;
 }
 export interface BatchDeleteMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends BatchDeleteOneTimeProductOffersRequest {
+  /** Required. The product ID of the parent one-time product, if all offers to delete belong to the same product. If this request spans multiple one-time products, set this field to "-". */
+  productId: string;
   /** Required. The parent app (package name) of the offers to delete. Must be equal to the package_name field on all the requests. */
   packageName: string;
   /** Required. The parent purchase option (ID) for which the offers should be deleted. May be specified as '-' to delete offers from multiple purchase options. */
   purchaseOptionId: string;
-  /** Required. The product ID of the parent one-time product, if all offers to delete belong to the same product. If this request spans multiple one-time products, set this field to "-". */
-  productId: string;
 }
 export interface BatchDeleteMonetizationOnetimeproductsPurchaseOptionsOffersResponse {}
 export interface BatchGetInappproductsRequest {
@@ -912,33 +912,20 @@ export interface BatchGetInappproductsRequest {
   /** Package name of the app. */
   packageName: string;
 }
-export type InAppProductStatusEnum = "statusUnspecified" | "active" | "inactive";
 /** Definition of a price, i.e. currency and units. */
 export interface Price {
-  /** 3 letter Currency code, as defined by ISO 4217. See java/com/google/common/money/CurrencyCode.java */
-  currency?: string | undefined;
   /** Price in 1/million of the currency base unit, represented as a string. */
   priceMicros?: string | undefined;
+  /** 3 letter Currency code, as defined by ISO 4217. See java/com/google/common/money/CurrencyCode.java */
+  currency?: string | undefined;
 }
 export type PriceMap = { [key: string]: Price | undefined };
-/** Store listing of a single in-app product. */
-export interface InAppProductListing {
-  /** Deprecated: Subscriptions are no longer supported in the InAppProducts API. Use the Subscriptions API instead. */
-  benefits?: StringList | undefined;
-  /** Title for the store listing. */
-  title?: string | undefined;
-  /** Description for the store listing. */
-  description?: string | undefined;
-}
-export type InAppProductListingMap = { [key: string]: InAppProductListing | undefined };
 export type ManagedProductTaxAndComplianceSettingsEeaWithdrawalRightTypeEnum =
   | "WITHDRAWAL_RIGHT_TYPE_UNSPECIFIED"
   | "WITHDRAWAL_RIGHT_DIGITAL_CONTENT"
   | "WITHDRAWAL_RIGHT_SERVICE";
 /** Details about taxation and legal compliance for managed products. */
 export interface ManagedProductTaxAndComplianceSettings {
-  /** Regional age rating information. Currently this field is only supported for region code `US`. */
-  regionalProductAgeRatingInfos?: RegionalProductAgeRatingInfoList | undefined;
   /** Digital content or service classification for products distributed to users in the European Economic Area (EEA). The withdrawal regime under EEA consumer laws depends on this classification. Refer to the [Help Center article](https://support.google.com/googleplay/android-developer/answer/10463498) for more information. */
   eeaWithdrawalRightType?:
     | ManagedProductTaxAndComplianceSettingsEeaWithdrawalRightTypeEnum
@@ -950,39 +937,52 @@ export interface ManagedProductTaxAndComplianceSettings {
   isTokenizedDigitalAsset?: boolean | undefined;
   /** A mapping from region code to tax rate details. The keys are region codes as defined by Unicode's "CLDR". */
   taxRateInfoByRegionCode?: RegionalTaxRateInfoMap | undefined;
+  /** Regional age rating information. Currently this field is only supported for region code `US`. */
+  regionalProductAgeRatingInfos?: RegionalProductAgeRatingInfoList | undefined;
 }
+export type InAppProductStatusEnum = "statusUnspecified" | "active" | "inactive";
+/** Store listing of a single in-app product. */
+export interface InAppProductListing {
+  /** Description for the store listing. */
+  description?: string | undefined;
+  /** Title for the store listing. */
+  title?: string | undefined;
+  /** Deprecated: Subscriptions are no longer supported in the InAppProducts API. Use the Subscriptions API instead. */
+  benefits?: StringList | undefined;
+}
+export type InAppProductListingMap = { [key: string]: InAppProductListing | undefined };
 export type InAppProductPurchaseTypeEnum =
   | "purchaseTypeUnspecified"
   | "managedUser"
   | "subscription";
 /** An in-app product. The resource for InappproductsService. */
 export interface InAppProduct {
+  /** Default price. Cannot be zero, as in-app products are never free. Always in the developer's Checkout merchant currency. */
+  defaultPrice?: Price | undefined;
+  /** Prices per buyer region. None of these can be zero, as in-app products are never free. Map key is region code, as defined by ISO 3166-1 alpha-2. */
+  prices?: PriceMap | undefined;
+  /** Details about taxes and legal compliance. Only applicable to managed products. */
+  managedProductTaxesAndComplianceSettings?: ManagedProductTaxAndComplianceSettings | undefined;
+  /** Default language of the localized data, as defined by BCP-47. e.g. "en-US". */
+  defaultLanguage?: string | undefined;
   /** The status of the product, e.g. whether it's active. */
   status?: InAppProductStatusEnum | (string & {}) | undefined;
   /** Deprecated: Subscriptions are no longer supported in the InAppProducts API. Use the Subscriptions API instead. */
-  gracePeriod?: string | undefined;
-  /** Prices per buyer region. None of these can be zero, as in-app products are never free. Map key is region code, as defined by ISO 3166-1 alpha-2. */
-  prices?: PriceMap | undefined;
-  /** Default language of the localized data, as defined by BCP-47. e.g. "en-US". */
-  defaultLanguage?: string | undefined;
-  /** Deprecated: Subscriptions are no longer supported in the InAppProducts API. Use the Subscriptions API instead. */
   subscriptionTaxesAndComplianceSettings?: SubscriptionTaxAndComplianceSettings | undefined;
-  /** Stock-keeping-unit (SKU) of the product, unique within an app. */
-  sku?: string | undefined;
-  /** Default price. Cannot be zero, as in-app products are never free. Always in the developer's Checkout merchant currency. */
-  defaultPrice?: Price | undefined;
   /** List of localized title and description data. Map key is the language of the localized data, as defined by BCP-47, e.g. "en-US". */
   listings?: InAppProductListingMap | undefined;
-  /** Package name of the parent app. */
-  packageName?: string | undefined;
-  /** Deprecated: Subscriptions are no longer supported in the InAppProducts API. Use the Subscriptions API instead. */
-  trialPeriod?: string | undefined;
   /** Deprecated: Subscriptions are no longer supported in the InAppProducts API. Use the Subscriptions API instead. */
   subscriptionPeriod?: string | undefined;
-  /** Details about taxes and legal compliance. Only applicable to managed products. */
-  managedProductTaxesAndComplianceSettings?: ManagedProductTaxAndComplianceSettings | undefined;
+  /** Deprecated: Subscriptions are no longer supported in the InAppProducts API. Use the Subscriptions API instead. */
+  gracePeriod?: string | undefined;
+  /** Deprecated: Subscriptions are no longer supported in the InAppProducts API. Use the Subscriptions API instead. */
+  trialPeriod?: string | undefined;
   /** The type of the product, e.g. a recurring subscription. */
   purchaseType?: InAppProductPurchaseTypeEnum | (string & {}) | undefined;
+  /** Stock-keeping-unit (SKU) of the product, unique within an app. */
+  sku?: string | undefined;
+  /** Package name of the parent app. */
+  packageName?: string | undefined;
 }
 export type InAppProductList = Array<InAppProduct>;
 /** Response message for BatchGetSubscriptions endpoint. */
@@ -996,12 +996,61 @@ export interface BatchGetMonetizationOnetimeproductsRequest {
   /** Required. The parent app (package name) for which the products should be retrieved. */
   packageName: string;
 }
-export type OneTimeProductPurchaseOptionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "DRAFT"
-  | "ACTIVE"
-  | "INACTIVE"
-  | "INACTIVE_PUBLISHED";
+export type RegionalTaxConfigTaxTierEnum =
+  | "TAX_TIER_UNSPECIFIED"
+  | "TAX_TIER_BOOKS_1"
+  | "TAX_TIER_NEWS_1"
+  | "TAX_TIER_NEWS_2"
+  | "TAX_TIER_MUSIC_OR_AUDIO_1"
+  | "TAX_TIER_LIVE_OR_BROADCAST_1";
+export type RegionalTaxConfigStreamingTaxTypeEnum =
+  | "STREAMING_TAX_TYPE_UNSPECIFIED"
+  | "STREAMING_TAX_TYPE_TELCO_VIDEO_RENTAL"
+  | "STREAMING_TAX_TYPE_TELCO_VIDEO_SALES"
+  | "STREAMING_TAX_TYPE_TELCO_VIDEO_MULTI_CHANNEL"
+  | "STREAMING_TAX_TYPE_TELCO_AUDIO_RENTAL"
+  | "STREAMING_TAX_TYPE_TELCO_AUDIO_SALES"
+  | "STREAMING_TAX_TYPE_TELCO_AUDIO_MULTI_CHANNEL";
+/** Details about taxation in a given geographical region. */
+export interface RegionalTaxConfig {
+  /** Tax tier to specify reduced tax rate. Developers who sell digital news, magazines, newspapers, books, or audiobooks in various regions may be eligible for reduced tax rates. [Learn more](https://support.google.com/googleplay/android-developer/answer/10463498). */
+  taxTier?: RegionalTaxConfigTaxTierEnum | (string & {}) | undefined;
+  /** Required. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g. "US". */
+  regionCode?: string | undefined;
+  /** To collect communications or amusement taxes in the United States, choose the appropriate tax category. [Learn more](https://support.google.com/googleplay/android-developer/answer/10463498#streaming_tax). */
+  streamingTaxType?: RegionalTaxConfigStreamingTaxTypeEnum | (string & {}) | undefined;
+  /** You must tell us if your app contains streaming products to correctly charge US state and local sales tax. Field only supported in the United States. */
+  eligibleForStreamingServiceTaxRate?: boolean | undefined;
+}
+export type RegionalTaxConfigList = Array<RegionalTaxConfig>;
+/** Details about taxation, Google Play policy and legal compliance for one-time products. */
+export interface OneTimeProductTaxAndComplianceSettings {
+  /** Regional age rating information. Currently this field is only supported for region code `US`. */
+  regionalProductAgeRatingInfos?: RegionalProductAgeRatingInfoList | undefined;
+  /** Product tax category code to assign to the one-time product. Product tax category determines the transaction tax rates applied to the product. Refer to the [Help Center article](https://support.google.com/googleplay/android-developer/answer/16408159) for more information. */
+  productTaxCategoryCode?: string | undefined;
+  /** Regional tax configuration. */
+  regionalTaxConfigs?: RegionalTaxConfigList | undefined;
+  /** Whether this one-time product is declared as a product representing a tokenized digital asset. */
+  isTokenizedDigitalAsset?: boolean | undefined;
+}
+/** Regional store listing for a one-time product. */
+export interface OneTimeProductListing {
+  /** Required. The title of this product in the language of this listing. The maximum length is 55 characters. */
+  title?: string | undefined;
+  /** Required. The language of this listing, as defined by BCP-47, e.g., "en-US". */
+  languageCode?: string | undefined;
+  /** Required. The description of this product in the language of this listing. The maximum length is 200 characters. */
+  description?: string | undefined;
+}
+export type OneTimeProductListingList = Array<OneTimeProductListing>;
+/** A purchase option that can be bought. */
+export interface OneTimeProductBuyPurchaseOption {
+  /** Optional. Whether this purchase option allows multi-quantity. Multi-quantity allows buyer to purchase more than one item in a single checkout. */
+  multiQuantityEnabled?: boolean | undefined;
+  /** Optional. Whether this purchase option will be available in legacy PBL flows that do not support one-time products model. Up to one "buy" purchase option can be marked as backwards compatible. */
+  legacyCompatible?: boolean | undefined;
+}
 export type OneTimeProductPurchaseOptionRegionalPricingAndAvailabilityConfigAvailabilityEnum =
   | "AVAILABILITY_UNSPECIFIED"
   | "AVAILABLE"
@@ -1015,27 +1064,13 @@ export interface OneTimeProductPurchaseOptionRegionalPricingAndAvailabilityConfi
     | OneTimeProductPurchaseOptionRegionalPricingAndAvailabilityConfigAvailabilityEnum
     | (string & {})
     | undefined;
-  /** Required. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g., "US". */
-  regionCode?: string | undefined;
   /** The price of the purchase option in the specified region. Must be set in the currency that is linked to the specified region. */
   price?: Money | undefined;
+  /** Required. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g., "US". */
+  regionCode?: string | undefined;
 }
 export type OneTimeProductPurchaseOptionRegionalPricingAndAvailabilityConfigList =
   Array<OneTimeProductPurchaseOptionRegionalPricingAndAvailabilityConfig>;
-/** A purchase option that can be rented. */
-export interface OneTimeProductRentPurchaseOption {
-  /** Optional. The amount of time the user has after starting consuming the entitlement before it is revoked. Specified in ISO 8601 format. */
-  expirationPeriod?: string | undefined;
-  /** Required. The amount of time a user has the entitlement for. Starts at purchase flow completion. Specified in ISO 8601 format. */
-  rentalPeriod?: string | undefined;
-}
-/** A purchase option that can be bought. */
-export interface OneTimeProductBuyPurchaseOption {
-  /** Optional. Whether this purchase option will be available in legacy PBL flows that do not support one-time products model. Up to one "buy" purchase option can be marked as backwards compatible. */
-  legacyCompatible?: boolean | undefined;
-  /** Optional. Whether this purchase option allows multi-quantity. Multi-quantity allows buyer to purchase more than one item in a single checkout. */
-  multiQuantityEnabled?: boolean | undefined;
-}
 export type OneTimeProductPurchaseOptionNewRegionsConfigAvailabilityEnum =
   | "AVAILABILITY_UNSPECIFIED"
   | "AVAILABLE"
@@ -1044,13 +1079,13 @@ export type OneTimeProductPurchaseOptionNewRegionsConfigAvailabilityEnum =
 export interface OneTimeProductPurchaseOptionNewRegionsConfig {
   /** Required. Price in EUR to use for any new regions Play may launch in. */
   eurPrice?: Money | undefined;
+  /** Required. Price in USD to use for any new regions Play may launch in. */
+  usdPrice?: Money | undefined;
   /** Required. The regional availability for the new regions config. When set to AVAILABLE, the pricing information will be used for any new regions Play may launch in the future. */
   availability?:
     | OneTimeProductPurchaseOptionNewRegionsConfigAvailabilityEnum
     | (string & {})
     | undefined;
-  /** Required. Price in USD to use for any new regions Play may launch in. */
-  usdPrice?: Money | undefined;
 }
 export type PurchaseOptionTaxAndComplianceSettingsWithdrawalRightTypeEnum =
   | "WITHDRAWAL_RIGHT_TYPE_UNSPECIFIED"
@@ -1064,94 +1099,59 @@ export interface PurchaseOptionTaxAndComplianceSettings {
     | (string & {})
     | undefined;
 }
+export type OneTimeProductPurchaseOptionStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "DRAFT"
+  | "ACTIVE"
+  | "INACTIVE"
+  | "INACTIVE_PUBLISHED";
+/** A purchase option that can be rented. */
+export interface OneTimeProductRentPurchaseOption {
+  /** Optional. The amount of time the user has after starting consuming the entitlement before it is revoked. Specified in ISO 8601 format. */
+  expirationPeriod?: string | undefined;
+  /** Required. The amount of time a user has the entitlement for. Starts at purchase flow completion. Specified in ISO 8601 format. */
+  rentalPeriod?: string | undefined;
+}
 /** A single purchase option for a one-time product. */
 export interface OneTimeProductPurchaseOption {
-  /** Output only. The state of the purchase option, i.e., whether it's active. This field cannot be changed by updating the resource. Use the dedicated endpoints instead. */
-  state?: OneTimeProductPurchaseOptionStateEnum | (string & {}) | undefined;
+  /** A purchase option that can be bought. */
+  buyOption?: OneTimeProductBuyPurchaseOption | undefined;
   /** Regional pricing and availability information for this purchase option. */
   regionalPricingAndAvailabilityConfigs?:
     | OneTimeProductPurchaseOptionRegionalPricingAndAvailabilityConfigList
     | undefined;
-  /** A purchase option that can be rented. */
-  rentOption?: OneTimeProductRentPurchaseOption | undefined;
-  /** Required. Immutable. The unique identifier of this purchase option. Must be unique within the one-time product. It must start with a number or lower-case letter, and can only contain lower-case letters (a-z), numbers (0-9), and hyphens (-). The maximum length is 63 characters. */
-  purchaseOptionId?: string | undefined;
-  /** A purchase option that can be bought. */
-  buyOption?: OneTimeProductBuyPurchaseOption | undefined;
+  /** Optional. List of up to 20 custom tags specified for this purchase option, and returned to the app through the billing library. Offers for this purchase option will also receive these tags in the billing library. */
+  offerTags?: OfferTagList | undefined;
   /** Pricing information for any new locations Play may launch in the future. If omitted, the purchase option will not be automatically available in any new locations Play may launch in the future. */
   newRegionsConfig?: OneTimeProductPurchaseOptionNewRegionsConfig | undefined;
   /** Optional. Details about taxes and legal compliance. */
   taxAndComplianceSettings?: PurchaseOptionTaxAndComplianceSettings | undefined;
-  /** Optional. List of up to 20 custom tags specified for this purchase option, and returned to the app through the billing library. Offers for this purchase option will also receive these tags in the billing library. */
-  offerTags?: OfferTagList | undefined;
+  /** Output only. The state of the purchase option, i.e., whether it's active. This field cannot be changed by updating the resource. Use the dedicated endpoints instead. */
+  state?: OneTimeProductPurchaseOptionStateEnum | (string & {}) | undefined;
+  /** A purchase option that can be rented. */
+  rentOption?: OneTimeProductRentPurchaseOption | undefined;
+  /** Required. Immutable. The unique identifier of this purchase option. Must be unique within the one-time product. It must start with a number or lower-case letter, and can only contain lower-case letters (a-z), numbers (0-9), and hyphens (-). The maximum length is 63 characters. */
+  purchaseOptionId?: string | undefined;
 }
 export type OneTimeProductPurchaseOptionList = Array<OneTimeProductPurchaseOption>;
-/** Regional store listing for a one-time product. */
-export interface OneTimeProductListing {
-  /** Required. The title of this product in the language of this listing. The maximum length is 55 characters. */
-  title?: string | undefined;
-  /** Required. The language of this listing, as defined by BCP-47, e.g., "en-US". */
-  languageCode?: string | undefined;
-  /** Required. The description of this product in the language of this listing. The maximum length is 200 characters. */
-  description?: string | undefined;
-}
-export type OneTimeProductListingList = Array<OneTimeProductListing>;
-export type RegionalTaxConfigStreamingTaxTypeEnum =
-  | "STREAMING_TAX_TYPE_UNSPECIFIED"
-  | "STREAMING_TAX_TYPE_TELCO_VIDEO_RENTAL"
-  | "STREAMING_TAX_TYPE_TELCO_VIDEO_SALES"
-  | "STREAMING_TAX_TYPE_TELCO_VIDEO_MULTI_CHANNEL"
-  | "STREAMING_TAX_TYPE_TELCO_AUDIO_RENTAL"
-  | "STREAMING_TAX_TYPE_TELCO_AUDIO_SALES"
-  | "STREAMING_TAX_TYPE_TELCO_AUDIO_MULTI_CHANNEL";
-export type RegionalTaxConfigTaxTierEnum =
-  | "TAX_TIER_UNSPECIFIED"
-  | "TAX_TIER_BOOKS_1"
-  | "TAX_TIER_NEWS_1"
-  | "TAX_TIER_NEWS_2"
-  | "TAX_TIER_MUSIC_OR_AUDIO_1"
-  | "TAX_TIER_LIVE_OR_BROADCAST_1";
-/** Details about taxation in a given geographical region. */
-export interface RegionalTaxConfig {
-  /** To collect communications or amusement taxes in the United States, choose the appropriate tax category. [Learn more](https://support.google.com/googleplay/android-developer/answer/10463498#streaming_tax). */
-  streamingTaxType?: RegionalTaxConfigStreamingTaxTypeEnum | (string & {}) | undefined;
-  /** Required. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g. "US". */
-  regionCode?: string | undefined;
-  /** Tax tier to specify reduced tax rate. Developers who sell digital news, magazines, newspapers, books, or audiobooks in various regions may be eligible for reduced tax rates. [Learn more](https://support.google.com/googleplay/android-developer/answer/10463498). */
-  taxTier?: RegionalTaxConfigTaxTierEnum | (string & {}) | undefined;
-  /** You must tell us if your app contains streaming products to correctly charge US state and local sales tax. Field only supported in the United States. */
-  eligibleForStreamingServiceTaxRate?: boolean | undefined;
-}
-export type RegionalTaxConfigList = Array<RegionalTaxConfig>;
-/** Details about taxation, Google Play policy and legal compliance for one-time products. */
-export interface OneTimeProductTaxAndComplianceSettings {
-  /** Whether this one-time product is declared as a product representing a tokenized digital asset. */
-  isTokenizedDigitalAsset?: boolean | undefined;
-  /** Regional age rating information. Currently this field is only supported for region code `US`. */
-  regionalProductAgeRatingInfos?: RegionalProductAgeRatingInfoList | undefined;
-  /** Regional tax configuration. */
-  regionalTaxConfigs?: RegionalTaxConfigList | undefined;
-  /** Product tax category code to assign to the one-time product. Product tax category determines the transaction tax rates applied to the product. Refer to the [Help Center article](https://support.google.com/googleplay/android-developer/answer/16408159) for more information. */
-  productTaxCategoryCode?: string | undefined;
-}
 /** A single one-time product for an app. */
 export interface OneTimeProduct {
-  /** Optional. Countries where the purchase of this one-time product is restricted to payment methods registered in the same country. If empty, no payment location restrictions are imposed. */
-  restrictedPaymentCountries?: RestrictedPaymentCountries | undefined;
-  /** Optional. List of up to 20 custom tags specified for this one-time product, and returned to the app through the billing library. Purchase options and offers for this product will also receive these tags in the billing library. */
-  offerTags?: OfferTagList | undefined;
-  /** Output only. The version of the regions configuration that was used to generate the one-time product. */
-  regionsVersion?: RegionsVersion | undefined;
-  /** Required. The set of purchase options for this one-time product. */
-  purchaseOptions?: OneTimeProductPurchaseOptionList | undefined;
-  /** Required. Set of localized title and description data. Must not have duplicate entries with the same language_code. */
-  listings?: OneTimeProductListingList | undefined;
   /** Required. Immutable. Unique product ID of the product. Unique within the parent app. Product IDs must start with a number or lowercase letter, and can contain numbers (0-9), lowercase letters (a-z), underscores (_), and periods (.). */
   productId?: string | undefined;
   /** Required. Immutable. Package name of the parent app. */
   packageName?: string | undefined;
   /** Details about taxes and legal compliance. */
   taxAndComplianceSettings?: OneTimeProductTaxAndComplianceSettings | undefined;
+  /** Optional. Countries where the purchase of this one-time product is restricted to payment methods registered in the same country. If empty, no payment location restrictions are imposed. */
+  restrictedPaymentCountries?: RestrictedPaymentCountries | undefined;
+  /** Required. Set of localized title and description data. Must not have duplicate entries with the same language_code. */
+  listings?: OneTimeProductListingList | undefined;
+  /** Required. The set of purchase options for this one-time product. */
+  purchaseOptions?: OneTimeProductPurchaseOptionList | undefined;
+  /** Output only. The version of the regions configuration that was used to generate the one-time product. */
+  regionsVersion?: RegionsVersion | undefined;
+  /** Optional. List of up to 20 custom tags specified for this one-time product, and returned to the app through the billing library. Purchase options and offers for this product will also receive these tags in the billing library. */
+  offerTags?: OfferTagList | undefined;
 }
 export type OneTimeProductList = Array<OneTimeProduct>;
 /** Response message for the BatchGetOneTimeProducts endpoint. */
@@ -1161,14 +1161,14 @@ export interface BatchGetOneTimeProductsResponse {
 }
 /** Request message for GetOneTimeProductOffers. */
 export interface GetOneTimeProductOfferRequest {
-  /** Required. The parent one-time product (ID) of the offer to get. */
-  productId?: string | undefined;
   /** Required. The parent app (package name) of the offer to get. */
   packageName?: string | undefined;
-  /** Required. The unique offer ID of the offer to get. */
-  offerId?: string | undefined;
   /** Required. The parent purchase option (ID) of the offer to get. */
   purchaseOptionId?: string | undefined;
+  /** Required. The parent one-time product (ID) of the offer to get. */
+  productId?: string | undefined;
+  /** Required. The unique offer ID of the offer to get. */
+  offerId?: string | undefined;
 }
 export type GetOneTimeProductOfferRequestList = Array<GetOneTimeProductOfferRequest>;
 /** Request message for the BatchGetOneTimeProductOffers endpoint. */
@@ -1177,12 +1177,12 @@ export interface BatchGetOneTimeProductOffersRequest {
   requests?: GetOneTimeProductOfferRequestList | undefined;
 }
 export interface BatchGetMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends BatchGetOneTimeProductOffersRequest {
+  /** Required. The product ID of the parent one-time product, if all offers belong to the same product. If this request spans multiple one-time products, set this field to "-". */
+  productId: string;
   /** Required. The parent purchase option (ID) for which the offers should be retrieved. May be specified as '-' to retrieve offers from multiple purchase options. */
   purchaseOptionId: string;
   /** Required. The parent app (package name) of the offers to retrieve. Must be equal to the package_name field on all the requests. */
   packageName: string;
-  /** Required. The product ID of the parent one-time product, if all offers belong to the same product. If this request spans multiple one-time products, set this field to "-". */
-  productId: string;
 }
 export type OneTimeProductOfferList = Array<OneTimeProductOffer>;
 /** Response message for the BatchGetOneTimeProductOffers endpoint. */
@@ -1191,10 +1191,10 @@ export interface BatchGetOneTimeProductOffersResponse {
   oneTimeProductOffers?: OneTimeProductOfferList | undefined;
 }
 export interface BatchGetMonetizationSubscriptionsRequest {
-  /** Required. The parent app (package name) for which the subscriptions should be retrieved. Must be equal to the package_name field on all the requests. */
-  packageName: string;
   /** Required. A list of up to 100 subscription product IDs to retrieve. All the IDs must be different. */
   productIds?: StringList | undefined;
+  /** Required. The parent app (package name) for which the subscriptions should be retrieved. Must be equal to the package_name field on all the requests. */
+  packageName: string;
 }
 export type SubscriptionList = Array<Subscription>;
 /** Response message for BatchGetSubscriptions endpoint. */
@@ -1204,10 +1204,10 @@ export interface BatchGetSubscriptionsResponse {
 }
 /** Request message for GetSubscriptionOffer. */
 export interface GetSubscriptionOfferRequest {
-  /** Required. The unique offer ID of the offer to get. */
-  offerId?: string | undefined;
   /** Required. The parent subscription (ID) of the offer to get. */
   productId?: string | undefined;
+  /** Required. The unique offer ID of the offer to get. */
+  offerId?: string | undefined;
   /** Required. The parent app (package name) of the offer to get. */
   packageName?: string | undefined;
   /** Required. The parent base plan (ID) of the offer to get. */
@@ -1233,18 +1233,47 @@ export interface BatchGetSubscriptionOffersResponse {
   subscriptionOffers?: SubscriptionOfferList | undefined;
 }
 export interface BatchgetOrdersRequest {
-  /** Required. The list of order IDs to retrieve order details for. There must be between 1 and 1000 (inclusive) order IDs per request. If any order ID is not found or does not match the provided package, the entire request will fail with an error. The order IDs must be distinct. */
-  orderIds?: StringList | undefined;
   /** Required. The package name of the application for which this subscription or in-app item was purchased (for example, 'com.some.thing'). */
   packageName: string;
+  /** Required. The list of order IDs to retrieve order details for. There must be between 1 and 1000 (inclusive) order IDs per request. If any order ID is not found or does not match the provided package, the entire request will fail with an error. The order IDs must be distinct. */
+  orderIds?: StringList | undefined;
 }
-export type SubscriptionDetailsOfferPhaseEnum =
-  | "OFFER_PHASE_UNSPECIFIED"
-  | "BASE"
-  | "INTRODUCTORY"
-  | "FREE_TRIAL";
+/** Details relating to any Play Points applied to an order. */
+export interface PointsDetails {
+  /** ID unique to the play points offer in use for this order. */
+  pointsOfferId?: string | undefined;
+  /** The percentage rate which the Play Points promotion reduces the cost by. E.g. for a 100 points for $2 coupon, this is 500,000. Since $2 has an estimate of 200 points, but the actual Points required, 100, is 50% of this, and 50% in micros is 500,000. Between 0 and 1,000,000. */
+  pointsDiscountRateMicros?: string | undefined;
+  /** The number of Play Points applied in this order. E.g. for a 100 points for $2 coupon, this is 100. For coupon stacked with base offer, this is the total points spent across both. */
+  pointsSpent?: string | undefined;
+  /** The monetary value of a Play Points coupon. This is the discount the coupon provides, which may not be the total amount. Only set when Play Points coupons have been used. E.g. for a 100 points for $2 coupon, this is $2. */
+  pointsCouponValue?: Money | undefined;
+}
+/** Details of a pre-order purchase. */
+export type PreorderDetails = OneTimeProductOfferNoPriceOverrideOptions;
+/** Details of a rental purchase. */
+export type RentalDetails = OneTimeProductOfferNoPriceOverrideOptions;
+/** Details of a one-time purchase. */
+export interface OneTimePurchaseDetails {
+  /** The number of items purchased (for multi-quantity item purchases). */
+  quantity?: number | undefined;
+  /** The details of a pre-order purchase. Only set if it is a pre-order purchase. Note that this field will be set even after pre-order is fulfilled. */
+  preorderDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The offer ID of the one-time purchase offer. */
+  offerId?: string | undefined;
+  /** The details of a rent purchase. Only set if it is a rent purchase. */
+  rentalDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** ID of the purchase option. This field is set for both purchase options and variant offers. For purchase options, this ID identifies the purchase option itself. For variant offers, this ID refers to the associated purchase option, and in conjunction with offer_id it identifies the variant offer. */
+  purchaseOptionId?: string | undefined;
+}
+/** Details of a paid app purchase. */
+export type PaidAppDetails = OneTimeProductOfferNoPriceOverrideOptions;
+/** Details of a free trial pricing phase. */
+export type FreeTrialDetails = OneTimeProductOfferNoPriceOverrideOptions;
 /** Details of a base price pricing phase. */
 export type BaseDetails = OneTimeProductOfferNoPriceOverrideOptions;
+/** Details of an introductory price pricing phase. */
+export type IntroductoryPriceDetails = OneTimeProductOfferNoPriceOverrideOptions;
 export type ProrationPeriodDetailsOriginalOfferPhaseEnum =
   | "OFFER_PHASE_UNSPECIFIED"
   | "BASE"
@@ -1255,101 +1284,61 @@ export interface ProrationPeriodDetails {
   /** Represent the original offer phase from the purchased the line item if the proration period contains any of them. For example, a proration period from CHARGE_FULL_PRICE plan change may merge the 1st offer phase of the subscription offer of the new product user purchased. In this case, the original offer phase will be set here. */
   originalOfferPhase?: ProrationPeriodDetailsOriginalOfferPhaseEnum | undefined;
 }
-/** Details of an introductory price pricing phase. */
-export type IntroductoryPriceDetails = OneTimeProductOfferNoPriceOverrideOptions;
-/** Details of a free trial pricing phase. */
-export type FreeTrialDetails = OneTimeProductOfferNoPriceOverrideOptions;
 /** Details of a pricing phase for the entitlement period funded by this order. */
 export interface OfferPhaseDetails {
-  /** The order funds a base price period. */
-  baseDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** The order funds a proration period. */
-  prorationPeriodDetails?: ProrationPeriodDetails | undefined;
-  /** The order funds an introductory pricing period. */
-  introductoryPriceDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** The order funds a free trial period. */
   freeTrialDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The order funds a base price period. */
+  baseDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The order funds an introductory pricing period. */
+  introductoryPriceDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The order funds a proration period. */
+  prorationPeriodDetails?: ProrationPeriodDetails | undefined;
 }
+export type SubscriptionDetailsOfferPhaseEnum =
+  | "OFFER_PHASE_UNSPECIFIED"
+  | "BASE"
+  | "INTRODUCTORY"
+  | "FREE_TRIAL";
 /** Details of a subscription purchase. */
 export interface SubscriptionDetails {
-  /** Deprecated: Use offer_phase_details instead. The pricing phase for the billing period funded by this order. */
-  offerPhase?: SubscriptionDetailsOfferPhaseEnum | undefined;
-  /** The start of the billing period funded by this order. This is a snapshot of the billing/service period start time at the moment the order was processed, and should be used only for accounting. */
-  servicePeriodStartTime?: string | undefined;
-  /** The end of the billing period funded by this order. This is a snapshot of the billing/service period end time at the moment the order was processed, and should be used only for accounting. To get the current end time of the subscription service period, use purchases.subscriptionsv2.get. */
-  servicePeriodEndTime?: string | undefined;
-  /** The pricing phase details for the entitlement period funded by this order. */
-  offerPhaseDetails?: OfferPhaseDetails | undefined;
   /** The offer ID for the current subscription offer. */
   offerId?: string | undefined;
+  /** The end of the billing period funded by this order. This is a snapshot of the billing/service period end time at the moment the order was processed, and should be used only for accounting. To get the current end time of the subscription service period, use purchases.subscriptionsv2.get. */
+  servicePeriodEndTime?: string | undefined;
   /** The base plan ID of the subscription. */
   basePlanId?: string | undefined;
+  /** The pricing phase details for the entitlement period funded by this order. */
+  offerPhaseDetails?: OfferPhaseDetails | undefined;
+  /** The start of the billing period funded by this order. This is a snapshot of the billing/service period start time at the moment the order was processed, and should be used only for accounting. */
+  servicePeriodStartTime?: string | undefined;
+  /** Deprecated: Use offer_phase_details instead. The pricing phase for the billing period funded by this order. */
+  offerPhase?: SubscriptionDetailsOfferPhaseEnum | undefined;
 }
-/** Details of a pre-order purchase. */
-export type PreorderDetails = OneTimeProductOfferNoPriceOverrideOptions;
-/** Details of a rental purchase. */
-export type RentalDetails = OneTimeProductOfferNoPriceOverrideOptions;
-/** Details of a one-time purchase. */
-export interface OneTimePurchaseDetails {
-  /** The details of a pre-order purchase. Only set if it is a pre-order purchase. Note that this field will be set even after pre-order is fulfilled. */
-  preorderDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** The number of items purchased (for multi-quantity item purchases). */
-  quantity?: number | undefined;
-  /** The offer ID of the one-time purchase offer. */
-  offerId?: string | undefined;
-  /** ID of the purchase option. This field is set for both purchase options and variant offers. For purchase options, this ID identifies the purchase option itself. For variant offers, this ID refers to the associated purchase option, and in conjunction with offer_id it identifies the variant offer. */
-  purchaseOptionId?: string | undefined;
-  /** The details of a rent purchase. Only set if it is a rent purchase. */
-  rentalDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-}
-/** Details of a paid app purchase. */
-export type PaidAppDetails = OneTimeProductOfferNoPriceOverrideOptions;
 /** Details of a line item. */
 export interface LineItem {
-  /** The purchased product ID or in-app SKU (for example, 'monthly001' or 'com.some.thing.inapp1'). */
-  productId?: string | undefined;
-  /** Developer-specified name of the product. Displayed in buyer's locale. Example: coins, monthly subscription, etc. */
-  productTitle?: string | undefined;
-  /** The total amount paid by the user for this line item, taking into account discounts and tax. */
-  total?: Money | undefined;
-  /** Details of a subscription purchase. */
-  subscriptionDetails?: SubscriptionDetails | undefined;
-  /** The tax paid for this line item. */
-  tax?: Money | undefined;
-  /** Item's listed price on Play Store, this may or may not include tax. Excludes Google-funded discounts only. */
-  listingPrice?: Money | undefined;
   /** Details of a one-time purchase. */
   oneTimePurchaseDetails?: OneTimePurchaseDetails | undefined;
   /** Details of a paid app purchase. */
   paidAppDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The total amount paid by the user for this line item, taking into account discounts and tax. */
+  total?: Money | undefined;
+  /** Item's listed price on Play Store, this may or may not include tax. Excludes Google-funded discounts only. */
+  listingPrice?: Money | undefined;
+  /** The purchased product ID or in-app SKU (for example, 'monthly001' or 'com.some.thing.inapp1'). */
+  productId?: string | undefined;
+  /** Developer-specified name of the product. Displayed in buyer's locale. Example: coins, monthly subscription, etc. */
+  productTitle?: string | undefined;
+  /** The tax paid for this line item. */
+  tax?: Money | undefined;
+  /** Details of a subscription purchase. */
+  subscriptionDetails?: SubscriptionDetails | undefined;
 }
 export type LineItemList = Array<LineItem>;
-export type OrderSalesChannelEnum =
-  | "SALES_CHANNEL_UNSPECIFIED"
-  | "IN_APP"
-  | "PC_EMULATOR"
-  | "NATIVE_PC"
-  | "PLAY_STORE"
-  | "OUTSIDE_PLAY_STORE";
-/** Address information for the customer, for use in tax computation. */
-export interface BuyerAddress {
-  /** Postal code of an address. When Google is the Merchant of Record for the order, this information is not included. */
-  buyerPostcode?: string | undefined;
-  /** Two letter country code based on ISO-3166-1 Alpha-2 (UN country codes). */
-  buyerCountry?: string | undefined;
-  /** Top-level administrative subdivision of the buyer address country. When Google is the Merchant of Record for the order, this information is not included. */
-  buyerState?: string | undefined;
-}
-/** Details relating to any Play Points applied to an order. */
-export interface PointsDetails {
-  /** The monetary value of a Play Points coupon. This is the discount the coupon provides, which may not be the total amount. Only set when Play Points coupons have been used. E.g. for a 100 points for $2 coupon, this is $2. */
-  pointsCouponValue?: Money | undefined;
-  /** The percentage rate which the Play Points promotion reduces the cost by. E.g. for a 100 points for $2 coupon, this is 500,000. Since $2 has an estimate of 200 points, but the actual Points required, 100, is 50% of this, and 50% in micros is 500,000. Between 0 and 1,000,000. */
-  pointsDiscountRateMicros?: string | undefined;
-  /** ID unique to the play points offer in use for this order. */
-  pointsOfferId?: string | undefined;
-  /** The number of Play Points applied in this order. E.g. for a 100 points for $2 coupon, this is 100. For coupon stacked with base offer, this is the total points spent across both. */
-  pointsSpent?: string | undefined;
+/** Detailed information about the order at creation time. */
+export interface OrderDetails {
+  /** Indicates whether the listed price was tax inclusive or not. */
+  taxInclusive?: boolean | undefined;
 }
 export type OrderStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1359,19 +1348,56 @@ export type OrderStateEnum =
   | "PENDING_REFUND"
   | "PARTIALLY_REFUNDED"
   | "REFUNDED";
+/** Address information for the customer, for use in tax computation. */
+export interface BuyerAddress {
+  /** Top-level administrative subdivision of the buyer address country. When Google is the Merchant of Record for the order, this information is not included. */
+  buyerState?: string | undefined;
+  /** Postal code of an address. When Google is the Merchant of Record for the order, this information is not included. */
+  buyerPostcode?: string | undefined;
+  /** Two letter country code based on ISO-3166-1 Alpha-2 (UN country codes). */
+  buyerCountry?: string | undefined;
+}
+export type OrderSalesChannelEnum =
+  | "SALES_CHANNEL_UNSPECIFIED"
+  | "IN_APP"
+  | "PC_EMULATOR"
+  | "NATIVE_PC"
+  | "PLAY_STORE"
+  | "OUTSIDE_PLAY_STORE";
+export type PartialRefundEventStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "PROCESSED_SUCCESSFULLY";
+/** Details for a partial or full refund. */
+export interface RefundDetails {
+  /** The total amount refunded, including tax. */
+  total?: Money | undefined;
+  /** The amount of tax refunded. */
+  tax?: Money | undefined;
+}
+/** Details of the partial refund events for this order. */
+export interface PartialRefundEvent {
+  /** The state of the partial refund. */
+  state?: PartialRefundEventStateEnum | undefined;
+  /** Details for the partial refund. */
+  refundDetails?: RefundDetails | undefined;
+  /** The time when the partial refund was created. */
+  createTime?: string | undefined;
+  /** The time when the partial refund was processed. */
+  processTime?: string | undefined;
+}
+export type PartialRefundEventList = Array<PartialRefundEvent>;
 /** Details of when the order was processed. */
 export interface ProcessedEvent {
   /** The time when the order was processed. */
   eventTime?: string | undefined;
 }
-export type RefundEventRefundReasonEnum = "REFUND_REASON_UNSPECIFIED" | "OTHER" | "CHARGEBACK";
-/** Details for a partial or full refund. */
-export interface RefundDetails {
-  /** The amount of tax refunded. */
-  tax?: Money | undefined;
-  /** The total amount refunded, including tax. */
-  total?: Money | undefined;
+/** Details of when the order was canceled. */
+export interface CancellationEvent {
+  /** The time when the order was canceled. */
+  eventTime?: string | undefined;
 }
+export type RefundEventRefundReasonEnum = "REFUND_REASON_UNSPECIFIED" | "OTHER" | "CHARGEBACK";
 /** Details of when the order was fully refunded. */
 export interface RefundEvent {
   /** The reason the order was refunded. */
@@ -1381,73 +1407,47 @@ export interface RefundEvent {
   /** Details for the full refund. */
   refundDetails?: RefundDetails | undefined;
 }
-/** Details of when the order was canceled. */
-export interface CancellationEvent {
-  /** The time when the order was canceled. */
-  eventTime?: string | undefined;
-}
-export type PartialRefundEventStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "PROCESSED_SUCCESSFULLY";
-/** Details of the partial refund events for this order. */
-export interface PartialRefundEvent {
-  /** Details for the partial refund. */
-  refundDetails?: RefundDetails | undefined;
-  /** The state of the partial refund. */
-  state?: PartialRefundEventStateEnum | undefined;
-  /** The time when the partial refund was created. */
-  createTime?: string | undefined;
-  /** The time when the partial refund was processed. */
-  processTime?: string | undefined;
-}
-export type PartialRefundEventList = Array<PartialRefundEvent>;
 /** Details about events which modified the order. */
 export interface OrderHistory {
-  /** Details of when the order was processed. */
-  processedEvent?: ProcessedEvent | undefined;
-  /** Details of when the order was fully refunded. */
-  refundEvent?: RefundEvent | undefined;
-  /** Details of when the order was canceled. */
-  cancellationEvent?: CancellationEvent | undefined;
   /** Details of the partial refund events for this order. */
   partialRefundEvents?: PartialRefundEventList | undefined;
-}
-/** Detailed information about the order at creation time. */
-export interface OrderDetails {
-  /** Indicates whether the listed price was tax inclusive or not. */
-  taxInclusive?: boolean | undefined;
+  /** Details of when the order was processed. */
+  processedEvent?: ProcessedEvent | undefined;
+  /** Details of when the order was canceled. */
+  cancellationEvent?: CancellationEvent | undefined;
+  /** Details of when the order was fully refunded. */
+  refundEvent?: RefundEvent | undefined;
 }
 /** The Order resource encapsulates comprehensive information about a transaction made on Google Play. It includes a variety of attributes that provide details about the order itself, the products purchased, and the history of events related to the order. The Orders APIs provide real-time access to your order data within the Google Play ecosystem. You can retrieve detailed information and metadata for both one-time and recurring orders, including transaction details like charges, taxes, and refunds, as well as metadata such as pricing phases for subscriptions. The Orders APIs let you automate tasks related to order management, reducing the need for manual checks via the Play Developer Console. The following are some of the use cases for this API: + Real-time order data retrieval - Get order details and metadata immediately after a purchase using an order ID. + Order update synchronization - Periodically sync order updates to maintain an up-to-date record of order information. Note: + The Orders API calls count towards your Play Developer API quota, which defaults to 200K daily, and may be insufficient to sync extensive order histories. + A maximum of 1000 orders can be retrieved per call. Using larger page sizes is recommended to minimize quota usage. Check your quota in the Cloud Console and request more if required. */
 export interface Order {
   /** Your revenue for this order in the buyer's currency, including deductions of partial refunds, taxes and fees. Google deducts standard transaction and third party fees from each sale, including VAT in some regions. */
   developerRevenueInBuyerCurrency?: Money | undefined;
-  /** The individual line items making up this order. */
-  lineItems?: LineItemList | undefined;
   /** The time when the order was created. */
   createTime?: string | undefined;
-  /** The originating sales channel of the order. */
-  salesChannel?: OrderSalesChannelEnum | undefined;
-  /** Address information for the customer, for use in tax computation. When Google is the Merchant of Record for the order, only country is shown. */
-  buyerAddress?: BuyerAddress | undefined;
   /** Play points applied to the order, including offer information, discount rate and point values. */
   pointsDetails?: PointsDetails | undefined;
-  /** The state of the order. */
-  state?: OrderStateEnum | undefined;
-  /** The final amount paid by the customer, taking into account discounts and taxes. */
-  total?: Money | undefined;
-  /** Details about events which modified the order. */
-  orderHistory?: OrderHistory | undefined;
-  /** The total tax paid as a part of this order. */
-  tax?: Money | undefined;
+  /** The individual line items making up this order. */
+  lineItems?: LineItemList | undefined;
   /** Detailed information about the order at creation time. */
   orderDetails?: OrderDetails | undefined;
-  /** The time of the last event that occurred on the order. */
-  lastEventTime?: string | undefined;
-  /** The token provided to the user's device when the subscription or item was purchased. */
-  purchaseToken?: string | Redacted.Redacted<string> | undefined;
+  /** The state of the order. */
+  state?: OrderStateEnum | undefined;
   /** The order ID. */
   orderId?: string | undefined;
+  /** The total tax paid as a part of this order. */
+  tax?: Money | undefined;
+  /** The time of the last event that occurred on the order. */
+  lastEventTime?: string | undefined;
+  /** Address information for the customer, for use in tax computation. When Google is the Merchant of Record for the order, only country is shown. */
+  buyerAddress?: BuyerAddress | undefined;
+  /** The originating sales channel of the order. */
+  salesChannel?: OrderSalesChannelEnum | undefined;
+  /** The final amount paid by the customer, taking into account discounts and taxes. */
+  total?: Money | undefined;
+  /** The token provided to the user's device when the subscription or item was purchased. */
+  purchaseToken?: string | Redacted.Redacted<string> | undefined;
+  /** Details about events which modified the order. */
+  orderHistory?: OrderHistory | undefined;
 }
 export type OrderList = Array<Order>;
 /** Response for the orders.batchGet API. */
@@ -1465,28 +1465,28 @@ export type RegionalPriceMigrationConfigPriceIncreaseTypeEnum =
   | "PRICE_INCREASE_TYPE_OPT_OUT";
 /** Configuration for migration of a legacy price cohort. */
 export interface RegionalPriceMigrationConfig {
+  /** Required. Subscribers in all legacy price cohorts before this time will be migrated to the current price. Subscribers in any newer price cohorts are unaffected. Affected subscribers will receive one or more notifications from Google Play about the price change. Price decreases occur at the subscriber's next billing date. Price increases occur at the subscriber's next billing date following a notification period that varies by region and price increase type. */
+  oldestAllowedPriceVersionTime?: string | undefined;
   /** Required. Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.g. "US". */
   regionCode?: string | undefined;
   /** Optional. The requested type of price increase */
   priceIncreaseType?: RegionalPriceMigrationConfigPriceIncreaseTypeEnum | (string & {}) | undefined;
-  /** Required. Subscribers in all legacy price cohorts before this time will be migrated to the current price. Subscribers in any newer price cohorts are unaffected. Affected subscribers will receive one or more notifications from Google Play about the price change. Price decreases occur at the subscriber's next billing date. Price increases occur at the subscriber's next billing date following a notification period that varies by region and price increase type. */
-  oldestAllowedPriceVersionTime?: string | undefined;
 }
 export type RegionalPriceMigrationConfigList = Array<RegionalPriceMigrationConfig>;
 /** Request message for MigrateBasePlanPrices. */
 export interface MigrateBasePlanPricesRequest {
+  /** Required. The version of the available regions being used for the regional_price_migrations. */
+  regionsVersion?: RegionsVersion | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?: MigrateBasePlanPricesRequestLatencyToleranceEnum | (string & {}) | undefined;
   /** Required. The ID of the subscription to update. Must be equal to the product_id field on the Subscription resource. */
   productId?: string | undefined;
-  /** Required. Package name of the parent app. Must be equal to the package_name field on the Subscription resource. */
-  packageName?: string | undefined;
-  /** Required. The version of the available regions being used for the regional_price_migrations. */
-  regionsVersion?: RegionsVersion | undefined;
-  /** Required. The unique base plan ID of the base plan to update prices on. */
-  basePlanId?: string | undefined;
   /** Required. The regional prices to update. */
   regionalPriceMigrations?: RegionalPriceMigrationConfigList | undefined;
+  /** Required. The unique base plan ID of the base plan to update prices on. */
+  basePlanId?: string | undefined;
+  /** Required. Package name of the parent app. Must be equal to the package_name field on the Subscription resource. */
+  packageName?: string | undefined;
 }
 export type MigrateBasePlanPricesRequestList = Array<MigrateBasePlanPricesRequest>;
 /** Request message for BatchMigrateBasePlanPrices. */
@@ -1495,10 +1495,10 @@ export interface BatchMigrateBasePlanPricesRequest {
   requests?: MigrateBasePlanPricesRequestList | undefined;
 }
 export interface BatchMigratePricesMonetizationSubscriptionsBasePlansRequest extends BatchMigrateBasePlanPricesRequest {
-  /** Required. The parent app (package name) for which the subscriptions should be created or updated. Must be equal to the package_name field on all the Subscription resources. */
-  packageName: string;
   /** Required. The product ID of the parent subscription, if all updated offers belong to the same subscription. If this batch update spans multiple subscriptions, set this field to "-". Must be set. */
   productId: string;
+  /** Required. The parent app (package name) for which the subscriptions should be created or updated. Must be equal to the package_name field on all the Subscription resources. */
+  packageName: string;
 }
 /** Response message for MigrateBasePlanPrices. */
 export interface MigrateBasePlanPricesResponse {}
@@ -1514,16 +1514,16 @@ export type InappproductsUpdateRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request to update an in-app product. */
 export interface InappproductsUpdateRequest {
-  /** The new in-app product. */
-  inappproduct?: InAppProduct | undefined;
-  /** Package name of the app. */
-  packageName?: string | undefined;
-  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
-  latencyTolerance?: InappproductsUpdateRequestLatencyToleranceEnum | (string & {}) | undefined;
-  /** If true the prices for all regions targeted by the parent app that don't have a price specified for this in-app product will be auto converted to the target currency based on the default price. Defaults to false. */
-  autoConvertMissingPrices?: boolean | undefined;
   /** If set to true, and the in-app product with the given package_name and sku doesn't exist, the in-app product will be created. */
   allowMissing?: boolean | undefined;
+  /** Package name of the app. */
+  packageName?: string | undefined;
+  /** If true the prices for all regions targeted by the parent app that don't have a price specified for this in-app product will be auto converted to the target currency based on the default price. Defaults to false. */
+  autoConvertMissingPrices?: boolean | undefined;
+  /** The new in-app product. */
+  inappproduct?: InAppProduct | undefined;
+  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
+  latencyTolerance?: InappproductsUpdateRequestLatencyToleranceEnum | (string & {}) | undefined;
   /** Unique identifier for the in-app product. */
   sku?: string | undefined;
 }
@@ -1548,16 +1548,16 @@ export type UpdateOneTimeProductRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for UpdateOneTimeProduct. */
 export interface UpdateOneTimeProductRequest {
-  /** Required. The list of fields to be updated. */
-  updateMask?: string | undefined;
-  /** Optional. If set to true, and the one-time product with the given package_name and product_id doesn't exist, the one-time product will be created. If a new one-time product is created, update_mask is ignored. */
-  allowMissing?: boolean | undefined;
-  /** Required. The version of the available regions being used for the one-time product. */
-  regionsVersion?: RegionsVersion | undefined;
-  /** Required. The one-time product to upsert. */
-  oneTimeProduct?: OneTimeProduct | undefined;
   /** Optional. The latency tolerance for the propagation of this product upsert. Defaults to latency-sensitive. */
   latencyTolerance?: UpdateOneTimeProductRequestLatencyToleranceEnum | (string & {}) | undefined;
+  /** Optional. If set to true, and the one-time product with the given package_name and product_id doesn't exist, the one-time product will be created. If a new one-time product is created, update_mask is ignored. */
+  allowMissing?: boolean | undefined;
+  /** Required. The one-time product to upsert. */
+  oneTimeProduct?: OneTimeProduct | undefined;
+  /** Required. The version of the available regions being used for the one-time product. */
+  regionsVersion?: RegionsVersion | undefined;
+  /** Required. The list of fields to be updated. */
+  updateMask?: string | undefined;
 }
 export type UpdateOneTimeProductRequestList = Array<UpdateOneTimeProductRequest>;
 /** Request message for BatchUpdateOneTimeProduct. */
@@ -1580,19 +1580,19 @@ export type UpdateOneTimeProductOfferRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for UpdateOneTimeProductOffer. */
 export interface UpdateOneTimeProductOfferRequest {
-  /** Optional. If set to true, and the offer with the given package_name, product_id, purchase_option_id and offer_id doesn't exist, an offer will be created. If a new offer is created, the update_mask is ignored. */
-  allowMissing?: boolean | undefined;
-  /** Required. The list of fields to be updated. */
-  updateMask?: string | undefined;
-  /** Required. The one-time product offer to update. */
-  oneTimeProductOffer?: OneTimeProductOffer | undefined;
   /** Optional. The latency tolerance for the propagation of this offer update. Defaults to latency-sensitive. */
   latencyTolerance?:
     | UpdateOneTimeProductOfferRequestLatencyToleranceEnum
     | (string & {})
     | undefined;
+  /** Optional. If set to true, and the offer with the given package_name, product_id, purchase_option_id and offer_id doesn't exist, an offer will be created. If a new offer is created, the update_mask is ignored. */
+  allowMissing?: boolean | undefined;
   /** Required. The version of the available regions being used for the offer. */
   regionsVersion?: RegionsVersion | undefined;
+  /** Required. The one-time product offer to update. */
+  oneTimeProductOffer?: OneTimeProductOffer | undefined;
+  /** Required. The list of fields to be updated. */
+  updateMask?: string | undefined;
 }
 export type UpdateOneTimeProductOfferRequestList = Array<UpdateOneTimeProductOfferRequest>;
 /** Request message for BatchUpdateOneTimeProductOffers. */
@@ -1601,12 +1601,12 @@ export interface BatchUpdateOneTimeProductOffersRequest {
   requests?: UpdateOneTimeProductOfferRequestList | undefined;
 }
 export interface BatchUpdateMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends BatchUpdateOneTimeProductOffersRequest {
+  /** Required. The product ID of the parent one-time product, if all updated offers belong to the same product. If this request spans multiple one-time products, set this field to "-". */
+  productId: string;
   /** Required. The parent purchase option (ID) for which the offers should be updated. May be specified as '-' to update offers from multiple purchase options. */
   purchaseOptionId: string;
   /** Required. The parent app (package name) of the updated offers. Must be equal to the package_name field on all the updated OneTimeProductOffer resources. */
   packageName: string;
-  /** Required. The product ID of the parent one-time product, if all updated offers belong to the same product. If this request spans multiple one-time products, set this field to "-". */
-  productId: string;
 }
 /** Response message for BatchUpdateOneTimeProductOffers. */
 export interface BatchUpdateOneTimeProductOffersResponse {
@@ -1619,16 +1619,16 @@ export type UpdateSubscriptionRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for UpdateSubscription. */
 export interface UpdateSubscriptionRequest {
-  /** Required. The version of the available regions being used for the subscription. */
-  regionsVersion?: RegionsVersion | undefined;
-  /** Optional. If set to true, and the subscription with the given package_name and product_id doesn't exist, the subscription will be created. If a new subscription is created, update_mask is ignored. */
-  allowMissing?: boolean | undefined;
-  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
-  latencyTolerance?: UpdateSubscriptionRequestLatencyToleranceEnum | (string & {}) | undefined;
-  /** Required. The subscription to update. */
-  subscription?: Subscription | undefined;
   /** Required. The list of fields to be updated. */
   updateMask?: string | undefined;
+  /** Optional. If set to true, and the subscription with the given package_name and product_id doesn't exist, the subscription will be created. If a new subscription is created, update_mask is ignored. */
+  allowMissing?: boolean | undefined;
+  /** Required. The version of the available regions being used for the subscription. */
+  regionsVersion?: RegionsVersion | undefined;
+  /** Required. The subscription to update. */
+  subscription?: Subscription | undefined;
+  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
+  latencyTolerance?: UpdateSubscriptionRequestLatencyToleranceEnum | (string & {}) | undefined;
 }
 export type UpdateSubscriptionRequestList = Array<UpdateSubscriptionRequest>;
 /** Request message for BatchUpdateSubscription. */
@@ -1651,16 +1651,16 @@ export type UpdateSubscriptionOfferRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for UpdateSubscriptionOffer. */
 export interface UpdateSubscriptionOfferRequest {
-  /** Required. The subscription offer to update. */
-  subscriptionOffer?: SubscriptionOffer | undefined;
   /** Required. The list of fields to be updated. */
   updateMask?: string | undefined;
   /** Required. The version of the available regions being used for the subscription_offer. */
   regionsVersion?: RegionsVersion | undefined;
-  /** Optional. If set to true, and the subscription offer with the given package_name, product_id, base_plan_id and offer_id doesn't exist, an offer will be created. If a new offer is created, update_mask is ignored. */
-  allowMissing?: boolean | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?: UpdateSubscriptionOfferRequestLatencyToleranceEnum | (string & {}) | undefined;
+  /** Required. The subscription offer to update. */
+  subscriptionOffer?: SubscriptionOffer | undefined;
+  /** Optional. If set to true, and the subscription offer with the given package_name, product_id, base_plan_id and offer_id doesn't exist, an offer will be created. If a new offer is created, update_mask is ignored. */
+  allowMissing?: boolean | undefined;
 }
 export type UpdateSubscriptionOfferRequestList = Array<UpdateSubscriptionOfferRequest>;
 /** Request message for BatchUpdateSubscriptionOffers. */
@@ -1669,12 +1669,12 @@ export interface BatchUpdateSubscriptionOffersRequest {
   requests?: UpdateSubscriptionOfferRequestList | undefined;
 }
 export interface BatchUpdateMonetizationSubscriptionsBasePlansOffersRequest extends BatchUpdateSubscriptionOffersRequest {
-  /** Required. The parent base plan (ID) for which the offers should be updated. May be specified as '-' to update offers from multiple base plans. */
-  basePlanId: string;
-  /** Required. The parent app (package name) of the updated subscription offers. Must be equal to the package_name field on all the updated SubscriptionOffer resources. */
-  packageName: string;
   /** Required. The product ID of the parent subscription, if all updated offers belong to the same subscription. If this request spans multiple subscriptions, set this field to "-". Must be set. */
   productId: string;
+  /** Required. The parent app (package name) of the updated subscription offers. Must be equal to the package_name field on all the updated SubscriptionOffer resources. */
+  packageName: string;
+  /** Required. The parent base plan (ID) for which the offers should be updated. May be specified as '-' to update offers from multiple base plans. */
+  basePlanId: string;
 }
 /** Response message for BatchUpdateSubscriptionOffers. */
 export interface BatchUpdateSubscriptionOffersResponse {
@@ -1687,17 +1687,17 @@ export type DeactivatePurchaseOptionRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for UpdatePurchaseOptionState. */
 export interface DeactivatePurchaseOptionRequest {
-  /** Required. The purchase option ID of the purchase option to deactivate. */
-  purchaseOptionId?: string | undefined;
-  /** Required. The parent app (package name) of the purchase option to deactivate. */
-  packageName?: string | undefined;
-  /** Required. The parent one-time product (ID) of the purchase option to deactivate. */
-  productId?: string | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?:
     | DeactivatePurchaseOptionRequestLatencyToleranceEnum
     | (string & {})
     | undefined;
+  /** Required. The parent one-time product (ID) of the purchase option to deactivate. */
+  productId?: string | undefined;
+  /** Required. The parent app (package name) of the purchase option to deactivate. */
+  packageName?: string | undefined;
+  /** Required. The purchase option ID of the purchase option to deactivate. */
+  purchaseOptionId?: string | undefined;
 }
 export type ActivatePurchaseOptionRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_UNSPECIFIED"
@@ -1705,14 +1705,14 @@ export type ActivatePurchaseOptionRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for UpdatePurchaseOptionState. */
 export interface ActivatePurchaseOptionRequest {
-  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
-  latencyTolerance?: ActivatePurchaseOptionRequestLatencyToleranceEnum | (string & {}) | undefined;
+  /** Required. The purchase option ID of the purchase option to activate. */
+  purchaseOptionId?: string | undefined;
   /** Required. The parent app (package name) of the purchase option to activate. */
   packageName?: string | undefined;
   /** Required. The parent one-time product (ID) of the purchase option to activate. */
   productId?: string | undefined;
-  /** Required. The purchase option ID of the purchase option to activate. */
-  purchaseOptionId?: string | undefined;
+  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
+  latencyTolerance?: ActivatePurchaseOptionRequestLatencyToleranceEnum | (string & {}) | undefined;
 }
 /** Request message to update the state of a one-time product purchase option. */
 export interface UpdatePurchaseOptionStateRequest {
@@ -1728,35 +1728,15 @@ export interface BatchUpdatePurchaseOptionStatesRequest {
   requests?: UpdatePurchaseOptionStateRequestList | undefined;
 }
 export interface BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptionsRequest extends BatchUpdatePurchaseOptionStatesRequest {
-  /** Required. The product ID of the parent one-time product, if all updated purchase options belong to the same one-time product. If this batch update spans multiple one-time products, set this field to "-". */
-  productId: string;
   /** Required. The parent app (package name) of the updated purchase options. */
   packageName: string;
+  /** Required. The product ID of the parent one-time product, if all updated purchase options belong to the same one-time product. If this batch update spans multiple one-time products, set this field to "-". */
+  productId: string;
 }
 /** Response message for BatchUpdatePurchaseOptionStates. */
 export interface BatchUpdatePurchaseOptionStatesResponse {
   /** The list of updated one-time products. This list will match the requests one to one, in the same order. */
   oneTimeProducts?: OneTimeProductList | undefined;
-}
-export type DeactivateOneTimeProductOfferRequestLatencyToleranceEnum =
-  | "PRODUCT_UPDATE_LATENCY_TOLERANCE_UNSPECIFIED"
-  | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_SENSITIVE"
-  | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
-/** Request message for DeactivateOneTimeProductOffer. */
-export interface DeactivateOneTimeProductOfferRequest {
-  /** Required. The parent app (package name) of the offer to deactivate. */
-  packageName?: string | undefined;
-  /** Required. The parent purchase option (ID) of the offer to deactivate. */
-  purchaseOptionId?: string | undefined;
-  /** Required. The offer ID of the offer to deactivate. */
-  offerId?: string | undefined;
-  /** Required. The parent one-time product (ID) of the offer to deactivate. */
-  productId?: string | undefined;
-  /** Optional. The latency tolerance for the propagation of this update. Defaults to latency-sensitive. */
-  latencyTolerance?:
-    | DeactivateOneTimeProductOfferRequestLatencyToleranceEnum
-    | (string & {})
-    | undefined;
 }
 export type CancelOneTimeProductOfferRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_UNSPECIFIED"
@@ -1769,23 +1749,43 @@ export interface CancelOneTimeProductOfferRequest {
     | CancelOneTimeProductOfferRequestLatencyToleranceEnum
     | (string & {})
     | undefined;
-  /** Required. The parent app (package name) of the offer to cancel. */
-  packageName?: string | undefined;
-  /** Required. The parent one-time product (ID) of the offer to cancel. */
-  productId?: string | undefined;
   /** Required. The offer ID of the offer to cancel. */
   offerId?: string | undefined;
+  /** Required. The parent one-time product (ID) of the offer to cancel. */
+  productId?: string | undefined;
   /** Required. The parent purchase option (ID) of the offer to cancel. */
   purchaseOptionId?: string | undefined;
+  /** Required. The parent app (package name) of the offer to cancel. */
+  packageName?: string | undefined;
+}
+export type DeactivateOneTimeProductOfferRequestLatencyToleranceEnum =
+  | "PRODUCT_UPDATE_LATENCY_TOLERANCE_UNSPECIFIED"
+  | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_SENSITIVE"
+  | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
+/** Request message for DeactivateOneTimeProductOffer. */
+export interface DeactivateOneTimeProductOfferRequest {
+  /** Required. The parent purchase option (ID) of the offer to deactivate. */
+  purchaseOptionId?: string | undefined;
+  /** Required. The parent app (package name) of the offer to deactivate. */
+  packageName?: string | undefined;
+  /** Required. The parent one-time product (ID) of the offer to deactivate. */
+  productId?: string | undefined;
+  /** Required. The offer ID of the offer to deactivate. */
+  offerId?: string | undefined;
+  /** Optional. The latency tolerance for the propagation of this update. Defaults to latency-sensitive. */
+  latencyTolerance?:
+    | DeactivateOneTimeProductOfferRequestLatencyToleranceEnum
+    | (string & {})
+    | undefined;
 }
 /** Request message to update the state of a one-time product offer. */
 export interface UpdateOneTimeProductOfferStateRequest {
+  /** Cancels an offer. Once cancelled, the offer is not available to users. Any pending orders related to this offer will be cancelled. This state transition is specific to pre-orders. */
+  cancelOneTimeProductOfferRequest?: CancelOneTimeProductOfferRequest | undefined;
   /** Deactivates an offer. Once deactivated, the offer is no longer available to users. This state transition is specific to discounted and game reward offers. */
   deactivateOneTimeProductOfferRequest?: DeactivateOneTimeProductOfferRequest | undefined;
   /** Activates an offer. Once activated, the offer is available to users, as long as its conditions are met. */
   activateOneTimeProductOfferRequest?: ActivateOneTimeProductOfferRequest | undefined;
-  /** Cancels an offer. Once cancelled, the offer is not available to users. Any pending orders related to this offer will be cancelled. This state transition is specific to pre-orders. */
-  cancelOneTimeProductOfferRequest?: CancelOneTimeProductOfferRequest | undefined;
 }
 export type UpdateOneTimeProductOfferStateRequestList =
   Array<UpdateOneTimeProductOfferStateRequest>;
@@ -1795,12 +1795,12 @@ export interface BatchUpdateOneTimeProductOfferStatesRequest {
   requests?: UpdateOneTimeProductOfferStateRequestList | undefined;
 }
 export interface BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends BatchUpdateOneTimeProductOfferStatesRequest {
-  /** Required. The parent app (package name) of the updated one-time product offers. */
-  packageName: string;
   /** Required. The product ID of the parent one-time product, if all updated offers belong to the same one-time product. If this batch update spans multiple one-time products, set this field to "-". */
   productId: string;
   /** Required. The purchase option ID of the parent purchase option, if all updated offers belong to the same purchase option. If this batch update spans multiple purchase options, set this field to "-". */
   purchaseOptionId: string;
+  /** Required. The parent app (package name) of the updated one-time product offers. */
+  packageName: string;
 }
 /** Response message for BatchUpdateOneTimeProductOfferStates. */
 export interface BatchUpdateOneTimeProductOfferStatesResponse {
@@ -1813,21 +1813,21 @@ export type DeactivateBasePlanRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for DeactivateBasePlan. */
 export interface DeactivateBasePlanRequest {
-  /** Required. The parent subscription (ID) of the base plan to deactivate. */
-  productId?: string | undefined;
-  /** Required. The unique base plan ID of the base plan to deactivate. */
-  basePlanId?: string | undefined;
-  /** Required. The parent app (package name) of the base plan to deactivate. */
-  packageName?: string | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?: DeactivateBasePlanRequestLatencyToleranceEnum | (string & {}) | undefined;
+  /** Required. The unique base plan ID of the base plan to deactivate. */
+  basePlanId?: string | undefined;
+  /** Required. The parent subscription (ID) of the base plan to deactivate. */
+  productId?: string | undefined;
+  /** Required. The parent app (package name) of the base plan to deactivate. */
+  packageName?: string | undefined;
 }
 /** Request message to update the state of a subscription base plan. */
 export interface UpdateBasePlanStateRequest {
-  /** Deactivates a base plan. Once deactivated, the base plan will become unavailable to new subscribers, but existing subscribers will maintain their subscription */
-  deactivateBasePlanRequest?: DeactivateBasePlanRequest | undefined;
   /** Activates a base plan. Once activated, base plans will be available to new subscribers. */
   activateBasePlanRequest?: ActivateBasePlanRequest | undefined;
+  /** Deactivates a base plan. Once deactivated, the base plan will become unavailable to new subscribers, but existing subscribers will maintain their subscription */
+  deactivateBasePlanRequest?: DeactivateBasePlanRequest | undefined;
 }
 export type UpdateBasePlanStateRequestList = Array<UpdateBasePlanStateRequest>;
 /** Request message for BatchUpdateBasePlanStates. */
@@ -1836,10 +1836,10 @@ export interface BatchUpdateBasePlanStatesRequest {
   requests?: UpdateBasePlanStateRequestList | undefined;
 }
 export interface BatchUpdateStatesMonetizationSubscriptionsBasePlansRequest extends BatchUpdateBasePlanStatesRequest {
-  /** Required. The product ID of the parent subscription, if all updated base plans belong to the same subscription. If this batch update spans multiple subscriptions, set this field to "-". Must be set. */
-  productId: string;
   /** Required. The parent app (package name) of the updated base plans. */
   packageName: string;
+  /** Required. The product ID of the parent subscription, if all updated base plans belong to the same subscription. If this batch update spans multiple subscriptions, set this field to "-". Must be set. */
+  productId: string;
 }
 /** Response message for BatchUpdateBasePlanStates. */
 export interface BatchUpdateBasePlanStatesResponse {
@@ -1852,19 +1852,19 @@ export type DeactivateSubscriptionOfferRequestLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 /** Request message for DeactivateSubscriptionOffer. */
 export interface DeactivateSubscriptionOfferRequest {
+  /** Required. The parent base plan (ID) of the offer to deactivate. */
+  basePlanId?: string | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?:
     | DeactivateSubscriptionOfferRequestLatencyToleranceEnum
     | (string & {})
     | undefined;
-  /** Required. The parent base plan (ID) of the offer to deactivate. */
-  basePlanId?: string | undefined;
+  /** Required. The unique offer ID of the offer to deactivate. */
+  offerId?: string | undefined;
   /** Required. The parent app (package name) of the offer to deactivate. */
   packageName?: string | undefined;
   /** Required. The parent subscription (ID) of the offer to deactivate. */
   productId?: string | undefined;
-  /** Required. The unique offer ID of the offer to deactivate. */
-  offerId?: string | undefined;
 }
 /** Request message to update the state of a subscription offer. */
 export interface UpdateSubscriptionOfferStateRequest {
@@ -1906,16 +1906,16 @@ export interface CancelApprecoveryRequest {
 export interface CancelAppRecoveryResponse {}
 export interface CancelMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends Omit<
   CancelOneTimeProductOfferRequest,
-  "packageName" | "productId" | "offerId" | "purchaseOptionId"
+  "offerId" | "productId" | "purchaseOptionId" | "packageName"
 > {
   /** Required. The offer ID of the offer to cancel. */
   offerId: string;
+  /** Required. The parent app (package name) of the offer to cancel. */
+  packageName: string;
   /** Required. The parent purchase option (ID) of the offer to cancel. */
   purchaseOptionId: string;
   /** Required. The parent one-time product (ID) of the offer to cancel. */
   productId: string;
-  /** Required. The parent app (package name) of the offer to cancel. */
-  packageName: string;
 }
 /** Request for the purchases.subscriptionsv2.cancelplantransition API. */
 export interface CancelPlanTransitionRequest {
@@ -1935,10 +1935,10 @@ export interface CancelPlanTransitionResponse {}
 export interface CancelPurchasesSubscriptionsRequest {
   /** The package name of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
-  /** Note: Since May 21, 2025, subscription_id is not required, and not recommended for subscription with add-ons. The purchased subscription ID (for example, 'monthly001'). */
-  subscriptionId: string;
   /** The token provided to the user's device when the subscription was purchased. */
   token: string;
+  /** Note: Since May 21, 2025, subscription_id is not required, and not recommended for subscription with add-ons. The purchased subscription ID (for example, 'monthly001'). */
+  subscriptionId: string;
 }
 export interface CancelPurchasesSubscriptionsResponse {}
 export type CancellationContextCancellationTypeEnum =
@@ -1970,14 +1970,14 @@ export type CommitEditsChangesInReviewBehaviorEnum =
   | "CANCEL_IN_REVIEW_AND_SUBMIT"
   | "ERROR_IF_IN_REVIEW";
 export interface CommitEditsRequest {
-  /** Package name of the app. */
-  packageName: string;
   /** When a rejection happens, the parameter will make sure that the changes in this edit won't be reviewed until they are explicitly sent for review from within the Google Play Console UI. These changes will be added to any other changes that are not yet sent for review. */
   changesNotSentForReview?: boolean | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Optional. Specify how the API should behave if there are changes currently in review. If this value is not set, it will default to "CANCEL_IN_REVIEW_AND_SUBMIT", which will cancel the changes in review and then send all the changes for publishing. */
   changesInReviewBehavior?: CommitEditsChangesInReviewBehaviorEnum | (string & {}) | undefined;
+  /** Package name of the app. */
+  packageName: string;
 }
 /** An app edit. The resource for EditsService. */
 export interface AppEdit {
@@ -1989,10 +1989,10 @@ export interface AppEdit {
 export interface ConsumePurchasesProductsRequest {
   /** The token provided to the user's device when the inapp product was purchased. */
   token: string;
-  /** The package name of the application the inapp product was sold in (for example, 'com.some.thing'). */
-  packageName: string;
   /** The inapp product SKU (for example, 'com.some.thing.inapp1'). */
   productId: string;
+  /** The package name of the application the inapp product was sold in (for example, 'com.some.thing'). */
+  packageName: string;
 }
 export interface ConsumePurchasesProductsResponse {}
 /** Request message for ConvertRegionPrices. */
@@ -2006,38 +2006,40 @@ export interface ConvertRegionPricesMonetizationRequest extends ConvertRegionPri
   /** Required. The app package name. */
   packageName: string;
 }
+/** Converted other regions prices. */
+export interface ConvertedOtherRegionsPrice {
+  /** Price in USD to use for the "Other regions" location exclusive of taxes. */
+  usdPrice?: Money | undefined;
+  /** Price in EUR to use for the "Other regions" location exclusive of taxes. */
+  eurPrice?: Money | undefined;
+}
 /** A converted region price. */
 export interface ConvertedRegionPrice {
   /** The region code of the region. */
   regionCode?: string | undefined;
-  /** The tax amount of the converted price. */
-  taxAmount?: Money | undefined;
   /** The converted price tax inclusive. */
   price?: Money | undefined;
+  /** The tax amount of the converted price. */
+  taxAmount?: Money | undefined;
 }
 export type ConvertedRegionPriceMap = { [key: string]: ConvertedRegionPrice | undefined };
-/** Converted other regions prices. */
-export interface ConvertedOtherRegionsPrice {
-  /** Price in EUR to use for the "Other regions" location exclusive of taxes. */
-  eurPrice?: Money | undefined;
-  /** Price in USD to use for the "Other regions" location exclusive of taxes. */
-  usdPrice?: Money | undefined;
-}
 /** Response message for ConvertRegionPrices. */
 export interface ConvertRegionPricesResponse {
-  /** Map from region code to converted region price. */
-  convertedRegionPrices?: ConvertedRegionPriceMap | undefined;
-  /** Converted other regions prices in USD and EUR, to use for countries where Play doesn't support a country's local currency. */
-  convertedOtherRegionsPrice?: ConvertedOtherRegionsPrice | undefined;
   /** The region version at which the prices were generated. */
   regionVersion?: RegionsVersion | undefined;
+  /** Converted other regions prices in USD and EUR, to use for countries where Play doesn't support a country's local currency. */
+  convertedOtherRegionsPrice?: ConvertedOtherRegionsPrice | undefined;
+  /** Map from region code to converted region price. */
+  convertedRegionPrices?: ConvertedRegionPriceMap | undefined;
 }
-/** Representation of a system feature. */
-export interface SystemFeature {
-  /** The name of the feature. */
+/** A set of user countries. A country set determines what variation of app content gets served to a specific location. */
+export interface UserCountrySet {
+  /** Country set name. */
   name?: string | undefined;
+  /** List of country codes representing countries. A Country code is represented in ISO 3166 alpha-2 format. For Example:- "IT" for Italy, "GE" for Georgia. */
+  countryCodes?: StringList | undefined;
 }
-export type SystemFeatureList = Array<SystemFeature>;
+export type UserCountrySetList = Array<UserCountrySet>;
 /** Identifier of a device. */
 export interface DeviceId {
   /** Value of Build.BRAND. */
@@ -2046,6 +2048,19 @@ export interface DeviceId {
   buildDevice?: string | undefined;
 }
 export type DeviceIdList = Array<DeviceId>;
+/** Conditions about a device's RAM capabilities. */
+export interface DeviceRam {
+  /** Maximum RAM in bytes (bound excluded). */
+  maxBytes?: string | undefined;
+  /** Minimum RAM in bytes (bound included). */
+  minBytes?: string | undefined;
+}
+/** Representation of a system feature. */
+export interface SystemFeature {
+  /** The name of the feature. */
+  name?: string | undefined;
+}
+export type SystemFeatureList = Array<SystemFeature>;
 /** Representation of a System-on-Chip (SoC) of an Android device. Can be used to target S+ devices. */
 export interface SystemOnChip {
   /** Required. The designer of the SoC, eg. "Google" Value of build property "ro.soc.manufacturer" https://developer.android.com/reference/android/os/Build#SOC_MANUFACTURER Required. */
@@ -2054,27 +2069,20 @@ export interface SystemOnChip {
   model?: string | undefined;
 }
 export type SystemOnChipList = Array<SystemOnChip>;
-/** Conditions about a device's RAM capabilities. */
-export interface DeviceRam {
-  /** Maximum RAM in bytes (bound excluded). */
-  maxBytes?: string | undefined;
-  /** Minimum RAM in bytes (bound included). */
-  minBytes?: string | undefined;
-}
 /** Selector for a device group. A selector consists of a set of conditions on the device that should all match (logical AND) to determine a device group eligibility. For instance, if a selector specifies RAM conditions, device model inclusion and device model exclusion, a device is considered to match if: device matches RAM conditions AND device matches one of the included device models AND device doesn't match excluded device models */
 export interface DeviceSelector {
-  /** A device that has any of these system features is excluded by this selector, even if it matches all other conditions. */
-  forbiddenSystemFeatures?: SystemFeatureList | undefined;
   /** Device models excluded by this selector, even if they match all other conditions. */
   excludedDeviceIds?: DeviceIdList | undefined;
-  /** Device models included by this selector. */
-  includedDeviceIds?: DeviceIdList | undefined;
-  /** Optional. The SoCs included by this selector. Only works for Android S+ devices. */
-  systemOnChips?: SystemOnChipList | undefined;
-  /** A device needs to have all these system features to be included by the selector. */
-  requiredSystemFeatures?: SystemFeatureList | undefined;
   /** Conditions on the device's RAM. */
   deviceRam?: DeviceRam | undefined;
+  /** A device that has any of these system features is excluded by this selector, even if it matches all other conditions. */
+  forbiddenSystemFeatures?: SystemFeatureList | undefined;
+  /** Optional. The SoCs included by this selector. Only works for Android S+ devices. */
+  systemOnChips?: SystemOnChipList | undefined;
+  /** Device models included by this selector. */
+  includedDeviceIds?: DeviceIdList | undefined;
+  /** A device needs to have all these system features to be included by the selector. */
+  requiredSystemFeatures?: SystemFeatureList | undefined;
 }
 export type DeviceSelectorList = Array<DeviceSelector>;
 /** A group of devices. A group is defined by a set of device selectors. A device belongs to the group if it matches any selector (logical OR). */
@@ -2087,10 +2095,10 @@ export interface DeviceGroup {
 export type DeviceGroupList = Array<DeviceGroup>;
 /** A single device tier. Devices matching any of the device groups in device_group_names are considered to match the tier. */
 export interface DeviceTier {
-  /** The priority level of the tier. Tiers are evaluated in descending order of level: the highest level tier has the highest priority. The highest tier matching a given device is selected for that device. You should use a contiguous range of levels for your tiers in a tier set; tier levels in a tier set must be unique. For instance, if your tier set has 4 tiers (including the global fallback), you should define tiers 1, 2 and 3 in this configuration. Note: tier 0 is implicitly defined as a global fallback and selected for devices that don't match any of the tiers explicitly defined here. You mustn't define level 0 explicitly in this configuration. */
-  level?: number | undefined;
   /** Groups of devices included in this tier. These groups must be defined explicitly under device_groups in this configuration. */
   deviceGroupNames?: StringList | undefined;
+  /** The priority level of the tier. Tiers are evaluated in descending order of level: the highest level tier has the highest priority. The highest tier matching a given device is selected for that device. You should use a contiguous range of levels for your tiers in a tier set; tier levels in a tier set must be unique. For instance, if your tier set has 4 tiers (including the global fallback), you should define tiers 1, 2 and 3 in this configuration. Note: tier 0 is implicitly defined as a global fallback and selected for devices that don't match any of the tiers explicitly defined here. You mustn't define level 0 explicitly in this configuration. */
+  level?: number | undefined;
 }
 export type DeviceTierList = Array<DeviceTier>;
 /** A set of device tiers. A tier set determines what variation of app content gets served to a specific device, for device-targeted content. You should assign a priority level to each tier, which determines the ordering by which they are evaluated by Play. See the documentation of DeviceTier.level for more details. */
@@ -2098,24 +2106,16 @@ export interface DeviceTierSet {
   /** Device tiers belonging to the set. */
   deviceTiers?: DeviceTierList | undefined;
 }
-/** A set of user countries. A country set determines what variation of app content gets served to a specific location. */
-export interface UserCountrySet {
-  /** Country set name. */
-  name?: string | undefined;
-  /** List of country codes representing countries. A Country code is represented in ISO 3166 alpha-2 format. For Example:- "IT" for Italy, "GE" for Georgia. */
-  countryCodes?: StringList | undefined;
-}
-export type UserCountrySetList = Array<UserCountrySet>;
 /** Configuration describing device targeting criteria for the content of an app. */
 export interface DeviceTierConfig {
-  /** Definition of device groups for the app. */
-  deviceGroups?: DeviceGroupList | undefined;
-  /** Definition of the set of device tiers for the app. */
-  deviceTierSet?: DeviceTierSet | undefined;
-  /** Output only. The device tier config ID. */
-  deviceTierConfigId?: string | undefined;
   /** Definition of user country sets for the app. */
   userCountrySets?: UserCountrySetList | undefined;
+  /** Definition of device groups for the app. */
+  deviceGroups?: DeviceGroupList | undefined;
+  /** Output only. The device tier config ID. */
+  deviceTierConfigId?: string | undefined;
+  /** Definition of the set of device tiers for the app. */
+  deviceTierSet?: DeviceTierSet | undefined;
 }
 export interface CreateApplicationsDeviceTierConfigsRequest extends DeviceTierConfig {
   /** Whether the service should accept device IDs that are unknown to Play's device catalog. */
@@ -2123,42 +2123,42 @@ export interface CreateApplicationsDeviceTierConfigsRequest extends DeviceTierCo
   /** Package name of the app. */
   packageName: string;
 }
-/** Object representation for Remote in-app update action type. */
-export interface RemoteInAppUpdate {
-  /** Required. Set to true if Remote In-App Update action type is needed. */
-  isRemoteInAppUpdateRequested?: boolean | undefined;
-}
-/** Data format for a continuous range of app versions. */
-export interface AppVersionRange {
-  /** Lowest app version in the range, inclusive. */
-  versionCodeStart?: string | undefined;
-  /** Highest app version in the range, inclusive. */
-  versionCodeEnd?: string | undefined;
-}
 /** Data format for a list of app versions. */
 export interface AppVersionList {
   /** List of app version codes. */
   versionCodes?: StringList | undefined;
 }
+/** Data format for a continuous range of app versions. */
+export interface AppVersionRange {
+  /** Highest app version in the range, inclusive. */
+  versionCodeEnd?: string | undefined;
+  /** Lowest app version in the range, inclusive. */
+  versionCodeStart?: string | undefined;
+}
 /** Targeting details for a recovery action such as regions, android sdk levels, app versions etc. */
 export interface Targeting {
-  /** All users are targeted. */
-  allUsers?: AllUsers | undefined;
-  /** Targeting is based on android api levels of devices. */
-  androidSdks?: AndroidSdks | undefined;
+  /** Target version codes as a list. */
+  versionList?: AppVersionList | undefined;
   /** Targeting is based on the user account region. */
   regions?: Regions | undefined;
   /** Target version codes as a range. */
   versionRange?: AppVersionRange | undefined;
-  /** Target version codes as a list. */
-  versionList?: AppVersionList | undefined;
+  /** All users are targeted. */
+  allUsers?: AllUsers | undefined;
+  /** Targeting is based on android api levels of devices. */
+  androidSdks?: AndroidSdks | undefined;
+}
+/** Object representation for Remote in-app update action type. */
+export interface RemoteInAppUpdate {
+  /** Required. Set to true if Remote In-App Update action type is needed. */
+  isRemoteInAppUpdateRequested?: boolean | undefined;
 }
 /** Request message for CreateDraftAppRecovery. */
 export interface CreateDraftAppRecoveryRequest {
-  /** Action type is remote in-app update. As a consequence of this action, a downloadable recovery module is also created for testing purposes. */
-  remoteInAppUpdate?: RemoteInAppUpdate | undefined;
   /** Specifies targeting criteria for the recovery action such as regions, android sdk versions, app versions etc. */
   targeting?: Targeting | undefined;
+  /** Action type is remote in-app update. As a consequence of this action, a downloadable recovery module is also created for testing purposes. */
+  remoteInAppUpdate?: RemoteInAppUpdate | undefined;
 }
 export interface CreateApprecoveryRequest extends CreateDraftAppRecoveryRequest {
   /** Required. Package name of the app on which recovery action is performed. */
@@ -2188,22 +2188,22 @@ export interface RemoteInAppUpdateData {
 }
 /** Information about an app recovery action. */
 export interface AppRecoveryAction {
+  /** Timestamp of when the app recovery action is canceled by the developer. Only set if the recovery action has been canceled. */
+  cancelTime?: string | undefined;
+  /** Specifies targeting criteria for the recovery action such as regions, android sdk versions, app versions etc. */
+  targeting?: Targeting | undefined;
+  /** ID corresponding to the app recovery action. */
+  appRecoveryId?: string | undefined;
+  /** Timestamp of when the developer last updated recovery action. In case the action is cancelled, it corresponds to cancellation time. It is always set after creation of the recovery action. */
+  lastUpdateTime?: string | undefined;
+  /** Timestamp of when the app recovery action is created by the developer. It is always set after creation of the recovery action. */
+  createTime?: string | undefined;
   /** The status of the recovery action. */
   status?: AppRecoveryActionStatusEnum | undefined;
   /** Timestamp of when the app recovery action is deployed to the users. Only set if the recovery action has been deployed. */
   deployTime?: string | undefined;
-  /** Timestamp of when the app recovery action is canceled by the developer. Only set if the recovery action has been canceled. */
-  cancelTime?: string | undefined;
-  /** Timestamp of when the app recovery action is created by the developer. It is always set after creation of the recovery action. */
-  createTime?: string | undefined;
-  /** ID corresponding to the app recovery action. */
-  appRecoveryId?: string | undefined;
-  /** Specifies targeting criteria for the recovery action such as regions, android sdk versions, app versions etc. */
-  targeting?: Targeting | undefined;
   /** Data about the remote in-app update action such as such as recovered user base, recoverable user base etc. Set only if the recovery action type is Remote In-App Update. */
   remoteInAppUpdateData?: RemoteInAppUpdateData | undefined;
-  /** Timestamp of when the developer last updated recovery action. In case the action is cancelled, it corresponds to cancellation time. It is always set after creation of the recovery action. */
-  lastUpdateTime?: string | undefined;
 }
 /** Request to create a new app record for an app store hosted app. */
 export interface CreateAppStoreHostedAppRequest {
@@ -2216,26 +2216,33 @@ export interface CreateappstorehostedappAppstoreappsreviewRequest extends Create
 }
 /** Response for creating a new app record for an app store hosted app. */
 export interface CreateAppStoreHostedAppResponse {}
-export type TrackConfigTypeEnum = "TRACK_TYPE_UNSPECIFIED" | "CLOSED_TESTING";
 export type TrackConfigFormFactorEnum =
   | "FORM_FACTOR_UNSPECIFIED"
   | "DEFAULT"
   | "WEAR"
   | "AUTOMOTIVE";
+export type TrackConfigTypeEnum = "TRACK_TYPE_UNSPECIFIED" | "CLOSED_TESTING";
 /** Configurations of the new track. */
 export interface TrackConfig {
-  /** Required. Identifier of the new track. For default tracks, this field consists of the track alias only. Form factor tracks have a special prefix as an identifier, for example `wear:production`, `automotive:production`. This prefix must match the value of the `form_factor` field, if it is not a default track. [More on track name](https://developers.google.com/android-publisher/tracks#ff-track-name) */
-  track?: string | undefined;
-  /** Required. Type of the new track. Currently, the only supported value is closedTesting. */
-  type?: TrackConfigTypeEnum | (string & {}) | undefined;
   /** Required. Form factor of the new track. Defaults to the default track. */
   formFactor?: TrackConfigFormFactorEnum | (string & {}) | undefined;
+  /** Required. Type of the new track. Currently, the only supported value is closedTesting. */
+  type?: TrackConfigTypeEnum | (string & {}) | undefined;
+  /** Required. Identifier of the new track. For default tracks, this field consists of the track alias only. Form factor tracks have a special prefix as an identifier, for example `wear:production`, `automotive:production`. This prefix must match the value of the `form_factor` field, if it is not a default track. [More on track name](https://developers.google.com/android-publisher/tracks#ff-track-name) */
+  track?: string | undefined;
 }
 export interface CreateEditsTracksRequest extends TrackConfig {
   /** Required. Identifier of the edit. */
   editId: string;
   /** Required. Package name of the app. */
   packageName: string;
+}
+/** Country targeting specification. */
+export interface CountryTargeting {
+  /** Include "rest of world" as well as explicitly targeted countries. */
+  includeRestOfWorld?: boolean | undefined;
+  /** Countries to target, specified as two letter [CLDR codes](https://unicode.org/cldr/charts/latest/supplemental/territory_containment_un_m_49.html). */
+  countries?: StringList | undefined;
 }
 export type TrackReleaseStatusEnum =
   | "statusUnspecified"
@@ -2245,96 +2252,69 @@ export type TrackReleaseStatusEnum =
   | "completed";
 /** Localized text in given language. */
 export interface LocalizedText {
-  /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
-  language?: string | undefined;
   /** The text in the given language. */
   text?: string | undefined;
+  /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
+  language?: string | undefined;
 }
 export type LocalizedTextList = Array<LocalizedText>;
-/** Country targeting specification. */
-export interface CountryTargeting {
-  /** Countries to target, specified as two letter [CLDR codes](https://unicode.org/cldr/charts/latest/supplemental/territory_containment_un_m_49.html). */
-  countries?: StringList | undefined;
-  /** Include "rest of world" as well as explicitly targeted countries. */
-  includeRestOfWorld?: boolean | undefined;
-}
 /** A release within a track. */
 export interface TrackRelease {
-  /** The release name. Not required to be unique. If not set, the name is generated from the APK's version_name. If the release contains multiple APKs, the name is generated from the date. */
-  name?: string | undefined;
+  /** Restricts a release to a specific set of countries. Note this is only allowed to be set for inProgress releases in the production track. */
+  countryTargeting?: CountryTargeting | undefined;
   /** The status of the release. */
   status?: TrackReleaseStatusEnum | (string & {}) | undefined;
-  /** In-app update priority of the release. All newly added APKs in the release will be considered at this priority. Can take values in the range [0, 5], with 5 the highest priority. Defaults to 0. in_app_update_priority can not be updated once the release is rolled out. See https://developer.android.com/guide/playcore/in-app-updates. */
-  inAppUpdatePriority?: number | undefined;
-  /** Version codes of all APKs in the release. Must include version codes to retain from previous releases. */
-  versionCodes?: StringList | undefined;
+  /** The release name. Not required to be unique. If not set, the name is generated from the APK's version_name. If the release contains multiple APKs, the name is generated from the date. */
+  name?: string | undefined;
   /** A description of what is new in this release. */
   releaseNotes?: LocalizedTextList | undefined;
   /** Fraction of users who are eligible for a staged release. 0 < fraction < 1. Can only be set when status is "inProgress" or "halted". */
   userFraction?: number | undefined;
-  /** Restricts a release to a specific set of countries. Note this is only allowed to be set for inProgress releases in the production track. */
-  countryTargeting?: CountryTargeting | undefined;
+  /** Version codes of all APKs in the release. Must include version codes to retain from previous releases. */
+  versionCodes?: StringList | undefined;
+  /** In-app update priority of the release. All newly added APKs in the release will be considered at this priority. Can take values in the range [0, 5], with 5 the highest priority. Defaults to 0. in_app_update_priority can not be updated once the release is rolled out. See https://developer.android.com/guide/playcore/in-app-updates. */
+  inAppUpdatePriority?: number | undefined;
 }
 export type TrackReleaseList = Array<TrackRelease>;
 /** A track configuration. The resource for TracksService. */
 export interface Track {
-  /** Identifier of the track. Form factor tracks have a special prefix as an identifier, for example `wear:production`, `automotive:production`. [More on track name](https://developers.google.com/android-publisher/tracks#ff-track-name) */
-  track?: string | undefined;
   /** In a read request, represents all active releases in the track. In an update request, represents desired changes. */
   releases?: TrackReleaseList | undefined;
+  /** Identifier of the track. Form factor tracks have a special prefix as an identifier, for example `wear:production`, `automotive:production`. [More on track name](https://developers.google.com/android-publisher/tracks#ff-track-name) */
+  track?: string | undefined;
+}
+/** Represents a one-time transaction. */
+export interface OneTimeExternalTransaction {
+  /** Input only. Provided during the call to Create. Retrieved from the client when the alternative billing flow is launched. */
+  externalTransactionToken?: string | Redacted.Redacted<string> | undefined;
 }
 /** Represents a transaction performed using a test account. These transactions will not be charged by Google. */
 export type ExternalTransactionTestPurchase = OneTimeProductOfferNoPriceOverrideOptions;
-export type ExternalContentLinkDetailsLinkTypeEnum =
-  | "EXTERNAL_CONTENT_LINK_TYPE_UNSPECIFIED"
-  | "LINK_TO_DIGITAL_CONTENT_OFFER"
-  | "LINK_TO_APP_DOWNLOAD";
-export type ExternalContentLinkDetailsExternalAppCategoryEnum =
-  | "EXTERNAL_CONTENT_APP_CATEGORY_UNSPECIFIED"
-  | "APP"
-  | "GAME";
-/** Reporting details unique to the external content link program. */
-export interface ExternalContentLinkDetails {
-  /** Required. The type content being reported by this transaction. */
-  linkType?: ExternalContentLinkDetailsLinkTypeEnum | (string & {}) | undefined;
-  /** Optional. The package name of the app downloaded through this transaction. Only required for app installs. */
-  installedAppPackage?: string | undefined;
-  /** Optional. The category of the downlaoded app. This must match the category provided in Play Console during the external app verification process. Only required for app installs. */
-  externalAppCategory?:
-    | ExternalContentLinkDetailsExternalAppCategoryEnum
-    | (string & {})
-    | undefined;
-}
 export type ExternalTransactionTransactionStateEnum =
   | "TRANSACTION_STATE_UNSPECIFIED"
   | "TRANSACTION_REPORTED"
   | "TRANSACTION_CANCELED";
-/** User's address for the external transaction. */
-export interface ExternalTransactionAddress {
-  /** Required. Two letter region code based on ISO-3166-1 Alpha-2 (UN region codes). */
-  regionCode?: string | undefined;
-  /** Optional. Top-level administrative subdivision of the country/region. Only required for transactions in India. Valid values are "ANDAMAN AND NICOBAR ISLANDS", "ANDHRA PRADESH", "ARUNACHAL PRADESH", "ASSAM", "BIHAR", "CHANDIGARH", "CHHATTISGARH", "DADRA AND NAGAR HAVELI", "DADRA AND NAGAR HAVELI AND DAMAN AND DIU", "DAMAN AND DIU", "DELHI", "GOA", "GUJARAT", "HARYANA", "HIMACHAL PRADESH", "JAMMU AND KASHMIR", "JHARKHAND", "KARNATAKA", "KERALA", "LADAKH", "LAKSHADWEEP", "MADHYA PRADESH", "MAHARASHTRA", "MANIPUR", "MEGHALAYA", "MIZORAM", "NAGALAND", "ODISHA", "PUDUCHERRY", "PUNJAB", "RAJASTHAN", "SIKKIM", "TAMIL NADU", "TELANGANA", "TRIPURA", "UTTAR PRADESH", "UTTARAKHAND", and "WEST BENGAL". */
-  administrativeArea?: string | undefined;
-}
-export type ExternalOfferDetailsInstalledAppCategoryEnum =
-  | "EXTERNAL_OFFER_APP_CATEGORY_UNSPECIFIED"
-  | "APP"
-  | "GAME";
 export type ExternalOfferDetailsLinkTypeEnum =
   | "EXTERNAL_OFFER_LINK_TYPE_UNSPECIFIED"
   | "LINK_TO_DIGITAL_CONTENT_OFFER"
   | "LINK_TO_APP_DOWNLOAD";
+export type ExternalOfferDetailsInstalledAppCategoryEnum =
+  | "EXTERNAL_OFFER_APP_CATEGORY_UNSPECIFIED"
+  | "APP"
+  | "GAME";
 /** Reporting details unique to the external offers program. */
 export interface ExternalOfferDetails {
-  /** Optional. The category of the downloaded app though this transaction. This must match the category provided in Play Console during the external app verification process. Only required for app downloads. */
-  installedAppCategory?: ExternalOfferDetailsInstalledAppCategoryEnum | (string & {}) | undefined;
   /** Optional. The type of content being reported by this transaction. Required when reporting app downloads or purchased digital content offers made in app installed through Google Play. */
   linkType?: ExternalOfferDetailsLinkTypeEnum | (string & {}) | undefined;
   /** Optional. The package name of the app downloaded through this transaction. Required when link_type is LINK_TO_APP_DOWNLOAD. */
   installedAppPackage?: string | undefined;
   /** Optional. The external transaction id associated with the app download event through an external link. Required when reporting transactions made in externally installed apps. */
   appDownloadEventExternalTransactionId?: string | undefined;
+  /** Optional. The category of the downloaded app though this transaction. This must match the category provided in Play Console during the external app verification process. Only required for app downloads. */
+  installedAppCategory?: ExternalOfferDetailsInstalledAppCategoryEnum | (string & {}) | undefined;
 }
+/** Details of a recurring external transaction product which doesn't belong to any other more specific category. */
+export type OtherRecurringProduct = OneTimeProductOfferNoPriceOverrideOptions;
 export type ExternalSubscriptionSubscriptionTypeEnum =
   | "SUBSCRIPTION_TYPE_UNSPECIFIED"
   | "RECURRING"
@@ -2348,12 +2328,12 @@ export type RecurringExternalTransactionMigratedTransactionProgramEnum =
   | "EXTERNAL_TRANSACTION_PROGRAM_UNSPECIFIED"
   | "USER_CHOICE_BILLING"
   | "ALTERNATIVE_BILLING_ONLY";
-/** Details of a recurring external transaction product which doesn't belong to any other more specific category. */
-export type OtherRecurringProduct = OneTimeProductOfferNoPriceOverrideOptions;
 /** Represents a transaction that is part of a recurring series of payments. This can be a subscription or a one-time product with multiple payments (such as preorder). */
 export interface RecurringExternalTransaction {
-  /** Input only. Provided during the call to Create. Retrieved from the client when the alternative billing flow is launched. Required only for the initial purchase. */
-  externalTransactionToken?: string | Redacted.Redacted<string> | undefined;
+  /** Details of a recurring external transaction product which doesn't belong to any other specific category. */
+  otherRecurringProduct?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The external transaction id of the first transaction of this recurring series of transactions. For example, for a subscription this would be the transaction id of the first payment. Required when creating recurring external transactions. */
+  initialExternalTransactionId?: string | undefined;
   /** Details of an external subscription. */
   externalSubscription?: ExternalSubscription | undefined;
   /** Input only. Provided during the call to Create. Must only be used when migrating a subscription from manual monthly reporting to automated reporting. */
@@ -2361,59 +2341,79 @@ export interface RecurringExternalTransaction {
     | RecurringExternalTransactionMigratedTransactionProgramEnum
     | (string & {})
     | undefined;
-  /** Details of a recurring external transaction product which doesn't belong to any other specific category. */
-  otherRecurringProduct?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** The external transaction id of the first transaction of this recurring series of transactions. For example, for a subscription this would be the transaction id of the first payment. Required when creating recurring external transactions. */
-  initialExternalTransactionId?: string | undefined;
-}
-/** Represents a one-time transaction. */
-export interface OneTimeExternalTransaction {
-  /** Input only. Provided during the call to Create. Retrieved from the client when the alternative billing flow is launched. */
+  /** Input only. Provided during the call to Create. Retrieved from the client when the alternative billing flow is launched. Required only for the initial purchase. */
   externalTransactionToken?: string | Redacted.Redacted<string> | undefined;
+}
+export type ExternalContentLinkDetailsLinkTypeEnum =
+  | "EXTERNAL_CONTENT_LINK_TYPE_UNSPECIFIED"
+  | "LINK_TO_DIGITAL_CONTENT_OFFER"
+  | "LINK_TO_APP_DOWNLOAD";
+export type ExternalContentLinkDetailsExternalAppCategoryEnum =
+  | "EXTERNAL_CONTENT_APP_CATEGORY_UNSPECIFIED"
+  | "APP"
+  | "GAME";
+/** Reporting details unique to the external content link program. */
+export interface ExternalContentLinkDetails {
+  /** Required. The type content being reported by this transaction. */
+  linkType?: ExternalContentLinkDetailsLinkTypeEnum | (string & {}) | undefined;
+  /** Optional. The category of the downlaoded app. This must match the category provided in Play Console during the external app verification process. Only required for app installs. */
+  externalAppCategory?:
+    | ExternalContentLinkDetailsExternalAppCategoryEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The package name of the app downloaded through this transaction. Only required for app installs. */
+  installedAppPackage?: string | undefined;
+}
+/** User's address for the external transaction. */
+export interface ExternalTransactionAddress {
+  /** Optional. Top-level administrative subdivision of the country/region. Only required for transactions in India. Valid values are "ANDAMAN AND NICOBAR ISLANDS", "ANDHRA PRADESH", "ARUNACHAL PRADESH", "ASSAM", "BIHAR", "CHANDIGARH", "CHHATTISGARH", "DADRA AND NAGAR HAVELI", "DADRA AND NAGAR HAVELI AND DAMAN AND DIU", "DAMAN AND DIU", "DELHI", "GOA", "GUJARAT", "HARYANA", "HIMACHAL PRADESH", "JAMMU AND KASHMIR", "JHARKHAND", "KARNATAKA", "KERALA", "LADAKH", "LAKSHADWEEP", "MADHYA PRADESH", "MAHARASHTRA", "MANIPUR", "MEGHALAYA", "MIZORAM", "NAGALAND", "ODISHA", "PUDUCHERRY", "PUNJAB", "RAJASTHAN", "SIKKIM", "TAMIL NADU", "TELANGANA", "TRIPURA", "UTTAR PRADESH", "UTTARAKHAND", and "WEST BENGAL". */
+  administrativeArea?: string | undefined;
+  /** Required. Two letter region code based on ISO-3166-1 Alpha-2 (UN region codes). */
+  regionCode?: string | undefined;
 }
 /** The details of an external transaction. */
 export interface ExternalTransaction {
-  /** Output only. The resource name of the external transaction. The package name of the application the inapp products were sold (for example, 'com.some.app'). */
-  packageName?: string | undefined;
-  /** Output only. The current tax amount. This represents the current tax amount including any refunds that may have been applied to this transaction. */
-  currentTaxAmount?: Price | undefined;
-  /** Required. The original tax amount. This represents the tax amount originally notified to Google before any refunds were applied. */
-  originalTaxAmount?: Price | undefined;
-  /** Output only. If set, this transaction was a test purchase. Google will not charge for a test transaction. */
-  testPurchase?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** Optional. Details necessary to accurately report external content link transactions. */
-  externalContentLinkDetails?: ExternalContentLinkDetails | undefined;
-  /** Output only. The current state of the transaction. */
-  transactionState?: ExternalTransactionTransactionStateEnum | (string & {}) | undefined;
-  /** Required. User address for tax computation. */
-  userTaxAddress?: ExternalTransactionAddress | undefined;
-  /** Optional. Details necessary to accurately report external offers transactions. */
-  externalOfferDetails?: ExternalOfferDetails | undefined;
-  /** This transaction is part of a recurring series of transactions. */
-  recurringTransaction?: RecurringExternalTransaction | undefined;
-  /** Output only. The time when this transaction was created. This is the time when Google was notified of the transaction. */
-  createTime?: string | undefined;
-  /** Output only. The id of this transaction. All transaction ids under the same package name must be unique. Set when creating the external transaction. */
-  externalTransactionId?: string | undefined;
-  /** Output only. The current transaction amount before tax. This represents the current pre-tax amount including any refunds that may have been applied to this transaction. */
-  currentPreTaxAmount?: Price | undefined;
-  /** Optional. The transaction program code, used to help determine service fee for eligible apps participating in partner programs. Developers participating in the Play Media Experience Program (https://play.google.com/console/about/programs/mediaprogram/) must provide the program code when reporting alternative billing transactions. If you are an eligible developer, please contact your BDM for more information on how to set this field. Note: this field can not be used for external offers transactions. */
-  transactionProgramCode?: number | undefined;
-  /** Required. The original transaction amount before taxes. This represents the pre-tax amount originally notified to Google before any refunds were applied. */
-  originalPreTaxAmount?: Price | undefined;
   /** This is a one-time transaction and not part of a subscription. */
   oneTimeTransaction?: OneTimeExternalTransaction | undefined;
+  /** Output only. If set, this transaction was a test purchase. Google will not charge for a test transaction. */
+  testPurchase?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** Required. The original tax amount. This represents the tax amount originally notified to Google before any refunds were applied. */
+  originalTaxAmount?: Price | undefined;
+  /** Output only. The resource name of the external transaction. The package name of the application the inapp products were sold (for example, 'com.some.app'). */
+  packageName?: string | undefined;
+  /** Output only. The current state of the transaction. */
+  transactionState?: ExternalTransactionTransactionStateEnum | (string & {}) | undefined;
   /** Required. The time when the transaction was completed. */
   transactionTime?: string | undefined;
+  /** Output only. The time when this transaction was created. This is the time when Google was notified of the transaction. */
+  createTime?: string | undefined;
+  /** Output only. The current transaction amount before tax. This represents the current pre-tax amount including any refunds that may have been applied to this transaction. */
+  currentPreTaxAmount?: Price | undefined;
+  /** Optional. Details necessary to accurately report external offers transactions. */
+  externalOfferDetails?: ExternalOfferDetails | undefined;
+  /** Output only. The id of this transaction. All transaction ids under the same package name must be unique. Set when creating the external transaction. */
+  externalTransactionId?: string | undefined;
+  /** Optional. The transaction program code, used to help determine service fee for eligible apps participating in partner programs. Developers participating in the Play Media Experience Program (https://play.google.com/console/about/programs/mediaprogram/) must provide the program code when reporting alternative billing transactions. If you are an eligible developer, please contact your BDM for more information on how to set this field. Note: this field can not be used for external offers transactions. */
+  transactionProgramCode?: number | undefined;
+  /** This transaction is part of a recurring series of transactions. */
+  recurringTransaction?: RecurringExternalTransaction | undefined;
+  /** Output only. The current tax amount. This represents the current tax amount including any refunds that may have been applied to this transaction. */
+  currentTaxAmount?: Price | undefined;
+  /** Optional. Details necessary to accurately report external content link transactions. */
+  externalContentLinkDetails?: ExternalContentLinkDetails | undefined;
+  /** Required. The original transaction amount before taxes. This represents the pre-tax amount originally notified to Google before any refunds were applied. */
+  originalPreTaxAmount?: Price | undefined;
+  /** Required. User address for tax computation. */
+  userTaxAddress?: ExternalTransactionAddress | undefined;
 }
 export interface CreateexternaltransactionExternaltransactionsRequest extends Omit<
   ExternalTransaction,
   "externalTransactionId"
 > {
-  /** Required. The parent resource where this external transaction will be created. Format: applications/{package_name} */
-  parent: string;
   /** Required. The id to use for the external transaction. Must be unique across all other transactions for the app. This value should be 1-63 characters and valid characters are /a-zA-Z0-9_-/. Do not use this field to store any Personally Identifiable Information (PII) such as emails. Attempting to store PII in this field may result in requests being blocked. */
   externalTransactionId?: string | undefined;
+  /** Required. The parent resource where this external transaction will be created. Format: applications/{package_name} */
+  parent: string;
 }
 export type GrantAppLevelPermissionsItemEnum =
   | "APP_LEVEL_PERMISSION_UNSPECIFIED"
@@ -2436,12 +2436,12 @@ export type GrantAppLevelPermissionsItemEnumList = Array<
 >;
 /** An access grant resource. */
 export interface Grant {
+  /** Required. Resource name for this grant, following the pattern "developers/{developer}/users/{email}/grants/{package_name}". If this grant is for a draft app, the app ID will be used in this resource name instead of the package name. */
+  name?: string | undefined;
   /** Immutable. The package name of the app. This will be empty for draft apps. */
   packageName?: string | undefined;
   /** The permissions granted to the user for this app. */
   appLevelPermissions?: GrantAppLevelPermissionsItemEnumList | undefined;
-  /** Required. Resource name for this grant, following the pattern "developers/{developer}/users/{email}/grants/{package_name}". If this grant is for a draft app, the app ID will be used in this resource name instead of the package name. */
-  name?: string | undefined;
 }
 export interface CreateGrantsRequest extends Grant {
   /** Required. The user which needs permission. Format: developers/{developer}/users/{user} */
@@ -2451,27 +2451,27 @@ export interface CreateMonetizationSubscriptionsRequest extends Omit<
   Subscription,
   "packageName" | "productId"
 > {
-  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
-  "regionsVersion.version"?: string | undefined;
   /** Required. The parent app (package name) for which the subscription should be created. Must be equal to the package_name field on the Subscription resource. */
   packageName: string;
   /** Required. The ID to use for the subscription. For the requirements on this format, see the documentation of the product_id field on the Subscription resource. */
   productId?: string | undefined;
+  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
+  "regionsVersion.version"?: string | undefined;
 }
 export interface CreateMonetizationSubscriptionsBasePlansOffersRequest extends Omit<
   SubscriptionOffer,
-  "offerId" | "packageName" | "basePlanId" | "productId"
+  "productId" | "basePlanId" | "packageName" | "offerId"
 > {
-  /** Required. The ID to use for the offer. For the requirements on this format, see the documentation of the offer_id field on the SubscriptionOffer resource. */
-  offerId?: string | undefined;
-  /** Required. The parent app (package name) for which the offer should be created. Must be equal to the package_name field on the Subscription resource. */
-  packageName: string;
   /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
   "regionsVersion.version"?: string | undefined;
   /** Required. The parent subscription (ID) for which the offer should be created. Must be equal to the product_id field on the SubscriptionOffer resource. */
   productId: string;
   /** Required. The parent base plan (ID) for which the offer should be created. Must be equal to the base_plan_id field on the SubscriptionOffer resource. */
   basePlanId: string;
+  /** Required. The ID to use for the offer. For the requirements on this format, see the documentation of the offer_id field on the SubscriptionOffer resource. */
+  offerId?: string | undefined;
+  /** Required. The parent app (package name) for which the offer should be created. Must be equal to the package_name field on the Subscription resource. */
+  packageName: string;
 }
 /** The device spec used to generate a system APK. */
 export interface DeviceSpec {
@@ -2486,19 +2486,19 @@ export interface DeviceSpec {
 export interface SystemApkOptions {
   /** Whether system APK was generated with uncompressed native libraries. */
   uncompressedNativeLibraries?: boolean | undefined;
-  /** Whether to use the rotated key for signing the system APK. */
-  rotated?: boolean | undefined;
   /** Whether system APK was generated with uncompressed dex files. */
   uncompressedDexFiles?: boolean | undefined;
+  /** Whether to use the rotated key for signing the system APK. */
+  rotated?: boolean | undefined;
 }
 /** APK that is suitable for inclusion in a system image. The resource of SystemApksService. */
 export interface Variant {
+  /** Output only. The ID of a previously created system APK variant. */
+  variantId?: number | undefined;
   /** The device spec used to generate the APK. */
   deviceSpec?: DeviceSpec | undefined;
   /** Optional. Options applied to the generated APK. */
   options?: SystemApkOptions | undefined;
-  /** Output only. The ID of a previously created system APK variant. */
-  variantId?: number | undefined;
 }
 export interface CreateSystemapksVariantsRequest extends Variant {
   /** Package name of the app. */
@@ -2531,29 +2531,29 @@ export type UserDeveloperAccountPermissionsItemEnum =
 export type UserDeveloperAccountPermissionsItemEnumList = Array<
   UserDeveloperAccountPermissionsItemEnum | (string & {})
 >;
-export type GrantList = Array<Grant>;
 export type UserAccessStateEnum =
   | "ACCESS_STATE_UNSPECIFIED"
   | "INVITED"
   | "INVITATION_EXPIRED"
   | "ACCESS_GRANTED"
   | "ACCESS_EXPIRED";
+export type GrantList = Array<Grant>;
 /** A user resource. */
 export interface User {
+  /** Required. Resource name for this user, following the pattern "developers/{developer}/users/{email}". */
+  name?: string | undefined;
   /** The time at which the user's access expires, if set. When setting this value, it must always be in the future. */
   expirationTime?: string | undefined;
   /** Permissions for the user which apply across the developer account. */
   developerAccountPermissions?: UserDeveloperAccountPermissionsItemEnumList | undefined;
-  /** Output only. Whether there are more permissions for the user that are not represented here. This can happen if the caller does not have permission to manage all apps in the account. This is also `true` if this user is the account owner. If this field is `true`, it should be taken as a signal that this user cannot be fully managed via the API. That is, the API caller is not be able to manage all of the permissions this user holds, either because it doesn't know about them or because the user is the account owner. */
-  partial?: boolean | undefined;
-  /** Required. Resource name for this user, following the pattern "developers/{developer}/users/{email}". */
-  name?: string | undefined;
-  /** Output only. Per-app permissions for the user. */
-  grants?: GrantList | undefined;
   /** Output only. The state of the user's access to the Play Console. */
   accessState?: UserAccessStateEnum | (string & {}) | undefined;
+  /** Output only. Whether there are more permissions for the user that are not represented here. This can happen if the caller does not have permission to manage all apps in the account. This is also `true` if this user is the account owner. If this field is `true`, it should be taken as a signal that this user cannot be fully managed via the API. That is, the API caller is not be able to manage all of the permissions this user holds, either because it doesn't know about them or because the user is the account owner. */
+  partial?: boolean | undefined;
   /** Immutable. The user's email address. */
   email?: string | undefined;
+  /** Output only. Per-app permissions for the user. */
+  grants?: GrantList | undefined;
 }
 export interface CreateUsersRequest extends User {
   /** Required. The developer account to add the user to. Format: developers/{developer} */
@@ -2572,48 +2572,48 @@ export interface DataSafetyApplicationsRequest extends SafetyLabelsUpdateRequest
 export interface SafetyLabelsUpdateResponse {}
 export interface DeactivateMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends Omit<
   DeactivateOneTimeProductOfferRequest,
-  "packageName" | "purchaseOptionId" | "offerId" | "productId"
+  "purchaseOptionId" | "packageName" | "productId" | "offerId"
 > {
-  /** Required. The parent purchase option (ID) of the offer to deactivate. */
-  purchaseOptionId: string;
-  /** Required. The parent one-time product (ID) of the offer to deactivate. */
-  productId: string;
   /** Required. The offer ID of the offer to deactivate. */
   offerId: string;
   /** Required. The parent app (package name) of the offer to deactivate. */
   packageName: string;
+  /** Required. The parent purchase option (ID) of the offer to deactivate. */
+  purchaseOptionId: string;
+  /** Required. The parent one-time product (ID) of the offer to deactivate. */
+  productId: string;
 }
 export interface DeactivateMonetizationSubscriptionsBasePlansRequest extends Omit<
   DeactivateBasePlanRequest,
-  "productId" | "basePlanId" | "packageName"
+  "basePlanId" | "productId" | "packageName"
 > {
-  /** Required. The parent app (package name) of the base plan to deactivate. */
-  packageName: string;
-  /** Required. The parent subscription (ID) of the base plan to deactivate. */
-  productId: string;
   /** Required. The unique base plan ID of the base plan to deactivate. */
   basePlanId: string;
+  /** Required. The parent subscription (ID) of the base plan to deactivate. */
+  productId: string;
+  /** Required. The parent app (package name) of the base plan to deactivate. */
+  packageName: string;
 }
 export interface DeactivateMonetizationSubscriptionsBasePlansOffersRequest extends Omit<
   DeactivateSubscriptionOfferRequest,
-  "basePlanId" | "packageName" | "productId" | "offerId"
+  "basePlanId" | "offerId" | "packageName" | "productId"
 > {
-  /** Required. The parent base plan (ID) of the offer to deactivate. */
-  basePlanId: string;
-  /** Required. The parent subscription (ID) of the offer to deactivate. */
-  productId: string;
-  /** Required. The unique offer ID of the offer to deactivate. */
-  offerId: string;
   /** Required. The parent app (package name) of the offer to deactivate. */
   packageName: string;
+  /** Required. The unique offer ID of the offer to deactivate. */
+  offerId: string;
+  /** Required. The parent subscription (ID) of the offer to deactivate. */
+  productId: string;
+  /** Required. The parent base plan (ID) of the offer to deactivate. */
+  basePlanId: string;
 }
 /** Request to deactivate targeting for a specific offer. */
 export type DeactivateOfferTargetingRequest = ActivateOfferTargetingRequest;
 export interface DeactivateoffertargetingPurchasesSubscriptionsv2Request extends ActivateOfferTargetingRequest {
-  /** Required. The purchase token provided to the user's device when the subscription was purchased. Required. */
-  purchaseToken: string;
   /** Required. The package of the application for which this subscription was purchased. Required. */
   packageName: string;
+  /** Required. The purchase token provided to the user's device when the subscription was purchased. Required. */
+  purchaseToken: string;
 }
 /** Response for DeactivateOfferTargeting. */
 export interface DeactivateOfferTargetingResponse {}
@@ -2632,10 +2632,10 @@ export interface SubscriptionPurchasesDeferRequest {
 export interface DeferPurchasesSubscriptionsRequest extends SubscriptionPurchasesDeferRequest {
   /** The package name of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
-  /** The purchased subscription ID (for example, 'monthly001'). */
-  subscriptionId: string;
   /** The token provided to the user's device when the subscription was purchased. */
   token: string;
+  /** The purchased subscription ID (for example, 'monthly001'). */
+  subscriptionId: string;
 }
 /** Response for the purchases.subscriptions.defer API. */
 export interface SubscriptionPurchasesDeferResponse {
@@ -2664,10 +2664,10 @@ export interface DeferPurchasesSubscriptionsv2Request extends DeferSubscriptionP
 }
 /** Expiry time details of a subscription item. */
 export interface ItemExpiryTimeDetails {
-  /** The new expiry time for this subscription item. */
-  expiryTime?: string | undefined;
   /** The product ID of the subscription item (for example, 'premium_plan'). */
   productId?: string | undefined;
+  /** The new expiry time for this subscription item. */
+  expiryTime?: string | undefined;
 }
 export type ItemExpiryTimeDetailsList = Array<ItemExpiryTimeDetails>;
 /** Response for the v2 purchases.subscriptions.defer API. */
@@ -2686,12 +2686,12 @@ export type DeleteallEditsImagesImageTypeEnum =
   | "featureGraphic"
   | "tvBanner";
 export interface DeleteallEditsImagesRequest {
+  /** Package name of the app. */
+  packageName: string;
   /** Type of the Image. Providing an image type that refers to no images is a no-op. */
   imageType: DeleteallEditsImagesImageTypeEnum | (string & {});
   /** Identifier of the edit. */
   editId: string;
-  /** Package name of the app. */
-  packageName: string;
   /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). Providing a language that is not supported by the App is a no-op. */
   language: string;
 }
@@ -2701,16 +2701,16 @@ export type ImageAiGeneratedStateEnum =
   | "aiGeneratedStateAiGeneratedDeveloperAttested";
 /** An uploaded image. The resource for ImagesService. */
 export interface Image {
-  /** A URL that will serve a preview of the image. */
-  url?: string | undefined;
-  /** A unique id representing this image. */
-  id?: string | undefined;
-  /** A sha256 hash of the image. */
-  sha256?: string | undefined;
-  /** A sha1 hash of the image. */
-  sha1?: string | undefined;
   /** Optional. Whether the image was generated by AI. Attested by the developer. */
   aiGeneratedState?: ImageAiGeneratedStateEnum | undefined;
+  /** A URL that will serve a preview of the image. */
+  url?: string | undefined;
+  /** A sha256 hash of the image. */
+  sha256?: string | undefined;
+  /** A unique id representing this image. */
+  id?: string | undefined;
+  /** A sha1 hash of the image. */
+  sha1?: string | undefined;
 }
 export type ImageList = Array<Image>;
 /** Response for deleting all images. */
@@ -2719,17 +2719,17 @@ export interface ImagesDeleteAllResponse {
   deleted?: ImageList | undefined;
 }
 export interface DeleteallEditsListingsRequest {
-  /** Package name of the app. */
-  packageName: string;
   /** Identifier of the edit. */
   editId: string;
+  /** Package name of the app. */
+  packageName: string;
 }
 export interface DeleteallEditsListingsResponse {}
 export interface DeleteEditsRequest {
-  /** Identifier of the edit. */
-  editId: string;
   /** Package name of the app. */
   packageName: string;
+  /** Identifier of the edit. */
+  editId: string;
 }
 export interface DeleteEditsResponse {}
 export type DeleteEditsImagesImageTypeEnum =
@@ -2743,12 +2743,12 @@ export type DeleteEditsImagesImageTypeEnum =
   | "featureGraphic"
   | "tvBanner";
 export interface DeleteEditsImagesRequest {
+  /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
+  language: string;
   /** Package name of the app. */
   packageName: string;
   /** Unique identifier an image within the set of images attached to this edit. */
   imageId: string;
-  /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
-  language: string;
   /** Type of the Image. */
   imageType: DeleteEditsImagesImageTypeEnum | (string & {});
   /** Identifier of the edit. */
@@ -2756,12 +2756,12 @@ export interface DeleteEditsImagesRequest {
 }
 export interface DeleteEditsImagesResponse {}
 export interface DeleteEditsListingsRequest {
-  /** Identifier of the edit. */
-  editId: string;
   /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
   language: string;
   /** Package name of the app. */
   packageName: string;
+  /** Identifier of the edit. */
+  editId: string;
 }
 export interface DeleteEditsListingsResponse {}
 export interface DeleteGrantsRequest {
@@ -2774,12 +2774,12 @@ export type DeleteInappproductsLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_SENSITIVE"
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 export interface DeleteInappproductsRequest {
+  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
+  latencyTolerance?: DeleteInappproductsLatencyToleranceEnum | (string & {}) | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Unique identifier for the in-app product. */
   sku: string;
-  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
-  latencyTolerance?: DeleteInappproductsLatencyToleranceEnum | (string & {}) | undefined;
 }
 export interface DeleteInappproductsResponse {}
 export type DeleteMonetizationOnetimeproductsLatencyToleranceEnum =
@@ -2787,40 +2787,40 @@ export type DeleteMonetizationOnetimeproductsLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_SENSITIVE"
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 export interface DeleteMonetizationOnetimeproductsRequest {
+  /** Required. The one-time product ID of the one-time product to delete. */
+  productId: string;
+  /** Required. The parent app (package name) of the one-time product to delete. */
+  packageName: string;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?:
     | DeleteMonetizationOnetimeproductsLatencyToleranceEnum
     | (string & {})
     | undefined;
-  /** Required. The one-time product ID of the one-time product to delete. */
-  productId: string;
-  /** Required. The parent app (package name) of the one-time product to delete. */
-  packageName: string;
 }
 export interface DeleteMonetizationOnetimeproductsResponse {}
 export interface DeleteMonetizationSubscriptionsRequest {
-  /** Required. The unique product ID of the subscription to delete. */
-  productId: string;
   /** Required. The parent app (package name) of the app of the subscription to delete. */
   packageName: string;
+  /** Required. The unique product ID of the subscription to delete. */
+  productId: string;
 }
 export interface DeleteMonetizationSubscriptionsResponse {}
 export interface DeleteMonetizationSubscriptionsBasePlansRequest {
-  /** Required. The unique offer ID of the base plan to delete. */
-  basePlanId: string;
   /** Required. The parent app (package name) of the base plan to delete. */
   packageName: string;
+  /** Required. The unique offer ID of the base plan to delete. */
+  basePlanId: string;
   /** Required. The parent subscription (ID) of the base plan to delete. */
   productId: string;
 }
 export interface DeleteMonetizationSubscriptionsBasePlansResponse {}
 export interface DeleteMonetizationSubscriptionsBasePlansOffersRequest {
+  /** Required. The unique offer ID of the offer to delete. */
+  offerId: string;
   /** Required. The parent base plan (ID) of the offer to delete. */
   basePlanId: string;
   /** Required. The parent subscription (ID) of the offer to delete. */
   productId: string;
-  /** Required. The unique offer ID of the offer to delete. */
-  offerId: string;
   /** Required. The parent app (package name) of the offer to delete. */
   packageName: string;
 }
@@ -2845,10 +2845,10 @@ export interface DeployAppRecoveryResponse {}
 export interface DownloadGeneratedapksRequest {
   /** Download ID, which uniquely identifies the APK to download. Can be obtained from the response of `generatedapks.list` method. */
   downloadId: string;
-  /** Package name of the app. */
-  packageName: string;
   /** Version code of the app bundle. */
   versionCode: number;
+  /** Package name of the app. */
+  packageName: string;
 }
 export interface DownloadGeneratedapksResponse {}
 export interface DownloadSystemapksVariantsRequest {
@@ -2865,31 +2865,31 @@ export interface CloudKmsKey {
   /** Required. Resource identifier of the private key hosted in Google Cloud KMS. The Google Play service account must be granted Decrypt and Sign permissions on this resource. Format: projects//locations//keyRings//cryptoKeys//cryptoKeyVersions/ */
   cryptoKeyVersionResource?: string | undefined;
 }
+/** Enroll an existing app into Play signing. */
+export interface EnrollExistingApp {
+  /** Required. Self-hosted key. Once enrolled, this key will be used to sign your app. */
+  cloudKmsKey?: CloudKmsKey | undefined;
+}
 /** Cloud KMS key and the certificate associated with the key. */
 export interface CloudKmsKeyAndCert {
-  /** Required. Cloud KMS key. */
-  cloudKmsKey?: CloudKmsKey | undefined;
   /** Required. Certificate associated with the key. The bytes must contain the certificate in PEM format. */
   pemCertificate?: string | undefined;
+  /** Required. Cloud KMS key. */
+  cloudKmsKey?: CloudKmsKey | undefined;
 }
 /** Enroll a new app into Play signing. */
 export interface EnrollNewApp {
   /** Required. Self-hosted key. Once enrolled, this key will be used to sign your app. */
   cloudKmsKeyAndCert?: CloudKmsKeyAndCert | undefined;
 }
-/** Enroll an existing app into Play signing. */
-export interface EnrollExistingApp {
-  /** Required. Self-hosted key. Once enrolled, this key will be used to sign your app. */
-  cloudKmsKey?: CloudKmsKey | undefined;
-}
 /** Request to enroll an app into Play App Signing using a self-hosted Cloud KMS key. */
 export interface EnrollAppRequest {
   /** The certificate associated with the upload key, in PEM format. */
   pemUploadCertificate?: string | undefined;
-  /** Changes the signing key of a new app to an external Cloud KMS key. The app must not have published to Open testing or Production tracks. */
-  enrollNewApp?: EnrollNewApp | undefined;
   /** Enrolls an existing app into Play signing using an external Cloud KMS key. */
   enrollExistingApp?: EnrollExistingApp | undefined;
+  /** Changes the signing key of a new app to an external Cloud KMS key. The app must not have published to Open testing or Production tracks. */
+  enrollNewApp?: EnrollNewApp | undefined;
 }
 export interface EnrollAppAppsigningRequest extends EnrollAppRequest {
   /** Required. Either package name or app ID of the app enrolling in Play Signing. */
@@ -2897,19 +2897,19 @@ export interface EnrollAppAppsigningRequest extends EnrollAppRequest {
 }
 /** Hash digests of a certificate. */
 export interface CertificateHashes {
-  /** Hex-encoded MD5 hash of the certificate. example: `43:51:43:A1:B5:FC:8B:B7:0A:3A:A9:B1:0F:66:73:A8` */
-  certificateHashMd5?: string | undefined;
   /** Hex-encoded SHA1 hash of the certificate. example: `86:61:97:1A:D5:EF:E5:74:1E:A7:5B:84:7C:68:37:65:CD:94:16:DE` */
   certificateHashSha1?: string | undefined;
   /** Hex-encoded SHA256 hash of the certificate. example: `94:49:C7:F3:A9:3C:F0:C5:5A:67:5D:DF:1C:83:73:2D:87:D5:62:55:E7:0B:15:0D:9E:6F:3C:F8:63:BB:7F:C1` */
   certificateHashSha256?: string | undefined;
+  /** Hex-encoded MD5 hash of the certificate. example: `43:51:43:A1:B5:FC:8B:B7:0A:3A:A9:B1:0F:66:73:A8` */
+  certificateHashMd5?: string | undefined;
 }
 /** Response to enroll an app into Play signing. */
 export interface EnrollAppResponse {
-  /** The signing certificate hashes for the app. Always set. */
-  signingCertificate?: CertificateHashes | undefined;
   /** The upload certificate hashes for the app. Set iff pem_upload_certificate was set in the request. */
   uploadCertificate?: CertificateHashes | undefined;
+  /** The signing certificate hashes for the app. Always set. */
+  signingCertificate?: CertificateHashes | undefined;
 }
 export interface GetApplicationsDeviceTierConfigsRequest {
   /** Package name of the app. */
@@ -2923,117 +2923,60 @@ export interface GetAppstorecatalogRecentappviewsRequest {
   /** Required. The package name of the app store on behalf of which the request is made. */
   appStorePackageName: string;
 }
-/** Defines a range of SDK versions. A device is considered compatible uf its\ SDK version falls within the min_sdk_version and max_sdk_version range. */
-export interface CatalogSdkVersion {
-  /** The maximum SDK version required for the app (inclusive). */
-  maxSdkVersion?: string | undefined;
-  /** The minimum SDK version required for the app (inclusive). */
-  minSdkVersion?: string | undefined;
-  /** The target SDK version for the app. */
-  targetSdkVersion?: string | undefined;
+/** An image asset. */
+export interface ImageAsset {
+  /** The URL of the image asset. */
+  imageUrl?: string | undefined;
 }
-export type CompatibleScreenScreenSizeEnum =
-  | "SCREEN_SIZE_UNSPECIFIED"
-  | "SCREEN_SIZE_SMALL"
-  | "SCREEN_SIZE_NORMAL"
-  | "SCREEN_SIZE_LARGE"
-  | "SCREEN_SIZE_EXTRA_LARGE";
-export type CompatibleScreenDensityEnum =
-  | "DENSITY_UNSPECIFIED"
-  | "DENSITY_NODPI"
-  | "DENSITY_LDPI"
-  | "DENSITY_MDPI"
-  | "DENSITY_TVDPI"
-  | "DENSITY_HDPI"
-  | "DENSITY_280"
-  | "DENSITY_XHDPI"
-  | "DENSITY_360"
-  | "DENSITY_400"
-  | "DENSITY_420"
-  | "DENSITY_XXHDPI"
-  | "DENSITY_560"
-  | "DENSITY_XXXHDPI";
-/** Compatible screens as listed in the `compatible-screens` Manifest tag. */
-export interface CompatibleScreen {
-  /** The screen size. */
-  screenSize?: CompatibleScreenScreenSizeEnum | undefined;
-  /** Screen density. */
-  density?: CompatibleScreenDensityEnum | undefined;
+/** A video asset. */
+export interface VideoAsset {
+  /** The URL of the video asset. */
+  videoUrl?: string | undefined;
 }
-export type CompatibleScreenList = Array<CompatibleScreen>;
-export type DeviceCompatibilityRequirementsSupportedScreensItemEnum =
-  | "SCREEN_SIZE_UNSPECIFIED"
-  | "SCREEN_SIZE_SMALL"
-  | "SCREEN_SIZE_NORMAL"
-  | "SCREEN_SIZE_LARGE"
-  | "SCREEN_SIZE_EXTRA_LARGE";
-export type DeviceCompatibilityRequirementsSupportedScreensItemEnumList =
-  Array<DeviceCompatibilityRequirementsSupportedScreensItemEnum>;
-export type DeviceCompatibilityRequirementsUse32BitAbiEnum =
-  | "USE_32_BIT_ABI_UNSPECIFIED"
-  | "USE_32_BIT_ABI_TRUE"
-  | "USE_32_BIT_ABI_OTHER";
-export type UsesConfigurationRequiredKeyboardTypeEnum =
-  | "KEYBOARD_TYPE_UNSPECIFIED"
-  | "KEYBOARD_TYPE_UNDEFINED"
-  | "KEYBOARD_TYPE_NO_KEYS"
-  | "KEYBOARD_TYPE_QWERTY"
-  | "KEYBOARD_TYPE_TWELVE_KEY";
-export type UsesConfigurationRequiredNavigationTypeEnum =
-  | "NAVIGATION_TYPE_UNSPECIFIED"
-  | "NAVIGATION_TYPE_UNDEFINED"
-  | "NAVIGATION_TYPE_NO_NAVIGATION"
-  | "NAVIGATION_TYPE_DPAD"
-  | "NAVIGATION_TYPE_TRACKBALL"
-  | "NAVIGATION_TYPE_WHEEL";
-export type UsesConfigurationRequiredTouchscreenTypeEnum =
-  | "TOUCHSCREEN_TYPE_UNSPECIFIED"
-  | "TOUCHSCREEN_TYPE_UNDEFINED"
-  | "TOUCHSCREEN_TYPE_NO_TOUCHSCREEN"
-  | "TOUCHSCREEN_TYPE_STYLUS"
-  | "TOUCHSCREEN_TYPE_FINGER";
-/** Represents all configurations marked as required by use of the uses-configuration manifest tag. */
-export interface UsesConfiguration {
-  /** The type of keyboard required. */
-  requiredKeyboardType?: UsesConfigurationRequiredKeyboardTypeEnum | undefined;
-  /** Whether or not the application requires a five-way navigation control. */
-  requiresFiveWayNavigation?: boolean | undefined;
-  /** The navigation device required. */
-  requiredNavigationType?: UsesConfigurationRequiredNavigationTypeEnum | undefined;
-  /** Whether or not the application requires a hardware keyboard. */
-  requiresHardwareKeyboard?: boolean | undefined;
-  /** The type of touchscreen required. */
-  requiredTouchscreenType?: UsesConfigurationRequiredTouchscreenTypeEnum | undefined;
+export type ImageAssetList = Array<ImageAsset>;
+/** A set of screenshots. */
+export interface ScreenshotSet {
+  /** The image assets of the screenshots. */
+  screenshots?: ImageAssetList | undefined;
 }
-export type UsesConfigurationList = Array<UsesConfiguration>;
-/** Defines a set of device compatibility requirements for the app. A device must satisfy all of the requirements in a set to be considered compatible with the app. */
-export interface DeviceCompatibilityRequirements {
-  /** List of required libraries as declared in the `uses-library` manifest tag. */
-  requiredSoftwareLibraries?: StringList | undefined;
-  /** Specifies if the app requires a screen. */
-  isScreenRequired?: boolean | undefined;
-  /** The system features that the app requires. A device must have all of the system features to be considered compatible with the app. */
-  requiredSystemFeatures?: StringList | undefined;
-  /** Specifies the minimum smallest width required of the screen. */
-  requiresSmallestWidthDp?: string | undefined;
-  /** Defines a range of SDK versions that the app is compatible with. */
-  sdkVersion?: CatalogSdkVersion | undefined;
-  /** Compatible screens as listed in the `compatible-screens` Manifest tag. */
-  compatibleScreens?: CompatibleScreenList | undefined;
-  /** Required version of OpenGL ES. */
-  glEsVersion?: number | undefined;
-  /** Supported gl textures as specified by the `supported-gl-texture` Manifest tag. */
-  supportedGlTextures?: StringList | undefined;
-  /** Compatible screens as listed in the `supports-screens` Manifest tag. */
-  supportedScreens?: DeviceCompatibilityRequirementsSupportedScreensItemEnumList | undefined;
-  /** Value of `android:use32BitAbi` flag retrieved from the Manifest. */
-  use32BitAbi?: DeviceCompatibilityRequirementsUse32BitAbiEnum | undefined;
-  /** Lists all configurations marked as required by use of the `uses-configuration` manifest tag. Each instance of this proto represents a single `uses-configuration` entry. See http://developer.android.com/guide/topics/manifest/uses-configuration-element.html */
-  usesConfigurations?: UsesConfigurationList | undefined;
-  /** List of required ABIs (Application Binary Interface), e.g. `armeabi` or `x86`. */
-  nativePlatforms?: StringList | undefined;
+/** A localized store listings of the app. */
+export interface LocalizedStoreListing {
+  /** The icon of the app. */
+  icon?: ImageAsset | undefined;
+  /** The video of the app. */
+  video?: VideoAsset | undefined;
+  /** The phone screenshots of the app. */
+  phoneScreenshots?: ScreenshotSet | undefined;
+  /** The name of the app in this localization. */
+  appName?: string | undefined;
+  /** The BCP-47 language code for this localization. */
+  languageCode?: string | undefined;
+  /** A longer description of the app in this localization. */
+  fullDescription?: string | undefined;
+  /** The feature graphic of the app. */
+  featureGraphic?: ImageAsset | undefined;
+  /** The regular tablet screenshots of the app. */
+  tabletRegularScreenshots?: ScreenshotSet | undefined;
+  /** The small tablet screenshots of the app. */
+  tabletSmallScreenshots?: ScreenshotSet | undefined;
+  /** A short description of the app in this localization. */
+  shortDescription?: string | undefined;
 }
-export type DeviceCompatibilityRequirementsList = Array<DeviceCompatibilityRequirements>;
+export type LocalizedStoreListingList = Array<LocalizedStoreListing>;
+/** The localized store listings of an app. */
+export interface LocalizedStoreListings {
+  /** The default language code of the app. If a localized store listing is not available for a given language, assets from the default language are used instead. */
+  defaultLanguageCode?: string | undefined;
+  localizedStoreListings?: LocalizedStoreListingList | undefined;
+}
+/** A permission declared by an app. */
+export interface CatalogPermission {
+  /** The `name` attribute indicating the permission name. */
+  name?: string | undefined;
+  /** The `maxSdkVersion` attribute indicating up to which Android SDK version the permission is requested. */
+  maxSdkVersion?: number | undefined;
+}
+export type CatalogPermissionList = Array<CatalogPermission>;
 /** The developer details of a Google Play app. */
 export interface DeveloperDetails {
   /** The physical address of the developer. */
@@ -3047,78 +2990,23 @@ export interface DeveloperDetails {
   /** The phone number of the developer. */
   phoneNumber?: string | undefined;
 }
-/** A permission declared by an app. */
-export interface CatalogPermission {
-  /** The `name` attribute indicating the permission name. */
-  name?: string | undefined;
-  /** The `maxSdkVersion` attribute indicating up to which Android SDK version the permission is requested. */
-  maxSdkVersion?: number | undefined;
-}
-export type CatalogPermissionList = Array<CatalogPermission>;
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Androidpublisher_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-}
-/** An image asset. */
-export interface ImageAsset {
-  /** The URL of the image asset. */
-  imageUrl?: string | undefined;
-}
-export type ImageAssetList = Array<ImageAsset>;
-/** A set of screenshots. */
-export interface ScreenshotSet {
-  /** The image assets of the screenshots. */
-  screenshots?: ImageAssetList | undefined;
-}
-/** A video asset. */
-export interface VideoAsset {
-  /** The URL of the video asset. */
-  videoUrl?: string | undefined;
-}
-/** A localized store listings of the app. */
-export interface LocalizedStoreListing {
-  /** The name of the app in this localization. */
-  appName?: string | undefined;
-  /** The regular tablet screenshots of the app. */
-  tabletRegularScreenshots?: ScreenshotSet | undefined;
-  /** The small tablet screenshots of the app. */
-  tabletSmallScreenshots?: ScreenshotSet | undefined;
-  /** The BCP-47 language code for this localization. */
-  languageCode?: string | undefined;
-  /** The feature graphic of the app. */
-  featureGraphic?: ImageAsset | undefined;
-  /** A short description of the app in this localization. */
-  shortDescription?: string | undefined;
-  /** A longer description of the app in this localization. */
-  fullDescription?: string | undefined;
-  /** The phone screenshots of the app. */
-  phoneScreenshots?: ScreenshotSet | undefined;
-  /** The video of the app. */
-  video?: VideoAsset | undefined;
-  /** The icon of the app. */
-  icon?: ImageAsset | undefined;
-}
-export type LocalizedStoreListingList = Array<LocalizedStoreListing>;
-/** The localized store listings of an app. */
-export interface LocalizedStoreListings {
-  localizedStoreListings?: LocalizedStoreListingList | undefined;
-  /** The default language code of the app. If a localized store listing is not available for a given language, assets from the default language are used instead. */
-  defaultLanguageCode?: string | undefined;
-}
 /** Contact information for the app. */
 export interface AppContactInformation {
-  /** The contact website url for this app. Optionally provided by the developer. */
-  websiteUrl?: string | undefined;
   /** The contact email for this app. Always set. */
   contactEmail?: string | undefined;
+  /** The contact website url for this app. Optionally provided by the developer. */
+  websiteUrl?: string | undefined;
   /** The contact phone for this app. Optionally provided by the developer. */
   phoneNumber?: string | undefined;
 }
+/** Defines a device identifier for a device. */
+export interface DeviceIdentifier {
+  /** The model of the device. */
+  deviceModel?: string | undefined;
+  /** The brand of the device. */
+  deviceBrand?: string | undefined;
+}
+export type DeviceIdentifierList = Array<DeviceIdentifier>;
 export type CatalogDeviceSelectorDeviceTypeSelectorEnum =
   | "DEVICE_TYPE_SELECTOR_UNSPECIFIED"
   | "ANDROID_GO";
@@ -3145,61 +3033,173 @@ export interface CatalogDeviceSelector {
   socSelectors?: SocSelectorList | undefined;
 }
 export type CatalogDeviceSelectorList = Array<CatalogDeviceSelector>;
-/** Defines a device identifier for a device. */
-export interface DeviceIdentifier {
-  /** The model of the device. */
-  deviceModel?: string | undefined;
-  /** The brand of the device. */
-  deviceBrand?: string | undefined;
-}
-export type DeviceIdentifierList = Array<DeviceIdentifier>;
 export type CatalogAppViewAppCategoryEnum = "APP_CATEGORY_UNSPECIFIED" | "GAME" | "APP";
+export type CompatibleScreenDensityEnum =
+  | "DENSITY_UNSPECIFIED"
+  | "DENSITY_NODPI"
+  | "DENSITY_LDPI"
+  | "DENSITY_MDPI"
+  | "DENSITY_TVDPI"
+  | "DENSITY_HDPI"
+  | "DENSITY_280"
+  | "DENSITY_XHDPI"
+  | "DENSITY_360"
+  | "DENSITY_400"
+  | "DENSITY_420"
+  | "DENSITY_XXHDPI"
+  | "DENSITY_560"
+  | "DENSITY_XXXHDPI";
+export type CompatibleScreenScreenSizeEnum =
+  | "SCREEN_SIZE_UNSPECIFIED"
+  | "SCREEN_SIZE_SMALL"
+  | "SCREEN_SIZE_NORMAL"
+  | "SCREEN_SIZE_LARGE"
+  | "SCREEN_SIZE_EXTRA_LARGE";
+/** Compatible screens as listed in the `compatible-screens` Manifest tag. */
+export interface CompatibleScreen {
+  /** Screen density. */
+  density?: CompatibleScreenDensityEnum | undefined;
+  /** The screen size. */
+  screenSize?: CompatibleScreenScreenSizeEnum | undefined;
+}
+export type CompatibleScreenList = Array<CompatibleScreen>;
+export type DeviceCompatibilityRequirementsUse32BitAbiEnum =
+  | "USE_32_BIT_ABI_UNSPECIFIED"
+  | "USE_32_BIT_ABI_TRUE"
+  | "USE_32_BIT_ABI_OTHER";
+/** Defines a range of SDK versions. A device is considered compatible uf its\ SDK version falls within the min_sdk_version and max_sdk_version range. */
+export interface CatalogSdkVersion {
+  /** The minimum SDK version required for the app (inclusive). */
+  minSdkVersion?: string | undefined;
+  /** The target SDK version for the app. */
+  targetSdkVersion?: string | undefined;
+  /** The maximum SDK version required for the app (inclusive). */
+  maxSdkVersion?: string | undefined;
+}
+export type UsesConfigurationRequiredKeyboardTypeEnum =
+  | "KEYBOARD_TYPE_UNSPECIFIED"
+  | "KEYBOARD_TYPE_UNDEFINED"
+  | "KEYBOARD_TYPE_NO_KEYS"
+  | "KEYBOARD_TYPE_QWERTY"
+  | "KEYBOARD_TYPE_TWELVE_KEY";
+export type UsesConfigurationRequiredTouchscreenTypeEnum =
+  | "TOUCHSCREEN_TYPE_UNSPECIFIED"
+  | "TOUCHSCREEN_TYPE_UNDEFINED"
+  | "TOUCHSCREEN_TYPE_NO_TOUCHSCREEN"
+  | "TOUCHSCREEN_TYPE_STYLUS"
+  | "TOUCHSCREEN_TYPE_FINGER";
+export type UsesConfigurationRequiredNavigationTypeEnum =
+  | "NAVIGATION_TYPE_UNSPECIFIED"
+  | "NAVIGATION_TYPE_UNDEFINED"
+  | "NAVIGATION_TYPE_NO_NAVIGATION"
+  | "NAVIGATION_TYPE_DPAD"
+  | "NAVIGATION_TYPE_TRACKBALL"
+  | "NAVIGATION_TYPE_WHEEL";
+/** Represents all configurations marked as required by use of the uses-configuration manifest tag. */
+export interface UsesConfiguration {
+  /** Whether or not the application requires a five-way navigation control. */
+  requiresFiveWayNavigation?: boolean | undefined;
+  /** The type of keyboard required. */
+  requiredKeyboardType?: UsesConfigurationRequiredKeyboardTypeEnum | undefined;
+  /** The type of touchscreen required. */
+  requiredTouchscreenType?: UsesConfigurationRequiredTouchscreenTypeEnum | undefined;
+  /** Whether or not the application requires a hardware keyboard. */
+  requiresHardwareKeyboard?: boolean | undefined;
+  /** The navigation device required. */
+  requiredNavigationType?: UsesConfigurationRequiredNavigationTypeEnum | undefined;
+}
+export type UsesConfigurationList = Array<UsesConfiguration>;
+export type DeviceCompatibilityRequirementsSupportedScreensItemEnum =
+  | "SCREEN_SIZE_UNSPECIFIED"
+  | "SCREEN_SIZE_SMALL"
+  | "SCREEN_SIZE_NORMAL"
+  | "SCREEN_SIZE_LARGE"
+  | "SCREEN_SIZE_EXTRA_LARGE";
+export type DeviceCompatibilityRequirementsSupportedScreensItemEnumList =
+  Array<DeviceCompatibilityRequirementsSupportedScreensItemEnum>;
+/** Defines a set of device compatibility requirements for the app. A device must satisfy all of the requirements in a set to be considered compatible with the app. */
+export interface DeviceCompatibilityRequirements {
+  /** Required version of OpenGL ES. */
+  glEsVersion?: number | undefined;
+  /** Compatible screens as listed in the `compatible-screens` Manifest tag. */
+  compatibleScreens?: CompatibleScreenList | undefined;
+  /** Supported gl textures as specified by the `supported-gl-texture` Manifest tag. */
+  supportedGlTextures?: StringList | undefined;
+  /** Value of `android:use32BitAbi` flag retrieved from the Manifest. */
+  use32BitAbi?: DeviceCompatibilityRequirementsUse32BitAbiEnum | undefined;
+  /** Specifies if the app requires a screen. */
+  isScreenRequired?: boolean | undefined;
+  /** List of required libraries as declared in the `uses-library` manifest tag. */
+  requiredSoftwareLibraries?: StringList | undefined;
+  /** The system features that the app requires. A device must have all of the system features to be considered compatible with the app. */
+  requiredSystemFeatures?: StringList | undefined;
+  /** Specifies the minimum smallest width required of the screen. */
+  requiresSmallestWidthDp?: string | undefined;
+  /** Defines a range of SDK versions that the app is compatible with. */
+  sdkVersion?: CatalogSdkVersion | undefined;
+  /** List of required ABIs (Application Binary Interface), e.g. `armeabi` or `x86`. */
+  nativePlatforms?: StringList | undefined;
+  /** Lists all configurations marked as required by use of the `uses-configuration` manifest tag. Each instance of this proto represents a single `uses-configuration` entry. See http://developer.android.com/guide/topics/manifest/uses-configuration-element.html */
+  usesConfigurations?: UsesConfigurationList | undefined;
+  /** Compatible screens as listed in the `supports-screens` Manifest tag. */
+  supportedScreens?: DeviceCompatibilityRequirementsSupportedScreensItemEnumList | undefined;
+}
+export type DeviceCompatibilityRequirementsList = Array<DeviceCompatibilityRequirements>;
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Androidpublisher_Date {
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+}
 /** LINT.IfChange A view of a Google Play app within the Catalog Export for app stores. */
 export interface CatalogAppView {
-  /** The app may specify multiple sets of device compatibility requirements, and a device is considered compatible with the app if it satisfies at least one of `DeviceCompatibilityRequirements`. */
-  deviceCompatibilityRequirements?: DeviceCompatibilityRequirementsList | undefined;
-  /** The sale price of the app in the United States. Only populated for paid apps with an active US sale. */
-  salePriceInTheUnitedStates?: Money | undefined;
-  /** The developer details of the app. */
-  developerDetails?: DeveloperDetails | undefined;
-  /** Required permissions declared by the app which apply for all Android SDK versions. */
-  permissions?: CatalogPermissionList | undefined;
-  /** Whether the app has in-app purchases through Google Play. */
-  hasInAppPurchases?: boolean | undefined;
-  /** Active versions of the app mapped from `android:versionName` manifest attributes. */
-  activeVersionNames?: StringList | undefined;
-  /** The timestamp when the app was last published. */
-  lastPublishTime?: string | undefined;
-  /** The date when the app was first released. */
-  firstReleaseDate?: Androidpublisher_Date | undefined;
-  /** The localized store listings of the app which are shown on Google Play. */
-  localizedStoreListings?: LocalizedStoreListings | undefined;
-  /** The URL of the app's privacy policy. */
-  privacyPolicyUrl?: string | undefined;
-  /** Developer-provided contact information for the app. */
-  appContactInformation?: AppContactInformation | undefined;
-  /** Required permissions declared by the app which apply for Android SDK versions SDK 23 and above. */
-  permissionsSdk23?: CatalogPermissionList | undefined;
-  /** List of devices excluded from the app's distribution even if they are otherwise compatible with the requirements from device_compatibility_requirements. A device is excluded if it matches any of given the selectors. */
-  excludedDevicesBySelector?: CatalogDeviceSelectorList | undefined;
-  /** The package name of the app. */
-  packageName?: string | undefined;
-  /** The price of the app in the United States. Empty if the app is free. */
-  priceInTheUnitedStates?: Money | undefined;
-  /** List of devices excluded from the app's distribution even if they are otherwise compatible with the requirements from device_compatibility_requirements. These are OR-ed, i.e. a device is excluded if it matches any of the identifiers. */
-  excludedDevicesByIdentifier?: DeviceIdentifierList | undefined;
   /** The token used for delivery of the app with the Google Play Inline Install API. The token is unique per Play app and per third-party app store combination and has a limited validity period of 7 days. */
   deliveryToken?: string | Redacted.Redacted<string> | undefined;
+  /** The package name of the app. */
+  packageName?: string | undefined;
   /** Whether the app is targeted to an adult-only (18+) audience. */
   isAdultOnlyAudience?: boolean | undefined;
-  /** Whether the app has ads. */
-  hasInAppAds?: boolean | undefined;
-  /** The IARC certificate ID for the app. */
-  iarcCertificateId?: string | undefined;
-  /** The category of the app. */
-  appCategory?: CatalogAppViewAppCategoryEnum | undefined;
+  /** The price of the app in the United States. Empty if the app is free. */
+  priceInTheUnitedStates?: Money | undefined;
+  /** The sale price of the app in the United States. Only populated for paid apps with an active US sale. */
+  salePriceInTheUnitedStates?: Money | undefined;
+  /** The localized store listings of the app which are shown on Google Play. */
+  localizedStoreListings?: LocalizedStoreListings | undefined;
   /** The subcategory of the app e.g. "GAME_ACTION". */
   appSubcategory?: string | undefined;
+  /** Required permissions declared by the app which apply for Android SDK versions SDK 23 and above. */
+  permissionsSdk23?: CatalogPermissionList | undefined;
+  /** The developer details of the app. */
+  developerDetails?: DeveloperDetails | undefined;
+  /** Whether the app has in-app purchases through Google Play. */
+  hasInAppPurchases?: boolean | undefined;
+  /** Developer-provided contact information for the app. */
+  appContactInformation?: AppContactInformation | undefined;
+  /** List of devices excluded from the app's distribution even if they are otherwise compatible with the requirements from device_compatibility_requirements. These are OR-ed, i.e. a device is excluded if it matches any of the identifiers. */
+  excludedDevicesByIdentifier?: DeviceIdentifierList | undefined;
+  /** List of devices excluded from the app's distribution even if they are otherwise compatible with the requirements from device_compatibility_requirements. A device is excluded if it matches any of given the selectors. */
+  excludedDevicesBySelector?: CatalogDeviceSelectorList | undefined;
+  /** The timestamp when the app was last published. */
+  lastPublishTime?: string | undefined;
+  /** Whether the app has ads. */
+  hasInAppAds?: boolean | undefined;
+  /** Active versions of the app mapped from `android:versionName` manifest attributes. */
+  activeVersionNames?: StringList | undefined;
+  /** The category of the app. */
+  appCategory?: CatalogAppViewAppCategoryEnum | undefined;
+  /** The IARC certificate ID for the app. */
+  iarcCertificateId?: string | undefined;
+  /** Required permissions declared by the app which apply for all Android SDK versions. */
+  permissions?: CatalogPermissionList | undefined;
+  /** The app may specify multiple sets of device compatibility requirements, and a device is considered compatible with the app if it satisfies at least one of `DeviceCompatibilityRequirements`. */
+  deviceCompatibilityRequirements?: DeviceCompatibilityRequirementsList | undefined;
+  /** The URL of the app's privacy policy. */
+  privacyPolicyUrl?: string | undefined;
+  /** The date when the app was first released. */
+  firstReleaseDate?: Androidpublisher_Date | undefined;
 }
 /** Metadata about a recently updated app. */
 export interface RecentAppView {
@@ -3207,16 +3207,16 @@ export interface RecentAppView {
   appView?: CatalogAppView | undefined;
 }
 export interface GetEditsRequest {
-  /** Package name of the app. */
-  packageName: string;
   /** Identifier of the edit. */
   editId: string;
+  /** Package name of the app. */
+  packageName: string;
 }
 export interface GetEditsCountryavailabilityRequest {
-  /** Package name of the app. */
-  packageName: string;
   /** Identifier of the edit. */
   editId: string;
+  /** Package name of the app. */
+  packageName: string;
   /** The track to read from. */
   track: string;
 }
@@ -3228,12 +3228,12 @@ export interface TrackTargetedCountry {
 export type TrackTargetedCountryList = Array<TrackTargetedCountry>;
 /** Resource for per-track country availability information. */
 export interface TrackCountryAvailability {
+  /** Whether this track's availability is synced with the default production track. See https://support.google.com/googleplay/android-developer/answer/7550024 for more information on syncing country availability with production. Note that if this is true, the returned "countries" and "rest_of_world" fields will reflect the values for the default production track. */
+  syncWithProduction?: boolean | undefined;
   /** A list of one or more countries where artifacts in this track are available. This list includes all countries that are targeted by the track, even if only specific carriers are targeted in that country. */
   countries?: TrackTargetedCountryList | undefined;
   /** Whether artifacts in this track are available to "rest of the world" countries. */
   restOfWorld?: boolean | undefined;
-  /** Whether this track's availability is synced with the default production track. See https://support.google.com/googleplay/android-developer/answer/7550024 for more information on syncing country availability with production. Note that if this is true, the returned "countries" and "rest_of_world" fields will reflect the values for the default production track. */
-  syncWithProduction?: boolean | undefined;
 }
 export interface GetEditsDetailsRequest {
   /** Package name of the app. */
@@ -3243,14 +3243,14 @@ export interface GetEditsDetailsRequest {
 }
 /** The app details. The resource for DetailsService. */
 export interface AppDetails {
-  /** The user-visible support email for this app. */
-  contactEmail?: string | undefined;
-  /** Default language code, in BCP 47 format (eg "en-US"). */
-  defaultLanguage?: string | undefined;
   /** The user-visible website for this app. */
   contactWebsite?: string | undefined;
+  /** The user-visible support email for this app. */
+  contactEmail?: string | undefined;
   /** The user-visible support telephone number for this app. */
   contactPhone?: string | undefined;
+  /** Default language code, in BCP 47 format (eg "en-US"). */
+  defaultLanguage?: string | undefined;
 }
 export type GetEditsExpansionfilesExpansionFileTypeEnum =
   | "expansionFileTypeUnspecified"
@@ -3276,10 +3276,10 @@ export interface ExpansionFile {
 export interface GetEditsListingsRequest {
   /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
   language: string;
-  /** Package name of the app. */
-  packageName: string;
   /** Identifier of the edit. */
   editId: string;
+  /** Package name of the app. */
+  packageName: string;
 }
 /** A localized store listing. The resource for ListingsService. */
 export interface Listing {
@@ -3287,20 +3287,20 @@ export interface Listing {
   language?: string | undefined;
   /** Short description of the app. */
   shortDescription?: string | undefined;
-  /** Full description of the app. */
-  fullDescription?: string | undefined;
   /** URL of a promotional YouTube video for the app. */
   video?: string | undefined;
   /** Localized title of the app. */
   title?: string | undefined;
+  /** Full description of the app. */
+  fullDescription?: string | undefined;
 }
 export interface GetEditsTestersRequest {
+  /** Package name of the app. */
+  packageName: string;
   /** The track to read from. */
   track: string;
   /** Identifier of the edit. */
   editId: string;
-  /** Package name of the app. */
-  packageName: string;
 }
 /** The testers of an app. The resource for TestersService. Note: while it is possible in the Play Console UI to add testers via email lists, email lists are not supported by this resource. */
 export interface Testers {
@@ -3308,12 +3308,12 @@ export interface Testers {
   googleGroups?: StringList | undefined;
 }
 export interface GetEditsTracksRequest {
-  /** Identifier of the edit. */
-  editId: string;
   /** Package name of the app. */
   packageName: string;
   /** Identifier of the track. [More on track name](https://developers.google.com/android-publisher/tracks#ff-track-name) */
   track: string;
+  /** Identifier of the edit. */
+  editId: string;
 }
 export interface GetexternaltransactionExternaltransactionsRequest {
   /** Required. The name of the external transaction to retrieve. Format: applications/{package_name}/externalTransactions/{external_transaction} */
@@ -3326,10 +3326,10 @@ export interface GetInappproductsRequest {
   packageName: string;
 }
 export interface GetMonetizationOnetimeproductsRequest {
-  /** Required. The product ID of the product to retrieve. */
-  productId: string;
   /** Required. The parent app (package name) of the product to retrieve. */
   packageName: string;
+  /** Required. The product ID of the product to retrieve. */
+  productId: string;
 }
 export interface GetMonetizationSubscriptionsRequest {
   /** Required. The unique product ID of the subscription to get. */
@@ -3340,70 +3340,24 @@ export interface GetMonetizationSubscriptionsRequest {
 export interface GetMonetizationSubscriptionsBasePlansOffersRequest {
   /** Required. The unique offer ID of the offer to get. */
   offerId: string;
+  /** Required. The parent app (package name) of the offer to get. */
+  packageName: string;
   /** Required. The parent base plan (ID) of the offer to get. */
   basePlanId: string;
   /** Required. The parent subscription (ID) of the offer to get. */
   productId: string;
-  /** Required. The parent app (package name) of the offer to get. */
-  packageName: string;
 }
 export interface GetOrdersRequest {
-  /** Required. The order ID provided to the user when the subscription or in-app order was purchased. */
-  orderId: string;
   /** Required. The package name of the application for which this subscription or in-app item was purchased (for example, 'com.some.thing'). */
   packageName: string;
+  /** Required. The order ID provided to the user when the subscription or in-app order was purchased. */
+  orderId: string;
 }
 export interface Getproductpurchasev2PurchasesProductsv2Request {
   /** The package name of the application the inapp product was sold in (for example, 'com.some.thing'). */
   packageName: string;
   /** The token provided to the user's device when the inapp product was purchased. */
   token: string;
-}
-/** Offer details information related to a preorder line item. */
-export interface PreorderOfferDetails {
-  /** The time when a preordered item is released for a preorder purchase. */
-  preorderReleaseTime?: string | undefined;
-}
-export type ProductOfferDetailsConsumptionStateEnum =
-  | "CONSUMPTION_STATE_UNSPECIFIED"
-  | "CONSUMPTION_STATE_YET_TO_BE_CONSUMED"
-  | "CONSUMPTION_STATE_CONSUMED";
-/** Offer details information related to a rental line item. */
-export type RentOfferDetails = OneTimeProductOfferNoPriceOverrideOptions;
-/** Offer details information related to a purchase line item. */
-export interface ProductOfferDetails {
-  /** The quantity associated with the purchase of the inapp product. */
-  quantity?: number | undefined;
-  /** Offer details for a preorder offer. This will only be set for preorders. */
-  preorderOfferDetails?: PreorderOfferDetails | undefined;
-  /** The latest offer tags associated with the offer. It includes tags inherited from the purchase option. */
-  offerTags?: StringList | undefined;
-  /** The purchase option ID. */
-  purchaseOptionId?: string | undefined;
-  /** Output only. The consumption state of the purchase. */
-  consumptionState?: ProductOfferDetailsConsumptionStateEnum | undefined;
-  /** The per-transaction offer token used to make this purchase line item. */
-  offerToken?: string | Redacted.Redacted<string> | undefined;
-  /** The offer ID. Only present for offers. */
-  offerId?: string | undefined;
-  /** The quantity eligible for refund, i.e. quantity that hasn't been refunded. The value reflects quantity-based partial refunds and full refunds. */
-  refundableQuantity?: number | undefined;
-  /** Offer details about rent offers. This will only be set for rental line items. */
-  rentOfferDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-}
-/** Contains item-level info for a ProductPurchaseV2. */
-export interface ProductLineItem {
-  /** The offer details for this item. */
-  productOfferDetails?: ProductOfferDetails | undefined;
-  /** The purchased product ID (for example, 'monthly001'). */
-  productId?: string | undefined;
-}
-export type ProductLineItemList = Array<ProductLineItem>;
-export type TestPurchaseContextFopTypeEnum = "FOP_TYPE_UNSPECIFIED" | "TEST";
-/** Context about a test purchase. */
-export interface TestPurchaseContext {
-  /** The fop type of the test purchase. */
-  fopType?: TestPurchaseContextFopTypeEnum | undefined;
 }
 export type PurchaseStateContextPurchaseStateEnum =
   | "PURCHASE_STATE_UNSPECIFIED"
@@ -3415,73 +3369,119 @@ export interface PurchaseStateContext {
   /** Output only. The purchase state of the purchase. */
   purchaseState?: PurchaseStateContextPurchaseStateEnum | undefined;
 }
+export type TestPurchaseContextFopTypeEnum = "FOP_TYPE_UNSPECIFIED" | "TEST";
+/** Context about a test purchase. */
+export interface TestPurchaseContext {
+  /** The fop type of the test purchase. */
+  fopType?: TestPurchaseContextFopTypeEnum | undefined;
+}
 export type ProductPurchaseV2AcknowledgementStateEnum =
   | "ACKNOWLEDGEMENT_STATE_UNSPECIFIED"
   | "ACKNOWLEDGEMENT_STATE_PENDING"
   | "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED";
+export type ProductOfferDetailsConsumptionStateEnum =
+  | "CONSUMPTION_STATE_UNSPECIFIED"
+  | "CONSUMPTION_STATE_YET_TO_BE_CONSUMED"
+  | "CONSUMPTION_STATE_CONSUMED";
+/** Offer details information related to a preorder line item. */
+export interface PreorderOfferDetails {
+  /** The time when a preordered item is released for a preorder purchase. */
+  preorderReleaseTime?: string | undefined;
+}
+/** Offer details information related to a rental line item. */
+export type RentOfferDetails = OneTimeProductOfferNoPriceOverrideOptions;
+/** Offer details information related to a purchase line item. */
+export interface ProductOfferDetails {
+  /** Output only. The consumption state of the purchase. */
+  consumptionState?: ProductOfferDetailsConsumptionStateEnum | undefined;
+  /** Offer details for a preorder offer. This will only be set for preorders. */
+  preorderOfferDetails?: PreorderOfferDetails | undefined;
+  /** The per-transaction offer token used to make this purchase line item. */
+  offerToken?: string | Redacted.Redacted<string> | undefined;
+  /** Offer details about rent offers. This will only be set for rental line items. */
+  rentOfferDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The offer ID. Only present for offers. */
+  offerId?: string | undefined;
+  /** The quantity eligible for refund, i.e. quantity that hasn't been refunded. The value reflects quantity-based partial refunds and full refunds. */
+  refundableQuantity?: number | undefined;
+  /** The latest offer tags associated with the offer. It includes tags inherited from the purchase option. */
+  offerTags?: StringList | undefined;
+  /** The purchase option ID. */
+  purchaseOptionId?: string | undefined;
+  /** The quantity associated with the purchase of the inapp product. */
+  quantity?: number | undefined;
+}
+/** Contains item-level info for a ProductPurchaseV2. */
+export interface ProductLineItem {
+  /** The offer details for this item. */
+  productOfferDetails?: ProductOfferDetails | undefined;
+  /** The purchased product ID (for example, 'monthly001'). */
+  productId?: string | undefined;
+}
+export type ProductLineItemList = Array<ProductLineItem>;
 /** A ProductPurchaseV2 resource indicates the status of a user's inapp product purchase. */
 export interface ProductPurchaseV2 {
-  /** Contains item-level info for a ProductPurchaseV2. */
-  productLineItem?: ProductLineItemList | undefined;
-  /** Information related to test purchases. This will only be set for test purchases. */
-  testPurchaseContext?: TestPurchaseContext | undefined;
-  /** The time when the purchase was successful, i.e., when the PurchaseState has changed to PURCHASED. This field will not be present until the payment is complete. For example, if the user initiated a pending transaction (https://developer.android.com/google/play/billing/integrate#pending), this field will not be populated until the user successfully completes the steps required to complete the transaction. */
-  purchaseCompletionTime?: string | undefined;
-  /** Information about the purchase state of the purchase. */
-  purchaseStateContext?: PurchaseStateContext | undefined;
-  /** This kind represents a ProductPurchaseV2 object in the androidpublisher service. */
-  kind?: string | undefined;
-  /** Output only. The acknowledgement state of the purchase. */
-  acknowledgementState?: ProductPurchaseV2AcknowledgementStateEnum | undefined;
-  /** An obfuscated version of the id that is uniquely associated with the user's account in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedaccountid when the purchase was made. */
-  obfuscatedExternalAccountId?: string | undefined;
-  /** An obfuscated version of the id that is uniquely associated with the user's profile in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedprofileid when the purchase was made. */
-  obfuscatedExternalProfileId?: string | undefined;
-  /** The order id associated with the purchase of the inapp product. May not be set if there is no order associated with the purchase. */
-  orderId?: string | undefined;
   /** ISO 3166-1 alpha-2 billing region code of the user at the time the product was granted. */
   regionCode?: string | undefined;
+  /** An obfuscated version of the id that is uniquely associated with the user's profile in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedprofileid when the purchase was made. */
+  obfuscatedExternalProfileId?: string | undefined;
+  /** Information about the purchase state of the purchase. */
+  purchaseStateContext?: PurchaseStateContext | undefined;
+  /** Information related to test purchases. This will only be set for test purchases. */
+  testPurchaseContext?: TestPurchaseContext | undefined;
+  /** Output only. The acknowledgement state of the purchase. */
+  acknowledgementState?: ProductPurchaseV2AcknowledgementStateEnum | undefined;
+  /** The order id associated with the purchase of the inapp product. May not be set if there is no order associated with the purchase. */
+  orderId?: string | undefined;
+  /** An obfuscated version of the id that is uniquely associated with the user's account in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedaccountid when the purchase was made. */
+  obfuscatedExternalAccountId?: string | undefined;
+  /** The time when the purchase was successful, i.e., when the PurchaseState has changed to PURCHASED. This field will not be present until the payment is complete. For example, if the user initiated a pending transaction (https://developer.android.com/google/play/billing/integrate#pending), this field will not be populated until the user successfully completes the steps required to complete the transaction. */
+  purchaseCompletionTime?: string | undefined;
+  /** This kind represents a ProductPurchaseV2 object in the androidpublisher service. */
+  kind?: string | undefined;
+  /** Contains item-level info for a ProductPurchaseV2. */
+  productLineItem?: ProductLineItemList | undefined;
 }
 export interface GetPurchasesProductsRequest {
   /** The package name of the application the inapp product was sold in (for example, 'com.some.thing'). */
   packageName: string;
-  /** The token provided to the user's device when the inapp product was purchased. */
-  token: string;
   /** The inapp product SKU (for example, 'com.some.thing.inapp1'). */
   productId: string;
+  /** The token provided to the user's device when the inapp product was purchased. */
+  token: string;
 }
 /** A ProductPurchase resource indicates the status of a user's inapp product purchase. */
 export interface ProductPurchase {
-  /** An obfuscated version of the id that is uniquely associated with the user's profile in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedprofileid when the purchase was made. */
-  obfuscatedExternalProfileId?: string | undefined;
-  /** The inapp product SKU. May not be present. */
-  productId?: string | undefined;
-  /** The type of purchase of the inapp product. This field is only set if this purchase was not made using the standard in-app billing flow. Possible values are: 0. Test (i.e. purchased from a license testing account) 1. Promo (i.e. purchased using a promo code). Does not include Play Points purchases. 2. Rewarded (i.e. from watching a video ad instead of paying) */
-  purchaseType?: number | undefined;
-  /** An obfuscated version of the id that is uniquely associated with the user's account in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedaccountid when the purchase was made. */
-  obfuscatedExternalAccountId?: string | undefined;
-  /** The consumption state of the inapp product. Possible values are: 0. Yet to be consumed 1. Consumed */
-  consumptionState?: number | undefined;
-  /** The acknowledgement state of the inapp product. Possible values are: 0. Yet to be acknowledged 1. Acknowledged */
-  acknowledgementState?: number | undefined;
-  /** A developer-specified string that contains supplemental information about an order. */
-  developerPayload?: string | undefined;
-  /** The purchase state of the order. Possible values are: 0. Purchased 1. Canceled 2. Pending */
-  purchaseState?: number | undefined;
-  /** This kind represents an inappPurchase object in the androidpublisher service. */
-  kind?: string | undefined;
-  /** The quantity eligible for refund, i.e. quantity that hasn't been refunded. The value reflects quantity-based partial refunds and full refunds. */
-  refundableQuantity?: number | undefined;
-  /** The purchase token generated to identify this purchase. May not be present. */
-  purchaseToken?: string | Redacted.Redacted<string> | undefined;
-  /** The order id associated with the purchase of the inapp product. */
-  orderId?: string | undefined;
-  /** The time the product was purchased, in milliseconds since the epoch (Jan 1, 1970). */
-  purchaseTimeMillis?: string | undefined;
-  /** ISO 3166-1 alpha-2 billing region code of the user at the time the product was granted. */
-  regionCode?: string | undefined;
   /** The quantity associated with the purchase of the inapp product. If not present, the quantity is 1. */
   quantity?: number | undefined;
+  /** ISO 3166-1 alpha-2 billing region code of the user at the time the product was granted. */
+  regionCode?: string | undefined;
+  /** The quantity eligible for refund, i.e. quantity that hasn't been refunded. The value reflects quantity-based partial refunds and full refunds. */
+  refundableQuantity?: number | undefined;
+  /** The inapp product SKU. May not be present. */
+  productId?: string | undefined;
+  /** An obfuscated version of the id that is uniquely associated with the user's profile in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedprofileid when the purchase was made. */
+  obfuscatedExternalProfileId?: string | undefined;
+  /** The order id associated with the purchase of the inapp product. */
+  orderId?: string | undefined;
+  /** An obfuscated version of the id that is uniquely associated with the user's account in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedaccountid when the purchase was made. */
+  obfuscatedExternalAccountId?: string | undefined;
+  /** The purchase token generated to identify this purchase. May not be present. */
+  purchaseToken?: string | Redacted.Redacted<string> | undefined;
+  /** The consumption state of the inapp product. Possible values are: 0. Yet to be consumed 1. Consumed */
+  consumptionState?: number | undefined;
+  /** The type of purchase of the inapp product. This field is only set if this purchase was not made using the standard in-app billing flow. Possible values are: 0. Test (i.e. purchased from a license testing account) 1. Promo (i.e. purchased using a promo code). Does not include Play Points purchases. 2. Rewarded (i.e. from watching a video ad instead of paying) */
+  purchaseType?: number | undefined;
+  /** The acknowledgement state of the inapp product. Possible values are: 0. Yet to be acknowledged 1. Acknowledged */
+  acknowledgementState?: number | undefined;
+  /** This kind represents an inappPurchase object in the androidpublisher service. */
+  kind?: string | undefined;
+  /** The time the product was purchased, in milliseconds since the epoch (Jan 1, 1970). */
+  purchaseTimeMillis?: string | undefined;
+  /** The purchase state of the order. Possible values are: 0. Purchased 1. Canceled 2. Pending */
+  purchaseState?: number | undefined;
+  /** A developer-specified string that contains supplemental information about an order. */
+  developerPayload?: string | undefined;
 }
 export interface GetPurchasesSubscriptionsv2Request {
   /** Required. The token provided to the user's device when the subscription was purchased. */
@@ -3489,20 +3489,25 @@ export interface GetPurchasesSubscriptionsv2Request {
   /** The package of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
 }
-/** Whether this subscription purchase is a test purchase. */
-export type TestPurchase = OneTimeProductOfferNoPriceOverrideOptions;
-/** Information associated with purchases made with 'Subscribe with Google'. */
-export interface SubscribeWithGoogleInfo {
-  /** The given name of the user when the subscription was purchased. */
-  givenName?: string | undefined;
-  /** The Google profile id of the user when the subscription was purchased. */
-  profileId?: string | undefined;
-  /** The family name of the user when the subscription was purchased. */
-  familyName?: string | undefined;
-  /** The profile name of the user when the subscription was purchased. */
-  profileName?: string | undefined;
-  /** The email address of the user when the subscription was purchased. */
-  emailAddress?: string | undefined;
+export type SubscriptionPurchaseV2SubscriptionStateEnum =
+  | "SUBSCRIPTION_STATE_UNSPECIFIED"
+  | "SUBSCRIPTION_STATE_PENDING"
+  | "SUBSCRIPTION_STATE_ACTIVE"
+  | "SUBSCRIPTION_STATE_PAUSED"
+  | "SUBSCRIPTION_STATE_IN_GRACE_PERIOD"
+  | "SUBSCRIPTION_STATE_ON_HOLD"
+  | "SUBSCRIPTION_STATE_CANCELED"
+  | "SUBSCRIPTION_STATE_EXPIRED"
+  | "SUBSCRIPTION_STATE_PENDING_PURCHASE_CANCELED";
+/** Context related to renewal declined scenario. */
+export interface RenewalDeclinedContext {
+  /** Required. The ID of the pending or failed order causing the state. */
+  pendingOrderId?: string | undefined;
+}
+/** Additional context around subscriptions in IN_GRACE_PERIOD state. */
+export interface InGracePeriodStateContext {
+  /** Optional. The payment for the renewal was declined. */
+  renewalDeclined?: RenewalDeclinedContext | undefined;
 }
 /** Information specific to cancellations caused by subscription replacement. */
 export type ReplacementCancellation = OneTimeProductOfferNoPriceOverrideOptions;
@@ -3527,116 +3532,71 @@ export interface UserInitiatedCancellation {
   /** The time at which the subscription was canceled by the user. The user might still have access to the subscription after this time. Use line_items.expiry_time to determine if a user still has access. */
   cancelTime?: string | undefined;
 }
-/** Information specific to cancellations initiated by Google system. */
-export type SystemInitiatedCancellation = OneTimeProductOfferNoPriceOverrideOptions;
 /** Information specific to cancellations initiated by developers. */
 export type DeveloperInitiatedCancellation = OneTimeProductOfferNoPriceOverrideOptions;
+/** Information specific to cancellations initiated by Google system. */
+export type SystemInitiatedCancellation = OneTimeProductOfferNoPriceOverrideOptions;
 /** Information specific to a subscription in the SUBSCRIPTION_STATE_CANCELED or SUBSCRIPTION_STATE_EXPIRED state. */
 export interface CanceledStateContext {
   /** Subscription was replaced by a new subscription. */
   replacementCancellation?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** Subscription was canceled by user. */
   userInitiatedCancellation?: UserInitiatedCancellation | undefined;
-  /** Subscription was canceled by the system, for example because of a billing problem. */
-  systemInitiatedCancellation?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** Subscription was canceled by the developer. */
   developerInitiatedCancellation?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** Subscription was canceled by the system, for example because of a billing problem. */
+  systemInitiatedCancellation?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+}
+/** User account identifier in the third-party service. */
+export interface ExternalAccountIdentifiers {
+  /** User account identifier in the third-party service. Only present if account linking happened as part of the subscription purchase flow. */
+  externalAccountId?: string | undefined;
+  /** An obfuscated version of the id that is uniquely associated with the user's account in your app. Present for the following purchases: * If account linking happened as part of the subscription purchase flow. * It was specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedaccountid when the purchase was made. */
+  obfuscatedExternalAccountId?: string | undefined;
+  /** An obfuscated version of the id that is uniquely associated with the user's profile in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedprofileid when the purchase was made. */
+  obfuscatedExternalProfileId?: string | undefined;
+}
+/** Information specific to an out of app purchase. */
+export interface OutOfAppPurchaseContext {
+  /** The purchase token of the last expired subscription. This purchase token must only be used to help identify the user if the link between the purchaseToken and user is stored in your database. This cannot be used to call the Google Developer API if it has been more than 60 days since expiry. */
+  expiredPurchaseToken?: string | Redacted.Redacted<string> | undefined;
+  /** User account identifier from the last expired subscription for this SKU. */
+  expiredExternalAccountIdentifiers?: ExternalAccountIdentifiers | undefined;
+}
+/** Information associated with purchases made with 'Subscribe with Google'. */
+export interface SubscribeWithGoogleInfo {
+  /** The profile name of the user when the subscription was purchased. */
+  profileName?: string | undefined;
+  /** The Google profile id of the user when the subscription was purchased. */
+  profileId?: string | undefined;
+  /** The given name of the user when the subscription was purchased. */
+  givenName?: string | undefined;
+  /** The family name of the user when the subscription was purchased. */
+  familyName?: string | undefined;
+  /** The email address of the user when the subscription was purchased. */
+  emailAddress?: string | undefined;
+}
+/** Information specific to a subscription in paused state. */
+export interface PausedStateContext {
+  /** Time at which the subscription will be automatically resumed. */
+  autoResumeTime?: string | undefined;
 }
 export type SubscriptionPurchaseV2AcknowledgementStateEnum =
   | "ACKNOWLEDGEMENT_STATE_UNSPECIFIED"
   | "ACKNOWLEDGEMENT_STATE_PENDING"
   | "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED";
-/** User account identifier in the third-party service. */
-export interface ExternalAccountIdentifiers {
-  /** An obfuscated version of the id that is uniquely associated with the user's account in your app. Present for the following purchases: * If account linking happened as part of the subscription purchase flow. * It was specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedaccountid when the purchase was made. */
-  obfuscatedExternalAccountId?: string | undefined;
-  /** User account identifier in the third-party service. Only present if account linking happened as part of the subscription purchase flow. */
-  externalAccountId?: string | undefined;
-  /** An obfuscated version of the id that is uniquely associated with the user's profile in your app. Only present if specified using https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedprofileid when the purchase was made. */
-  obfuscatedExternalProfileId?: string | undefined;
-}
-/** Offer details information related to a purchase line item. */
-export interface OfferDetails {
-  /** The offer ID. Only present for discounted offers. */
+/** Whether this subscription purchase is a test purchase. */
+export type TestPurchase = OneTimeProductOfferNoPriceOverrideOptions;
+/** Additional context around subscriptions in ON_HOLD state. */
+export type OnHoldStateContext = InGracePeriodStateContext;
+/** Information about a developer-targeted offer for a subscription line item. */
+export interface DeveloperTargetedOffer {
+  /** Optional. The developer-created offer ID targeted for the subscription. */
   offerId?: string | undefined;
-  /** The latest offer tags associated with the offer. It includes tags inherited from the base plan. */
-  offerTags?: StringList | undefined;
-  /** The base plan ID. Present for all base plan and offers. */
-  basePlanId?: string | undefined;
+  /** Optional. Time at which the offer targeting was activated. */
+  activateTime?: string | undefined;
 }
-/** Information related to a prepaid plan. */
-export interface PrepaidPlan {
-  /** If present, this is the time after which top up purchases are allowed for the prepaid plan. Will not be present for expired prepaid plans. */
-  allowExtendAfterTime?: string | undefined;
-}
-/** Information related to deferred item replacement. */
-export interface DeferredItemReplacement {
-  /** The product_id going to replace the existing product_id. */
-  productId?: string | undefined;
-}
-/** A single use promotion code. */
-export type OneTimeCode = OneTimeProductOfferNoPriceOverrideOptions;
-/** A multiple use, predefined promotion code. */
-export interface VanityCode {
-  /** The promotion code. */
-  promotionCode?: string | undefined;
-}
-/** The promotion applied on this item when purchased. */
-export interface SignupPromotion {
-  /** A one-time code was applied. */
-  oneTimeCode?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** A vanity code was applied. */
-  vanityCode?: VanityCode | undefined;
-}
-export type ProrationPeriodOfferPhaseOriginalOfferPhaseTypeEnum =
-  | "ORIGINAL_OFFER_PHASE_TYPE_UNSPECIFIED"
-  | "BASE"
-  | "INTRODUCTORY"
-  | "FREE_TRIAL";
-/** Details about proration period offer phase. */
-export interface ProrationPeriodOfferPhase {
-  /** The original offer phase type before the proration period. Only set when the proration period is updated from an existing offer phase. */
-  originalOfferPhaseType?: ProrationPeriodOfferPhaseOriginalOfferPhaseTypeEnum | undefined;
-}
-/** Details about introductory price offer phase. */
-export type IntroductoryPriceOfferPhase = OneTimeProductOfferNoPriceOverrideOptions;
-/** Details about free trial offer phase. */
-export type FreeTrialOfferPhase = OneTimeProductOfferNoPriceOverrideOptions;
-/** Details about base price offer phase. */
-export type BasePriceOfferPhase = OneTimeProductOfferNoPriceOverrideOptions;
-/** Offer phase details. */
-export interface OfferPhase {
-  /** Set when the offer phase is a proration period. */
-  prorationPeriod?: ProrationPeriodOfferPhase | undefined;
-  /** Set when the offer phase is an introductory price offer phase. */
-  introductoryPrice?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** Set when the offer phase is a free trial. */
-  freeTrial?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** Set when the offer phase is a base plan pricing phase. */
-  basePrice?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-}
-export type SubscriptionItemPriceChangeDetailsPriceChangeStateEnum =
-  | "PRICE_CHANGE_STATE_UNSPECIFIED"
-  | "OUTSTANDING"
-  | "CONFIRMED"
-  | "APPLIED"
-  | "CANCELED";
-export type SubscriptionItemPriceChangeDetailsPriceChangeModeEnum =
-  | "PRICE_CHANGE_MODE_UNSPECIFIED"
-  | "PRICE_DECREASE"
-  | "PRICE_INCREASE"
-  | "OPT_OUT_PRICE_INCREASE";
-/** Price change related information of a subscription item. */
-export interface SubscriptionItemPriceChangeDetails {
-  /** New recurring price for the subscription item. */
-  newPrice?: Money | undefined;
-  /** State the price change is currently in. */
-  priceChangeState?: SubscriptionItemPriceChangeDetailsPriceChangeStateEnum | undefined;
-  /** Price change mode specifies how the subscription item price is changing. */
-  priceChangeMode?: SubscriptionItemPriceChangeDetailsPriceChangeModeEnum | undefined;
-  /** The renewal time at which the price change will become effective for the user. This is subject to change(to a future time) due to cases where the renewal time shifts like pause. This field is only populated if the price change has not taken effect. */
-  expectedNewPriceChargeTime?: string | undefined;
-}
+export type DeveloperTargetedOfferList = Array<DeveloperTargetedOffer>;
 export type TransitionInfoTransitionStateEnum =
   | "TRANSITION_STATE_UNSPECIFIED"
   | "SCHEDULED"
@@ -3645,36 +3605,23 @@ export type TransitionInfoTransitionStateEnum =
   | "CANCELED";
 /** Information related to a scheduled plan transition. */
 export interface TransitionInfo {
-  /** The default base plan price to which the plan will be transitioned. */
-  price?: Money | undefined;
   /** Output only. [Required] The current state of the transition. */
   transitionState?: TransitionInfoTransitionStateEnum | undefined;
+  /** The default base plan price to which the plan will be transitioned. */
+  price?: Money | undefined;
   /** The current expected time at which the plan may be transitioned. This is subject to change (to a future time) due to cases where the renewal time shifts like pause and account hold. */
   expectedTransitionTime?: string | undefined;
 }
 /** Information related to a plan transition. */
 export interface PlanTransitionDetails {
+  /** [Required] The product ID to which this plan would be transitioned, (for example, 'monthly001'). */
+  productId?: string | undefined;
   /** [Required] The base plan ID to which this plan would be transitioned. */
   basePlanId?: string | undefined;
   /** Additional info about the scheduled plan transition. Will be present only if a plan transition has been scheduled. */
   transitionInfo?: TransitionInfo | undefined;
-  /** [Required] The product ID to which this plan would be transitioned, (for example, 'monthly001'). */
-  productId?: string | undefined;
   /** The offer ID. Only present for discounted offers. This is only set if the target plan is not a base plan. */
   offerId?: string | undefined;
-}
-/** This is an indicator of whether there is a pending cancellation on the virtual installment plan. The cancellation will happen only after the user finished all committed payments. */
-export type PendingCancellation = OneTimeProductOfferNoPriceOverrideOptions;
-/** Information to a installment plan. */
-export interface InstallmentPlan {
-  /** Total number of committed payments remaining to be paid for in this renewal cycle. */
-  remainingCommittedPaymentsCount?: number | undefined;
-  /** Total number of payments the user will be committed for after each commitment period. Empty means the installment plan will fall back to a normal auto-renew subscription after initial commitment. */
-  subsequentCommittedPaymentsCount?: number | undefined;
-  /** Total number of payments the user is initially committed for. */
-  initialCommittedPaymentsCount?: number | undefined;
-  /** If present, this installment plan is pending to be canceled. The cancellation will happen only after the user finished all committed payments. */
-  pendingCancellation?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
 }
 export type PriceStepUpConsentDetailsStateEnum =
   | "CONSENT_STATE_UNSPECIFIED"
@@ -3690,23 +3637,66 @@ export interface PriceStepUpConsentDetails {
   /** Output only. The state of the price step-up consent. */
   state?: PriceStepUpConsentDetailsStateEnum | undefined;
 }
+export type SubscriptionItemPriceChangeDetailsPriceChangeModeEnum =
+  | "PRICE_CHANGE_MODE_UNSPECIFIED"
+  | "PRICE_DECREASE"
+  | "PRICE_INCREASE"
+  | "OPT_OUT_PRICE_INCREASE";
+export type SubscriptionItemPriceChangeDetailsPriceChangeStateEnum =
+  | "PRICE_CHANGE_STATE_UNSPECIFIED"
+  | "OUTSTANDING"
+  | "CONFIRMED"
+  | "APPLIED"
+  | "CANCELED";
+/** Price change related information of a subscription item. */
+export interface SubscriptionItemPriceChangeDetails {
+  /** Price change mode specifies how the subscription item price is changing. */
+  priceChangeMode?: SubscriptionItemPriceChangeDetailsPriceChangeModeEnum | undefined;
+  /** New recurring price for the subscription item. */
+  newPrice?: Money | undefined;
+  /** State the price change is currently in. */
+  priceChangeState?: SubscriptionItemPriceChangeDetailsPriceChangeStateEnum | undefined;
+  /** The renewal time at which the price change will become effective for the user. This is subject to change(to a future time) due to cases where the renewal time shifts like pause. This field is only populated if the price change has not taken effect. */
+  expectedNewPriceChargeTime?: string | undefined;
+}
+/** This is an indicator of whether there is a pending cancellation on the virtual installment plan. The cancellation will happen only after the user finished all committed payments. */
+export type PendingCancellation = OneTimeProductOfferNoPriceOverrideOptions;
+/** Information to a installment plan. */
+export interface InstallmentPlan {
+  /** Total number of payments the user is initially committed for. */
+  initialCommittedPaymentsCount?: number | undefined;
+  /** Total number of payments the user will be committed for after each commitment period. Empty means the installment plan will fall back to a normal auto-renew subscription after initial commitment. */
+  subsequentCommittedPaymentsCount?: number | undefined;
+  /** If present, this installment plan is pending to be canceled. The cancellation will happen only after the user finished all committed payments. */
+  pendingCancellation?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** Total number of committed payments remaining to be paid for in this renewal cycle. */
+  remainingCommittedPaymentsCount?: number | undefined;
+}
 /** Information related to an auto renewing plan. */
 export interface AutoRenewingPlan {
-  /** The information of the last price change for the item since subscription signup. */
-  priceChangeDetails?: SubscriptionItemPriceChangeDetails | undefined;
   /** The information of the associated plan transition. Will be present only if this plan has a transition plan associated with it and will only include the latest transition details associated with the item. */
   planTransitionDetails?: PlanTransitionDetails | undefined;
-  /** The installment plan commitment and state related info for the auto renewing plan. */
-  installmentDetails?: InstallmentPlan | undefined;
-  /** If the subscription is currently set to auto-renew, e.g. the user has not canceled the subscription */
-  autoRenewEnabled?: boolean | undefined;
   /** The current recurring price of the auto renewing plan. Note that the price does not take into account discounts and does not include taxes. For tax-exclusive pricing, please call orders.get API instead if transaction details are needed. */
   recurringPrice?: Money | undefined;
   /** The information of the latest price step-up consent. */
   priceStepUpConsentDetails?: PriceStepUpConsentDetails | undefined;
+  /** The information of the last price change for the item since subscription signup. */
+  priceChangeDetails?: SubscriptionItemPriceChangeDetails | undefined;
+  /** If the subscription is currently set to auto-renew, e.g. the user has not canceled the subscription */
+  autoRenewEnabled?: boolean | undefined;
+  /** The installment plan commitment and state related info for the auto renewing plan. */
+  installmentDetails?: InstallmentPlan | undefined;
 }
 /** Information related to deferred item replacement. */
-export type DeferredItemRemoval = OneTimeProductOfferNoPriceOverrideOptions;
+export interface DeferredItemReplacement {
+  /** The product_id going to replace the existing product_id. */
+  productId?: string | undefined;
+}
+/** Information related to a prepaid plan. */
+export interface PrepaidPlan {
+  /** If present, this is the time after which top up purchases are allowed for the prepaid plan. Will not be present for expired prepaid plans. */
+  allowExtendAfterTime?: string | undefined;
+}
 export type ItemReplacementReplacementModeEnum =
   | "REPLACEMENT_MODE_UNSPECIFIED"
   | "WITH_TIME_PRORATION"
@@ -3717,127 +3707,137 @@ export type ItemReplacementReplacementModeEnum =
   | "KEEP_EXISTING";
 /** Details about a subscription line item that is being replaced. */
 export interface ItemReplacement {
-  /** The base plan ID of the subscription line item being replaced. */
-  basePlanId?: string | undefined;
-  /** The product ID of the subscription line item being replaced. */
-  productId?: string | undefined;
   /** The offer ID of the subscription line item being replaced, if applicable. */
   offerId?: string | undefined;
+  /** The product ID of the subscription line item being replaced. */
+  productId?: string | undefined;
   /** The replacement mode applied during the purchase. */
   replacementMode?: ItemReplacementReplacementModeEnum | undefined;
+  /** The base plan ID of the subscription line item being replaced. */
+  basePlanId?: string | undefined;
 }
-/** Information about a developer-targeted offer for a subscription line item. */
-export interface DeveloperTargetedOffer {
-  /** Optional. The developer-created offer ID targeted for the subscription. */
+/** Offer details information related to a purchase line item. */
+export interface OfferDetails {
+  /** The offer ID. Only present for discounted offers. */
   offerId?: string | undefined;
-  /** Optional. Time at which the offer targeting was activated. */
-  activateTime?: string | undefined;
+  /** The latest offer tags associated with the offer. It includes tags inherited from the base plan. */
+  offerTags?: StringList | undefined;
+  /** The base plan ID. Present for all base plan and offers. */
+  basePlanId?: string | undefined;
 }
-export type DeveloperTargetedOfferList = Array<DeveloperTargetedOffer>;
+/** Details about free trial offer phase. */
+export type FreeTrialOfferPhase = OneTimeProductOfferNoPriceOverrideOptions;
+/** Details about base price offer phase. */
+export type BasePriceOfferPhase = OneTimeProductOfferNoPriceOverrideOptions;
+/** Details about introductory price offer phase. */
+export type IntroductoryPriceOfferPhase = OneTimeProductOfferNoPriceOverrideOptions;
+export type ProrationPeriodOfferPhaseOriginalOfferPhaseTypeEnum =
+  | "ORIGINAL_OFFER_PHASE_TYPE_UNSPECIFIED"
+  | "BASE"
+  | "INTRODUCTORY"
+  | "FREE_TRIAL";
+/** Details about proration period offer phase. */
+export interface ProrationPeriodOfferPhase {
+  /** The original offer phase type before the proration period. Only set when the proration period is updated from an existing offer phase. */
+  originalOfferPhaseType?: ProrationPeriodOfferPhaseOriginalOfferPhaseTypeEnum | undefined;
+}
+/** Offer phase details. */
+export interface OfferPhase {
+  /** Set when the offer phase is a free trial. */
+  freeTrial?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** Set when the offer phase is a base plan pricing phase. */
+  basePrice?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** Set when the offer phase is an introductory price offer phase. */
+  introductoryPrice?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** Set when the offer phase is a proration period. */
+  prorationPeriod?: ProrationPeriodOfferPhase | undefined;
+}
+/** Information related to deferred item replacement. */
+export type DeferredItemRemoval = OneTimeProductOfferNoPriceOverrideOptions;
+/** A multiple use, predefined promotion code. */
+export interface VanityCode {
+  /** The promotion code. */
+  promotionCode?: string | undefined;
+}
+/** A single use promotion code. */
+export type OneTimeCode = OneTimeProductOfferNoPriceOverrideOptions;
+/** The promotion applied on this item when purchased. */
+export interface SignupPromotion {
+  /** A vanity code was applied. */
+  vanityCode?: VanityCode | undefined;
+  /** A one-time code was applied. */
+  oneTimeCode?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+}
 /** Item-level info for a subscription purchase. */
 export interface SubscriptionPurchaseLineItem {
-  /** The offer details for this item. */
-  offerDetails?: OfferDetails | undefined;
-  /** The purchased product ID (for example, 'monthly001'). */
-  productId?: string | undefined;
-  /** The order id of the latest successful order associated with this item. Not present if the item is not owned by the user yet (e.g. the item being deferred replaced to). */
-  latestSuccessfulOrderId?: string | undefined;
-  /** The item is prepaid. */
-  prepaidPlan?: PrepaidPlan | undefined;
-  /** Information for deferred item replacement. */
-  deferredItemReplacement?: DeferredItemReplacement | undefined;
-  /** Promotion details about this item. Only set if a promotion was applied during signup. */
-  signupPromotion?: SignupPromotion | undefined;
-  /** Current offer phase details for this item. */
-  offerPhase?: OfferPhase | undefined;
-  /** The item is auto renewing. */
-  autoRenewingPlan?: AutoRenewingPlan | undefined;
-  /** Information for deferred item removal. */
-  deferredItemRemoval?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** Details of the item being replaced. This field is only populated if this item replaced another item in a previous subscription and is only available for 60 days after the purchase time. */
-  itemReplacement?: ItemReplacement | undefined;
-  /** Time at which the subscription expired or will expire unless the access is extended (ex. renews). */
-  expiryTime?: string | undefined;
   /** Optional. Details of developer-targeted offers registered for this line item. */
   developerTargetedOffers?: DeveloperTargetedOfferList | undefined;
+  /** The item is auto renewing. */
+  autoRenewingPlan?: AutoRenewingPlan | undefined;
+  /** Information for deferred item replacement. */
+  deferredItemReplacement?: DeferredItemReplacement | undefined;
+  /** The item is prepaid. */
+  prepaidPlan?: PrepaidPlan | undefined;
+  /** The purchased product ID (for example, 'monthly001'). */
+  productId?: string | undefined;
+  /** Details of the item being replaced. This field is only populated if this item replaced another item in a previous subscription and is only available for 60 days after the purchase time. */
+  itemReplacement?: ItemReplacement | undefined;
+  /** The offer details for this item. */
+  offerDetails?: OfferDetails | undefined;
+  /** Current offer phase details for this item. */
+  offerPhase?: OfferPhase | undefined;
+  /** Information for deferred item removal. */
+  deferredItemRemoval?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** The order id of the latest successful order associated with this item. Not present if the item is not owned by the user yet (e.g. the item being deferred replaced to). */
+  latestSuccessfulOrderId?: string | undefined;
+  /** Promotion details about this item. Only set if a promotion was applied during signup. */
+  signupPromotion?: SignupPromotion | undefined;
+  /** Time at which the subscription expired or will expire unless the access is extended (ex. renews). */
+  expiryTime?: string | undefined;
 }
 export type SubscriptionPurchaseLineItemList = Array<SubscriptionPurchaseLineItem>;
-export type SubscriptionPurchaseV2SubscriptionStateEnum =
-  | "SUBSCRIPTION_STATE_UNSPECIFIED"
-  | "SUBSCRIPTION_STATE_PENDING"
-  | "SUBSCRIPTION_STATE_ACTIVE"
-  | "SUBSCRIPTION_STATE_PAUSED"
-  | "SUBSCRIPTION_STATE_IN_GRACE_PERIOD"
-  | "SUBSCRIPTION_STATE_ON_HOLD"
-  | "SUBSCRIPTION_STATE_CANCELED"
-  | "SUBSCRIPTION_STATE_EXPIRED"
-  | "SUBSCRIPTION_STATE_PENDING_PURCHASE_CANCELED";
-/** Information specific to a subscription in paused state. */
-export interface PausedStateContext {
-  /** Time at which the subscription will be automatically resumed. */
-  autoResumeTime?: string | undefined;
-}
-/** Context related to renewal declined scenario. */
-export interface RenewalDeclinedContext {
-  /** Required. The ID of the pending or failed order causing the state. */
-  pendingOrderId?: string | undefined;
-}
-/** Additional context around subscriptions in ON_HOLD state. */
-export interface OnHoldStateContext {
-  /** Optional. The payment for the renewal was declined. */
-  renewalDeclined?: RenewalDeclinedContext | undefined;
-}
-/** Information specific to an out of app purchase. */
-export interface OutOfAppPurchaseContext {
-  /** User account identifier from the last expired subscription for this SKU. */
-  expiredExternalAccountIdentifiers?: ExternalAccountIdentifiers | undefined;
-  /** The purchase token of the last expired subscription. This purchase token must only be used to help identify the user if the link between the purchaseToken and user is stored in your database. This cannot be used to call the Google Developer API if it has been more than 60 days since expiry. */
-  expiredPurchaseToken?: string | Redacted.Redacted<string> | undefined;
-}
-/** Additional context around subscriptions in IN_GRACE_PERIOD state. */
-export type InGracePeriodStateContext = OnHoldStateContext;
 /** Indicates the status of a user's subscription purchase. */
 export interface SubscriptionPurchaseV2 {
-  /** Only present if this subscription purchase is a test purchase. */
-  testPurchase?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** User profile associated with purchases made with 'Subscribe with Google'. */
-  subscribeWithGoogleInfo?: SubscribeWithGoogleInfo | undefined;
-  /** This kind represents a SubscriptionPurchaseV2 object in the androidpublisher service. */
-  kind?: string | undefined;
   /** Time at which the subscription was granted. Not set for pending subscriptions (subscription was created but awaiting payment during signup). */
   startTime?: string | undefined;
+  /** ISO 3166-1 alpha-2 billing country/region code of the user at the time the subscription was granted. */
+  regionCode?: string | undefined;
+  /** The current state of the subscription. */
+  subscriptionState?: SubscriptionPurchaseV2SubscriptionStateEnum | undefined;
+  /** Optional. Additional context around subscriptions in IN_GRACE_PERIOD state. Only present if the subscription currently has subscription_state SUBSCRIPTION_STATE_IN_GRACE_PERIOD. */
+  inGracePeriodStateContext?: InGracePeriodStateContext | undefined;
   /** Additional context around canceled subscriptions. Only present if the subscription currently has subscription_state SUBSCRIPTION_STATE_CANCELED or SUBSCRIPTION_STATE_EXPIRED. */
   canceledStateContext?: CanceledStateContext | undefined;
+  /** Additional context for out of app purchases. This information is only present for re-subscription purchases (subscription purchases made after the previous subscription of the same product has expired) made through the Google Play subscriptions center. This field will be removed after you acknowledge the subscription. */
+  outOfAppPurchaseContext?: OutOfAppPurchaseContext | undefined;
+  /** User profile associated with purchases made with 'Subscribe with Google'. */
+  subscribeWithGoogleInfo?: SubscribeWithGoogleInfo | undefined;
+  /** Additional context around paused subscriptions. Only present if the subscription currently has subscription_state SUBSCRIPTION_STATE_PAUSED. */
+  pausedStateContext?: PausedStateContext | undefined;
   /** Entity tag representing the current state of the subscription. The developer will provide this etag for subscription actions. This etag is always present for auto-renewing and prepaid subscriptions. */
   etag?: string | undefined;
   /** The acknowledgement state of the subscription. */
   acknowledgementState?: SubscriptionPurchaseV2AcknowledgementStateEnum | undefined;
+  /** This kind represents a SubscriptionPurchaseV2 object in the androidpublisher service. */
+  kind?: string | undefined;
+  /** Only present if this subscription purchase is a test purchase. */
+  testPurchase?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** User account identifier in the third-party service. */
   externalAccountIdentifiers?: ExternalAccountIdentifiers | undefined;
-  /** Item-level info for a subscription purchase. The items in the same purchase should be either all with AutoRenewingPlan or all with PrepaidPlan. */
-  lineItems?: SubscriptionPurchaseLineItemList | undefined;
-  /** The current state of the subscription. */
-  subscriptionState?: SubscriptionPurchaseV2SubscriptionStateEnum | undefined;
-  /** Additional context around paused subscriptions. Only present if the subscription currently has subscription_state SUBSCRIPTION_STATE_PAUSED. */
-  pausedStateContext?: PausedStateContext | undefined;
   /** Optional. Additional context around subscriptions in ON_HOLD state. Only present if the subscription currently has subscription_state SUBSCRIPTION_STATE_ON_HOLD. */
-  onHoldStateContext?: OnHoldStateContext | undefined;
-  /** Additional context for out of app purchases. This information is only present for re-subscription purchases (subscription purchases made after the previous subscription of the same product has expired) made through the Google Play subscriptions center. This field will be removed after you acknowledge the subscription. */
-  outOfAppPurchaseContext?: OutOfAppPurchaseContext | undefined;
+  onHoldStateContext?: InGracePeriodStateContext | undefined;
   /** The purchase token of the old subscription if this subscription is one of the following: * Re-signup of a canceled but non-lapsed subscription * Upgrade/downgrade from a previous subscription. * Convert from prepaid to auto renewing subscription. * Convert from an auto renewing subscription to prepaid. * Topup a prepaid subscription. */
   linkedPurchaseToken?: string | Redacted.Redacted<string> | undefined;
-  /** ISO 3166-1 alpha-2 billing country/region code of the user at the time the subscription was granted. */
-  regionCode?: string | undefined;
-  /** Optional. Additional context around subscriptions in IN_GRACE_PERIOD state. Only present if the subscription currently has subscription_state SUBSCRIPTION_STATE_IN_GRACE_PERIOD. */
-  inGracePeriodStateContext?: OnHoldStateContext | undefined;
+  /** Item-level info for a subscription purchase. The items in the same purchase should be either all with AutoRenewingPlan or all with PrepaidPlan. */
+  lineItems?: SubscriptionPurchaseLineItemList | undefined;
 }
 export interface GetReviewsRequest {
   /** Unique identifier for a review. */
   reviewId: string;
-  /** Package name of the app. */
-  packageName: string;
   /** Language localization code. */
   translationLanguage?: string | undefined;
+  /** Package name of the app. */
+  packageName: string;
 }
 /** A Timestamp represents a point in time independent of any time zone or local calendar, encoded as a count of seconds and fractions of seconds at nanosecond resolution. The count is relative to an epoch at UTC midnight on January 1, 1970. */
 export interface Timestamp {
@@ -3846,81 +3846,81 @@ export interface Timestamp {
   /** Represents seconds of UTC time since Unix epoch. */
   seconds?: string | undefined;
 }
+/** Developer entry from conversation between user and developer. */
+export interface DeveloperComment {
+  /** The last time at which this comment was updated. */
+  lastModified?: Timestamp | undefined;
+  /** The content of the comment, i.e. reply body. */
+  text?: string | undefined;
+}
 /** Characteristics of the user's device. */
 export interface DeviceMetadata {
-  /** Screen density in DPI */
-  screenDensityDpi?: number | undefined;
   /** Screen height in pixels */
   screenHeightPx?: number | undefined;
-  /** Device RAM in Megabytes, e.g. "2048" */
-  ramMb?: number | undefined;
-  /** OpenGL version */
-  glEsVersion?: number | undefined;
-  /** Device CPU make, e.g. "Qualcomm" */
-  cpuMake?: string | undefined;
-  /** Comma separated list of native platforms (e.g. "arm", "arm7") */
-  nativePlatform?: string | undefined;
+  /** Device manufacturer (e.g. Motorola) */
+  manufacturer?: string | undefined;
   /** Device class (e.g. tablet) */
   deviceClass?: string | undefined;
+  /** OpenGL version */
+  glEsVersion?: number | undefined;
+  /** Device RAM in Megabytes, e.g. "2048" */
+  ramMb?: number | undefined;
+  /** Device CPU make, e.g. "Qualcomm" */
+  cpuMake?: string | undefined;
+  /** Screen density in DPI */
+  screenDensityDpi?: number | undefined;
+  /** Screen width in pixels */
+  screenWidthPx?: number | undefined;
   /** Device model name (e.g. Droid) */
   productName?: string | undefined;
   /** Device CPU model, e.g. "MSM8974" */
   cpuModel?: string | undefined;
-  /** Screen width in pixels */
-  screenWidthPx?: number | undefined;
-  /** Device manufacturer (e.g. Motorola) */
-  manufacturer?: string | undefined;
+  /** Comma separated list of native platforms (e.g. "arm", "arm7") */
+  nativePlatform?: string | undefined;
 }
 /** User entry from conversation between user and developer. */
 export interface UserComment {
   /** String version name of the app as installed at the time the review was written. May be absent. */
   appVersionName?: string | undefined;
-  /** Integer Android SDK version of the user's device at the time the review was written, e.g. 23 is Marshmallow. May be absent. */
-  androidOsVersion?: number | undefined;
-  /** The last time at which this comment was updated. */
-  lastModified?: Timestamp | undefined;
-  /** Codename for the reviewer's device, e.g. klte, flounder. May be absent. */
-  device?: string | undefined;
-  /** Language code for the reviewer. This is taken from the device settings so is not guaranteed to match the language the review is written in. May be absent. */
-  reviewerLanguage?: string | undefined;
-  /** Integer version code of the app as installed at the time the review was written. May be absent. */
-  appVersionCode?: number | undefined;
-  /** Number of users who have given this review a thumbs down. */
-  thumbsDownCount?: number | undefined;
   /** Information about the characteristics of the user's device. */
   deviceMetadata?: DeviceMetadata | undefined;
   /** Untranslated text of the review, where the review was translated. If the review was not translated this is left blank. */
   originalText?: string | undefined;
-  /** The star rating associated with the review, from 1 to 5. */
-  starRating?: number | undefined;
-  /** Number of users who have given this review a thumbs up. */
-  thumbsUpCount?: number | undefined;
-  /** The content of the comment, i.e. review body. In some cases users have been able to write a review with separate title and body; in those cases the title and body are concatenated and separated by a tab character. */
-  text?: string | undefined;
-}
-/** Developer entry from conversation between user and developer. */
-export interface DeveloperComment {
-  /** The content of the comment, i.e. reply body. */
-  text?: string | undefined;
   /** The last time at which this comment was updated. */
   lastModified?: Timestamp | undefined;
+  /** Integer Android SDK version of the user's device at the time the review was written, e.g. 23 is Marshmallow. May be absent. */
+  androidOsVersion?: number | undefined;
+  /** Number of users who have given this review a thumbs up. */
+  thumbsUpCount?: number | undefined;
+  /** Language code for the reviewer. This is taken from the device settings so is not guaranteed to match the language the review is written in. May be absent. */
+  reviewerLanguage?: string | undefined;
+  /** Codename for the reviewer's device, e.g. klte, flounder. May be absent. */
+  device?: string | undefined;
+  /** The star rating associated with the review, from 1 to 5. */
+  starRating?: number | undefined;
+  /** The content of the comment, i.e. review body. In some cases users have been able to write a review with separate title and body; in those cases the title and body are concatenated and separated by a tab character. */
+  text?: string | undefined;
+  /** Integer version code of the app as installed at the time the review was written. May be absent. */
+  appVersionCode?: number | undefined;
+  /** Number of users who have given this review a thumbs down. */
+  thumbsDownCount?: number | undefined;
 }
 /** An entry of conversation between user and developer. */
 export interface Comment {
-  /** A comment from a user. */
-  userComment?: UserComment | undefined;
   /** A comment from a developer. */
   developerComment?: DeveloperComment | undefined;
+  /** A comment from a user. */
+  userComment?: UserComment | undefined;
 }
 export type CommentList = Array<Comment>;
 /** An Android app review. */
 export interface Review {
-  /** Unique identifier for this review. */
-  reviewId?: string | undefined;
   /** A repeated field containing comments for the review. */
   comments?: CommentList | undefined;
   /** The name of the user who wrote the review. */
   authorName?: string | undefined;
+  /** Unique identifier for this review. */
+  reviewId?: string | undefined;
 }
 export interface GetSystemapksVariantsRequest {
   /** The ID of a previously created system APK variant. */
@@ -3935,26 +3935,26 @@ export interface InsertEditsRequest extends AppEdit {
   packageName: string;
 }
 export interface InsertInappproductsRequest extends Omit<InAppProduct, "packageName"> {
-  /** Package name of the app. */
-  packageName: string;
   /** If true the prices for all regions targeted by the parent app that don't have a price specified for this in-app product will be auto converted to the target currency based on the default price. Defaults to false. */
   autoConvertMissingPrices?: boolean | undefined;
+  /** Package name of the app. */
+  packageName: string;
 }
 export interface ListApplicationsDeviceTierConfigsRequest {
   /** Package name of the app. */
   packageName: string;
-  /** The maximum number of device tier configs to return. The service may return fewer than this value. If unspecified, at most 10 device tier configs will be returned. The maximum value for this field is 100; values above 100 will be coerced to 100. Device tier configs will be ordered by descending creation time. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListDeviceTierConfigs` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** The maximum number of device tier configs to return. The service may return fewer than this value. If unspecified, at most 10 device tier configs will be returned. The maximum value for this field is 100; values above 100 will be coerced to 100. Device tier configs will be ordered by descending creation time. */
+  pageSize?: number | undefined;
 }
 export type DeviceTierConfigList = Array<DeviceTierConfig>;
 /** Response listing existing device tier configs. */
 export interface ListDeviceTierConfigsResponse {
-  /** Device tier configs created by the developer. */
-  deviceTierConfigs?: DeviceTierConfigList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Device tier configs created by the developer. */
+  deviceTierConfigs?: DeviceTierConfigList | undefined;
 }
 export interface ListApplicationsTracksReleasesRequest {
   /** Required. The parent track, which owns this collection of releases. Format: applications/{package_name}/tracks/{track} */
@@ -3980,10 +3980,10 @@ export interface ReleaseSummary {
   releaseName?: string | undefined;
   /** The lifecycle state of a release. */
   releaseLifecycleState?: ReleaseSummaryReleaseLifecycleStateEnum | undefined;
-  /** List of active artifacts on this release */
-  activeArtifacts?: ArtifactSummaryList | undefined;
   /** Identifier for the track. [Learn more about track names.](https://developers.google.com/android-publisher/tracks). */
   track?: string | undefined;
+  /** List of active artifacts on this release */
+  activeArtifacts?: ArtifactSummaryList | undefined;
 }
 export type ReleaseSummaryList = Array<ReleaseSummary>;
 /** Response listing all releases for a given track that are either ready to be sent for review, in review, approved, not approved or available. */
@@ -3992,10 +3992,10 @@ export interface ListReleaseSummariesResponse {
   releases?: ReleaseSummaryList | undefined;
 }
 export interface ListApprecoveryRequest {
-  /** Required. Package name of the app for which list of recovery actions is requested. */
-  packageName: string;
   /** Required. Version code targeted by the list of recovery actions. */
   versionCode?: string | undefined;
+  /** Required. Package name of the app for which list of recovery actions is requested. */
+  packageName: string;
 }
 export type AppRecoveryActionList = Array<AppRecoveryAction>;
 /** Response message for ListAppRecoveries. -- api-linter: core::0158::response-next-page-token-field=disabled */
@@ -4004,16 +4004,16 @@ export interface ListAppRecoveriesResponse {
   recoveryActions?: AppRecoveryActionList | undefined;
 }
 export interface ListAppstorecatalogRecentupdateeventsRequest {
-  /** Required. The package name of the app store on behalf of which the request is made. */
-  appStorePackageName: string;
   /** Optional. A page token, received from a previous `ListRecentUpdateEvents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRecentUpdateEvents` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of update events to return. The service may return fewer than this value. If unspecified, at most 100 update events will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Required. The start time of the range (inclusive). */
-  startTime?: string | undefined;
   /** Required. The end time of the range (exclusive). */
   endTime?: string | undefined;
+  /** Required. The start time of the range (inclusive). */
+  startTime?: string | undefined;
+  /** Optional. The maximum number of update events to return. The service may return fewer than this value. If unspecified, at most 100 update events will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Required. The package name of the app store on behalf of which the request is made. */
+  appStorePackageName: string;
 }
 export type RecentUpdateEventUpdateTypeEnum =
   | "UPDATE_TYPE_UNSPECIFIED"
@@ -4023,24 +4023,24 @@ export type RecentUpdateEventUpdateTypeEnum =
 export interface RecentUpdateEvent {
   /** The timestamp of the update. */
   eventTime?: string | undefined;
-  /** The type of the update event. */
-  updateType?: RecentUpdateEventUpdateTypeEnum | undefined;
   /** The package name of the app. */
   playAppPackageName?: string | undefined;
+  /** The type of the update event. */
+  updateType?: RecentUpdateEventUpdateTypeEnum | undefined;
 }
 export type RecentUpdateEventList = Array<RecentUpdateEvent>;
 /** Response message for ListRecentUpdateEvents. */
 export interface ListRecentUpdateEventsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of recent update events. */
   recentUpdateEvents?: RecentUpdateEventList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListEditsApksRequest {
-  /** Identifier of the edit. */
-  editId: string;
   /** Package name of the app. */
   packageName: string;
+  /** Identifier of the edit. */
+  editId: string;
 }
 /** Represents the binary payload of an APK. */
 export interface ApkBinary {
@@ -4051,10 +4051,10 @@ export interface ApkBinary {
 }
 /** Information about an APK. The resource for ApksService. */
 export interface Apk {
-  /** The version code of the APK, as specified in the manifest file. */
-  versionCode?: number | undefined;
   /** Information about the binary payload of this APK. */
   binary?: ApkBinary | undefined;
+  /** The version code of the APK, as specified in the manifest file. */
+  versionCode?: number | undefined;
 }
 export type ApkList = Array<Apk>;
 /** Response listing all APKs. */
@@ -4072,12 +4072,12 @@ export interface ListEditsBundlesRequest {
 }
 /** Information about an app bundle. The resource for BundlesService. */
 export interface Bundle {
-  /** The version code of the Android App Bundle, as specified in the Android App Bundle's base module APK manifest file. */
-  versionCode?: number | undefined;
-  /** A sha256 hash of the upload payload, encoded as a hex string and matching the output of the sha256sum command. */
-  sha256?: string | undefined;
   /** A sha1 hash of the upload payload, encoded as a hex string and matching the output of the sha1sum command. */
   sha1?: string | undefined;
+  /** A sha256 hash of the upload payload, encoded as a hex string and matching the output of the sha256sum command. */
+  sha256?: string | undefined;
+  /** The version code of the Android App Bundle, as specified in the Android App Bundle's base module APK manifest file. */
+  versionCode?: number | undefined;
 }
 export type BundleList = Array<Bundle>;
 /** Response listing all app bundles. */
@@ -4098,14 +4098,14 @@ export type ListEditsImagesImageTypeEnum =
   | "featureGraphic"
   | "tvBanner";
 export interface ListEditsImagesRequest {
-  /** Identifier of the edit. */
-  editId: string;
-  /** Package name of the app. */
-  packageName: string;
   /** Type of the Image. Providing an image type that refers to no images will return an empty response. */
   imageType: ListEditsImagesImageTypeEnum | (string & {});
   /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). There must be a store listing for the specified language. */
   language: string;
+  /** Package name of the app. */
+  packageName: string;
+  /** Identifier of the edit. */
+  editId: string;
 }
 /** Response listing all images. */
 export interface ImagesListResponse {
@@ -4121,30 +4121,47 @@ export interface ListEditsListingsRequest {
 export type ListingList = Array<Listing>;
 /** Response listing all localized listings. */
 export interface ListingsListResponse {
-  /** All localized listings. */
-  listings?: ListingList | undefined;
   /** The kind of this response ("androidpublisher#listingsListResponse"). */
   kind?: string | undefined;
+  /** All localized listings. */
+  listings?: ListingList | undefined;
 }
 export interface ListEditsTracksRequest {
-  /** Package name of the app. */
-  packageName: string;
   /** Identifier of the edit. */
   editId: string;
+  /** Package name of the app. */
+  packageName: string;
 }
 export type TrackList = Array<Track>;
 /** Response listing all tracks. */
 export interface TracksListResponse {
-  /** All tracks (including tracks with no releases). */
-  tracks?: TrackList | undefined;
   /** The kind of this response ("androidpublisher#tracksListResponse"). */
   kind?: string | undefined;
+  /** All tracks (including tracks with no releases). */
+  tracks?: TrackList | undefined;
 }
 export interface ListGeneratedapksRequest {
-  /** Version code of the app bundle. */
-  versionCode: number;
   /** Package name of the app. */
   packageName: string;
+  /** Version code of the app bundle. */
+  versionCode: number;
+}
+/** Download metadata for an asset pack slice. */
+export interface GeneratedAssetPackSlice {
+  /** Name of the module that this asset slice belongs to. */
+  moduleName?: string | undefined;
+  /** Download ID, which uniquely identifies the APK to download. Should be supplied to `generatedapks.download` method. */
+  downloadId?: string | undefined;
+  /** Asset slice ID. */
+  sliceId?: string | undefined;
+  /** Asset module version. */
+  version?: string | undefined;
+}
+export type GeneratedAssetPackSliceList = Array<GeneratedAssetPackSlice>;
+/** Download metadata for a universal APK. */
+export interface GeneratedUniversalApk {
+  /** Download ID, which uniquely identifies the APK to download. Should be supplied to `generatedapks.download` method. */
+  downloadId?: string | undefined;
 }
 export type GeneratedRecoveryApkRecoveryStatusEnum =
   | "RECOVERY_STATUS_UNSPECIFIED"
@@ -4155,21 +4172,28 @@ export type GeneratedRecoveryApkRecoveryStatusEnum =
   | "RECOVERY_STATUS_GENERATION_FAILED";
 /** Download metadata for an app recovery module. */
 export interface GeneratedRecoveryApk {
-  /** Download ID, which uniquely identifies the APK to download. Should be supplied to `generatedapks.download` method. */
-  downloadId?: string | undefined;
-  /** Name of the module which recovery apk belongs to. */
-  moduleName?: string | undefined;
   /** ID of the recovery action. */
   recoveryId?: string | undefined;
-  /** The status of the recovery action corresponding to the recovery apk. */
-  recoveryStatus?: GeneratedRecoveryApkRecoveryStatusEnum | undefined;
-}
-export type GeneratedRecoveryApkList = Array<GeneratedRecoveryApk>;
-/** Download metadata for a universal APK. */
-export interface GeneratedUniversalApk {
   /** Download ID, which uniquely identifies the APK to download. Should be supplied to `generatedapks.download` method. */
   downloadId?: string | undefined;
+  /** The status of the recovery action corresponding to the recovery apk. */
+  recoveryStatus?: GeneratedRecoveryApkRecoveryStatusEnum | undefined;
+  /** Name of the module which recovery apk belongs to. */
+  moduleName?: string | undefined;
 }
+export type GeneratedRecoveryApkList = Array<GeneratedRecoveryApk>;
+/** Download metadata for a split APK. */
+export interface GeneratedSplitApk {
+  /** Split ID. Empty for the main split of the base module. */
+  splitId?: string | undefined;
+  /** Download ID, which uniquely identifies the APK to download. Should be supplied to `generatedapks.download` method. */
+  downloadId?: string | undefined;
+  /** ID of the generated variant. */
+  variantId?: number | undefined;
+  /** Name of the module that this APK belongs to. */
+  moduleName?: string | undefined;
+}
+export type GeneratedSplitApkList = Array<GeneratedSplitApk>;
 /** Download metadata for a standalone APK. */
 export interface GeneratedStandaloneApk {
   /** ID of the generated variant. */
@@ -4178,36 +4202,18 @@ export interface GeneratedStandaloneApk {
   downloadId?: string | undefined;
 }
 export type GeneratedStandaloneApkList = Array<GeneratedStandaloneApk>;
-/** Download metadata for a split APK. */
-export interface GeneratedSplitApk {
-  /** ID of the generated variant. */
-  variantId?: number | undefined;
-  /** Split ID. Empty for the main split of the base module. */
+/** Holds data specific to Standalone APKs. */
+export interface StandaloneApkMetadata {
+  /** Names of the modules fused in this standalone APK. */
+  fusedModuleName?: StringList | undefined;
+}
+/** Holds data specific to Split APKs. */
+export interface SplitApkMetadata {
+  /** Indicates whether this APK is the main split of the module. */
+  isMasterSplit?: boolean | undefined;
+  /** Id of the split. */
   splitId?: string | undefined;
-  /** Download ID, which uniquely identifies the APK to download. Should be supplied to `generatedapks.download` method. */
-  downloadId?: string | undefined;
-  /** Name of the module that this APK belongs to. */
-  moduleName?: string | undefined;
 }
-export type GeneratedSplitApkList = Array<GeneratedSplitApk>;
-export type ModuleMetadataDeliveryTypeEnum =
-  | "UNKNOWN_DELIVERY_TYPE"
-  | "INSTALL_TIME"
-  | "ON_DEMAND"
-  | "FAST_FOLLOW";
-/** Represents a device feature. */
-export interface DeviceFeature {
-  /** The feature version specified by android:glEsVersion or android:version in in the AndroidManifest. */
-  featureVersion?: number | undefined;
-  /** Name of the feature. */
-  featureName?: string | undefined;
-}
-/** Targeting for a device feature. */
-export interface DeviceFeatureTargeting {
-  /** Feature of the device. */
-  requiredFeature?: DeviceFeature | undefined;
-}
-export type DeviceFeatureTargetingList = Array<DeviceFeatureTargeting>;
 /** Represents an sdk version. */
 export interface SdkVersion {
   /** Inclusive minimum value of an sdk version. */
@@ -4220,43 +4226,6 @@ export interface SdkVersionTargeting {
   value?: SdkVersionList | undefined;
   /** Targeting of other sibling directories that were in the Bundle. For main splits this is targeting of other main splits. */
   alternatives?: SdkVersionList | undefined;
-}
-/** Describes an inclusive/exclusive list of country codes that module targets. */
-export interface UserCountriesTargeting {
-  /** Indicates if the list above is exclusive. */
-  exclude?: boolean | undefined;
-  /** List of country codes in the two-letter CLDR territory format. */
-  countryCodes?: StringList | undefined;
-}
-/** Targeting on the module level. */
-export interface ModuleTargeting {
-  /** Targeting for device features. */
-  deviceFeatureTargeting?: DeviceFeatureTargetingList | undefined;
-  /** The sdk version that the variant targets */
-  sdkVersionTargeting?: SdkVersionTargeting | undefined;
-  /** Countries-level targeting */
-  userCountriesTargeting?: UserCountriesTargeting | undefined;
-}
-export type ModuleMetadataModuleTypeEnum = "UNKNOWN_MODULE_TYPE" | "FEATURE_MODULE";
-/** Metadata of a module. */
-export interface ModuleMetadata {
-  /** Indicates the delivery type (e.g. on-demand) of the module. */
-  deliveryType?: ModuleMetadataDeliveryTypeEnum | undefined;
-  /** Module name. */
-  name?: string | undefined;
-  /** Names of the modules that this module directly depends on. Each module implicitly depends on the base module. */
-  dependencies?: StringList | undefined;
-  /** The targeting that makes a conditional module installed. Relevant only for Split APKs. */
-  targeting?: ModuleTargeting | undefined;
-  /** Indicates the type of this feature module. */
-  moduleType?: ModuleMetadataModuleTypeEnum | undefined;
-}
-/** Holds data specific to Split APKs. */
-export interface SplitApkMetadata {
-  /** Indicates whether this APK is the main split of the module. */
-  isMasterSplit?: boolean | undefined;
-  /** Id of the split. */
-  splitId?: string | undefined;
 }
 export type AbiAliasEnum =
   | "UNSPECIFIED_CPU_ARCHITECTURE"
@@ -4280,10 +4249,35 @@ export interface MultiAbi {
 export type MultiAbiList = Array<MultiAbi>;
 /** Targeting based on multiple abis. */
 export interface MultiAbiTargeting {
-  /** Value of a multi abi. */
-  value?: MultiAbiList | undefined;
   /** Targeting of other sibling directories that were in the Bundle. For main splits this is targeting of other main splits. */
   alternatives?: MultiAbiList | undefined;
+  /** Value of a multi abi. */
+  value?: MultiAbiList | undefined;
+}
+export type ScreenDensityDensityAliasEnum =
+  | "DENSITY_UNSPECIFIED"
+  | "NODPI"
+  | "LDPI"
+  | "MDPI"
+  | "TVDPI"
+  | "HDPI"
+  | "XHDPI"
+  | "XXHDPI"
+  | "XXXHDPI";
+/** Represents a screen density. */
+export interface ScreenDensity {
+  /** Value for density dpi. */
+  densityDpi?: number | undefined;
+  /** Alias for a screen density. */
+  densityAlias?: ScreenDensityDensityAliasEnum | undefined;
+}
+export type ScreenDensityList = Array<ScreenDensity>;
+/** Targeting based on screen density. */
+export interface ScreenDensityTargeting {
+  /** Targeting of other sibling directories that were in the Bundle. For main splits this is targeting of other main splits. */
+  alternatives?: ScreenDensityList | undefined;
+  /** Value of a screen density. */
+  value?: ScreenDensityList | undefined;
 }
 export type TextureCompressionFormatAliasEnum =
   | "UNSPECIFIED_TEXTURE_COMPRESSION_FORMAT"
@@ -4312,110 +4306,49 @@ export interface TextureCompressionFormatTargeting {
 }
 /** Targeting based on language. */
 export interface LanguageTargeting {
-  /** ISO-639: 2 or 3 letter language code. */
-  value?: StringList | undefined;
   /** Alternative languages. */
   alternatives?: StringList | undefined;
+  /** ISO-639: 2 or 3 letter language code. */
+  value?: StringList | undefined;
 }
 /** Targeting based on Abi. */
 export interface AbiTargeting {
-  /** Targeting of other sibling directories that were in the Bundle. For main splits this is targeting of other main splits. */
-  alternatives?: AbiList | undefined;
   /** Value of an abi. */
   value?: AbiList | undefined;
-}
-export type ScreenDensityDensityAliasEnum =
-  | "DENSITY_UNSPECIFIED"
-  | "NODPI"
-  | "LDPI"
-  | "MDPI"
-  | "TVDPI"
-  | "HDPI"
-  | "XHDPI"
-  | "XXHDPI"
-  | "XXXHDPI";
-/** Represents a screen density. */
-export interface ScreenDensity {
-  /** Value for density dpi. */
-  densityDpi?: number | undefined;
-  /** Alias for a screen density. */
-  densityAlias?: ScreenDensityDensityAliasEnum | undefined;
-}
-export type ScreenDensityList = Array<ScreenDensity>;
-/** Targeting based on screen density. */
-export interface ScreenDensityTargeting {
   /** Targeting of other sibling directories that were in the Bundle. For main splits this is targeting of other main splits. */
-  alternatives?: ScreenDensityList | undefined;
-  /** Value of a screen density. */
-  value?: ScreenDensityList | undefined;
+  alternatives?: AbiList | undefined;
 }
 /** Represents a set of apk-level targetings. */
 export interface ApkTargeting {
+  /** The sdk version that the apk targets */
+  sdkVersionTargeting?: SdkVersionTargeting | undefined;
   /** Multi-api-level targeting. */
   multiAbiTargeting?: MultiAbiTargeting | undefined;
+  /** The screen density that this apk supports. */
+  screenDensityTargeting?: ScreenDensityTargeting | undefined;
   /** Texture-compression-format-level targeting */
   textureCompressionFormatTargeting?: TextureCompressionFormatTargeting | undefined;
   /** The language that the apk targets */
   languageTargeting?: LanguageTargeting | undefined;
-  /** The sdk version that the apk targets */
-  sdkVersionTargeting?: SdkVersionTargeting | undefined;
   /** The abi that the apk targets */
   abiTargeting?: AbiTargeting | undefined;
-  /** The screen density that this apk supports. */
-  screenDensityTargeting?: ScreenDensityTargeting | undefined;
-}
-/** Holds data specific to Standalone APKs. */
-export interface StandaloneApkMetadata {
-  /** Names of the modules fused in this standalone APK. */
-  fusedModuleName?: StringList | undefined;
 }
 /** Description of the created apks. */
 export interface ApkDescription {
-  /** Set only for Split APKs. */
-  splitApkMetadata?: SplitApkMetadata | undefined;
-  /** Set only for Instant split APKs. */
-  instantApkMetadata?: SplitApkMetadata | undefined;
-  /** Apk-level targeting. */
-  targeting?: ApkTargeting | undefined;
-  /** Path of the Apk, will be in the following format: .apk where DownloadId is the ID used to download the apk using GeneratedApks.Download API. */
-  path?: string | undefined;
-  /** Set only for asset slices. */
-  assetSliceMetadata?: SplitApkMetadata | undefined;
   /** Set only for standalone APKs. */
   standaloneApkMetadata?: StandaloneApkMetadata | undefined;
+  /** Set only for asset slices. */
+  assetSliceMetadata?: SplitApkMetadata | undefined;
+  /** Set only for Split APKs. */
+  splitApkMetadata?: SplitApkMetadata | undefined;
+  /** Apk-level targeting. */
+  targeting?: ApkTargeting | undefined;
+  /** Set only for Instant split APKs. */
+  instantApkMetadata?: SplitApkMetadata | undefined;
+  /** Path of the Apk, will be in the following format: .apk where DownloadId is the ID used to download the apk using GeneratedApks.Download API. */
+  path?: string | undefined;
 }
 export type ApkDescriptionList = Array<ApkDescription>;
-/** A set of apks representing a module. */
-export interface ApkSet {
-  /** Metadata about the module represented by this ApkSet */
-  moduleMetadata?: ModuleMetadata | undefined;
-  /** Description of the generated apks. */
-  apkDescription?: ApkDescriptionList | undefined;
-}
-export type ApkSetList = Array<ApkSet>;
-/** Targeting on the level of variants. */
-export interface VariantTargeting {
-  /** The screen densities that this variant supports */
-  screenDensityTargeting?: ScreenDensityTargeting | undefined;
-  /** The sdk version that the variant targets */
-  sdkVersionTargeting?: SdkVersionTargeting | undefined;
-  /** The abi that the variant targets */
-  abiTargeting?: AbiTargeting | undefined;
-  /** Multi-api-level targeting */
-  multiAbiTargeting?: MultiAbiTargeting | undefined;
-  /** Texture-compression-format-level targeting */
-  textureCompressionFormatTargeting?: TextureCompressionFormatTargeting | undefined;
-}
-/** Variant is a group of APKs that covers a part of the device configuration space. APKs from multiple variants are never combined on one device. */
-export interface SplitApkVariant {
-  /** Set of APKs, one set per module. */
-  apkSet?: ApkSetList | undefined;
-  /** Number of the variant, starting at 0 (unless overridden). A device will receive APKs from the first variant that matches the device configuration, with higher variant numbers having priority over lower variant numbers. */
-  variantNumber?: number | undefined;
-  /** Variant-level targeting. */
-  targeting?: VariantTargeting | undefined;
-}
-export type SplitApkVariantList = Array<SplitApkVariant>;
 export type AssetModuleMetadataDeliveryTypeEnum =
   | "UNKNOWN_DELIVERY_TYPE"
   | "INSTALL_TIME"
@@ -4436,47 +4369,114 @@ export interface AssetSliceSet {
   assetModuleMetadata?: AssetModuleMetadata | undefined;
 }
 export type AssetSliceSetList = Array<AssetSliceSet>;
+export type ModuleMetadataModuleTypeEnum = "UNKNOWN_MODULE_TYPE" | "FEATURE_MODULE";
+/** Describes an inclusive/exclusive list of country codes that module targets. */
+export interface UserCountriesTargeting {
+  /** List of country codes in the two-letter CLDR territory format. */
+  countryCodes?: StringList | undefined;
+  /** Indicates if the list above is exclusive. */
+  exclude?: boolean | undefined;
+}
+/** Represents a device feature. */
+export interface DeviceFeature {
+  /** Name of the feature. */
+  featureName?: string | undefined;
+  /** The feature version specified by android:glEsVersion or android:version in in the AndroidManifest. */
+  featureVersion?: number | undefined;
+}
+/** Targeting for a device feature. */
+export interface DeviceFeatureTargeting {
+  /** Feature of the device. */
+  requiredFeature?: DeviceFeature | undefined;
+}
+export type DeviceFeatureTargetingList = Array<DeviceFeatureTargeting>;
+/** Targeting on the module level. */
+export interface ModuleTargeting {
+  /** The sdk version that the variant targets */
+  sdkVersionTargeting?: SdkVersionTargeting | undefined;
+  /** Countries-level targeting */
+  userCountriesTargeting?: UserCountriesTargeting | undefined;
+  /** Targeting for device features. */
+  deviceFeatureTargeting?: DeviceFeatureTargetingList | undefined;
+}
+export type ModuleMetadataDeliveryTypeEnum =
+  | "UNKNOWN_DELIVERY_TYPE"
+  | "INSTALL_TIME"
+  | "ON_DEMAND"
+  | "FAST_FOLLOW";
+/** Metadata of a module. */
+export interface ModuleMetadata {
+  /** Indicates the type of this feature module. */
+  moduleType?: ModuleMetadataModuleTypeEnum | undefined;
+  /** Module name. */
+  name?: string | undefined;
+  /** The targeting that makes a conditional module installed. Relevant only for Split APKs. */
+  targeting?: ModuleTargeting | undefined;
+  /** Indicates the delivery type (e.g. on-demand) of the module. */
+  deliveryType?: ModuleMetadataDeliveryTypeEnum | undefined;
+  /** Names of the modules that this module directly depends on. Each module implicitly depends on the base module. */
+  dependencies?: StringList | undefined;
+}
+/** A set of apks representing a module. */
+export interface ApkSet {
+  /** Description of the generated apks. */
+  apkDescription?: ApkDescriptionList | undefined;
+  /** Metadata about the module represented by this ApkSet */
+  moduleMetadata?: ModuleMetadata | undefined;
+}
+export type ApkSetList = Array<ApkSet>;
+/** Targeting on the level of variants. */
+export interface VariantTargeting {
+  /** The screen densities that this variant supports */
+  screenDensityTargeting?: ScreenDensityTargeting | undefined;
+  /** The abi that the variant targets */
+  abiTargeting?: AbiTargeting | undefined;
+  /** Texture-compression-format-level targeting */
+  textureCompressionFormatTargeting?: TextureCompressionFormatTargeting | undefined;
+  /** The sdk version that the variant targets */
+  sdkVersionTargeting?: SdkVersionTargeting | undefined;
+  /** Multi-api-level targeting */
+  multiAbiTargeting?: MultiAbiTargeting | undefined;
+}
+/** Variant is a group of APKs that covers a part of the device configuration space. APKs from multiple variants are never combined on one device. */
+export interface SplitApkVariant {
+  /** Set of APKs, one set per module. */
+  apkSet?: ApkSetList | undefined;
+  /** Number of the variant, starting at 0 (unless overridden). A device will receive APKs from the first variant that matches the device configuration, with higher variant numbers having priority over lower variant numbers. */
+  variantNumber?: number | undefined;
+  /** Variant-level targeting. */
+  targeting?: VariantTargeting | undefined;
+}
+export type SplitApkVariantList = Array<SplitApkVariant>;
 /** Targeting information about the generated apks. */
 export interface TargetingInfo {
-  /** List of the created variants. */
-  variant?: SplitApkVariantList | undefined;
-  /** List of created asset slices. */
-  assetSliceSet?: AssetSliceSetList | undefined;
   /** The package name of this app. */
   packageName?: string | undefined;
+  /** List of created asset slices. */
+  assetSliceSet?: AssetSliceSetList | undefined;
+  /** List of the created variants. */
+  variant?: SplitApkVariantList | undefined;
 }
-/** Download metadata for an asset pack slice. */
-export interface GeneratedAssetPackSlice {
-  /** Asset slice ID. */
-  sliceId?: string | undefined;
-  /** Download ID, which uniquely identifies the APK to download. Should be supplied to `generatedapks.download` method. */
-  downloadId?: string | undefined;
-  /** Name of the module that this asset slice belongs to. */
-  moduleName?: string | undefined;
-  /** Asset module version. */
-  version?: string | undefined;
-}
-export type GeneratedAssetPackSliceList = Array<GeneratedAssetPackSlice>;
 /** Download metadata for split, standalone and universal APKs, as well as asset pack slices, signed with a given key. */
 export interface GeneratedApksPerSigningKey {
-  /** SHA256 hash of the APK signing public key certificate. */
-  certificateSha256Hash?: string | undefined;
-  /** Generated recovery apks for recovery actions signed with a key corresponding to certificate_sha256_hash. This includes all generated recovery APKs, also those in draft or cancelled state. This field is not set if no recovery actions were created for this signing key. */
-  generatedRecoveryModules?: GeneratedRecoveryApkList | undefined;
+  /** List of asset pack slices which will be served for this app bundle, signed with a key corresponding to certificate_sha256_hash. */
+  generatedAssetPackSlices?: GeneratedAssetPackSliceList | undefined;
   /** Generated universal APK, signed with a key corresponding to certificate_sha256_hash. This field is not set if no universal APK was generated for this signing key. */
   generatedUniversalApk?: GeneratedUniversalApk | undefined;
-  /** List of generated standalone APKs, signed with a key corresponding to certificate_sha256_hash. */
-  generatedStandaloneApks?: GeneratedStandaloneApkList | undefined;
+  /** Generated recovery apks for recovery actions signed with a key corresponding to certificate_sha256_hash. This includes all generated recovery APKs, also those in draft or cancelled state. This field is not set if no recovery actions were created for this signing key. */
+  generatedRecoveryModules?: GeneratedRecoveryApkList | undefined;
   /** List of generated split APKs without automatic protection, signed with a key corresponding to certificate_sha256_hash. This field is only present if the app uses automatic protection. In this case, `generated_split_apks` contains APKs with automatic protection enabled, whereas this field contains APKs without automatic protection. */
   unprotectedGeneratedSplitApks?: GeneratedSplitApkList | undefined;
   /** List of generated standalone APKs without automatic protection, signed with a key corresponding to certificate_sha256_hash. This field is only present if the app uses automatic protection. In this case, `generated_standalone_apks` contains APKs with automatic protection enabled, whereas this field contains APKs without automatic protection. */
   unprotectedGeneratedStandaloneApks?: GeneratedStandaloneApkList | undefined;
+  /** List of generated standalone APKs, signed with a key corresponding to certificate_sha256_hash. */
+  generatedStandaloneApks?: GeneratedStandaloneApkList | undefined;
+  /** SHA256 hash of the APK signing public key certificate. */
+  certificateSha256Hash?: string | undefined;
   /** List of generated split APKs, signed with a key corresponding to certificate_sha256_hash. */
   generatedSplitApks?: GeneratedSplitApkList | undefined;
   /** Contains targeting information about the generated apks. */
   targetingInfo?: TargetingInfo | undefined;
-  /** List of asset pack slices which will be served for this app bundle, signed with a key corresponding to certificate_sha256_hash. */
-  generatedAssetPackSlices?: GeneratedAssetPackSliceList | undefined;
 }
 export type GeneratedApksPerSigningKeyList = Array<GeneratedApksPerSigningKey>;
 /** Response to list generated APKs. */
@@ -4485,14 +4485,14 @@ export interface GeneratedApksListResponse {
   generatedApks?: GeneratedApksPerSigningKeyList | undefined;
 }
 export interface ListInappproductsRequest {
-  /** Package name of the app. */
-  packageName: string;
-  /** Deprecated and ignored. The page size is determined by the server. */
-  maxResults?: number | undefined;
-  /** Pagination token. If empty, list starts at the first product. */
-  token?: string | undefined;
   /** Deprecated and ignored. Set the `token` parameter to retrieve the next page. */
   startIndex?: number | undefined;
+  /** Pagination token. If empty, list starts at the first product. */
+  token?: string | undefined;
+  /** Deprecated and ignored. The page size is determined by the server. */
+  maxResults?: number | undefined;
+  /** Package name of the app. */
+  packageName: string;
 }
 /** Information about the current page. List operations that supports paging return only one "page" of results. This protocol buffer message describes the page that has been returned. */
 export interface PageInfo {
@@ -4505,28 +4505,28 @@ export interface PageInfo {
 }
 /** Pagination information returned by a List operation when token pagination is enabled. List operations that supports paging return only one "page" of results. This protocol buffer message describes the page that has been returned. When using token pagination, clients should use the next/previous token to get another page of the result. The presence or absence of next/previous token indicates whether a next/previous page is available and provides a mean of accessing this page. ListRequest.page_token should be set to either next_page_token or previous_page_token to access another page. */
 export interface TokenPagination {
-  previousPageToken?: string | undefined;
   /** Tokens to pass to the standard list field 'page_token'. Whenever available, tokens are preferred over manipulating start_index. */
   nextPageToken?: string | undefined;
+  previousPageToken?: string | undefined;
 }
 /** Response listing all in-app products. */
 export interface InappproductsListResponse {
-  /** Deprecated and unset. */
-  pageInfo?: PageInfo | undefined;
-  /** Pagination token, to handle a number of products that is over one page. */
-  tokenPagination?: TokenPagination | undefined;
   /** All in-app products. */
   inappproduct?: InAppProductList | undefined;
+  /** Deprecated and unset. */
+  pageInfo?: PageInfo | undefined;
   /** The kind of this response ("androidpublisher#inappproductsListResponse"). */
   kind?: string | undefined;
+  /** Pagination token, to handle a number of products that is over one page. */
+  tokenPagination?: TokenPagination | undefined;
 }
 export interface ListMonetizationOnetimeproductsRequest {
-  /** Optional. A page token, received from a previous `ListOneTimeProducts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListOneTimeProducts` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The parent app (package name) for which the one-time product should be read. */
-  packageName: string;
   /** Optional. The maximum number of one-time product to return. The service may return fewer than this value. If unspecified, at most 50 one-time products will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Required. The parent app (package name) for which the one-time product should be read. */
+  packageName: string;
+  /** Optional. A page token, received from a previous `ListOneTimeProducts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListOneTimeProducts` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Response message for ListOneTimeProducts. */
 export interface ListOneTimeProductsResponse {
@@ -4538,31 +4538,31 @@ export interface ListOneTimeProductsResponse {
 export interface ListMonetizationOnetimeproductsPurchaseOptionsOffersRequest {
   /** Required. The parent app (package name) for which the offers should be read. */
   packageName: string;
-  /** Optional. A page token, received from a previous `ListOneTimeProductOffers` call. Provide this to retrieve the subsequent page. When paginating, product_id, package_name and purchase_option_id provided to `ListOneTimeProductOffersRequest` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of offers to return. The service may return fewer than this value. If unspecified, at most 50 offers will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent purchase option (ID) for which the offers should be read. May be specified as '-' to read all offers under a one-time product or an app. Must be specified as '-' if product_id is specified as '-'. */
   purchaseOptionId: string;
+  /** Optional. A page token, received from a previous `ListOneTimeProductOffers` call. Provide this to retrieve the subsequent page. When paginating, product_id, package_name and purchase_option_id provided to `ListOneTimeProductOffersRequest` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent one-time product (ID) for which the offers should be read. May be specified as '-' to read all offers under an app. */
   productId: string;
+  /** Optional. The maximum number of offers to return. The service may return fewer than this value. If unspecified, at most 50 offers will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 /** Response message for ListOneTimeProductOffers. */
 export interface ListOneTimeProductOffersResponse {
-  /** The one_time_product offers from the specified request. */
-  oneTimeProductOffers?: OneTimeProductOfferList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The one_time_product offers from the specified request. */
+  oneTimeProductOffers?: OneTimeProductOfferList | undefined;
 }
 export interface ListMonetizationSubscriptionsRequest {
-  /** The maximum number of subscriptions to return. The service may return fewer than this value. If unspecified, at most 50 subscriptions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** A page token, received from a previous `ListSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscriptions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Deprecated: subscription archiving is not supported. */
-  showArchived?: boolean | undefined;
   /** Required. The parent app (package name) for which the subscriptions should be read. */
   packageName: string;
+  /** The maximum number of subscriptions to return. The service may return fewer than this value. If unspecified, at most 50 subscriptions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Deprecated: subscription archiving is not supported. */
+  showArchived?: boolean | undefined;
+  /** A page token, received from a previous `ListSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscriptions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Response message for ListSubscriptions. */
 export interface ListSubscriptionsResponse {
@@ -4572,41 +4572,41 @@ export interface ListSubscriptionsResponse {
   subscriptions?: SubscriptionList | undefined;
 }
 export interface ListMonetizationSubscriptionsBasePlansOffersRequest {
-  /** Required. The parent base plan (ID) for which the offers should be read. May be specified as '-' to read all offers under a subscription or an app. Must be specified as '-' if product_id is specified as '-'. */
-  basePlanId: string;
-  /** Required. The parent subscription (ID) for which the offers should be read. May be specified as '-' to read all offers under an app. */
-  productId: string;
   /** Required. The parent app (package name) for which the subscriptions should be read. */
   packageName: string;
-  /** The maximum number of subscriptions to return. The service may return fewer than this value. If unspecified, at most 50 subscriptions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
+  /** Required. The parent base plan (ID) for which the offers should be read. May be specified as '-' to read all offers under a subscription or an app. Must be specified as '-' if product_id is specified as '-'. */
+  basePlanId: string;
   /** A page token, received from a previous `ListSubscriptionsOffers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscriptionOffers` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The maximum number of subscriptions to return. The service may return fewer than this value. If unspecified, at most 50 subscriptions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Required. The parent subscription (ID) for which the offers should be read. May be specified as '-' to read all offers under an app. */
+  productId: string;
 }
 /** Response message for ListSubscriptionOffers. */
 export interface ListSubscriptionOffersResponse {
-  /** The subscription offers from the specified subscription. */
-  subscriptionOffers?: SubscriptionOfferList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The subscription offers from the specified subscription. */
+  subscriptionOffers?: SubscriptionOfferList | undefined;
 }
 export interface ListPurchasesVoidedpurchasesRequest {
-  /** Optional. Whether to include voided purchases of quantity-based partial refunds, which are applicable only to multi-quantity purchases. If true, additional voided purchases may be returned with voidedQuantity that indicates the refund quantity of a quantity-based partial refund. The default value is false. */
-  includeQuantityBasedPartialRefund?: boolean | undefined;
-  /** The time, in milliseconds since the Epoch, of the newest voided purchase that you want to see in the response. The value of this parameter cannot be greater than the current time and is ignored if a pagination token is set. Default value is current time. Note: This filter is applied on the time at which the record is seen as voided by our systems and not the actual voided time returned in the response. */
-  endTime?: string | undefined;
   /** The package name of the application for which voided purchases need to be returned (for example, 'com.some.thing'). */
   packageName: string;
+  /** The time, in milliseconds since the Epoch, of the newest voided purchase that you want to see in the response. The value of this parameter cannot be greater than the current time and is ignored if a pagination token is set. Default value is current time. Note: This filter is applied on the time at which the record is seen as voided by our systems and not the actual voided time returned in the response. */
+  endTime?: string | undefined;
+  /** Optional. Whether to include voided purchases of quantity-based partial refunds, which are applicable only to multi-quantity purchases. If true, additional voided purchases may be returned with voidedQuantity that indicates the refund quantity of a quantity-based partial refund. The default value is false. */
+  includeQuantityBasedPartialRefund?: boolean | undefined;
   /** Defines how many results the list operation should return. The default number depends on the resource collection. */
   maxResults?: number | undefined;
+  /** The time, in milliseconds since the Epoch, of the oldest voided purchase that you want to see in the response. The value of this parameter cannot be older than 30 days and is ignored if a pagination token is set. Default value is current time minus 30 days. Note: This filter is applied on the time at which the record is seen as voided by our systems and not the actual voided time returned in the response. */
+  startTime?: string | undefined;
+  /** Defines the index of the first element to return. This can only be used if indexed paging is enabled. */
+  startIndex?: number | undefined;
   /** The type of voided purchases that you want to see in the response. Possible values are: 0. Only voided in-app product purchases will be returned in the response. This is the default value. 1. Both voided in-app purchases and voided subscription purchases will be returned in the response. Note: Before requesting to receive voided subscription purchases, you must switch to use orderId in the response which uniquely identifies one-time purchases and subscriptions. Otherwise, you will receive multiple subscription orders with the same PurchaseToken, because subscription renewal orders share the same PurchaseToken. */
   type?: number | undefined;
   /** Defines the token of the page to return, usually taken from TokenPagination. This can only be used if token paging is enabled. */
   token?: string | undefined;
-  /** Defines the index of the first element to return. This can only be used if indexed paging is enabled. */
-  startIndex?: number | undefined;
-  /** The time, in milliseconds since the Epoch, of the oldest voided purchase that you want to see in the response. The value of this parameter cannot be older than 30 days and is ignored if a pagination token is set. Default value is current time minus 30 days. Note: This filter is applied on the time at which the record is seen as voided by our systems and not the actual voided time returned in the response. */
-  startTime?: string | undefined;
 }
 /** A VoidedPurchase resource indicates a purchase that was either canceled/refunded/charged-back. */
 export interface VoidedPurchase {
@@ -4614,49 +4614,49 @@ export interface VoidedPurchase {
   kind?: string | undefined;
   /** The order id which uniquely identifies a one-time purchase, subscription purchase, or subscription renewal. */
   orderId?: string | undefined;
-  /** The initiator of voided purchase, possible values are: 0. User 1. Developer 2. Google */
-  voidedSource?: number | undefined;
-  /** The time at which the purchase was canceled/refunded/charged-back, in milliseconds since the epoch (Jan 1, 1970). */
-  voidedTimeMillis?: string | undefined;
-  /** The token which uniquely identifies a one-time purchase or subscription. To uniquely identify subscription renewals use order_id (available starting from version 3 of the API). */
-  purchaseToken?: string | Redacted.Redacted<string> | undefined;
-  /** The time at which the purchase was made, in milliseconds since the epoch (Jan 1, 1970). */
-  purchaseTimeMillis?: string | undefined;
-  /** The voided quantity as the result of a quantity-based partial refund. Voided purchases of quantity-based partial refunds may only be returned when includeQuantityBasedPartialRefund is set to true. */
-  voidedQuantity?: number | undefined;
   /** The reason why the purchase was voided, possible values are: 0. Other 1. Remorse 2. Not_received 3. Defective 4. Accidental_purchase 5. Fraud 6. Friendly_fraud 7. Chargeback 8. Unacknowledged_purchase */
   voidedReason?: number | undefined;
+  /** The time at which the purchase was made, in milliseconds since the epoch (Jan 1, 1970). */
+  purchaseTimeMillis?: string | undefined;
+  /** The token which uniquely identifies a one-time purchase or subscription. To uniquely identify subscription renewals use order_id (available starting from version 3 of the API). */
+  purchaseToken?: string | Redacted.Redacted<string> | undefined;
+  /** The initiator of voided purchase, possible values are: 0. User 1. Developer 2. Google */
+  voidedSource?: number | undefined;
+  /** The voided quantity as the result of a quantity-based partial refund. Voided purchases of quantity-based partial refunds may only be returned when includeQuantityBasedPartialRefund is set to true. */
+  voidedQuantity?: number | undefined;
+  /** The time at which the purchase was canceled/refunded/charged-back, in milliseconds since the epoch (Jan 1, 1970). */
+  voidedTimeMillis?: string | undefined;
 }
 export type VoidedPurchaseList = Array<VoidedPurchase>;
 /** Response for the voidedpurchases.list API. */
 export interface VoidedPurchasesListResponse {
   /** General pagination information. */
   pageInfo?: PageInfo | undefined;
-  voidedPurchases?: VoidedPurchaseList | undefined;
   /** Pagination information for token pagination. */
   tokenPagination?: TokenPagination | undefined;
+  voidedPurchases?: VoidedPurchaseList | undefined;
 }
 export interface ListReviewsRequest {
-  /** The index of the first element to return. */
-  startIndex?: number | undefined;
-  /** Pagination token. If empty, list starts at the first review. */
-  token?: string | undefined;
   /** Package name of the app. */
   packageName: string;
-  /** Language localization code. */
-  translationLanguage?: string | undefined;
   /** How many results the list operation should return. */
   maxResults?: number | undefined;
+  /** The index of the first element to return. */
+  startIndex?: number | undefined;
+  /** Language localization code. */
+  translationLanguage?: string | undefined;
+  /** Pagination token. If empty, list starts at the first review. */
+  token?: string | undefined;
 }
 export type ReviewList = Array<Review>;
 /** Response listing reviews. */
 export interface ReviewsListResponse {
+  /** List of reviews. */
+  reviews?: ReviewList | undefined;
   /** Information about the current page. */
   pageInfo?: PageInfo | undefined;
   /** Pagination token, to handle a number of products that is over one page. */
   tokenPagination?: TokenPagination | undefined;
-  /** List of reviews. */
-  reviews?: ReviewList | undefined;
 }
 export interface ListSystemapksVariantsRequest {
   /** The version code of the App Bundle. */
@@ -4671,24 +4671,24 @@ export interface SystemApksListResponse {
   variants?: VariantList | undefined;
 }
 export interface ListUsersRequest {
-  /** The maximum number of results to return. This must be set to -1 to disable pagination. */
-  pageSize?: number | undefined;
   /** A token received from a previous call to this method, in order to retrieve further results. */
   pageToken?: string | undefined;
   /** Required. The developer account to fetch users from. Format: developers/{developer} */
   parent: string;
+  /** The maximum number of results to return. This must be set to -1 to disable pagination. */
+  pageSize?: number | undefined;
 }
 export type UserList = Array<User>;
 /** A response containing one or more users with access to an account. */
 export interface ListUsersResponse {
-  /** A token to pass to subsequent calls in order to retrieve subsequent results. This will not be set if there are no more results to return. */
-  nextPageToken?: string | undefined;
   /** The resulting users. */
   users?: UserList | undefined;
+  /** A token to pass to subsequent calls in order to retrieve subsequent results. This will not be set if there are no more results to return. */
+  nextPageToken?: string | undefined;
 }
 export interface MigratePricesMonetizationSubscriptionsBasePlansRequest extends Omit<
   MigrateBasePlanPricesRequest,
-  "productId" | "packageName" | "basePlanId"
+  "productId" | "basePlanId" | "packageName"
 > {
   /** Required. Package name of the parent app. Must be equal to the package_name field on the Subscription resource. */
   packageName: string;
@@ -4708,22 +4708,22 @@ export type PatchEditsExpansionfilesExpansionFileTypeEnum =
   | "main"
   | "patch";
 export interface PatchEditsExpansionfilesRequest extends ExpansionFile {
-  /** Package name of the app. */
-  packageName: string;
-  /** Identifier of the edit. */
-  editId: string;
   /** The version code of the APK whose expansion file configuration is being read or modified. */
   apkVersionCode: number;
+  /** Identifier of the edit. */
+  editId: string;
+  /** Package name of the app. */
+  packageName: string;
   /** The file type of the expansion file configuration which is being updated. */
   expansionFileType: PatchEditsExpansionfilesExpansionFileTypeEnum | (string & {});
 }
 export interface PatchEditsListingsRequest extends Omit<Listing, "language"> {
-  /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
-  language: string;
-  /** Package name of the app. */
-  packageName: string;
   /** Identifier of the edit. */
   editId: string;
+  /** Package name of the app. */
+  packageName: string;
+  /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
+  language: string;
 }
 export interface PatchEditsTestersRequest extends Testers {
   /** Package name of the app. */
@@ -4734,12 +4734,12 @@ export interface PatchEditsTestersRequest extends Testers {
   editId: string;
 }
 export interface PatchEditsTracksRequest extends Omit<Track, "track"> {
-  /** Identifier of the edit. */
-  editId: string;
-  /** Package name of the app. */
-  packageName: string;
   /** Identifier of the track. [More on track name](https://developers.google.com/android-publisher/tracks#ff-track-name) */
   track: string;
+  /** Package name of the app. */
+  packageName: string;
+  /** Identifier of the edit. */
+  editId: string;
 }
 export interface PatchGrantsRequest extends Omit<Grant, "name"> {
   /** Required. Resource name for this grant, following the pattern "developers/{developer}/users/{email}/grants/{package_name}". If this grant is for a draft app, the app ID will be used in this resource name instead of the package name. */
@@ -4752,10 +4752,10 @@ export type PatchInappproductsLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_SENSITIVE"
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 export interface PatchInappproductsRequest extends Omit<InAppProduct, "sku" | "packageName"> {
-  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
-  latencyTolerance?: PatchInappproductsLatencyToleranceEnum | (string & {}) | undefined;
   /** Unique identifier for the in-app product. */
   sku: string;
+  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
+  latencyTolerance?: PatchInappproductsLatencyToleranceEnum | (string & {}) | undefined;
   /** Package name of the app. */
   packageName: string;
   /** If true the prices for all regions targeted by the parent app that don't have a price specified for this in-app product will be auto converted to the target currency based on the default price. Defaults to false. */
@@ -4769,21 +4769,21 @@ export interface PatchMonetizationOnetimeproductsRequest extends Omit<
   OneTimeProduct,
   "productId" | "packageName"
 > {
+  /** Required. Immutable. Package name of the parent app. */
+  packageName: string;
+  /** Required. The list of fields to be updated. */
+  updateMask?: string | undefined;
+  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
+  "regionsVersion.version"?: string | undefined;
+  /** Optional. If set to true, and the one-time product with the given package_name and product_id doesn't exist, the one-time product will be created. If a new one-time product is created, update_mask is ignored. */
+  allowMissing?: boolean | undefined;
   /** Optional. The latency tolerance for the propagation of this product upsert. Defaults to latency-sensitive. */
   latencyTolerance?:
     | PatchMonetizationOnetimeproductsLatencyToleranceEnum
     | (string & {})
     | undefined;
-  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
-  "regionsVersion.version"?: string | undefined;
-  /** Required. Immutable. Package name of the parent app. */
-  packageName: string;
-  /** Optional. If set to true, and the one-time product with the given package_name and product_id doesn't exist, the one-time product will be created. If a new one-time product is created, update_mask is ignored. */
-  allowMissing?: boolean | undefined;
   /** Required. Immutable. Unique product ID of the product. Unique within the parent app. Product IDs must start with a number or lowercase letter, and can contain numbers (0-9), lowercase letters (a-z), underscores (_), and periods (.). */
   productId: string;
-  /** Required. The list of fields to be updated. */
-  updateMask?: string | undefined;
 }
 export type PatchMonetizationSubscriptionsLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_UNSPECIFIED"
@@ -4793,18 +4793,18 @@ export interface PatchMonetizationSubscriptionsRequest extends Omit<
   Subscription,
   "packageName" | "productId"
 > {
-  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
-  "regionsVersion.version"?: string | undefined;
-  /** Immutable. Unique product ID of the product. Unique within the parent app. Product IDs must be composed of lower-case letters (a-z), numbers (0-9), underscores (_) and dots (.). It must start with a lower-case letter or number, and be between 1 and 40 (inclusive) characters in length. */
-  productId: string;
-  /** Required. The list of fields to be updated. */
-  updateMask?: string | undefined;
   /** Optional. If set to true, and the subscription with the given package_name and product_id doesn't exist, the subscription will be created. If a new subscription is created, update_mask is ignored. */
   allowMissing?: boolean | undefined;
-  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
-  latencyTolerance?: PatchMonetizationSubscriptionsLatencyToleranceEnum | (string & {}) | undefined;
+  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
+  "regionsVersion.version"?: string | undefined;
   /** Immutable. Package name of the parent app. */
   packageName: string;
+  /** Required. The list of fields to be updated. */
+  updateMask?: string | undefined;
+  /** Immutable. Unique product ID of the product. Unique within the parent app. Product IDs must be composed of lower-case letters (a-z), numbers (0-9), underscores (_) and dots (.). It must start with a lower-case letter or number, and be between 1 and 40 (inclusive) characters in length. */
+  productId: string;
+  /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
+  latencyTolerance?: PatchMonetizationSubscriptionsLatencyToleranceEnum | (string & {}) | undefined;
 }
 export type PatchMonetizationSubscriptionsBasePlansOffersLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_UNSPECIFIED"
@@ -4812,63 +4812,63 @@ export type PatchMonetizationSubscriptionsBasePlansOffersLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 export interface PatchMonetizationSubscriptionsBasePlansOffersRequest extends Omit<
   SubscriptionOffer,
-  "offerId" | "packageName" | "basePlanId" | "productId"
+  "productId" | "basePlanId" | "packageName" | "offerId"
 > {
-  /** Required. Immutable. Unique ID of this subscription offer. Must be unique within the base plan. */
-  offerId: string;
-  /** Required. Immutable. The package name of the app the parent subscription belongs to. */
-  packageName: string;
-  /** Optional. If set to true, and the subscription offer with the given package_name, product_id, base_plan_id and offer_id doesn't exist, an offer will be created. If a new offer is created, update_mask is ignored. */
-  allowMissing?: boolean | undefined;
-  /** Required. Immutable. The ID of the parent subscription this offer belongs to. */
-  productId: string;
   /** Required. The list of fields to be updated. */
   updateMask?: string | undefined;
-  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
-  "regionsVersion.version"?: string | undefined;
+  /** Optional. If set to true, and the subscription offer with the given package_name, product_id, base_plan_id and offer_id doesn't exist, an offer will be created. If a new offer is created, update_mask is ignored. */
+  allowMissing?: boolean | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?:
     | PatchMonetizationSubscriptionsBasePlansOffersLatencyToleranceEnum
     | (string & {})
     | undefined;
+  /** Required. Immutable. The package name of the app the parent subscription belongs to. */
+  packageName: string;
+  /** Required. Immutable. Unique ID of this subscription offer. Must be unique within the base plan. */
+  offerId: string;
+  /** Required. Immutable. The ID of the parent subscription this offer belongs to. */
+  productId: string;
+  /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
+  "regionsVersion.version"?: string | undefined;
   /** Required. Immutable. The ID of the base plan to which this offer is an extension. */
   basePlanId: string;
 }
 export interface PatchUsersRequest extends Omit<User, "name"> {
-  /** Optional. The list of fields to be updated. */
-  updateMask?: string | undefined;
   /** Required. Resource name for this user, following the pattern "developers/{developer}/users/{email}". */
   name: string;
+  /** Optional. The list of fields to be updated. */
+  updateMask?: string | undefined;
 }
 /** A full refund of the remaining amount of a transaction. */
 export type FullRefund = OneTimeProductOfferNoPriceOverrideOptions;
 /** A partial refund of a transaction. */
 export interface PartialRefund {
-  /** Required. A unique id distinguishing this partial refund. If the refund is successful, subsequent refunds with the same id will fail. Must be unique across refunds for one individual transaction. */
-  refundId?: string | undefined;
   /** Required. The pre-tax amount of the partial refund. Should be less than the remaining pre-tax amount of the transaction. */
   refundPreTaxAmount?: Price | undefined;
+  /** Required. A unique id distinguishing this partial refund. If the refund is successful, subsequent refunds with the same id will fail. Must be unique across refunds for one individual transaction. */
+  refundId?: string | undefined;
 }
 /** A request to refund an existing external transaction. */
 export interface RefundExternalTransactionRequest {
   /** A full-amount refund. */
   fullRefund?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** Required. The time that the transaction was refunded. */
-  refundTime?: string | undefined;
   /** A partial refund. */
   partialRefund?: PartialRefund | undefined;
+  /** Required. The time that the transaction was refunded. */
+  refundTime?: string | undefined;
 }
 export interface RefundexternaltransactionExternaltransactionsRequest extends RefundExternalTransactionRequest {
   /** Required. The name of the external transaction that will be refunded. Format: applications/{package_name}/externalTransactions/{external_transaction} */
   name: string;
 }
 export interface RefundOrdersRequest {
-  /** The package name of the application for which this subscription or in-app item was purchased (for example, 'com.some.thing'). */
-  packageName: string;
   /** Whether to revoke the purchased item. If set to true, access to the subscription or in-app item will be terminated immediately. If the item is a recurring subscription, all future payments will also be terminated. Consumed in-app items need to be handled by developer's app. (optional). */
   revoke?: boolean | undefined;
   /** The order ID provided to the user when the subscription or in-app order was purchased. */
   orderId: string;
+  /** The package name of the application for which this subscription or in-app item was purchased (for example, 'com.some.thing'). */
+  packageName: string;
 }
 export interface RefundOrdersResponse {}
 /** Request to reply to review or update existing reply. */
@@ -4877,65 +4877,65 @@ export interface ReviewsReplyRequest {
   replyText?: string | undefined;
 }
 export interface ReplyReviewsRequest extends ReviewsReplyRequest {
-  /** Unique identifier for a review. */
-  reviewId: string;
   /** Package name of the app. */
   packageName: string;
+  /** Unique identifier for a review. */
+  reviewId: string;
 }
 /** The result of replying/updating a reply to review. */
 export interface ReviewReplyResult {
-  /** The reply text that was applied. */
-  replyText?: string | undefined;
   /** The time at which the reply took effect. */
   lastEdited?: Timestamp | undefined;
+  /** The reply text that was applied. */
+  replyText?: string | undefined;
 }
 /** Response on status of replying to a review. */
 export interface ReviewsReplyResponse {
   /** The result of replying/updating a reply to review. */
   result?: ReviewReplyResult | undefined;
 }
-/** Coarse Geographic location details for where the consumption happened. */
-export interface CoarseLocation {
-  /** Required. [CLDR region code](https://cldr.unicode.org/) of the country/region of the address. This value is never inferred and you must ensure the value is correct. Example: "CH" for Switzerland. */
-  regionCode?: string | undefined;
-  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. For most addresses, you can omit this. */
-  sublocality?: string | undefined;
-  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
-  administrativeArea?: string | undefined;
-  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty. */
-  locality?: string | undefined;
-}
-/** List of events, each representing an instance where the user consumed or used the purchased item or service. */
-export interface ConsumptionUsageEvent {
-  /** Optional. The IP address from which the consumption occurred. */
-  ipAddress?: string | undefined;
-  /** Optional. Obfuscated string that is uniquely associated with the purchaser's user profile in the app. https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setObfuscatedProfileId(java.lang.String) */
-  obfuscatedProfileId?: string | undefined;
-  /** Optional. Time when the user consumed, used, downloaded, opened, or streamed the content. */
-  consumptionTime?: string | undefined;
-  /** Optional. Obfuscated string that is uniquely associated with the purchaser's user account in the app. https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setObfuscatedAccountId(java.lang.String) */
-  obfuscatedAccountId?: string | undefined;
-  /** Optional. Free form text that allows developers to provide more info on the item consumed. Maximum length is 5000 characters. */
-  consumptionItemDescription?: string | undefined;
-  /** Optional. Geographic location where the consumption occurred. */
-  location?: CoarseLocation | undefined;
-}
-export type ConsumptionUsageEventList = Array<ConsumptionUsageEvent>;
 export type OrdersReviewRefundRequestRefundPreferenceEnum =
   | "REFUND_PREFERENCE_UNSPECIFIED"
   | "DECLINE"
   | "APPROVE"
   | "NEUTRAL";
+/** Coarse Geographic location details for where the consumption happened. */
+export interface CoarseLocation {
+  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
+  administrativeArea?: string | undefined;
+  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. For most addresses, you can omit this. */
+  sublocality?: string | undefined;
+  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty. */
+  locality?: string | undefined;
+  /** Required. [CLDR region code](https://cldr.unicode.org/) of the country/region of the address. This value is never inferred and you must ensure the value is correct. Example: "CH" for Switzerland. */
+  regionCode?: string | undefined;
+}
+/** List of events, each representing an instance where the user consumed or used the purchased item or service. */
+export interface ConsumptionUsageEvent {
+  /** Optional. Obfuscated string that is uniquely associated with the purchaser's user account in the app. https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setObfuscatedAccountId(java.lang.String) */
+  obfuscatedAccountId?: string | undefined;
+  /** Optional. Obfuscated string that is uniquely associated with the purchaser's user profile in the app. https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setObfuscatedProfileId(java.lang.String) */
+  obfuscatedProfileId?: string | undefined;
+  /** Optional. Geographic location where the consumption occurred. */
+  location?: CoarseLocation | undefined;
+  /** Optional. The IP address from which the consumption occurred. */
+  ipAddress?: string | undefined;
+  /** Optional. Free form text that allows developers to provide more info on the item consumed. Maximum length is 5000 characters. */
+  consumptionItemDescription?: string | undefined;
+  /** Optional. Time when the user consumed, used, downloaded, opened, or streamed the content. */
+  consumptionTime?: string | undefined;
+}
+export type ConsumptionUsageEventList = Array<ConsumptionUsageEvent>;
 /** Request for the orders.reviewrefund API. */
 export interface OrdersReviewRefundRequest {
+  /** Required. Indicates your preference, based on your operational logic, as to whether the Play Store should grant the refund. */
+  refundPreference?: OrdersReviewRefundRequestRefundPreferenceEnum | (string & {}) | undefined;
+  /** Optional. List of events, each representing an instance where the user consumed or used the purchased item or service. Lists with over 1000 items will be rejected. */
+  consumptionUsageEvents?: ConsumptionUsageEventList | undefined;
   /** Required. The pending refund token included in the pending refund review notification. */
   pendingRefundToken?: string | Redacted.Redacted<string> | undefined;
   /** Required. Indicates whether you provided a free sample, trial, or information about the functionality prior to the purchase. */
   sampleContentProvided?: boolean | undefined;
-  /** Optional. List of events, each representing an instance where the user consumed or used the purchased item or service. Lists with over 1000 items will be rejected. */
-  consumptionUsageEvents?: ConsumptionUsageEventList | undefined;
-  /** Required. Indicates your preference, based on your operational logic, as to whether the Play Store should grant the refund. */
-  refundPreference?: OrdersReviewRefundRequestRefundPreferenceEnum | (string & {}) | undefined;
   /** Optional. Percentage of the In-App purchase the customer consumed, in milliunits. Minimum: 0 Maximum: 100,000. For paid apps, this can be omitted. Example : 45200 represents 45.2%. */
   consumptionPercentageMilliunits?: number | undefined;
 }
@@ -4951,20 +4951,20 @@ export interface RevocationContextItemBasedRefund {
   /** Required. If the subscription is a subscription with add-ons, the product id of the subscription item to revoke. */
   productId?: string | undefined;
 }
-/** Used to determine if the refund type in the RevocationContext is a full refund. */
-export type RevocationContextFullRefund = OneTimeProductOfferNoPriceOverrideOptions;
 /** Used to determine if the refund type in the RevocationContext is a prorated refund. */
 export type RevocationContextProratedRefund = OneTimeProductOfferNoPriceOverrideOptions;
+/** Used to determine if the refund type in the RevocationContext is a full refund. */
+export type RevocationContextFullRefund = OneTimeProductOfferNoPriceOverrideOptions;
 /** Revocation context of the purchases.subscriptionsv2.revoke API. */
 export interface RevocationContext {
-  /** Optional. The ETag representing the subscription state. If provided, the revocation will only proceed if it matches the current server state. */
-  etag?: string | undefined;
   /** Optional. Used when a specific item should be refunded in a subscription with add-on items. */
   itemBasedRefund?: RevocationContextItemBasedRefund | undefined;
-  /** Optional. Used when users should be refunded the full amount of latest charge on each item in the subscription. */
-  fullRefund?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** Optional. Used when users should be refunded a prorated amount they paid for their subscription based on the amount of time remaining in a subscription. */
   proratedRefund?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** Optional. Used when users should be refunded the full amount of latest charge on each item in the subscription. */
+  fullRefund?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
+  /** Optional. The ETag representing the subscription state. If provided, the revocation will only proceed if it matches the current server state. */
+  etag?: string | undefined;
 }
 /** Request for the purchases.subscriptionsv2.revoke API. */
 export interface RevokeSubscriptionPurchaseRequest {
@@ -4979,13 +4979,6 @@ export interface RevokePurchasesSubscriptionsv2Request extends RevokeSubscriptio
 }
 /** Response for the purchases.subscriptionsv2.revoke API. */
 export interface RevokeSubscriptionPurchaseResponse {}
-/** Message representing rotated Cloud KMS key. Consists of the Cloud KMS key and its associated proof of rotation. */
-export interface RotatedCloudKmsKey {
-  /** Required. Cloud KMS key and the certificate associated with the key. */
-  cloudKmsKeyAndCert?: CloudKmsKeyAndCert | undefined;
-  /** Required. Proof-of-rotation. See [creating signing certificate lineages](https://developer.android.com/studio/command-line/apksigner#rotate_signing_keys_2). */
-  signingCertificateLineage?: string | undefined;
-}
 export type RotateAppSigningKeyRequestKeyRotationReasonEnum =
   | "KEY_ROTATION_REASON_UNSPECIFIED"
   | "COMPROMISED_KEY"
@@ -4993,12 +4986,19 @@ export type RotateAppSigningKeyRequestKeyRotationReasonEnum =
   | "USE_SAME_KEY_FOR_MULTIPLE_APPS"
   | "ROUTINE_KEY_UPGRADE"
   | "OTHER";
+/** Message representing rotated Cloud KMS key. Consists of the Cloud KMS key and its associated proof of rotation. */
+export interface RotatedCloudKmsKey {
+  /** Required. Proof-of-rotation. See [creating signing certificate lineages](https://developer.android.com/studio/command-line/apksigner#rotate_signing_keys_2). */
+  signingCertificateLineage?: string | undefined;
+  /** Required. Cloud KMS key and the certificate associated with the key. */
+  cloudKmsKeyAndCert?: CloudKmsKeyAndCert | undefined;
+}
 /** Request to rotate an app's signing key. */
 export interface RotateAppSigningKeyRequest {
-  /** Required. Self-hosted Cloud KMS key. */
-  rotatedCloudKmsKey?: RotatedCloudKmsKey | undefined;
   /** Required. Reason for rotating the app key. */
   keyRotationReason?: RotateAppSigningKeyRequestKeyRotationReasonEnum | (string & {}) | undefined;
+  /** Required. Self-hosted Cloud KMS key. */
+  rotatedCloudKmsKey?: RotatedCloudKmsKey | undefined;
 }
 export interface RotateAppSigningKeyAppsigningRequest extends RotateAppSigningKeyRequest {
   /** Required. Either package name or app ID of the app rotating the signing key. */
@@ -5017,36 +5017,54 @@ export type TentativeTransition = OneTimeProductOfferNoPriceOverrideOptions;
 export interface SchedulePlanTransitionRequest {
   /** When using this mode, the user's transition to the new plan is definite, and cannot be canceled. */
   definiteTransition?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
-  /** Required. The earliest time at which the plan transition may take effect. The actual transition will take place at the time of renewal on or after this time. */
-  earliestTransitionEffectiveTime?: string | undefined;
   /** If set, the API will fail if the etag does not match the latest etag for this subscription. The etag is retrieved from purchases.subscriptionsv2.get: https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get */
   etag?: string | undefined;
+  /** Required. The earliest time at which the plan transition may take effect. The actual transition will take place at the time of renewal on or after this time. */
+  earliestTransitionEffectiveTime?: string | undefined;
   /** When using this mode, the user's transition to the new plan is tentative, and can be canceled. */
   tentativeTransition?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** Required. The subscription product (for example, 'premium_plan') for which the transition must be scheduled. */
   productId?: string | undefined;
 }
 export interface ScheduleplantransitionPurchasesSubscriptionsv2Request extends SchedulePlanTransitionRequest {
-  /** Required. The token provided to the user's device when the subscription was purchased. */
-  token: string;
   /** Required. The package of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
+  /** Required. The token provided to the user's device when the subscription was purchased. */
+  token: string;
 }
 /** Response for the purchases.subscriptionsv2.schedulePlanTransition API. */
 export interface SchedulePlanTransitionResponse {
   /** The plan transition details of the subscription item. */
   planTransitionDetails?: PlanTransitionDetails | undefined;
 }
+/** A localized store listing. These are the details about the app as shown in your app store. */
+export interface AppStoreAppStoreListing {
+  /** Optional. Link to a video about the app. */
+  videoLink?: string | undefined;
+  /** Required. Language code (e.g., "en-US") of the listing. */
+  languageCode?: string | undefined;
+  /** Required. Comprehensive description text about the app. */
+  fullDescription?: string | undefined;
+  /** Required. Multiple image IDs for screenshot galleries. */
+  screenshotId?: StringList | undefined;
+  /** Optional. Quick summary about the app. */
+  shortDescription?: string | undefined;
+  /** Required. Image ID generated from UploadImage for the main app icon. */
+  appIconId?: string | undefined;
+  /** Required. The title of the app. */
+  appName?: string | undefined;
+}
+export type AppStoreAppStoreListingList = Array<AppStoreAppStoreListing>;
 /** An installable set of active APKs. All APKs in this set should belong to the same version of the app. A set of APKs might only contain 1 APK if the app in question publishes using APKs. If the app uses app bundles (or a similar technology), this set should contain all APKs (even optional ones) that might be installed for this app. A set of APKs should be installable together. If certain APKs are exclusive to one another and cannot be installed together, then a separate AppStoreAppActiveApkSet should be created. */
 export interface AppStoreAppActiveApkSet {
-  /** Optional. Version code for the version this APK set represents. */
-  versionCode?: string | undefined;
-  /** Optional. Whether all APKs referenced in this active APK set are published on Play Store (or derived from an app bundle published on Play Store). When this is set, version_code must be provided. */
-  alreadyPublishedOnPlay?: boolean | undefined;
-  /** Required. The ID for the main base application module. Example: base.apk or app.apk. */
-  baseApkId?: string | undefined;
   /** Optional. IDs for split modules that might be installed in combination with the base APK. Can be empty if app bundles (or a similar technology) are not used. Example: config.en.apk. */
   splitApkId?: StringList | undefined;
+  /** Optional. Version code for the version this APK set represents. */
+  versionCode?: string | undefined;
+  /** Required. The ID for the main base application module. Example: base.apk or app.apk. */
+  baseApkId?: string | undefined;
+  /** Optional. Whether all APKs referenced in this active APK set are published on Play Store (or derived from an app bundle published on Play Store). When this is set, version_code must be provided. */
+  alreadyPublishedOnPlay?: boolean | undefined;
 }
 export type AppStoreAppActiveApkSetList = Array<AppStoreAppActiveApkSet>;
 /** Information about active APKs of an app store hosted app. */
@@ -5054,15 +5072,33 @@ export interface AppStoreAppActiveApks {
   /** Required. List specifying which APK sets are distributed together. This list should contain all APKs that you're distributing for this app. Add an entry for each individual installable set of APKs. */
   activeApkSets?: AppStoreAppActiveApkSetList | undefined;
 }
-/** Any response where a single option is chosen from several possibilities. */
-export interface PolicySingleChoiceResponse {
-  /** Required. Provided value. */
-  value?: string | undefined;
+/** Details about the app. */
+export interface AppStoreAppDetails {
+  /** Required. The app developer's contact email address. */
+  contactEmail?: string | undefined;
+  /** Optional. Website link for the developer or app. */
+  developerWebsite?: string | undefined;
+  /** Required. The app developer's name. */
+  developerName?: string | undefined;
 }
 /** Responses that will only ever be a boolean. */
 export interface PolicyBooleanResponse {
   /** Required. Provided boolean value. */
   value?: boolean | undefined;
+}
+/** Any response where a single option is chosen from several possibilities. */
+export interface PolicySingleChoiceResponse {
+  /** Required. Provided value. */
+  value?: string | undefined;
+}
+/** An uploaded document. Must be a single logical document (e.g. a financial license). */
+export interface PolicyDocumentResponse {
+  /** Optional. True if confirmed that the document does not have an expiry date. */
+  nonExpiring?: boolean | undefined;
+  /** Required. ID of the uploaded document. */
+  documentId?: string | undefined;
+  /** Optional. Expiry date for the document. */
+  expiryDate?: Androidpublisher_Date | undefined;
 }
 /** Any response best encoded as a string. Includes URLs and multiline text fields. */
 export interface PolicyStringResponse {
@@ -5074,29 +5110,20 @@ export interface PolicyMultipleChoiceResponse {
   /** Optional. Provided values. */
   values?: StringList | undefined;
 }
-/** An uploaded document. Must be a single logical document (e.g. a financial license). */
-export interface PolicyDocumentResponse {
-  /** Optional. True if confirmed that the document does not have an expiry date. */
-  nonExpiring?: boolean | undefined;
-  /** Required. ID of the uploaded document. */
-  documentId?: string | undefined;
-  /** Optional. Expiry date for the document. */
-  expiryDate?: Androidpublisher_Date | undefined;
-}
 /** An individual nested response to a policy question about an app. Nested responses are like regular responses but without groups. */
 export interface NestedPolicyResponse {
+  /** Optional. A multiple choice response. */
+  multipleChoiceResponse?: PolicyMultipleChoiceResponse | undefined;
   /** Required. ID of the question being answered. */
   questionId?: string | undefined;
   /** Optional. A boolean response. */
   booleanResponse?: PolicyBooleanResponse | undefined;
-  /** Optional. A string response. */
-  stringResponse?: PolicyStringResponse | undefined;
-  /** Optional. A multiple choice response. */
-  multipleChoiceResponse?: PolicyMultipleChoiceResponse | undefined;
   /** Optional. A document response. */
   documentResponse?: PolicyDocumentResponse | undefined;
   /** Optional. A single choice response. */
   singleChoiceResponse?: PolicySingleChoiceResponse | undefined;
+  /** Optional. A string response. */
+  stringResponse?: PolicyStringResponse | undefined;
 }
 export type NestedPolicyResponseList = Array<NestedPolicyResponse>;
 /** A group of responses, with a key. */
@@ -5125,22 +5152,22 @@ export interface PolicyGroupResponse {
 }
 /** An individual response (answer) to a policy question about an app. */
 export interface PolicyResponse {
+  /** Optional. A boolean response. */
+  booleanResponse?: PolicyBooleanResponse | undefined;
   /** Optional. A single choice response. */
   singleChoiceResponse?: PolicySingleChoiceResponse | undefined;
-  /** Required. ID of the question being answered. */
-  questionId?: string | undefined;
-  /** Optional. A keyed group response. */
-  keyedGroupResponse?: PolicyKeyedGroupResponse | undefined;
   /** Optional. A document response. */
   documentResponse?: PolicyDocumentResponse | undefined;
   /** Optional. A string response. */
   stringResponse?: PolicyStringResponse | undefined;
+  /** Optional. A keyed group response. */
+  keyedGroupResponse?: PolicyKeyedGroupResponse | undefined;
   /** Optional. A multiple choice response. */
   multipleChoiceResponse?: PolicyMultipleChoiceResponse | undefined;
   /** Optional. A group response. */
   groupResponse?: PolicyGroupResponse | undefined;
-  /** Optional. A boolean response. */
-  booleanResponse?: PolicyBooleanResponse | undefined;
+  /** Required. ID of the question being answered. */
+  questionId?: string | undefined;
 }
 export type PolicyResponseList = Array<PolicyResponse>;
 /** A policy declaration with its responses. */
@@ -5151,43 +5178,16 @@ export interface AppStoreAppPolicyDeclaration {
   responses?: PolicyResponseList | undefined;
 }
 export type AppStoreAppPolicyDeclarationList = Array<AppStoreAppPolicyDeclaration>;
-/** A localized store listing. These are the details about the app as shown in your app store. */
-export interface AppStoreAppStoreListing {
-  /** Optional. Link to a video about the app. */
-  videoLink?: string | undefined;
-  /** Required. Comprehensive description text about the app. */
-  fullDescription?: string | undefined;
-  /** Optional. Quick summary about the app. */
-  shortDescription?: string | undefined;
-  /** Required. Multiple image IDs for screenshot galleries. */
-  screenshotId?: StringList | undefined;
-  /** Required. Image ID generated from UploadImage for the main app icon. */
-  appIconId?: string | undefined;
-  /** Required. The title of the app. */
-  appName?: string | undefined;
-  /** Required. Language code (e.g., "en-US") of the listing. */
-  languageCode?: string | undefined;
-}
-export type AppStoreAppStoreListingList = Array<AppStoreAppStoreListing>;
-/** Details about the app. */
-export interface AppStoreAppDetails {
-  /** Optional. Website link for the developer or app. */
-  developerWebsite?: string | undefined;
-  /** Required. The app developer's contact email address. */
-  contactEmail?: string | undefined;
-  /** Required. The app developer's name. */
-  developerName?: string | undefined;
-}
 /** Request to update an app record for an app store hosted app. */
 export interface UpdateAppStoreHostedAppRequest {
-  /** Required. Actively distributed APKs of the app. */
-  activeApks?: AppStoreAppActiveApks | undefined;
-  /** Required. Policy declarations provided for the app. */
-  policyDeclarations?: AppStoreAppPolicyDeclarationList | undefined;
   /** Required. Localized store listings details of the update. */
   activeLocalizedStoreListings?: AppStoreAppStoreListingList | undefined;
+  /** Required. Actively distributed APKs of the app. */
+  activeApks?: AppStoreAppActiveApks | undefined;
   /** Required. General developer details for the app. */
   appDetails?: AppStoreAppDetails | undefined;
+  /** Required. Policy declarations provided for the app. */
+  policyDeclarations?: AppStoreAppPolicyDeclarationList | undefined;
   /** Required. Package name of the app. */
   packageName?: string | undefined;
 }
@@ -5231,30 +5231,30 @@ export type UpdateEditsExpansionfilesExpansionFileTypeEnum =
   | "main"
   | "patch";
 export interface UpdateEditsExpansionfilesRequest extends ExpansionFile {
-  /** The file type of the file configuration which is being read or modified. */
-  expansionFileType: UpdateEditsExpansionfilesExpansionFileTypeEnum | (string & {});
-  /** The version code of the APK whose expansion file configuration is being read or modified. */
-  apkVersionCode: number;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
   packageName: string;
+  /** The version code of the APK whose expansion file configuration is being read or modified. */
+  apkVersionCode: number;
+  /** The file type of the file configuration which is being read or modified. */
+  expansionFileType: UpdateEditsExpansionfilesExpansionFileTypeEnum | (string & {});
 }
 export interface UpdateEditsListingsRequest extends Omit<Listing, "language"> {
   /** Package name of the app. */
   packageName: string;
-  /** Identifier of the edit. */
-  editId: string;
   /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
   language: string;
+  /** Identifier of the edit. */
+  editId: string;
 }
 export interface UpdateEditsTestersRequest extends Testers {
+  /** Identifier of the edit. */
+  editId: string;
   /** The track to update. */
   track: string;
   /** Package name of the app. */
   packageName: string;
-  /** Identifier of the edit. */
-  editId: string;
 }
 export interface UpdateEditsTracksRequest extends Omit<Track, "track"> {
   /** Identifier of the edit. */
@@ -5271,22 +5271,22 @@ export type UpdateInappproductsLatencyToleranceEnum =
 export interface UpdateInappproductsRequest extends Omit<InAppProduct, "sku" | "packageName"> {
   /** If set to true, and the in-app product with the given package_name and sku doesn't exist, the in-app product will be created. */
   allowMissing?: boolean | undefined;
-  /** Unique identifier for the in-app product. */
-  sku: string;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?: UpdateInappproductsLatencyToleranceEnum | (string & {}) | undefined;
-  /** Package name of the app. */
-  packageName: string;
   /** If true the prices for all regions targeted by the parent app that don't have a price specified for this in-app product will be auto converted to the target currency based on the default price. Defaults to false. */
   autoConvertMissingPrices?: boolean | undefined;
+  /** Unique identifier for the in-app product. */
+  sku: string;
+  /** Package name of the app. */
+  packageName: string;
 }
 /** Request to upload an APK. */
 export type UploadApkRequest = OneTimeProductOfferNoPriceOverrideOptions;
 export interface UploadapkAppstoreappsreviewRequest {
-  /** Required. Package name of the third-party app store. */
-  appStorePackageName: string;
   /** Required. Package name of the app. */
   packageName: string;
+  /** Required. Package name of the third-party app store. */
+  appStorePackageName: string;
   /** Request body */
   body?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: application/octet-stream, application/vnd.android.package-archive. At most 10737418240 bytes. The other members of the input are its metadata. */
@@ -5309,12 +5309,12 @@ export interface UploadapkInternalappsharingartifactsRequest {
 }
 /** An artifact resource which gets created when uploading an APK or Android App Bundle through internal app sharing. */
 export interface InternalAppSharingArtifact {
-  /** The sha256 hash of the artifact represented as a lowercase hexadecimal number, matching the output of the sha256sum command. */
-  sha256?: string | undefined;
   /** The sha256 fingerprint of the certificate used to sign the generated artifact. */
   certificateFingerprint?: string | undefined;
   /** The download URL generated for the uploaded artifact. Users that are authorized to download can follow the link to the Play Store app to install it. */
   downloadUrl?: string | undefined;
+  /** The sha256 hash of the artifact represented as a lowercase hexadecimal number, matching the output of the sha256sum command. */
+  sha256?: string | undefined;
 }
 export type UploadAppStoreAppPolicyDeclarationFileRequestFileTypeEnum =
   | "DECLARATION_FILE_TYPE_UNSPECIFIED"
@@ -5325,10 +5325,10 @@ export interface UploadAppStoreAppPolicyDeclarationFileRequest {
   fileType?: UploadAppStoreAppPolicyDeclarationFileRequestFileTypeEnum | (string & {}) | undefined;
 }
 export interface UploadappstoreapppolicydeclarationfileAppstoreappsreviewRequest extends UploadAppStoreAppPolicyDeclarationFileRequest {
-  /** Required. Package name of the third-party app store. */
-  appStorePackageName: string;
   /** Required. Package name of the app. */
   packageName: string;
+  /** Required. Package name of the third-party app store. */
+  appStorePackageName: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: application/pdf, image/jpeg, image/png. At most 10485760 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -5348,22 +5348,22 @@ export interface UploadbundleInternalappsharingartifactsRequest {
   mediaContentType?: string | undefined;
 }
 export interface UploadEditsApksRequest {
-  /** Identifier of the edit. */
-  editId: string;
   /** Package name of the app. */
   packageName: string;
+  /** Identifier of the edit. */
+  editId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: application/octet-stream, application/vnd.android.package-archive. At most 10737418240 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
   mediaContentType?: string | undefined;
 }
 export interface UploadEditsBundlesRequest {
+  /** Identifier of the edit. */
+  editId: string;
   /** Package name of the app. */
   packageName: string;
   /** Deprecated. The installation warning has been removed, it's not necessary to set this field anymore. */
   ackBundleInstallationWarning?: boolean | undefined;
-  /** Identifier of the edit. */
-  editId: string;
   /** Device tier config (DTC) to be used for generating deliverables (APKs). Contains id of the DTC or "LATEST" for last uploaded DTC. */
   deviceTierConfigId?: string | undefined;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: application/octet-stream. At most 53687091200 bytes. The other members of the input are its metadata. */
@@ -5380,10 +5380,10 @@ export interface UploadEditsDeobfuscationfilesRequest {
   apkVersionCode: number;
   /** Unique identifier for this edit. */
   editId: string;
-  /** Unique identifier for the Android app. */
-  packageName: string;
   /** The type of the deobfuscation file. */
   deobfuscationFileType: UploadEditsDeobfuscationfilesDeobfuscationFileTypeEnum | (string & {});
+  /** Unique identifier for the Android app. */
+  packageName: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: application/octet-stream. At most 2097152000 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -5410,12 +5410,12 @@ export type UploadEditsExpansionfilesExpansionFileTypeEnum =
 export interface UploadEditsExpansionfilesRequest {
   /** The version code of the APK whose expansion file configuration is being read or modified. */
   apkVersionCode: number;
-  /** Package name of the app. */
-  packageName: string;
-  /** The file type of the expansion file configuration which is being updated. */
-  expansionFileType: UploadEditsExpansionfilesExpansionFileTypeEnum | (string & {});
   /** Identifier of the edit. */
   editId: string;
+  /** The file type of the expansion file configuration which is being updated. */
+  expansionFileType: UploadEditsExpansionfilesExpansionFileTypeEnum | (string & {});
+  /** Package name of the app. */
+  packageName: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: application/octet-stream. At most 2147483648 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -5426,6 +5426,10 @@ export interface ExpansionFilesUploadResponse {
   /** The uploaded expansion file configuration. */
   expansionFile?: ExpansionFile | undefined;
 }
+export type UploadEditsImagesAiGeneratedStateEnum =
+  | "aiGeneratedStateUnspecified"
+  | "aiGeneratedStateNotAiGenerated"
+  | "aiGeneratedStateAiGeneratedDeveloperAttested";
 export type UploadEditsImagesImageTypeEnum =
   | "appImageTypeUnspecified"
   | "phoneScreenshots"
@@ -5436,21 +5440,17 @@ export type UploadEditsImagesImageTypeEnum =
   | "icon"
   | "featureGraphic"
   | "tvBanner";
-export type UploadEditsImagesAiGeneratedStateEnum =
-  | "aiGeneratedStateUnspecified"
-  | "aiGeneratedStateNotAiGenerated"
-  | "aiGeneratedStateAiGeneratedDeveloperAttested";
 export interface UploadEditsImagesRequest {
-  /** Type of the Image. */
-  imageType: UploadEditsImagesImageTypeEnum | (string & {});
-  /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). Providing a language that is not supported by the App is a no-op. */
-  language: string;
-  /** Package name of the app. */
-  packageName: string;
-  /** Identifier of the edit. */
-  editId: string;
   /** Optional. Whether the image was generated by AI. Attested by the developer. */
   aiGeneratedState?: UploadEditsImagesAiGeneratedStateEnum | (string & {}) | undefined;
+  /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). Providing a language that is not supported by the App is a no-op. */
+  language: string;
+  /** Type of the Image. */
+  imageType: UploadEditsImagesImageTypeEnum | (string & {});
+  /** Identifier of the edit. */
+  editId: string;
+  /** Package name of the app. */
+  packageName: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: image/*. At most 15728640 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -5464,10 +5464,10 @@ export interface ImagesUploadResponse {
 /** Request to upload an image. */
 export type UploadImageRequest = OneTimeProductOfferNoPriceOverrideOptions;
 export interface UploadimageAppstoreappsreviewRequest {
-  /** Required. Package name of the third-party app store. */
-  appStorePackageName: string;
   /** Required. Package name of the app. */
   packageName: string;
+  /** Required. Package name of the third-party app store. */
+  appStorePackageName: string;
   /** Request body */
   body?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: image/*. At most 15728640 bytes. The other members of the input are its metadata. */
@@ -7652,7 +7652,7 @@ export const listGeneratedapks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ListGeneratedapksRequest>,
-  output: __S(334, __c10, 14) as any as S.Schema<GeneratedApksListResponse>,
+  output: __S(333, __c10, 13) as any as S.Schema<GeneratedApksListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8649,21 +8649,21 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileSha1Base64: S.optional(S.String),
-          usesPermissions: S.optional(__S(33, __c1, 1)),
-          minimumSdk: S.optional(S.Number),
-          packageName: S.optional(S.String),
-          versionName: S.optional(S.String),
-          certificateBase64s: S.optional(__S(5088, __c159, 0)),
-          applicationLabel: S.optional(S.String),
-          fileSha256Base64: S.optional(S.String),
           usesFeatures: S.optional(__S(5088, __c159, 0)),
-          externallyHostedUrl: S.optional(S.String),
-          fileSize: S.optional(S.String),
+          versionName: S.optional(S.String),
+          fileSha256Base64: S.optional(S.String),
+          certificateBase64s: S.optional(__S(5088, __c159, 0)),
           nativeCodes: S.optional(__S(5088, __c159, 0)),
-          maximumSdk: S.optional(S.Number),
+          minimumSdk: S.optional(S.Number),
           versionCode: S.optional(S.Number),
+          packageName: S.optional(S.String),
+          fileSize: S.optional(S.String),
+          usesPermissions: S.optional(__S(33, __c1, 1)),
+          externallyHostedUrl: S.optional(S.String),
+          fileSha1Base64: S.optional(S.String),
           iconBase64: S.optional(S.String),
+          maximumSdk: S.optional(S.Number),
+          applicationLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternallyHostedApk" });
     case 1:
@@ -8708,8 +8708,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          editId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8741,8 +8741,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          versionCode: S.optional(S.Number),
           binary: S.optional(__S(96, __c3, 0)),
+          versionCode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Apk" });
   }
@@ -8778,9 +8778,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          versionCode: S.optional(S.Number),
-          sha256: S.optional(S.String),
           sha1: S.optional(S.String),
+          sha256: S.optional(S.String),
+          versionCode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Bundle" });
   }
@@ -8790,10 +8790,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editId: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
           imageType: S.String.pipe(T.Label()),
           language: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
+          editId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8830,8 +8830,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          listings: S.optional(__S(225, __c7, 1)),
           kind: S.optional(S.String),
+          listings: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "ListingsListResponse" });
   }
@@ -8841,8 +8841,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8856,8 +8856,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tracks: S.optional(__S(257, __c8, 1)),
           kind: S.optional(S.String),
+          tracks: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "TracksListResponse" });
   }
@@ -8867,8 +8867,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          versionCode: S.Number.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          versionCode: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8880,12 +8880,12 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          downloadId: S.optional(S.String),
           moduleName: S.optional(S.String),
-          recoveryId: S.optional(S.String),
-          recoveryStatus: S.optional(S.String),
+          downloadId: S.optional(S.String),
+          sliceId: S.optional(S.String),
+          version: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GeneratedRecoveryApk" });
+      ).annotate({ identifier: "GeneratedAssetPackSlice" });
     case 2:
       return S.Array(__S(289, __c9, 1));
     case 3:
@@ -8897,18 +8897,20 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          variantId: S.optional(S.Number),
+          recoveryId: S.optional(S.String),
           downloadId: S.optional(S.String),
+          recoveryStatus: S.optional(S.String),
+          moduleName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GeneratedStandaloneApk" });
+      ).annotate({ identifier: "GeneratedRecoveryApk" });
     case 5:
       return S.Array(__S(292, __c9, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          variantId: S.optional(S.Number),
           splitId: S.optional(S.String),
           downloadId: S.optional(S.String),
+          variantId: S.optional(S.Number),
           moduleName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GeneratedSplitApk" });
@@ -8917,243 +8919,234 @@ function __c9(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          featureVersion: S.optional(S.Number),
-          featureName: S.optional(S.String),
+          variantId: S.optional(S.Number),
+          downloadId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DeviceFeature" });
+      ).annotate({ identifier: "GeneratedStandaloneApk" });
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          requiredFeature: S.optional(__S(296, __c9, 8)),
-        }),
-      ).annotate({ identifier: "DeviceFeatureTargeting" });
+      return S.Array(__S(296, __c9, 8));
     case 10:
-      return S.Array(__S(297, __c9, 9));
+      return S.suspend(() =>
+        S.Struct({
+          fusedModuleName: S.optional(__S(5088, __c159, 0)),
+        }),
+      ).annotate({ identifier: "StandaloneApkMetadata" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          min: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SdkVersion" });
-    case 12:
-      return S.Array(__S(299, __c9, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(__S(300, __c9, 12)),
-          alternatives: S.optional(__S(300, __c9, 12)),
-        }),
-      ).annotate({ identifier: "SdkVersionTargeting" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          exclude: S.optional(S.Boolean),
-          countryCodes: S.optional(__S(5088, __c159, 0)),
-        }),
-      ).annotate({ identifier: "UserCountriesTargeting" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          deviceFeatureTargeting: S.optional(__S(298, __c9, 10)),
-          sdkVersionTargeting: S.optional(__S(301, __c9, 13)),
-          userCountriesTargeting: S.optional(__S(302, __c9, 14)),
-        }),
-      ).annotate({ identifier: "ModuleTargeting" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          deliveryType: S.optional(S.String),
-          name: S.optional(S.String),
-          dependencies: S.optional(__S(5088, __c159, 0)),
-          targeting: S.optional(__S(303, __c9, 15)),
-          moduleType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ModuleMetadata" });
-    case 17:
       return S.suspend(() =>
         S.Struct({
           isMasterSplit: S.optional(S.Boolean),
           splitId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SplitApkMetadata" });
-    case 18:
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          min: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SdkVersion" });
+    case 13:
+      return S.Array(__S(300, __c9, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(__S(301, __c9, 13)),
+          alternatives: S.optional(__S(301, __c9, 13)),
+        }),
+      ).annotate({ identifier: "SdkVersionTargeting" });
+    case 15:
       return S.suspend(() =>
         S.Struct({
           alias: S.optional(S.String),
         }),
       ).annotate({ identifier: "Abi" });
-    case 19:
-      return S.Array(__S(306, __c9, 18));
-    case 20:
+    case 16:
+      return S.Array(__S(303, __c9, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          abi: S.optional(__S(307, __c9, 19)),
+          abi: S.optional(__S(304, __c9, 16)),
         }),
       ).annotate({ identifier: "MultiAbi" });
-    case 21:
-      return S.Array(__S(308, __c9, 20));
-    case 22:
+    case 18:
+      return S.Array(__S(305, __c9, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(309, __c9, 21)),
-          alternatives: S.optional(__S(309, __c9, 21)),
+          alternatives: S.optional(__S(306, __c9, 18)),
+          value: S.optional(__S(306, __c9, 18)),
         }),
       ).annotate({ identifier: "MultiAbiTargeting" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(__S(307, __c9, 19)),
-          alternatives: S.optional(__S(307, __c9, 19)),
-        }),
-      ).annotate({ identifier: "TextureCompressionFormatTargeting" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(__S(5088, __c159, 0)),
-          alternatives: S.optional(__S(5088, __c159, 0)),
-        }),
-      ).annotate({ identifier: "LanguageTargeting" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          alternatives: S.optional(__S(307, __c9, 19)),
-          value: S.optional(__S(307, __c9, 19)),
-        }),
-      ).annotate({ identifier: "AbiTargeting" });
-    case 26:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           densityDpi: S.optional(S.Number),
           densityAlias: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScreenDensity" });
+    case 21:
+      return S.Array(__S(308, __c9, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          alternatives: S.optional(__S(309, __c9, 21)),
+          value: S.optional(__S(309, __c9, 21)),
+        }),
+      ).annotate({ identifier: "ScreenDensityTargeting" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(__S(304, __c9, 16)),
+          alternatives: S.optional(__S(304, __c9, 16)),
+        }),
+      ).annotate({ identifier: "TextureCompressionFormatTargeting" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          alternatives: S.optional(__S(5088, __c159, 0)),
+          value: S.optional(__S(5088, __c159, 0)),
+        }),
+      ).annotate({ identifier: "LanguageTargeting" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          sdkVersionTargeting: S.optional(__S(302, __c9, 14)),
+          multiAbiTargeting: S.optional(__S(307, __c9, 19)),
+          screenDensityTargeting: S.optional(__S(310, __c9, 22)),
+          textureCompressionFormatTargeting: S.optional(__S(311, __c9, 23)),
+          languageTargeting: S.optional(__S(312, __c9, 24)),
+          abiTargeting: S.optional(__S(311, __c9, 23)),
+        }),
+      ).annotate({ identifier: "ApkTargeting" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          standaloneApkMetadata: S.optional(__S(298, __c9, 10)),
+          assetSliceMetadata: S.optional(__S(299, __c9, 11)),
+          splitApkMetadata: S.optional(__S(299, __c9, 11)),
+          targeting: S.optional(__S(313, __c9, 25)),
+          instantApkMetadata: S.optional(__S(299, __c9, 11)),
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApkDescription" });
     case 27:
       return S.Array(__S(314, __c9, 26));
     case 28:
-      return S.suspend(() =>
-        S.Struct({
-          alternatives: S.optional(__S(315, __c9, 27)),
-          value: S.optional(__S(315, __c9, 27)),
-        }),
-      ).annotate({ identifier: "ScreenDensityTargeting" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          multiAbiTargeting: S.optional(__S(310, __c9, 22)),
-          textureCompressionFormatTargeting: S.optional(__S(311, __c9, 23)),
-          languageTargeting: S.optional(__S(312, __c9, 24)),
-          sdkVersionTargeting: S.optional(__S(301, __c9, 13)),
-          abiTargeting: S.optional(__S(313, __c9, 25)),
-          screenDensityTargeting: S.optional(__S(316, __c9, 28)),
-        }),
-      ).annotate({ identifier: "ApkTargeting" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          fusedModuleName: S.optional(__S(5088, __c159, 0)),
-        }),
-      ).annotate({ identifier: "StandaloneApkMetadata" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          splitApkMetadata: S.optional(__S(305, __c9, 17)),
-          instantApkMetadata: S.optional(__S(305, __c9, 17)),
-          targeting: S.optional(__S(317, __c9, 29)),
-          path: S.optional(S.String),
-          assetSliceMetadata: S.optional(__S(305, __c9, 17)),
-          standaloneApkMetadata: S.optional(__S(318, __c9, 30)),
-        }),
-      ).annotate({ identifier: "ApkDescription" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(319, __c9, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          moduleMetadata: S.optional(__S(304, __c9, 16)),
-          apkDescription: S.optional(__S(320, __c10, 0)),
-        }),
-      ).annotate({ identifier: "ApkSet" });
-    case 2:
-      return S.Array(__S(321, __c10, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          screenDensityTargeting: S.optional(__S(316, __c9, 28)),
-          sdkVersionTargeting: S.optional(__S(301, __c9, 13)),
-          abiTargeting: S.optional(__S(313, __c9, 25)),
-          multiAbiTargeting: S.optional(__S(310, __c9, 22)),
-          textureCompressionFormatTargeting: S.optional(__S(311, __c9, 23)),
-        }),
-      ).annotate({ identifier: "VariantTargeting" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          apkSet: S.optional(__S(322, __c10, 2)),
-          variantNumber: S.optional(S.Number),
-          targeting: S.optional(__S(323, __c10, 3)),
-        }),
-      ).annotate({ identifier: "SplitApkVariant" });
-    case 5:
-      return S.Array(__S(324, __c10, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           deliveryType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssetModuleMetadata" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          apkDescription: S.optional(__S(315, __c9, 27)),
+          assetModuleMetadata: S.optional(__S(316, __c9, 28)),
+        }),
+      ).annotate({ identifier: "AssetSliceSet" });
+    case 30:
+      return S.Array(__S(317, __c9, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          countryCodes: S.optional(__S(5088, __c159, 0)),
+          exclude: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserCountriesTargeting" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          featureName: S.optional(S.String),
+          featureVersion: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DeviceFeature" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          requiredFeature: S.optional(__S(320, __c10, 0)),
+        }),
+      ).annotate({ identifier: "DeviceFeatureTargeting" });
+    case 2:
+      return S.Array(__S(321, __c10, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sdkVersionTargeting: S.optional(__S(302, __c9, 14)),
+          userCountriesTargeting: S.optional(__S(319, __c9, 31)),
+          deviceFeatureTargeting: S.optional(__S(322, __c10, 2)),
+        }),
+      ).annotate({ identifier: "ModuleTargeting" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          moduleType: S.optional(S.String),
+          name: S.optional(S.String),
+          targeting: S.optional(__S(323, __c10, 3)),
+          deliveryType: S.optional(S.String),
+          dependencies: S.optional(__S(5088, __c159, 0)),
+        }),
+      ).annotate({ identifier: "ModuleMetadata" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          apkDescription: S.optional(__S(315, __c9, 27)),
+          moduleMetadata: S.optional(__S(324, __c10, 4)),
+        }),
+      ).annotate({ identifier: "ApkSet" });
+    case 6:
+      return S.Array(__S(325, __c10, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          apkDescription: S.optional(__S(320, __c10, 0)),
-          assetModuleMetadata: S.optional(__S(326, __c10, 6)),
+          screenDensityTargeting: S.optional(__S(310, __c9, 22)),
+          abiTargeting: S.optional(__S(311, __c9, 23)),
+          textureCompressionFormatTargeting: S.optional(__S(311, __c9, 23)),
+          sdkVersionTargeting: S.optional(__S(302, __c9, 14)),
+          multiAbiTargeting: S.optional(__S(307, __c9, 19)),
         }),
-      ).annotate({ identifier: "AssetSliceSet" });
+      ).annotate({ identifier: "VariantTargeting" });
     case 8:
-      return S.Array(__S(327, __c10, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
-          variant: S.optional(__S(325, __c10, 5)),
-          assetSliceSet: S.optional(__S(328, __c10, 8)),
-          packageName: S.optional(S.String),
+          apkSet: S.optional(__S(326, __c10, 6)),
+          variantNumber: S.optional(S.Number),
+          targeting: S.optional(__S(327, __c10, 7)),
         }),
-      ).annotate({ identifier: "TargetingInfo" });
+      ).annotate({ identifier: "SplitApkVariant" });
+    case 9:
+      return S.Array(__S(328, __c10, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          sliceId: S.optional(S.String),
-          downloadId: S.optional(S.String),
-          moduleName: S.optional(S.String),
-          version: S.optional(S.String),
+          packageName: S.optional(S.String),
+          assetSliceSet: S.optional(__S(318, __c9, 30)),
+          variant: S.optional(__S(329, __c10, 9)),
         }),
-      ).annotate({ identifier: "GeneratedAssetPackSlice" });
+      ).annotate({ identifier: "TargetingInfo" });
     case 11:
-      return S.Array(__S(330, __c10, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          certificateSha256Hash: S.optional(S.String),
-          generatedRecoveryModules: S.optional(__S(290, __c9, 2)),
+          generatedAssetPackSlices: S.optional(__S(290, __c9, 2)),
           generatedUniversalApk: S.optional(__S(291, __c9, 3)),
-          generatedStandaloneApks: S.optional(__S(293, __c9, 5)),
+          generatedRecoveryModules: S.optional(__S(293, __c9, 5)),
           unprotectedGeneratedSplitApks: S.optional(__S(295, __c9, 7)),
-          unprotectedGeneratedStandaloneApks: S.optional(__S(293, __c9, 5)),
+          unprotectedGeneratedStandaloneApks: S.optional(__S(297, __c9, 9)),
+          generatedStandaloneApks: S.optional(__S(297, __c9, 9)),
+          certificateSha256Hash: S.optional(S.String),
           generatedSplitApks: S.optional(__S(295, __c9, 7)),
-          targetingInfo: S.optional(__S(329, __c10, 9)),
-          generatedAssetPackSlices: S.optional(__S(331, __c10, 11)),
+          targetingInfo: S.optional(__S(330, __c10, 10)),
         }),
       ).annotate({ identifier: "GeneratedApksPerSigningKey" });
+    case 12:
+      return S.Array(__S(331, __c10, 11));
     case 13:
-      return S.Array(__S(332, __c10, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
-          generatedApks: S.optional(__S(333, __c10, 13)),
+          generatedApks: S.optional(__S(332, __c10, 12)),
         }),
       ).annotate({ identifier: "GeneratedApksListResponse" });
   }
@@ -9163,10 +9156,10 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.String.pipe(T.Label()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          token: S.optional(S.String.pipe(T.Query())),
           startIndex: S.optional(S.Number.pipe(T.Query())),
+          token: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9178,10 +9171,10 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pageInfo: S.optional(__S(384, __c12, 0)),
-          tokenPagination: S.optional(__S(385, __c12, 1)),
           inappproduct: S.optional(__S(2176, __c68, 0)),
+          pageInfo: S.optional(__S(384, __c12, 0)),
           kind: S.optional(S.String),
+          tokenPagination: S.optional(__S(385, __c12, 1)),
         }),
       ).annotate({ identifier: "InappproductsListResponse" });
   }
@@ -9199,8 +9192,8 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          previousPageToken: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          previousPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "TokenPagination" });
   }
@@ -9210,9 +9203,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          packageName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          packageName: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9236,10 +9229,10 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           packageName: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           purchaseOptionId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9251,8 +9244,8 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          oneTimeProductOffers: S.optional(__S(2464, __c77, 0)),
           nextPageToken: S.optional(S.String),
+          oneTimeProductOffers: S.optional(__S(2464, __c77, 0)),
         }),
       ).annotate({ identifier: "ListOneTimeProductOffersResponse" });
   }
@@ -9262,10 +9255,10 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          showArchived: S.optional(S.Boolean.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          showArchived: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9289,8 +9282,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           regions: S.optional(__S(544, __c17, 0)),
-          androidSdks: S.optional(__S(545, __c17, 1)),
-          allUsers: S.optional(__S(546, __c17, 2)),
+          allUsers: S.optional(__S(545, __c17, 1)),
+          androidSdks: S.optional(__S(546, __c17, 2)),
         }),
       ).annotate({ identifier: "TargetingUpdate" });
     case 1:
@@ -9304,8 +9297,8 @@ function __c16(j: number): any {
         S.Extend(
           __S(513, __c16, 1),
           S.Struct({
-            appRecoveryId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            appRecoveryId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9328,15 +9321,15 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sdkLevels: S.optional(__S(5088, __c159, 0)),
-        }),
-      ).annotate({ identifier: "AndroidSdks" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           isAllUsersRequested: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AllUsers" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sdkLevels: S.optional(__S(5088, __c159, 0)),
+        }),
+      ).annotate({ identifier: "AndroidSdks" });
   }
 }
 function __c18(j: number): any {
@@ -9344,11 +9337,11 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          basePlanId: S.String.pipe(T.Label()),
-          productId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          basePlanId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          productId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9360,8 +9353,8 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subscriptionOffers: S.optional(__S(2656, __c83, 0)),
           nextPageToken: S.optional(S.String),
+          subscriptionOffers: S.optional(__S(2656, __c83, 0)),
         }),
       ).annotate({ identifier: "ListSubscriptionOffersResponse" });
   }
@@ -9371,14 +9364,14 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          includeQuantityBasedPartialRefund: S.optional(S.Boolean.pipe(T.Query())),
-          endTime: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          includeQuantityBasedPartialRefund: S.optional(S.Boolean.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          startTime: S.optional(S.String.pipe(T.Query())),
+          startIndex: S.optional(S.Number.pipe(T.Query())),
           type: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
-          startIndex: S.optional(S.Number.pipe(T.Query())),
-          startTime: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9392,12 +9385,12 @@ function __c19(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           orderId: S.optional(S.String),
-          voidedSource: S.optional(S.Number),
-          voidedTimeMillis: S.optional(S.String),
-          purchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          purchaseTimeMillis: S.optional(S.String),
-          voidedQuantity: S.optional(S.Number),
           voidedReason: S.optional(S.Number),
+          purchaseTimeMillis: S.optional(S.String),
+          purchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          voidedSource: S.optional(S.Number),
+          voidedQuantity: S.optional(S.Number),
+          voidedTimeMillis: S.optional(S.String),
         }),
       ).annotate({ identifier: "VoidedPurchase" });
     case 2:
@@ -9406,8 +9399,8 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageInfo: S.optional(__S(384, __c12, 0)),
-          voidedPurchases: S.optional(__S(610, __c19, 2)),
           tokenPagination: S.optional(__S(385, __c12, 1)),
+          voidedPurchases: S.optional(__S(610, __c19, 2)),
         }),
       ).annotate({ identifier: "VoidedPurchasesListResponse" });
   }
@@ -9417,11 +9410,11 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startIndex: S.optional(S.Number.pipe(T.Query())),
-          token: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
-          translationLanguage: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          startIndex: S.optional(S.Number.pipe(T.Query())),
+          translationLanguage: S.optional(S.String.pipe(T.Query())),
+          token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9435,9 +9428,9 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          reviews: S.optional(__S(641, __c20, 1)),
           pageInfo: S.optional(__S(384, __c12, 0)),
           tokenPagination: S.optional(__S(385, __c12, 1)),
-          reviews: S.optional(__S(641, __c20, 1)),
         }),
       ).annotate({ identifier: "ReviewsListResponse" });
   }
@@ -9472,9 +9465,9 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9488,8 +9481,8 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           users: S.optional(__S(705, __c22, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
@@ -9542,9 +9535,9 @@ function __c25(j: number): any {
         S.Extend(
           __S(5696, __c178, 0),
           S.Struct({
-            packageName: S.String.pipe(T.Label()),
-            editId: S.String.pipe(T.Label()),
             apkVersionCode: S.Number.pipe(T.Label()),
+            editId: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
             expansionFileType: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9564,9 +9557,9 @@ function __c26(j: number): any {
         S.Extend(
           __S(5888, __c184, 0),
           S.Struct({
-            language: S.String.pipe(T.Label()),
-            packageName: S.String.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
+            language: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9624,9 +9617,9 @@ function __c29(j: number): any {
         S.Extend(
           __S(3781, __c118, 5),
           S.Struct({
-            editId: S.String.pipe(T.Label()),
-            packageName: S.String.pipe(T.Label()),
             track: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
+            editId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9665,8 +9658,8 @@ function __c31(j: number): any {
         S.Extend(
           __S(2244, __c70, 4),
           S.Struct({
-            latencyTolerance: S.optional(S.String.pipe(T.Query())),
             sku: S.String.pipe(T.Label()),
+            latencyTolerance: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             autoConvertMissingPrices: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -9687,12 +9680,12 @@ function __c32(j: number): any {
         S.Extend(
           __S(2381, __c74, 13),
           S.Struct({
-            latencyTolerance: S.optional(S.String.pipe(T.Query())),
-            "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            productId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            latencyTolerance: S.optional(S.String.pipe(T.Query())),
+            productId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9711,12 +9704,12 @@ function __c33(j: number): any {
         S.Extend(
           __S(5227, __c163, 11),
           S.Struct({
-            "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
-            productId: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            latencyTolerance: S.optional(S.String.pipe(T.Query())),
+            "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            productId: S.String.pipe(T.Label()),
+            latencyTolerance: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9735,13 +9728,13 @@ function __c34(j: number): any {
         S.Extend(
           __S(5805, __c181, 13),
           S.Struct({
-            offerId: S.String.pipe(T.Label()),
-            packageName: S.String.pipe(T.Label()),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            productId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             latencyTolerance: S.optional(S.String.pipe(T.Query())),
+            packageName: S.String.pipe(T.Label()),
+            offerId: S.String.pipe(T.Label()),
+            productId: S.String.pipe(T.Label()),
+            "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
             basePlanId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9761,8 +9754,8 @@ function __c35(j: number): any {
         S.Extend(
           __S(4161, __c130, 1),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9779,16 +9772,16 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          refundId: S.optional(S.String),
           refundPreTaxAmount: S.optional(__S(2208, __c69, 0)),
+          refundId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartialRefund" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           fullRefund: S.optional(__S(3520, __c110, 0)),
-          refundTime: S.optional(S.String),
           partialRefund: S.optional(__S(1152, __c36, 0)),
+          refundTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "RefundExternalTransactionRequest" });
     case 2:
@@ -9813,9 +9806,9 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.String.pipe(T.Label()),
           revoke: S.optional(S.Boolean.pipe(T.Query())),
           orderId: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9839,8 +9832,8 @@ function __c38(j: number): any {
         S.Extend(
           __S(1216, __c38, 0),
           S.Struct({
-            reviewId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            reviewId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9853,8 +9846,8 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          replyText: S.optional(S.String),
           lastEdited: S.optional(__S(6496, __c203, 0)),
+          replyText: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReviewReplyResult" });
     case 3:
@@ -9905,21 +9898,21 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
-          sublocality: S.optional(S.String),
           administrativeArea: S.optional(S.String),
+          sublocality: S.optional(S.String),
           locality: S.optional(S.String),
+          regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CoarseLocation" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ipAddress: S.optional(S.String),
-          obfuscatedProfileId: S.optional(S.String),
-          consumptionTime: S.optional(S.String),
           obfuscatedAccountId: S.optional(S.String),
-          consumptionItemDescription: S.optional(S.String),
+          obfuscatedProfileId: S.optional(S.String),
           location: S.optional(__S(1280, __c40, 0)),
+          ipAddress: S.optional(S.String),
+          consumptionItemDescription: S.optional(S.String),
+          consumptionTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsumptionUsageEvent" });
     case 2:
@@ -9927,10 +9920,10 @@ function __c40(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          refundPreference: S.optional(S.String),
+          consumptionUsageEvents: S.optional(__S(1282, __c40, 2)),
           pendingRefundToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           sampleContentProvided: S.optional(S.Boolean),
-          consumptionUsageEvents: S.optional(__S(1282, __c40, 2)),
-          refundPreference: S.optional(S.String),
           consumptionPercentageMilliunits: S.optional(S.Number),
         }),
       ).annotate({ identifier: "OrdersReviewRefundRequest" });
@@ -9957,10 +9950,10 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           itemBasedRefund: S.optional(__S(6368, __c199, 0)),
-          fullRefund: S.optional(__S(3520, __c110, 0)),
           proratedRefund: S.optional(__S(3520, __c110, 0)),
+          fullRefund: S.optional(__S(3520, __c110, 0)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "RevocationContext" });
     case 1:
@@ -9992,15 +9985,15 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudKmsKeyAndCert: S.optional(__S(5409, __c169, 1)),
           signingCertificateLineage: S.optional(S.String),
+          cloudKmsKeyAndCert: S.optional(__S(5409, __c169, 1)),
         }),
       ).annotate({ identifier: "RotatedCloudKmsKey" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rotatedCloudKmsKey: S.optional(__S(1344, __c42, 0)),
           keyRotationReason: S.optional(S.String),
+          rotatedCloudKmsKey: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({ identifier: "RotateAppSigningKeyRequest" });
     case 2:
@@ -10032,8 +10025,8 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           definiteTransition: S.optional(__S(3520, __c110, 0)),
-          earliestTransitionEffectiveTime: S.optional(S.String),
           etag: S.optional(S.String),
+          earliestTransitionEffectiveTime: S.optional(S.String),
           tentativeTransition: S.optional(__S(3520, __c110, 0)),
           productId: S.optional(S.String),
         }),
@@ -10043,8 +10036,8 @@ function __c43(j: number): any {
         S.Extend(
           __S(1376, __c43, 0),
           S.Struct({
-            token: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            token: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10067,39 +10060,55 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          versionCode: S.optional(S.String),
-          alreadyPublishedOnPlay: S.optional(S.Boolean),
-          baseApkId: S.optional(S.String),
-          splitApkId: S.optional(__S(5088, __c159, 0)),
+          videoLink: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          fullDescription: S.optional(S.String),
+          screenshotId: S.optional(__S(5088, __c159, 0)),
+          shortDescription: S.optional(S.String),
+          appIconId: S.optional(S.String),
+          appName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AppStoreAppActiveApkSet" });
+      ).annotate({ identifier: "AppStoreAppStoreListing" });
     case 1:
       return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          activeApkSets: S.optional(__S(1409, __c44, 1)),
+          splitApkId: S.optional(__S(5088, __c159, 0)),
+          versionCode: S.optional(S.String),
+          baseApkId: S.optional(S.String),
+          alreadyPublishedOnPlay: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "AppStoreAppActiveApks" });
+      ).annotate({ identifier: "AppStoreAppActiveApkSet" });
     case 3:
+      return S.Array(__S(1410, __c44, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          activeApkSets: S.optional(__S(1411, __c44, 3)),
         }),
-      ).annotate({ identifier: "PolicySingleChoiceResponse" });
-    case 4:
+      ).annotate({ identifier: "AppStoreAppActiveApks" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          contactEmail: S.optional(S.String),
+          developerWebsite: S.optional(S.String),
+          developerName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppStoreAppDetails" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PolicyBooleanResponse" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(5088, __c159, 0)),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PolicyMultipleChoiceResponse" });
-    case 6:
+      ).annotate({ identifier: "PolicySingleChoiceResponse" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           nonExpiring: S.optional(S.Boolean),
@@ -10107,40 +10116,32 @@ function __c44(j: number): any {
           expiryDate: S.optional(__S(5504, __c172, 0)),
         }),
       ).annotate({ identifier: "PolicyDocumentResponse" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          questionId: S.optional(S.String),
-          booleanResponse: S.optional(__S(1412, __c44, 4)),
-          stringResponse: S.optional(__S(1411, __c44, 3)),
-          multipleChoiceResponse: S.optional(__S(1413, __c44, 5)),
-          documentResponse: S.optional(__S(1414, __c44, 6)),
-          singleChoiceResponse: S.optional(__S(1411, __c44, 3)),
-        }),
-      ).annotate({ identifier: "NestedPolicyResponse" });
-    case 8:
-      return S.Array(__S(1415, __c44, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          responses: S.optional(__S(1416, __c44, 8)),
-          key: S.optional(S.String),
+          values: S.optional(__S(5088, __c159, 0)),
         }),
-      ).annotate({ identifier: "KeyedGroup" });
+      ).annotate({ identifier: "PolicyMultipleChoiceResponse" });
     case 10:
-      return S.Array(__S(1417, __c44, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          groups: S.optional(__S(1418, __c44, 10)),
+          multipleChoiceResponse: S.optional(__S(1417, __c44, 9)),
+          questionId: S.optional(S.String),
+          booleanResponse: S.optional(__S(1414, __c44, 6)),
+          documentResponse: S.optional(__S(1416, __c44, 8)),
+          singleChoiceResponse: S.optional(__S(1415, __c44, 7)),
+          stringResponse: S.optional(__S(1415, __c44, 7)),
         }),
-      ).annotate({ identifier: "PolicyKeyedGroupResponse" });
+      ).annotate({ identifier: "NestedPolicyResponse" });
+    case 11:
+      return S.Array(__S(1418, __c44, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          responses: S.optional(__S(1416, __c44, 8)),
+          responses: S.optional(__S(1419, __c44, 11)),
+          key: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Group" });
+      ).annotate({ identifier: "KeyedGroup" });
     case 13:
       return S.Array(__S(1420, __c44, 12));
     case 14:
@@ -10148,60 +10149,52 @@ function __c44(j: number): any {
         S.Struct({
           groups: S.optional(__S(1421, __c44, 13)),
         }),
-      ).annotate({ identifier: "PolicyGroupResponse" });
+      ).annotate({ identifier: "PolicyKeyedGroupResponse" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          singleChoiceResponse: S.optional(__S(1411, __c44, 3)),
-          questionId: S.optional(S.String),
-          keyedGroupResponse: S.optional(__S(1419, __c44, 11)),
-          documentResponse: S.optional(__S(1414, __c44, 6)),
-          stringResponse: S.optional(__S(1411, __c44, 3)),
-          multipleChoiceResponse: S.optional(__S(1413, __c44, 5)),
-          groupResponse: S.optional(__S(1422, __c44, 14)),
-          booleanResponse: S.optional(__S(1412, __c44, 4)),
+          responses: S.optional(__S(1419, __c44, 11)),
         }),
-      ).annotate({ identifier: "PolicyResponse" });
+      ).annotate({ identifier: "Group" });
     case 16:
       return S.Array(__S(1423, __c44, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
+          groups: S.optional(__S(1424, __c44, 16)),
+        }),
+      ).annotate({ identifier: "PolicyGroupResponse" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          booleanResponse: S.optional(__S(1414, __c44, 6)),
+          singleChoiceResponse: S.optional(__S(1415, __c44, 7)),
+          documentResponse: S.optional(__S(1416, __c44, 8)),
+          stringResponse: S.optional(__S(1415, __c44, 7)),
+          keyedGroupResponse: S.optional(__S(1422, __c44, 14)),
+          multipleChoiceResponse: S.optional(__S(1417, __c44, 9)),
+          groupResponse: S.optional(__S(1425, __c44, 17)),
+          questionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PolicyResponse" });
+    case 19:
+      return S.Array(__S(1426, __c44, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           declarationId: S.optional(S.String),
-          responses: S.optional(__S(1424, __c44, 16)),
+          responses: S.optional(__S(1427, __c44, 19)),
         }),
       ).annotate({ identifier: "AppStoreAppPolicyDeclaration" });
-    case 18:
-      return S.Array(__S(1425, __c44, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          videoLink: S.optional(S.String),
-          fullDescription: S.optional(S.String),
-          shortDescription: S.optional(S.String),
-          screenshotId: S.optional(__S(5088, __c159, 0)),
-          appIconId: S.optional(S.String),
-          appName: S.optional(S.String),
-          languageCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AppStoreAppStoreListing" });
-    case 20:
-      return S.Array(__S(1427, __c44, 19));
     case 21:
-      return S.suspend(() =>
-        S.Struct({
-          developerWebsite: S.optional(S.String),
-          contactEmail: S.optional(S.String),
-          developerName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AppStoreAppDetails" });
+      return S.Array(__S(1428, __c44, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          activeApks: S.optional(__S(1410, __c44, 2)),
-          policyDeclarations: S.optional(__S(1426, __c44, 18)),
-          activeLocalizedStoreListings: S.optional(__S(1428, __c44, 20)),
-          appDetails: S.optional(__S(1429, __c44, 21)),
+          activeLocalizedStoreListings: S.optional(__S(1409, __c44, 1)),
+          activeApks: S.optional(__S(1412, __c44, 4)),
+          appDetails: S.optional(__S(1413, __c44, 5)),
+          policyDeclarations: S.optional(__S(1429, __c44, 21)),
           packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAppStoreHostedAppRequest" });
@@ -10281,10 +10274,10 @@ function __c47(j: number): any {
         S.Extend(
           __S(5696, __c178, 0),
           S.Struct({
-            expansionFileType: S.String.pipe(T.Label()),
-            apkVersionCode: S.Number.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            apkVersionCode: S.Number.pipe(T.Label()),
+            expansionFileType: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10304,8 +10297,8 @@ function __c48(j: number): any {
           __S(5888, __c184, 0),
           S.Struct({
             packageName: S.String.pipe(T.Label()),
-            editId: S.String.pipe(T.Label()),
             language: S.String.pipe(T.Label()),
+            editId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10324,9 +10317,9 @@ function __c49(j: number): any {
         S.Extend(
           __S(5952, __c186, 0),
           S.Struct({
+            editId: S.String.pipe(T.Label()),
             track: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
-            editId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10343,9 +10336,9 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          productId: S.optional(S.String),
           packageName: S.optional(S.String),
           latencyTolerance: S.optional(S.String),
-          productId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteOneTimeProductRequest" });
     case 1:
@@ -10402,10 +10395,10 @@ function __c52(j: number): any {
           __S(2244, __c70, 4),
           S.Struct({
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            sku: S.String.pipe(T.Label()),
             latencyTolerance: S.optional(S.String.pipe(T.Query())),
-            packageName: S.String.pipe(T.Label()),
             autoConvertMissingPrices: S.optional(S.Boolean.pipe(T.Query())),
+            sku: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10422,8 +10415,8 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appStorePackageName: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          appStorePackageName: S.String.pipe(T.Label()),
           body: S.optional(__S(3520, __c110, 0).pipe(T.HttpBody())),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -10476,9 +10469,9 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sha256: S.optional(S.String),
           certificateFingerprint: S.optional(S.String),
           downloadUrl: S.optional(S.String),
+          sha256: S.optional(S.String),
         }),
       ).annotate({ identifier: "InternalAppSharingArtifact" });
   }
@@ -10496,8 +10489,8 @@ function __c56(j: number): any {
         S.Extend(
           __S(1792, __c56, 0),
           S.Struct({
-            appStorePackageName: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            appStorePackageName: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
           }),
@@ -10550,8 +10543,8 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          editId: S.String.pipe(T.Label()),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
         }).pipe(
@@ -10574,9 +10567,9 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           ackBundleInstallationWarning: S.optional(S.Boolean.pipe(T.Query())),
-          editId: S.String.pipe(T.Label()),
           deviceTierConfigId: S.optional(S.String.pipe(T.Query())),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -10602,8 +10595,8 @@ function __c60(j: number): any {
         S.Struct({
           apkVersionCode: S.Number.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
           deobfuscationFileType: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
         }).pipe(
@@ -10639,9 +10632,9 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           apkVersionCode: S.Number.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
-          expansionFileType: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
+          expansionFileType: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
         }).pipe(
@@ -10670,11 +10663,11 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          latencyTolerance: S.optional(S.String),
-          packageName: S.optional(S.String),
-          productId: S.optional(S.String),
           purchaseOptionId: S.optional(S.String),
           force: S.optional(S.Boolean),
+          productId: S.optional(S.String),
+          latencyTolerance: S.optional(S.String),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeletePurchaseOptionRequest" });
     case 1:
@@ -10690,8 +10683,8 @@ function __c62(j: number): any {
         S.Extend(
           __S(1986, __c62, 2),
           S.Struct({
-            packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10708,11 +10701,11 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imageType: S.String.pipe(T.Label()),
-          language: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
-          editId: S.String.pipe(T.Label()),
           aiGeneratedState: S.optional(S.String.pipe(T.Query())),
+          language: S.String.pipe(T.Label()),
+          imageType: S.String.pipe(T.Label()),
+          editId: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
         }).pipe(
@@ -10741,8 +10734,8 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appStorePackageName: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          appStorePackageName: S.String.pipe(T.Label()),
           body: S.optional(__S(3520, __c110, 0).pipe(T.HttpBody())),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -10789,11 +10782,11 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          productId: S.optional(S.String),
           purchaseOptionId: S.optional(S.String),
-          latencyTolerance: S.optional(S.String),
+          productId: S.optional(S.String),
           packageName: S.optional(S.String),
           offerId: S.optional(S.String),
+          latencyTolerance: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteOneTimeProductOfferRequest" });
     case 1:
@@ -10809,9 +10802,9 @@ function __c66(j: number): any {
         S.Extend(
           __S(2114, __c66, 2),
           S.Struct({
+            productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             purchaseOptionId: S.String.pipe(T.Label()),
-            productId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10859,8 +10852,8 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.String),
           priceMicros: S.optional(S.String),
+          currency: S.optional(S.String),
         }),
       ).annotate({ identifier: "Price" });
   }
@@ -10872,39 +10865,39 @@ function __c70(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          benefits: S.optional(__S(5088, __c159, 0)),
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InAppProductListing" });
-    case 2:
-      return S.Record(S.String, __S(2241, __c70, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          regionalProductAgeRatingInfos: S.optional(__S(5121, __c160, 1)),
           eeaWithdrawalRightType: S.optional(S.String),
           productTaxCategoryCode: S.optional(S.String),
           isTokenizedDigitalAsset: S.optional(S.Boolean),
           taxRateInfoByRegionCode: S.optional(__S(5153, __c161, 1)),
+          regionalProductAgeRatingInfos: S.optional(__S(5121, __c160, 1)),
         }),
       ).annotate({ identifier: "ManagedProductTaxAndComplianceSettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          title: S.optional(S.String),
+          benefits: S.optional(__S(5088, __c159, 0)),
+        }),
+      ).annotate({ identifier: "InAppProductListing" });
+    case 3:
+      return S.Record(S.String, __S(2242, __c70, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
-          gracePeriod: S.optional(S.String),
-          prices: S.optional(__S(2240, __c70, 0)),
-          defaultLanguage: S.optional(S.String),
-          subscriptionTaxesAndComplianceSettings: S.optional(__S(5154, __c161, 2)),
-          sku: S.optional(S.String),
           defaultPrice: S.optional(__S(2208, __c69, 0)),
-          listings: S.optional(__S(2242, __c70, 2)),
-          packageName: S.optional(S.String),
-          trialPeriod: S.optional(S.String),
+          prices: S.optional(__S(2240, __c70, 0)),
+          managedProductTaxesAndComplianceSettings: S.optional(__S(2241, __c70, 1)),
+          defaultLanguage: S.optional(S.String),
+          status: S.optional(S.String),
+          subscriptionTaxesAndComplianceSettings: S.optional(__S(5154, __c161, 2)),
+          listings: S.optional(__S(2243, __c70, 3)),
           subscriptionPeriod: S.optional(S.String),
-          managedProductTaxesAndComplianceSettings: S.optional(__S(2243, __c70, 3)),
+          gracePeriod: S.optional(S.String),
+          trialPeriod: S.optional(S.String),
           purchaseType: S.optional(S.String),
+          sku: S.optional(S.String),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "InAppProduct" });
   }
@@ -10947,59 +10940,24 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          availability: S.optional(S.String),
+          taxTier: S.optional(S.String),
           regionCode: S.optional(S.String),
-          price: S.optional(__S(4672, __c146, 0)),
+          streamingTaxType: S.optional(S.String),
+          eligibleForStreamingServiceTaxRate: S.optional(S.Boolean),
         }),
-      ).annotate({
-        identifier: "OneTimeProductPurchaseOptionRegionalPricingAndAvailabilityConfig",
-      });
+      ).annotate({ identifier: "RegionalTaxConfig" });
     case 1:
       return S.Array(__S(2368, __c74, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          expirationPeriod: S.optional(S.String),
-          rentalPeriod: S.optional(S.String),
+          regionalProductAgeRatingInfos: S.optional(__S(5121, __c160, 1)),
+          productTaxCategoryCode: S.optional(S.String),
+          regionalTaxConfigs: S.optional(__S(2369, __c74, 1)),
+          isTokenizedDigitalAsset: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "OneTimeProductRentPurchaseOption" });
+      ).annotate({ identifier: "OneTimeProductTaxAndComplianceSettings" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          legacyCompatible: S.optional(S.Boolean),
-          multiQuantityEnabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "OneTimeProductBuyPurchaseOption" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          eurPrice: S.optional(__S(4672, __c146, 0)),
-          availability: S.optional(S.String),
-          usdPrice: S.optional(__S(4672, __c146, 0)),
-        }),
-      ).annotate({ identifier: "OneTimeProductPurchaseOptionNewRegionsConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          withdrawalRightType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PurchaseOptionTaxAndComplianceSettings" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.String),
-          regionalPricingAndAvailabilityConfigs: S.optional(__S(2369, __c74, 1)),
-          rentOption: S.optional(__S(2370, __c74, 2)),
-          purchaseOptionId: S.optional(S.String),
-          buyOption: S.optional(__S(2371, __c74, 3)),
-          newRegionsConfig: S.optional(__S(2372, __c74, 4)),
-          taxAndComplianceSettings: S.optional(__S(2373, __c74, 5)),
-          offerTags: S.optional(__S(4705, __c147, 1)),
-        }),
-      ).annotate({ identifier: "OneTimeProductPurchaseOption" });
-    case 7:
-      return S.Array(__S(2374, __c74, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
@@ -11007,39 +10965,74 @@ function __c74(j: number): any {
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "OneTimeProductListing" });
+    case 4:
+      return S.Array(__S(2371, __c74, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          multiQuantityEnabled: S.optional(S.Boolean),
+          legacyCompatible: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "OneTimeProductBuyPurchaseOption" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          availability: S.optional(S.String),
+          price: S.optional(__S(4672, __c146, 0)),
+          regionCode: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "OneTimeProductPurchaseOptionRegionalPricingAndAvailabilityConfig",
+      });
+    case 7:
+      return S.Array(__S(2374, __c74, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          eurPrice: S.optional(__S(4672, __c146, 0)),
+          usdPrice: S.optional(__S(4672, __c146, 0)),
+          availability: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OneTimeProductPurchaseOptionNewRegionsConfig" });
     case 9:
-      return S.Array(__S(2376, __c74, 8));
+      return S.suspend(() =>
+        S.Struct({
+          withdrawalRightType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PurchaseOptionTaxAndComplianceSettings" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          streamingTaxType: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          taxTier: S.optional(S.String),
-          eligibleForStreamingServiceTaxRate: S.optional(S.Boolean),
+          expirationPeriod: S.optional(S.String),
+          rentalPeriod: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RegionalTaxConfig" });
+      ).annotate({ identifier: "OneTimeProductRentPurchaseOption" });
     case 11:
-      return S.Array(__S(2378, __c74, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          isTokenizedDigitalAsset: S.optional(S.Boolean),
-          regionalProductAgeRatingInfos: S.optional(__S(5121, __c160, 1)),
-          regionalTaxConfigs: S.optional(__S(2379, __c74, 11)),
-          productTaxCategoryCode: S.optional(S.String),
+          buyOption: S.optional(__S(2373, __c74, 5)),
+          regionalPricingAndAvailabilityConfigs: S.optional(__S(2375, __c74, 7)),
+          offerTags: S.optional(__S(4705, __c147, 1)),
+          newRegionsConfig: S.optional(__S(2376, __c74, 8)),
+          taxAndComplianceSettings: S.optional(__S(2377, __c74, 9)),
+          state: S.optional(S.String),
+          rentOption: S.optional(__S(2378, __c74, 10)),
+          purchaseOptionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OneTimeProductTaxAndComplianceSettings" });
+      ).annotate({ identifier: "OneTimeProductPurchaseOption" });
+    case 12:
+      return S.Array(__S(2379, __c74, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          restrictedPaymentCountries: S.optional(__S(5184, __c162, 0)),
-          offerTags: S.optional(__S(4705, __c147, 1)),
-          regionsVersion: S.optional(__S(4576, __c143, 0)),
-          purchaseOptions: S.optional(__S(2375, __c74, 7)),
-          listings: S.optional(__S(2377, __c74, 9)),
           productId: S.optional(S.String),
           packageName: S.optional(S.String),
-          taxAndComplianceSettings: S.optional(__S(2380, __c74, 12)),
+          taxAndComplianceSettings: S.optional(__S(2370, __c74, 2)),
+          restrictedPaymentCountries: S.optional(__S(5184, __c162, 0)),
+          listings: S.optional(__S(2372, __c74, 4)),
+          purchaseOptions: S.optional(__S(2380, __c74, 12)),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
+          offerTags: S.optional(__S(4705, __c147, 1)),
         }),
       ).annotate({ identifier: "OneTimeProduct" });
   }
@@ -11049,10 +11042,10 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          productId: S.optional(S.String),
           packageName: S.optional(S.String),
-          offerId: S.optional(S.String),
           purchaseOptionId: S.optional(S.String),
+          productId: S.optional(S.String),
+          offerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetOneTimeProductOfferRequest" });
     case 1:
@@ -11068,9 +11061,9 @@ function __c75(j: number): any {
         S.Extend(
           __S(2402, __c75, 2),
           S.Struct({
+            productId: S.String.pipe(T.Label()),
             purchaseOptionId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
-            productId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11103,8 +11096,8 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.String.pipe(T.Label()),
           productIds: S.optional(__S(5088, __c159, 0).pipe(T.Query())),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11136,8 +11129,8 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          offerId: S.optional(S.String),
           productId: S.optional(S.String),
+          offerId: S.optional(S.String),
           packageName: S.optional(S.String),
           basePlanId: S.optional(S.String),
         }),
@@ -11190,8 +11183,8 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderIds: S.optional(__S(5088, __c159, 0).pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
+          orderIds: S.optional(__S(5088, __c159, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11215,85 +11208,102 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          originalOfferPhase: S.optional(S.String),
+          pointsOfferId: S.optional(S.String),
+          pointsDiscountRateMicros: S.optional(S.String),
+          pointsSpent: S.optional(S.String),
+          pointsCouponValue: S.optional(__S(4672, __c146, 0)),
         }),
-      ).annotate({ identifier: "ProrationPeriodDetails" });
+      ).annotate({ identifier: "PointsDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          baseDetails: S.optional(__S(3520, __c110, 0)),
-          prorationPeriodDetails: S.optional(__S(2720, __c85, 0)),
-          introductoryPriceDetails: S.optional(__S(3520, __c110, 0)),
-          freeTrialDetails: S.optional(__S(3520, __c110, 0)),
+          quantity: S.optional(S.Number),
+          preorderDetails: S.optional(__S(3520, __c110, 0)),
+          offerId: S.optional(S.String),
+          rentalDetails: S.optional(__S(3520, __c110, 0)),
+          purchaseOptionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OfferPhaseDetails" });
+      ).annotate({ identifier: "OneTimePurchaseDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          offerPhase: S.optional(S.String),
-          servicePeriodStartTime: S.optional(S.String),
-          servicePeriodEndTime: S.optional(S.String),
-          offerPhaseDetails: S.optional(__S(2721, __c85, 1)),
-          offerId: S.optional(S.String),
-          basePlanId: S.optional(S.String),
+          originalOfferPhase: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SubscriptionDetails" });
+      ).annotate({ identifier: "ProrationPeriodDetails" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          preorderDetails: S.optional(__S(3520, __c110, 0)),
-          quantity: S.optional(S.Number),
-          offerId: S.optional(S.String),
-          purchaseOptionId: S.optional(S.String),
-          rentalDetails: S.optional(__S(3520, __c110, 0)),
+          freeTrialDetails: S.optional(__S(3520, __c110, 0)),
+          baseDetails: S.optional(__S(3520, __c110, 0)),
+          introductoryPriceDetails: S.optional(__S(3520, __c110, 0)),
+          prorationPeriodDetails: S.optional(__S(2722, __c85, 2)),
         }),
-      ).annotate({ identifier: "OneTimePurchaseDetails" });
+      ).annotate({ identifier: "OfferPhaseDetails" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          productId: S.optional(S.String),
-          productTitle: S.optional(S.String),
-          total: S.optional(__S(4672, __c146, 0)),
-          subscriptionDetails: S.optional(__S(2722, __c85, 2)),
-          tax: S.optional(__S(4672, __c146, 0)),
-          listingPrice: S.optional(__S(4672, __c146, 0)),
-          oneTimePurchaseDetails: S.optional(__S(2723, __c85, 3)),
-          paidAppDetails: S.optional(__S(3520, __c110, 0)),
+          offerId: S.optional(S.String),
+          servicePeriodEndTime: S.optional(S.String),
+          basePlanId: S.optional(S.String),
+          offerPhaseDetails: S.optional(__S(2723, __c85, 3)),
+          servicePeriodStartTime: S.optional(S.String),
+          offerPhase: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LineItem" });
+      ).annotate({ identifier: "SubscriptionDetails" });
     case 5:
-      return S.Array(__S(2724, __c85, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          buyerPostcode: S.optional(S.String),
-          buyerCountry: S.optional(S.String),
-          buyerState: S.optional(S.String),
+          oneTimePurchaseDetails: S.optional(__S(2721, __c85, 1)),
+          paidAppDetails: S.optional(__S(3520, __c110, 0)),
+          total: S.optional(__S(4672, __c146, 0)),
+          listingPrice: S.optional(__S(4672, __c146, 0)),
+          productId: S.optional(S.String),
+          productTitle: S.optional(S.String),
+          tax: S.optional(__S(4672, __c146, 0)),
+          subscriptionDetails: S.optional(__S(2724, __c85, 4)),
         }),
-      ).annotate({ identifier: "BuyerAddress" });
+      ).annotate({ identifier: "LineItem" });
+    case 6:
+      return S.Array(__S(2725, __c85, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          pointsCouponValue: S.optional(__S(4672, __c146, 0)),
-          pointsDiscountRateMicros: S.optional(S.String),
-          pointsOfferId: S.optional(S.String),
-          pointsSpent: S.optional(S.String),
+          taxInclusive: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "PointsDetails" });
+      ).annotate({ identifier: "OrderDetails" });
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          buyerState: S.optional(S.String),
+          buyerPostcode: S.optional(S.String),
+          buyerCountry: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BuyerAddress" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.optional(__S(4672, __c146, 0)),
+          tax: S.optional(__S(4672, __c146, 0)),
+        }),
+      ).annotate({ identifier: "RefundDetails" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          refundDetails: S.optional(__S(2729, __c85, 9)),
+          createTime: S.optional(S.String),
+          processTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PartialRefundEvent" });
+    case 11:
+      return S.Array(__S(2730, __c85, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           eventTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProcessedEvent" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          tax: S.optional(__S(4672, __c146, 0)),
-          total: S.optional(__S(4672, __c146, 0)),
-        }),
-      ).annotate({ identifier: "RefundDetails" });
-    case 10:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           refundReason: S.optional(S.String),
@@ -11301,49 +11311,32 @@ function __c85(j: number): any {
           refundDetails: S.optional(__S(2729, __c85, 9)),
         }),
       ).annotate({ identifier: "RefundEvent" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          refundDetails: S.optional(__S(2729, __c85, 9)),
-          state: S.optional(S.String),
-          createTime: S.optional(S.String),
-          processTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PartialRefundEvent" });
-    case 12:
-      return S.Array(__S(2731, __c85, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          processedEvent: S.optional(__S(2728, __c85, 8)),
-          refundEvent: S.optional(__S(2730, __c85, 10)),
-          cancellationEvent: S.optional(__S(2728, __c85, 8)),
-          partialRefundEvents: S.optional(__S(2732, __c85, 12)),
-        }),
-      ).annotate({ identifier: "OrderHistory" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          taxInclusive: S.optional(S.Boolean),
+          partialRefundEvents: S.optional(__S(2731, __c85, 11)),
+          processedEvent: S.optional(__S(2732, __c85, 12)),
+          cancellationEvent: S.optional(__S(2732, __c85, 12)),
+          refundEvent: S.optional(__S(2733, __c85, 13)),
         }),
-      ).annotate({ identifier: "OrderDetails" });
+      ).annotate({ identifier: "OrderHistory" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           developerRevenueInBuyerCurrency: S.optional(__S(4672, __c146, 0)),
-          lineItems: S.optional(__S(2725, __c85, 5)),
           createTime: S.optional(S.String),
-          salesChannel: S.optional(S.String),
-          buyerAddress: S.optional(__S(2726, __c85, 6)),
-          pointsDetails: S.optional(__S(2727, __c85, 7)),
+          pointsDetails: S.optional(__S(2720, __c85, 0)),
+          lineItems: S.optional(__S(2726, __c85, 6)),
+          orderDetails: S.optional(__S(2727, __c85, 7)),
           state: S.optional(S.String),
-          total: S.optional(__S(4672, __c146, 0)),
-          orderHistory: S.optional(__S(2733, __c85, 13)),
-          tax: S.optional(__S(4672, __c146, 0)),
-          orderDetails: S.optional(__S(2734, __c85, 14)),
-          lastEventTime: S.optional(S.String),
-          purchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           orderId: S.optional(S.String),
+          tax: S.optional(__S(4672, __c146, 0)),
+          lastEventTime: S.optional(S.String),
+          buyerAddress: S.optional(__S(2728, __c85, 8)),
+          salesChannel: S.optional(S.String),
+          total: S.optional(__S(4672, __c146, 0)),
+          purchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          orderHistory: S.optional(__S(2734, __c85, 14)),
         }),
       ).annotate({ identifier: "Order" });
   }
@@ -11363,8 +11356,8 @@ function __c86(j: number): any {
         S.Extend(
           __S(2753, __c86, 1),
           S.Struct({
-            packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11389,9 +11382,9 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          oldestAllowedPriceVersionTime: S.optional(S.String),
           regionCode: S.optional(S.String),
           priceIncreaseType: S.optional(S.String),
-          oldestAllowedPriceVersionTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegionalPriceMigrationConfig" });
     case 1:
@@ -11399,12 +11392,12 @@ function __c87(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
           latencyTolerance: S.optional(S.String),
           productId: S.optional(S.String),
-          packageName: S.optional(S.String),
-          regionsVersion: S.optional(__S(4576, __c143, 0)),
-          basePlanId: S.optional(S.String),
           regionalPriceMigrations: S.optional(__S(2785, __c87, 1)),
+          basePlanId: S.optional(S.String),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MigrateBasePlanPricesRequest" });
   }
@@ -11414,11 +11407,11 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inappproduct: S.optional(__S(2244, __c70, 4)),
-          packageName: S.optional(S.String),
-          latencyTolerance: S.optional(S.String),
-          autoConvertMissingPrices: S.optional(S.Boolean),
           allowMissing: S.optional(S.Boolean),
+          packageName: S.optional(S.String),
+          autoConvertMissingPrices: S.optional(S.Boolean),
+          inappproduct: S.optional(__S(2244, __c70, 4)),
+          latencyTolerance: S.optional(S.String),
           sku: S.optional(S.String),
         }),
       ).annotate({ identifier: "InappproductsUpdateRequest" });
@@ -11458,11 +11451,11 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
-          allowMissing: S.optional(S.Boolean),
-          regionsVersion: S.optional(__S(4576, __c143, 0)),
-          oneTimeProduct: S.optional(__S(2381, __c74, 13)),
           latencyTolerance: S.optional(S.String),
+          allowMissing: S.optional(S.Boolean),
+          oneTimeProduct: S.optional(__S(2381, __c74, 13)),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateOneTimeProductRequest" });
     case 1:
@@ -11495,11 +11488,11 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowMissing: S.optional(S.Boolean),
-          updateMask: S.optional(S.String),
-          oneTimeProductOffer: S.optional(__S(4613, __c144, 5)),
           latencyTolerance: S.optional(S.String),
+          allowMissing: S.optional(S.Boolean),
           regionsVersion: S.optional(__S(4576, __c143, 0)),
+          oneTimeProductOffer: S.optional(__S(4613, __c144, 5)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateOneTimeProductOfferRequest" });
     case 1:
@@ -11515,9 +11508,9 @@ function __c90(j: number): any {
         S.Extend(
           __S(2882, __c90, 2),
           S.Struct({
+            productId: S.String.pipe(T.Label()),
             purchaseOptionId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
-            productId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11536,11 +11529,11 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regionsVersion: S.optional(__S(4576, __c143, 0)),
-          allowMissing: S.optional(S.Boolean),
-          latencyTolerance: S.optional(S.String),
-          subscription: S.optional(__S(5227, __c163, 11)),
           updateMask: S.optional(S.String),
+          allowMissing: S.optional(S.Boolean),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
+          subscription: S.optional(__S(5227, __c163, 11)),
+          latencyTolerance: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateSubscriptionRequest" });
     case 1:
@@ -11573,11 +11566,11 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscriptionOffer: S.optional(__S(5805, __c181, 13)),
           updateMask: S.optional(S.String),
           regionsVersion: S.optional(__S(4576, __c143, 0)),
-          allowMissing: S.optional(S.Boolean),
           latencyTolerance: S.optional(S.String),
+          subscriptionOffer: S.optional(__S(5805, __c181, 13)),
+          allowMissing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateSubscriptionOfferRequest" });
     case 1:
@@ -11593,9 +11586,9 @@ function __c92(j: number): any {
         S.Extend(
           __S(2946, __c92, 2),
           S.Struct({
-            basePlanId: S.String.pipe(T.Label()),
-            packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
+            basePlanId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11612,19 +11605,19 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          purchaseOptionId: S.optional(S.String),
-          packageName: S.optional(S.String),
-          productId: S.optional(S.String),
           latencyTolerance: S.optional(S.String),
+          productId: S.optional(S.String),
+          packageName: S.optional(S.String),
+          purchaseOptionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeactivatePurchaseOptionRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          latencyTolerance: S.optional(S.String),
+          purchaseOptionId: S.optional(S.String),
           packageName: S.optional(S.String),
           productId: S.optional(S.String),
-          purchaseOptionId: S.optional(S.String),
+          latencyTolerance: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivatePurchaseOptionRequest" });
     case 2:
@@ -11647,8 +11640,8 @@ function __c93(j: number): any {
         S.Extend(
           __S(2980, __c93, 4),
           S.Struct({
-            productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            productId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11667,9 +11660,9 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          cancelOneTimeProductOfferRequest: S.optional(__S(3040, __c95, 0)),
           deactivateOneTimeProductOfferRequest: S.optional(__S(3072, __c96, 0)),
           activateOneTimeProductOfferRequest: S.optional(__S(4640, __c145, 0)),
-          cancelOneTimeProductOfferRequest: S.optional(__S(3040, __c95, 0)),
         }),
       ).annotate({ identifier: "UpdateOneTimeProductOfferStateRequest" });
     case 1:
@@ -11685,9 +11678,9 @@ function __c94(j: number): any {
         S.Extend(
           __S(3010, __c94, 2),
           S.Struct({
-            packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             purchaseOptionId: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11707,10 +11700,10 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           latencyTolerance: S.optional(S.String),
-          packageName: S.optional(S.String),
-          productId: S.optional(S.String),
           offerId: S.optional(S.String),
+          productId: S.optional(S.String),
           purchaseOptionId: S.optional(S.String),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelOneTimeProductOfferRequest" });
   }
@@ -11720,10 +11713,10 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.optional(S.String),
           purchaseOptionId: S.optional(S.String),
-          offerId: S.optional(S.String),
+          packageName: S.optional(S.String),
           productId: S.optional(S.String),
+          offerId: S.optional(S.String),
           latencyTolerance: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeactivateOneTimeProductOfferRequest" });
@@ -11734,8 +11727,8 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deactivateBasePlanRequest: S.optional(__S(3136, __c98, 0)),
           activateBasePlanRequest: S.optional(__S(5248, __c164, 0)),
+          deactivateBasePlanRequest: S.optional(__S(3136, __c98, 0)),
         }),
       ).annotate({ identifier: "UpdateBasePlanStateRequest" });
     case 1:
@@ -11751,8 +11744,8 @@ function __c97(j: number): any {
         S.Extend(
           __S(3106, __c97, 2),
           S.Struct({
-            productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            productId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11769,10 +11762,10 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          productId: S.optional(S.String),
-          basePlanId: S.optional(S.String),
-          packageName: S.optional(S.String),
           latencyTolerance: S.optional(S.String),
+          basePlanId: S.optional(S.String),
+          productId: S.optional(S.String),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeactivateBasePlanRequest" });
   }
@@ -11820,11 +11813,11 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          latencyTolerance: S.optional(S.String),
           basePlanId: S.optional(S.String),
+          latencyTolerance: S.optional(S.String),
+          offerId: S.optional(S.String),
           packageName: S.optional(S.String),
           productId: S.optional(S.String),
-          offerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeactivateSubscriptionOfferRequest" });
   }
@@ -11855,9 +11848,9 @@ function __c102(j: number): any {
           __S(3040, __c95, 0),
           S.Struct({
             offerId: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
             purchaseOptionId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
-            packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11902,8 +11895,8 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           packageName: S.String.pipe(T.Label()),
-          subscriptionId: S.String.pipe(T.Label()),
           token: S.String.pipe(T.Label()),
+          subscriptionId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11952,10 +11945,10 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.String.pipe(T.Label()),
           changesNotSentForReview: S.optional(S.Boolean.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           changesInReviewBehavior: S.optional(S.String.pipe(T.Query())),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11983,8 +11976,8 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           token: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12008,9 +12001,9 @@ function __c109(j: number): any {
         S.Extend(
           __S(3488, __c109, 0),
           S.Struct({
+            token: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
-            token: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12058,8 +12051,8 @@ function __c111(j: number): any {
       return S.suspend(() =>
         S.Struct({
           regionCode: S.optional(S.String),
-          taxAmount: S.optional(__S(4672, __c146, 0)),
           price: S.optional(__S(4672, __c146, 0)),
+          taxAmount: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "ConvertedRegionPrice" });
     case 3:
@@ -12067,9 +12060,9 @@ function __c111(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          convertedRegionPrices: S.optional(__S(3555, __c111, 3)),
-          convertedOtherRegionsPrice: S.optional(__S(5760, __c180, 0)),
           regionVersion: S.optional(__S(4576, __c143, 0)),
+          convertedOtherRegionsPrice: S.optional(__S(5760, __c180, 0)),
+          convertedRegionPrices: S.optional(__S(3555, __c111, 3)),
         }),
       ).annotate({ identifier: "ConvertRegionPricesResponse" });
   }
@@ -12100,8 +12093,9 @@ function __c113(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
+          countryCodes: S.optional(__S(5088, __c159, 0)),
         }),
-      ).annotate({ identifier: "SystemFeature" });
+      ).annotate({ identifier: "UserCountrySet" });
     case 1:
       return S.Array(__S(3616, __c113, 0));
     case 2:
@@ -12116,72 +12110,71 @@ function __c113(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          manufacturer: S.optional(S.String),
-          model: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SystemOnChip" });
-    case 5:
-      return S.Array(__S(3620, __c113, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           maxBytes: S.optional(S.String),
           minBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceRam" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SystemFeature" });
+    case 6:
+      return S.Array(__S(3621, __c113, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          forbiddenSystemFeatures: S.optional(__S(3617, __c113, 1)),
-          excludedDeviceIds: S.optional(__S(3619, __c113, 3)),
-          includedDeviceIds: S.optional(__S(3619, __c113, 3)),
-          systemOnChips: S.optional(__S(3621, __c113, 5)),
-          requiredSystemFeatures: S.optional(__S(3617, __c113, 1)),
-          deviceRam: S.optional(__S(3622, __c113, 6)),
+          manufacturer: S.optional(S.String),
+          model: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DeviceSelector" });
+      ).annotate({ identifier: "SystemOnChip" });
     case 8:
       return S.Array(__S(3623, __c113, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          deviceSelectors: S.optional(__S(3624, __c113, 8)),
-          name: S.optional(S.String),
+          excludedDeviceIds: S.optional(__S(3619, __c113, 3)),
+          deviceRam: S.optional(__S(3620, __c113, 4)),
+          forbiddenSystemFeatures: S.optional(__S(3622, __c113, 6)),
+          systemOnChips: S.optional(__S(3624, __c113, 8)),
+          includedDeviceIds: S.optional(__S(3619, __c113, 3)),
+          requiredSystemFeatures: S.optional(__S(3622, __c113, 6)),
         }),
-      ).annotate({ identifier: "DeviceGroup" });
+      ).annotate({ identifier: "DeviceSelector" });
     case 10:
       return S.Array(__S(3625, __c113, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          level: S.optional(S.Number),
-          deviceGroupNames: S.optional(__S(5088, __c159, 0)),
+          deviceSelectors: S.optional(__S(3626, __c113, 10)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DeviceTier" });
+      ).annotate({ identifier: "DeviceGroup" });
     case 12:
       return S.Array(__S(3627, __c113, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          deviceTiers: S.optional(__S(3628, __c113, 12)),
+          deviceGroupNames: S.optional(__S(5088, __c159, 0)),
+          level: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DeviceTierSet" });
+      ).annotate({ identifier: "DeviceTier" });
     case 14:
+      return S.Array(__S(3629, __c113, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          countryCodes: S.optional(__S(5088, __c159, 0)),
+          deviceTiers: S.optional(__S(3630, __c113, 14)),
         }),
-      ).annotate({ identifier: "UserCountrySet" });
-    case 15:
-      return S.Array(__S(3630, __c113, 14));
+      ).annotate({ identifier: "DeviceTierSet" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          deviceGroups: S.optional(__S(3626, __c113, 10)),
-          deviceTierSet: S.optional(__S(3629, __c113, 13)),
+          userCountrySets: S.optional(__S(3617, __c113, 1)),
+          deviceGroups: S.optional(__S(3628, __c113, 12)),
           deviceTierConfigId: S.optional(S.String),
-          userCountrySets: S.optional(__S(3631, __c113, 15)),
+          deviceTierSet: S.optional(__S(3631, __c113, 15)),
         }),
       ).annotate({ identifier: "DeviceTierConfig" });
   }
@@ -12197,8 +12190,8 @@ function __c114(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          remoteInAppUpdate: S.optional(__S(3648, __c114, 0)),
           targeting: S.optional(__S(3682, __c115, 2)),
+          remoteInAppUpdate: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "CreateDraftAppRecoveryRequest" });
     case 2:
@@ -12223,24 +12216,24 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          versionCodeStart: S.optional(S.String),
-          versionCodeEnd: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AppVersionRange" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           versionCodes: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "AppVersionList" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          versionCodeEnd: S.optional(S.String),
+          versionCodeStart: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppVersionRange" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          allUsers: S.optional(__S(546, __c17, 2)),
-          androidSdks: S.optional(__S(545, __c17, 1)),
+          versionList: S.optional(__S(3680, __c115, 0)),
           regions: S.optional(__S(544, __c17, 0)),
-          versionRange: S.optional(__S(3680, __c115, 0)),
-          versionList: S.optional(__S(3681, __c115, 1)),
+          versionRange: S.optional(__S(3681, __c115, 1)),
+          allUsers: S.optional(__S(545, __c17, 1)),
+          androidSdks: S.optional(__S(546, __c17, 2)),
         }),
       ).annotate({ identifier: "Targeting" });
     case 3:
@@ -12262,14 +12255,14 @@ function __c115(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          cancelTime: S.optional(S.String),
+          targeting: S.optional(__S(3682, __c115, 2)),
+          appRecoveryId: S.optional(S.String),
+          lastUpdateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
           status: S.optional(S.String),
           deployTime: S.optional(S.String),
-          cancelTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          appRecoveryId: S.optional(S.String),
-          targeting: S.optional(__S(3682, __c115, 2)),
           remoteInAppUpdateData: S.optional(__S(3685, __c115, 5)),
-          lastUpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppRecoveryAction" });
   }
@@ -12304,9 +12297,9 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          track: S.optional(S.String),
-          type: S.optional(S.String),
           formFactor: S.optional(S.String),
+          type: S.optional(S.String),
+          track: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrackConfig" });
     case 1:
@@ -12332,29 +12325,29 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          language: S.optional(S.String),
-          text: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LocalizedText" });
-    case 1:
-      return S.Array(__S(3776, __c118, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          countries: S.optional(__S(5088, __c159, 0)),
           includeRestOfWorld: S.optional(S.Boolean),
+          countries: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "CountryTargeting" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          language: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LocalizedText" });
+    case 2:
+      return S.Array(__S(3777, __c118, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          countryTargeting: S.optional(__S(3776, __c118, 0)),
           status: S.optional(S.String),
-          inAppUpdatePriority: S.optional(S.Number),
-          versionCodes: S.optional(__S(5088, __c159, 0)),
-          releaseNotes: S.optional(__S(3777, __c118, 1)),
+          name: S.optional(S.String),
+          releaseNotes: S.optional(__S(3778, __c118, 2)),
           userFraction: S.optional(S.Number),
-          countryTargeting: S.optional(__S(3778, __c118, 2)),
+          versionCodes: S.optional(__S(5088, __c159, 0)),
+          inAppUpdatePriority: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TrackRelease" });
     case 4:
@@ -12362,8 +12355,8 @@ function __c118(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          track: S.optional(S.String),
           releases: S.optional(__S(3780, __c118, 4)),
+          track: S.optional(S.String),
         }),
       ).annotate({ identifier: "Track" });
   }
@@ -12375,8 +12368,8 @@ function __c119(j: number): any {
         S.Extend(
           __S(3846, __c120, 6),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             externalTransactionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12393,68 +12386,68 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          linkType: S.optional(S.String),
-          installedAppPackage: S.optional(S.String),
-          externalAppCategory: S.optional(S.String),
+          externalTransactionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "ExternalContentLinkDetails" });
+      ).annotate({ identifier: "OneTimeExternalTransaction" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
-          administrativeArea: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExternalTransactionAddress" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          installedAppCategory: S.optional(S.String),
           linkType: S.optional(S.String),
           installedAppPackage: S.optional(S.String),
           appDownloadEventExternalTransactionId: S.optional(S.String),
+          installedAppCategory: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalOfferDetails" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           subscriptionType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalSubscription" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          otherRecurringProduct: S.optional(__S(3520, __c110, 0)),
+          initialExternalTransactionId: S.optional(S.String),
+          externalSubscription: S.optional(__S(3842, __c120, 2)),
+          migratedTransactionProgram: S.optional(S.String),
+          externalTransactionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "RecurringExternalTransaction" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          externalTransactionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          externalSubscription: S.optional(__S(3843, __c120, 3)),
-          migratedTransactionProgram: S.optional(S.String),
-          otherRecurringProduct: S.optional(__S(3520, __c110, 0)),
-          initialExternalTransactionId: S.optional(S.String),
+          linkType: S.optional(S.String),
+          externalAppCategory: S.optional(S.String),
+          installedAppPackage: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RecurringExternalTransaction" });
+      ).annotate({ identifier: "ExternalContentLinkDetails" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          externalTransactionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          administrativeArea: S.optional(S.String),
+          regionCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OneTimeExternalTransaction" });
+      ).annotate({ identifier: "ExternalTransactionAddress" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.optional(S.String),
-          currentTaxAmount: S.optional(__S(2208, __c69, 0)),
-          originalTaxAmount: S.optional(__S(2208, __c69, 0)),
+          oneTimeTransaction: S.optional(__S(3840, __c120, 0)),
           testPurchase: S.optional(__S(3520, __c110, 0)),
-          externalContentLinkDetails: S.optional(__S(3840, __c120, 0)),
+          originalTaxAmount: S.optional(__S(2208, __c69, 0)),
+          packageName: S.optional(S.String),
           transactionState: S.optional(S.String),
-          userTaxAddress: S.optional(__S(3841, __c120, 1)),
-          externalOfferDetails: S.optional(__S(3842, __c120, 2)),
-          recurringTransaction: S.optional(__S(3844, __c120, 4)),
-          createTime: S.optional(S.String),
-          externalTransactionId: S.optional(S.String),
-          currentPreTaxAmount: S.optional(__S(2208, __c69, 0)),
-          transactionProgramCode: S.optional(S.Number),
-          originalPreTaxAmount: S.optional(__S(2208, __c69, 0)),
-          oneTimeTransaction: S.optional(__S(3845, __c120, 5)),
           transactionTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          currentPreTaxAmount: S.optional(__S(2208, __c69, 0)),
+          externalOfferDetails: S.optional(__S(3841, __c120, 1)),
+          externalTransactionId: S.optional(S.String),
+          transactionProgramCode: S.optional(S.Number),
+          recurringTransaction: S.optional(__S(3843, __c120, 3)),
+          currentTaxAmount: S.optional(__S(2208, __c69, 0)),
+          externalContentLinkDetails: S.optional(__S(3844, __c120, 4)),
+          originalPreTaxAmount: S.optional(__S(2208, __c69, 0)),
+          userTaxAddress: S.optional(__S(3845, __c120, 5)),
         }),
       ).annotate({ identifier: "ExternalTransaction" });
   }
@@ -12483,9 +12476,9 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           packageName: S.optional(S.String),
           appLevelPermissions: S.optional(__S(3936, __c123, 0)),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Grant" });
   }
@@ -12503,9 +12496,9 @@ function __c124(j: number): any {
         S.Extend(
           __S(5227, __c163, 11),
           S.Struct({
-            "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             productId: S.optional(S.String.pipe(T.Query())),
+            "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -12524,11 +12517,11 @@ function __c125(j: number): any {
         S.Extend(
           __S(5805, __c181, 13),
           S.Struct({
-            offerId: S.optional(S.String.pipe(T.Query())),
-            packageName: S.String.pipe(T.Label()),
             "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
             basePlanId: S.String.pipe(T.Label()),
+            offerId: S.optional(S.String.pipe(T.Query())),
+            packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12574,16 +12567,16 @@ function __c127(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uncompressedNativeLibraries: S.optional(S.Boolean),
-          rotated: S.optional(S.Boolean),
           uncompressedDexFiles: S.optional(S.Boolean),
+          rotated: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SystemApkOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          variantId: S.optional(S.Number),
           deviceSpec: S.optional(__S(4064, __c127, 0)),
           options: S.optional(__S(4065, __c127, 1)),
-          variantId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Variant" });
   }
@@ -12593,15 +12586,15 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          obfuscatedAccountId: S.optional(S.String),
           obfuscatedProfileId: S.optional(S.String),
+          obfuscatedAccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalAccountIds" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          externalAccountIds: S.optional(__S(4096, __c128, 0)),
           developerPayload: S.optional(S.String),
+          externalAccountIds: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "SubscriptionPurchasesAcknowledgeRequest" });
     case 2:
@@ -12609,9 +12602,9 @@ function __c128(j: number): any {
         S.Extend(
           __S(4097, __c128, 1),
           S.Struct({
-            subscriptionId: S.String.pipe(T.Label()),
-            token: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            token: S.String.pipe(T.Label()),
+            subscriptionId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12649,13 +12642,13 @@ function __c130(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           expirationTime: S.optional(S.String),
           developerAccountPermissions: S.optional(__S(3936, __c123, 0)),
-          partial: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          grants: S.optional(__S(4160, __c130, 0)),
           accessState: S.optional(S.String),
+          partial: S.optional(S.Boolean),
           email: S.optional(S.String),
+          grants: S.optional(__S(4160, __c130, 0)),
         }),
       ).annotate({ identifier: "User" });
   }
@@ -12692,10 +12685,10 @@ function __c132(j: number): any {
         S.Extend(
           __S(3072, __c96, 0),
           S.Struct({
-            purchaseOptionId: S.String.pipe(T.Label()),
-            productId: S.String.pipe(T.Label()),
             offerId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            purchaseOptionId: S.String.pipe(T.Label()),
+            productId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12716,9 +12709,9 @@ function __c133(j: number): any {
         S.Extend(
           __S(3136, __c98, 0),
           S.Struct({
-            packageName: S.String.pipe(T.Label()),
-            productId: S.String.pipe(T.Label()),
             basePlanId: S.String.pipe(T.Label()),
+            productId: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12737,10 +12730,10 @@ function __c134(j: number): any {
         S.Extend(
           __S(3200, __c100, 0),
           S.Struct({
-            basePlanId: S.String.pipe(T.Label()),
-            productId: S.String.pipe(T.Label()),
-            offerId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            offerId: S.String.pipe(T.Label()),
+            productId: S.String.pipe(T.Label()),
+            basePlanId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12759,8 +12752,8 @@ function __c135(j: number): any {
         S.Extend(
           __S(6272, __c196, 0),
           S.Struct({
-            purchaseToken: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            purchaseToken: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12793,8 +12786,8 @@ function __c136(j: number): any {
           __S(4353, __c136, 1),
           S.Struct({
             packageName: S.String.pipe(T.Label()),
-            subscriptionId: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
+            subscriptionId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12847,8 +12840,8 @@ function __c137(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          expiryTime: S.optional(S.String),
           productId: S.optional(S.String),
+          expiryTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ItemExpiryTimeDetails" });
     case 4:
@@ -12866,9 +12859,9 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          packageName: S.String.pipe(T.Label()),
           imageType: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
           language: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12897,11 +12890,11 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          id: S.optional(S.String),
-          sha256: S.optional(S.String),
-          sha1: S.optional(S.String),
           aiGeneratedState: S.optional(S.String),
+          url: S.optional(S.String),
+          sha256: S.optional(S.String),
+          id: S.optional(S.String),
+          sha1: S.optional(S.String),
         }),
       ).annotate({ identifier: "Image" });
   }
@@ -12911,8 +12904,8 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -12930,8 +12923,8 @@ function __c142(j: number): any {
         S.Extend(
           __S(4640, __c145, 0),
           S.Struct({
-            purchaseOptionId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            purchaseOptionId: S.String.pipe(T.Label()),
             offerId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
           }),
@@ -12960,52 +12953,52 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          redemptionLimit: S.optional(S.String),
           startTime: S.optional(S.String),
+          priceChangeBehavior: S.optional(S.String),
+          releaseTime: S.optional(S.String),
           endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OneTimeProductDiscountedOffer" });
+      ).annotate({ identifier: "OneTimeProductPreOrderOffer" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          relativeDiscount: S.optional(S.Number),
-          absoluteDiscount: S.optional(__S(4672, __c146, 0)),
+          endTime: S.optional(S.String),
+          redemptionLimit: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OneTimeProductDiscountedOffer" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           noOverride: S.optional(__S(3520, __c110, 0)),
+          relativeDiscount: S.optional(S.Number),
           regionCode: S.optional(S.String),
           availability: S.optional(S.String),
+          absoluteDiscount: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "OneTimeProductOfferRegionalPricingAndAvailabilityConfig" });
-    case 2:
-      return S.Array(__S(4609, __c144, 1));
     case 3:
+      return S.Array(__S(4610, __c144, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           redemptionLimit: S.optional(S.String),
         }),
       ).annotate({ identifier: "OneTimeProductGameRewardOffer" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-          priceChangeBehavior: S.optional(S.String),
-          releaseTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OneTimeProductPreOrderOffer" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          discountedOffer: S.optional(__S(4608, __c144, 0)),
-          purchaseOptionId: S.optional(S.String),
-          regionalPricingAndAvailabilityConfigs: S.optional(__S(4610, __c144, 2)),
-          gameRewardOffer: S.optional(__S(4611, __c144, 3)),
-          offerId: S.optional(S.String),
-          packageName: S.optional(S.String),
-          preOrderOffer: S.optional(__S(4612, __c144, 4)),
+          preOrderOffer: S.optional(__S(4608, __c144, 0)),
           productId: S.optional(S.String),
-          regionsVersion: S.optional(__S(4576, __c143, 0)),
           offerTags: S.optional(__S(4705, __c147, 1)),
+          state: S.optional(S.String),
+          offerId: S.optional(S.String),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
+          purchaseOptionId: S.optional(S.String),
+          discountedOffer: S.optional(__S(4609, __c144, 1)),
+          regionalPricingAndAvailabilityConfigs: S.optional(__S(4611, __c144, 3)),
+          packageName: S.optional(S.String),
+          gameRewardOffer: S.optional(__S(4612, __c144, 4)),
         }),
       ).annotate({ identifier: "OneTimeProductOffer" });
   }
@@ -13015,11 +13008,11 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          productId: S.optional(S.String),
           offerId: S.optional(S.String),
-          latencyTolerance: S.optional(S.String),
-          purchaseOptionId: S.optional(S.String),
           packageName: S.optional(S.String),
+          purchaseOptionId: S.optional(S.String),
+          latencyTolerance: S.optional(S.String),
+          productId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivateOneTimeProductOfferRequest" });
   }
@@ -13029,9 +13022,9 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          currencyCode: S.optional(S.String),
           units: S.optional(S.String),
           nanos: S.optional(S.Number),
-          currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Money" });
   }
@@ -13053,8 +13046,8 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          editId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13070,9 +13063,9 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          language: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           imageId: S.String.pipe(T.Label()),
-          language: S.String.pipe(T.Label()),
           imageType: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
         }).pipe(
@@ -13090,9 +13083,9 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editId: S.String.pipe(T.Label()),
           language: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          editId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13124,9 +13117,9 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          latencyTolerance: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           sku: S.String.pipe(T.Label()),
-          latencyTolerance: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13142,9 +13135,9 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          latencyTolerance: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          latencyTolerance: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13160,8 +13153,8 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          productId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          productId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13177,8 +13170,8 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          basePlanId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          basePlanId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13195,9 +13188,9 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          offerId: S.String.pipe(T.Label()),
           basePlanId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
-          offerId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13233,8 +13226,8 @@ function __c158(j: number): any {
           __S(5248, __c164, 0),
           S.Struct({
             productId: S.String.pipe(T.Label()),
-            basePlanId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
+            basePlanId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -13257,8 +13250,8 @@ function __c160(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          productAgeRatingTier: S.optional(S.String),
           regionCode: S.optional(S.String),
+          productAgeRatingTier: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegionalProductAgeRatingInfo" });
     case 1:
@@ -13270,8 +13263,8 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streamingTaxType: S.optional(S.String),
           eligibleForStreamingServiceTaxRate: S.optional(S.Boolean),
+          streamingTaxType: S.optional(S.String),
           taxTier: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegionalTaxRateInfo" });
@@ -13280,10 +13273,10 @@ function __c161(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          isTokenizedDigitalAsset: S.optional(S.Boolean),
           regionalProductAgeRatingInfos: S.optional(__S(5121, __c160, 1)),
-          eeaWithdrawalRightType: S.optional(S.String),
           taxRateInfoByRegionCode: S.optional(__S(5153, __c161, 1)),
+          isTokenizedDigitalAsset: S.optional(S.Boolean),
+          eeaWithdrawalRightType: S.optional(S.String),
           productTaxCategoryCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionTaxAndComplianceSettings" });
@@ -13304,71 +13297,71 @@ function __c163(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          committedPaymentsCount: S.optional(S.Number),
-          gracePeriodDuration: S.optional(S.String),
-          billingPeriodDuration: S.optional(S.String),
-          accountHoldDuration: S.optional(S.String),
-          renewalType: S.optional(S.String),
-          prorationMode: S.optional(S.String),
-          resubscribeState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstallmentsBasePlanType" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          productId: S.optional(S.String),
-          basePlanId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TransitionTargetConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
+          price: S.optional(__S(4672, __c146, 0)),
           newSubscriberAvailability: S.optional(S.Boolean),
-          usdPrice: S.optional(__S(4672, __c146, 0)),
-          eurPrice: S.optional(__S(4672, __c146, 0)),
+          regionCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OtherRegionsBasePlanConfig" });
-    case 3:
+      ).annotate({ identifier: "RegionalBasePlanConfig" });
+    case 1:
+      return S.Array(__S(5216, __c163, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           timeExtension: S.optional(S.String),
           billingPeriodDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrepaidBasePlanType" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          prorationMode: S.optional(S.String),
+          accountHoldDuration: S.optional(S.String),
+          resubscribeState: S.optional(S.String),
+          legacyCompatibleSubscriptionOfferId: S.optional(S.String),
+          legacyCompatible: S.optional(S.Boolean),
+          billingPeriodDuration: S.optional(S.String),
+          gracePeriodDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AutoRenewingBasePlanType" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          price: S.optional(__S(4672, __c146, 0)),
+          eurPrice: S.optional(__S(4672, __c146, 0)),
           newSubscriberAvailability: S.optional(S.Boolean),
-          regionCode: S.optional(S.String),
+          usdPrice: S.optional(__S(4672, __c146, 0)),
         }),
-      ).annotate({ identifier: "RegionalBasePlanConfig" });
+      ).annotate({ identifier: "OtherRegionsBasePlanConfig" });
     case 5:
-      return S.Array(__S(5220, __c163, 4));
+      return S.suspend(() =>
+        S.Struct({
+          resubscribeState: S.optional(S.String),
+          gracePeriodDuration: S.optional(S.String),
+          billingPeriodDuration: S.optional(S.String),
+          renewalType: S.optional(S.String),
+          prorationMode: S.optional(S.String),
+          accountHoldDuration: S.optional(S.String),
+          committedPaymentsCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "InstallmentsBasePlanType" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          gracePeriodDuration: S.optional(S.String),
-          prorationMode: S.optional(S.String),
-          legacyCompatible: S.optional(S.Boolean),
-          accountHoldDuration: S.optional(S.String),
-          legacyCompatibleSubscriptionOfferId: S.optional(S.String),
-          billingPeriodDuration: S.optional(S.String),
-          resubscribeState: S.optional(S.String),
+          productId: S.optional(S.String),
+          basePlanId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AutoRenewingBasePlanType" });
+      ).annotate({ identifier: "TransitionTargetConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          installmentsBasePlanType: S.optional(__S(5216, __c163, 0)),
-          offerTags: S.optional(__S(4705, __c147, 1)),
-          transitionTargetConfig: S.optional(__S(5217, __c163, 1)),
-          otherRegionsConfig: S.optional(__S(5218, __c163, 2)),
-          prepaidBasePlanType: S.optional(__S(5219, __c163, 3)),
-          regionalConfigs: S.optional(__S(5221, __c163, 5)),
-          autoRenewingBasePlanType: S.optional(__S(5222, __c163, 6)),
           basePlanId: S.optional(S.String),
+          regionalConfigs: S.optional(__S(5217, __c163, 1)),
+          prepaidBasePlanType: S.optional(__S(5218, __c163, 2)),
+          autoRenewingBasePlanType: S.optional(__S(5219, __c163, 3)),
           state: S.optional(S.String),
+          otherRegionsConfig: S.optional(__S(5220, __c163, 4)),
+          offerTags: S.optional(__S(4705, __c147, 1)),
+          installmentsBasePlanType: S.optional(__S(5221, __c163, 5)),
+          transitionTargetConfig: S.optional(__S(5222, __c163, 6)),
         }),
       ).annotate({ identifier: "BasePlan" });
     case 8:
@@ -13387,12 +13380,12 @@ function __c163(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          basePlans: S.optional(__S(5224, __c163, 8)),
           packageName: S.optional(S.String),
-          productId: S.optional(S.String),
-          archived: S.optional(S.Boolean),
-          listings: S.optional(__S(5226, __c163, 10)),
           taxAndComplianceSettings: S.optional(__S(5154, __c161, 2)),
+          basePlans: S.optional(__S(5224, __c163, 8)),
+          listings: S.optional(__S(5226, __c163, 10)),
+          archived: S.optional(S.Boolean),
+          productId: S.optional(S.String),
           restrictedPaymentCountries: S.optional(__S(5184, __c162, 0)),
         }),
       ).annotate({ identifier: "Subscription" });
@@ -13403,10 +13396,10 @@ function __c164(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          latencyTolerance: S.optional(S.String),
-          packageName: S.optional(S.String),
           productId: S.optional(S.String),
           basePlanId: S.optional(S.String),
+          packageName: S.optional(S.String),
+          latencyTolerance: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivateBasePlanRequest" });
   }
@@ -13435,8 +13428,8 @@ function __c166(j: number): any {
       return S.suspend(() =>
         S.Struct({
           downloadId: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
           versionCode: S.Number.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13470,21 +13463,21 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudKmsKeyAndCert: S.optional(__S(5409, __c169, 1)),
-        }),
-      ).annotate({ identifier: "EnrollNewApp" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           cloudKmsKey: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({ identifier: "EnrollExistingApp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cloudKmsKeyAndCert: S.optional(__S(5409, __c169, 1)),
+        }),
+      ).annotate({ identifier: "EnrollNewApp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           pemUploadCertificate: S.optional(S.String),
-          enrollNewApp: S.optional(__S(5376, __c168, 0)),
-          enrollExistingApp: S.optional(__S(5377, __c168, 1)),
+          enrollExistingApp: S.optional(__S(5376, __c168, 0)),
+          enrollNewApp: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "EnrollAppRequest" });
     case 3:
@@ -13505,8 +13498,8 @@ function __c168(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          signingCertificate: S.optional(__S(5410, __c169, 2)),
           uploadCertificate: S.optional(__S(5410, __c169, 2)),
+          signingCertificate: S.optional(__S(5410, __c169, 2)),
         }),
       ).annotate({ identifier: "EnrollAppResponse" });
   }
@@ -13522,16 +13515,16 @@ function __c169(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cloudKmsKey: S.optional(__S(5408, __c169, 0)),
           pemCertificate: S.optional(S.String),
+          cloudKmsKey: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({ identifier: "CloudKmsKeyAndCert" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          certificateHashMd5: S.optional(S.String),
           certificateHashSha1: S.optional(S.String),
           certificateHashSha256: S.optional(S.String),
+          certificateHashMd5: S.optional(S.String),
         }),
       ).annotate({ identifier: "CertificateHashes" });
   }
@@ -13571,51 +13564,47 @@ function __c171(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxSdkVersion: S.optional(S.String),
-          minSdkVersion: S.optional(S.String),
-          targetSdkVersion: S.optional(S.String),
+          imageUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CatalogSdkVersion" });
+      ).annotate({ identifier: "ImageAsset" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          screenSize: S.optional(S.String),
-          density: S.optional(S.String),
+          videoUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CompatibleScreen" });
+      ).annotate({ identifier: "VideoAsset" });
     case 3:
-      return S.Array(__S(5474, __c171, 2));
+      return S.Array(__S(5473, __c171, 1));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          requiredKeyboardType: S.optional(S.String),
-          requiresFiveWayNavigation: S.optional(S.Boolean),
-          requiredNavigationType: S.optional(S.String),
-          requiresHardwareKeyboard: S.optional(S.Boolean),
-          requiredTouchscreenType: S.optional(S.String),
+          screenshots: S.optional(__S(5475, __c171, 3)),
         }),
-      ).annotate({ identifier: "UsesConfiguration" });
+      ).annotate({ identifier: "ScreenshotSet" });
     case 5:
-      return S.Array(__S(5476, __c171, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          requiredSoftwareLibraries: S.optional(__S(5088, __c159, 0)),
-          isScreenRequired: S.optional(S.Boolean),
-          requiredSystemFeatures: S.optional(__S(5088, __c159, 0)),
-          requiresSmallestWidthDp: S.optional(S.String),
-          sdkVersion: S.optional(__S(5473, __c171, 1)),
-          compatibleScreens: S.optional(__S(5475, __c171, 3)),
-          glEsVersion: S.optional(S.Number),
-          supportedGlTextures: S.optional(__S(5088, __c159, 0)),
-          supportedScreens: S.optional(__S(3936, __c123, 0)),
-          use32BitAbi: S.optional(S.String),
-          usesConfigurations: S.optional(__S(5477, __c171, 5)),
-          nativePlatforms: S.optional(__S(5088, __c159, 0)),
+          icon: S.optional(__S(5473, __c171, 1)),
+          video: S.optional(__S(5474, __c171, 2)),
+          phoneScreenshots: S.optional(__S(5476, __c171, 4)),
+          appName: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          fullDescription: S.optional(S.String),
+          featureGraphic: S.optional(__S(5473, __c171, 1)),
+          tabletRegularScreenshots: S.optional(__S(5476, __c171, 4)),
+          tabletSmallScreenshots: S.optional(__S(5476, __c171, 4)),
+          shortDescription: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DeviceCompatibilityRequirements" });
+      ).annotate({ identifier: "LocalizedStoreListing" });
+    case 6:
+      return S.Array(__S(5477, __c171, 5));
     case 7:
-      return S.Array(__S(5478, __c171, 6));
+      return S.suspend(() =>
+        S.Struct({
+          defaultLanguageCode: S.optional(S.String),
+          localizedStoreListings: S.optional(__S(5478, __c171, 6)),
+        }),
+      ).annotate({ identifier: "LocalizedStoreListings" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -13629,114 +13618,118 @@ function __c171(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          imageUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ImageAsset" });
-    case 10:
-      return S.Array(__S(5481, __c171, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          screenshots: S.optional(__S(5482, __c171, 10)),
-        }),
-      ).annotate({ identifier: "ScreenshotSet" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          videoUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoAsset" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          appName: S.optional(S.String),
-          tabletRegularScreenshots: S.optional(__S(5483, __c171, 11)),
-          tabletSmallScreenshots: S.optional(__S(5483, __c171, 11)),
-          languageCode: S.optional(S.String),
-          featureGraphic: S.optional(__S(5481, __c171, 9)),
-          shortDescription: S.optional(S.String),
-          fullDescription: S.optional(S.String),
-          phoneScreenshots: S.optional(__S(5483, __c171, 11)),
-          video: S.optional(__S(5484, __c171, 12)),
-          icon: S.optional(__S(5481, __c171, 9)),
-        }),
-      ).annotate({ identifier: "LocalizedStoreListing" });
-    case 14:
-      return S.Array(__S(5485, __c171, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          localizedStoreListings: S.optional(__S(5486, __c171, 14)),
-          defaultLanguageCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LocalizedStoreListings" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          websiteUrl: S.optional(S.String),
           contactEmail: S.optional(S.String),
+          websiteUrl: S.optional(S.String),
           phoneNumber: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppContactInformation" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          ramMbLessThanOrEqual: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RamSelector" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          socModel: S.optional(S.String),
-          socMake: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SocSelector" });
-    case 19:
-      return S.Array(__S(5490, __c171, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          deviceTypeSelector: S.optional(S.String),
-          ramSelector: S.optional(__S(5489, __c171, 17)),
-          socSelectors: S.optional(__S(5491, __c171, 19)),
-        }),
-      ).annotate({ identifier: "CatalogDeviceSelector" });
-    case 21:
-      return S.Array(__S(5492, __c171, 20));
-    case 22:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           deviceModel: S.optional(S.String),
           deviceBrand: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceIdentifier" });
+    case 11:
+      return S.Array(__S(5482, __c171, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          ramMbLessThanOrEqual: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RamSelector" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          socModel: S.optional(S.String),
+          socMake: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SocSelector" });
+    case 14:
+      return S.Array(__S(5485, __c171, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          deviceTypeSelector: S.optional(S.String),
+          ramSelector: S.optional(__S(5484, __c171, 12)),
+          socSelectors: S.optional(__S(5486, __c171, 14)),
+        }),
+      ).annotate({ identifier: "CatalogDeviceSelector" });
+    case 16:
+      return S.Array(__S(5487, __c171, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          density: S.optional(S.String),
+          screenSize: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CompatibleScreen" });
+    case 18:
+      return S.Array(__S(5489, __c171, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          minSdkVersion: S.optional(S.String),
+          targetSdkVersion: S.optional(S.String),
+          maxSdkVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CatalogSdkVersion" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          requiresFiveWayNavigation: S.optional(S.Boolean),
+          requiredKeyboardType: S.optional(S.String),
+          requiredTouchscreenType: S.optional(S.String),
+          requiresHardwareKeyboard: S.optional(S.Boolean),
+          requiredNavigationType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UsesConfiguration" });
+    case 21:
+      return S.Array(__S(5492, __c171, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          glEsVersion: S.optional(S.Number),
+          compatibleScreens: S.optional(__S(5490, __c171, 18)),
+          supportedGlTextures: S.optional(__S(5088, __c159, 0)),
+          use32BitAbi: S.optional(S.String),
+          isScreenRequired: S.optional(S.Boolean),
+          requiredSoftwareLibraries: S.optional(__S(5088, __c159, 0)),
+          requiredSystemFeatures: S.optional(__S(5088, __c159, 0)),
+          requiresSmallestWidthDp: S.optional(S.String),
+          sdkVersion: S.optional(__S(5491, __c171, 19)),
+          nativePlatforms: S.optional(__S(5088, __c159, 0)),
+          usesConfigurations: S.optional(__S(5493, __c171, 21)),
+          supportedScreens: S.optional(__S(3936, __c123, 0)),
+        }),
+      ).annotate({ identifier: "DeviceCompatibilityRequirements" });
     case 23:
       return S.Array(__S(5494, __c171, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          deviceCompatibilityRequirements: S.optional(__S(5479, __c171, 7)),
-          salePriceInTheUnitedStates: S.optional(__S(4672, __c146, 0)),
-          developerDetails: S.optional(__S(5480, __c171, 8)),
-          permissions: S.optional(__S(33, __c1, 1)),
-          hasInAppPurchases: S.optional(S.Boolean),
-          activeVersionNames: S.optional(__S(5088, __c159, 0)),
-          lastPublishTime: S.optional(S.String),
-          firstReleaseDate: S.optional(__S(5504, __c172, 0)),
-          localizedStoreListings: S.optional(__S(5487, __c171, 15)),
-          privacyPolicyUrl: S.optional(S.String),
-          appContactInformation: S.optional(__S(5488, __c171, 16)),
-          permissionsSdk23: S.optional(__S(33, __c1, 1)),
-          excludedDevicesBySelector: S.optional(__S(5493, __c171, 21)),
-          packageName: S.optional(S.String),
-          priceInTheUnitedStates: S.optional(__S(4672, __c146, 0)),
-          excludedDevicesByIdentifier: S.optional(__S(5495, __c171, 23)),
           deliveryToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          packageName: S.optional(S.String),
           isAdultOnlyAudience: S.optional(S.Boolean),
-          hasInAppAds: S.optional(S.Boolean),
-          iarcCertificateId: S.optional(S.String),
-          appCategory: S.optional(S.String),
+          priceInTheUnitedStates: S.optional(__S(4672, __c146, 0)),
+          salePriceInTheUnitedStates: S.optional(__S(4672, __c146, 0)),
+          localizedStoreListings: S.optional(__S(5479, __c171, 7)),
           appSubcategory: S.optional(S.String),
+          permissionsSdk23: S.optional(__S(33, __c1, 1)),
+          developerDetails: S.optional(__S(5480, __c171, 8)),
+          hasInAppPurchases: S.optional(S.Boolean),
+          appContactInformation: S.optional(__S(5481, __c171, 9)),
+          excludedDevicesByIdentifier: S.optional(__S(5483, __c171, 11)),
+          excludedDevicesBySelector: S.optional(__S(5488, __c171, 16)),
+          lastPublishTime: S.optional(S.String),
+          hasInAppAds: S.optional(S.Boolean),
+          activeVersionNames: S.optional(__S(5088, __c159, 0)),
+          appCategory: S.optional(S.String),
+          iarcCertificateId: S.optional(S.String),
+          permissions: S.optional(__S(33, __c1, 1)),
+          deviceCompatibilityRequirements: S.optional(__S(5495, __c171, 23)),
+          privacyPolicyUrl: S.optional(S.String),
+          firstReleaseDate: S.optional(__S(5504, __c172, 0)),
         }),
       ).annotate({ identifier: "CatalogAppView" });
     case 25:
@@ -13753,8 +13746,8 @@ function __c172(j: number): any {
       return S.suspend(() =>
         S.Struct({
           year: S.optional(S.Number),
-          month: S.optional(S.Number),
           day: S.optional(S.Number),
+          month: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Androidpublisher_Date" });
   }
@@ -13764,8 +13757,8 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13781,8 +13774,8 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
           track: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13803,9 +13796,9 @@ function __c174(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          syncWithProduction: S.optional(S.Boolean),
           countries: S.optional(__S(5570, __c174, 2)),
           restOfWorld: S.optional(S.Boolean),
-          syncWithProduction: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TrackCountryAvailability" });
   }
@@ -13832,10 +13825,10 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contactEmail: S.optional(S.String),
-          defaultLanguage: S.optional(S.String),
           contactWebsite: S.optional(S.String),
+          contactEmail: S.optional(S.String),
           contactPhone: S.optional(S.String),
+          defaultLanguage: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppDetails" });
   }
@@ -13877,10 +13870,10 @@ function __c179(j: number): any {
         S.Extend(
           __S(5824, __c182, 0),
           S.Struct({
+            basePlanId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             offerId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
-            basePlanId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -13897,8 +13890,8 @@ function __c180(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          eurPrice: S.optional(__S(4672, __c146, 0)),
           usdPrice: S.optional(__S(4672, __c146, 0)),
+          eurPrice: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "OtherRegionsSubscriptionOfferPhasePrices" });
   }
@@ -13908,10 +13901,13 @@ function __c181(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          otherRegionsNewSubscriberAvailability: S.optional(S.Boolean),
+          regionCode: S.optional(S.String),
+          newSubscriberAvailability: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "OtherRegionsSubscriptionOfferConfig" });
+      ).annotate({ identifier: "RegionalSubscriptionOfferConfig" });
     case 1:
+      return S.Array(__S(5792, __c181, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           anySubscriptionInApp: S.optional(__S(3520, __c110, 0)),
@@ -13919,55 +13915,46 @@ function __c181(j: number): any {
           thisSubscription: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "TargetingRuleScope" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          oncePerUser: S.optional(S.Boolean),
-          scope: S.optional(__S(5793, __c181, 1)),
-          billingPeriodDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpgradeTargetingRule" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(5793, __c181, 1)),
+          scope: S.optional(__S(5794, __c181, 2)),
         }),
       ).annotate({ identifier: "AcquisitionTargetingRule" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          allowMultipleClaims: S.optional(S.Boolean),
-          minOfferCooldownDuration: S.optional(S.String),
-          minDuration: S.optional(S.String),
-          scope: S.optional(__S(5793, __c181, 1)),
+          scope: S.optional(__S(5794, __c181, 2)),
+          oncePerUser: S.optional(S.Boolean),
+          billingPeriodDuration: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RetentionTargetingRule" });
+      ).annotate({ identifier: "UpgradeTargetingRule" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          upgradeRule: S.optional(__S(5794, __c181, 2)),
-          acquisitionRule: S.optional(__S(5795, __c181, 3)),
-          retentionPerUserRule: S.optional(__S(3520, __c110, 0)),
-          retentionRule: S.optional(__S(5796, __c181, 4)),
+          minOfferCooldownDuration: S.optional(S.String),
+          minDuration: S.optional(S.String),
+          scope: S.optional(__S(5794, __c181, 2)),
+          allowMultipleClaims: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "SubscriptionOfferTargeting" });
+      ).annotate({ identifier: "RetentionTargetingRule" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          otherRegionsPrices: S.optional(__S(5760, __c180, 0)),
-          free: S.optional(__S(3520, __c110, 0)),
-          relativeDiscount: S.optional(S.Number),
-          absoluteDiscounts: S.optional(__S(5760, __c180, 0)),
+          acquisitionRule: S.optional(__S(5795, __c181, 3)),
+          upgradeRule: S.optional(__S(5796, __c181, 4)),
+          retentionPerUserRule: S.optional(__S(3520, __c110, 0)),
+          retentionRule: S.optional(__S(5797, __c181, 5)),
         }),
-      ).annotate({ identifier: "OtherRegionsSubscriptionOfferPhaseConfig" });
+      ).annotate({ identifier: "SubscriptionOfferTargeting" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          price: S.optional(__S(4672, __c146, 0)),
-          free: S.optional(__S(3520, __c110, 0)),
           relativeDiscount: S.optional(S.Number),
-          regionCode: S.optional(S.String),
+          free: S.optional(__S(3520, __c110, 0)),
           absoluteDiscount: S.optional(__S(4672, __c146, 0)),
+          regionCode: S.optional(S.String),
+          price: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "RegionalSubscriptionOfferPhaseConfig" });
     case 8:
@@ -13975,38 +13962,44 @@ function __c181(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          duration: S.optional(S.String),
-          otherRegionsConfig: S.optional(__S(5798, __c181, 6)),
-          recurrenceCount: S.optional(S.Number),
-          regionalConfigs: S.optional(__S(5800, __c181, 8)),
+          free: S.optional(__S(3520, __c110, 0)),
+          otherRegionsPrices: S.optional(__S(5760, __c180, 0)),
+          absoluteDiscounts: S.optional(__S(5760, __c180, 0)),
+          relativeDiscount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SubscriptionOfferPhase" });
+      ).annotate({ identifier: "OtherRegionsSubscriptionOfferPhaseConfig" });
     case 10:
-      return S.Array(__S(5801, __c181, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
-          newSubscriberAvailability: S.optional(S.Boolean),
+          duration: S.optional(S.String),
+          recurrenceCount: S.optional(S.Number),
+          regionalConfigs: S.optional(__S(5800, __c181, 8)),
+          otherRegionsConfig: S.optional(__S(5801, __c181, 9)),
         }),
-      ).annotate({ identifier: "RegionalSubscriptionOfferConfig" });
+      ).annotate({ identifier: "SubscriptionOfferPhase" });
+    case 11:
+      return S.Array(__S(5802, __c181, 10));
     case 12:
-      return S.Array(__S(5803, __c181, 11));
+      return S.suspend(() =>
+        S.Struct({
+          otherRegionsNewSubscriberAvailability: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "OtherRegionsSubscriptionOfferConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          offerId: S.optional(S.String),
-          otherRegionsConfig: S.optional(__S(5792, __c181, 0)),
-          targeting: S.optional(__S(5797, __c181, 5)),
-          phases: S.optional(__S(5802, __c181, 10)),
           startTime: S.optional(S.String),
-          regionalConfigs: S.optional(__S(5804, __c181, 12)),
-          state: S.optional(S.String),
-          packageName: S.optional(S.String),
-          basePlanId: S.optional(S.String),
           productId: S.optional(S.String),
+          regionalConfigs: S.optional(__S(5793, __c181, 1)),
+          targeting: S.optional(__S(5798, __c181, 6)),
           offerTags: S.optional(__S(4705, __c147, 1)),
+          endTime: S.optional(S.String),
+          phases: S.optional(__S(5803, __c181, 11)),
+          basePlanId: S.optional(S.String),
+          packageName: S.optional(S.String),
+          state: S.optional(S.String),
+          offerId: S.optional(S.String),
+          otherRegionsConfig: S.optional(__S(5804, __c181, 12)),
         }),
       ).annotate({ identifier: "SubscriptionOffer" });
   }
@@ -14016,11 +14009,11 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.optional(S.String),
-          basePlanId: S.optional(S.String),
-          offerId: S.optional(S.String),
-          productId: S.optional(S.String),
           latencyTolerance: S.optional(S.String),
+          productId: S.optional(S.String),
+          basePlanId: S.optional(S.String),
+          packageName: S.optional(S.String),
+          offerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivateSubscriptionOfferRequest" });
   }
@@ -14031,8 +14024,8 @@ function __c183(j: number): any {
       return S.suspend(() =>
         S.Struct({
           language: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14050,9 +14043,9 @@ function __c184(j: number): any {
         S.Struct({
           language: S.optional(S.String),
           shortDescription: S.optional(S.String),
-          fullDescription: S.optional(S.String),
           video: S.optional(S.String),
           title: S.optional(S.String),
+          fullDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "Listing" });
   }
@@ -14062,9 +14055,9 @@ function __c185(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          packageName: S.String.pipe(T.Label()),
           track: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14090,9 +14083,9 @@ function __c187(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           track: S.String.pipe(T.Label()),
+          editId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14141,8 +14134,8 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          productId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          productId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14176,9 +14169,9 @@ function __c192(j: number): any {
       return S.suspend(() =>
         S.Struct({
           offerId: S.String.pipe(T.Label()),
+          packageName: S.String.pipe(T.Label()),
           basePlanId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14194,8 +14187,8 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
+          orderId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14224,57 +14217,57 @@ function __c194(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          preorderReleaseTime: S.optional(S.String),
+          purchaseState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PreorderOfferDetails" });
+      ).annotate({ identifier: "PurchaseStateContext" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          quantity: S.optional(S.Number),
-          preorderOfferDetails: S.optional(__S(6209, __c194, 1)),
-          offerTags: S.optional(__S(5088, __c159, 0)),
-          purchaseOptionId: S.optional(S.String),
-          consumptionState: S.optional(S.String),
-          offerToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          offerId: S.optional(S.String),
-          refundableQuantity: S.optional(S.Number),
-          rentOfferDetails: S.optional(__S(3520, __c110, 0)),
-        }),
-      ).annotate({ identifier: "ProductOfferDetails" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          productOfferDetails: S.optional(__S(6210, __c194, 2)),
-          productId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProductLineItem" });
-    case 4:
-      return S.Array(__S(6211, __c194, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           fopType: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestPurchaseContext" });
-    case 6:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          purchaseState: S.optional(S.String),
+          preorderReleaseTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PurchaseStateContext" });
+      ).annotate({ identifier: "PreorderOfferDetails" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          consumptionState: S.optional(S.String),
+          preorderOfferDetails: S.optional(__S(6211, __c194, 3)),
+          offerToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          rentOfferDetails: S.optional(__S(3520, __c110, 0)),
+          offerId: S.optional(S.String),
+          refundableQuantity: S.optional(S.Number),
+          offerTags: S.optional(__S(5088, __c159, 0)),
+          purchaseOptionId: S.optional(S.String),
+          quantity: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ProductOfferDetails" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          productOfferDetails: S.optional(__S(6212, __c194, 4)),
+          productId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductLineItem" });
+    case 6:
+      return S.Array(__S(6213, __c194, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          productLineItem: S.optional(__S(6212, __c194, 4)),
-          testPurchaseContext: S.optional(__S(6213, __c194, 5)),
-          purchaseCompletionTime: S.optional(S.String),
-          purchaseStateContext: S.optional(__S(6214, __c194, 6)),
-          kind: S.optional(S.String),
-          acknowledgementState: S.optional(S.String),
-          obfuscatedExternalAccountId: S.optional(S.String),
-          obfuscatedExternalProfileId: S.optional(S.String),
-          orderId: S.optional(S.String),
           regionCode: S.optional(S.String),
+          obfuscatedExternalProfileId: S.optional(S.String),
+          purchaseStateContext: S.optional(__S(6209, __c194, 1)),
+          testPurchaseContext: S.optional(__S(6210, __c194, 2)),
+          acknowledgementState: S.optional(S.String),
+          orderId: S.optional(S.String),
+          obfuscatedExternalAccountId: S.optional(S.String),
+          purchaseCompletionTime: S.optional(S.String),
+          kind: S.optional(S.String),
+          productLineItem: S.optional(__S(6214, __c194, 6)),
         }),
       ).annotate({ identifier: "ProductPurchaseV2" });
   }
@@ -14286,8 +14279,8 @@ function __c195(j: number): any {
         S.Extend(
           __S(6272, __c196, 0),
           S.Struct({
-            packageName: S.String.pipe(T.Label()),
             purchaseToken: S.String.pipe(T.Label()),
+            packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14315,8 +14308,8 @@ function __c197(j: number): any {
       return S.suspend(() =>
         S.Struct({
           packageName: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14328,21 +14321,21 @@ function __c197(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          obfuscatedExternalProfileId: S.optional(S.String),
-          productId: S.optional(S.String),
-          purchaseType: S.optional(S.Number),
-          obfuscatedExternalAccountId: S.optional(S.String),
-          consumptionState: S.optional(S.Number),
-          acknowledgementState: S.optional(S.Number),
-          developerPayload: S.optional(S.String),
-          purchaseState: S.optional(S.Number),
-          kind: S.optional(S.String),
-          refundableQuantity: S.optional(S.Number),
-          purchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          orderId: S.optional(S.String),
-          purchaseTimeMillis: S.optional(S.String),
-          regionCode: S.optional(S.String),
           quantity: S.optional(S.Number),
+          regionCode: S.optional(S.String),
+          refundableQuantity: S.optional(S.Number),
+          productId: S.optional(S.String),
+          obfuscatedExternalProfileId: S.optional(S.String),
+          orderId: S.optional(S.String),
+          obfuscatedExternalAccountId: S.optional(S.String),
+          purchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          consumptionState: S.optional(S.Number),
+          purchaseType: S.optional(S.Number),
+          acknowledgementState: S.optional(S.Number),
+          kind: S.optional(S.String),
+          purchaseTimeMillis: S.optional(S.String),
+          purchaseState: S.optional(S.Number),
+          developerPayload: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductPurchase" });
   }
@@ -14365,105 +14358,79 @@ function __c198(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          givenName: S.optional(S.String),
-          profileId: S.optional(S.String),
-          familyName: S.optional(S.String),
-          profileName: S.optional(S.String),
-          emailAddress: S.optional(S.String),
+          pendingOrderId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SubscribeWithGoogleInfo" });
+      ).annotate({ identifier: "RenewalDeclinedContext" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          renewalDeclined: S.optional(__S(6337, __c198, 1)),
+        }),
+      ).annotate({ identifier: "InGracePeriodStateContext" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           reason: S.optional(S.String),
           reasonUserInput: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelSurveyResult" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cancelSurveyResult: S.optional(__S(6338, __c198, 2)),
-          cancelTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserInitiatedCancellation" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          replacementCancellation: S.optional(__S(3520, __c110, 0)),
-          userInitiatedCancellation: S.optional(__S(6339, __c198, 3)),
-          systemInitiatedCancellation: S.optional(__S(3520, __c110, 0)),
-          developerInitiatedCancellation: S.optional(__S(3520, __c110, 0)),
+          cancelSurveyResult: S.optional(__S(6339, __c198, 3)),
+          cancelTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CanceledStateContext" });
+      ).annotate({ identifier: "UserInitiatedCancellation" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          obfuscatedExternalAccountId: S.optional(S.String),
-          externalAccountId: S.optional(S.String),
-          obfuscatedExternalProfileId: S.optional(S.String),
+          replacementCancellation: S.optional(__S(3520, __c110, 0)),
+          userInitiatedCancellation: S.optional(__S(6340, __c198, 4)),
+          developerInitiatedCancellation: S.optional(__S(3520, __c110, 0)),
+          systemInitiatedCancellation: S.optional(__S(3520, __c110, 0)),
         }),
-      ).annotate({ identifier: "ExternalAccountIdentifiers" });
+      ).annotate({ identifier: "CanceledStateContext" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          offerId: S.optional(S.String),
-          offerTags: S.optional(__S(5088, __c159, 0)),
-          basePlanId: S.optional(S.String),
+          externalAccountId: S.optional(S.String),
+          obfuscatedExternalAccountId: S.optional(S.String),
+          obfuscatedExternalProfileId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OfferDetails" });
+      ).annotate({ identifier: "ExternalAccountIdentifiers" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          allowExtendAfterTime: S.optional(S.String),
+          expiredPurchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          expiredExternalAccountIdentifiers: S.optional(__S(6342, __c198, 6)),
         }),
-      ).annotate({ identifier: "PrepaidPlan" });
+      ).annotate({ identifier: "OutOfAppPurchaseContext" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          promotionCode: S.optional(S.String),
+          profileName: S.optional(S.String),
+          profileId: S.optional(S.String),
+          givenName: S.optional(S.String),
+          familyName: S.optional(S.String),
+          emailAddress: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VanityCode" });
+      ).annotate({ identifier: "SubscribeWithGoogleInfo" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          oneTimeCode: S.optional(__S(3520, __c110, 0)),
-          vanityCode: S.optional(__S(6344, __c198, 8)),
+          autoResumeTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SignupPromotion" });
+      ).annotate({ identifier: "PausedStateContext" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          originalOfferPhaseType: S.optional(S.String),
+          offerId: S.optional(S.String),
+          activateTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ProrationPeriodOfferPhase" });
+      ).annotate({ identifier: "DeveloperTargetedOffer" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          prorationPeriod: S.optional(__S(6346, __c198, 10)),
-          introductoryPrice: S.optional(__S(3520, __c110, 0)),
-          freeTrial: S.optional(__S(3520, __c110, 0)),
-          basePrice: S.optional(__S(3520, __c110, 0)),
-        }),
-      ).annotate({ identifier: "OfferPhase" });
+      return S.Array(__S(6346, __c198, 10));
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          newPrice: S.optional(__S(4672, __c146, 0)),
-          priceChangeState: S.optional(S.String),
-          priceChangeMode: S.optional(S.String),
-          expectedNewPriceChargeTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubscriptionItemPriceChangeDetails" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          remainingCommittedPaymentsCount: S.optional(S.Number),
-          subsequentCommittedPaymentsCount: S.optional(S.Number),
-          initialCommittedPaymentsCount: S.optional(S.Number),
-          pendingCancellation: S.optional(__S(3520, __c110, 0)),
-        }),
-      ).annotate({ identifier: "InstallmentPlan" });
-    case 14:
       return S.suspend(() =>
         S.Struct({
           consentDeadlineTime: S.optional(S.String),
@@ -14471,98 +14438,124 @@ function __c198(j: number): any {
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "PriceStepUpConsentDetails" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          priceChangeMode: S.optional(S.String),
+          newPrice: S.optional(__S(4672, __c146, 0)),
+          priceChangeState: S.optional(S.String),
+          expectedNewPriceChargeTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubscriptionItemPriceChangeDetails" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          initialCommittedPaymentsCount: S.optional(S.Number),
+          subsequentCommittedPaymentsCount: S.optional(S.Number),
+          pendingCancellation: S.optional(__S(3520, __c110, 0)),
+          remainingCommittedPaymentsCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "InstallmentPlan" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          priceChangeDetails: S.optional(__S(6348, __c198, 12)),
           planTransitionDetails: S.optional(__S(6401, __c200, 1)),
-          installmentDetails: S.optional(__S(6349, __c198, 13)),
-          autoRenewEnabled: S.optional(S.Boolean),
           recurringPrice: S.optional(__S(4672, __c146, 0)),
-          priceStepUpConsentDetails: S.optional(__S(6350, __c198, 14)),
+          priceStepUpConsentDetails: S.optional(__S(6348, __c198, 12)),
+          priceChangeDetails: S.optional(__S(6349, __c198, 13)),
+          autoRenewEnabled: S.optional(S.Boolean),
+          installmentDetails: S.optional(__S(6350, __c198, 14)),
         }),
       ).annotate({ identifier: "AutoRenewingPlan" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          basePlanId: S.optional(S.String),
-          productId: S.optional(S.String),
-          offerId: S.optional(S.String),
-          replacementMode: S.optional(S.String),
+          allowExtendAfterTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ItemReplacement" });
+      ).annotate({ identifier: "PrepaidPlan" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           offerId: S.optional(S.String),
-          activateTime: S.optional(S.String),
+          productId: S.optional(S.String),
+          replacementMode: S.optional(S.String),
+          basePlanId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DeveloperTargetedOffer" });
+      ).annotate({ identifier: "ItemReplacement" });
     case 18:
-      return S.Array(__S(6353, __c198, 17));
+      return S.suspend(() =>
+        S.Struct({
+          offerId: S.optional(S.String),
+          offerTags: S.optional(__S(5088, __c159, 0)),
+          basePlanId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OfferDetails" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          offerDetails: S.optional(__S(6342, __c198, 6)),
-          productId: S.optional(S.String),
-          latestSuccessfulOrderId: S.optional(S.String),
-          prepaidPlan: S.optional(__S(6343, __c198, 7)),
-          deferredItemReplacement: S.optional(__S(6368, __c199, 0)),
-          signupPromotion: S.optional(__S(6345, __c198, 9)),
-          offerPhase: S.optional(__S(6347, __c198, 11)),
-          autoRenewingPlan: S.optional(__S(6351, __c198, 15)),
-          deferredItemRemoval: S.optional(__S(3520, __c110, 0)),
-          itemReplacement: S.optional(__S(6352, __c198, 16)),
-          expiryTime: S.optional(S.String),
-          developerTargetedOffers: S.optional(__S(6354, __c198, 18)),
+          originalOfferPhaseType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SubscriptionPurchaseLineItem" });
+      ).annotate({ identifier: "ProrationPeriodOfferPhase" });
     case 20:
-      return S.Array(__S(6355, __c198, 19));
+      return S.suspend(() =>
+        S.Struct({
+          freeTrial: S.optional(__S(3520, __c110, 0)),
+          basePrice: S.optional(__S(3520, __c110, 0)),
+          introductoryPrice: S.optional(__S(3520, __c110, 0)),
+          prorationPeriod: S.optional(__S(6355, __c198, 19)),
+        }),
+      ).annotate({ identifier: "OfferPhase" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          autoResumeTime: S.optional(S.String),
+          promotionCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PausedStateContext" });
+      ).annotate({ identifier: "VanityCode" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          pendingOrderId: S.optional(S.String),
+          vanityCode: S.optional(__S(6357, __c198, 21)),
+          oneTimeCode: S.optional(__S(3520, __c110, 0)),
         }),
-      ).annotate({ identifier: "RenewalDeclinedContext" });
+      ).annotate({ identifier: "SignupPromotion" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          renewalDeclined: S.optional(__S(6358, __c198, 22)),
+          developerTargetedOffers: S.optional(__S(6347, __c198, 11)),
+          autoRenewingPlan: S.optional(__S(6351, __c198, 15)),
+          deferredItemReplacement: S.optional(__S(6368, __c199, 0)),
+          prepaidPlan: S.optional(__S(6352, __c198, 16)),
+          productId: S.optional(S.String),
+          itemReplacement: S.optional(__S(6353, __c198, 17)),
+          offerDetails: S.optional(__S(6354, __c198, 18)),
+          offerPhase: S.optional(__S(6356, __c198, 20)),
+          deferredItemRemoval: S.optional(__S(3520, __c110, 0)),
+          latestSuccessfulOrderId: S.optional(S.String),
+          signupPromotion: S.optional(__S(6358, __c198, 22)),
+          expiryTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OnHoldStateContext" });
+      ).annotate({ identifier: "SubscriptionPurchaseLineItem" });
     case 24:
-      return S.suspend(() =>
-        S.Struct({
-          expiredExternalAccountIdentifiers: S.optional(__S(6341, __c198, 5)),
-          expiredPurchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "OutOfAppPurchaseContext" });
+      return S.Array(__S(6359, __c198, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          testPurchase: S.optional(__S(3520, __c110, 0)),
-          subscribeWithGoogleInfo: S.optional(__S(6337, __c198, 1)),
-          kind: S.optional(S.String),
           startTime: S.optional(S.String),
-          canceledStateContext: S.optional(__S(6340, __c198, 4)),
+          regionCode: S.optional(S.String),
+          subscriptionState: S.optional(S.String),
+          inGracePeriodStateContext: S.optional(__S(6338, __c198, 2)),
+          canceledStateContext: S.optional(__S(6341, __c198, 5)),
+          outOfAppPurchaseContext: S.optional(__S(6343, __c198, 7)),
+          subscribeWithGoogleInfo: S.optional(__S(6344, __c198, 8)),
+          pausedStateContext: S.optional(__S(6345, __c198, 9)),
           etag: S.optional(S.String),
           acknowledgementState: S.optional(S.String),
-          externalAccountIdentifiers: S.optional(__S(6341, __c198, 5)),
-          lineItems: S.optional(__S(6356, __c198, 20)),
-          subscriptionState: S.optional(S.String),
-          pausedStateContext: S.optional(__S(6357, __c198, 21)),
-          onHoldStateContext: S.optional(__S(6359, __c198, 23)),
-          outOfAppPurchaseContext: S.optional(__S(6360, __c198, 24)),
+          kind: S.optional(S.String),
+          testPurchase: S.optional(__S(3520, __c110, 0)),
+          externalAccountIdentifiers: S.optional(__S(6342, __c198, 6)),
+          onHoldStateContext: S.optional(__S(6338, __c198, 2)),
           linkedPurchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          regionCode: S.optional(S.String),
-          inGracePeriodStateContext: S.optional(__S(6359, __c198, 23)),
+          lineItems: S.optional(__S(6360, __c198, 24)),
         }),
       ).annotate({ identifier: "SubscriptionPurchaseV2" });
   }
@@ -14582,17 +14575,17 @@ function __c200(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          price: S.optional(__S(4672, __c146, 0)),
           transitionState: S.optional(S.String),
+          price: S.optional(__S(4672, __c146, 0)),
           expectedTransitionTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransitionInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          productId: S.optional(S.String),
           basePlanId: S.optional(S.String),
           transitionInfo: S.optional(__S(6400, __c200, 0)),
-          productId: S.optional(S.String),
           offerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlanTransitionDetails" });
@@ -14604,8 +14597,8 @@ function __c201(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reviewId: S.String.pipe(T.Label()),
-          packageName: S.String.pipe(T.Label()),
           translationLanguage: S.optional(S.String.pipe(T.Query())),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14621,48 +14614,48 @@ function __c202(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          screenDensityDpi: S.optional(S.Number),
-          screenHeightPx: S.optional(S.Number),
-          ramMb: S.optional(S.Number),
-          glEsVersion: S.optional(S.Number),
-          cpuMake: S.optional(S.String),
-          nativePlatform: S.optional(S.String),
-          deviceClass: S.optional(S.String),
-          productName: S.optional(S.String),
-          cpuModel: S.optional(S.String),
-          screenWidthPx: S.optional(S.Number),
-          manufacturer: S.optional(S.String),
+          lastModified: S.optional(__S(6496, __c203, 0)),
+          text: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DeviceMetadata" });
+      ).annotate({ identifier: "DeveloperComment" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appVersionName: S.optional(S.String),
-          androidOsVersion: S.optional(S.Number),
-          lastModified: S.optional(__S(6496, __c203, 0)),
-          device: S.optional(S.String),
-          reviewerLanguage: S.optional(S.String),
-          appVersionCode: S.optional(S.Number),
-          thumbsDownCount: S.optional(S.Number),
-          deviceMetadata: S.optional(__S(6464, __c202, 0)),
-          originalText: S.optional(S.String),
-          starRating: S.optional(S.Number),
-          thumbsUpCount: S.optional(S.Number),
-          text: S.optional(S.String),
+          screenHeightPx: S.optional(S.Number),
+          manufacturer: S.optional(S.String),
+          deviceClass: S.optional(S.String),
+          glEsVersion: S.optional(S.Number),
+          ramMb: S.optional(S.Number),
+          cpuMake: S.optional(S.String),
+          screenDensityDpi: S.optional(S.Number),
+          screenWidthPx: S.optional(S.Number),
+          productName: S.optional(S.String),
+          cpuModel: S.optional(S.String),
+          nativePlatform: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UserComment" });
+      ).annotate({ identifier: "DeviceMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.String),
+          appVersionName: S.optional(S.String),
+          deviceMetadata: S.optional(__S(6465, __c202, 1)),
+          originalText: S.optional(S.String),
           lastModified: S.optional(__S(6496, __c203, 0)),
+          androidOsVersion: S.optional(S.Number),
+          thumbsUpCount: S.optional(S.Number),
+          reviewerLanguage: S.optional(S.String),
+          device: S.optional(S.String),
+          starRating: S.optional(S.Number),
+          text: S.optional(S.String),
+          appVersionCode: S.optional(S.Number),
+          thumbsDownCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DeveloperComment" });
+      ).annotate({ identifier: "UserComment" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          userComment: S.optional(__S(6465, __c202, 1)),
-          developerComment: S.optional(__S(6466, __c202, 2)),
+          developerComment: S.optional(__S(6464, __c202, 0)),
+          userComment: S.optional(__S(6466, __c202, 2)),
         }),
       ).annotate({ identifier: "Comment" });
     case 4:
@@ -14670,9 +14663,9 @@ function __c202(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          reviewId: S.optional(S.String),
           comments: S.optional(__S(6468, __c202, 4)),
           authorName: S.optional(S.String),
+          reviewId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Review" });
   }
@@ -14732,8 +14725,8 @@ function __c206(j: number): any {
         S.Extend(
           __S(2244, __c70, 4),
           S.Struct({
-            packageName: S.String.pipe(T.Label()),
             autoConvertMissingPrices: S.optional(S.Boolean.pipe(T.Query())),
+            packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14751,8 +14744,8 @@ function __c207(j: number): any {
       return S.suspend(() =>
         S.Struct({
           packageName: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14766,8 +14759,8 @@ function __c207(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deviceTierConfigs: S.optional(__S(6625, __c207, 1)),
           nextPageToken: S.optional(S.String),
+          deviceTierConfigs: S.optional(__S(6625, __c207, 1)),
         }),
       ).annotate({ identifier: "ListDeviceTierConfigsResponse" });
   }
@@ -14799,8 +14792,8 @@ function __c208(j: number): any {
         S.Struct({
           releaseName: S.optional(S.String),
           releaseLifecycleState: S.optional(S.String),
-          activeArtifacts: S.optional(__S(6658, __c208, 2)),
           track: S.optional(S.String),
+          activeArtifacts: S.optional(__S(6658, __c208, 2)),
         }),
       ).annotate({ identifier: "ReleaseSummary" });
     case 4:
@@ -14818,8 +14811,8 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.String.pipe(T.Label()),
           versionCode: S.optional(S.String.pipe(T.Query())),
+          packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14843,11 +14836,11 @@ function __c210(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appStorePackageName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          startTime: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
+          startTime: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          appStorePackageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14860,8 +14853,8 @@ function __c210(j: number): any {
       return S.suspend(() =>
         S.Struct({
           eventTime: S.optional(S.String),
-          updateType: S.optional(S.String),
           playAppPackageName: S.optional(S.String),
+          updateType: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecentUpdateEvent" });
     case 2:
@@ -14869,8 +14862,8 @@ function __c210(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           recentUpdateEvents: S.optional(__S(6722, __c210, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRecentUpdateEventsResponse" });
   }

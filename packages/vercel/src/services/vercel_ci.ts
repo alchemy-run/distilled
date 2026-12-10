@@ -107,6 +107,7 @@ export interface CreateVercelCiTaskConfigurationPullRequestResponse {
   changedTaskNames: CreateVercelCiTaskConfigurationPullRequestResponseChangedTaskNamesList;
 }
 export interface GetVercelCiInvocationRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   /** The Team identifier to perform the request on behalf of. */
@@ -154,13 +155,32 @@ export interface GetVercelCiInvocationResponseInvocationCompleted {
   completedAt: number;
   conclusion?: string | undefined;
 }
-/** The terminal setup result. Omitted while invocation setup is still running. */
+/** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
 export interface GetVercelCiInvocationResponseInvocationSetupConclusion {
   result: string;
 }
 /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
 export type GetVercelCiInvocationResponseInvocationRunConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
+export interface GetVercelCiInvocationResponseInvocationCancellationRequestedBy {
+  userId: string;
+}
+export type GetVercelCiInvocationResponseInvocationCancellationRaisedToStopRaisedBy =
+  GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
+/** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
+export interface GetVercelCiInvocationResponseInvocationCancellationRaisedToStop {
+  raisedAt: number;
+  raisedBy: GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
+}
+/** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+export interface GetVercelCiInvocationResponseInvocationCancellation {
+  /** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
+  mode: string;
+  requestedAt: number;
+  requestedBy: GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
+  /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
+  raisedToStop?: GetVercelCiInvocationResponseInvocationCancellationRaisedToStop | undefined;
+}
 export interface GetVercelCiInvocationResponseInvocation {
   invocationId: string;
   attempt: number;
@@ -177,10 +197,12 @@ export interface GetVercelCiInvocationResponseInvocation {
   sandboxNamed?: GetVercelCiInvocationResponseInvocationSandboxNamed | undefined;
   jobDefinitionsCreated?: GetVercelCiInvocationResponseInvocationJobDefinitionsCreated | undefined;
   completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
-  /** The terminal setup result. Omitted while invocation setup is still running. */
+  /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
   setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
   /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
   runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+  cancellation?: GetVercelCiInvocationResponseInvocationCancellation | undefined;
   status: string;
 }
 export interface GetVercelCiInvocationResponse {
@@ -201,6 +223,7 @@ export type GetVercelCiInvocationLogsRequestLevelList = Array<
   GetVercelCiInvocationLogsRequestLevelItem | (string & {})
 >;
 export interface GetVercelCiInvocationLogsRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   /** Only return log lines with one of these levels. */
@@ -223,6 +246,7 @@ export interface GetVercelCiInvocationLogsResponse {
 /** When 1, stream the tree as newline-delimited JSON until the attempt finishes. */
 export type GetVercelCiInvocationTreeRequestFollow = 0 | 1;
 export interface GetVercelCiInvocationTreeRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   /** Invocation attempt to return. Defaults to the latest attempt. */
   attempt?: string | undefined;
@@ -259,12 +283,22 @@ export interface GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreate
 }
 export type GetVercelCiInvocationTreeResponseInvocationCompleted =
   GetVercelCiInvocationResponseInvocationCompleted;
-/** The terminal setup result. Omitted while invocation setup is still running. */
+/** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
 export type GetVercelCiInvocationTreeResponseInvocationSetupConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
 /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
 export type GetVercelCiInvocationTreeResponseInvocationRunConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
+export type GetVercelCiInvocationTreeResponseInvocationCancellationRequestedBy =
+  GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
+export type GetVercelCiInvocationTreeResponseInvocationCancellationRaisedToStopRaisedBy =
+  GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
+/** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
+export type GetVercelCiInvocationTreeResponseInvocationCancellationRaisedToStop =
+  GetVercelCiInvocationResponseInvocationCancellationRaisedToStop;
+/** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+export type GetVercelCiInvocationTreeResponseInvocationCancellation =
+  GetVercelCiInvocationResponseInvocationCancellation;
 export interface GetVercelCiInvocationTreeResponseInvocation {
   invocationId: string;
   attempt: number;
@@ -283,10 +317,12 @@ export interface GetVercelCiInvocationTreeResponseInvocation {
     | GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreated
     | undefined;
   completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
-  /** The terminal setup result. Omitted while invocation setup is still running. */
+  /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
   setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
   /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
   runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+  cancellation?: GetVercelCiInvocationResponseInvocationCancellation | undefined;
   status: string;
 }
 export interface GetVercelCiInvocationTreeResponseJobsItemDefinition {
@@ -409,6 +445,7 @@ export interface GetVercelCiInvocationTreeResponse {
   jobs: GetVercelCiInvocationTreeResponseJobsList;
 }
 export interface GetVercelCiJobDefinitionRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   jobDefinitionId: string;
@@ -423,6 +460,7 @@ export interface GetVercelCiJobDefinitionResponse {
   jobDefinition: GetVercelCiInvocationTreeResponseJobsItemDefinition;
 }
 export interface GetVercelCiJobRunRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   jobDefinitionId: string;
@@ -475,6 +513,7 @@ export type GetVercelCiJobRunLogsRequestLevelList = Array<
   GetVercelCiJobRunLogsRequestLevelItem | (string & {})
 >;
 export interface GetVercelCiJobRunLogsRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   jobDefinitionId: string;
@@ -555,6 +594,7 @@ export type GetVercelCiTaskLogsRequestLevelList = Array<
   GetVercelCiTaskLogsRequestLevelItem | (string & {})
 >;
 export interface GetVercelCiTaskLogsRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   /** Only return tasks with one of these names (e.g., \"web#test\"). */
@@ -621,6 +661,7 @@ export type GetVercelCiTaskRunLogsRequestLevelList = Array<
   GetVercelCiTaskRunLogsRequestLevelItem | (string & {})
 >;
 export interface GetVercelCiTaskRunLogsRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   jobDefinitionId: string;
@@ -661,6 +702,7 @@ export interface ListVercelCiBranchesResponse {
   branches: ListVercelCiBranchesResponseBranchesList;
 }
 export interface ListVercelCiInvocationAttemptsRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -693,12 +735,22 @@ export interface ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinition
 }
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemCompleted =
   GetVercelCiInvocationResponseInvocationCompleted;
-/** The terminal setup result. Omitted while invocation setup is still running. */
+/** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
 /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRequestedBy =
+  GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRaisedToStopRaisedBy =
+  GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
+/** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRaisedToStop =
+  GetVercelCiInvocationResponseInvocationCancellationRaisedToStop;
+/** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellation =
+  GetVercelCiInvocationResponseInvocationCancellation;
 export interface ListVercelCiInvocationAttemptsResponseAttemptsItem {
   invocationId: string;
   attempt: number;
@@ -717,10 +769,12 @@ export interface ListVercelCiInvocationAttemptsResponseAttemptsItem {
     | ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreated
     | undefined;
   completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
-  /** The terminal setup result. Omitted while invocation setup is still running. */
+  /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
   setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
   /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
   runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+  cancellation?: GetVercelCiInvocationResponseInvocationCancellation | undefined;
   status: string;
 }
 export type ListVercelCiInvocationAttemptsResponseAttemptsList =
@@ -754,7 +808,11 @@ export type ListVercelCiInvocationsRequestStatusItem =
 export type ListVercelCiInvocationsRequestStatusList = Array<
   ListVercelCiInvocationsRequestStatusItem | (string & {})
 >;
-export type ListVercelCiInvocationsRequestConclusionItem = "succeeded" | "failed" | "skipped";
+export type ListVercelCiInvocationsRequestConclusionItem =
+  | "succeeded"
+  | "failed"
+  | "skipped"
+  | "canceled";
 export type ListVercelCiInvocationsRequestConclusionList = Array<
   ListVercelCiInvocationsRequestConclusionItem | (string & {})
 >;
@@ -814,12 +872,22 @@ export interface ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCre
 }
 export type ListVercelCiInvocationsResponseInvocationsItemCompleted =
   GetVercelCiInvocationResponseInvocationCompleted;
-/** The terminal setup result. Omitted while invocation setup is still running. */
+/** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
 export type ListVercelCiInvocationsResponseInvocationsItemSetupConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
 /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
 export type ListVercelCiInvocationsResponseInvocationsItemRunConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
+export type ListVercelCiInvocationsResponseInvocationsItemCancellationRequestedBy =
+  GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
+export type ListVercelCiInvocationsResponseInvocationsItemCancellationRaisedToStopRaisedBy =
+  GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
+/** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
+export type ListVercelCiInvocationsResponseInvocationsItemCancellationRaisedToStop =
+  GetVercelCiInvocationResponseInvocationCancellationRaisedToStop;
+/** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+export type ListVercelCiInvocationsResponseInvocationsItemCancellation =
+  GetVercelCiInvocationResponseInvocationCancellation;
 export interface ListVercelCiInvocationsResponseInvocationsItem {
   invocationId: string;
   attempt: number;
@@ -838,10 +906,12 @@ export interface ListVercelCiInvocationsResponseInvocationsItem {
     | ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreated
     | undefined;
   completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
-  /** The terminal setup result. Omitted while invocation setup is still running. */
+  /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
   setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
   /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
   runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+  cancellation?: GetVercelCiInvocationResponseInvocationCancellation | undefined;
   status: string;
 }
 export type ListVercelCiInvocationsResponseInvocationsList =
@@ -855,6 +925,7 @@ export interface ListVercelCiInvocationsResponse {
   pagination: ListVercelCiInvocationsResponsePagination;
 }
 export interface ListVercelCiJobDefinitionsRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   /** The Team identifier to perform the request on behalf of. */
@@ -870,6 +941,7 @@ export interface ListVercelCiJobDefinitionsResponse {
   jobDefinitions: ListVercelCiJobDefinitionsResponseJobDefinitionsList;
 }
 export interface ListVercelCiJobRunsRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   jobDefinitionId: string;
@@ -931,6 +1003,7 @@ export interface ListVercelCiTaskAnalysisTasksResponse {
   pagination: ListVercelCiInvocationsResponsePagination;
 }
 export interface ListVercelCiTaskDefinitionsRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   jobDefinitionId: string;
@@ -967,6 +1040,7 @@ export interface ListVercelCiTaskDefinitionsResponse {
   taskDefinitions: ListVercelCiTaskDefinitionsResponseTaskDefinitionsList;
 }
 export interface ListVercelCiTaskRunsRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   jobDefinitionId: string;
@@ -1018,6 +1092,7 @@ export interface ListVercelCiTaskRunsResponse {
   taskRuns: ListVercelCiTaskRunsResponseTaskRunsList;
 }
 export interface RetryVercelCiInvocationRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
   invocationId: string;
   attempt: string;
   /** The Team identifier to perform the request on behalf of. */
@@ -1029,7 +1104,7 @@ export interface RetryVercelCiInvocationResponse {
   invocationId: string;
   attempt: number;
 }
-/** Invocation attempts to search, as \"<invocationId>:<attempt>\" (at most 50). */
+/** Invocation attempts to search, as "<invocationId>:<attempt>", with or without the `invo1_` prefix (at most 50). */
 export type SearchVercelCiLogsRequestInvocationList = Array<string>;
 export type SearchVercelCiLogsRequestLevelItem =
   | "trace"
@@ -1045,7 +1120,7 @@ export type SearchVercelCiLogsRequestLevelList = Array<
   SearchVercelCiLogsRequestLevelItem | (string & {})
 >;
 export interface SearchVercelCiLogsRequest {
-  /** Invocation attempts to search, as \"<invocationId>:<attempt>\" (at most 50). */
+  /** Invocation attempts to search, as "<invocationId>:<attempt>", with or without the `invo1_` prefix (at most 50). */
   invocation: SearchVercelCiLogsRequestInvocationList;
   /** Only return log lines containing this text, ignoring case. */
   search: string;
@@ -1841,6 +1916,7 @@ function __c8(j: number): any {
           completed: S.optional(__S(404, __c25, 4)),
           setupConclusion: S.optional(__S(405, __c25, 5)),
           runConclusion: S.optional(__S(405, __c25, 5)),
+          cancellation: S.optional(__S(408, __c25, 8)),
           status: S.String,
         }),
       ).annotate({ identifier: "ListVercelCiInvocationAttemptsResponseAttemptsItem" });
@@ -1897,6 +1973,7 @@ function __c9(j: number): any {
           completed: S.optional(__S(404, __c25, 4)),
           setupConclusion: S.optional(__S(405, __c25, 5)),
           runConclusion: S.optional(__S(405, __c25, 5)),
+          cancellation: S.optional(__S(408, __c25, 8)),
           status: S.String,
         }),
       ).annotate({ identifier: "ListVercelCiInvocationsResponseInvocationsItem" });
@@ -2332,6 +2409,7 @@ function __c23(j: number): any {
           completed: S.optional(__S(404, __c25, 4)),
           setupConclusion: S.optional(__S(405, __c25, 5)),
           runConclusion: S.optional(__S(405, __c25, 5)),
+          cancellation: S.optional(__S(408, __c25, 8)),
           status: S.String,
         }),
       ).annotate({ identifier: "GetVercelCiInvocationResponseInvocation" });
@@ -2399,6 +2477,28 @@ function __c25(j: number): any {
           result: S.String,
         }),
       ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationSetupConclusion" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationCancellationRequestedBy" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          raisedAt: S.Number,
+          raisedBy: __S(406, __c25, 6),
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationCancellationRaisedToStop" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          requestedAt: S.Number,
+          requestedBy: __S(406, __c25, 6),
+          raisedToStop: S.optional(__S(407, __c25, 7)),
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationCancellation" });
   }
 }
 function __c26(j: number): any {
@@ -2489,6 +2589,7 @@ function __c30(j: number): any {
           completed: S.optional(__S(404, __c25, 4)),
           setupConclusion: S.optional(__S(405, __c25, 5)),
           runConclusion: S.optional(__S(405, __c25, 5)),
+          cancellation: S.optional(__S(408, __c25, 8)),
           status: S.String,
         }),
       ).annotate({ identifier: "GetVercelCiInvocationTreeResponseInvocation" });

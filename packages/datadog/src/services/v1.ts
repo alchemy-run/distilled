@@ -5451,7 +5451,7 @@ export interface MonitorAsset {
 }
 /** The list of monitor assets tied to a monitor, which represents key links for users to take action on monitor alerts (for example, runbooks). */
 export type CreateMonitorRequestAssetsList = Array<MonitorAsset>;
-/** Indicates whether the monitor is in a draft or published state. `draft`: The monitor appears as Draft and does not send notifications. `published`: The monitor is active and evaluates conditions and notify as configured. This field is in preview. The draft value is only available to customers with the feature enabled. */
+/** Indicates whether the monitor is in a draft or published state. `draft`: The monitor appears as Draft and does not send notifications. `published`: The monitor is active and evaluates conditions and notify as configured. */
 export type MonitorDraftStatus = "draft" | "published";
 /** The scope(s) to which the downtime applies. Must be in `key:value` format. For example, `host:app2`. Provide multiple scopes as a comma-separated list like `env:dev,env:prod`. The resulting downtime applies to sources that matches ALL provided scopes (`env:dev` **AND** `env:prod`). */
 export type MatchingDowntimeInputScopeList = Array<string>;
@@ -5501,7 +5501,7 @@ export interface MonitorOptionsCustomScheduleRecurrence {
 /** Array of custom schedule recurrences. */
 export type MonitorOptionsCustomScheduleRecurrencesList =
   Array<MonitorOptionsCustomScheduleRecurrence>;
-/** Configuration options for the custom schedule. **This feature is in private beta.** */
+/** Configuration options for the custom schedule. */
 export interface MonitorOptionsCustomSchedule {
   /** Array of custom schedule recurrences. */
   recurrences?: MonitorOptionsCustomScheduleRecurrencesList | undefined;
@@ -5925,7 +5925,7 @@ export type MonitorFormulaAndFunctionQueryDefinition =
   | MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition
   | MonitorFormulaAndFunctionAggregateFilteredQueryDefinition
   | MonitorFormulaAndFunctionMetricQueryDefinition;
-/** List of requests that can be used in the monitor query. **This feature is currently in beta.** */
+/** List of requests that can be used in the monitor query. */
 export type MonitorOptionsInputVariablesList = Array<MonitorFormulaAndFunctionQueryDefinition>;
 /** List of options associated with your monitor. */
 export interface MonitorOptionsInput {
@@ -5980,7 +5980,7 @@ export interface MonitorOptionsInput {
   thresholds?: MonitorThresholds | undefined;
   /** The number of hours of the monitor not reporting data before it automatically resolves from a triggered state. The minimum allowed value is 0 hours. The maximum allowed value is 24 hours. */
   timeout_h?: number | null | undefined;
-  /** List of requests that can be used in the monitor query. **This feature is currently in beta.** */
+  /** List of requests that can be used in the monitor query. */
   variables?: MonitorOptionsInputVariablesList | undefined;
 }
 /** A list of unique role identifiers to define which roles are allowed to edit the monitor. The unique identifiers for all roles can be pulled from the [Roles API](https://docs.datadoghq.com/api/latest/roles/#list-roles) and are located in the `data.id` field. Editing a monitor includes any updates to the monitor configuration, monitor deletion, and muting of the monitor for any amount of time. You can use the [Restriction Policies API](https://docs.datadoghq.com/api/latest/restriction-policies/) to manage write authorization for individual monitors by teams and users, in addition to roles. */
@@ -6078,7 +6078,7 @@ export type MonitorOptionsNotifyByList = Array<string>;
 export type MonitorOptionsRenotifyStatusesList = Array<MonitorRenotifyStatusType>;
 /** Information about the downtime applied to the monitor. Only shows v1 downtimes. */
 export type MonitorOptionsSilencedMap = { [key: string]: number | null | undefined };
-/** List of requests that can be used in the monitor query. **This feature is currently in beta.** */
+/** List of requests that can be used in the monitor query. */
 export type MonitorOptionsVariablesList = Array<MonitorFormulaAndFunctionQueryDefinition>;
 /** List of options associated with your monitor. */
 export interface MonitorOptions {
@@ -6136,7 +6136,7 @@ export interface MonitorOptions {
   thresholds?: MonitorThresholds | undefined;
   /** The number of hours of the monitor not reporting data before it automatically resolves from a triggered state. The minimum allowed value is 0 hours. The maximum allowed value is 24 hours. */
   timeout_h?: number | null | undefined;
-  /** List of requests that can be used in the monitor query. **This feature is currently in beta.** */
+  /** List of requests that can be used in the monitor query. */
   variables?: MonitorOptionsVariablesList | undefined;
 }
 /** The different states your monitor can be in. */
@@ -11610,7 +11610,7 @@ export type UpdateLogsPipelineRequestProcessorsList = Array<LogsProcessor>;
 /** A list of tags associated with the pipeline. */
 export type UpdateLogsPipelineRequestTagsList = Array<string>;
 export interface UpdateLogsPipelineRequest {
-  /** ID of the pipeline to delete. */
+  /** ID of the pipeline to update. */
   pipeline_id: string;
   /** A description of the pipeline. */
   description?: string | undefined;

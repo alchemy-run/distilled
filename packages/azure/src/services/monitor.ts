@@ -32,6 +32,365 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** Resource tags */
+export type ActionGroupsCreateOrUpdateRequestTagsMap = { [key: string]: string | undefined };
+/** Indicates the status of the receiver. Receivers that are not Enabled will not receive any communications. */
+export type ReceiverStatus = "NotSpecified" | "Enabled" | "Disabled";
+/** An email receiver. */
+export interface EmailReceiver {
+  /** The name of the email receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** The email address of this receiver. */
+  emailAddress: string;
+  /** Indicates whether to use common alert schema. */
+  useCommonAlertSchema?: boolean | undefined;
+  /** The receiver status of the e-mail. */
+  status?: ReceiverStatus | (string & {}) | undefined;
+}
+/** The list of email receivers that are part of this action group. */
+export type ActionGroupEmailReceiversList = Array<EmailReceiver>;
+/** An SMS receiver. */
+export interface SmsReceiver {
+  /** The name of the SMS receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** The country code of the SMS receiver. */
+  countryCode: string;
+  /** The phone number of the SMS receiver. */
+  phoneNumber: string;
+  /** The status of the receiver. */
+  status?: ReceiverStatus | (string & {}) | undefined;
+}
+/** The list of SMS receivers that are part of this action group. */
+export type ActionGroupSmsReceiversList = Array<SmsReceiver>;
+/** A webhook receiver. */
+export interface WebhookReceiver {
+  /** The name of the webhook receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** The URI where webhooks should be sent. */
+  serviceUri: string;
+  /** Indicates whether to use common alert schema. */
+  useCommonAlertSchema?: boolean | undefined;
+  /** Indicates whether or not use AAD authentication. */
+  useAadAuth?: boolean | undefined;
+  /** Indicates the webhook app object Id for aad auth. */
+  objectId?: string | undefined;
+  /** Indicates the identifier uri for aad auth. */
+  identifierUri?: string | undefined;
+  /** Indicates the tenant id for aad auth. */
+  tenantId?: string | undefined;
+}
+/** The list of webhook receivers that are part of this action group. */
+export type ActionGroupWebhookReceiversList = Array<WebhookReceiver>;
+/** An Itsm receiver. */
+export interface ItsmReceiver {
+  /** The name of the Itsm receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** OMS LA instance identifier. */
+  workspaceId: string;
+  /** Unique identification of ITSM connection among multiple defined in above workspace. */
+  connectionId: string;
+  /** JSON blob for the configurations of the ITSM action. CreateMultipleWorkItems option will be part of this blob as well. */
+  ticketConfiguration: string;
+  /** Region in which workspace resides. Supported values:'centralindia','japaneast','southeastasia','australiasoutheast','uksouth','westcentralus','canadacentral','eastus','westeurope' */
+  region: string;
+}
+/** The list of ITSM receivers that are part of this action group. */
+export type ActionGroupItsmReceiversList = Array<ItsmReceiver>;
+/** The Azure mobile App push notification receiver. */
+export interface AzureAppPushReceiver {
+  /** The name of the Azure mobile app push receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** The email address registered for the Azure mobile app. */
+  emailAddress: string;
+}
+/** The list of AzureAppPush receivers that are part of this action group. */
+export type ActionGroupAzureAppPushReceiversList = Array<AzureAppPushReceiver>;
+/** The Azure Automation Runbook notification receiver. */
+export interface AutomationRunbookReceiver {
+  /** The Azure automation account Id which holds this runbook and authenticate to Azure resource. */
+  automationAccountId: string;
+  /** The name for this runbook. */
+  runbookName: string;
+  /** The resource id for webhook linked to this runbook. */
+  webhookResourceId: string;
+  /** Indicates whether this instance is global runbook. */
+  isGlobalRunbook: boolean;
+  /** Indicates name of the webhook. */
+  name?: string | undefined;
+  /** The URI where webhooks should be sent. */
+  serviceUri?: string | undefined;
+  /** Indicates whether to use common alert schema. */
+  useCommonAlertSchema?: boolean | undefined;
+}
+/** The list of AutomationRunbook receivers that are part of this action group. */
+export type ActionGroupAutomationRunbookReceiversList = Array<AutomationRunbookReceiver>;
+/** A voice receiver. */
+export interface VoiceReceiver {
+  /** The name of the voice receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** The country code of the voice receiver. */
+  countryCode: string;
+  /** The phone number of the voice receiver. */
+  phoneNumber: string;
+}
+/** The list of voice receivers that are part of this action group. */
+export type ActionGroupVoiceReceiversList = Array<VoiceReceiver>;
+/** A logic app receiver. */
+export interface LogicAppReceiver {
+  /** The name of the logic app receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** The azure resource id of the logic app receiver. */
+  resourceId: string;
+  /** The callback url where http request sent to. */
+  callbackUrl: string;
+  /** Indicates whether to use common alert schema. */
+  useCommonAlertSchema?: boolean | undefined;
+}
+/** The list of logic app receivers that are part of this action group. */
+export type ActionGroupLogicAppReceiversList = Array<LogicAppReceiver>;
+/** An azure function receiver. */
+export interface AzureFunctionReceiver {
+  /** The name of the azure function receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** The azure resource id of the function app. */
+  functionAppResourceId: string;
+  /** The function name in the function app. */
+  functionName: string;
+  /** The http trigger url where http request sent to. */
+  httpTriggerUrl: string;
+  /** Indicates whether to use common alert schema. */
+  useCommonAlertSchema?: boolean | undefined;
+}
+/** The list of azure function receivers that are part of this action group. */
+export type ActionGroupAzureFunctionReceiversList = Array<AzureFunctionReceiver>;
+/** An arm role receiver. */
+export interface ArmRoleReceiver {
+  /** The name of the arm role receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** The arm role id. */
+  roleId: string;
+  /** Indicates whether to use common alert schema. */
+  useCommonAlertSchema?: boolean | undefined;
+}
+/** The list of ARM role receivers that are part of this action group. Roles are Azure RBAC roles and only built-in roles are supported. */
+export type ActionGroupArmRoleReceiversList = Array<ArmRoleReceiver>;
+/** An Event hub receiver. */
+export interface EventHubReceiver {
+  /** The name of the Event hub receiver. Names must be unique across all receivers within an action group. */
+  name: string;
+  /** The Event Hub namespace */
+  eventHubNameSpace: string;
+  /** The name of the specific Event Hub queue */
+  eventHubName: string;
+  /** Indicates whether to use common alert schema. */
+  useCommonAlertSchema?: boolean | undefined;
+  /** The tenant Id for the subscription containing this event hub */
+  tenantId?: string | undefined;
+  /** The Id for the subscription containing this event hub */
+  subscriptionId: string;
+}
+/** The list of event hub receivers that are part of this action group. */
+export type ActionGroupEventHubReceiversList = Array<EventHubReceiver>;
+/** An Azure action group. */
+export interface ActionGroup {
+  /** The short name of the action group. This will be used in SMS messages. */
+  groupShortName: string;
+  /** Indicates whether this action group is enabled. If an action group is not enabled, then none of its receivers will receive communications. */
+  enabled: boolean;
+  /** The list of email receivers that are part of this action group. */
+  emailReceivers?: ActionGroupEmailReceiversList | undefined;
+  /** The list of SMS receivers that are part of this action group. */
+  smsReceivers?: ActionGroupSmsReceiversList | undefined;
+  /** The list of webhook receivers that are part of this action group. */
+  webhookReceivers?: ActionGroupWebhookReceiversList | undefined;
+  /** The list of ITSM receivers that are part of this action group. */
+  itsmReceivers?: ActionGroupItsmReceiversList | undefined;
+  /** The list of AzureAppPush receivers that are part of this action group. */
+  azureAppPushReceivers?: ActionGroupAzureAppPushReceiversList | undefined;
+  /** The list of AutomationRunbook receivers that are part of this action group. */
+  automationRunbookReceivers?: ActionGroupAutomationRunbookReceiversList | undefined;
+  /** The list of voice receivers that are part of this action group. */
+  voiceReceivers?: ActionGroupVoiceReceiversList | undefined;
+  /** The list of logic app receivers that are part of this action group. */
+  logicAppReceivers?: ActionGroupLogicAppReceiversList | undefined;
+  /** The list of azure function receivers that are part of this action group. */
+  azureFunctionReceivers?: ActionGroupAzureFunctionReceiversList | undefined;
+  /** The list of ARM role receivers that are part of this action group. Roles are Azure RBAC roles and only built-in roles are supported. */
+  armRoleReceivers?: ActionGroupArmRoleReceiversList | undefined;
+  /** The list of event hub receivers that are part of this action group. */
+  eventHubReceivers?: ActionGroupEventHubReceiversList | undefined;
+}
+export interface ActionGroupsCreateOrUpdateRequest {
+  /** The ID of the target subscription. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the action group. */
+  actionGroupName: string;
+  /** Resource location */
+  location: string;
+  /** Resource tags */
+  tags?: ActionGroupsCreateOrUpdateRequestTagsMap | undefined;
+  /** The action groups properties of the resource. */
+  properties?: ActionGroup | undefined;
+}
+/** Resource tags */
+export type ActionGroupsCreateOrUpdateResponseTagsMap = { [key: string]: string | undefined };
+export interface ActionGroupsCreateOrUpdateResponse {
+  /** Azure resource Id */
+  id?: string | undefined;
+  /** Azure resource name */
+  name?: string | undefined;
+  /** Azure resource type */
+  type?: string | undefined;
+  /** Resource location */
+  location: string;
+  /** Resource tags */
+  tags?: ActionGroupsCreateOrUpdateResponseTagsMap | undefined;
+  /** The action groups properties of the resource. */
+  properties?: ActionGroup | undefined;
+}
+/** The list of email receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestEmailReceiversList =
+  Array<EmailReceiver>;
+/** The list of SMS receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestSmsReceiversList =
+  Array<SmsReceiver>;
+/** The list of webhook receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestWebhookReceiversList =
+  Array<WebhookReceiver>;
+/** The list of ITSM receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestItsmReceiversList =
+  Array<ItsmReceiver>;
+/** The list of AzureAppPush receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestAzureAppPushReceiversList =
+  Array<AzureAppPushReceiver>;
+/** The list of AutomationRunbook receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestAutomationRunbookReceiversList =
+  Array<AutomationRunbookReceiver>;
+/** The list of voice receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestVoiceReceiversList =
+  Array<VoiceReceiver>;
+/** The list of logic app receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestLogicAppReceiversList =
+  Array<LogicAppReceiver>;
+/** The list of azure function receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestAzureFunctionReceiversList =
+  Array<AzureFunctionReceiver>;
+/** The list of ARM role receivers that are part of this action group. Roles are Azure RBAC roles and only built-in roles are supported. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestArmRoleReceiversList =
+  Array<ArmRoleReceiver>;
+/** The list of event hub receivers that are part of this action group. */
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelRequestEventHubReceiversList =
+  Array<EventHubReceiver>;
+export interface CreateActionGroupNotificationsAtActionGroupResourceLevelRequest {
+  /** The ID of the target subscription. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the action group. */
+  actionGroupName: string;
+  /** The value of the supported alert type. Supported alert type values are: servicehealth, metricstaticthreshold, metricsdynamicthreshold, logalertv2, smartalert, webtestalert, logalertv1numresult, logalertv1metricmeasurement, resourcehealth, activitylog, actualcostbudget, forecastedbudget */
+  alertType: string;
+  /** The list of email receivers that are part of this action group. */
+  emailReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestEmailReceiversList
+    | undefined;
+  /** The list of SMS receivers that are part of this action group. */
+  smsReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestSmsReceiversList
+    | undefined;
+  /** The list of webhook receivers that are part of this action group. */
+  webhookReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestWebhookReceiversList
+    | undefined;
+  /** The list of ITSM receivers that are part of this action group. */
+  itsmReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestItsmReceiversList
+    | undefined;
+  /** The list of AzureAppPush receivers that are part of this action group. */
+  azureAppPushReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestAzureAppPushReceiversList
+    | undefined;
+  /** The list of AutomationRunbook receivers that are part of this action group. */
+  automationRunbookReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestAutomationRunbookReceiversList
+    | undefined;
+  /** The list of voice receivers that are part of this action group. */
+  voiceReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestVoiceReceiversList
+    | undefined;
+  /** The list of logic app receivers that are part of this action group. */
+  logicAppReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestLogicAppReceiversList
+    | undefined;
+  /** The list of azure function receivers that are part of this action group. */
+  azureFunctionReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestAzureFunctionReceiversList
+    | undefined;
+  /** The list of ARM role receivers that are part of this action group. Roles are Azure RBAC roles and only built-in roles are supported. */
+  armRoleReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestArmRoleReceiversList
+    | undefined;
+  /** The list of event hub receivers that are part of this action group. */
+  eventHubReceivers?:
+    | CreateActionGroupNotificationsAtActionGroupResourceLevelRequestEventHubReceiversList
+    | undefined;
+}
+/** The context info */
+export interface Context {
+  /** The source of the notification request */
+  notificationSource?: string | undefined;
+  /** The context id type */
+  contextType?: string | undefined;
+}
+/** The action detail */
+export interface ActionDetail {
+  /** The mechanism type */
+  MechanismType?: string | undefined;
+  /** The name of the action */
+  Name?: string | undefined;
+  /** The status of the action */
+  Status?: string | undefined;
+  /** The substatus of the action */
+  SubState?: string | undefined;
+  /** The send time */
+  SendTime?: string | undefined;
+  /** The detail of the friendly error message */
+  Detail?: string | undefined;
+}
+/** The list of action detail */
+export type TestNotificationDetailsResponseActionDetailsList = Array<ActionDetail>;
+/** The details of the test notification results. */
+export interface CreateActionGroupNotificationsAtActionGroupResourceLevelResponse {
+  context?: Context | undefined;
+  /** The overall state */
+  state: string;
+  /** The completed time */
+  completedTime?: string | undefined;
+  /** The created time */
+  createdTime?: string | undefined;
+  /** The list of action detail */
+  actionDetails?: TestNotificationDetailsResponseActionDetailsList | undefined;
+  /** The location header that has the polling uri. */
+  location?: string | undefined;
+}
+export interface DeleteActionGroupRequest {
+  /** The ID of the target subscription. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the action group. */
+  actionGroupName: string;
+}
+export interface DeleteActionGroupResponse {}
+export interface DeleteDiagnosticSettingsRequest {
+  /** The identifier of the resource. */
+  resourceUri: string;
+  /** The name of the diagnostic setting. */
+  name: string;
+}
+export interface DeleteDiagnosticSettingsResponse {}
 export interface DeleteScheduledQueryRuleRequest {
   /** The ID of the target subscription. */
   subscriptionId: string;
@@ -41,6 +400,120 @@ export interface DeleteScheduledQueryRuleRequest {
   ruleName: string;
 }
 export interface DeleteScheduledQueryRuleResponse {}
+/** Specifies the retention policy for the log. */
+export interface RetentionPolicy {
+  /** a value indicating whether the retention policy is enabled. */
+  enabled: boolean;
+  /** the number of days for the retention in days. A value of 0 will retain the events indefinitely. */
+  days: number;
+}
+/** Part of MultiTenantDiagnosticSettings. Specifies the settings for a particular metric. */
+export interface MetricSettings {
+  /** the timegrain of the metric in ISO8601 format. */
+  timeGrain?: string | undefined;
+  /** Name of a Diagnostic Metric category for a resource type this setting is applied to. To obtain the list of Diagnostic metric categories for a resource, first perform a GET diagnostic settings operation. */
+  category?: string | undefined;
+  /** a value indicating whether this category is enabled. */
+  enabled: boolean;
+  /** the retention policy for this category. */
+  retentionPolicy?: RetentionPolicy | undefined;
+}
+/** The list of metric settings. */
+export type DiagnosticSettingsMetricsList = Array<MetricSettings>;
+/** Part of MultiTenantDiagnosticSettings. Specifies the settings for a particular log. */
+export interface LogSettings {
+  /** Name of a Diagnostic Log category for a resource type this setting is applied to. To obtain the list of Diagnostic Log categories for a resource, first perform a GET diagnostic settings operation. */
+  category?: string | undefined;
+  /** Name of a Diagnostic Log category group for a resource type this setting is applied to. To obtain the list of Diagnostic Log categories for a resource, first perform a GET diagnostic settings operation. */
+  categoryGroup?: string | undefined;
+  /** a value indicating whether this log is enabled. */
+  enabled: boolean;
+  /** the retention policy for this log. */
+  retentionPolicy?: RetentionPolicy | undefined;
+}
+/** The list of logs settings. */
+export type DiagnosticSettingsLogsList = Array<LogSettings>;
+/** The diagnostic settings. */
+export interface DiagnosticSettings {
+  /** The resource ID of the storage account to which you would like to send Diagnostic Logs. */
+  storageAccountId?: string | undefined;
+  /** The service bus rule Id of the diagnostic setting. This is here to maintain backwards compatibility. */
+  serviceBusRuleId?: string | undefined;
+  /** The resource Id for the event hub authorization rule. */
+  eventHubAuthorizationRuleId?: string | undefined;
+  /** The name of the event hub. If none is specified, the default event hub will be selected. */
+  eventHubName?: string | undefined;
+  /** The list of metric settings. */
+  metrics?: DiagnosticSettingsMetricsList | undefined;
+  /** The list of logs settings. */
+  logs?: DiagnosticSettingsLogsList | undefined;
+  /** The full ARM resource ID of the Log Analytics workspace to which you would like to send Diagnostic Logs. Example: /subscriptions/4b9e8510-67ab-4e9a-95a9-e2f1e570ea9c/resourceGroups/insights-integration/providers/Microsoft.OperationalInsights/workspaces/viruela2 */
+  workspaceId?: string | undefined;
+  /** The full ARM resource ID of the Marketplace resource to which you would like to send Diagnostic Logs. */
+  marketplacePartnerId?: string | undefined;
+  /** A string indicating whether the export to Log Analytics should use the default destination type, i.e. AzureDiagnostics, or use a destination type constructed as follows: <normalized service identity>_<normalized category name>. Possible values are: Dedicated and null (null is default.) */
+  logAnalyticsDestinationType?: string | undefined;
+}
+export interface DiagnosticSettingsCreateOrUpdateRequest {
+  /** The identifier of the resource. */
+  resourceUri: string;
+  /** The name of the diagnostic setting. */
+  name: string;
+  /** Properties of a Diagnostic Settings Resource. */
+  properties?: DiagnosticSettings | undefined;
+}
+/** The type of identity that created the resource. */
+export type DiagnosticSettingsCreateOrUpdateResponseSystemDataCreatedByType =
+  | "User"
+  | "Application"
+  | "ManagedIdentity"
+  | "Key";
+/** The type of identity that last modified the resource. */
+export type DiagnosticSettingsCreateOrUpdateResponseSystemDataLastModifiedByType =
+  | "User"
+  | "Application"
+  | "ManagedIdentity"
+  | "Key";
+/** Metadata pertaining to creation and last modification of the resource. */
+export interface DiagnosticSettingsCreateOrUpdateResponseSystemData {
+  /** The identity that created the resource. */
+  createdBy?: string | undefined;
+  /** The type of identity that created the resource. */
+  createdByType?: DiagnosticSettingsCreateOrUpdateResponseSystemDataCreatedByType | undefined;
+  /** The timestamp of resource creation (UTC). */
+  createdAt?: string | undefined;
+  /** The identity that last modified the resource. */
+  lastModifiedBy?: string | undefined;
+  /** The type of identity that last modified the resource. */
+  lastModifiedByType?:
+    | DiagnosticSettingsCreateOrUpdateResponseSystemDataLastModifiedByType
+    | undefined;
+  /** The timestamp of resource last modification (UTC) */
+  lastModifiedAt?: string | undefined;
+}
+export interface DiagnosticSettingsCreateOrUpdateResponse {
+  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Properties of a Diagnostic Settings Resource. */
+  properties?: DiagnosticSettings | undefined;
+  /** Metadata pertaining to creation and last modification of the resource. */
+  systemData?: DiagnosticSettingsCreateOrUpdateResponseSystemData | undefined;
+}
+export interface EnableActionGroupReceiverRequest {
+  /** The ID of the target subscription. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the action group. */
+  actionGroupName: string;
+  /** The name of the receiver to resubscribe. */
+  receiverName: string;
+}
+export interface EnableActionGroupReceiverResponse {}
 export interface FetchDataCollectionRuleConfigurationMetadataRequest {
   /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
@@ -126,6 +599,97 @@ export interface ConfigurationMetadata {
 export interface DataCollectionRuleConfigurationMetadataResponse {
   /** The configuration metadata for platform telemetry. */
   configurationMetadata?: ConfigurationMetadata | undefined;
+}
+export interface GetActionGroupRequest {
+  /** The ID of the target subscription. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the action group. */
+  actionGroupName: string;
+}
+/** Resource tags */
+export type GetActionGroupResponseTagsMap = { [key: string]: string | undefined };
+export interface GetActionGroupResponse {
+  /** Azure resource Id */
+  id?: string | undefined;
+  /** Azure resource name */
+  name?: string | undefined;
+  /** Azure resource type */
+  type?: string | undefined;
+  /** Resource location */
+  location: string;
+  /** Resource tags */
+  tags?: GetActionGroupResponseTagsMap | undefined;
+  /** The action groups properties of the resource. */
+  properties?: ActionGroup | undefined;
+}
+export interface GetActionGroupTestNotificationsAtActionGroupResourceLevelRequest {
+  /** The ID of the target subscription. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the action group. */
+  actionGroupName: string;
+  /** The notification id */
+  notificationId: string;
+}
+/** The details of the test notification results. */
+export interface TestNotificationDetailsResponse {
+  context?: Context | undefined;
+  /** The overall state */
+  state: string;
+  /** The completed time */
+  completedTime?: string | undefined;
+  /** The created time */
+  createdTime?: string | undefined;
+  /** The list of action detail */
+  actionDetails?: TestNotificationDetailsResponseActionDetailsList | undefined;
+}
+export interface GetDiagnosticSettingsRequest {
+  /** The identifier of the resource. */
+  resourceUri: string;
+  /** The name of the diagnostic setting. */
+  name: string;
+}
+/** The type of identity that created the resource. */
+export type GetDiagnosticSettingsResponseSystemDataCreatedByType =
+  | "User"
+  | "Application"
+  | "ManagedIdentity"
+  | "Key";
+/** The type of identity that last modified the resource. */
+export type GetDiagnosticSettingsResponseSystemDataLastModifiedByType =
+  | "User"
+  | "Application"
+  | "ManagedIdentity"
+  | "Key";
+/** Metadata pertaining to creation and last modification of the resource. */
+export interface GetDiagnosticSettingsResponseSystemData {
+  /** The identity that created the resource. */
+  createdBy?: string | undefined;
+  /** The type of identity that created the resource. */
+  createdByType?: GetDiagnosticSettingsResponseSystemDataCreatedByType | undefined;
+  /** The timestamp of resource creation (UTC). */
+  createdAt?: string | undefined;
+  /** The identity that last modified the resource. */
+  lastModifiedBy?: string | undefined;
+  /** The type of identity that last modified the resource. */
+  lastModifiedByType?: GetDiagnosticSettingsResponseSystemDataLastModifiedByType | undefined;
+  /** The timestamp of resource last modification (UTC) */
+  lastModifiedAt?: string | undefined;
+}
+export interface GetDiagnosticSettingsResponse {
+  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Properties of a Diagnostic Settings Resource. */
+  properties?: DiagnosticSettings | undefined;
+  /** Metadata pertaining to creation and last modification of the resource. */
+  systemData?: GetDiagnosticSettingsResponseSystemData | undefined;
 }
 export interface GetScheduledQueryRuleRequest {
   /** The ID of the target subscription. */
@@ -352,6 +916,93 @@ export interface ScheduledQueryRuleResource {
   /** The rule properties of the resource. */
   properties: ScheduledQueryRuleProperties;
 }
+export interface ListActionGroupByResourceGroupRequest {
+  /** The ID of the target subscription. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+}
+/** Resource tags */
+export type ActionGroupResourceTagsMap = { [key: string]: string | undefined };
+/** An action group resource. */
+export interface ActionGroupResource {
+  /** Azure resource Id */
+  id?: string | undefined;
+  /** Azure resource name */
+  name?: string | undefined;
+  /** Azure resource type */
+  type?: string | undefined;
+  /** Resource location */
+  location: string;
+  /** Resource tags */
+  tags?: ActionGroupResourceTagsMap | undefined;
+  /** The action groups properties of the resource. */
+  properties?: ActionGroup | undefined;
+}
+/** The list of action groups. */
+export type ActionGroupListValueList = Array<ActionGroupResource>;
+/** A list of action groups. */
+export interface ActionGroupList {
+  /** The list of action groups. */
+  value: ActionGroupListValueList;
+  /** Provides the link to retrieve the next set of elements. */
+  nextLink?: string | undefined;
+}
+export interface ListActionGroupBySubscriptionIdRequest {
+  /** The ID of the target subscription. */
+  subscriptionId: string;
+}
+export interface ListDiagnosticSettingsRequest {
+  /** The identifier of the resource. */
+  resourceUri: string;
+}
+/** The type of identity that created the resource. */
+export type DiagnosticSettingsResourceSystemDataCreatedByType =
+  | "User"
+  | "Application"
+  | "ManagedIdentity"
+  | "Key";
+/** The type of identity that last modified the resource. */
+export type DiagnosticSettingsResourceSystemDataLastModifiedByType =
+  | "User"
+  | "Application"
+  | "ManagedIdentity"
+  | "Key";
+/** Metadata pertaining to creation and last modification of the resource. */
+export interface DiagnosticSettingsResourceSystemData {
+  /** The identity that created the resource. */
+  createdBy?: string | undefined;
+  /** The type of identity that created the resource. */
+  createdByType?: DiagnosticSettingsResourceSystemDataCreatedByType | undefined;
+  /** The timestamp of resource creation (UTC). */
+  createdAt?: string | undefined;
+  /** The identity that last modified the resource. */
+  lastModifiedBy?: string | undefined;
+  /** The type of identity that last modified the resource. */
+  lastModifiedByType?: DiagnosticSettingsResourceSystemDataLastModifiedByType | undefined;
+  /** The timestamp of resource last modification (UTC) */
+  lastModifiedAt?: string | undefined;
+}
+/** The diagnostic setting resource. */
+export interface DiagnosticSettingsResource {
+  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Properties of a Diagnostic Settings Resource. */
+  properties?: DiagnosticSettings | undefined;
+  /** Metadata pertaining to creation and last modification of the resource. */
+  systemData?: DiagnosticSettingsResourceSystemData | undefined;
+}
+/** The collection of diagnostic settings resources;. */
+export type DiagnosticSettingsResourceCollectionValueList = Array<DiagnosticSettingsResource>;
+/** Represents a collection of alert rule resources. */
+export interface DiagnosticSettingsResourceCollection {
+  /** The collection of diagnostic settings resources;. */
+  value: DiagnosticSettingsResourceCollectionValueList;
+}
 export interface ListOperationsRequest {
   /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
   nextLink?: string | undefined;
@@ -497,6 +1148,41 @@ export interface ScheduledQueryRulesCreateOrUpdateRequest {
   properties: ScheduledQueryRulePropertiesInput;
 }
 /** Resource tags */
+export type UpdateActionGroupRequestTagsMap = { [key: string]: string | undefined };
+/** An Azure action group for patch operations. */
+export interface ActionGroupPatch {
+  /** Indicates whether this action group is enabled. If an action group is not enabled, then none of its actions will be activated. */
+  enabled?: boolean | undefined;
+}
+export interface UpdateActionGroupRequest {
+  /** The ID of the target subscription. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the action group. */
+  actionGroupName: string;
+  /** Resource tags */
+  tags?: UpdateActionGroupRequestTagsMap | undefined;
+  /** The action group settings for an update operation. */
+  properties?: ActionGroupPatch | undefined;
+}
+/** Resource tags */
+export type UpdateActionGroupResponseTagsMap = { [key: string]: string | undefined };
+export interface UpdateActionGroupResponse {
+  /** Azure resource Id */
+  id?: string | undefined;
+  /** Azure resource name */
+  name?: string | undefined;
+  /** Azure resource type */
+  type?: string | undefined;
+  /** Resource location */
+  location: string;
+  /** Resource tags */
+  tags?: UpdateActionGroupResponseTagsMap | undefined;
+  /** The action groups properties of the resource. */
+  properties?: ActionGroup | undefined;
+}
+/** Resource tags */
 export type UpdateScheduledQueryRuleRequestTagsMap = { [key: string]: string | undefined };
 export interface UpdateScheduledQueryRuleRequest {
   /** The ID of the target subscription. */
@@ -512,6 +1198,91 @@ export interface UpdateScheduledQueryRuleRequest {
   /** The scheduled query rule properties of the resource. */
   properties?: ScheduledQueryRulePropertiesInput | undefined;
 }
+export type ActionGroupsCreateOrUpdateError = AzureOpError;
+/** Create a new action group or update an existing one. */
+export const ActionGroupsCreateOrUpdate: API.OperationMethod<
+  ActionGroupsCreateOrUpdateRequest,
+  ActionGroupsCreateOrUpdateResponse,
+  ActionGroupsCreateOrUpdateError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<ActionGroupsCreateOrUpdateRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<ActionGroupsCreateOrUpdateResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ActionGroupsCreateOrUpdate",
+}));
+
+export type CreateActionGroupNotificationsAtActionGroupResourceLevelError = AzureOpError;
+/** Send test notifications to a set of provided receivers */
+export const CreateActionGroupNotificationsAtActionGroupResourceLevel: API.OperationMethod<
+  CreateActionGroupNotificationsAtActionGroupResourceLevelRequest,
+  CreateActionGroupNotificationsAtActionGroupResourceLevelResponse,
+  CreateActionGroupNotificationsAtActionGroupResourceLevelError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    128,
+    __c4,
+    0,
+  ) as any as S.Schema<CreateActionGroupNotificationsAtActionGroupResourceLevelRequest>,
+  output: __S(
+    129,
+    __c4,
+    1,
+  ) as any as S.Schema<CreateActionGroupNotificationsAtActionGroupResourceLevelResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateActionGroupNotificationsAtActionGroupResourceLevel",
+}));
+
+export type DeleteActionGroupError = AzureOpError;
+/** Delete an action group. */
+export const DeleteActionGroup: API.OperationMethod<
+  DeleteActionGroupRequest,
+  DeleteActionGroupResponse,
+  DeleteActionGroupError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteActionGroupRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<DeleteActionGroupResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteActionGroup",
+}));
+
+export type DeleteDiagnosticSettingsError = AzureOpError;
+/** Deletes existing diagnostic settings for the specified resource. */
+export const DeleteDiagnosticSettings: API.OperationMethod<
+  DeleteDiagnosticSettingsRequest,
+  DeleteDiagnosticSettingsResponse,
+  DeleteDiagnosticSettingsError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<DeleteDiagnosticSettingsRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<DeleteDiagnosticSettingsResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: {
+    op: "DeleteDiagnosticSettings",
+    attributes: {
+      "url.template": "/{resourceUri}/providers/Microsoft.Insights/diagnosticSettings/{name}",
+    },
+  },
+}));
+
 export type DeleteScheduledQueryRuleError = AzureOpError;
 /** Deletes a scheduled query rule. */
 export const DeleteScheduledQueryRule: API.OperationMethod<
@@ -520,14 +1291,55 @@ export const DeleteScheduledQueryRule: API.OperationMethod<
   DeleteScheduledQueryRuleError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteScheduledQueryRuleRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DeleteScheduledQueryRuleResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<DeleteScheduledQueryRuleRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<DeleteScheduledQueryRuleResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteScheduledQueryRule",
+}));
+
+export type DiagnosticSettingsCreateOrUpdateError = AzureOpError;
+/** Creates or updates diagnostic settings for the specified resource. */
+export const DiagnosticSettingsCreateOrUpdate: API.OperationMethod<
+  DiagnosticSettingsCreateOrUpdateRequest,
+  DiagnosticSettingsCreateOrUpdateResponse,
+  DiagnosticSettingsCreateOrUpdateError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c25, 0) as any as S.Schema<DiagnosticSettingsCreateOrUpdateRequest>,
+  output: __S(870, __c27, 6) as any as S.Schema<DiagnosticSettingsCreateOrUpdateResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: {
+    op: "DiagnosticSettingsCreateOrUpdate",
+    attributes: {
+      "url.template": "/{resourceUri}/providers/Microsoft.Insights/diagnosticSettings/{name}",
+    },
+  },
+}));
+
+export type EnableActionGroupReceiverError = AzureOpError;
+/** Enable a receiver in an action group. This changes the receiver's status from Disabled to Enabled. This operation is only supported for Email or SMS receivers. */
+export const EnableActionGroupReceiver: API.OperationMethod<
+  EnableActionGroupReceiverRequest,
+  EnableActionGroupReceiverResponse,
+  EnableActionGroupReceiverError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<EnableActionGroupReceiverRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<EnableActionGroupReceiverResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EnableActionGroupReceiver",
 }));
 
 export type FetchDataCollectionRuleConfigurationMetadataError = AzureOpError;
@@ -538,14 +1350,77 @@ export const FetchDataCollectionRuleConfigurationMetadata: API.OperationMethod<
   FetchDataCollectionRuleConfigurationMetadataError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<FetchDataCollectionRuleConfigurationMetadataRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<DataCollectionRuleConfigurationMetadataResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<FetchDataCollectionRuleConfigurationMetadataRequest>,
+  output: __S(937, __c29, 9) as any as S.Schema<DataCollectionRuleConfigurationMetadataResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchDataCollectionRuleConfigurationMetadata",
+}));
+
+export type GetActionGroupError = AzureOpError;
+/** Get an action group. */
+export const GetActionGroup: API.OperationMethod<
+  GetActionGroupRequest,
+  GetActionGroupResponse,
+  GetActionGroupError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(992, __c31, 0) as any as S.Schema<GetActionGroupRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<GetActionGroupResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetActionGroup",
+}));
+
+export type GetActionGroupTestNotificationsAtActionGroupResourceLevelError = AzureOpError;
+/** Get the test notifications by the notification id */
+export const GetActionGroupTestNotificationsAtActionGroupResourceLevel: API.OperationMethod<
+  GetActionGroupTestNotificationsAtActionGroupResourceLevelRequest,
+  TestNotificationDetailsResponse,
+  GetActionGroupTestNotificationsAtActionGroupResourceLevelError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1024,
+    __c32,
+    0,
+  ) as any as S.Schema<GetActionGroupTestNotificationsAtActionGroupResourceLevelRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<TestNotificationDetailsResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetActionGroupTestNotificationsAtActionGroupResourceLevel",
+}));
+
+export type GetDiagnosticSettingsError = AzureOpError;
+/** Gets the active diagnostic settings for the specified resource. */
+export const GetDiagnosticSettings: API.OperationMethod<
+  GetDiagnosticSettingsRequest,
+  GetDiagnosticSettingsResponse,
+  GetDiagnosticSettingsError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c6, 0) as any as S.Schema<GetDiagnosticSettingsRequest>,
+  output: __S(870, __c27, 6) as any as S.Schema<GetDiagnosticSettingsResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: {
+    op: "GetDiagnosticSettings",
+    attributes: {
+      "url.template": "/{resourceUri}/providers/Microsoft.Insights/diagnosticSettings/{name}",
+    },
+  },
 }));
 
 export type GetScheduledQueryRuleError = AzureOpError;
@@ -556,8 +1431,8 @@ export const GetScheduledQueryRule: API.OperationMethod<
   GetScheduledQueryRuleError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetScheduledQueryRuleRequest>,
-  output: __S(94, __c5, 14) as any as S.Schema<ScheduledQueryRuleResource>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetScheduledQueryRuleRequest>,
+  output: __S(268, __c8, 12) as any as S.Schema<ScheduledQueryRuleResource>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -565,6 +1440,71 @@ export const GetScheduledQueryRule: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetScheduledQueryRule",
 }));
+
+export type ListActionGroupByResourceGroupError = AzureOpError;
+/** Get a list of all action groups in a resource group. */
+export const ListActionGroupByResourceGroup: API.PaginatedOperationMethod<
+  ListActionGroupByResourceGroupRequest,
+  ActionGroupList,
+  ListActionGroupByResourceGroupError,
+  AzureOpContext,
+  ActionGroupResource
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(288, __c9, 0) as any as S.Schema<ListActionGroupByResourceGroupRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<ActionGroupList>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListActionGroupByResourceGroup",
+  pagination: { mode: "single", items: "value" } as const,
+})) as any;
+
+export type ListActionGroupBySubscriptionIdError = AzureOpError;
+/** Get a list of all action groups in a subscription. */
+export const ListActionGroupBySubscriptionId: API.PaginatedOperationMethod<
+  ListActionGroupBySubscriptionIdRequest,
+  ActionGroupList,
+  ListActionGroupBySubscriptionIdError,
+  AzureOpContext,
+  ActionGroupResource
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(352, __c11, 0) as any as S.Schema<ListActionGroupBySubscriptionIdRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<ActionGroupList>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListActionGroupBySubscriptionId",
+  pagination: { mode: "single", items: "value" } as const,
+})) as any;
+
+export type ListDiagnosticSettingsError = AzureOpError;
+/** Gets the active diagnostic settings list for the specified resource. */
+export const ListDiagnosticSettings: API.PaginatedOperationMethod<
+  ListDiagnosticSettingsRequest,
+  DiagnosticSettingsResourceCollection,
+  ListDiagnosticSettingsError,
+  AzureOpContext,
+  DiagnosticSettingsResource
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(384, __c12, 0) as any as S.Schema<ListDiagnosticSettingsRequest>,
+  output: __S(386, __c12, 2) as any as S.Schema<DiagnosticSettingsResourceCollection>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: {
+    op: "ListDiagnosticSettings",
+    attributes: {
+      "url.template": "/{resourceUri}/providers/Microsoft.Insights/diagnosticSettings",
+    },
+  },
+  pagination: { mode: "single", items: "value" } as const,
+})) as any;
 
 export type ListOperationsError = AzureOpError;
 /** List the operations for the provider */
@@ -575,8 +1515,8 @@ export const ListOperations: API.PaginatedOperationMethod<
   AzureOpContext,
   Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListOperationsRequest>,
-  output: __S(100, __c6, 4) as any as S.Schema<ListOperationsResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<ListOperationsRequest>,
+  output: __S(420, __c13, 4) as any as S.Schema<ListOperationsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -600,8 +1540,8 @@ export const ListScheduledQueryRuleByResourceGroup: API.PaginatedOperationMethod
   AzureOpContext,
   ScheduledQueryRuleResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListScheduledQueryRuleByResourceGroupRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<ScheduledQueryRuleResourceCollection>,
+  input: __S(448, __c14, 0) as any as S.Schema<ListScheduledQueryRuleByResourceGroupRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<ScheduledQueryRuleResourceCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -625,8 +1565,8 @@ export const ListScheduledQueryRuleBySubscription: API.PaginatedOperationMethod<
   AzureOpContext,
   ScheduledQueryRuleResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListScheduledQueryRuleBySubscriptionRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<ScheduledQueryRuleResourceCollection>,
+  input: __S(512, __c16, 0) as any as S.Schema<ListScheduledQueryRuleBySubscriptionRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<ScheduledQueryRuleResourceCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -649,14 +1589,32 @@ export const ScheduledQueryRulesCreateOrUpdate: API.OperationMethod<
   ScheduledQueryRulesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ScheduledQueryRulesCreateOrUpdateRequest>,
-  output: __S(94, __c5, 14) as any as S.Schema<ScheduledQueryRuleResource>,
+  input: __S(544, __c17, 0) as any as S.Schema<ScheduledQueryRulesCreateOrUpdateRequest>,
+  output: __S(268, __c8, 12) as any as S.Schema<ScheduledQueryRuleResource>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ScheduledQueryRulesCreateOrUpdate",
+}));
+
+export type UpdateActionGroupError = AzureOpError;
+/** Updates an existing action group's tags. To update other fields use the CreateOrUpdate method. */
+export const UpdateActionGroup: API.OperationMethod<
+  UpdateActionGroupRequest,
+  UpdateActionGroupResponse,
+  UpdateActionGroupError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(609, __c19, 1) as any as S.Schema<UpdateActionGroupRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<UpdateActionGroupResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateActionGroup",
 }));
 
 export type UpdateScheduledQueryRuleError = AzureOpError;
@@ -667,8 +1625,8 @@ export const UpdateScheduledQueryRule: API.OperationMethod<
   UpdateScheduledQueryRuleError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<UpdateScheduledQueryRuleRequest>,
-  output: __S(94, __c5, 14) as any as S.Schema<ScheduledQueryRuleResource>,
+  input: __S(704, __c22, 0) as any as S.Schema<UpdateScheduledQueryRuleRequest>,
+  output: __S(268, __c8, 12) as any as S.Schema<ScheduledQueryRuleResource>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -685,116 +1643,278 @@ function __c0(j: number): any {
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
-          ruleName: S.String.pipe(T.Label()),
+          actionGroupName: S.String.pipe(T.Label()),
+          location: S.String,
+          tags: S.optional(__S(64, __c2, 0)),
+          properties: S.optional(__S(96, __c3, 0)),
         }).pipe(
           T.Http({
-            method: "DELETE",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/scheduledQueryRules/{ruleName}",
+            method: "PUT",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}",
             code: 200,
-            apiVersion: "2026-03-01",
+            apiVersion: "2023-01-01",
           }),
         ),
-      ).annotate({ identifier: "DeleteScheduledQueryRuleRequest" });
+      ).annotate({ identifier: "ActionGroupsCreateOrUpdateRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "DeleteScheduledQueryRuleResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          emailAddress: S.String,
+          useCommonAlertSchema: S.optional(S.Boolean),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EmailReceiver" });
+    case 1:
+      return S.Array(__S(32, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          countryCode: S.String,
+          phoneNumber: S.String,
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SmsReceiver" });
+    case 3:
+      return S.Array(__S(34, __c1, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          serviceUri: S.String,
+          useCommonAlertSchema: S.optional(S.Boolean),
+          useAadAuth: S.optional(S.Boolean),
+          objectId: S.optional(S.String),
+          identifierUri: S.optional(S.String),
+          tenantId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WebhookReceiver" });
+    case 5:
+      return S.Array(__S(36, __c1, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          workspaceId: S.String,
+          connectionId: S.String,
+          ticketConfiguration: S.String,
+          region: S.String,
+        }),
+      ).annotate({ identifier: "ItsmReceiver" });
+    case 7:
+      return S.Array(__S(38, __c1, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          emailAddress: S.String,
+        }),
+      ).annotate({ identifier: "AzureAppPushReceiver" });
+    case 9:
+      return S.Array(__S(40, __c1, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          automationAccountId: S.String,
+          runbookName: S.String,
+          webhookResourceId: S.String,
+          isGlobalRunbook: S.Boolean,
+          name: S.optional(S.String),
+          serviceUri: S.optional(S.String),
+          useCommonAlertSchema: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AutomationRunbookReceiver" });
+    case 11:
+      return S.Array(__S(42, __c1, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          countryCode: S.String,
+          phoneNumber: S.String,
+        }),
+      ).annotate({ identifier: "VoiceReceiver" });
+    case 13:
+      return S.Array(__S(44, __c1, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          resourceId: S.String,
+          callbackUrl: S.String,
+          useCommonAlertSchema: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "LogicAppReceiver" });
+    case 15:
+      return S.Array(__S(46, __c1, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          functionAppResourceId: S.String,
+          functionName: S.String,
+          httpTriggerUrl: S.String,
+          useCommonAlertSchema: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AzureFunctionReceiver" });
+    case 17:
+      return S.Array(__S(48, __c1, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          roleId: S.String,
+          useCommonAlertSchema: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ArmRoleReceiver" });
+    case 19:
+      return S.Array(__S(50, __c1, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          eventHubNameSpace: S.String,
+          eventHubName: S.String,
+          useCommonAlertSchema: S.optional(S.Boolean),
+          tenantId: S.optional(S.String),
+          subscriptionId: S.String,
+        }),
+      ).annotate({ identifier: "EventHubReceiver" });
+    case 21:
+      return S.Array(__S(52, __c1, 20));
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          location: S.String.pipe(T.Label()),
-          dcrKind: S.optional(S.String),
-          resourceType: S.optional(S.String),
-          withStreamMetadata: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/subscriptions/{subscriptionId}/providers/Microsoft.Insights/locations/{location}/fetchDataCollectionRuleConfigurationMetadata",
-            code: 200,
-            apiVersion: "2025-01-01",
-          }),
-        ),
-      ).annotate({ identifier: "FetchDataCollectionRuleConfigurationMetadataRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          groups: S.optional(__S(48, __c3, 0)),
-        }),
-      ).annotate({ identifier: "LogsSpecification" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-          unit: S.optional(S.String),
-          aggregationType: S.optional(S.String),
-          groups: S.optional(__S(48, __c3, 0)),
-        }),
-      ).annotate({ identifier: "MetricsSpecification" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          logsSpecification: S.optional(__S(33, __c2, 1)),
-          metricsSpecification: S.optional(__S(34, __c2, 2)),
-        }),
-      ).annotate({ identifier: "StreamDetailMetadata" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          streamId: S.optional(S.String),
-          metadata: S.optional(__S(35, __c2, 3)),
-        }),
-      ).annotate({ identifier: "StreamMetadata" });
-    case 5:
-      return S.Array(__S(36, __c2, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          supportedDestinations: S.optional(__S(48, __c3, 0)),
-          supportedResourceTypes: S.optional(__S(48, __c3, 0)),
-          supportedStreams: S.optional(__S(37, __c2, 5)),
-        }),
-      ).annotate({ identifier: "TelemetryTypeMetadata" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          platformLogs: S.optional(__S(38, __c2, 6)),
-          platformMetrics: S.optional(__S(38, __c2, 6)),
-        }),
-      ).annotate({ identifier: "PlatformTelemetryMetadata" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          platformTelemetry: S.optional(__S(39, __c2, 7)),
-        }),
-      ).annotate({ identifier: "ConfigurationMetadata" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          configurationMetadata: S.optional(__S(40, __c2, 8)),
-        }),
-      ).annotate({ identifier: "DataCollectionRuleConfigurationMetadataResponse" });
+      return S.Record(S.String, S.String);
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          groupShortName: S.String,
+          enabled: S.Boolean,
+          emailReceivers: S.optional(__S(33, __c1, 1)),
+          smsReceivers: S.optional(__S(35, __c1, 3)),
+          webhookReceivers: S.optional(__S(37, __c1, 5)),
+          itsmReceivers: S.optional(__S(39, __c1, 7)),
+          azureAppPushReceivers: S.optional(__S(41, __c1, 9)),
+          automationRunbookReceivers: S.optional(__S(43, __c1, 11)),
+          voiceReceivers: S.optional(__S(45, __c1, 13)),
+          logicAppReceivers: S.optional(__S(47, __c1, 15)),
+          azureFunctionReceivers: S.optional(__S(49, __c1, 17)),
+          armRoleReceivers: S.optional(__S(51, __c1, 19)),
+          eventHubReceivers: S.optional(__S(53, __c1, 21)),
+        }),
+      ).annotate({ identifier: "ActionGroup" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          location: S.String,
+          tags: S.optional(__S(64, __c2, 0)),
+          properties: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "ActionGroupsCreateOrUpdateResponse" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          actionGroupName: S.String.pipe(T.Label()),
+          alertType: S.String,
+          emailReceivers: S.optional(__S(33, __c1, 1)),
+          smsReceivers: S.optional(__S(35, __c1, 3)),
+          webhookReceivers: S.optional(__S(37, __c1, 5)),
+          itsmReceivers: S.optional(__S(39, __c1, 7)),
+          azureAppPushReceivers: S.optional(__S(41, __c1, 9)),
+          automationRunbookReceivers: S.optional(__S(43, __c1, 11)),
+          voiceReceivers: S.optional(__S(45, __c1, 13)),
+          logicAppReceivers: S.optional(__S(47, __c1, 15)),
+          azureFunctionReceivers: S.optional(__S(49, __c1, 17)),
+          armRoleReceivers: S.optional(__S(51, __c1, 19)),
+          eventHubReceivers: S.optional(__S(53, __c1, 21)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}/createNotifications",
+            code: 200,
+            apiVersion: "2023-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "CreateActionGroupNotificationsAtActionGroupResourceLevelRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          context: S.optional(__S(160, __c5, 0)),
+          state: S.String,
+          completedTime: S.optional(S.String),
+          createdTime: S.optional(S.String),
+          actionDetails: S.optional(__S(162, __c5, 2)),
+          location: S.optional(S.String.pipe(T.Header())),
+        }),
+      ).annotate({
+        identifier: "CreateActionGroupNotificationsAtActionGroupResourceLevelResponse",
+      });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          notificationSource: S.optional(S.String),
+          contextType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Context" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          MechanismType: S.optional(S.String),
+          Name: S.optional(S.String),
+          Status: S.optional(S.String),
+          SubState: S.optional(S.String),
+          SendTime: S.optional(S.String),
+          Detail: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionDetail" });
+    case 2:
+      return S.Array(__S(161, __c5, 1));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/{resourceUri+}/providers/Microsoft.Insights/diagnosticSettings/{name}",
+            code: 200,
+            apiVersion: "2021-05-01-preview",
+          }),
+        ),
+      ).annotate({ identifier: "GetDiagnosticSettingsRequest" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -813,7 +1933,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetScheduledQueryRuleRequest" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -823,47 +1943,34 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "UserIdentityProperties" });
     case 1:
-      return S.Record(S.String, __S(80, __c5, 0));
+      return S.Record(S.String, __S(256, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           principalId: S.optional(S.String),
           tenantId: S.optional(S.String),
           type: S.String,
-          userAssignedIdentities: S.optional(__S(81, __c5, 1)),
+          userAssignedIdentities: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "Identity" });
     case 3:
-      return S.Record(S.String, S.String);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          createdBy: S.optional(S.String),
-          createdByType: S.optional(S.String),
-          createdAt: S.optional(S.String),
-          lastModifiedBy: S.optional(S.String),
-          lastModifiedByType: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ScheduledQueryRuleResourceSystemData" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           operator: S.String,
-          values: __S(48, __c3, 0),
+          values: __S(960, __c30, 0),
         }),
       ).annotate({ identifier: "Dimension" });
-    case 6:
-      return S.Array(__S(85, __c5, 5));
-    case 7:
+    case 4:
+      return S.Array(__S(259, __c8, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           numberOfEvaluationPeriods: S.optional(S.Number),
           minFailingPeriodsToAlert: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ConditionFailingPeriods" });
-    case 8:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           criterionType: S.optional(S.String),
@@ -871,40 +1978,40 @@ function __c5(j: number): any {
           timeAggregation: S.optional(S.String),
           metricMeasureColumn: S.optional(S.String),
           resourceIdColumn: S.optional(S.String),
-          dimensions: S.optional(__S(86, __c5, 6)),
+          dimensions: S.optional(__S(260, __c8, 4)),
           operator: S.optional(S.String),
           threshold: S.optional(S.Number),
           alertSensitivity: S.optional(S.String),
           ignoreDataBefore: S.optional(S.String),
-          failingPeriods: S.optional(__S(87, __c5, 7)),
+          failingPeriods: S.optional(__S(261, __c8, 5)),
           metricName: S.optional(S.String),
           minRecurrenceCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Condition" });
-    case 9:
-      return S.Array(__S(88, __c5, 8));
-    case 10:
+    case 7:
+      return S.Array(__S(262, __c8, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          allOf: S.optional(__S(89, __c5, 9)),
+          allOf: S.optional(__S(263, __c8, 7)),
         }),
       ).annotate({ identifier: "ScheduledQueryRuleCriteria" });
-    case 11:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          actionGroups: S.optional(__S(48, __c3, 0)),
-          customProperties: S.optional(__S(83, __c5, 3)),
-          actionProperties: S.optional(__S(83, __c5, 3)),
+          actionGroups: S.optional(__S(960, __c30, 0)),
+          customProperties: S.optional(__S(64, __c2, 0)),
+          actionProperties: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "Actions" });
-    case 12:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           autoResolved: S.optional(S.Boolean),
           timeToResolve: S.optional(S.String),
         }),
       ).annotate({ identifier: "RuleResolveConfiguration" });
-    case 13:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           createdWithApiVersion: S.optional(S.String),
@@ -913,39 +2020,112 @@ function __c5(j: number): any {
           displayName: S.optional(S.String),
           severity: S.optional(S.Number),
           enabled: S.optional(S.Boolean),
-          scopes: S.optional(__S(48, __c3, 0)),
+          scopes: S.optional(__S(960, __c30, 0)),
           evaluationFrequency: S.optional(S.String),
           windowSize: S.optional(S.String),
           overrideQueryTimeRange: S.optional(S.String),
-          targetResourceTypes: S.optional(__S(48, __c3, 0)),
-          criteria: S.optional(__S(90, __c5, 10)),
+          targetResourceTypes: S.optional(__S(960, __c30, 0)),
+          criteria: S.optional(__S(264, __c8, 8)),
           muteActionsDuration: S.optional(S.String),
-          actions: S.optional(__S(91, __c5, 11)),
+          actions: S.optional(__S(265, __c8, 9)),
           isWorkspaceAlertsStorageConfigured: S.optional(S.Boolean),
           checkWorkspaceAlertsStorageConfigured: S.optional(S.Boolean),
           skipQueryValidation: S.optional(S.Boolean),
           autoMitigate: S.optional(S.Boolean),
-          resolveConfiguration: S.optional(__S(92, __c5, 12)),
+          resolveConfiguration: S.optional(__S(266, __c8, 10)),
         }),
       ).annotate({ identifier: "ScheduledQueryRuleProperties" });
-    case 14:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
-          identity: S.optional(__S(82, __c5, 2)),
-          tags: S.optional(__S(83, __c5, 3)),
+          identity: S.optional(__S(258, __c8, 2)),
+          tags: S.optional(__S(64, __c2, 0)),
           location: S.String,
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          systemData: S.optional(__S(84, __c5, 4)),
-          properties: __S(93, __c5, 13),
+          systemData: S.optional(__S(832, __c26, 0)),
+          properties: __S(267, __c8, 11),
         }),
       ).annotate({ identifier: "ScheduledQueryRuleResource" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups",
+            code: 200,
+            apiVersion: "2023-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "ListActionGroupByResourceGroupRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(97, __c3, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(320, __c10, 0),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionGroupList" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/providers/Microsoft.Insights/actionGroups",
+            code: 200,
+            apiVersion: "2023-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "ListActionGroupBySubscriptionIdRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/{resourceUri+}/providers/Microsoft.Insights/diagnosticSettings",
+            code: 200,
+            apiVersion: "2021-05-01-preview",
+          }),
+        ),
+      ).annotate({ identifier: "ListDiagnosticSettingsRequest" });
+    case 1:
+      return S.Array(__S(870, __c27, 6));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(385, __c12, 1),
+        }),
+      ).annotate({ identifier: "DiagnosticSettingsResourceCollection" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -975,23 +2155,23 @@ function __c6(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           isDataAction: S.optional(S.Boolean),
-          display: S.optional(__S(97, __c6, 1)),
+          display: S.optional(__S(417, __c13, 1)),
           origin: S.optional(S.String),
           actionType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
     case 3:
-      return S.Array(__S(98, __c6, 2));
+      return S.Array(__S(418, __c13, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          value: __S(99, __c6, 3),
+          value: __S(419, __c13, 3),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1011,20 +2191,20 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListScheduledQueryRuleByResourceGroupRequest" });
   }
 }
-function __c8(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(94, __c5, 14));
+      return S.Array(__S(268, __c8, 12));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(128, __c8, 0),
+          value: __S(480, __c15, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduledQueryRuleResourceCollection" });
   }
 }
-function __c9(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1043,7 +2223,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListScheduledQueryRuleBySubscriptionRequest" });
   }
 }
-function __c10(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1051,11 +2231,11 @@ function __c10(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           ruleName: S.String.pipe(T.Label()),
-          identity: S.optional(__S(177, __c11, 1)),
-          tags: S.optional(__S(83, __c5, 3)),
+          identity: S.optional(__S(577, __c18, 1)),
+          tags: S.optional(__S(64, __c2, 0)),
           location: S.String,
           kind: S.optional(S.String),
-          properties: __S(178, __c11, 2),
+          properties: __S(578, __c18, 2),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -1067,15 +2247,15 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ScheduledQueryRulesCreateOrUpdateRequest" });
   }
 }
-function __c11(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(16, __c1, 0));
+      return S.Record(S.String, __S(672, __c21, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          userAssignedIdentities: S.optional(__S(176, __c11, 0)),
+          userAssignedIdentities: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "IdentityInput" });
     case 2:
@@ -1085,23 +2265,75 @@ function __c11(j: number): any {
           displayName: S.optional(S.String),
           severity: S.optional(S.Number),
           enabled: S.optional(S.Boolean),
-          scopes: S.optional(__S(48, __c3, 0)),
+          scopes: S.optional(__S(960, __c30, 0)),
           evaluationFrequency: S.optional(S.String),
           windowSize: S.optional(S.String),
           overrideQueryTimeRange: S.optional(S.String),
-          targetResourceTypes: S.optional(__S(48, __c3, 0)),
-          criteria: S.optional(__S(90, __c5, 10)),
+          targetResourceTypes: S.optional(__S(960, __c30, 0)),
+          criteria: S.optional(__S(264, __c8, 8)),
           muteActionsDuration: S.optional(S.String),
-          actions: S.optional(__S(91, __c5, 11)),
+          actions: S.optional(__S(265, __c8, 9)),
           checkWorkspaceAlertsStorageConfigured: S.optional(S.Boolean),
           skipQueryValidation: S.optional(S.Boolean),
           autoMitigate: S.optional(S.Boolean),
-          resolveConfiguration: S.optional(__S(92, __c5, 12)),
+          resolveConfiguration: S.optional(__S(266, __c8, 10)),
         }),
       ).annotate({ identifier: "ScheduledQueryRulePropertiesInput" });
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ActionGroupPatch" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          actionGroupName: S.String.pipe(T.Label()),
+          tags: S.optional(__S(64, __c2, 0)),
+          properties: S.optional(__S(608, __c19, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}",
+            code: 200,
+            apiVersion: "2023-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateActionGroupRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          actionGroupName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}",
+            code: 200,
+            apiVersion: "2023-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteActionGroupRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteActionGroupResponse" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1109,9 +2341,9 @@ function __c12(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           ruleName: S.String.pipe(T.Label()),
-          identity: S.optional(__S(177, __c11, 1)),
-          tags: S.optional(__S(83, __c5, 3)),
-          properties: S.optional(__S(178, __c11, 2)),
+          identity: S.optional(__S(577, __c18, 1)),
+          tags: S.optional(__S(64, __c2, 0)),
+          properties: S.optional(__S(578, __c18, 2)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1121,6 +2353,294 @@ function __c12(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateScheduledQueryRuleRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/{resourceUri+}/providers/Microsoft.Insights/diagnosticSettings/{name}",
+            code: 200,
+            apiVersion: "2021-05-01-preview",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteDiagnosticSettingsRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          ruleName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/scheduledQueryRules/{ruleName}",
+            code: 200,
+            apiVersion: "2026-03-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteScheduledQueryRuleRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          properties: S.optional(__S(869, __c27, 5)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/{resourceUri+}/providers/Microsoft.Insights/diagnosticSettings/{name}",
+            code: 200,
+            apiVersion: "2021-05-01-preview",
+          }),
+        ),
+      ).annotate({ identifier: "DiagnosticSettingsCreateOrUpdateRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdBy: S.optional(S.String),
+          createdByType: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          lastModifiedBy: S.optional(S.String),
+          lastModifiedByType: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiagnosticSettingsCreateOrUpdateResponseSystemData" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          days: S.Number,
+        }),
+      ).annotate({ identifier: "RetentionPolicy" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          timeGrain: S.optional(S.String),
+          category: S.optional(S.String),
+          enabled: S.Boolean,
+          retentionPolicy: S.optional(__S(864, __c27, 0)),
+        }),
+      ).annotate({ identifier: "MetricSettings" });
+    case 2:
+      return S.Array(__S(865, __c27, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.String),
+          categoryGroup: S.optional(S.String),
+          enabled: S.Boolean,
+          retentionPolicy: S.optional(__S(864, __c27, 0)),
+        }),
+      ).annotate({ identifier: "LogSettings" });
+    case 4:
+      return S.Array(__S(867, __c27, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          storageAccountId: S.optional(S.String),
+          serviceBusRuleId: S.optional(S.String),
+          eventHubAuthorizationRuleId: S.optional(S.String),
+          eventHubName: S.optional(S.String),
+          metrics: S.optional(__S(866, __c27, 2)),
+          logs: S.optional(__S(868, __c27, 4)),
+          workspaceId: S.optional(S.String),
+          marketplacePartnerId: S.optional(S.String),
+          logAnalyticsDestinationType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiagnosticSettings" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          properties: S.optional(__S(869, __c27, 5)),
+          systemData: S.optional(__S(832, __c26, 0)),
+        }),
+      ).annotate({ identifier: "DiagnosticSettingsCreateOrUpdateResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          actionGroupName: S.String.pipe(T.Label()),
+          receiverName: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}/subscribe",
+            code: 200,
+            apiVersion: "2023-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "EnableActionGroupReceiverRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          location: S.String.pipe(T.Label()),
+          dcrKind: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          withStreamMetadata: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/subscriptions/{subscriptionId}/providers/Microsoft.Insights/locations/{location}/fetchDataCollectionRuleConfigurationMetadata",
+            code: 200,
+            apiVersion: "2025-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "FetchDataCollectionRuleConfigurationMetadataRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          groups: S.optional(__S(960, __c30, 0)),
+        }),
+      ).annotate({ identifier: "LogsSpecification" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          unit: S.optional(S.String),
+          aggregationType: S.optional(S.String),
+          groups: S.optional(__S(960, __c30, 0)),
+        }),
+      ).annotate({ identifier: "MetricsSpecification" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          logsSpecification: S.optional(__S(929, __c29, 1)),
+          metricsSpecification: S.optional(__S(930, __c29, 2)),
+        }),
+      ).annotate({ identifier: "StreamDetailMetadata" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          streamId: S.optional(S.String),
+          metadata: S.optional(__S(931, __c29, 3)),
+        }),
+      ).annotate({ identifier: "StreamMetadata" });
+    case 5:
+      return S.Array(__S(932, __c29, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          supportedDestinations: S.optional(__S(960, __c30, 0)),
+          supportedResourceTypes: S.optional(__S(960, __c30, 0)),
+          supportedStreams: S.optional(__S(933, __c29, 5)),
+        }),
+      ).annotate({ identifier: "TelemetryTypeMetadata" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          platformLogs: S.optional(__S(934, __c29, 6)),
+          platformMetrics: S.optional(__S(934, __c29, 6)),
+        }),
+      ).annotate({ identifier: "PlatformTelemetryMetadata" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          platformTelemetry: S.optional(__S(935, __c29, 7)),
+        }),
+      ).annotate({ identifier: "ConfigurationMetadata" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          configurationMetadata: S.optional(__S(936, __c29, 8)),
+        }),
+      ).annotate({ identifier: "DataCollectionRuleConfigurationMetadataResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          actionGroupName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}",
+            code: 200,
+            apiVersion: "2023-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetActionGroupRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          actionGroupName: S.String.pipe(T.Label()),
+          notificationId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}/notificationStatus/{notificationId}",
+            code: 200,
+            apiVersion: "2023-01-01",
+          }),
+        ),
+      ).annotate({
+        identifier: "GetActionGroupTestNotificationsAtActionGroupResourceLevelRequest",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          context: S.optional(__S(160, __c5, 0)),
+          state: S.String,
+          completedTime: S.optional(S.String),
+          createdTime: S.optional(S.String),
+          actionDetails: S.optional(__S(162, __c5, 2)),
+        }),
+      ).annotate({ identifier: "TestNotificationDetailsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

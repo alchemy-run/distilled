@@ -86,10 +86,10 @@ export class NotFound
 
 /** Represents an organization that can access a custom app. */
 export interface Organization {
-  /** Optional. A human-readable name of the organization, to help recognize the organization. */
-  organizationName?: string | undefined;
   /** Required. ID of the organization. */
   organizationId?: string | undefined;
+  /** Optional. A human-readable name of the organization, to help recognize the organization. */
+  organizationName?: string | undefined;
 }
 export type OrganizationList = Array<Organization>;
 /** This resource represents a custom app. */
@@ -140,8 +140,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organizationName: S.optional(S.String),
           organizationId: S.optional(S.String),
+          organizationName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Organization" });
     case 1:

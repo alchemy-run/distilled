@@ -1,0 +1,196 @@
+{
+  "description": "Align Organization and User shapes with live https://dev.to responses (observed 2026-12-05): GET /api/organizations returns OrganizationSummary items ({ id, name, profile_image: { url }, slug, summary, tag_line, url }) rather than full Organization objects; GET /api/organizations/{username} and GET /api/organizations/{id} return typed Organization objects (with id, profile_image, and nullable summary/twitter_username/github_username/url/location/tech_stack); User.twitter_username and User.github_username are nullable on GET /api/organizations/{id}/users; GET /api/users/{id} returns typed UserDetail (with email and badge_ids) and accepts the optional url query parameter for /api/users/by_username?url=<username>.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#OrganizationSummaryProfileImage",
+      "value": {
+        "type": "structure",
+        "members": {
+          "url": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#OrganizationSummary",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": { "target": "smithy.api#Integer" },
+          "name": { "target": "smithy.api#String" },
+          "slug": { "target": "smithy.api#String" },
+          "summary": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "tag_line": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "profile_image": {
+            "target": "to.dev.api#OrganizationSummaryProfileImage",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Summary representation of an organization returned by GET /api/organizations"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#GetOrganizationsResponseBodyList/member/target",
+      "value": "to.dev.api#OrganizationSummary"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Organization/members/id",
+      "value": { "target": "smithy.api#Integer" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Organization/members/profile_image",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Organization/members/summary/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Organization/members/twitter_username/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Organization/members/github_username/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Organization/members/url/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Organization/members/location/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Organization/members/tech_stack/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#GetOrganization/output/target",
+      "value": "to.dev.api#Organization"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/to.dev.api#GetOrganizationResponse"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#GetOrganizationById/output/target",
+      "value": "to.dev.api#Organization"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/to.dev.api#GetOrganizationByIdResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#User/members/twitter_username/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#User/members/github_username/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#UserBadgeIdList",
+      "value": {
+        "type": "list",
+        "member": { "target": "smithy.api#Integer" }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#UserDetail",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type_of": { "target": "smithy.api#String" },
+          "id": { "target": "smithy.api#Integer" },
+          "username": { "target": "smithy.api#String" },
+          "name": { "target": "smithy.api#String" },
+          "summary": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "twitter_username": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "github_username": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "email": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "website_url": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "location": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "joined_at": { "target": "smithy.api#String" },
+          "profile_image": { "target": "smithy.api#String" },
+          "badge_ids": { "target": "to.dev.api#UserBadgeIdList" }
+        },
+        "traits": {
+          "smithy.api#documentation": "Representation of a user returned by GET /api/users/{id} or /api/users/by_username"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#GetUserRequest/members/url",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "url",
+          "smithy.api#documentation": "Username to look up when id is set to 'by_username'."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#GetUser/output/target",
+      "value": "to.dev.api#UserDetail"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/to.dev.api#GetUserResponse"
+    }
+  ]
+}

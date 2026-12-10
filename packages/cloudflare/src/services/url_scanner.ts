@@ -835,8 +835,38 @@ export interface ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccess
     | null
     | undefined;
 }
+export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItemFinding =
+  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
+export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItemRequest =
+  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemRequest;
+export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItemResponse =
+  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemResponse;
+export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceItem =
+  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem;
+export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceList =
+  Array<ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItem>;
+export type ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsMessageRef =
+  ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef;
+export interface ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents {
+  status: string;
+  details?: unknown | null | undefined;
+  durationMs?: number | null | undefined;
+  evidence?:
+    | ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgentsEvidenceList
+    | null
+    | undefined;
+  message?: string | null | undefined;
+  messageRef?:
+    | ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsMessageRef
+    | null
+    | undefined;
+}
 export interface ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibility {
   markdownNegotiation: ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilityMarkdownNegotiation;
+  searchForAgents?:
+    | ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibilitySearchForAgents
+    | null
+    | undefined;
 }
 export type ScansGetResponseMetaProcessorsAgentReadinessChecksDiscoverabilityDnsAidEvidenceItemFinding =
   ScansGetResponseMetaProcessorsAgentReadinessChecksBotAccessControlContentSignalsEvidenceItemFinding;
@@ -2449,6 +2479,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           markdownNegotiation: __S(256, __c8, 0),
+          searchForAgents: S.optional(S.NullOr(__S(256, __c8, 0))),
         }),
       ).annotate({
         identifier: "ScansGetResponseMetaProcessorsAgentReadinessChecksContentAccessibility",

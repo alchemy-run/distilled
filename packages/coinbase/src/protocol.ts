@@ -1,4 +1,5 @@
 import * as crypto from "node:crypto";
+import { toBase64Url } from "@distilled.cloud/core/base64";
 import { InternalServerError } from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
@@ -104,12 +105,6 @@ const coinbaseStatusMap: Readonly<Record<number, unknown>> = COINBASE_HTTP_STATU
 // ============================================================================
 
 /**
- * Base64url-encode a buffer.
- */
-const base64url = (buf: Buffer | Uint8Array): string =>
-  Buffer.from(buf).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-
-/**
  * Generate a random hex nonce.
  */
 const randomNonce = (): string => crypto.randomBytes(16).toString("hex");
@@ -143,14 +138,16 @@ const generateJwt = (
     uri: `${method} ${uri}`,
   };
 
-  const headerB64 = base64url(Buffer.from(JSON.stringify(header)));
-  const payloadB64 = base64url(Buffer.from(JSON.stringify(payload)));
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `header` is four strings: the algorithm, the key id of the credentials, "JWT" and a hex nonce
+  const headerB64 = toBase64Url(JSON.stringify(header));
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `payload` holds only strings and numbers: the key id, constants, the clock and the request's method and URL
+  const payloadB64 = toBase64Url(JSON.stringify(payload));
   const signingInput = `${headerB64}.${payloadB64}`;
 
   // The credentials were checked when their layer was built, with a trial
   // signature, so a failure here is not the configuration's.
   return Effect.try({
-    try: () => `${signingInput}.${base64url(sign(signingKey, signingInput))}`,
+    try: () => `${signingInput}.${toBase64Url(sign(signingKey, signingInput))}`,
     catch: (cause) =>
       new SdkError({
         message: `Could not sign the ${signingKey.jwsAlg} JWT: ${cause instanceof Error ? cause.message : String(cause)}`,
@@ -203,6 +200,7 @@ const matchError = (
   // Without the envelope, the start of the raw body is the best message.
   const message =
     parsed?.errorMessage ??
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `errorBody` is the response's JSON (or the body text, or `undefined`), which is not checked. `JSON.stringify` throws `RangeError` on a value nested thousands of levels deep, and the defect boundary then fails the call with `SdkError`
     (typeof errorBody === "string" ? errorBody : (JSON.stringify(errorBody) ?? "")).slice(0, 200);
   const errorProps = {
     errorType: parsed?.errorType,

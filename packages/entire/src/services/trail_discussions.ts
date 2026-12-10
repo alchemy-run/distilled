@@ -58,6 +58,7 @@ export interface ContributorIdentity {
   avatar_url: string | null;
   display_name: string | null;
   handles: ContributorIdentityHandlesList | null;
+  /** What sort of principal this is: account, forgeUser, gitAuthor, agent, automation, service_account, or unknown. Clients must tolerate values not listed here. */
   kind: string;
   /** The agent run that acted (GET .../runs/{id}). */
   run_id?: string | undefined;
@@ -97,6 +98,7 @@ export interface ReviewCommentJSONActorIdentity {
   avatar_url: string | null;
   display_name: string | null;
   handles: ReviewCommentJSONActorIdentityHandlesList | null;
+  /** What sort of principal this is: account, forgeUser, gitAuthor, agent, automation, service_account, or unknown. Clients must tolerate values not listed here. */
   kind: string;
   /** The agent run that acted (GET .../runs/{id}). */
   run_id?: string | undefined;
@@ -150,6 +152,7 @@ export interface ReviewCommentJSONStatusActorIdentity {
   avatar_url: string | null;
   display_name: string | null;
   handles: ReviewCommentJSONStatusActorIdentityHandlesList | null;
+  /** What sort of principal this is: account, forgeUser, gitAuthor, agent, automation, service_account, or unknown. Clients must tolerate values not listed here. */
   kind: string;
   /** The agent run that acted (GET .../runs/{id}). */
   run_id?: string | undefined;
@@ -159,6 +162,7 @@ export interface ReviewCommentJSON {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   actor_display_name: string | null;
+  /** The actor's account id. A service account's id carries its svc_ prefix on newer records and can be a bare ULID on older ones. */
   actor_id: string | null;
   actor_identity: ReviewCommentJSONActorIdentity;
   agent_verdict?: ReviewCommentJSONAgentVerdict | undefined;
@@ -181,8 +185,10 @@ export interface ReviewCommentJSON {
   stale_outcome: string;
   status: string;
   status_actor_display_name: string | null;
+  /** The actor's account id. A service account's id carries its svc_ prefix on newer records and can be a bare ULID on older ones. */
   status_actor_id: string | null;
   status_actor_identity: ReviewCommentJSONStatusActorIdentity;
+  /** What sort of actor last changed the status: human, agent, service_account, system, or unknown. Clients must tolerate values not listed here. */
   status_actor_kind: string | null;
   status_changed_at: string | null;
   status_reason: string | null;

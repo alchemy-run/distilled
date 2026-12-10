@@ -1,3 +1,4 @@
+import { fromBase64Url } from "@distilled.cloud/core/base64";
 /**
  * Modal auth tokens -- hand-written.
  *
@@ -7,7 +8,7 @@
  * lifetime has passed; {@link withAuthToken} does the same for any
  * `Credentials`.
  */
-import { fromBase64Url } from "@distilled.cloud/core/base64";
+import { reveal } from "@distilled.cloud/core/redacted";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -81,9 +82,7 @@ export const withAuthToken: Layer.Layer<Credentials, never, Credentials | HttpCl
             Effect.provideService(HttpClient.HttpClient, http),
           );
           // The token arrives as Redacted; the expiry is read from its JWT.
-          const token = Redacted.isRedacted(response.token)
-            ? Redacted.value(response.token)
-            : response.token;
+          const token = reveal(response.token);
           if (!token) return yield* Effect.fail(new Error("Modal returned an empty auth token"));
           const now = Date.now();
           const expiresAt = (expiryOf(token) ?? now / 1000 + FALLBACK_LIFETIME_SECONDS) * 1000;

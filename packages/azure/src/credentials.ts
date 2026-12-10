@@ -1,3 +1,6 @@
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 /**
  * Azure credential providers -- hand-written.
  *
@@ -30,9 +33,7 @@
  * calling fiber's `HttpClient` when one is in scope (an operation always has
  * one), else the platform `fetch` client.
  */
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -285,7 +286,7 @@ const tokenEndpoint = (authorityHost: string, tenantId: string): string | Config
   const tenant = encodeLabel("tenantId", tenantId);
   return tenant instanceof InvalidInput
     ? new ConfigError({
-        message: `The configured tenantId ${JSON.stringify(tenantId)} cannot be a URL path segment`,
+        message: `The configured tenantId ${JSON.stringify(String(tenantId))} cannot be a URL path segment`,
       })
     : `${authorityHost.replace(/\/+$/, "")}/${tenant}/oauth2/v2.0/token`;
 };
@@ -564,9 +565,22 @@ const requestWorkloadIdentityToken = (
   identity: WorkloadIdentity,
   scope: string,
 ): Effect.Effect<AccessToken, AzureCredentialsError> =>
+  Effect.flatMap(readFederatedToken(identity.tokenFile, scope), (assertion) =>
+    requestClientAssertionToken(identity, assertion, scope),
+  );
+
+/**
+ * Request one token with the OAuth2 client-credentials grant, authenticating
+ * with `assertion`: a JWT from an issuer the application or user-assigned
+ * identity has a federated identity credential for.
+ */
+const requestClientAssertionToken = (
+  identity: { readonly tokenUrl: string; readonly clientId: string },
+  assertion: string,
+  scope: string,
+): Effect.Effect<AccessToken, AzureCredentialsError> =>
   Effect.gen(function* () {
     const issuedAt = yield* Clock.currentTimeMillis;
-    const assertion = yield* readFederatedToken(identity.tokenFile, scope);
     const request = HttpClientRequest.post(identity.tokenUrl, { acceptJson: true }).pipe(
       HttpClientRequest.bodyUrlParams({
         grant_type: "client_credentials",
@@ -589,13 +603,92 @@ const requestWorkloadIdentityToken = (
     if (token !== undefined) return token;
     return yield* Effect.fail(
       new TokenRequestFailed({
-        message: `Microsoft Entra ID did not issue a workload identity token for client ${identity.clientId}: ${reasonOf(response)}`,
+        message: `Microsoft Entra ID did not issue a token for client ${identity.clientId} from its client assertion: ${reasonOf(response)}`,
         code: stringField(response.body, "error"),
         status: response.status,
         scope,
       }),
     );
   });
+
+// ---------------------------------------------------------------------------
+// Client assertion (workload identity federation)
+// ---------------------------------------------------------------------------
+
+export interface ClientAssertionOptions {
+  /** Entra ID tenant (directory) ID of the application or user-assigned identity. */
+  readonly tenantId: string;
+  /** Application (client) ID of the application or user-assigned identity. */
+  readonly clientId: string;
+  /**
+   * A fresh JWT from an issuer the identity has a federated identity
+   * credential for (a Google ID token, an AWS `GetWebIdentityToken` JWT, a
+   * CI token). It runs for every token request, so it can return a new token
+   * each time; the token cache bounds how often. Its failure fails the
+   * request with `TokenRequestFailed`.
+   */
+  readonly assertion: Effect.Effect<
+    string | Redacted.Redacted<string>,
+    { readonly message: string }
+  >;
+  /**
+   * Subscription for ARM operations that take `{subscriptionId}`.
+   * @default none
+   */
+  readonly subscriptionId?: string;
+  /** @default "https://login.microsoftonline.com" */
+  readonly authorityHost?: string;
+  /** @default "https://management.azure.com" */
+  readonly apiBaseUrl?: string;
+}
+
+/**
+ * Credentials of an Entra application or user-assigned identity that trusts
+ * another platform's identity tokens through a federated identity
+ * credential: each Azure token comes from exchanging `assertion` at
+ * Microsoft Entra ID (the OAuth2 client-credentials grant with a JWT client
+ * assertion). No secret is stored. A tenant that can't be a URL path
+ * segment fails the layer with `ConfigError`.
+ *
+ * @example
+ * ```ts
+ * Effect.provide(
+ *   Azure.fromClientAssertion({ tenantId, clientId, assertion: googleIdToken }),
+ * );
+ * ```
+ */
+export const fromClientAssertion = (
+  options: ClientAssertionOptions,
+): Layer.Layer<Credentials, ConfigError> => layer(clientAssertionConfig(options));
+
+const clientAssertionConfig = (
+  options: ClientAssertionOptions,
+): Effect.Effect<Config, ConfigError> => {
+  // Built once per layer value, so every build of it shares one token cache.
+  const tokenUrl = tokenEndpoint(options.authorityHost ?? DEFAULT_AUTHORITY_HOST, options.tenantId);
+  if (tokenUrl instanceof ConfigError) return Effect.fail(tokenUrl);
+  const identity = { tokenUrl, clientId: options.clientId };
+  return makeConfig(
+    (scope) =>
+      options.assertion.pipe(
+        Effect.mapError(
+          (e) =>
+            new TokenRequestFailed({
+              message: `Cannot get the client assertion for client ${options.clientId}: ${e.message}`,
+              scope,
+            }),
+        ),
+        Effect.flatMap((assertion) =>
+          requestClientAssertionToken(identity, reveal(assertion), scope),
+        ),
+      ),
+    {
+      subscriptionId: Effect.succeed(options.subscriptionId ?? ""),
+      tenantId: options.tenantId,
+      apiBaseUrl: options.apiBaseUrl,
+    },
+  );
+};
 
 /**
  * Credentials of an AKS pod with Microsoft Entra Workload ID: the pod's

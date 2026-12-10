@@ -424,7 +424,7 @@ export interface ExternalAccountWithVerification {
   label?: string | null | undefined;
   /** Unix timestamp of creation */
   created_at: number;
-  /** Unix timestamp of creation */
+  /** Unix timestamp of last update. */
   updated_at: number;
   verification: ExternalAccountWithVerificationVerification | null;
   [key: string]: unknown;
@@ -641,6 +641,8 @@ export interface User {
   legal_accepted_at: number | null;
   /** When set to `true`, the user will bypass Device Trust checks during sign-in. */
   bypass_client_trust?: boolean | undefined;
+  /** When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. It is the account you give App Store and Google Play reviewers. */
+  app_review_account?: boolean | undefined;
   /** All loaded directory links. Omitted when links were not loaded; an empty array means the user has no directory links. */
   directories?: UserDirectoriesList | undefined;
   /** The most recently updated directory link. Use directories for all links. */
@@ -1005,6 +1007,8 @@ export interface CreateInstanceUserRequest {
   created_at?: string | null | undefined;
   /** When set to `true`, the user bypasses Device Trust checks during sign-in. */
   bypass_client_trust?: boolean | null | undefined;
+  /** When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. Use it for the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a password, and an instance that does not require multi-factor authentication. */
+  app_review_account?: boolean | null | undefined;
   /** When set to `true`, the user is created already banned and cannot sign in. Requires the same plan support as the ban user endpoint. */
   banned?: boolean | null | undefined;
   /** When set to `true`, the user is created already locked. Requires the user lockout feature to be enabled on the instance. */
@@ -1494,6 +1498,8 @@ export interface PlatformOAuthApplicationSettings {
   aud_claim_refresh_backfill_enabled: boolean;
   /** Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method. */
   pkce_required: boolean;
+  /** Seconds after a refresh during which the refresh token it replaced is accepted once more, so a client that never received the response can retry. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 means refresh tokens are strictly single use. */
+  refresh_token_rotation_grace_period: number;
   /** Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider. */
   revoke_oauth_grants_on_session_end: boolean;
   /** Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected. */
@@ -2328,6 +2334,8 @@ export interface UpdateInstanceUserRequest {
   locale?: string | undefined;
   /** Whether to bypass client trust checks for this user. */
   bypass_client_trust?: boolean | undefined;
+  /** Whether the user is the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a user who already has a password, and an instance that does not require multi-factor authentication. */
+  app_review_account?: boolean | undefined;
 }
 export interface UpdateJWTTemplateRequest {
   /** Application ID. */
@@ -2387,6 +2395,8 @@ export interface UpdateOAuthApplicationSettingsRequest {
   aud_claim_refresh_backfill_enabled?: boolean | null | undefined;
   /** Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method. */
   pkce_required?: boolean | null | undefined;
+  /** Seconds after a refresh during which the refresh token it replaced is accepted once more, so a client that never received the response can retry. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 makes refresh tokens strictly single use. */
+  refresh_token_rotation_grace_period?: number | undefined;
   /** Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider. */
   revoke_oauth_grants_on_session_end?: boolean | null | undefined;
   /** Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected. */
@@ -3915,7 +3925,7 @@ export type UpdateInstanceUserError =
   | UnprocessableEntity
   | ResourceNotFound
   | ClerkOpError;
-/** Update an instance user Updates identity and client trust settings using Backend API validation and user.updated events. Only first_name, last_name, username, external_id, locale, timezone and bypass_client_trust are accepted. Null clears nullable name, username, external ID and timezone fields. Omitted fields are unchanged. Passwords, password digests, TOTP secrets, backup codes, metadata and all other fields are rejected. The envOrInsID selector accepts an environment type or instance ID. Pending-deletion applications and deleted instances cannot be updated. Requires the `users:manage` scope. */
+/** Update an instance user Updates identity and client trust settings using Backend API validation and user.updated events. Only first_name, last_name, username, external_id, locale, timezone, bypass_client_trust and app_review_account are accepted. Null clears nullable name, username, external ID and timezone fields. Omitted fields are unchanged. Passwords, password digests, TOTP secrets, backup codes, metadata and all other fields are rejected. The envOrInsID selector accepts an environment type or instance ID. Pending-deletion applications and deleted instances cannot be updated. Requires the `users:manage` scope. */
 export const updateInstanceUser: API.OperationMethod<
   UpdateInstanceUserRequest,
   User,
@@ -4395,6 +4405,7 @@ function __c12(j: number): any {
           create_organizations_limit: S.optional(S.NullOr(S.Number)),
           created_at: S.optional(S.NullOr(S.String)),
           bypass_client_trust: S.optional(S.NullOr(S.Boolean)),
+          app_review_account: S.optional(S.NullOr(S.Boolean)),
           banned: S.optional(S.NullOr(S.Boolean)),
           locked: S.optional(S.NullOr(S.Boolean)),
         }).pipe(
@@ -5142,6 +5153,7 @@ function __c49(j: number): any {
           aud_claim_enabled: S.Boolean,
           aud_claim_refresh_backfill_enabled: S.Boolean,
           pkce_required: S.Boolean,
+          refresh_token_rotation_grace_period: S.Number,
           revoke_oauth_grants_on_session_end: S.Boolean,
           revoke_oauth_grants_on_password_change: S.Boolean,
           client_id_metadata_documents_advertised: S.Boolean,
@@ -6281,6 +6293,7 @@ function __c84(j: number): any {
           last_active_at: S.NullOr(S.Number),
           legal_accepted_at: S.NullOr(S.Number),
           bypass_client_trust: S.optional(S.Boolean),
+          app_review_account: S.optional(S.Boolean),
           directories: S.optional(__S(2709, __c84, 21)),
           directory: S.optional(__S(2708, __c84, 20)),
           scim: S.optional(S.NullOr(__S(2708, __c84, 20))),
@@ -6334,6 +6347,7 @@ function __c87(j: number): any {
           timezone: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.String),
           bypass_client_trust: S.optional(S.Boolean),
+          app_review_account: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -6402,6 +6416,7 @@ function __c90(j: number): any {
           aud_claim_enabled: S.optional(S.NullOr(S.Boolean)),
           aud_claim_refresh_backfill_enabled: S.optional(S.NullOr(S.Boolean)),
           pkce_required: S.optional(S.NullOr(S.Boolean)),
+          refresh_token_rotation_grace_period: S.optional(S.Number),
           revoke_oauth_grants_on_session_end: S.optional(S.NullOr(S.Boolean)),
           revoke_oauth_grants_on_password_change: S.optional(S.NullOr(S.Boolean)),
           client_id_metadata_documents_advertised: S.optional(S.NullOr(S.Boolean)),

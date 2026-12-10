@@ -845,6 +845,33 @@ export interface JoinConfigureAutoResponse {
   users: JoinConfigureAutoResponseUsersList;
   resources: JoinConfigureAutoResponseResourcesList;
 }
+export type LinkScimGroupRequestRole =
+  | "admin"
+  | "write"
+  | "contributor"
+  | "read"
+  | "no_access"
+  | "inherit";
+export interface LinkScimGroupRequest {
+  name: string;
+  groupId: string;
+  resourceGroupId: string;
+  role: LinkScimGroupRequestRole | (string & {});
+}
+export type LinkScimGroupResponseBodyItemRole =
+  | "admin"
+  | "write"
+  | "contributor"
+  | "read"
+  | "no_access"
+  | "inherit";
+export interface LinkScimGroupResponseBodyItem {
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  role: LinkScimGroupResponseBodyItemRole;
+}
+export type LinkScimGroupResponseBodyList = Array<LinkScimGroupResponseBodyItem>;
+export type LinkScimGroupResponse = LinkScimGroupResponseBodyList;
 export interface ListPendingInvitationsRequest {
   name: string;
   resourceGroupId: string;
@@ -1146,6 +1173,25 @@ export interface RevokeInvitationRequest {
   id: string;
 }
 export interface RevokeInvitationResponse {}
+export interface UnlinkScimGroupRequest {
+  name: string;
+  groupId: string;
+  resourceGroupId: string;
+}
+export type UnlinkScimGroupResponseBodyItemRole =
+  | "admin"
+  | "write"
+  | "contributor"
+  | "read"
+  | "no_access"
+  | "inherit";
+export interface UnlinkScimGroupResponseBodyItem {
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  role: UnlinkScimGroupResponseBodyItemRole;
+}
+export type UnlinkScimGroupResponseBodyList = Array<UnlinkScimGroupResponseBodyItem>;
+export type UnlinkScimGroupResponse = UnlinkScimGroupResponseBodyList;
 export interface UpdateResourceGroupRequestSpendLimits {
   total?: number | null | undefined;
   inferenceProviders?: number | null | undefined;
@@ -1314,8 +1360,8 @@ export const createResourceGroup: API.OperationMethod<
   CreateResourceGroupError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c8, 4) as any as S.Schema<CreateResourceGroupRequest>,
-  output: __S(70, __c8, 6) as any as S.Schema<CreateResourceGroupResponse>,
+  input: __S(84, __c10, 4) as any as S.Schema<CreateResourceGroupRequest>,
+  output: __S(86, __c10, 6) as any as S.Schema<CreateResourceGroupResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1332,8 +1378,8 @@ export const deleteResourceGroup: API.OperationMethod<
   DeleteResourceGroupError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DeleteResourceGroupRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<DeleteResourceGroupResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<DeleteResourceGroupRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<DeleteResourceGroupResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1350,8 +1396,8 @@ export const getResourceGroup: API.OperationMethod<
   GetResourceGroupError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetResourceGroupRequest>,
-  output: __S(82, __c10, 2) as any as S.Schema<GetResourceGroupResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetResourceGroupRequest>,
+  output: __S(98, __c12, 2) as any as S.Schema<GetResourceGroupResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1368,8 +1414,8 @@ export const getResourceGroups: API.OperationMethod<
   GetResourceGroupsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetResourceGroupsRequest>,
-  output: __S(92, __c11, 4) as any as S.Schema<GetResourceGroupsResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetResourceGroupsRequest>,
+  output: __S(108, __c13, 4) as any as S.Schema<GetResourceGroupsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1386,8 +1432,8 @@ export const getResourceGroupSettings: API.OperationMethod<
   GetResourceGroupSettingsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetResourceGroupSettingsRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<GetResourceGroupSettingsResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetResourceGroupSettingsRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<GetResourceGroupSettingsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1404,8 +1450,8 @@ export const inviteExternalUser: API.OperationMethod<
   InviteExternalUserError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<InviteExternalUserRequest>,
-  output: __S(125, __c15, 5) as any as S.Schema<InviteExternalUserResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<InviteExternalUserRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<InviteExternalUserResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1422,14 +1468,32 @@ export const joinConfigureAuto: API.OperationMethod<
   JoinConfigureAutoError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<JoinConfigureAutoRequest>,
-  output: __S(130, __c16, 2) as any as S.Schema<JoinConfigureAutoResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<JoinConfigureAutoRequest>,
+  output: __S(154, __c19, 2) as any as S.Schema<JoinConfigureAutoResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "JoinConfigureAuto",
+}));
+
+export type LinkScimGroupError = HuggingFaceOpError;
+/** Link SCIM group Link a SCIM group to a resource group with the given role, or change the role of an existing link. Members of the SCIM group are added to the resource group, which then stays in sync with the SCIM group's members. A resource group must have no members and auto-join disabled when it's first linked. The SCIM group id is the `id` returned by the SCIM `/Groups` endpoints. */
+export const linkScimGroup: API.OperationMethod<
+  LinkScimGroupRequest,
+  LinkScimGroupResponse,
+  LinkScimGroupError,
+  HuggingFaceOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c20, 0) as any as S.Schema<LinkScimGroupRequest>,
+  output: __S(169, __c21, 1) as any as S.Schema<LinkScimGroupResponse>,
+  errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
+  protocol: HuggingFaceProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "LinkScimGroup",
 }));
 
 export type ListPendingInvitationsError = HuggingFaceOpError;
@@ -1440,8 +1504,8 @@ export const listPendingInvitations: API.OperationMethod<
   ListPendingInvitationsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ListPendingInvitationsRequest>,
-  output: __S(138, __c17, 2) as any as S.Schema<ListPendingInvitationsResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<ListPendingInvitationsRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<ListPendingInvitationsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1458,8 +1522,8 @@ export const removeUser: API.OperationMethod<
   RemoveUserError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<RemoveUserRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<RemoveUserResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<RemoveUserRequest>,
+  output: __S(34, __c4, 2) as any as S.Schema<RemoveUserResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1476,8 +1540,8 @@ export const resendInvitation: API.OperationMethod<
   ResendInvitationError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ResendInvitationRequest>,
-  output: __S(125, __c15, 5) as any as S.Schema<ResendInvitationResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<ResendInvitationRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<ResendInvitationResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1494,14 +1558,32 @@ export const revokeInvitation: API.OperationMethod<
   RevokeInvitationError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<RevokeInvitationRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<RevokeInvitationResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<RevokeInvitationRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<RevokeInvitationResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeInvitation",
+}));
+
+export type UnlinkScimGroupError = HuggingFaceOpError;
+/** Unlink SCIM group Unlink a SCIM group from a resource group. Members of the SCIM group are removed from the resource group, unless another linked SCIM group still maps them to it. */
+export const unlinkScimGroup: API.OperationMethod<
+  UnlinkScimGroupRequest,
+  UnlinkScimGroupResponse,
+  UnlinkScimGroupError,
+  HuggingFaceOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<UnlinkScimGroupRequest>,
+  output: __S(169, __c21, 1) as any as S.Schema<UnlinkScimGroupResponse>,
+  errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
+  protocol: HuggingFaceProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnlinkScimGroup",
 }));
 
 export type UpdateResourceGroupError = HuggingFaceOpError;
@@ -1512,8 +1594,8 @@ export const updateResourceGroup: API.OperationMethod<
   UpdateResourceGroupError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(49, __c6, 1) as any as S.Schema<UpdateResourceGroupRequest>,
-  output: __S(51, __c6, 3) as any as S.Schema<UpdateResourceGroupResponse>,
+  input: __S(65, __c8, 1) as any as S.Schema<UpdateResourceGroupRequest>,
+  output: __S(67, __c8, 3) as any as S.Schema<UpdateResourceGroupResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1530,8 +1612,8 @@ export const updateResourceGroupSettings: API.OperationMethod<
   UpdateResourceGroupSettingsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<UpdateResourceGroupSettingsRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<UpdateResourceGroupSettingsResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<UpdateResourceGroupSettingsRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<UpdateResourceGroupSettingsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1647,6 +1729,29 @@ function __c3(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           resourceGroupId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{name}/resource-groups/{resourceGroupId}/invitations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPendingInvitationsRequest" });
+    case 1:
+      return S.Array(__S(140, __c17, 4));
+    case 2:
+      return S.suspend(() => __S(25, __c3, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListPendingInvitationsResponse",
+      });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          resourceGroupId: S.String.pipe(T.Label()),
           username: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1667,12 +1772,12 @@ function __c3(j: number): any {
           autoJoin: S.optional(S.Unknown),
           spendLimits: S.optional(__S(8, __c1, 0)),
           users: __S(10, __c1, 2),
-          resources: __S(25, __c3, 1),
+          resources: __S(33, __c4, 1),
         }),
       ).annotate({ identifier: "RemoveUserResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1690,7 +1795,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ResendInvitationRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1710,7 +1815,25 @@ function __c5(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "RevokeInvitationResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          groupId: S.String.pipe(T.Label()),
+          resourceGroupId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnlinkScimGroupRequest" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1728,7 +1851,7 @@ function __c6(j: number): any {
           name: S.String.pipe(T.Label()),
           resourceGroupId: S.String.pipe(T.Label()),
           description: S.optional(S.String),
-          spendLimits: S.optional(__S(48, __c6, 0)),
+          spendLimits: S.optional(__S(64, __c8, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1748,12 +1871,12 @@ function __c6(j: number): any {
           autoJoin: S.optional(S.Unknown),
           spendLimits: S.optional(__S(8, __c1, 0)),
           users: __S(10, __c1, 2),
-          resources: __S(50, __c6, 2),
+          resources: __S(66, __c8, 2),
         }),
       ).annotate({ identifier: "UpdateResourceGroupResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1771,7 +1894,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdateResourceGroupSettingsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1781,7 +1904,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "AddUsersRequestUsersItemCase1" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1790,14 +1913,14 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "RepoId" });
     case 3:
-      return S.Array(__S(66, __c8, 2));
+      return S.Array(__S(82, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
           description: S.optional(S.String),
-          users: S.optional(__S(65, __c8, 1)),
-          repos: S.optional(__S(67, __c8, 3)),
+          users: S.optional(__S(81, __c10, 1)),
+          repos: S.optional(__S(83, __c10, 3)),
           autoJoin: S.optional(S.Unknown),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/organizations/{name}/resource-groups", code: 200 }),
@@ -1814,12 +1937,12 @@ function __c8(j: number): any {
           autoJoin: S.optional(S.Unknown),
           spendLimits: S.optional(__S(8, __c1, 0)),
           users: __S(10, __c1, 2),
-          resources: __S(69, __c8, 5),
+          resources: __S(85, __c10, 5),
         }),
       ).annotate({ identifier: "CreateResourceGroupResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1842,7 +1965,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteResourceGroupResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1868,12 +1991,12 @@ function __c10(j: number): any {
           autoJoin: S.optional(S.Unknown),
           spendLimits: S.optional(__S(8, __c1, 0)),
           users: __S(10, __c1, 2),
-          resources: __S(81, __c10, 1),
+          resources: __S(97, __c12, 1),
         }),
       ).annotate({ identifier: "GetResourceGroupResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1894,18 +2017,18 @@ function __c11(j: number): any {
           autoJoin: S.optional(S.Unknown),
           spendLimits: S.optional(__S(8, __c1, 0)),
           users: __S(10, __c1, 2),
-          resources: __S(89, __c11, 1),
+          resources: __S(105, __c13, 1),
         }),
       ).annotate({ identifier: "GetResourceGroupsResponseBodyItem" });
     case 3:
-      return S.Array(__S(90, __c11, 2));
+      return S.Array(__S(106, __c13, 2));
     case 4:
-      return S.suspend(() => __S(91, __c11, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(107, __c13, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetResourceGroupsResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1921,7 +2044,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetResourceGroupSettingsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1932,7 +2055,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetResourceGroupSettingsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1951,7 +2074,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "InviteExternalUserRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1963,7 +2086,7 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "InviteExternalUserResponseAuthorOrgsItem" });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(136, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1977,7 +2100,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
-          orgs: S.optional(__S(121, __c15, 1)),
+          orgs: S.optional(__S(137, __c17, 1)),
           avatarUrl: S.String,
           fullname: S.String,
           isPro: S.Boolean,
@@ -1998,7 +2121,7 @@ function __c15(j: number): any {
           isFollowing: S.optional(S.Boolean),
           reasonToFollow: S.optional(S.String),
           primaryOrgAvatarUrl: S.optional(S.String),
-          serviceAccount: S.optional(__S(122, __c15, 2)),
+          serviceAccount: S.optional(__S(138, __c17, 2)),
           type: S.String,
         }),
       ).annotate({ identifier: "InviteExternalUserResponseAuthor" });
@@ -2007,23 +2130,27 @@ function __c15(j: number): any {
         S.Struct({
           id: S.String,
           role: S.String,
-        }),
-      ).annotate({ identifier: "InviteExternalUserResponseResourceGroup" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          role: S.String,
           externalCollaborator: S.optional(S.Boolean),
           expiresAt: S.String,
-          author: S.optional(__S(123, __c15, 3)),
-          invitee: __S(123, __c15, 3),
-          resourceGroup: S.optional(__S(124, __c15, 4)),
+          author: S.optional(__S(139, __c17, 3)),
+          invitee: __S(139, __c17, 3),
+          resourceGroup: S.optional(__S(144, __c18, 0)),
         }),
       ).annotate({ identifier: "InviteExternalUserResponse" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          role: S.String,
+        }),
+      ).annotate({ identifier: "InviteExternalUserResponseResourceGroup" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2050,31 +2177,37 @@ function __c16(j: number): any {
           autoJoin: S.optional(S.Unknown),
           spendLimits: S.optional(__S(8, __c1, 0)),
           users: __S(10, __c1, 2),
-          resources: __S(129, __c16, 1),
+          resources: __S(153, __c19, 1),
         }),
       ).annotate({ identifier: "JoinConfigureAutoResponse" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+          groupId: S.String.pipe(T.Label()),
           resourceGroupId: S.String.pipe(T.Label()),
+          role: S.String,
         }).pipe(
           T.Http({
-            method: "GET",
-            uri: "/api/organizations/{name}/resource-groups/{resourceGroupId}/invitations",
+            method: "PUT",
+            uri: "/api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListPendingInvitationsRequest" });
+      ).annotate({ identifier: "LinkScimGroupRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(144, __c18, 0));
     case 1:
-      return S.Array(__S(125, __c15, 5));
-    case 2:
-      return S.suspend(() => __S(137, __c17, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListPendingInvitationsResponse",
+      return S.suspend(() => __S(168, __c21, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "LinkScimGroupResponse",
       });
   }
 }
