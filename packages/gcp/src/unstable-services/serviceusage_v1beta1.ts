@@ -143,10 +143,14 @@ export interface QuotaOverride {
 export interface CreateServicesConsumerQuotaMetricsLimitsAdminOverridesRequest extends QuotaOverride {
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   forceOnly?: CreateServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnumList | undefined;
-  /** The resource name of the parent quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
-  parent: string;
   /** Whether to force the creation of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. If force is set to true, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   force?: boolean | undefined;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
+  /** The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment. */
+  limitId: string;
 }
 export type CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnum =
   | "QUOTA_SAFETY_CHECK_UNSPECIFIED"
@@ -156,14 +160,18 @@ export type CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEn
   CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnum | (string & {})
 >;
 export interface CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest extends QuotaOverride {
-  /** The resource name of the parent quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
-  parent: string;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   forceOnly?:
     | CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnumList
     | undefined;
   /** Whether to force the creation of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. If force is set to true, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   force?: boolean | undefined;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
+  /** The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment. */
+  limitId: string;
 }
 export type DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnum =
   | "QUOTA_SAFETY_CHECK_UNSPECIFIED"
@@ -173,12 +181,18 @@ export type DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnumL
   DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnum | (string & {})
 >;
 export interface DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesRequest {
-  /** The resource name of the override to delete. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/adminOverrides/4a3f2c1d` */
-  name: string;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   forceOnly?: DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnumList | undefined;
   /** Whether to force the deletion of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. If force is set to true, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   force?: boolean | undefined;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
+  /** The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment. */
+  limitId: string;
+  /** The server-generated ID of the admin override (e.g. `4a3f2c1d`). */
+  overrideId: string;
 }
 export type DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnum =
   | "QUOTA_SAFETY_CHECK_UNSPECIFIED"
@@ -188,14 +202,20 @@ export type DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEn
   DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnum | (string & {})
 >;
 export interface DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest {
-  /** The resource name of the override to delete. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/consumerOverrides/4a3f2c1d` */
-  name: string;
   /** Whether to force the deletion of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. If force is set to true, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   force?: boolean | undefined;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   forceOnly?:
     | DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnumList
     | undefined;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
+  /** The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment. */
+  limitId: string;
+  /** The server-generated ID of the consumer override (e.g. `4a3f2c1d`). */
+  overrideId: string;
 }
 /** Request message for the `DisableService` method. */
 export interface DisableServiceRequest {}
@@ -557,10 +577,12 @@ export interface Service {
 }
 export type GetServicesConsumerQuotaMetricsViewEnum = "QUOTA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface GetServicesConsumerQuotaMetricsRequest {
-  /** The resource name of the quota. An example name would be: `projects/123/services/serviceusage.googleapis.com/consumerQuotaMetrics/serviceusage.googleapis.com%2Fmutate_requests` */
-  name: string;
   /** Specifies the level of detail for quota information in the response. */
   view?: GetServicesConsumerQuotaMetricsViewEnum | (string & {}) | undefined;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
 }
 /** Quota policy created by service producer. */
 export interface ProducerQuotaPolicy {
@@ -640,10 +662,14 @@ export type GetServicesConsumerQuotaMetricsLimitsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetServicesConsumerQuotaMetricsLimitsRequest {
-  /** The resource name of the quota limit. Use the quota limit resource name returned by previous ListConsumerQuotaMetrics and GetConsumerQuotaMetric API calls. */
-  name: string;
   /** Specifies the level of detail for quota information in the response. */
   view?: GetServicesConsumerQuotaMetricsLimitsViewEnum | (string & {}) | undefined;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
+  /** The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment. */
+  limitId: string;
 }
 export type ImportAdminOverridesRequestForceOnlyItemEnum =
   | "QUOTA_SAFETY_CHECK_UNSPECIFIED"
@@ -751,12 +777,16 @@ export interface ListConsumerQuotaMetricsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListServicesConsumerQuotaMetricsLimitsAdminOverridesRequest {
-  /** The resource name of the parent quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
-  parent: string;
   /** Token identifying which result to start with; returned by a previous list call. */
   pageToken?: string | undefined;
   /** Requested size of the next page of data. */
   pageSize?: number | undefined;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
+  /** The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment. */
+  limitId: string;
 }
 /** Response message for ListAdminOverrides. */
 export interface ListAdminOverridesResponse {
@@ -770,8 +800,12 @@ export interface ListServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest 
   pageToken?: string | undefined;
   /** Requested size of the next page of data. */
   pageSize?: number | undefined;
-  /** The resource name of the parent quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
-  parent: string;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
+  /** The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment. */
+  limitId: string;
 }
 /** Response message for ListConsumerOverrides. */
 export interface ListConsumerOverridesResponse {
@@ -787,18 +821,21 @@ export type PatchServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnum =
 export type PatchServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnumList = Array<
   PatchServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnum | (string & {})
 >;
-export interface PatchServicesConsumerQuotaMetricsLimitsAdminOverridesRequest extends Omit<
-  QuotaOverride,
-  "name"
-> {
+export interface PatchServicesConsumerQuotaMetricsLimitsAdminOverridesRequest extends QuotaOverride {
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   forceOnly?: PatchServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnumList | undefined;
   /** Update only the specified fields of the override. If unset, all fields will be updated. */
   updateMask?: string | undefined;
   /** Whether to force the update of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. If force is set to true, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   force?: boolean | undefined;
-  /** The resource name of the override to update. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/adminOverrides/4a3f2c1d` */
-  name: string;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
+  /** The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment. */
+  limitId: string;
+  /** The server-generated ID of the admin override (e.g. `4a3f2c1d`). */
+  overrideId: string;
 }
 export type PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnum =
   | "QUOTA_SAFETY_CHECK_UNSPECIFIED"
@@ -807,18 +844,21 @@ export type PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnu
 export type PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnumList = Array<
   PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnum | (string & {})
 >;
-export interface PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest extends Omit<
-  QuotaOverride,
-  "name"
-> {
-  /** The resource name of the override to update. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/consumerOverrides/4a3f2c1d` */
-  name: string;
+export interface PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest extends QuotaOverride {
   /** Whether to force the update of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. If force is set to true, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   force?: boolean | undefined;
   /** Update only the specified fields of the override. If unset, all fields will be updated. */
   updateMask?: string | undefined;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   forceOnly?: PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnumList | undefined;
+  /** The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`). */
+  service: string;
+  /** The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment. */
+  metricId: string;
+  /** The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment. */
+  limitId: string;
+  /** The server-generated ID of the consumer override (e.g. `4a3f2c1d`). */
+  overrideId: string;
 }
 export type BatchEnableServicesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Enables multiple services on a project. The operation is atomic: if enabling any service fails, then the entire batch fails, and no state changes occur. Operation response type: `google.protobuf.Empty` */
@@ -1651,12 +1691,13 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          service: S.String.pipe(T.Label()),
+          metricId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "v1beta1/{+name}",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
@@ -1733,12 +1774,14 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          service: S.String.pipe(T.Label()),
+          metricId: S.String.pipe(T.Label()),
+          limitId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "v1beta1/{+name}",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
@@ -1906,13 +1949,15 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          service: S.String.pipe(T.Label()),
+          metricId: S.String.pipe(T.Label()),
+          limitId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "v1beta1/{+parent}/adminOverrides",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/adminOverrides",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
@@ -1937,11 +1982,13 @@ function __c19(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          service: S.String.pipe(T.Label()),
+          metricId: S.String.pipe(T.Label()),
+          limitId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "v1beta1/{+parent}/consumerOverrides",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/consumerOverrides",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
@@ -1958,12 +2005,15 @@ function __c20(j: number): any {
             forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
+            service: S.String.pipe(T.Label()),
+            metricId: S.String.pipe(T.Label()),
+            limitId: S.String.pipe(T.Label()),
+            overrideId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
             method: "PATCH",
-            uri: "v1beta1/{+name}",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/adminOverrides/{overrideId}",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
@@ -1977,15 +2027,18 @@ function __c21(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             force: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
+            service: S.String.pipe(T.Label()),
+            metricId: S.String.pipe(T.Label()),
+            limitId: S.String.pipe(T.Label()),
+            overrideId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
             method: "PATCH",
-            uri: "v1beta1/{+name}",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/consumerOverrides/{overrideId}",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
@@ -2061,13 +2114,15 @@ function __c26(j: number): any {
           __S(896, __c28, 0),
           S.Struct({
             forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             force: S.optional(S.Boolean.pipe(T.Query())),
+            service: S.String.pipe(T.Label()),
+            metricId: S.String.pipe(T.Label()),
+            limitId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
             method: "POST",
-            uri: "v1beta1/{+parent}/adminOverrides",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/adminOverrides",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
@@ -2108,14 +2163,16 @@ function __c30(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
+            service: S.String.pipe(T.Label()),
+            metricId: S.String.pipe(T.Label()),
+            limitId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
             method: "POST",
-            uri: "v1beta1/{+parent}/consumerOverrides",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/consumerOverrides",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
@@ -2129,13 +2186,16 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          service: S.String.pipe(T.Label()),
+          metricId: S.String.pipe(T.Label()),
+          limitId: S.String.pipe(T.Label()),
+          overrideId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "v1beta1/{+name}",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/adminOverrides/{overrideId}",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
@@ -2147,13 +2207,16 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
           forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
+          service: S.String.pipe(T.Label()),
+          metricId: S.String.pipe(T.Label()),
+          limitId: S.String.pipe(T.Label()),
+          overrideId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "v1beta1/{+name}",
+            uri: "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/consumerOverrides/{overrideId}",
             baseUrl: "https://serviceusage.googleapis.com/",
           }),
         ),
