@@ -1,0 +1,851 @@
+{
+  "smithy": "2.0",
+  "metadata": {
+    "note": "Hand-authored minimal spec for Cloudflare Artifacts control-plane REST API routes (token minting/revocation and repository metadata) from https://developers.cloudflare.com/artifacts/api/. Delete or trim once the upstream Cloudflare OpenAPI schema publishes artifacts routes."
+  },
+  "shapes": {
+    "com.cloudflare.artifacts#TokenScope": {
+      "type": "enum",
+      "members": {
+        "READ": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "read"
+          }
+        },
+        "WRITE": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "write"
+          }
+        }
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsAlreadyExists": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 409,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10201
+          }
+        ],
+        "smithy.api#documentation": "10201 (ALREADY_EXISTS): the repository already exists in this namespace."
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsAuthInvalid": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 401,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10002
+          }
+        ],
+        "smithy.api#documentation": "10002 (AUTH_INVALID): the credentials are invalid, expired, or revoked."
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsAuthMalformed": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 401,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10001
+          }
+        ],
+        "smithy.api#documentation": "10001 (AUTH_MALFORMED): the Authorization header or token is malformed."
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsAuthRequired": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 401,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10000
+          }
+        ],
+        "smithy.api#documentation": "10000 (AUTH_REQUIRED): the request did not include credentials."
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsGateDenied": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 403,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10004
+          }
+        ],
+        "smithy.api#documentation": "10004 (GATE_DENIED): access to Cloudflare Artifacts is not enabled for this account."
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsInsufficientScope": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 403,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10003
+          }
+        ],
+        "smithy.api#documentation": "10003 (AUTH_INSUFFICIENT_SCOPE): credentials do not grant the requested permission."
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsInvalidInput": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10100
+          }
+        ],
+        "smithy.api#documentation": "10100 (INVALID_INPUT): a request parameter is missing, malformed, or out of range."
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsInvalidRepoName": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10101
+          }
+        ],
+        "smithy.api#documentation": "10101 (INVALID_REPO_NAME): repository name violates Artifacts naming requirements."
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsInvalidTtl": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10103
+          }
+        ],
+        "smithy.api#documentation": "10103 (INVALID_TTL): token ttl is outside the allowed 60..31536000 second range."
+      }
+    },
+    "com.cloudflare.artifacts#ArtifactsNotFound": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#Integer"
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 404,
+        "com.cloudflare.protocols#errorMatchers": [
+          {
+            "code": 10200
+          }
+        ],
+        "smithy.api#documentation": "10200 (NOT_FOUND): the requested repository, namespace, or token was not found."
+      }
+    },
+    "com.cloudflare.artifacts#CreateRepo": {
+      "type": "operation",
+      "input": {
+        "target": "com.cloudflare.artifacts#CreateRepoRequest"
+      },
+      "output": {
+        "target": "com.cloudflare.artifacts#CreateRepoResponse"
+      },
+      "errors": [
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthRequired"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthInvalid"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsGateDenied"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsInvalidInput"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsInvalidRepoName"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAlreadyExists"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos",
+          "code": 200
+        },
+        "smithy.api#documentation": "Create an Artifacts Git repository in a namespace (provisions the namespace implicitly on first write)."
+      }
+    },
+    "com.cloudflare.artifacts#CreateRepoRequest": {
+      "type": "structure",
+      "members": {
+        "account_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "namespace": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Repository name within the namespace.",
+            "smithy.api#required": {}
+          }
+        },
+        "description": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Optional repository description."
+          }
+        },
+        "default_branch": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Initial default branch (defaults to 'main')."
+          }
+        },
+        "read_only": {
+          "target": "smithy.api#Boolean",
+          "traits": {
+            "smithy.api#documentation": "Whether the repository is read-only."
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.cloudflare.artifacts#CreateRepoResponse": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String"
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "description": {
+          "target": "smithy.api#String"
+        },
+        "default_branch": {
+          "target": "smithy.api#String"
+        },
+        "remote": {
+          "target": "smithy.api#String"
+        },
+        "token": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#sensitive": {}
+          }
+        },
+        "created_at": {
+          "target": "smithy.api#String"
+        },
+        "updated_at": {
+          "target": "smithy.api#String"
+        },
+        "last_push_at": {
+          "target": "smithy.api#String"
+        },
+        "read_only": {
+          "target": "smithy.api#Boolean"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.cloudflare.artifacts#CreateToken": {
+      "type": "operation",
+      "input": {
+        "target": "com.cloudflare.artifacts#CreateTokenRequest"
+      },
+      "output": {
+        "target": "com.cloudflare.artifacts#CreateTokenResponse"
+      },
+      "errors": [
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthRequired"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthMalformed"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthInvalid"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsInsufficientScope"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsGateDenied"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsInvalidInput"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsInvalidRepoName"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsInvalidTtl"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsNotFound"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/accounts/{account_id}/artifacts/namespaces/{namespace}/tokens",
+          "code": 200
+        },
+        "smithy.api#documentation": "Mint a repository-scoped Smart HTTP token for Git clone, fetch, pull, or push."
+      }
+    },
+    "com.cloudflare.artifacts#CreateTokenRequest": {
+      "type": "structure",
+      "members": {
+        "account_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "namespace": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "repo": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Target repository name within the namespace.",
+            "smithy.api#required": {}
+          }
+        },
+        "scope": {
+          "target": "com.cloudflare.artifacts#TokenScope",
+          "traits": {
+            "smithy.api#documentation": "Access scope: 'read' or 'write' (defaults to 'write' when omitted)."
+          }
+        },
+        "ttl": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#documentation": "Token lifetime in seconds (60 to 31536000; defaults to 86400)."
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.cloudflare.artifacts#CreateTokenResponse": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Token identifier (usable for revocation)."
+          }
+        },
+        "plaintext": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Bearer secret for Smart HTTP Git operations (`art_v2_...`).",
+            "smithy.api#required": {},
+            "smithy.api#sensitive": {}
+          }
+        },
+        "scope": {
+          "target": "com.cloudflare.artifacts#TokenScope",
+          "traits": {
+            "smithy.api#documentation": "Granted token scope ('read' or 'write')."
+          }
+        },
+        "expires_at": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "RFC-3339 expiration timestamp."
+          }
+        },
+        "repo": {
+          "target": "smithy.api#String"
+        },
+        "created_at": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.cloudflare.artifacts#DeleteRepo": {
+      "type": "operation",
+      "input": {
+        "target": "com.cloudflare.artifacts#DeleteRepoRequest"
+      },
+      "output": {
+        "target": "com.cloudflare.artifacts#DeleteRepoResponse"
+      },
+      "errors": [
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthRequired"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthInvalid"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsGateDenied"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsNotFound"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "DELETE",
+          "uri": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{repo}",
+          "code": 200
+        },
+        "smithy.api#documentation": "Delete an Artifacts repository."
+      }
+    },
+    "com.cloudflare.artifacts#DeleteRepoRequest": {
+      "type": "structure",
+      "members": {
+        "account_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "namespace": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "repo": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.cloudflare.artifacts#DeleteRepoResponse": {
+      "type": "structure",
+      "members": {},
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.cloudflare.artifacts#GetRepo": {
+      "type": "operation",
+      "input": {
+        "target": "com.cloudflare.artifacts#GetRepoRequest"
+      },
+      "output": {
+        "target": "com.cloudflare.artifacts#GetRepoResponse"
+      },
+      "errors": [
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthRequired"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthInvalid"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsGateDenied"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsNotFound"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{repo}",
+          "code": 200
+        },
+        "smithy.api#documentation": "Fetch metadata and Smart HTTP remote URL for an Artifacts repository.",
+        "smithy.api#readonly": {}
+      }
+    },
+    "com.cloudflare.artifacts#GetRepoRequest": {
+      "type": "structure",
+      "members": {
+        "account_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "namespace": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "repo": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.cloudflare.artifacts#GetRepoResponse": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String"
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "description": {
+          "target": "smithy.api#String"
+        },
+        "default_branch": {
+          "target": "smithy.api#String"
+        },
+        "remote": {
+          "target": "smithy.api#String"
+        },
+        "created_at": {
+          "target": "smithy.api#String"
+        },
+        "updated_at": {
+          "target": "smithy.api#String"
+        },
+        "last_push_at": {
+          "target": "smithy.api#String"
+        },
+        "read_only": {
+          "target": "smithy.api#Boolean"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.cloudflare.artifacts#ListRepos": {
+      "type": "operation",
+      "input": {
+        "target": "com.cloudflare.artifacts#ListReposRequest"
+      },
+      "output": {
+        "target": "com.cloudflare.artifacts#ListReposResponse"
+      },
+      "errors": [
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthRequired"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthInvalid"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsGateDenied"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsNotFound"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos",
+          "code": 200
+        },
+        "smithy.api#documentation": "List Artifacts repositories in a namespace.",
+        "smithy.api#readonly": {},
+        "smithy.api#paginated": {
+          "mode": "page",
+          "inputToken": "page",
+          "outputToken": "resultInfo.page",
+          "items": "result",
+          "pageSize": "perPage"
+        }
+      }
+    },
+    "com.cloudflare.artifacts#ListReposRequest": {
+      "type": "structure",
+      "members": {
+        "account_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "namespace": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "page": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "page"
+          }
+        },
+        "per_page": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "per_page"
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.cloudflare.artifacts#ListReposResponse": {
+      "type": "structure",
+      "members": {
+        "result": {
+          "target": "com.cloudflare.artifacts#RepoList",
+          "traits": {
+            "com.cloudflare.protocols#envelopePayload": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.cloudflare.artifacts#Repo": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String"
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "description": {
+          "target": "smithy.api#String"
+        },
+        "default_branch": {
+          "target": "smithy.api#String"
+        },
+        "remote": {
+          "target": "smithy.api#String"
+        },
+        "created_at": {
+          "target": "smithy.api#String"
+        },
+        "updated_at": {
+          "target": "smithy.api#String"
+        },
+        "last_push_at": {
+          "target": "smithy.api#String"
+        },
+        "read_only": {
+          "target": "smithy.api#Boolean"
+        }
+      }
+    },
+    "com.cloudflare.artifacts#RepoList": {
+      "type": "list",
+      "member": {
+        "target": "com.cloudflare.artifacts#Repo"
+      }
+    },
+    "com.cloudflare.artifacts#RevokeToken": {
+      "type": "operation",
+      "input": {
+        "target": "com.cloudflare.artifacts#RevokeTokenRequest"
+      },
+      "output": {
+        "target": "com.cloudflare.artifacts#RevokeTokenResponse"
+      },
+      "errors": [
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthRequired"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsAuthInvalid"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsGateDenied"
+        },
+        {
+          "target": "com.cloudflare.artifacts#ArtifactsNotFound"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "DELETE",
+          "uri": "/accounts/{account_id}/artifacts/namespaces/{namespace}/tokens/{token_id}",
+          "code": 200
+        },
+        "smithy.api#documentation": "Revoke an active repository-scoped Smart HTTP token."
+      }
+    },
+    "com.cloudflare.artifacts#RevokeTokenRequest": {
+      "type": "structure",
+      "members": {
+        "account_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "namespace": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "token_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.cloudflare.artifacts#RevokeTokenResponse": {
+      "type": "structure",
+      "members": {},
+      "traits": {
+        "smithy.api#output": {}
+      }
+    }
+  }
+}
