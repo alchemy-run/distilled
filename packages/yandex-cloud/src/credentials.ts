@@ -21,17 +21,20 @@
 import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
+import type { CreateIamTokenRequest } from "./services/iam_iam_token.ts";
 
 /** The IAM token exchange, and the JWT audience of a service account key. */
 export const IAM_TOKEN_URL = "https://iam.api.cloud.yandex.net/iam/v1/tokens";
@@ -60,11 +63,6 @@ export const fromIamToken = (config: {
 }): Layer.Layer<Credentials> =>
   Layer.succeed(Credentials, Effect.succeed({ iamToken: config.iamToken }));
 
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  iamToken: /*@__PURE__*/ Schema.Redacted(Schema.String),
-  expiresAt: Schema.String,
-});
-
 interface CachedToken {
   readonly config: Config;
   readonly refreshAt: number;
@@ -74,37 +72,51 @@ const exchangeFailed = (reason: string, status: number | undefined) =>
   new TokenRequestFailed({ message: `Yandex Cloud IAM token exchange failed: ${reason}`, status });
 
 /**
- * A cached IAM token from `body()`, the exchange's request body. Concurrent
- * resolutions of a cold or stale token share one exchange.
+ * A cached IAM token from `request`, the input of `createIamToken`.
+ * Concurrent resolutions of a cold or stale token share one exchange.
  */
 const exchanging = (
-  body: Effect.Effect<Record<string, string>, TokenRequestFailed>,
+  request: Effect.Effect<CreateIamTokenRequest, TokenRequestFailed>,
 ): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, never, HttpClient.HttpClient> =>
   Effect.gen(function* () {
-    const client = yield* HttpClient.HttpClient;
-    const mint = body.pipe(
-      Effect.flatMap((json) =>
-        client
-          .execute(
-            HttpClientRequest.post(IAM_TOKEN_URL).pipe(HttpClientRequest.bodyJsonUnsafe(json)),
-          )
-          .pipe(
-            Effect.flatMap(HttpClientResponse.filterStatusOk),
-            Effect.mapError((cause) => exchangeFailed(cause.message, cause.response?.status)),
-          ),
+    let status: number | undefined;
+    const client = HttpClient.tap(
+      HttpClient.mapRequest(
+        yield* HttpClient.HttpClient,
+        HttpClientRequest.removeHeader("authorization"),
       ),
-      Effect.flatMap((response) =>
-        HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-          Effect.mapError((cause) => exchangeFailed(cause.message, response.status)),
+      (response) =>
+        Effect.sync(() => {
+          status = response.status;
+        }),
+    );
+    const mint = Effect.all([
+      request,
+      loadModule(() => import("./services/iam_iam_token.ts")),
+    ]).pipe(
+      Effect.flatMap(([input, IamToken]) =>
+        IamToken.createIamToken(input).pipe(
+          Effect.provide(lenient),
+          Effect.provideService(Credentials, Effect.succeed({ iamToken: Redacted.make("") })),
+          Effect.provideService(HttpClient.HttpClient, client),
         ),
       ),
-      Effect.map((token): CachedToken => {
+      Effect.mapError((cause) =>
+        cause._tag === "TokenRequestFailed"
+          ? cause
+          : exchangeFailed(`${cause._tag}${cause.message ? `: ${cause.message}` : ""}`, status),
+      ),
+      Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
+        const iamToken = reveal(issued?.iamToken);
+        if (typeof iamToken !== "string") {
+          return Effect.fail(exchangeFailed("the response has no iamToken", status));
+        }
         const now = Date.now();
-        const expiresAt = Date.parse(token.expiresAt);
+        const expiresAt = typeof issued.expiresAt === "string" ? Date.parse(issued.expiresAt) : NaN;
         const refreshAt = Number.isNaN(expiresAt)
           ? now + REFRESH_AFTER_MS
           : Math.min(now + REFRESH_AFTER_MS, expiresAt - EXPIRY_MARGIN_MS);
-        return { config: { iamToken: token.iamToken }, refreshAt };
+        return Effect.succeed({ config: { iamToken: Redacted.make(iamToken) }, refreshAt });
       }),
     );
     return refreshing(mint, (cached) => cached.refreshAt, {
@@ -121,9 +133,7 @@ export const fromOAuthToken = (config: {
 }): Layer.Layer<Credentials, never, HttpClient.HttpClient> =>
   Layer.effect(
     Credentials,
-    exchanging(
-      Effect.sync(() => ({ yandexPassportOauthToken: Redacted.value(config.oauthToken) })),
-    ),
+    exchanging(Effect.succeed({ yandexPassportOauthToken: config.oauthToken })),
   );
 
 /** A service account's authorized key (`yc iam key create`). */
@@ -295,9 +305,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClien
       if (Option.isSome(env.iamToken)) return Effect.succeed({ iamToken: env.iamToken.value });
       if (Option.isSome(env.oauthToken)) {
         const oauthToken = env.oauthToken.value;
-        return yield* exchanging(
-          Effect.sync(() => ({ yandexPassportOauthToken: Redacted.value(oauthToken) })),
-        );
+        return yield* exchanging(Effect.succeed({ yandexPassportOauthToken: oauthToken }));
       }
       if (Option.isSome(env.serviceAccountKey)) {
         const key = yield* parseServiceAccountKey(env.serviceAccountKey.value);

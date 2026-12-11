@@ -2,12 +2,11 @@ import { createHash } from "node:crypto";
 import { isHostLabel } from "@distilled.cloud/core/protocol-http";
 import { additionalProperties } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
-import { dnsSuffix } from "@distilled.cloud/s3/rules-engine/aws-functions";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Redacted from "effect/Redacted";
@@ -276,57 +275,49 @@ export const makeAuthService = () =>
         );
       }
 
-      const refreshed = yield* client
-        .post(`https://oidc.${ssoRegion}.${dnsSuffix(ssoRegion)}/token`, {
-          headers: { "User-Agent": "alchemy.run" },
-          body: HttpBody.jsonUnsafe({
+      const refreshed = yield* loadModule(() => import("./sso-operations.ts")).pipe(
+        Effect.flatMap(({ createToken }) =>
+          createToken({
             clientId,
             clientSecret,
             grantType: "refresh_token",
             refreshToken,
-          }),
-        })
-        .pipe(
-          Effect.flatMap((response) =>
-            Effect.map(
-              response.json,
-              (json) =>
-                ({
-                  status: response.status,
-                  // A body that is not a JSON object carries no token.
-                  body: typeof json === "object" && json !== null ? json : {},
-                }) as {
-                  status: number;
-                  body: {
-                    accessToken?: string;
-                    expiresIn?: number;
-                    refreshToken?: string;
-                    error?: string;
-                    error_description?: string;
-                  };
-                },
+            region: ssoRegion,
+          }).pipe(
+            Effect.provide(additionalProperties),
+            Effect.provideService(Endpoint, Effect.succeed(undefined)),
+            Effect.provideService(
+              Credentials,
+              Effect.succeed(
+                fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: "" }, ssoRegion),
+              ),
+            ),
+            Effect.provideService(
+              HttpClient.HttpClient,
+              HttpClient.mapRequest(client, HttpClientRequest.removeHeader("authorization")),
             ),
           ),
-          Effect.flatMap(({ status, body }) => {
-            if (status < 200 || status >= 300 || typeof body.accessToken !== "string") {
-              return Effect.fail(
-                new Error(
-                  `SSO OIDC CreateToken failed (status=${status}${body.error ? `, ${body.error}` : ""}${body.error_description ? `: ${body.error_description}` : ""}).`,
-                ),
-              );
-            }
-            // The OIDC default lifetime is one hour.
-            const expiresAt = new Date(Date.now() + (body.expiresIn ?? 3600) * 1000);
-            return Number.isNaN(expiresAt.getTime())
+        ),
+        Effect.flatMap((token) => {
+          const accessToken = unredact(token.accessToken);
+          // The OIDC default lifetime is one hour.
+          const expiresAt = new Date(Date.now() + (token.expiresIn ?? 3600) * 1000);
+          return accessToken === undefined
+            ? Effect.fail(new Error("SSO OIDC CreateToken returned no accessToken."))
+            : Number.isNaN(expiresAt.getTime())
               ? Effect.fail(
                   new Error(
-                    `SSO OIDC CreateToken returned an invalid expiresIn (${String(body.expiresIn)}).`,
+                    `SSO OIDC CreateToken returned an invalid expiresIn (${String(token.expiresIn)}).`,
                   ),
                 )
-              : Effect.succeed({ ...body, accessToken: body.accessToken, expiresAt });
-          }),
-          Effect.result,
-        );
+              : Effect.succeed({
+                  accessToken,
+                  expiresAt,
+                  refreshToken: unredact(token.refreshToken),
+                });
+        }),
+        Effect.result,
+      );
       if (refreshed._tag === "Failure") {
         return yield* giveUp(refreshed.failure);
       }
@@ -340,8 +331,8 @@ export const makeAuthService = () =>
       };
       // Other processes (the AWS CLI, other SDKs) read the same file. A
       // failed write still leaves this process with a valid token. So does a
-      // token JSON cannot write: the cache file and the response are not
-      // checked member by member, and one can hold a value nested too deep.
+      // token JSON cannot write: the cache file is not checked member by
+      // member, and it can hold a value nested too deep.
       yield* Effect.try({
         try: () => JSON.stringify(updated, null, 2),
         catch: (cause) => cause,

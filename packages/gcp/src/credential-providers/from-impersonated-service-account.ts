@@ -7,9 +7,7 @@
  * `impersonate.CredentialsConfig.Subject`.
  */
 import * as Effect from "effect/Effect";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as Layer from "effect/Layer";
-import * as Redacted from "effect/Redacted";
 import {
   Credentials,
   createRefreshingProvider,
@@ -21,10 +19,9 @@ import { impersonateServiceAccount } from "./from-workload-identity.ts";
 import {
   CLOUD_PLATFORM_SCOPE,
   exchangeJwtBearer,
-  iamCredentialsUrl,
+  iamCredentials,
   jwtBearerClaims,
   OAUTH_TOKEN_URL,
-  requestJson,
 } from "./oauth.ts";
 
 export interface ImpersonatedServiceAccountConfig extends ProviderOverrides {
@@ -61,19 +58,14 @@ export const impersonatedServiceAccountSource = (
       return { ...token, project: source.project };
     }
     const step = `Signing a token for ${config.subject} as ${email}`;
-    const url = yield* iamCredentialsUrl(email, "signJwt");
     const issuedAt = Date.now();
     const claims = jwtBearerClaims(
       { clientEmail: email, scopes, tokenUrl: OAUTH_TOKEN_URL, subject: config.subject },
       Math.floor(issuedAt / 1000),
     );
-    const body = yield* requestJson(
-      step,
-      HttpClientRequest.post(url).pipe(
-        HttpClientRequest.bearerToken(Redacted.value(source.accessToken)),
-        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `claims` is the strings and numbers that `jwtBearerClaims` builds
-        HttpClientRequest.bodyJsonUnsafe({ payload: JSON.stringify(claims) }),
-      ),
+    const body = yield* iamCredentials(step, email, source, (operations, name) =>
+      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `claims` is the strings and numbers that `jwtBearerClaims` builds
+      operations.signJwtProjectsServiceAccounts({ name, payload: JSON.stringify(claims) }),
     );
     if (typeof body.signedJwt !== "string") {
       return yield* new GCPCredentialsError({ message: `${step} returned no signedJwt.` });

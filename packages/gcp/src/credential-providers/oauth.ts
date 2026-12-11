@@ -3,12 +3,16 @@
  * endpoint, turn its error body into a `GCPCredentialsError`, and read the
  * OAuth2 token response.
  */
-import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { invalidLabel } from "@distilled.cloud/core/protocol-http";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import type { Token } from "../credentials-service.ts";
+import { Credentials, type Token } from "../credentials-service.ts";
+import { Endpoint } from "../endpoint.ts";
 import { GCPCredentialsError } from "../errors.ts";
 
 export const CLOUD_PLATFORM_SCOPE = "https://www.googleapis.com/auth/cloud-platform";
@@ -124,24 +128,61 @@ export const exchangeJwtBearer = (
   ).pipe(Effect.flatMap((body) => oauthToken(step, body, issuedAt)));
 
 /**
- * The IAM Credentials URL of `method` on `serviceAccountEmail`, e.g.
- * `generateAccessToken` or `signJwt`.
+ * Call an IAM Credentials operation on `serviceAccountEmail` with `source`'s
+ * token, e.g. `generateAccessToken` or `signJwt`. `step` names the call in
+ * the message.
  */
-export const iamCredentialsUrl = (
+export const iamCredentials = <A>(
+  step: string,
   serviceAccountEmail: string,
-  method: string,
-): Effect.Effect<string, GCPCredentialsError> => {
-  const account = encodeLabel("serviceAccountEmail", serviceAccountEmail);
-  return account instanceof InvalidInput
-    ? Effect.fail(
-        new GCPCredentialsError({
-          message: `The service account ${JSON.stringify(String(serviceAccountEmail))} cannot be a URL path segment.`,
-        }),
-      )
-    : Effect.succeed(
-        `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${account}:${method}`,
-      );
-};
+  source: { readonly accessToken: Redacted.Redacted<string> },
+  call: (
+    operations: typeof import("./iam-credentials-operations.ts"),
+    name: string,
+  ) => Effect.Effect<
+    A,
+    { readonly _tag: string; readonly message: string },
+    Credentials | HttpClient.HttpClient
+  >,
+): Effect.Effect<A & object, GCPCredentialsError, HttpClient.HttpClient> =>
+  Effect.gen(function* () {
+    if (
+      invalidLabel("serviceAccountEmail", serviceAccountEmail) !== undefined ||
+      String(serviceAccountEmail).includes("/")
+    ) {
+      return yield* new GCPCredentialsError({
+        message: `The service account ${JSON.stringify(String(serviceAccountEmail))} cannot be a URL path segment.`,
+      });
+    }
+    let status: number | undefined;
+    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
+      Effect.sync(() => {
+        status = response.status;
+      }),
+    );
+    const body = yield* loadModule(() => import("./iam-credentials-operations.ts")).pipe(
+      Effect.flatMap((operations) =>
+        call(operations, `projects/-/serviceAccounts/${serviceAccountEmail}`),
+      ),
+      Effect.provide(lenient),
+      Effect.provideService(Endpoint, Option.none()),
+      Effect.provideService(Credentials, Effect.succeed({ accessToken: source.accessToken })),
+      Effect.provideService(HttpClient.HttpClient, client),
+      Effect.mapError((cause) =>
+        cause._tag === "GCPParseError"
+          ? new GCPCredentialsError({ message: `${step} returned a body that is not JSON.` })
+          : status === undefined || (status >= 200 && status < 300)
+            ? new GCPCredentialsError({ message: `${step} failed: ${cause.message}`, cause })
+            : new GCPCredentialsError({
+                message: `${step} failed with status ${status}: ${cause.message}`,
+                status,
+              }),
+      ),
+    );
+    return typeof body === "object" && body !== null
+      ? body
+      : yield* new GCPCredentialsError({ message: `${step} returned a body that is not JSON.` });
+  });
 
 /**
  * An OAuth2 token response (`access_token`, `expires_in`). `issuedAt` is
