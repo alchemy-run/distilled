@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: InvalidRequestErrorEncoded | Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -59,7 +62,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ConflictErrorEncoded | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -75,7 +81,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ForbiddenErrorEncoded | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -113,6 +122,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | LocationNotFoundErrorEncoded
     | MachineNotFoundErrorEncoded
@@ -135,6 +146,7 @@ export class NotFound
     | Error404Body22
     | Error404Body17
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -150,7 +162,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: UnsupportedModelErrorEncoded | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddExperimentalIntegrationWellknownRequestLocation {

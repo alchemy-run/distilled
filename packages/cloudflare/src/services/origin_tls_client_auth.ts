@@ -55,7 +55,13 @@ export class CertificateAlreadyDeleted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "already deleted" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CertificateAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -66,7 +72,13 @@ export class CertificateAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1406, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CertificateNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -77,7 +89,13 @@ export class CertificateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1552, message: { includes: "certificate not found" } }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CertificatePendingDeletion
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -88,7 +106,13 @@ export class CertificatePendingDeletion
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1414, message: { includes: "pending deletion" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CertificatePendingDeployment
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -99,7 +123,13 @@ export class CertificatePendingDeployment
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1434, message: { includes: "pending deployment" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -110,7 +140,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class HostnameAssociationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -121,7 +157,13 @@ export class HostnameAssociationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1553, message: { includes: "setting for this hostname not found" } }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class HostnameCertificateIdRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -132,7 +174,13 @@ export class HostnameCertificateIdRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1404, message: { includes: "Certificate ID required" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class HostnameCertificateInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -143,7 +191,13 @@ export class HostnameCertificateInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1433, message: { includes: "in use" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class HostnameCertificateNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -154,7 +208,13 @@ export class HostnameCertificateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1552 }, { code: 1551 }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidCertificate
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -165,7 +225,13 @@ export class InvalidCertificate
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1408, message: { includes: "Unable to parse certificate" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidCertificateId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -176,7 +242,13 @@ export class InvalidCertificateId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1415, message: { includes: "Invalid Certificate ID" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidHostnameConfig
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -187,7 +259,13 @@ export class InvalidHostnameConfig
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1415 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ZoneClientCertConflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -198,7 +276,13 @@ export class ZoneClientCertConflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateHostnameCertificateRequest {
   /** Identifier. */

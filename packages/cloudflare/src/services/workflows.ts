@@ -70,7 +70,13 @@ export class InstanceAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10405 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InstanceCannotTerminate
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +87,13 @@ export class InstanceCannotTerminate
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10401 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InstanceNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -92,7 +104,13 @@ export class InstanceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10201 }, { code: 10400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidBody
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -103,7 +121,13 @@ export class InvalidBody
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidRoute
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -114,7 +138,13 @@ export class InvalidRoute
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VersionNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -125,7 +155,13 @@ export class VersionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10300 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class WorkflowInternalError
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -136,7 +172,13 @@ export class WorkflowInternalError
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class WorkflowNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -147,7 +189,13 @@ export class WorkflowNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10200 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type InstancesBulkRequestBodyItemInstanceRetentionErrorRetention = string | number;
 export type InstancesBulkRequestBodyItemInstanceRetentionSuccessRetention = string | number;

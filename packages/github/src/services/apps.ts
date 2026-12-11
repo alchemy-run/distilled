@@ -41,7 +41,12 @@ export class AppKeyNotReady
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 401, message: { includes: "Integration must generate a public key" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AddRepoToInstallationForAuthenticatedUserRequest {
   /** The unique identifier of the installation. */

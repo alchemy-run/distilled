@@ -37,7 +37,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface SearchPackagesRequest {

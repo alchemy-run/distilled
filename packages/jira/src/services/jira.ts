@@ -48,6 +48,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorCollection
     | CreatedIssues
@@ -56,6 +58,7 @@ export class BadRequest
     | ErrorMessage
     | JqlFunctionPrecomputationUpdateErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -75,7 +78,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorCollection | OperationMessage | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -97,12 +103,15 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorCollection
     | OperationMessage
     | BulkOperationErrorResponse
     | JqlFunctionPrecomputationUpdateErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -125,6 +134,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorCollection
     | DetailedErrorCollection
@@ -132,6 +143,7 @@ export class NotFound
     | BulkOperationErrorResponse
     | JqlFunctionPrecomputationUpdateErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -151,7 +163,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: LimitExceededResponseBean | ErrorCollection | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The name of the group to add. This parameter cannot be used with the `groupId` parameter. As a group's name can change, use of `groupId` is recommended. */

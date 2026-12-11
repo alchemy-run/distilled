@@ -51,7 +51,13 @@ export class InvalidExpirationTtl
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10034 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidObjectIdentifier
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -62,7 +68,13 @@ export class InvalidObjectIdentifier
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidRequestBody
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -73,7 +85,13 @@ export class InvalidRequestBody
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10012 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class KeyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -84,7 +102,13 @@ export class KeyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10009 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MethodNotAllowed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -98,7 +122,13 @@ export class MethodNotAllowed
       { code: 10405, message: { includes: "not allowed" } },
       { code: 10000, message: { includes: "not allowed" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MinimumKeysRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -109,7 +139,13 @@ export class MinimumKeysRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10029 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NamespaceNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -120,7 +156,13 @@ export class NamespaceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10013 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NamespaceTitleAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -131,7 +173,13 @@ export class NamespaceTitleAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10014 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TitleRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -142,7 +190,13 @@ export class TitleRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10019 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TitleTooLong
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -153,7 +207,13 @@ export class TitleTooLong
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10010, message: { includes: "title is too long" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type NamespacesBulkDeleteRequestBodyList = Array<string>;
 export interface BulkDeleteNamespacesRequest {

@@ -48,6 +48,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | JSONAPIErrorResponse
     | APIErrorResponse
@@ -57,6 +59,7 @@ export class BadRequest
     | HTTPLogErrors
     | ProductAnalyticsServerSideEventErrors
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -77,11 +80,14 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | APIErrorResponse
     | JSONAPIErrorResponse
     | PatchSavedFilterConflictResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -107,6 +113,8 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | JSONAPIErrorResponse
     | APIErrorResponse
@@ -117,6 +125,7 @@ export class Forbidden
     | ProductAnalyticsServerSideEventErrors
     | PatchSavedFilterForbiddenResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -138,12 +147,15 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | JSONAPIErrorResponse
     | APIErrorResponse
     | HTTPCDGatesNotFoundResponse
     | HTTPCDRulesNotFoundResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -163,7 +175,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIErrorResponse | JSONAPIErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AcknowledgeOnCallPageRequest {

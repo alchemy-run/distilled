@@ -35,7 +35,13 @@ export class SxSandboxAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The previous session is still pausing, or another resume is in progress (gRPC UNAVAILABLE). Retry shortly. */
 export class SxSandboxBusy
@@ -47,7 +53,13 @@ export class SxSandboxBusy
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 14 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The workspace isn't in Modal's SX (persistent) sandboxes beta (gRPC PERMISSION_DENIED). */
 export class SxSandboxesNotAvailable
@@ -59,7 +71,13 @@ export class SxSandboxesNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7, message: { includes: "are not available for this workspace" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The SX sandbox doesn't exist (gRPC NOT_FOUND). */
 export class SxSandboxNotFound
@@ -71,7 +89,13 @@ export class SxSandboxNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
 export type GPUType =

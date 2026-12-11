@@ -32,7 +32,12 @@ export class DidTooLong
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "DidTooLong" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidEmail`. */
 export class InvalidEmail
@@ -43,7 +48,12 @@ export class InvalidEmail
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidEmail" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidInitiation`. */
 export class InvalidInitiation
@@ -54,7 +64,12 @@ export class InvalidInitiation
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidInitiation" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `RegionNotSupported`. */
 export class RegionNotSupported
@@ -65,7 +80,12 @@ export class RegionNotSupported
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "RegionNotSupported" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface BeginRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */

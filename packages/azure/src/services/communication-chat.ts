@@ -46,7 +46,10 @@ export class ChatThreadAccessDenied
     [{ status: 403, body: { "/CommunicationError/Code": "Forbidden" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CommunicationErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The chat thread does not exist (HTTP 404 `CommunicationError.Code` `NotFound`). */
@@ -59,7 +62,13 @@ export class ChatThreadNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/CommunicationError/Code": "NotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The user access token is missing, malformed, expired, revoked, or not a Communication Services user token (HTTP 401 with an empty body; Chat accepts no Microsoft Entra tokens). */
 export class ChatUserTokenRejected
@@ -75,7 +84,10 @@ export class ChatUserTokenRejected
     [{ status: 401 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CommunicationErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The identifier kind, for example 'communicationUser' or 'phoneNumber'. */

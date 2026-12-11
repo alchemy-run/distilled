@@ -38,7 +38,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: DataDeletionConflict | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateDataDeletionRequestRequestVariablesValue {

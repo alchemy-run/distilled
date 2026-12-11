@@ -38,7 +38,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CustomerTaskBulkUpdateError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -54,7 +57,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CustomerTaskBulkUpdateError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** * `open` - Open * `in_progress` - In progress * `completed` - Completed * `canceled` - Canceled */

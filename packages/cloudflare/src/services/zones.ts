@@ -89,7 +89,13 @@ export class CustomNameserverSetNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1001, message: { includes: "Custom Nameserver set doesn't exist" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DomainNotRegistered
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -100,7 +106,13 @@ export class DomainNotRegistered
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1099 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -111,7 +123,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidDomain
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -122,7 +140,13 @@ export class InvalidDomain
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidZoneIdentifier
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -133,7 +157,13 @@ export class InvalidZoneIdentifier
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 9109, message: { includes: "Invalid zone identifier" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SubdomainNotAllowed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -144,7 +174,13 @@ export class SubdomainNotAllowed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1116 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ZoneAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -155,7 +191,13 @@ export class ZoneAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1061 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ZoneCreationBlocked
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -166,7 +208,13 @@ export class ZoneCreationBlocked
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1052 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ZoneHoldNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -177,7 +225,13 @@ export class ZoneHoldNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1003, message: { includes: "No Zone Hold Found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ZoneHoldsRequireEnterprise
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -188,7 +242,13 @@ export class ZoneHoldsRequireEnterprise
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1005, message: { includes: "Zone holds are only available on Enterprise zones" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ZoneQuotaExceeded
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -199,7 +259,13 @@ export class ZoneQuotaExceeded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "zone quota" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface EnvironmentsCreateRequestEnvironmentsItemPosition {
   /** The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length. */

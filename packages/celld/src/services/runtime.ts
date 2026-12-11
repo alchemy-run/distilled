@@ -33,7 +33,12 @@ export class D1ExecutionError
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { matches: "^D1_(?:EXEC_)?ERROR:" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** peer protocol version is incompatible */
 export class PeerIncompatibleVersion
@@ -44,7 +49,12 @@ export class PeerIncompatibleVersion
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 426 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** peer request replay rejected */
 export class PeerReplayRejected
@@ -55,7 +65,12 @@ export class PeerReplayRejected
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: "peer request replay rejected" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** peer request targets a different node session */
 export class PeerWrongTarget
@@ -66,7 +81,12 @@ export class PeerWrongTarget
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: "peer request targets a different node session" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type KvDeleteOperation = "delete";
 export type Strings = Array<string>;

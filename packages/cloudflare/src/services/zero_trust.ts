@@ -597,7 +597,13 @@ export class AccessApplicationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "unknown_application" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessBookmarkNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -608,7 +614,13 @@ export class AccessBookmarkNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 12045 }, { code: 12135 }, { code: 11021 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessCertificateNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -619,7 +631,13 @@ export class AccessCertificateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 12135 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessCertificateQuotaExceeded
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -633,7 +651,13 @@ export class AccessCertificateQuotaExceeded
       },
     ),
     [{ code: 12130, message: { includes: "maximum number of certificates" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessCustomPageNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -644,7 +668,13 @@ export class AccessCustomPageNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 12135 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessCustomPagesNotEntitled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -655,7 +685,13 @@ export class AccessCustomPagesNotEntitled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 12133, message: { includes: "does not have permission for custom pages" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessDestinationConflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -666,7 +702,13 @@ export class AccessDestinationConflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ message: { includes: "destination belongs to another application" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessGroupNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -677,7 +719,13 @@ export class AccessGroupNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 12152 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessIdentityProviderNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -691,7 +739,13 @@ export class AccessIdentityProviderNotFound
       },
     ),
     [{ code: 12135 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessPolicyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -702,7 +756,13 @@ export class AccessPolicyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 12135 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessReferenceNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -713,7 +773,13 @@ export class AccessReferenceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessServiceTokenNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -724,7 +790,13 @@ export class AccessServiceTokenNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 12135 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AccessTagNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -735,7 +807,13 @@ export class AccessTagNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 12135 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CannotDeleteDefaultGatewayLocation
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -749,7 +827,13 @@ export class CannotDeleteDefaultGatewayLocation
       },
     ),
     [{ code: 1217 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CannotDemoteDefaultGatewayLocation
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -763,7 +847,13 @@ export class CannotDemoteDefaultGatewayLocation
       },
     ),
     [{ code: 1216 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DeviceNetworkNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -774,7 +864,13 @@ export class DeviceNetworkNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 2053 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DevicePolicyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -785,7 +881,13 @@ export class DevicePolicyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 2052 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DevicePostureIntegrationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -799,7 +901,13 @@ export class DevicePostureIntegrationNotFound
       },
     ),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DexTestNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -810,7 +918,13 @@ export class DexTestNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DlpEntryNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -821,7 +935,13 @@ export class DlpEntryNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DlpProfileNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -832,7 +952,13 @@ export class DlpProfileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DuplicateTunnelName
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -843,7 +969,13 @@ export class DuplicateTunnelName
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1013 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -854,7 +986,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class GatewayCertificateInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -865,7 +1003,13 @@ export class GatewayCertificateInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 2118 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class GatewayCertificateNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -876,7 +1020,13 @@ export class GatewayCertificateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 2027 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class GatewayCertificateQuotaReached
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -895,7 +1045,13 @@ export class GatewayCertificateQuotaReached
         message: { includes: "Up to 3 certificates may be created in a 24 hour period" },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class GatewayListNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -906,7 +1062,13 @@ export class GatewayListNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 2218 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class GatewayLocationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -917,7 +1079,13 @@ export class GatewayLocationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1103 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class HostnameRouteAlreadyRouted
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -928,7 +1096,13 @@ export class HostnameRouteAlreadyRouted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409, message: { includes: "already routed to another tunnel" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class HostnameRouteNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -939,7 +1113,13 @@ export class HostnameRouteNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidPostureIntegrationConfig
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -953,7 +1133,13 @@ export class InvalidPostureIntegrationConfig
       },
     ),
     [{ status: 400, message: { includes: "invalid posture integration request" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class IpProxyEndpointsRequireEnterprise
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -967,7 +1153,13 @@ export class IpProxyEndpointsRequireEnterprise
       },
     ),
     [{ code: 2009 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class McpPortalHostnameInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -978,7 +1170,13 @@ export class McpPortalHostnameInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "already in use in a different MCP Portal" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class McpPortalNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -989,7 +1187,13 @@ export class McpPortalNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class McpServerInvalidId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1000,7 +1204,13 @@ export class McpServerInvalidId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "String must contain at most 32 character(s)" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class McpServerNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1011,7 +1221,13 @@ export class McpServerNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Upstream MCP discovery failed. The response body preserves the upstream error and error_details. */
 export class McpServerSyncFailure
@@ -1023,7 +1239,13 @@ export class McpServerSyncFailure
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 200, body: { "/success": false, "/result/status": "error" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OrganizationAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1034,7 +1256,13 @@ export class OrganizationAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 11002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OrganizationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1045,7 +1273,13 @@ export class OrganizationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PostureRuleNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1056,7 +1290,13 @@ export class PostureRuleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6024 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ProxyEndpointNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1067,7 +1307,13 @@ export class ProxyEndpointNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 2002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class RiskScoringIntegrationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1081,7 +1327,13 @@ export class RiskScoringIntegrationNotFound
       },
     ),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TargetNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1092,7 +1344,13 @@ export class TargetNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TunnelConfigurationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1103,7 +1361,13 @@ export class TunnelConfigurationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1055 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TunnelNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1114,7 +1378,13 @@ export class TunnelNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002 }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TunnelTokenNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1125,7 +1395,13 @@ export class TunnelTokenNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1054 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VirtualNetworkConflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1136,7 +1412,13 @@ export class VirtualNetworkConflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1014 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VirtualNetworkNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -1147,7 +1429,13 @@ export class VirtualNetworkNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1046 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface ActivateGatewayCertificateRequest {
   /** Specify the Cloudflare account identifier. */

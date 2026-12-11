@@ -170,7 +170,10 @@ export class AlreadyExistsException
     ],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class CommitFailedException
@@ -193,7 +196,10 @@ export class CommitFailedException
     ],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class CommitStateUnknownException
@@ -213,7 +219,10 @@ export class CommitStateUnknownException
     [{ status: 500 }, { status: 502 }, { status: 504 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NamespaceNotEmptyException
@@ -232,7 +241,10 @@ export class NamespaceNotEmptyException
     ],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NoSuchFunctionException
@@ -248,7 +260,10 @@ export class NoSuchFunctionException
     [{ status: 404, body: { "/error/type": "NoSuchFunctionException" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NoSuchNamespaceException
@@ -271,7 +286,10 @@ export class NoSuchNamespaceException
     ],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NoSuchPlanIdException
@@ -287,7 +305,10 @@ export class NoSuchPlanIdException
     [{ status: 404, body: { "/error/type": "NoSuchPlanIdException" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NoSuchPlanTaskException
@@ -303,7 +324,10 @@ export class NoSuchPlanTaskException
     [{ status: 404, body: { "/error/type": "NoSuchPlanTaskException" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NoSuchTableException
@@ -322,7 +346,10 @@ export class NoSuchTableException
     ],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NoSuchViewException
@@ -338,7 +365,10 @@ export class NoSuchViewException
     [{ status: 404, body: { "/error/type": "NoSuchViewException" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NoSuchWarehouseException
@@ -354,7 +384,10 @@ export class NoSuchWarehouseException
     [{ status: 404, body: { "/error/type": "NoSuchWarehouseException" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntityException
@@ -370,7 +403,10 @@ export class UnprocessableEntityException
     [{ status: 422, body: { "/error/type": "UnprocessableEntityException" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IcebergErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnsupportedOperationException
@@ -386,7 +422,10 @@ export class UnsupportedOperationException
     [{ status: 406, body: { "/error/type": "UnsupportedOperationException" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CancelPlanningRequestXIcebergAccessDelegationItem =

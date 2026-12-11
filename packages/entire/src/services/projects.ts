@@ -38,7 +38,9 @@ export class ProjectNameInUse
     [{ status: 409, message: { includes: "project name already in use" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The name is not a valid project name: at most 32 lowercase letters, digits, `.` and `-` (HTTP 400, `project/name-invalid`). */
@@ -54,7 +56,9 @@ export class ProjectNameInvalid
     [{ status: 400, message: { includes: "invalid project name" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CreateProjectRequestOwnerType = "org" | "account";

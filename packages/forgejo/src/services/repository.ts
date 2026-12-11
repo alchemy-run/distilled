@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -75,7 +81,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIForbiddenError | APIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Locked
@@ -91,7 +100,10 @@ export class Locked
     [{ status: 423 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIRepoArchivedError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -111,7 +123,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APINotFound | APIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -132,7 +147,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIValidationError | APIInvalidTopicsError | APIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AcceptRepoTransferRequest {

@@ -46,7 +46,13 @@ export class KeyVaultSecretDeletedButRecoverable
       },
     ).pipe(C.withConflictError),
     [{ status: 409, body: { "/error/innererror/code": "ObjectIsDeletedButRecoverable" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The secret, the secret version, or the deleted secret does not exist (HTTP 404 `SecretNotFound`). */
 export class KeyVaultSecretNotFound
@@ -58,7 +64,13 @@ export class KeyVaultSecretNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "SecretNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface BackupSecretRequest {
   vaultBaseUrl: string;

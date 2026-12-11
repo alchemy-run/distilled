@@ -36,7 +36,12 @@ export class AutoPauseNotSupported
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, message: { includes: "Auto-pause is not supported" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The sandbox's class or snapshot can't be forked (HTTP 422). */
 export class ForkNotSupported
@@ -47,7 +52,12 @@ export class ForkNotSupported
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, message: { includes: "Forking is not supported" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization's wallet has no (spot) GPU credits (HTTP 400). */
 export class GpuCreditsRequired
@@ -58,7 +68,12 @@ export class GpuCreditsRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { matches: "doesn't have (spot )?GPU credits" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A GPU sandbox must set autoDeleteInterval to 0 (HTTP 400). */
 export class GpuSandboxNotEphemeral
@@ -69,7 +84,12 @@ export class GpuSandboxNotEphemeral
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "GPU sandboxes must be ephemeral" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization's tier restricts network access, so sandbox-level network settings are refused (HTTP 400). */
 export class NetworkAccessRestricted
@@ -80,7 +100,12 @@ export class NetworkAccessRestricted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "Network access is restricted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The sandbox's class can't be paused (HTTP 422). */
 export class PauseNotSupported
@@ -91,7 +116,12 @@ export class PauseNotSupported
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, message: { includes: "Pausing is not supported" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization doesn't have per-sandbox queue timeouts (HTTP 403). */
 export class QueueTimeoutNotEnabled
@@ -102,7 +132,12 @@ export class QueueTimeoutNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Queue timeout is not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Region quota by sandbox is served to Daytona's runners only; an organization API key is refused (HTTP 403). */
 export class RegionQuotaRunnerOnly
@@ -113,7 +148,12 @@ export class RegionQuotaRunnerOnly
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Invalid authentication context" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A sandbox with that name already exists (HTTP 409). */
 export class SandboxAlreadyExists
@@ -124,7 +164,12 @@ export class SandboxAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The sandbox booted from a snapshot, not a build, so it has no build logs (HTTP 404). */
 export class SandboxHasNoBuildInfo
@@ -135,7 +180,12 @@ export class SandboxHasNoBuildInfo
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "has no build info" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The sandbox does not exist (HTTP 404). */
 export class SandboxNotFound
@@ -146,7 +196,12 @@ export class SandboxNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Daytona deployment doesn't serve the resize endpoint; Daytona Cloud answers 404 "Cannot POST /api/sandbox/{id}/resize". */
 export class SandboxResizeUnavailable
@@ -157,7 +212,12 @@ export class SandboxResizeUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { matches: "^Cannot POST /api/sandbox/[^/]+/resize" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** CPU, memory, disk, GPU count and GPU type come from the snapshot; a create that also sets them is refused (HTTP 400). */
 export class SandboxResourcesFromSnapshot
@@ -177,7 +237,12 @@ export class SandboxResourcesFromSnapshot
         message: { includes: "Cannot specify GPU type when creating sandbox from snapshot" },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The deployment serves sandbox telemetry through its Analytics API instead (the telemetry module); these endpoints answer 403. */
 export class TelemetryEndpointsDisabled
@@ -188,7 +253,12 @@ export class TelemetryEndpointsDisabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Telemetry endpoints are disabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Windows sandboxes need a higher tier, or access granted by Daytona support (HTTP 403). */
 export class WindowsSandboxesUnavailable
@@ -199,7 +269,12 @@ export class WindowsSandboxesUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Windows sandboxes are not available" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface GangNodeResources {
   /** CPU cores for the appended node. */

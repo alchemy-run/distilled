@@ -39,7 +39,9 @@ export class OrgCreationLimitReached
     [{ status: 409, message: { includes: "organization creation limit reached" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The name is not a valid org name: lowercase letters, digits, `.` and `-` (HTTP 400). */
@@ -55,7 +57,9 @@ export class OrgNameInvalid
     [{ status: 400, message: { includes: "invalid org name" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AcceptInvitationRequest {

@@ -34,7 +34,12 @@ export class InvalidTokenExchangeRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/error": "invalid_request" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The token service refused the exchange: the JWT is malformed, expired, or signed with an unknown key, the binding (`audience`) does not exist, or the token's claims fail the provider's or the binding's condition. Limrun answers each of these with the same `invalid_grant`. */
 export class SubjectTokenRejected
@@ -45,7 +50,12 @@ export class SubjectTokenRejected
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/error": "invalid_grant" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The token service supports only the `urn:ietf:params:oauth:grant-type:token-exchange` grant. */
 export class UnsupportedGrantType
@@ -56,7 +66,12 @@ export class UnsupportedGrantType
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/error": "unsupported_grant_type" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Always `urn:ietf:params:oauth:grant-type:token-exchange`. */
 export type ExchangeTokenRequestGrantType = "urn:ietf:params:oauth:grant-type:token-exchange";

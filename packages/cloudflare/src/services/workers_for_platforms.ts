@@ -114,7 +114,13 @@ export class D1DatabaseNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10181 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DispatchNamespaceAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -128,7 +134,13 @@ export class DispatchNamespaceAlreadyExists
       },
     ),
     [{ code: 100120 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DispatchNamespaceNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -139,7 +151,13 @@ export class DispatchNamespaceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 100119 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DispatchNamespaceScriptNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -153,7 +171,13 @@ export class DispatchNamespaceScriptNotFound
       },
     ),
     [{ code: 10007 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DurableObjectClassNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -164,7 +188,13 @@ export class DurableObjectClassNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10061 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DurableObjectExportsOrphaned
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -175,7 +205,13 @@ export class DurableObjectExportsOrphaned
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 100402, message: { includes: "orphaned_provisioned_namespace" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DurableObjectNamespaceNameInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -189,7 +225,13 @@ export class DurableObjectNamespaceNameInUse
       },
     ),
     [{ code: 10065 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DurableObjectRenamedToOccupied
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -203,7 +245,13 @@ export class DurableObjectRenamedToOccupied
       },
     ),
     [{ code: 100402, message: { includes: "tombstone_renamed_to_occupied" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -214,7 +262,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class HyperdriveConfigNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -225,7 +279,13 @@ export class HyperdriveConfigNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10157 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class KVNamespaceNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -236,7 +296,13 @@ export class KVNamespaceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10041 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MtlsCertificateNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -247,7 +313,13 @@ export class MtlsCertificateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 100143 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class QueueNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -258,7 +330,13 @@ export class QueueNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 11000 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class R2BucketNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -269,7 +347,13 @@ export class R2BucketNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10085 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SecretNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -280,7 +364,13 @@ export class SecretNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10056 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SecretsStoreBindingNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -291,7 +381,13 @@ export class SecretsStoreBindingNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10182 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ServiceBindingNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -302,7 +398,13 @@ export class ServiceBindingNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10144 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnknownWorkerEntrypoint
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -313,7 +415,13 @@ export class UnknownWorkerEntrypoint
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10375 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VectorizeIndexNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -324,7 +432,13 @@ export class VectorizeIndexNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10159 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class WorkerHasNoVersions
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -335,7 +449,13 @@ export class WorkerHasNoVersions
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "has no versions" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type DispatchNamespacesScriptsSecretsBulkUpdateRequestSecretsValueSecretTextType =
   "secret_text";
