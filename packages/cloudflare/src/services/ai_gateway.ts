@@ -120,6 +120,11 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   workersAiBillingMode: "workers_ai_billing_mode",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  setupIntentId: "setup_intent_id",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -6664,10 +6669,11 @@ function __c10(j: number): any {
           ["amount", "status", "threshold"],
           ["amount", "clientSecret", "setupIntentId", "status", "threshold"],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(161, __c10, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(161, __c10, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "CreateBillingTopupConfigResponse" });
   }
 }

@@ -163,6 +163,11 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   wordLimit: "word_limit",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  accountId: "account_id",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -11806,6 +11811,7 @@ function __c40(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
@@ -11995,6 +12001,7 @@ function __c42(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
@@ -12229,6 +12236,7 @@ function __c46(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
@@ -13228,6 +13236,7 @@ function __c55(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
@@ -13361,6 +13370,7 @@ function __c55(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 5:
       return S.suspend(() =>
@@ -14210,6 +14220,7 @@ function __c73(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
@@ -14451,6 +14462,7 @@ function __c79(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 1:
       return S.suspend(() =>
@@ -14590,6 +14602,7 @@ function __c79(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 4:
       return S.suspend(() =>
@@ -14960,6 +14973,7 @@ function __c83(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
@@ -15083,6 +15097,7 @@ function __c83(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 4:
       return S.suspend(() =>
@@ -15309,6 +15324,7 @@ function __c87(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 1:
       return S.suspend(() =>
@@ -15449,6 +15465,7 @@ function __c87(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 4:
       return S.suspend(() =>
@@ -15714,6 +15731,7 @@ function __c92(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 1:
       return S.suspend(() =>
@@ -15852,6 +15870,7 @@ function __c92(j: number): any {
             "username",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 4:
       return S.suspend(() =>

@@ -131,6 +131,11 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   xOriginatingIp: "x_originating_ip",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  recipientEmails: "recipient_emails",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -6960,7 +6965,10 @@ function __c22(j: number): any {
 function __c23(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.Unknown.pipe(
+        /*@__PURE__*/ T.UnionCases([[], []]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
+      );
     case 1:
       return S.suspend(() =>
         S.Struct({

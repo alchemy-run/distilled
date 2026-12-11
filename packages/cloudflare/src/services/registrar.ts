@@ -41,6 +41,11 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   updatedAt: "updated_at",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  transferCost: "transfer_cost",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -1395,6 +1400,7 @@ function __c8(j: number): any {
           ["pricing", "transferable", "name", "reasons"],
           ["transferable", "name", "pricing", "reasons"],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 4:
       return S.Record(S.String, __S(67, __c8, 3));
