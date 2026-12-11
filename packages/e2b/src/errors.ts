@@ -90,7 +90,7 @@ export type DefaultErrors =
 export const E2BServiceErrors = API_ERRORS;
 export type E2BServiceError = InstanceType<(typeof E2BServiceErrors)[number]>;
 
-/** A webhook delivery whose signature doesn't match the secret, or that is too old. */
+/** A webhook delivery whose signature doesn't match the secret. */
 export class E2BWebhookSignatureError
   extends /*@__PURE__*/ Schema.TaggedError<E2BWebhookSignatureError>()("E2BWebhookSignatureError", {
     message: Schema.String,

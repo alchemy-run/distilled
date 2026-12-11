@@ -85,6 +85,9 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySign
     return yield* fail("The x-ascii-timestamp header is not a number of seconds");
   }
   const tolerance = options.toleranceSeconds ?? DEFAULT_WEBHOOK_TOLERANCE_SECONDS;
+  if (!Number.isFinite(tolerance) || tolerance < 0) {
+    return yield* fail("The tolerance must be a non-negative number of seconds");
+  }
   if (tolerance > 0) {
     const now = (yield* Clock.currentTimeMillis) / 1000;
     if (Math.abs(now - Number(timestamp)) > tolerance) {
