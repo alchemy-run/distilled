@@ -1,0 +1,491 @@
+{
+  "description": "The Service Usage v1beta1 discovery spec models consumerQuotaMetrics, limits, adminOverrides, and consumerOverrides paths with a single greedy `{+name}` or `{+parent}` label (e.g. `v1beta1/{+parent}/consumerOverrides`). However, metric IDs (e.g. `compute.googleapis.com/cpus`) and limit IDs (e.g. `/project/region`) contain literal `/` characters that the API requires to be percent-encoded as `%2F` inside a single path segment (as shown in the discovery parameter examples like `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/consumerOverrides` and enforced by the discovery `pattern` regex `^[^/]+/[^/]+/services/[^/]+/consumerQuotaMetrics/[^/]+/limits/[^/]+$`). Because `{+param}` greedy expansion splits on `/` and percent-encodes each segment, passing raw `/` splits into extra path segments while passing `%2F` double-encodes to `%252F`, causing HTTP 400/404 responses from Google. This patch splits the greedy label into `{+service}` plus single-segment `{metricId}`, `{limitId}`, and `{overrideId}` labels matching the discovery `flatPath` so `GcpProtocol` percent-encodes metric and limit IDs once, while avoiding collisions with `QuotaOverride.metric` and `QuotaOverride.name`.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#GetServicesConsumerQuotaMetricsRequest/members/name"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#GetServicesConsumerQuotaMetricsRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#GetServicesConsumerQuotaMetricsRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#GetServicesConsumerQuotaMetrics/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#GetServicesConsumerQuotaMetricsLimitsRequest/members/name"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#GetServicesConsumerQuotaMetricsLimitsRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#GetServicesConsumerQuotaMetricsLimitsRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#GetServicesConsumerQuotaMetricsLimitsRequest/members/limitId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#GetServicesConsumerQuotaMetricsLimits/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/parent"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/limitId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsAdminOverrides/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/adminOverrides"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/parent"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/limitId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsAdminOverrides/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/adminOverrides"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/name"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/limitId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/overrideId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The server-generated ID of the admin override (e.g. `4a3f2c1d`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsAdminOverrides/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/adminOverrides/{overrideId}"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/name"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/limitId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesRequest/members/overrideId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The server-generated ID of the admin override (e.g. `4a3f2c1d`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsAdminOverrides/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/adminOverrides/{overrideId}"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/parent"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/limitId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#ListServicesConsumerQuotaMetricsLimitsConsumerOverrides/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/consumerOverrides"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/parent"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/limitId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#CreateServicesConsumerQuotaMetricsLimitsConsumerOverrides/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/consumerOverrides"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/name"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/limitId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/overrideId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The server-generated ID of the consumer override (e.g. `4a3f2c1d`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#PatchServicesConsumerQuotaMetricsLimitsConsumerOverrides/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/consumerOverrides/{overrideId}"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/name"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/service",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The resource name of the consumer and service (e.g. `projects/123/services/compute.googleapis.com`, `folders/345/services/...`, or `organizations/456/services/...`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/metricId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota metric name (e.g. `compute.googleapis.com/cpus`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/limitId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The unencoded quota limit ID (e.g. `/project/region`). Sent percent-encoded as a single path segment.",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest/members/overrideId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The server-generated ID of the consumer override (e.g. `4a3f2c1d`).",
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.gcp.serviceusage_v1beta1#DeleteServicesConsumerQuotaMetricsLimitsConsumerOverrides/traits/smithy.api#http/uri",
+      "value": "v1beta1/{+service}/consumerQuotaMetrics/{metricId}/limits/{limitId}/consumerOverrides/{overrideId}"
+    }
+  ]
+}
