@@ -1,10 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import * as Effect from "effect/Effect";
 /**
  * PosthogProtocol -- hand-written.
  *
@@ -25,6 +18,14 @@ import * as Effect from "effect/Effect";
  *             HTTP-status classes (with retryAfter on retryable statuses),
  *             falling back to `UnknownPosthogError`.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
+import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import { Credentials } from "./credentials.ts";

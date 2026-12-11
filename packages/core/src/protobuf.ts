@@ -16,6 +16,7 @@
  * `optional`, message fields and `oneof` members) are omitted when absent.
  * Enum numbers map back to names, and unknown fields are skipped.
  */
+
 import { fromBase64Url, toBase64 } from "./base64.ts";
 import { setOwnKey } from "./plain-values.ts";
 

@@ -1,10 +1,11 @@
-import { makeAnnotation } from "@distilled.cloud/core/trait";
 /**
  * The AWS protocol traits other than restXml (which ships with
  * `@distilled.cloud/s3`), and the SigV2 auth trait. `./traits.ts` re-exports
  * them next to the shared traits, so generated services read every trait
  * from one `T` namespace.
  */
+
+import { makeAnnotation } from "@distilled.cloud/core/trait";
 import {
   type AwsAuthSigv2Trait,
   awsAuthSigv2Symbol,

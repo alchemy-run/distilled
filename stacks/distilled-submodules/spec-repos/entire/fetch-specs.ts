@@ -16,6 +16,7 @@
  * Usage:
  *   node fetch-specs.ts
  */
+
 import { existsSync, mkdirSync } from "fs";
 import { writeFile } from "fs/promises";
 

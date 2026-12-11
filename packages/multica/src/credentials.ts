@@ -17,6 +17,7 @@
  * http(s) origin, or a workspace ID that would break the header is a
  * `ConfigError` at setup, and no call fails for it (`AGENTS.md` rule 18).
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";

@@ -5,6 +5,7 @@
  * using the category system. This module provides base error types and utilities
  * that are used across all SDKs.
  */
+
 import * as Duration from "effect/Duration";
 import * as Category from "./category.ts";
 import * as Schema from "./schema-lite-typed.ts";

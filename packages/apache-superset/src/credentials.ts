@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Apache Superset credentials -- hand-written.
  *
@@ -11,6 +10,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * `POST /api/v1/security/login`. Spec paths already include `/api/v1`, so
  * `apiBaseUrl` is the instance origin.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

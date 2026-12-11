@@ -12,6 +12,7 @@
  * The module imports nothing heavy: every bundle that sends a request loads
  * it.
  */
+
 import * as Fiber from "effect/Fiber";
 
 interface LastRequest {

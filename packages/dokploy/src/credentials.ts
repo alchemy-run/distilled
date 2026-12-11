@@ -11,6 +11,7 @@
  * is served under its `/api` path. The environment variables are the ones
  * the official Dokploy CLI reads.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

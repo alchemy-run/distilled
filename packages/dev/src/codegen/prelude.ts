@@ -1,4 +1,3 @@
-import { isForwardRef } from "./graph.ts";
 /**
  * Smithy prelude scalar baselines + reference resolvers for the SDK
  * generators (dev-time only).
@@ -8,6 +7,8 @@ import { isForwardRef } from "./graph.ts";
  * richer models (AWS) emit real timestamp/blob schemas themselves and only
  * fall back here for untyped scalars.
  */
+
+import { isForwardRef } from "./graph.ts";
 import { isPrelude, local } from "./naming.ts";
 
 /** Prelude shape → schema expression (JSON-wire flavor). */

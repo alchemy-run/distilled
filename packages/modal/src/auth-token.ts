@@ -1,4 +1,3 @@
-import { fromBase64Url } from "@distilled.cloud/core/base64";
 /**
  * Modal auth tokens -- hand-written.
  *
@@ -8,6 +7,8 @@ import { fromBase64Url } from "@distilled.cloud/core/base64";
  * lifetime has passed; {@link withAuthToken} does the same for any
  * `Credentials`.
  */
+
+import { fromBase64Url } from "@distilled.cloud/core/base64";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Effect from "effect/Effect";

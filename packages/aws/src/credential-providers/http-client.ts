@@ -2,6 +2,7 @@
  * How the providers that call an HTTP endpoint get a client and read a
  * response.
  */
+
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";

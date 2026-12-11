@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 /**
  * patches — find RFC-6902 patches a package's spec no longer needs.
  *
@@ -32,6 +30,9 @@ import { join } from "node:path";
  * Every verdict is one-at-a-time: delete, `pnpm generate <pkg>`, and audit
  * again until the list is empty.
  */
+
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import {
   auditPackage,
   renameMaps,

@@ -1,10 +1,3 @@
-import {
-  getItems,
-  getPath,
-  isTerminalToken,
-  missingPaginationConfig,
-  type PaginationStrategy,
-} from "@distilled.cloud/core/pagination";
 /**
  * Graph API cursor pagination -- hand-written.
  *
@@ -21,6 +14,14 @@ import {
  * `paging.cursors.after` back as `after` until `paging.next` is absent, a page
  * comes back empty, or the cursor stops moving.
  */
+
+import {
+  getItems,
+  getPath,
+  isTerminalToken,
+  missingPaginationConfig,
+  type PaginationStrategy,
+} from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

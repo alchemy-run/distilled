@@ -14,6 +14,7 @@
  *
  * Uses the `gh` CLI with GH_TOKEN and GH_REPO.
  */
+
 import { execFileSync } from "node:child_process";
 
 const TITLE = "Nightly compatibility run failed";

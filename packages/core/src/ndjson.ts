@@ -9,6 +9,7 @@
  * fails with the SDK's parse error. Only programs that call such an
  * operation bundle this module and `effect/Stream`.
  */
+
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 import type { StreamFraming } from "./protocol-rest.ts";

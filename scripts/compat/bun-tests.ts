@@ -8,6 +8,7 @@
  * Needs `bun` on PATH. Bun runs vitest itself (`bun --bun`), so the tests
  * and core's code run on Bun's runtime and its `node:*` modules.
  */
+
 import { spawnSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as os from "node:os";

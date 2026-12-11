@@ -55,6 +55,7 @@
  * wrong or incomplete (a member only prose describes, a type a sample gets
  * wrong), the fix is an RFC-6902 patch in `patches/`.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 

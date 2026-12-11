@@ -7,6 +7,7 @@
  * as `Authorization: Bearer <token>`; `CredentialsFromEnv` reads
  * `SUPABASE_ACCESS_TOKEN`.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

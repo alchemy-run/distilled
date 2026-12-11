@@ -3,6 +3,7 @@
  * any of the forms a server hands it over, and the endpoint's secret as text
  * or `Redacted`. Each SDK keeps its own signature scheme and error class.
  */
+
 import type * as Redacted from "effect/Redacted";
 
 /** The raw request body, exactly as it was sent. */

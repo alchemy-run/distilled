@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Customer.io credentials -- hand-written.
  *
@@ -7,6 +6,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * on the calling fiber). The Journeys App API authenticates with an App API
  * Key as `Authorization: Bearer <apiKey>`.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

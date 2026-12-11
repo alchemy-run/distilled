@@ -9,6 +9,7 @@
  * Notion requires the `Notion-Version` header on every request. It defaults
  * to the version this package is generated against.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

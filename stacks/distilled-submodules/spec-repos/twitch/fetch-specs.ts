@@ -27,6 +27,7 @@
  * The script fails, writing nothing, when the index links no page, a page is
  * missing, or a page has no `### Endpoint` section.
  */
+
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 

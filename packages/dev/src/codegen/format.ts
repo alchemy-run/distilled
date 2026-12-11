@@ -10,6 +10,7 @@
  * Lives here so the shared {@link runGeneratorCli} and the providers with
  * their own pipelines run the identical step.
  */
+
 import { spawn } from "node:child_process";
 import { Console, Effect } from "effect";
 

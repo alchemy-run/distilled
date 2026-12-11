@@ -5,6 +5,7 @@
  * `dist/` is uploaded as public assets — so drop them here, then print what
  * the build was made of.
  */
+
 import { readdir, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";

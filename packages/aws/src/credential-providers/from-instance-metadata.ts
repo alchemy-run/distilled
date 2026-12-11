@@ -1,9 +1,10 @@
-import * as Effect from "effect/Effect";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as Option from "effect/Option";
 /**
  * Credentials of the EC2 instance role, from the instance metadata service.
  */
+
+import * as Effect from "effect/Effect";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Option from "effect/Option";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import { createLazyProvider } from "../credentials-service.ts";
 import { type CredentialSource, CredentialSourceError, env, retry } from "./credential-source.ts";

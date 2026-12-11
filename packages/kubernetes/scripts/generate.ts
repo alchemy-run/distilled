@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * Kubernetes Effect SDK.
@@ -18,6 +17,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * `metadata.continue` token predates the v0 pagination heuristics, and v0
  * emitted every list op as a plain operation — v1 mirrors that.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";

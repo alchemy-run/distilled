@@ -7,6 +7,7 @@
  * traversal advances `offset` by what it received. The token- and
  * cursor-paged lists (Site Manager, Carrier Fabric) use core's strategies.
  */
+
 import {
   getPath,
   type PaginatedTrait,

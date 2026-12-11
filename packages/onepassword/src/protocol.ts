@@ -1,11 +1,3 @@
-import { toBase64 } from "@distilled.cloud/core/base64";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorInfo,
-  type RestParseErrorInfo,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * 1Password protocols -- hand-written. Every 1Password API is plain JSON
  * REST, so each protocol is one `restProtocol` call from
@@ -28,6 +20,15 @@ import {
  *             operation's typed error classes by status, then the shared
  *             HTTP-status classes, then {@link UnknownOnepasswordError}.
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import {

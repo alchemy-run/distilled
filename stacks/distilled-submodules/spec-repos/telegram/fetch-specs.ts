@@ -24,6 +24,7 @@
  *
  * `../specs/_manifest.json` lists every method and type page, sorted.
  */
+
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 

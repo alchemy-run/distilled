@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Infisical credentials -- hand-written.
  *
@@ -8,6 +7,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * sent as `Authorization: Bearer <apiKey>`. Self-hosted instances override
  * the US Cloud default base URL.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -6,6 +6,7 @@
  * ConverseStream span also records usage and finish reason from the stream's
  * events (issue #978).
  */
+
 import { TelemetryDebug } from "@distilled.cloud/core/telemetry-debug";
 import { encodeEvent } from "@distilled.cloud/s3/eventstream/codec";
 import { serializeInputEventOrThrow } from "@distilled.cloud/s3/eventstream/serializer";

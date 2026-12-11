@@ -32,6 +32,7 @@
  * Failures share one RFC 9457 problem document and are dispatched at
  * runtime from the status (`statusToErrorClass: {}`).
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

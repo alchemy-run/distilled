@@ -1,7 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * LinkedIn credentials -- hand-written.
  *
@@ -25,6 +21,11 @@ import { originFromConfig } from "@distilled.cloud/core/protocol-http";
  * ({@link check}): a version that is not `YYYYMM` or a base URL that is not
  * an origin is a `ConfigError` at setup, and no call fails for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

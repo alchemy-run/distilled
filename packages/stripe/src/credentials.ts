@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * Stripe credentials -- hand-written.
  *
@@ -6,6 +5,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * `Credentials` service holds an *effect* that resolves the current
  * credentials on every request. `CredentialsFromEnv` reads `STRIPE_API_KEY`.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

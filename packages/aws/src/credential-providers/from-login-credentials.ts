@@ -1,13 +1,3 @@
-import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from "node:crypto";
-import { dirname, join } from "node:path";
-import { toBase64Url } from "@distilled.cloud/core/base64";
-import { reveal } from "@distilled.cloud/core/redacted";
-import { loadModule } from "@distilled.cloud/core/sdk-error";
-import * as Effect from "effect/Effect";
-import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientError from "effect/http/HttpClientError";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as Redacted from "effect/Redacted";
 /**
  * Credentials cached by `aws login`. The CLI writes a token document under
  * `~/.aws/login/cache`, named after the profile's `login_session`, that
@@ -19,6 +9,17 @@ import * as Redacted from "effect/Redacted";
  * document. Node only -- the cache is a file and the proof needs
  * `node:crypto`.
  */
+
+import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from "node:crypto";
+import { dirname, join } from "node:path";
+import { toBase64Url } from "@distilled.cloud/core/base64";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
+import * as Effect from "effect/Effect";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import {
   createLazyProvider,

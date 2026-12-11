@@ -1,7 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * S2Protocol -- the shared bearer-REST protocol instantiated for S2 (s2.dev).
  *
@@ -21,6 +17,11 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * only that call knows it needs one. A basin that can't be a host label is
  * refused earlier, when the credentials layer is built (./credentials.ts).
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

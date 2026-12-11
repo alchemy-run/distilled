@@ -4,6 +4,7 @@
  * Values are re-declared here rather than imported so the bench does not
  * depend on `alchemy`.
  */
+
 import type { InputOptions, OutputOptions, Plugin } from "rolldown";
 import { purePlugin, type PurePluginStats } from "./pure-plugin.ts";
 

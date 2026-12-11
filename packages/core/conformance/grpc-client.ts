@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 /**
  * The gRPC client under test for the Connect conformance suite.
  *
@@ -14,6 +12,9 @@ import { join } from "node:path";
  * Supported (see grpc-client.yaml): the gRPC protocol over HTTP/2 cleartext,
  * the proto codec, no compression, unary and server-streaming RPCs.
  */
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

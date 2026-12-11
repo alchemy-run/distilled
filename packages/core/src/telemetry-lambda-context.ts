@@ -5,6 +5,7 @@
  * Generated code imports this only where an operation's `inject` has format
  * `lambdaClientContext`. See `packages/dev/src/codegen/telemetry-traits.md`.
  */
+
 import type * as Tracer from "effect/Tracer";
 import { fromBase64, toBase64 } from "./base64.ts";
 import { traceparent } from "./telemetry-message-context.ts";

@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * Typesense credentials -- hand-written.
  *
@@ -7,6 +6,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * caller-supplied base URL. The `Credentials` service holds an *effect* so
  * layers may resolve the key lazily (env, vaults, ...).
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

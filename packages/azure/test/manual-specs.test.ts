@@ -1,4 +1,3 @@
-import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 /**
  * The hand-authored models in manual-specs/ (Service Bus and Event Hubs
  * messaging, Cosmos DB for NoSQL, Kudu), no network: each case runs one
@@ -6,6 +5,8 @@ import * as ResponseValidation from "@distilled.cloud/core/response-validation";
  * auth header, headers, body) and decodes a canned response in strict
  * validation. Error bodies are the ones the live services returned.
  */
+
+import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

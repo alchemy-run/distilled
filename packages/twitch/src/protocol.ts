@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * TwitchProtocol -- the shared bearer-REST protocol instantiated for Helix.
  *
@@ -8,6 +6,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * is `{ "error": "Bad Request", "status": 400, "message": "<why>" }`, which the
  * factory's default extractor reads (`message` first).
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

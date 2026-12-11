@@ -7,6 +7,7 @@
  * root `tsconfig.json`, i.e. exactly what `pnpm typecheck` / `pnpm
  * typecheck:ci` run.
  */
+
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 

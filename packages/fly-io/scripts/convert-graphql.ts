@@ -7,6 +7,7 @@
  * Input:  specs/spec-mirror-fly-io/specs/graphql.json
  * Output: .generated-graphql/fly-io.json
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import {

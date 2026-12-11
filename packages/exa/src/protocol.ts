@@ -1,11 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  type RestErrorInfo,
-  type RestParseErrorInfo,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * Exa protocols -- the shared REST protocol instantiated once per Exa API.
  *
@@ -23,6 +15,15 @@ import {
  * them to the operation's typed errors by status, then core's shared status
  * classes, then {@link UnknownExaError} with `tag` as its code.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

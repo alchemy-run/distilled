@@ -1,7 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { readFileSync } from "node:fs";
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
-import { lintAndFormatGenerated } from "@distilled.cloud/dev/codegen/format";
 /**
  * generate — turn the AWS Smithy models into an Effect SDK.
  *
@@ -22,6 +19,10 @@ import { lintAndFormatGenerated } from "@distilled.cloud/dev/codegen/format";
  *
  * Flags: `--resource <sdkId>` generates a single service (e.g. `s3`).
  */
+
+import { readFileSync } from "node:fs";
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
+import { lintAndFormatGenerated } from "@distilled.cloud/dev/codegen/format";
 import { Schema as S } from "effect";
 import { eventsResourceName, eventsSpec, isEventsModel } from "./events-spec.ts";
 import { SmithyModel, type ServiceShape } from "./model-schema.ts";

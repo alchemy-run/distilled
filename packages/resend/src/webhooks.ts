@@ -1,5 +1,3 @@
-import { reveal } from "@distilled.cloud/core/redacted";
-import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Resend webhook verification -- hand-written.
  *
@@ -22,6 +20,9 @@ import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
  * if (event.type === "email.bounced") event.data.bounce.type;
  * ```
  */
+
+import { reveal } from "@distilled.cloud/core/redacted";
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
 import { ResendWebhookPayloadParseError, ResendWebhookSignatureError } from "./errors.ts";

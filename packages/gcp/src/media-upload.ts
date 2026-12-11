@@ -1,5 +1,3 @@
-import { isEffectStream } from "@distilled.cloud/core/plain-values";
-import type { RawBody, UploadStream } from "@distilled.cloud/core/protocol-rest";
 /**
  * Media upload -- hand-written.
  *
@@ -24,6 +22,9 @@ import type { RawBody, UploadStream } from "@distilled.cloud/core/protocol-rest"
  *     a 5xx, a `PUT` with `Content-Range: bytes *\/<size>` asks how much
  *     arrived, and the upload goes on from there.
  */
+
+import { isEffectStream } from "@distilled.cloud/core/plain-values";
+import type { RawBody, UploadStream } from "@distilled.cloud/core/protocol-rest";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Send from "@distilled.cloud/core/send";
 import { type Chunk, chunksOf } from "@distilled.cloud/upload";

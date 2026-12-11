@@ -11,6 +11,7 @@
  * the official SDKs and for the distilled package each one is compared with,
  * so both sides are measured the same way.
  */
+
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { basename, dirname, extname, join, relative } from "node:path";

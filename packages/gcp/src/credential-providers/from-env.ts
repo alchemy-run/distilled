@@ -1,7 +1,8 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * An access token from the process environment.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

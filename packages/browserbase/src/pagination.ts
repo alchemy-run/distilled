@@ -14,6 +14,7 @@
  *           the next page, so {@link paginateOffset} advances `offset` by the
  *           items it received.
  */
+
 import {
   getPath,
   type PaginatedTrait,

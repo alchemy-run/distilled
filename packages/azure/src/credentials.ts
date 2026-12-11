@@ -1,6 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 /**
  * Azure credential providers -- hand-written.
  *
@@ -33,6 +30,10 @@ import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
  * calling fiber's `HttpClient` when one is in scope (an operation always has
  * one), else the platform `fetch` client.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";

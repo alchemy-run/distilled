@@ -1,11 +1,3 @@
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
-import { cpus, totalmem } from "node:os";
-import { join, resolve } from "node:path";
-import { BASELINES, bundle, fixtureSource } from "./src/bundle.ts";
-import { discoverMissing } from "./src/discover.ts";
-import { METRICS } from "./src/metrics.ts";
 /**
  * Per-SDK benchmarks across every distilled package. Offline.
  *
@@ -17,6 +9,15 @@ import { METRICS } from "./src/metrics.ts";
  *
  * Writes `.out/latest.json` (and `<history>/<timestamp>-<sha>.json`). See README.md.
  */
+
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { cpus, totalmem } from "node:os";
+import { join, resolve } from "node:path";
+import { BASELINES, bundle, fixtureSource } from "./src/bundle.ts";
+import { discoverMissing } from "./src/discover.ts";
+import { METRICS } from "./src/metrics.ts";
 import { runOfficial } from "./src/official-run.ts";
 import type { ProbeRequest } from "./src/probe.ts";
 import { effectSize, packSize, sizeOf } from "./src/size.ts";

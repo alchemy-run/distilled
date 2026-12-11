@@ -9,6 +9,7 @@
  * Outside CI, a conformance suite whose submodule is not fetched is skipped
  * with a note; in CI it fails.
  */
+
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";

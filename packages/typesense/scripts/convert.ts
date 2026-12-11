@@ -10,6 +10,7 @@
  * the YAML parse seam. The RFC-6902 patches in `patches/*.patch.json` are
  * applied to the OpenAPI document before conversion (v0 semantics).
  */
+
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";
 

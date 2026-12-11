@@ -1,9 +1,10 @@
-import type { TreeSize } from "../../repo-size/tree.ts";
 /**
  * Markdown for the `Benchmarks` CI job: a PR run against the main run it is
  * compared with. GitHub renders the Mermaid `xychart-beta` blocks as charts in
  * PR comments and job summaries.
  */
+
+import type { TreeSize } from "../../repo-size/tree.ts";
 import { summaryMarkdown } from "./ci-image.ts";
 import { fmtBytes, fmtMs } from "./util.ts";
 

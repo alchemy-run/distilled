@@ -24,6 +24,7 @@
  * output's: Bedrock `ConverseStream`'s `metadata` carries the token usage
  * and its `messageStop` the finish reason.
  */
+
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

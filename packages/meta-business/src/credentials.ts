@@ -1,7 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidLabel } from "@distilled.cloud/core/protocol-http";
 /**
  * Meta Business credentials -- hand-written.
  *
@@ -24,6 +20,11 @@ import { invalidLabel } from "@distilled.cloud/core/protocol-http";
  * ({@link check}): a missing access token or a version that can't be a URL
  * path segment is a `ConfigError` at setup, and no call fails for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { invalidLabel } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

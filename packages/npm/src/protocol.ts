@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * NpmProtocol -- the shared bearer-REST protocol instantiated for the npm
  * registry API.
@@ -15,6 +13,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * status, then core's shared HTTP status classes, then
  * {@link UnknownNpmError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

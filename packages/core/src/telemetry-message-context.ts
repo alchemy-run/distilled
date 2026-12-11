@@ -4,6 +4,7 @@
  * message attributes. Generated code imports this only where a trait has
  * one. See `packages/dev/src/codegen/telemetry-traits.md`.
  */
+
 import * as Tracer from "effect/Tracer";
 import { parseTraceHeader } from "./telemetry-xray.ts";
 import type { MessageExtract } from "./telemetry.ts";

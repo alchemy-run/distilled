@@ -1,3 +1,5 @@
+/** Mock-transport regressions for the Railway Query SDK. */
+
 import {
   GqlTransport,
   type CompiledOperation,
@@ -21,7 +23,6 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
-/** Mock-transport regressions for the Railway Query SDK. */
 import { describe, expect, test } from "vitest";
 
 /** Answers each request with the next response; the last one repeats. */

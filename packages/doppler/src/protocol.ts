@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  unknownErrorProps,
-  type RestErrorEnvelope,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * DopplerProtocol -- hand-written.
  *
@@ -21,6 +15,13 @@ import {
  *             then the shared HTTP-status classes, then
  *             {@link UnknownDopplerError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  unknownErrorProps,
+  type RestErrorEnvelope,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";

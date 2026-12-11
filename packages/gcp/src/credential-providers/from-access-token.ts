@@ -2,6 +2,7 @@
  * An access token minted outside the SDK, e.g. with
  * `gcloud auth print-access-token`.
  */
+
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import type * as Redacted from "effect/Redacted";

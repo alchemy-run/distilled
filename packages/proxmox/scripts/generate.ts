@@ -14,6 +14,7 @@
  *   wire) have no Smithy equivalent. Convert keeps them in a trait and
  *   {@link lowerFamilies} turns them into template-key records here.
  */
+
 import * as path from "node:path";
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";

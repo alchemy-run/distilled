@@ -17,6 +17,7 @@
  * those, an empty-string token is allowed and the protocol simply omits the
  * Authorization header.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

@@ -1,6 +1,7 @@
 /**
  * Credentials the caller already holds.
  */
+
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";

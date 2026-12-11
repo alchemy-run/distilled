@@ -5,6 +5,7 @@
  * download size of each official SDK with its dependencies, and of the
  * distilled package it is compared with, measured the same way.
  */
+
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";

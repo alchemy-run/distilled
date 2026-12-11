@@ -1,17 +1,3 @@
-import * as API from "@distilled.cloud/core/api";
-import type {
-  DeclaredError,
-  DeclaredErrorClass,
-  DecodeArgs,
-  EncodeArgs,
-  Operation as ProtocolOperation,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import { invalidHostLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
-import * as Send from "@distilled.cloud/core/send";
-import * as Telemetry from "@distilled.cloud/core/telemetry";
 /**
  * AwsProtocol -- AWS's implementation of `@distilled.cloud/core`'s Protocol.
  *
@@ -44,6 +30,21 @@ import * as Telemetry from "@distilled.cloud/core/telemetry";
  * rules) is keyed off the operation config's identity, which `API.make`
  * memoizes -- so it runs once per operation per process.
  */
+
+import * as API from "@distilled.cloud/core/api";
+import type {
+  DeclaredError,
+  DeclaredErrorClass,
+  DecodeArgs,
+  EncodeArgs,
+  Operation as ProtocolOperation,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import { invalidHostLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
+import * as Send from "@distilled.cloud/core/send";
+import * as Telemetry from "@distilled.cloud/core/telemetry";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

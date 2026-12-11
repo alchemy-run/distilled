@@ -1,3 +1,5 @@
+/** Mock-transport regressions for the EAS Query SDK. */
+
 import {
   GqlTransport,
   GraphQLTransportError,
@@ -12,7 +14,6 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
-/** Mock-transport regressions for the EAS Query SDK. */
 import { describe, expect, test } from "vitest";
 
 const answer = (response: GraphQLResponse) => {

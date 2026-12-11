@@ -1,6 +1,3 @@
-import { toBase64 } from "@distilled.cloud/core/base64";
-import { Crypto, timingSafeEqual } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/redacted";
 /**
  * E2B webhook verification -- hand-written.
  *
@@ -21,6 +18,10 @@ import { reveal } from "@distilled.cloud/core/redacted";
  * });
  * ```
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import { Crypto, timingSafeEqual } from "@distilled.cloud/core/crypto";
+import { reveal } from "@distilled.cloud/core/redacted";
 import {
   payloadBytes,
   type WebhookPayload,

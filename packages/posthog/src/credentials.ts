@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * PostHog credentials -- hand-written.
  *
@@ -7,6 +6,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * credentials on every request. The protocol resolves it per request
  * and formats the `Authorization: Bearer <key>` header.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

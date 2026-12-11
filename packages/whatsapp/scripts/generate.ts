@@ -22,6 +22,7 @@
  * operation reaches it, so every tagged shape is rooted here and emitted
  * as a type, like packages/github's webhook payloads.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {

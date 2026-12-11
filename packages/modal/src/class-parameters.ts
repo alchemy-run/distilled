@@ -6,6 +6,7 @@
  * identify the bound function, so they must match what Modal's clients
  * send). This encodes them with the package's descriptors.
  */
+
 import { toBase64 } from "@distilled.cloud/core/base64";
 import { encodeMessageOrThrow } from "@distilled.cloud/core/protobuf";
 import { descriptors } from "./descriptors.ts";

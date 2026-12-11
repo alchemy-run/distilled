@@ -3,6 +3,7 @@
  * validate samples.   node --expose-gc src/probe.ts <module> <samples.json>
  * Prints one JSON line.
  */
+
 import { readFileSync } from "node:fs";
 
 const [modulePath, samplesPath] = process.argv.slice(2) as [string, string];

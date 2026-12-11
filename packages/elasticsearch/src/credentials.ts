@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Elasticsearch credentials -- hand-written.
  *
@@ -10,6 +9,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * `Authorization: ApiKey <key>` (the encoded form produced by the create
  * API key API, or Elastic Cloud's `ELASTIC_API_KEY`).
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,19 +1,3 @@
-import { InternalServerError, InvalidInput } from "@distilled.cloud/core/errors";
-import type {
-  DeclaredErrorClass,
-  DecodeArgs,
-  EncodeArgs,
-  ErrorOf,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import { buildRequest, mapKeys } from "@distilled.cloud/core/protocol-http";
-import {
-  declaredStatusClass,
-  unwrapRedactedDeep,
-  validateSuccess,
-} from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 /**
  * MicrosoftGraphProtocol -- hand-written.
  *
@@ -43,6 +27,23 @@ import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
  *             (`MicrosoftGraphServiceErrors`): the protocol builds one only
  *             from the classes the operation lists.
  */
+
+import { InternalServerError, InvalidInput } from "@distilled.cloud/core/errors";
+import type {
+  DeclaredErrorClass,
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import { buildRequest, mapKeys } from "@distilled.cloud/core/protocol-http";
+import {
+  declaredStatusClass,
+  unwrapRedactedDeep,
+  validateSuccess,
+} from "@distilled.cloud/core/protocol-rest";
+import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";

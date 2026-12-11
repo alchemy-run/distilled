@@ -7,6 +7,7 @@
  * marked `smithy.api#unstable`, so generate writes it to
  * src/unstable-services/. A patch can remove the mark.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

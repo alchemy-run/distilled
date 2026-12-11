@@ -1,6 +1,3 @@
-import { toBase64 } from "@distilled.cloud/core/base64";
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Mux credentials -- hand-written.
  *
@@ -20,6 +17,10 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * resolving the current config, which the protocol runs per request on
  * the calling fiber.
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -16,6 +16,7 @@
  * on a tag. An operation with the mark, or with a tag that has it, is marked
  * `smithy.api#unstable`, so generate writes it to `unstable/netbird`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

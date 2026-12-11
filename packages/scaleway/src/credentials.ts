@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Scaleway credentials -- hand-written.
  *
@@ -14,6 +13,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * The `~/.config/scw/config.yaml` profile file is not read: export the
  * profile's values instead (`scw config dump`).
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as EffectConfig from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

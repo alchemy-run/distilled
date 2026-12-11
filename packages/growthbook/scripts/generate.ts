@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the
  * GrowthBook Effect SDK.
@@ -15,6 +14,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * stamped `smithy.api#paginated` below — the shared OpenAPI converter does
  * not detect that offset/limit shape.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";

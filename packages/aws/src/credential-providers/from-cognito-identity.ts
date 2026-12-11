@@ -1,6 +1,7 @@
 /**
  * Credentials for an Amazon Cognito identity whose id the caller has.
  */
+
 import * as Effect from "effect/Effect";
 import { createLazyProvider, regionFromEnv } from "../credentials-service.ts";
 import type { RegionName } from "../region.ts";

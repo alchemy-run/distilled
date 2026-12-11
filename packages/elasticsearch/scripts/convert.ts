@@ -18,6 +18,7 @@
  * (`@distilled.cloud/elasticsearch/unstable/elasticsearch`). "Generally
  * available" stays stable.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

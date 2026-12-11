@@ -30,6 +30,7 @@
  * HEAD operations are converted too: `exists`, `indices.exists` and `ping`
  * answer with a status and no body.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

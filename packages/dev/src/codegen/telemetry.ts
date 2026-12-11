@@ -13,6 +13,7 @@
  * AWS's convert), after patches: a value a patch already set is kept, so a
  * patch overrides any default field by field.
  */
+
 import { readFileSync } from "node:fs";
 import * as path from "node:path";
 
