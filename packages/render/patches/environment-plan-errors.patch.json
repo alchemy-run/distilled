@@ -1,0 +1,62 @@
+{
+  "description": "Type the plan-gated failures of createEnvironment and updateEnvironment, observed on the live API from a Hobby workspace (2026-12-09). Setting `protectedStatus` (either value) or `networkIsolationEnabled` answers 403 `{\"message\":\"forbidden\"}`: those settings need the Pro plan. Setting `ipAllowList` answers 400 `{\"message\":\"IP Allow Lists are only available for Enterprise workspaces\"}`. Both statuses are otherwise undeclared or shared with validation errors, so each gets its own class: `EnvironmentSettingForbidden` for the 403 and `IpAllowListRequiresEnterprise` matched on the message.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.render.api#EnvironmentSettingForbidden",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The workspace's plan, or the API key, does not allow this environment setting. Hobby workspaces get 403 for `protectedStatus` and `networkIsolationEnabled`, which need the Pro plan.",
+          "com.distilled.openapi#errorMatchers": [{ "status": 403 }]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.render.api#IpAllowListRequiresEnterprise",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "Environment IP allow lists are only available for Enterprise workspaces.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": { "includes": "only available for Enterprise workspaces" }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.render.api#CreateEnvironment/errors/-",
+      "value": { "target": "com.render.api#EnvironmentSettingForbidden" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.render.api#CreateEnvironment/errors/-",
+      "value": { "target": "com.render.api#IpAllowListRequiresEnterprise" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.render.api#UpdateEnvironment/errors/-",
+      "value": { "target": "com.render.api#EnvironmentSettingForbidden" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.render.api#UpdateEnvironment/errors/-",
+      "value": { "target": "com.render.api#IpAllowListRequiresEnterprise" }
+    }
+  ]
+}
