@@ -46,7 +46,8 @@ import {
  *             path tokens (Google discovery paths like `v1/{+name}` carry
  *             multi-segment resource names) keep their `/` and encode
  *             each segment, with core's `encodeLabel` checks;
- *             query params (arrays as repeated `k=v`); a single
+ *             query params (arrays as repeated `k=v`), plus `alt=json`
+ *             on every request; a single
  *             `HttpBody()` member as the whole JSON request body; a
  *             `Media()` member as a file sent to the method's upload URL
  *             (`./media-upload.ts`), which `call` finishes for a
@@ -237,6 +238,10 @@ export const build = (
         hasBodyBag = true;
       }
     }
+    // Ask for JSON: an API whose discovery `alt` defaults to something else
+    // (Groups Settings defaults to `atom`) answers in that format otherwise.
+    // Google's own clients send `alt=json` on every request.
+    if (!query.has("alt")) query.set("alt", "json");
 
     // Optional overrides, read from the calling fiber like Credentials but
     // never listed in an operation's requirements.
