@@ -524,8 +524,8 @@ export const createList: API.OperationMethod<
   CreateListError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CreateListRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<CreateListResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<CreateListRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<CreateListResponse>,
   errors: [ListAlreadyExists, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -542,8 +542,8 @@ export const createListItem: API.OperationMethod<
   CreateListItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26, __c6, 2) as any as S.Schema<CreateListItemRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<CreateListItemResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<CreateListItemRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<CreateListItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -560,8 +560,8 @@ export const deleteList: API.OperationMethod<
   DeleteListError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<DeleteListRequest>,
-  output: __S(33, __c8, 1) as any as S.Schema<DeleteListResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DeleteListRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<DeleteListResponse>,
   errors: [ListNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -578,8 +578,8 @@ export const deleteListItem: API.OperationMethod<
   DeleteListItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38, __c9, 2) as any as S.Schema<DeleteListItemRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteListItemResponse>,
+  input: __S(82, __c10, 2) as any as S.Schema<DeleteListItemRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteListItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -596,8 +596,8 @@ export const getList: API.OperationMethod<
   GetListError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetListRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<GetListResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetListRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<GetListResponse>,
   errors: [ListNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -614,8 +614,8 @@ export const getListBulkOperation: API.OperationMethod<
   GetListBulkOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetListBulkOperationRequest>,
-  output: __S(46, __c11, 2) as any as S.Schema<GetListBulkOperationResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetListBulkOperationRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<GetListBulkOperationResponse>,
   errors: [ListNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -632,8 +632,8 @@ export const getListItem: API.OperationMethod<
   GetListItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetListItemRequest>,
-  output: __S(50, __c12, 2) as any as S.Schema<GetListItemResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetListItemRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<GetListItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -653,7 +653,7 @@ export const listListItems: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<ListListItemsRequest>,
-    output: __S(3, __c0, 3) as any as S.Schema<ListListItemsResponse>,
+    output: __S(2, __c0, 2) as any as S.Schema<ListListItemsResponse>,
     errors: [ListNotFound, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -680,8 +680,8 @@ export const listLists: API.PaginatedOperationMethod<
   ListsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4, __c1, 0) as any as S.Schema<ListListsRequest>,
-    output: __S(7, __c1, 3) as any as S.Schema<ListListsResponse>,
+    input: __S(8, __c1, 0) as any as S.Schema<ListListsRequest>,
+    output: __S(11, __c1, 3) as any as S.Schema<ListListsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -701,8 +701,8 @@ export const updateList: API.OperationMethod<
   UpdateListError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<UpdateListRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<UpdateListResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<UpdateListRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<UpdateListResponse>,
   errors: [ListNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -719,8 +719,8 @@ export const updateListItem: API.OperationMethod<
   UpdateListItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14, __c3, 2) as any as S.Schema<UpdateListItemRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<UpdateListItemResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<UpdateListItemRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<UpdateListItemResponse>,
   errors: [ListNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -751,20 +751,11 @@ function __c0(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListListItemsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "createdOn", "ip", "modifiedOn", "comment"],
-          ["id", "createdOn", "hostname", "modifiedOn", "comment"],
-          ["id", "createdOn", "modifiedOn", "redirect", "comment"],
-          ["id", "asn", "createdOn", "modifiedOn", "comment"],
-        ]),
-      );
+      return S.Array(__S(118, __c14, 6));
     case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2, __c0, 2).pipe(T.EnvelopePayload()),
+          result: __S(1, __c0, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListListItemsResponse" });
@@ -794,11 +785,11 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "ListsListResultItem" });
     case 2:
-      return S.Array(__S(5, __c1, 1));
+      return S.Array(__S(9, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(6, __c1, 2).pipe(T.EnvelopePayload()),
+          result: __S(10, __c1, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListListsResponse" });
@@ -827,22 +818,11 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ip", "comment"],
-          ["redirect", "comment"],
-          ["hostname", "comment"],
-          ["asn", "comment"],
-        ]),
-      );
-    case 1:
-      return S.Array(__S(12, __c3, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           listId: S.String.pipe(T.Label("list_id")),
-          body: __S(13, __c3, 1).pipe(T.HttpBody()),
+          body: __S(63, __c7, 7).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -890,22 +870,11 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["ip", "comment"],
-          ["redirect", "comment"],
-          ["hostname", "comment"],
-          ["asn", "comment"],
-        ]),
-      );
-    case 1:
-      return S.Array(__S(24, __c6, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           listId: S.String.pipe(T.Label("list_id")),
-          body: __S(25, __c6, 1).pipe(T.HttpBody()),
+          body: __S(63, __c7, 7).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -923,12 +892,71 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ip: S.String,
+          comment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListsItemsCreateRequestBodyItemListsListItemIPComment" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sourceUrl: S.String.pipe(T.Body("source_url")),
+          targetUrl: S.String.pipe(T.Body("target_url")),
+          includeSubdomains: S.optional(S.Boolean.pipe(T.Body("include_subdomains"))),
+          preservePathSuffix: S.optional(S.Boolean.pipe(T.Body("preserve_path_suffix"))),
+          preserveQueryString: S.optional(S.Boolean.pipe(T.Body("preserve_query_string"))),
+          statusCode: S.optional(S.Number.pipe(T.Body("status_code"))),
+          subpathMatching: S.optional(S.Boolean.pipe(T.Body("subpath_matching"))),
+        }),
+      ).annotate({
+        identifier: "ListsItemsCreateRequestBodyItemListsListItemRedirectCommentRedirect",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          redirect: __S(57, __c7, 1),
+          comment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListsItemsCreateRequestBodyItemListsListItemRedirectComment" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          urlHostname: S.String.pipe(T.Body("url_hostname")),
+          excludeExactHostname: S.optional(S.Boolean.pipe(T.Body("exclude_exact_hostname"))),
+        }),
+      ).annotate({
+        identifier: "ListsItemsCreateRequestBodyItemListsListItemHostnameCommentHostname",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: __S(59, __c7, 3),
+          comment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListsItemsCreateRequestBodyItemListsListItemHostnameComment" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.Number,
+          comment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListsItemsCreateRequestBodyItemListsListItemASNComment" });
+    case 6:
+      return S.Union([__S(56, __c7, 0), __S(58, __c7, 2), __S(60, __c7, 4), __S(61, __c7, 5)]);
+    case 7:
+      return S.Array(__S(62, __c7, 6));
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           operationId: S.String.pipe(T.Body("operation_id")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateListItemResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -953,7 +981,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteListResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -962,13 +990,13 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "ListsItemsDeleteRequestItemsItem" });
     case 1:
-      return S.Array(__S(36, __c9, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           listId: S.String.pipe(T.Label("list_id")),
-          items: S.optional(__S(37, __c9, 1)),
+          items: S.optional(__S(81, __c10, 1)),
         })
           .pipe(
             T.Http({
@@ -981,7 +1009,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteListItemRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1000,7 +1028,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetListRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1018,20 +1046,38 @@ function __c11(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetListBulkOperationRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "status"],
-          ["id", "completed", "status"],
-          ["id", "completed", "error", "status"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ListsBulkOperationsGetResultListsBulkOperationPendingOrRunning" });
     case 2:
       return S.suspend(() =>
-        __S(45, __c11, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          id: S.String,
+          completed: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ListsBulkOperationsGetResultListsBulkOperationCompleted" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          completed: S.String,
+          error: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ListsBulkOperationsGetResultListsBulkOperationFailed" });
+    case 4:
+      return S.Union([__S(97, __c12, 1), __S(98, __c12, 2), __S(99, __c12, 3)]);
+    case 5:
+      return S.suspend(() =>
+        __S(100, __c12, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetListBulkOperationResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1050,18 +1096,83 @@ function __c12(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetListItemRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "createdOn", "ip", "modifiedOn", "comment"],
-          ["id", "createdOn", "hostname", "modifiedOn", "comment"],
-          ["id", "createdOn", "modifiedOn", "redirect", "comment"],
-          ["id", "asn", "createdOn", "modifiedOn", "comment"],
-        ]),
-      );
+      return S.suspend(() =>
+        __S(118, __c14, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetListItemResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          ip: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          comment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemIPFull" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          urlHostname: S.String.pipe(T.Body("url_hostname")),
+          excludeExactHostname: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("exclude_exact_hostname")),
+          ),
+        }),
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemHostnameFullHostname" });
     case 2:
       return S.suspend(() =>
-        __S(49, __c12, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetListItemResponse" });
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          hostname: __S(113, __c14, 1),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          comment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemHostnameFull" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sourceUrl: S.String.pipe(T.Body("source_url")),
+          targetUrl: S.String.pipe(T.Body("target_url")),
+          includeSubdomains: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_subdomains"))),
+          preservePathSuffix: S.optional(S.NullOr(S.Boolean).pipe(T.Body("preserve_path_suffix"))),
+          preserveQueryString: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("preserve_query_string")),
+          ),
+          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
+          subpathMatching: S.optional(S.NullOr(S.Boolean).pipe(T.Body("subpath_matching"))),
+        }),
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemRedirectFullRedirect" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          redirect: __S(115, __c14, 3),
+          comment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemRedirectFull" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          asn: S.Number,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          comment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListsItemsGetResultListsListItemASNFull" });
+    case 6:
+      return S.Union([
+        __S(112, __c14, 0),
+        __S(114, __c14, 2),
+        __S(116, __c14, 4),
+        __S(117, __c14, 5),
+      ]);
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -1700,8 +1700,8 @@ export const createEvent: API.OperationMethod<
   CreateEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<CreateEventRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<CreateEventResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<CreateEventRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<CreateEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1720,8 +1720,8 @@ export const createRule: API.PaginatedOperationMethod<
   RulesCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(84, __c21, 0) as any as S.Schema<CreateRuleRequest>,
-    output: __S(94, __c23, 2) as any as S.Schema<CreateRuleResponse>,
+    input: __S(168, __c21, 0) as any as S.Schema<CreateRuleRequest>,
+    output: __S(186, __c23, 2) as any as S.Schema<CreateRuleResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1741,8 +1741,8 @@ export const createWaitingRoom: API.OperationMethod<
   CreateWaitingRoomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<CreateWaitingRoomRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<CreateWaitingRoomResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<CreateWaitingRoomRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<CreateWaitingRoomResponse>,
   errors: [ZoneNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1759,8 +1759,8 @@ export const deleteEvent: API.OperationMethod<
   DeleteEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<DeleteEventRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<DeleteEventResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteEventRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeleteEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1779,8 +1779,8 @@ export const deleteRule: API.PaginatedOperationMethod<
   RulesDeleteResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(120, __c30, 0) as any as S.Schema<DeleteRuleRequest>,
-    output: __S(94, __c23, 2) as any as S.Schema<DeleteRuleResponse>,
+    input: __S(240, __c30, 0) as any as S.Schema<DeleteRuleRequest>,
+    output: __S(186, __c23, 2) as any as S.Schema<DeleteRuleResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1800,8 +1800,8 @@ export const deleteWaitingRoom: API.OperationMethod<
   DeleteWaitingRoomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<DeleteWaitingRoomRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<DeleteWaitingRoomResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteWaitingRoomRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeleteWaitingRoomResponse>,
   errors: [WaitingRoomNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1818,8 +1818,8 @@ export const getEvent: API.OperationMethod<
   GetEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<GetEventRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<GetEventResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetEventRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<GetEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1856,8 +1856,8 @@ export const getRule: API.PaginatedOperationMethod<
   RulesGetResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4, __c1, 0) as any as S.Schema<GetRuleRequest>,
-    output: __S(94, __c23, 2) as any as S.Schema<GetRuleResponse>,
+    input: __S(8, __c1, 0) as any as S.Schema<GetRuleRequest>,
+    output: __S(186, __c23, 2) as any as S.Schema<GetRuleResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1877,8 +1877,8 @@ export const getSetting: API.OperationMethod<
   GetSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetSettingRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<GetSettingResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetSettingRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<GetSettingResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1895,8 +1895,8 @@ export const getStatus: API.OperationMethod<
   GetStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetStatusRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<GetStatusResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetStatusRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<GetStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1913,8 +1913,8 @@ export const getWaitingRoom: API.OperationMethod<
   GetWaitingRoomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetWaitingRoomRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<GetWaitingRoomResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetWaitingRoomRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<GetWaitingRoomResponse>,
   errors: [WaitingRoomNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1933,8 +1933,8 @@ export const listEvents: API.PaginatedOperationMethod<
   EventsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c6, 0) as any as S.Schema<ListEventsRequest>,
-    output: __S(27, __c6, 3) as any as S.Schema<ListEventsResponse>,
+    input: __S(48, __c6, 0) as any as S.Schema<ListEventsRequest>,
+    output: __S(51, __c6, 3) as any as S.Schema<ListEventsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1962,8 +1962,8 @@ export const listWaitingRoomsForAccount: API.PaginatedOperationMethod<
   ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<ListWaitingRoomsForAccountRequest>,
-    output: __S(34, __c8, 2) as any as S.Schema<ListWaitingRoomsResponse>,
+    input: __S(56, __c7, 0) as any as S.Schema<ListWaitingRoomsForAccountRequest>,
+    output: __S(66, __c8, 2) as any as S.Schema<ListWaitingRoomsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1991,8 +1991,8 @@ export const listWaitingRoomsForZone: API.PaginatedOperationMethod<
   ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<ListWaitingRoomsForZoneRequest>,
-    output: __S(34, __c8, 2) as any as S.Schema<ListWaitingRoomsResponse>,
+    input: __S(72, __c9, 0) as any as S.Schema<ListWaitingRoomsForZoneRequest>,
+    output: __S(66, __c8, 2) as any as S.Schema<ListWaitingRoomsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2018,8 +2018,8 @@ export const patchEvent: API.OperationMethod<
   PatchEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<PatchEventRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<PatchEventResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<PatchEventRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<PatchEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2038,8 +2038,8 @@ export const patchRule: API.PaginatedOperationMethod<
   RulesEditResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(45, __c11, 1) as any as S.Schema<PatchRuleRequest>,
-    output: __S(94, __c23, 2) as any as S.Schema<PatchRuleResponse>,
+    input: __S(92, __c11, 4) as any as S.Schema<PatchRuleRequest>,
+    output: __S(186, __c23, 2) as any as S.Schema<PatchRuleResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2059,8 +2059,8 @@ export const patchSetting: API.OperationMethod<
   PatchSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<PatchSettingRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<PatchSettingResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<PatchSettingRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<PatchSettingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2077,8 +2077,8 @@ export const patchWaitingRoom: API.OperationMethod<
   PatchWaitingRoomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<PatchWaitingRoomRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<PatchWaitingRoomResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<PatchWaitingRoomRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<PatchWaitingRoomResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2095,8 +2095,8 @@ export const previewPage: API.OperationMethod<
   PreviewPageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<PreviewPageRequest>,
-  output: __S(57, __c14, 1) as any as S.Schema<PreviewPageResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<PreviewPageRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<PreviewPageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2113,8 +2113,8 @@ export const putSetting: API.OperationMethod<
   PutSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<PutSettingRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<PutSettingResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<PutSettingRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<PutSettingResponse>,
   errors: [ZoneNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2131,8 +2131,8 @@ export const updateEvent: API.OperationMethod<
   UpdateEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<UpdateEventRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<UpdateEventResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<UpdateEventRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<UpdateEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2151,8 +2151,8 @@ export const updateRule: API.PaginatedOperationMethod<
   RulesUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(69, __c17, 1) as any as S.Schema<UpdateRuleRequest>,
-    output: __S(94, __c23, 2) as any as S.Schema<UpdateRuleResponse>,
+    input: __S(137, __c17, 1) as any as S.Schema<UpdateRuleRequest>,
+    output: __S(186, __c23, 2) as any as S.Schema<UpdateRuleResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2176,8 +2176,8 @@ export const updateWaitingRoom: API.OperationMethod<
   UpdateWaitingRoomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<UpdateWaitingRoomRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<UpdateWaitingRoomResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<UpdateWaitingRoomRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<UpdateWaitingRoomResponse>,
   errors: [WaitingRoomNotFound, ZoneNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2376,11 +2376,11 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "EventsListResultItem" });
     case 2:
-      return S.Array(__S(25, __c6, 1));
+      return S.Array(__S(49, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(26, __c6, 2).pipe(T.EnvelopePayload()),
+          result: __S(50, __c6, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEventsResponse" });
@@ -2407,10 +2407,10 @@ function __c8(j: number): any {
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           additionalRoutes: S.optional(
-            S.NullOr(__S(102, __c25, 2)).pipe(T.Body("additional_routes")),
+            S.NullOr(__S(202, __c25, 2)).pipe(T.Body("additional_routes")),
           ),
           cookieAttributes: S.optional(
-            S.NullOr(__S(103, __c25, 3)).pipe(T.Body("cookie_attributes")),
+            S.NullOr(__S(203, __c25, 3)).pipe(T.Body("cookie_attributes")),
           ),
           cookieSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("cookie_suffix"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
@@ -2423,7 +2423,7 @@ function __c8(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("disable_session_renewal")),
           ),
           enabledOriginCommands: S.optional(
-            S.NullOr(__S(100, __c25, 0)).pipe(T.Body("enabled_origin_commands")),
+            S.NullOr(__S(200, __c25, 0)).pipe(T.Body("enabled_origin_commands")),
           ),
           host: S.optional(S.NullOr(S.String)),
           jsonResponseEnabled: S.optional(
@@ -2448,11 +2448,11 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "ListResultItem" });
     case 1:
-      return S.Array(__S(32, __c8, 0));
+      return S.Array(__S(64, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(33, __c8, 1).pipe(T.EnvelopePayload()),
+          result: __S(65, __c8, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWaitingRoomsResponse" });
@@ -2510,8 +2510,26 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["index"], ["before"], ["after"]]));
+      return S.suspend(() =>
+        S.Struct({
+          index: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RulesEditRequestPositionIndex" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          before: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesEditRequestPositionBefore" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          after: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesEditRequestPositionAfter" });
+    case 3:
+      return S.Union([__S(88, __c11, 0), __S(89, __c11, 1), __S(90, __c11, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
@@ -2521,7 +2539,7 @@ function __c11(j: number): any {
           expression: S.String,
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          position: S.optional(__S(44, __c11, 0)),
+          position: S.optional(__S(91, __c11, 3)),
         })
           .pipe(
             T.Http({
@@ -2562,15 +2580,15 @@ function __c13(j: number): any {
           name: S.String,
           newUsersPerMinute: S.Number.pipe(T.Body("new_users_per_minute")),
           totalActiveUsers: S.Number.pipe(T.Body("total_active_users")),
-          additionalRoutes: S.optional(__S(109, __c27, 1).pipe(T.Body("additional_routes"))),
-          cookieAttributes: S.optional(__S(110, __c27, 2).pipe(T.Body("cookie_attributes"))),
+          additionalRoutes: S.optional(__S(217, __c27, 1).pipe(T.Body("additional_routes"))),
+          cookieAttributes: S.optional(__S(218, __c27, 2).pipe(T.Body("cookie_attributes"))),
           cookieSuffix: S.optional(S.String.pipe(T.Body("cookie_suffix"))),
           customPageHtml: S.optional(S.String.pipe(T.Body("custom_page_html"))),
           defaultTemplateLanguage: S.optional(S.String.pipe(T.Body("default_template_language"))),
           description: S.optional(S.String),
           disableSessionRenewal: S.optional(S.Boolean.pipe(T.Body("disable_session_renewal"))),
           enabledOriginCommands: S.optional(
-            __S(100, __c25, 0).pipe(T.Body("enabled_origin_commands")),
+            __S(200, __c25, 0).pipe(T.Body("enabled_origin_commands")),
           ),
           jsonResponseEnabled: S.optional(S.Boolean.pipe(T.Body("json_response_enabled"))),
           path: S.optional(S.String),
@@ -2669,13 +2687,13 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(88, __c22, 0));
+      return S.Array(__S(176, __c22, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
-          rules: __S(68, __c17, 0),
+          rules: __S(136, __c17, 0),
         })
           .pipe(
             T.Http({
@@ -2699,15 +2717,15 @@ function __c18(j: number): any {
           name: S.String,
           newUsersPerMinute: S.Number.pipe(T.Body("new_users_per_minute")),
           totalActiveUsers: S.Number.pipe(T.Body("total_active_users")),
-          additionalRoutes: S.optional(__S(109, __c27, 1).pipe(T.Body("additional_routes"))),
-          cookieAttributes: S.optional(__S(110, __c27, 2).pipe(T.Body("cookie_attributes"))),
+          additionalRoutes: S.optional(__S(217, __c27, 1).pipe(T.Body("additional_routes"))),
+          cookieAttributes: S.optional(__S(218, __c27, 2).pipe(T.Body("cookie_attributes"))),
           cookieSuffix: S.optional(S.String.pipe(T.Body("cookie_suffix"))),
           customPageHtml: S.optional(S.String.pipe(T.Body("custom_page_html"))),
           defaultTemplateLanguage: S.optional(S.String.pipe(T.Body("default_template_language"))),
           description: S.optional(S.String),
           disableSessionRenewal: S.optional(S.Boolean.pipe(T.Body("disable_session_renewal"))),
           enabledOriginCommands: S.optional(
-            __S(100, __c25, 0).pipe(T.Body("enabled_origin_commands")),
+            __S(200, __c25, 0).pipe(T.Body("enabled_origin_commands")),
           ),
           jsonResponseEnabled: S.optional(S.Boolean.pipe(T.Body("json_response_enabled"))),
           path: S.optional(S.String),
@@ -2802,7 +2820,7 @@ function __c21(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
-          rules: __S(88, __c22, 0),
+          rules: __S(176, __c22, 0),
         })
           .pipe(
             T.Http({
@@ -2843,11 +2861,11 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "RulesCreateResultItem" });
     case 1:
-      return S.Array(__S(92, __c23, 0));
+      return S.Array(__S(184, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(93, __c23, 1).pipe(T.EnvelopePayload()),
+          result: __S(185, __c23, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRuleResponse" });
@@ -2863,15 +2881,15 @@ function __c24(j: number): any {
           name: S.String,
           newUsersPerMinute: S.Number.pipe(T.Body("new_users_per_minute")),
           totalActiveUsers: S.Number.pipe(T.Body("total_active_users")),
-          additionalRoutes: S.optional(__S(109, __c27, 1).pipe(T.Body("additional_routes"))),
-          cookieAttributes: S.optional(__S(110, __c27, 2).pipe(T.Body("cookie_attributes"))),
+          additionalRoutes: S.optional(__S(217, __c27, 1).pipe(T.Body("additional_routes"))),
+          cookieAttributes: S.optional(__S(218, __c27, 2).pipe(T.Body("cookie_attributes"))),
           cookieSuffix: S.optional(S.String.pipe(T.Body("cookie_suffix"))),
           customPageHtml: S.optional(S.String.pipe(T.Body("custom_page_html"))),
           defaultTemplateLanguage: S.optional(S.String.pipe(T.Body("default_template_language"))),
           description: S.optional(S.String),
           disableSessionRenewal: S.optional(S.Boolean.pipe(T.Body("disable_session_renewal"))),
           enabledOriginCommands: S.optional(
-            __S(100, __c25, 0).pipe(T.Body("enabled_origin_commands")),
+            __S(200, __c25, 0).pipe(T.Body("enabled_origin_commands")),
           ),
           jsonResponseEnabled: S.optional(S.Boolean.pipe(T.Body("json_response_enabled"))),
           path: S.optional(S.String),
@@ -2900,7 +2918,7 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "CreateResponseAdditionalRoutesItem" });
     case 2:
-      return S.Array(__S(101, __c25, 1));
+      return S.Array(__S(201, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2917,10 +2935,10 @@ function __c26(j: number): any {
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           additionalRoutes: S.optional(
-            S.NullOr(__S(102, __c25, 2)).pipe(T.Body("additional_routes")),
+            S.NullOr(__S(202, __c25, 2)).pipe(T.Body("additional_routes")),
           ),
           cookieAttributes: S.optional(
-            S.NullOr(__S(103, __c25, 3)).pipe(T.Body("cookie_attributes")),
+            S.NullOr(__S(203, __c25, 3)).pipe(T.Body("cookie_attributes")),
           ),
           cookieSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("cookie_suffix"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
@@ -2933,7 +2951,7 @@ function __c26(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("disable_session_renewal")),
           ),
           enabledOriginCommands: S.optional(
-            S.NullOr(__S(100, __c25, 0)).pipe(T.Body("enabled_origin_commands")),
+            S.NullOr(__S(200, __c25, 0)).pipe(T.Body("enabled_origin_commands")),
           ),
           host: S.optional(S.NullOr(S.String)),
           jsonResponseEnabled: S.optional(
@@ -2969,7 +2987,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "CreateRequestAdditionalRoutesItem" });
     case 1:
-      return S.Array(__S(108, __c27, 0));
+      return S.Array(__S(216, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({

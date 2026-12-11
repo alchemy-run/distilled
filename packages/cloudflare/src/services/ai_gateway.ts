@@ -4903,8 +4903,8 @@ export const billingTopupGetEligibility: API.OperationMethod<
   BillingTopupGetEligibilityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<BillingTopupGetEligibilityRequest>,
-  output: __S(24, __c1, 8) as any as S.Schema<BillingTopupGetEligibilityResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<BillingTopupGetEligibilityRequest>,
+  output: __S(40, __c1, 8) as any as S.Schema<BillingTopupGetEligibilityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4921,8 +4921,8 @@ export const billingTopupLimits: API.OperationMethod<
   BillingTopupLimitsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<BillingTopupLimitsRequest>,
-  output: __S(33, __c2, 1) as any as S.Schema<BillingTopupLimitsResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<BillingTopupLimitsRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<BillingTopupLimitsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4942,8 +4942,8 @@ export const createAiGateway: API.OperationMethod<
   CreateAiGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(57, __c3, 9) as any as S.Schema<CreateAiGatewayRequest>,
-  output: __S(59, __c3, 11) as any as S.Schema<CreateAiGatewayResponse>,
+  input: __S(105, __c3, 9) as any as S.Schema<CreateAiGatewayRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<CreateAiGatewayResponse>,
   errors: [GatewayAlreadyExists, GatewayAuthenticationRequired],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4963,8 +4963,8 @@ export const createBillingSpendingLimit: API.OperationMethod<
   CreateBillingSpendingLimitError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<CreateBillingSpendingLimitRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<CreateBillingSpendingLimitResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateBillingSpendingLimitRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<CreateBillingSpendingLimitResponse>,
   errors: [NoManualTopup, AiGatewaySpendingLimitDeprecated],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4981,8 +4981,8 @@ export const createBillingTopup: API.OperationMethod<
   CreateBillingTopupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<CreateBillingTopupRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<CreateBillingTopupResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateBillingTopupRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<CreateBillingTopupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4999,8 +4999,8 @@ export const createBillingTopupConfig: API.OperationMethod<
   CreateBillingTopupConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<CreateBillingTopupConfigRequest>,
-  output: __S(162, __c10, 2) as any as S.Schema<CreateBillingTopupConfigResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreateBillingTopupConfigRequest>,
+  output: __S(389, __c12, 5) as any as S.Schema<CreateBillingTopupConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5017,8 +5017,8 @@ export const createCustomProvider: API.OperationMethod<
   CreateCustomProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CreateCustomProviderRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<CreateCustomProviderResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<CreateCustomProviderRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<CreateCustomProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5035,8 +5035,8 @@ export const createDataset: API.OperationMethod<
   CreateDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(212, __c13, 4) as any as S.Schema<CreateDatasetRequest>,
-  output: __S(217, __c13, 9) as any as S.Schema<CreateDatasetResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateDatasetRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<CreateDatasetResponse>,
   errors: [GatewayNotFound, DatasetNameAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5053,8 +5053,8 @@ export const createDeploymentDynamicRouting: API.OperationMethod<
   CreateDeploymentDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateDeploymentDynamicRoutingRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<CreateDeploymentDynamicRoutingResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<CreateDeploymentDynamicRoutingRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<CreateDeploymentDynamicRoutingResponse>,
   errors: [RouteNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5071,8 +5071,8 @@ export const createDynamicRouting: API.OperationMethod<
   CreateDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<CreateDynamicRoutingRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<CreateDynamicRoutingResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<CreateDynamicRoutingRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<CreateDynamicRoutingResponse>,
   errors: [RouteAlreadyExists, GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5092,8 +5092,8 @@ export const createEvaluation: API.OperationMethod<
   CreateEvaluationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<CreateEvaluationRequest>,
-  output: __S(311, __c19, 7) as any as S.Schema<CreateEvaluationResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<CreateEvaluationRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<CreateEvaluationResponse>,
   errors: [GatewayNotFound, EvaluationNameAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5110,8 +5110,8 @@ export const createModelAlias: API.OperationMethod<
   CreateModelAliasError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<CreateModelAliasRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<CreateModelAliasResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<CreateModelAliasRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<CreateModelAliasResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5128,8 +5128,8 @@ export const createPolicy: API.OperationMethod<
   CreatePolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(401, __c25, 1) as any as S.Schema<CreatePolicyRequest>,
-  output: __S(403, __c25, 3) as any as S.Schema<CreatePolicyResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<CreatePolicyRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<CreatePolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5150,8 +5150,8 @@ export const createProviderConfig: API.OperationMethod<
   CreateProviderConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<CreateProviderConfigRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<CreateProviderConfigResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<CreateProviderConfigRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<CreateProviderConfigResponse>,
   errors: [ProviderConfigSecretNotFound, ProviderConfigAlreadyExists, GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5168,8 +5168,8 @@ export const createVersionDynamicRouting: API.OperationMethod<
   CreateVersionDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(466, __c29, 2) as any as S.Schema<CreateVersionDynamicRoutingRequest>,
-  output: __S(469, __c29, 5) as any as S.Schema<CreateVersionDynamicRoutingResponse>,
+  input: __S(1220, __c38, 4) as any as S.Schema<CreateVersionDynamicRoutingRequest>,
+  output: __S(1221, __c38, 5) as any as S.Schema<CreateVersionDynamicRoutingResponse>,
   errors: [RouteNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5186,8 +5186,8 @@ export const creditBalanceBilling: API.OperationMethod<
   CreditBalanceBillingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<CreditBalanceBillingRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<CreditBalanceBillingResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<CreditBalanceBillingRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<CreditBalanceBillingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5204,8 +5204,8 @@ export const deleteAiGateway: API.OperationMethod<
   DeleteAiGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<DeleteAiGatewayRequest>,
-  output: __S(498, __c31, 2) as any as S.Schema<DeleteAiGatewayResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteAiGatewayRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<DeleteAiGatewayResponse>,
   errors: [GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5222,8 +5222,8 @@ export const deleteBillingSpendingLimit: API.OperationMethod<
   DeleteBillingSpendingLimitError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<DeleteBillingSpendingLimitRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<DeleteBillingSpendingLimitResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DeleteBillingSpendingLimitRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteBillingSpendingLimitResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5240,8 +5240,8 @@ export const deleteBillingTopupConfig: API.OperationMethod<
   DeleteBillingTopupConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<DeleteBillingTopupConfigRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<DeleteBillingTopupConfigResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<DeleteBillingTopupConfigRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteBillingTopupConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5258,8 +5258,8 @@ export const deleteCustomProvider: API.OperationMethod<
   DeleteCustomProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<DeleteCustomProviderRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<DeleteCustomProviderResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteCustomProviderRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteCustomProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5276,8 +5276,8 @@ export const deleteDataset: API.OperationMethod<
   DeleteDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<DeleteDatasetRequest>,
-  output: __S(565, __c35, 5) as any as S.Schema<DeleteDatasetResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<DeleteDatasetRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<DeleteDatasetResponse>,
   errors: [DatasetNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5294,8 +5294,8 @@ export const deleteDynamicRouting: API.OperationMethod<
   DeleteDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<DeleteDynamicRoutingRequest>,
-  output: __S(579, __c36, 3) as any as S.Schema<DeleteDynamicRoutingResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DeleteDynamicRoutingRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<DeleteDynamicRoutingResponse>,
   errors: [RouteNotFound, GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5312,8 +5312,8 @@ export const deleteEvaluation: API.OperationMethod<
   DeleteEvaluationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<DeleteEvaluationRequest>,
-  output: __S(599, __c37, 7) as any as S.Schema<DeleteEvaluationResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DeleteEvaluationRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<DeleteEvaluationResponse>,
   errors: [EvaluationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5330,8 +5330,8 @@ export const deleteLog: API.OperationMethod<
   DeleteLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<DeleteLogRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DeleteLogResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DeleteLogRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<DeleteLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5348,8 +5348,8 @@ export const deleteModelAlias: API.OperationMethod<
   DeleteModelAliasError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<DeleteModelAliasRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<DeleteModelAliasResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<DeleteModelAliasRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<DeleteModelAliasResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5366,8 +5366,8 @@ export const deletePolicy: API.OperationMethod<
   DeletePolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<DeletePolicyRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<DeletePolicyResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<DeletePolicyRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<DeletePolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5383,8 +5383,8 @@ export const deleteProviderConfig: API.OperationMethod<
   DeleteProviderConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<DeleteProviderConfigRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<DeleteProviderConfigResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DeleteProviderConfigRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteProviderConfigResponse>,
   errors: [ProviderConfigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5401,8 +5401,8 @@ export const editPolicy: API.OperationMethod<
   EditPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(689, __c43, 1) as any as S.Schema<EditPolicyRequest>,
-  output: __S(691, __c43, 3) as any as S.Schema<EditPolicyResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<EditPolicyRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<EditPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5419,8 +5419,8 @@ export const getAiGateway: API.OperationMethod<
   GetAiGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetAiGatewayRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<GetAiGatewayResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetAiGatewayRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<GetAiGatewayResponse>,
   errors: [GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5437,8 +5437,8 @@ export const getBillingSpendingLimit: API.OperationMethod<
   GetBillingSpendingLimitError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<GetBillingSpendingLimitRequest>,
-  output: __S(722, __c45, 2) as any as S.Schema<GetBillingSpendingLimitResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetBillingSpendingLimitRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<GetBillingSpendingLimitResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5455,8 +5455,8 @@ export const getBillingTopupConfig: API.OperationMethod<
   GetBillingTopupConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetBillingTopupConfigRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<GetBillingTopupConfigResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetBillingTopupConfigRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<GetBillingTopupConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5473,8 +5473,8 @@ export const getCustomProvider: API.OperationMethod<
   GetCustomProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<GetCustomProviderRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<GetCustomProviderResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetCustomProviderRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<GetCustomProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5491,8 +5491,8 @@ export const getDataset: API.OperationMethod<
   GetDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<GetDatasetRequest>,
-  output: __S(773, __c48, 5) as any as S.Schema<GetDatasetResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetDatasetRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<GetDatasetResponse>,
   errors: [DatasetNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5509,8 +5509,8 @@ export const getDynamicRouting: API.OperationMethod<
   GetDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<GetDynamicRoutingRequest>,
-  output: __S(787, __c49, 3) as any as S.Schema<GetDynamicRoutingResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetDynamicRoutingRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetDynamicRoutingResponse>,
   errors: [RouteNotFound, GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5527,8 +5527,8 @@ export const getEvaluation: API.OperationMethod<
   GetEvaluationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetEvaluationRequest>,
-  output: __S(807, __c50, 7) as any as S.Schema<GetEvaluationResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetEvaluationRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<GetEvaluationResponse>,
   errors: [EvaluationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5545,8 +5545,8 @@ export const getLog: API.OperationMethod<
   GetLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<GetLogRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<GetLogResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetLogRequest>,
+  output: __S(1921, __c60, 1) as any as S.Schema<GetLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5563,8 +5563,8 @@ export const getModelAlias: API.OperationMethod<
   GetModelAliasError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<GetModelAliasRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<GetModelAliasResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetModelAliasRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<GetModelAliasResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5581,8 +5581,8 @@ export const getPoliciesUsage: API.OperationMethod<
   GetPoliciesUsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<GetPoliciesUsageRequest>,
-  output: __S(852, __c53, 4) as any as S.Schema<GetPoliciesUsageResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetPoliciesUsageRequest>,
+  output: __S(1988, __c62, 4) as any as S.Schema<GetPoliciesUsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5599,8 +5599,8 @@ export const getPolicy: API.OperationMethod<
   GetPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<GetPolicyRequest>,
-  output: __S(866, __c54, 2) as any as S.Schema<GetPolicyResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetPolicyRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<GetPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5617,8 +5617,8 @@ export const getUrl: API.OperationMethod<
   GetUrlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<GetUrlRequest>,
-  output: __S(881, __c55, 1) as any as S.Schema<GetUrlResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetUrlRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<GetUrlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5635,8 +5635,8 @@ export const getVersionDynamicRouting: API.OperationMethod<
   GetVersionDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<GetVersionDynamicRoutingRequest>,
-  output: __S(899, __c56, 3) as any as S.Schema<GetVersionDynamicRoutingResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetVersionDynamicRoutingRequest>,
+  output: __S(2081, __c65, 1) as any as S.Schema<GetVersionDynamicRoutingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5653,8 +5653,8 @@ export const invoiceHistoryBilling: API.OperationMethod<
   InvoiceHistoryBillingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<InvoiceHistoryBillingRequest>,
-  output: __S(916, __c57, 4) as any as S.Schema<InvoiceHistoryBillingResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<InvoiceHistoryBillingRequest>,
+  output: __S(2116, __c66, 4) as any as S.Schema<InvoiceHistoryBillingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5671,8 +5671,8 @@ export const invoicePreviewBilling: API.OperationMethod<
   InvoicePreviewBillingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<InvoicePreviewBillingRequest>,
-  output: __S(935, __c58, 7) as any as S.Schema<InvoicePreviewBillingResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<InvoicePreviewBillingRequest>,
+  output: __S(2151, __c67, 7) as any as S.Schema<InvoicePreviewBillingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5691,8 +5691,8 @@ export const listAiGateways: API.PaginatedOperationMethod<
   ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(944, __c59, 0) as any as S.Schema<ListAiGatewaysRequest>,
-    output: __S(948, __c59, 4) as any as S.Schema<ListAiGatewaysResponse>,
+    input: __S(2176, __c68, 0) as any as S.Schema<ListAiGatewaysRequest>,
+    output: __S(2179, __c68, 3) as any as S.Schema<ListAiGatewaysResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5720,8 +5720,8 @@ export const listCustomProviders: API.PaginatedOperationMethod<
   CustomProvidersListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(960, __c60, 0) as any as S.Schema<ListCustomProvidersRequest>,
-    output: __S(963, __c60, 3) as any as S.Schema<ListCustomProvidersResponse>,
+    input: __S(2208, __c69, 0) as any as S.Schema<ListCustomProvidersRequest>,
+    output: __S(2211, __c69, 3) as any as S.Schema<ListCustomProvidersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5749,8 +5749,8 @@ export const listDatasets: API.PaginatedOperationMethod<
   DatasetsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(976, __c61, 0) as any as S.Schema<ListDatasetsRequest>,
-    output: __S(983, __c61, 7) as any as S.Schema<ListDatasetsResponse>,
+    input: __S(2240, __c70, 0) as any as S.Schema<ListDatasetsRequest>,
+    output: __S(2243, __c70, 3) as any as S.Schema<ListDatasetsResponse>,
     errors: [GatewayNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5776,8 +5776,8 @@ export const listDeploymentsDynamicRouting: API.OperationMethod<
   ListDeploymentsDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<ListDeploymentsDynamicRoutingRequest>,
-  output: __S(995, __c62, 3) as any as S.Schema<ListDeploymentsDynamicRoutingResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ListDeploymentsDynamicRoutingRequest>,
+  output: __S(2275, __c71, 3) as any as S.Schema<ListDeploymentsDynamicRoutingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5794,8 +5794,8 @@ export const listDynamicRoutings: API.OperationMethod<
   ListDynamicRoutingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<ListDynamicRoutingsRequest>,
-  output: __S(1014, __c63, 6) as any as S.Schema<ListDynamicRoutingsResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListDynamicRoutingsRequest>,
+  output: __S(2307, __c72, 3) as any as S.Schema<ListDynamicRoutingsResponse>,
   errors: [GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5814,8 +5814,8 @@ export const listEvaluations: API.PaginatedOperationMethod<
   EvaluationsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1024, __c64, 0) as any as S.Schema<ListEvaluationsRequest>,
-    output: __S(1033, __c64, 9) as any as S.Schema<ListEvaluationsResponse>,
+    input: __S(2368, __c74, 0) as any as S.Schema<ListEvaluationsRequest>,
+    output: __S(2371, __c74, 3) as any as S.Schema<ListEvaluationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5843,8 +5843,8 @@ export const listEvaluationTypes: API.PaginatedOperationMethod<
   EvaluationTypesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1040, __c65, 0) as any as S.Schema<ListEvaluationTypesRequest>,
-    output: __S(1043, __c65, 3) as any as S.Schema<ListEvaluationTypesResponse>,
+    input: __S(2400, __c75, 0) as any as S.Schema<ListEvaluationTypesRequest>,
+    output: __S(2403, __c75, 3) as any as S.Schema<ListEvaluationTypesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5872,8 +5872,8 @@ export const listLogs: API.PaginatedOperationMethod<
   LogsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1056, __c66, 0) as any as S.Schema<ListLogsRequest>,
-    output: __S(1059, __c66, 3) as any as S.Schema<ListLogsResponse>,
+    input: __S(2432, __c76, 0) as any as S.Schema<ListLogsRequest>,
+    output: __S(2435, __c76, 3) as any as S.Schema<ListLogsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5899,8 +5899,8 @@ export const listModelAliases: API.OperationMethod<
   ListModelAliasesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<ListModelAliasesRequest>,
-  output: __S(1075, __c67, 3) as any as S.Schema<ListModelAliasesResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ListModelAliasesRequest>,
+  output: __S(2467, __c77, 3) as any as S.Schema<ListModelAliasesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5917,8 +5917,8 @@ export const listPolicies: API.OperationMethod<
   ListPoliciesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<ListPoliciesRequest>,
-  output: __S(1092, __c68, 4) as any as S.Schema<ListPoliciesResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ListPoliciesRequest>,
+  output: __S(2499, __c78, 3) as any as S.Schema<ListPoliciesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5937,8 +5937,8 @@ export const listProviderConfigs: API.PaginatedOperationMethod<
   ProviderConfigsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1104, __c69, 0) as any as S.Schema<ListProviderConfigsRequest>,
-    output: __S(1107, __c69, 3) as any as S.Schema<ListProviderConfigsResponse>,
+    input: __S(2528, __c79, 0) as any as S.Schema<ListProviderConfigsRequest>,
+    output: __S(2531, __c79, 3) as any as S.Schema<ListProviderConfigsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5964,8 +5964,8 @@ export const listVersionsDynamicRouting: API.OperationMethod<
   ListVersionsDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<ListVersionsDynamicRoutingRequest>,
-  output: __S(1123, __c70, 3) as any as S.Schema<ListVersionsDynamicRoutingResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ListVersionsDynamicRoutingRequest>,
+  output: __S(2563, __c80, 3) as any as S.Schema<ListVersionsDynamicRoutingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5982,8 +5982,8 @@ export const patchDynamicRouting: API.OperationMethod<
   PatchDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<PatchDynamicRoutingRequest>,
-  output: __S(1140, __c71, 4) as any as S.Schema<PatchDynamicRoutingResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<PatchDynamicRoutingRequest>,
+  output: __S(2593, __c81, 1) as any as S.Schema<PatchDynamicRoutingResponse>,
   errors: [RouteNotFound, RouteAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6000,8 +6000,8 @@ export const patchLog: API.OperationMethod<
   PatchLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1154, __c72, 2) as any as S.Schema<PatchLogRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<PatchLogResponse>,
+  input: __S(2625, __c82, 1) as any as S.Schema<PatchLogRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<PatchLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6018,8 +6018,8 @@ export const requestLog: API.OperationMethod<
   RequestLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<RequestLogRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<RequestLogResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<RequestLogRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<RequestLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6036,8 +6036,8 @@ export const responseLog: API.OperationMethod<
   ResponseLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<ResponseLogRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<ResponseLogResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<ResponseLogRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<ResponseLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6054,8 +6054,8 @@ export const statusBillingTopup: API.OperationMethod<
   StatusBillingTopupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<StatusBillingTopupRequest>,
-  output: __S(1201, __c75, 1) as any as S.Schema<StatusBillingTopupResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<StatusBillingTopupRequest>,
+  output: __S(2721, __c85, 1) as any as S.Schema<StatusBillingTopupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6072,8 +6072,8 @@ export const updateAiGateway: API.OperationMethod<
   UpdateAiGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1222, __c76, 6) as any as S.Schema<UpdateAiGatewayRequest>,
-  output: __S(1224, __c76, 8) as any as S.Schema<UpdateAiGatewayResponse>,
+  input: __S(2757, __c86, 5) as any as S.Schema<UpdateAiGatewayRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<UpdateAiGatewayResponse>,
   errors: [GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6090,8 +6090,8 @@ export const updateDataset: API.OperationMethod<
   UpdateDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1236, __c77, 4) as any as S.Schema<UpdateDatasetRequest>,
-  output: __S(1241, __c77, 9) as any as S.Schema<UpdateDatasetResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<UpdateDatasetRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<UpdateDatasetResponse>,
   errors: [DatasetNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6108,8 +6108,8 @@ export const updateModelAlias: API.OperationMethod<
   UpdateModelAliasError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<UpdateModelAliasRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<UpdateModelAliasResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<UpdateModelAliasRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<UpdateModelAliasResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6126,8 +6126,8 @@ export const usageHistoryBilling: API.OperationMethod<
   UsageHistoryBillingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<UsageHistoryBillingRequest>,
-  output: __S(1267, __c79, 3) as any as S.Schema<UsageHistoryBillingResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<UsageHistoryBillingRequest>,
+  output: __S(2851, __c89, 3) as any as S.Schema<UsageHistoryBillingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6222,8 +6222,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           canConfigure: S.Boolean.pipe(T.Body("can_configure")),
-          config: __S(17, __c1, 1),
-          limits: __S(18, __c1, 2),
+          config: __S(33, __c1, 1),
+          limits: __S(34, __c1, 2),
           paymentMethodId: S.String.pipe(T.Body("payment_method_id")),
           state: S.String,
           stoppedReason: S.optional(S.NullOr(S.String).pipe(T.Body("stopped_reason"))),
@@ -6242,7 +6242,7 @@ function __c1(j: number): any {
         S.Struct({
           available: S.Boolean,
           defaultPaymentMethodId: S.String.pipe(T.Body("default_payment_method_id")),
-          limits: __S(20, __c1, 4),
+          limits: __S(36, __c1, 4),
         }),
       ).annotate({ identifier: "BillingTopupGetEligibilityResponseManualTopup" });
     case 6:
@@ -6260,15 +6260,15 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "BillingTopupGetEligibilityResponsePaymentMethodsItem" });
     case 7:
-      return S.Array(__S(22, __c1, 6));
+      return S.Array(__S(38, __c1, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          autoTopup: __S(19, __c1, 3).pipe(T.Body("auto_topup")),
+          autoTopup: __S(35, __c1, 3).pipe(T.Body("auto_topup")),
           contractVersion: S.Number.pipe(T.Body("contract_version")),
           evaluatedAt: S.String.pipe(T.Body("evaluated_at")),
-          manualTopup: __S(21, __c1, 5).pipe(T.Body("manual_topup")),
-          paymentMethods: __S(23, __c1, 7).pipe(T.Body("payment_methods")),
+          manualTopup: __S(37, __c1, 5).pipe(T.Body("manual_topup")),
+          paymentMethods: __S(39, __c1, 7).pipe(T.Body("payment_methods")),
           reason: S.String,
           status: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -6304,34 +6304,28 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["action", "enabled", "profiles"],
-          ["enabled", "policies"],
-        ]),
-      );
-    case 1:
       return S.Record(S.String, S.String);
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          headers: __S(49, __c3, 1),
+          headers: __S(96, __c3, 0),
           url: S.String,
           authorization: S.optional(S.String),
           contentType: S.optional(S.String.pipe(T.Body("content_type"))),
         }),
       ).annotate({ identifier: "CreateRequestOtelItem" });
+    case 2:
+      return S.Array(__S(97, __c3, 1));
     case 3:
-      return S.Array(__S(50, __c3, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["mode"], ["mode", "values"]], {
-          key: "mode",
-          values: ["partition", "filter"],
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
         }),
-      );
+      ).annotate({ identifier: "CreateRequestSpendLimitsRulesItemMetadataValueMode" });
+    case 4:
+      return S.Union([__S(99, __c3, 3), __S(198, __c6, 6)]);
     case 5:
-      return S.Record(S.String, __S(52, __c3, 4));
+      return S.Record(S.String, __S(100, __c3, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -6340,19 +6334,19 @@ function __c3(j: number): any {
           window: S.Number,
           id: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          metadata: S.optional(__S(53, __c3, 5)),
-          model: S.optional(__S(80, __c5, 0)),
-          provider: S.optional(__S(80, __c5, 0)),
+          metadata: S.optional(__S(101, __c3, 5)),
+          model: S.optional(__S(198, __c6, 6)),
+          provider: S.optional(__S(198, __c6, 6)),
           technique: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateRequestSpendLimitsRulesItem" });
     case 7:
-      return S.Array(__S(54, __c3, 6));
+      return S.Array(__S(102, __c3, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          rules: S.optional(__S(55, __c3, 7)),
+          rules: S.optional(__S(103, __c3, 7)),
         }),
       ).annotate({ identifier: "CreateRequestSpendLimits" });
     case 9:
@@ -6367,22 +6361,22 @@ function __c3(j: number): any {
           rateLimitingLimit: S.NullOr(S.Number).pipe(T.Body("rate_limiting_limit")),
           authentication: S.optional(S.Boolean),
           byokOnly: S.optional(S.Boolean.pipe(T.Body("byok_only"))),
-          dlp: S.optional(__S(48, __c3, 0)),
-          guardrails: S.optional(__S(97, __c6, 1)),
+          dlp: S.optional(__S(197, __c6, 5)),
+          guardrails: S.optional(__S(257, __c8, 1)),
           logClassification: S.optional(S.Boolean.pipe(T.Body("log_classification"))),
           logManagement: S.optional(S.Number.pipe(T.Body("log_management"))),
           logManagementStrategy: S.optional(S.String.pipe(T.Body("log_management_strategy"))),
           logpush: S.optional(S.Boolean),
           logpushPublicKey: S.optional(S.String.pipe(T.Body("logpush_public_key"))),
           multiproviderEnabled: S.optional(S.Boolean.pipe(T.Body("multiprovider_enabled"))),
-          otel: S.optional(__S(51, __c3, 3)),
+          otel: S.optional(__S(98, __c3, 2)),
           rateLimitingTechnique: S.optional(S.String.pipe(T.Body("rate_limiting_technique"))),
           retryBackoff: S.optional(S.String.pipe(T.Body("retry_backoff"))),
           retryDelay: S.optional(S.Number.pipe(T.Body("retry_delay"))),
           retryMaxAttempts: S.optional(S.Number.pipe(T.Body("retry_max_attempts"))),
-          spendLimits: S.optional(__S(56, __c3, 8).pipe(T.Body("spend_limits"))),
+          spendLimits: S.optional(__S(104, __c3, 8).pipe(T.Body("spend_limits"))),
           storeId: S.optional(S.String.pipe(T.Body("store_id"))),
-          stripe: S.optional(__S(83, __c5, 3)),
+          stripe: S.optional(__S(201, __c6, 9)),
           workersAiBillingMode: S.optional(S.String.pipe(T.Body("workers_ai_billing_mode"))),
           zdr: S.optional(S.Boolean),
         })
@@ -6395,91 +6389,76 @@ function __c3(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAiGatewayRequest" });
-    case 10:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["action", "enabled", "profiles"],
-          ["enabled", "policies"],
-        ]),
-      );
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          cacheInvalidateOnUpdate: S.Boolean.pipe(T.Body("cache_invalidate_on_update")),
-          cacheTtl: S.Number.pipe(T.Body("cache_ttl")),
-          collectLogs: S.Boolean.pipe(T.Body("collect_logs")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          internalId: S.String.pipe(T.Body("internal_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          rateLimitingInterval: S.Number.pipe(T.Body("rate_limiting_interval")),
-          rateLimitingLimit: S.Number.pipe(T.Body("rate_limiting_limit")),
-          authentication: S.optional(S.NullOr(S.Boolean)),
-          byokOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("byok_only"))),
-          dlp: S.optional(S.NullOr(__S(58, __c3, 10))),
-          fedrampLevel: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_level"))),
-          fedrampMode: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_mode"))),
-          guardrails: S.optional(S.NullOr(__S(85, __c5, 5))),
-          isDefault: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_default"))),
-          logClassification: S.optional(S.NullOr(S.Boolean).pipe(T.Body("log_classification"))),
-          logManagement: S.optional(S.NullOr(S.Number).pipe(T.Body("log_management"))),
-          logManagementStrategy: S.optional(
-            S.NullOr(S.String).pipe(T.Body("log_management_strategy")),
-          ),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          logpushPublicKey: S.optional(S.NullOr(S.String).pipe(T.Body("logpush_public_key"))),
-          multiproviderEnabled: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("multiprovider_enabled")),
-          ),
-          otel: S.optional(S.NullOr(__S(88, __c5, 8))),
-          rateLimitingTechnique: S.optional(
-            S.NullOr(S.String).pipe(T.Body("rate_limiting_technique")),
-          ),
-          retryBackoff: S.optional(S.NullOr(S.String).pipe(T.Body("retry_backoff"))),
-          retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
-          retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
-          spendLimits: S.optional(S.NullOr(__S(91, __c5, 11)).pipe(T.Body("spend_limits"))),
-          storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
-          stripe: S.optional(S.NullOr(__S(83, __c5, 3))),
-          workersAiBillingMode: S.optional(
-            S.NullOr(S.String).pipe(T.Body("workers_ai_billing_mode")),
-          ),
-          zdr: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAiGatewayResponse" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          enabled: S.Boolean,
+          profiles: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "CreateRequestDlpCase0" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          check: __S(193, __c6, 1),
+          enabled: S.Boolean,
+          profiles: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "CreateRequestDlpCase1PoliciesItem" });
+    case 3:
+      return S.Array(__S(194, __c6, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          policies: __S(195, __c6, 3),
+        }),
+      ).annotate({ identifier: "CreateRequestDlpCase1" });
+    case 5:
+      return S.Union([__S(192, __c6, 0), __S(196, __c6, 4)]);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          values: __S(64, __c4, 0),
+          values: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "CreateRequestSpendLimitsRulesItemMetadataValueCase1" });
-    case 1:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           payload: S.String,
         }),
       ).annotate({ identifier: "CreateRequestStripeUsageEventsItem" });
-    case 2:
-      return S.Array(__S(81, __c5, 1));
-    case 3:
+    case 8:
+      return S.Array(__S(199, __c6, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           authorization: S.String,
-          usageEvents: __S(82, __c5, 2).pipe(T.Body("usage_events")),
+          usageEvents: __S(200, __c6, 8).pipe(T.Body("usage_events")),
         }),
       ).annotate({ identifier: "CreateRequestStripe" });
-    case 4:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           p1: S.optional(S.NullOr(S.String).pipe(T.Body("P1"))),
@@ -6499,27 +6478,25 @@ function __c5(j: number): any {
           s9: S.optional(S.NullOr(S.String).pipe(T.Body("S9"))),
         }),
       ).annotate({ identifier: "CreateResponseGuardrailsPrompt" });
-    case 5:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          prompt: __S(84, __c5, 4),
-          response: __S(84, __c5, 4),
+          prompt: __S(202, __c6, 10),
+          response: __S(202, __c6, 10),
         }),
       ).annotate({ identifier: "CreateResponseGuardrails" });
-    case 6:
-      return S.Record(S.String, S.Unknown);
-    case 7:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          headers: __S(86, __c5, 6),
+          headers: __S(128, __c4, 0),
           url: S.String,
           authorization: S.optional(S.NullOr(S.String)),
           contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
         }),
       ).annotate({ identifier: "CreateResponseOtelItem" });
-    case 8:
-      return S.Array(__S(87, __c5, 7));
-    case 9:
+    case 13:
+      return S.Array(__S(204, __c6, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
@@ -6527,24 +6504,73 @@ function __c5(j: number): any {
           window: S.Number,
           id: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          metadata: S.optional(S.NullOr(__S(86, __c5, 6))),
-          model: S.optional(S.NullOr(__S(80, __c5, 0))),
-          provider: S.optional(S.NullOr(__S(80, __c5, 0))),
+          metadata: S.optional(S.NullOr(__S(128, __c4, 0))),
+          model: S.optional(S.NullOr(__S(198, __c6, 6))),
+          provider: S.optional(S.NullOr(__S(198, __c6, 6))),
           technique: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateResponseSpendLimitsRulesItem" });
-    case 10:
-      return S.Array(__S(89, __c5, 9));
-    case 11:
+    case 15:
+      return S.Array(__S(206, __c6, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
-          rules: S.optional(S.NullOr(__S(90, __c5, 10))),
+          rules: S.optional(S.NullOr(__S(207, __c6, 15))),
         }),
       ).annotate({ identifier: "CreateResponseSpendLimits" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          cacheInvalidateOnUpdate: S.Boolean.pipe(T.Body("cache_invalidate_on_update")),
+          cacheTtl: S.Number.pipe(T.Body("cache_ttl")),
+          collectLogs: S.Boolean.pipe(T.Body("collect_logs")),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          internalId: S.String.pipe(T.Body("internal_id")),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          rateLimitingInterval: S.Number.pipe(T.Body("rate_limiting_interval")),
+          rateLimitingLimit: S.Number.pipe(T.Body("rate_limiting_limit")),
+          authentication: S.optional(S.NullOr(S.Boolean)),
+          byokOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("byok_only"))),
+          dlp: S.optional(S.NullOr(__S(197, __c6, 5))),
+          fedrampLevel: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_level"))),
+          fedrampMode: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_mode"))),
+          guardrails: S.optional(S.NullOr(__S(203, __c6, 11))),
+          isDefault: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_default"))),
+          logClassification: S.optional(S.NullOr(S.Boolean).pipe(T.Body("log_classification"))),
+          logManagement: S.optional(S.NullOr(S.Number).pipe(T.Body("log_management"))),
+          logManagementStrategy: S.optional(
+            S.NullOr(S.String).pipe(T.Body("log_management_strategy")),
+          ),
+          logpush: S.optional(S.NullOr(S.Boolean)),
+          logpushPublicKey: S.optional(S.NullOr(S.String).pipe(T.Body("logpush_public_key"))),
+          multiproviderEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("multiprovider_enabled")),
+          ),
+          otel: S.optional(S.NullOr(__S(205, __c6, 13))),
+          rateLimitingTechnique: S.optional(
+            S.NullOr(S.String).pipe(T.Body("rate_limiting_technique")),
+          ),
+          retryBackoff: S.optional(S.NullOr(S.String).pipe(T.Body("retry_backoff"))),
+          retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
+          retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
+          spendLimits: S.optional(S.NullOr(__S(208, __c6, 16)).pipe(T.Body("spend_limits"))),
+          storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
+          stripe: S.optional(S.NullOr(__S(201, __c6, 9))),
+          workersAiBillingMode: S.optional(
+            S.NullOr(S.String).pipe(T.Body("workers_ai_billing_mode")),
+          ),
+          zdr: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAiGatewayResponse" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6569,13 +6595,13 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          prompt: __S(96, __c6, 0),
-          response: __S(96, __c6, 0),
+          prompt: __S(256, __c8, 0),
+          response: __S(256, __c8, 0),
         }),
       ).annotate({ identifier: "CreateRequestGuardrails" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6596,7 +6622,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateBillingSpendingLimitRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6604,7 +6630,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateBillingSpendingLimitResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6634,7 +6660,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateBillingTopupResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6658,20 +6684,39 @@ function __c10(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateBillingTopupConfigRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["amount", "threshold"],
-          ["amount", "status", "threshold"],
-          ["amount", "clientSecret", "setupIntentId", "status", "threshold"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          threshold: S.Number,
+        }),
+      ).annotate({ identifier: "BillingTopupConfigCreateResultCase0" });
     case 2:
       return S.suspend(() =>
-        __S(161, __c10, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          amount: S.Number,
+          status: S.String,
+          threshold: S.Number,
+        }),
+      ).annotate({ identifier: "BillingTopupConfigCreateResultCase1" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          clientSecret: S.String.pipe(T.Body("client_secret"), T.SensitiveValue({})),
+          setupIntentId: S.String.pipe(T.Body("setup_intent_id")),
+          status: S.String,
+          threshold: S.Number,
+        }),
+      ).annotate({ identifier: "BillingTopupConfigCreateResultCase2" });
+    case 4:
+      return S.Union([__S(385, __c12, 1), __S(386, __c12, 2), __S(387, __c12, 3)]);
+    case 5:
+      return S.suspend(() =>
+        __S(388, __c12, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateBillingTopupConfigResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6700,7 +6745,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateCustomProviderRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6724,29 +6769,15 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateCustomProviderResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Array(__S(208, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(209, __c13, 1),
-        }),
-      ).annotate({ identifier: "DatasetsCreateRequestFiltersItem" });
-    case 3:
-      return S.Array(__S(210, __c13, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           enable: S.Boolean,
-          filters: __S(211, __c13, 3),
+          filters: __S(546, __c17, 2),
           name: S.String,
         })
           .pipe(
@@ -6758,27 +6789,39 @@ function __c13(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDatasetRequest" });
-    case 5:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 6:
-      return S.Array(__S(213, __c13, 5));
-    case 7:
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number, S.Boolean]);
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(512, __c16, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           operator: S.String,
-          value: __S(214, __c13, 6),
+          value: __S(544, __c17, 0),
         }),
-      ).annotate({ identifier: "DatasetsCreateResponseFiltersItem" });
-    case 8:
-      return S.Array(__S(215, __c13, 7));
-    case 9:
+      ).annotate({ identifier: "DatasetsCreateRequestFiltersItem" });
+    case 2:
+      return S.Array(__S(545, __c17, 1));
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
           enable: S.Boolean,
-          filters: __S(216, __c13, 8),
+          filters: __S(546, __c17, 2),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
@@ -6786,7 +6829,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateDatasetResponse" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6805,28 +6848,132 @@ function __c14(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDeploymentDynamicRoutingRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          elementId: S.String,
+        }),
+      ).annotate({
+        identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase0OutputsNext",
+      });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(640, __c20, 0),
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase0Outputs" });
     case 2:
-      return S.Array(__S(225, __c14, 1));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(641, __c20, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase0" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          false: __S(640, __c20, 0),
+          true: __S(640, __c20, 0),
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase1Outputs" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({
+        identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase1Properties",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(643, __c20, 3),
+          properties: __S(644, __c20, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase1" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(128, __c4, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase2" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fallback: __S(640, __c20, 0),
+          success: __S(640, __c20, 0),
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase3Outputs" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          limit: S.Number,
+          limitType: S.String,
+          window: S.Number,
+        }),
+      ).annotate({
+        identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase3Properties",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(647, __c20, 7),
+          properties: __S(648, __c20, 8),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase3" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.String,
+          provider: S.String,
+          retries: S.Number,
+          timeout: S.Number,
+        }),
+      ).annotate({
+        identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase4Properties",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(647, __c20, 7),
+          properties: __S(650, __c20, 10),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateDeploymentResponseElementsItemCase4" });
+    case 12:
+      return S.Union([
+        __S(642, __c20, 2),
+        __S(645, __c20, 5),
+        __S(646, __c20, 6),
+        __S(649, __c20, 9),
+        __S(651, __c20, 11),
+        __S(646, __c20, 6),
+      ]);
+    case 13:
+      return S.Array(__S(652, __c20, 12));
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          elements: __S(226, __c14, 2),
+          elements: __S(653, __c20, 13),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
@@ -6834,14 +6981,14 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateDeploymentDynamicRoutingResponse" });
   }
 }
-function __c15(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
-          elements: __S(257, __c16, 1),
+          elements: __S(653, __c20, 13),
           name: S.String,
         })
           .pipe(
@@ -6853,58 +7000,26 @@ function __c15(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDynamicRoutingRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(241, __c15, 1));
-    case 3:
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          deployment: __S(272, __c17, 0),
-          elements: __S(242, __c15, 2),
+          deployment: __S(768, __c24, 0),
+          elements: __S(653, __c20, 13),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
-          version: __S(288, __c18, 0),
+          version: __S(800, __c25, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDynamicRoutingResponse" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
-    case 1:
-      return S.Array(__S(256, __c16, 0));
-  }
-}
-function __c17(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6916,29 +7031,29 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DynamicRoutingCreateResponseDeployment" });
   }
 }
-function __c18(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           active: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          data: __S(257, __c16, 1),
+          data: __S(653, __c20, 13),
           versionId: S.String.pipe(T.Body("version_id")),
           isValid: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_valid"))),
         }),
       ).annotate({ identifier: "DynamicRoutingCreateResponseVersion" });
   }
 }
-function __c19(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
-          datasetIds: __S(64, __c4, 0).pipe(T.Body("dataset_ids")),
-          evaluationTypeIds: __S(64, __c4, 0).pipe(T.Body("evaluation_type_ids")),
+          datasetIds: __S(160, __c5, 0).pipe(T.Body("dataset_ids")),
+          evaluationTypeIds: __S(160, __c5, 0).pipe(T.Body("evaluation_type_ids")),
           name: S.String,
         })
           .pipe(
@@ -6950,21 +7065,29 @@ function __c19(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateEvaluationRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Array(__S(305, __c19, 1));
-    case 3:
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(306, __c19, 2),
-        }),
-      ).annotate({ identifier: "EvaluationsCreateResponseDatasetsItemFiltersItem" });
-    case 4:
-      return S.Array(__S(307, __c19, 3));
-    case 5:
+          id: S.String,
+          createdAt: S.String.pipe(T.Body("created_at")),
+          datasets: __S(897, __c28, 1),
+          gatewayId: S.String.pipe(T.Body("gateway_id")),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          processed: S.Boolean,
+          results: __S(899, __c28, 3),
+          totalLogs: S.Number.pipe(T.Body("total_logs")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateEvaluationResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -6972,33 +7095,15 @@ function __c19(j: number): any {
           accountTag: S.String.pipe(T.Body("account_tag")),
           createdAt: S.String.pipe(T.Body("created_at")),
           enable: S.Boolean,
-          filters: __S(308, __c19, 4),
+          filters: __S(546, __c17, 2),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
         }),
       ).annotate({ identifier: "EvaluationsCreateResponseDatasetsItem" });
-    case 6:
-      return S.Array(__S(309, __c19, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          datasets: __S(310, __c19, 6),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          processed: S.Boolean,
-          results: __S(321, __c20, 1),
-          totalLogs: S.Number.pipe(T.Body("total_logs")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateEvaluationResponse" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
+      return S.Array(__S(896, __c28, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -7012,20 +7117,20 @@ function __c20(j: number): any {
           totalLogs: S.Number.pipe(T.Body("total_logs")),
         }),
       ).annotate({ identifier: "EvaluationsCreateResponseResultsItem" });
-    case 1:
-      return S.Array(__S(320, __c20, 0));
+    case 3:
+      return S.Array(__S(898, __c28, 2));
   }
 }
-function __c21(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
-          models: __S(385, __c24, 1),
+          models: __S(1025, __c32, 1),
           name: S.String,
-          routing: S.optional(__S(386, __c24, 2)),
+          routing: S.optional(__S(1026, __c32, 2)),
         })
           .pipe(
             T.Http({
@@ -7038,17 +7143,17 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateModelAliasRequest" });
   }
 }
-function __c22(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           model: S.String,
-          providers: S.optional(S.NullOr(__S(64, __c4, 0))),
+          providers: S.optional(S.NullOr(__S(160, __c5, 0))),
         }),
       ).annotate({ identifier: "CreateModelAliasResponseModelsItem" });
     case 1:
-      return S.Array(__S(352, __c22, 0));
+      return S.Array(__S(960, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7058,7 +7163,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateModelAliasResponseRouting" });
   }
 }
-function __c23(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7066,25 +7171,25 @@ function __c23(j: number): any {
           id: S.String,
           createdAt: S.Number.pipe(T.Body("created_at")),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
-          models: __S(353, __c22, 1),
+          models: __S(961, __c30, 1),
           name: S.String,
           updatedAt: S.Number.pipe(T.Body("updated_at")),
-          routing: S.optional(S.NullOr(__S(354, __c22, 2))),
+          routing: S.optional(S.NullOr(__S(962, __c30, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateModelAliasResponse" });
   }
 }
-function __c24(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           model: S.String,
-          providers: S.optional(__S(64, __c4, 0)),
+          providers: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "CreateModelAliasRequestModelsItem" });
     case 1:
-      return S.Array(__S(384, __c24, 0));
+      return S.Array(__S(1024, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7094,29 +7199,18 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateModelAliasRequestRouting" });
   }
 }
-function __c25(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type", "except"],
-            ["amount", "technique", "type", "alerts", "period", "window"],
-          ],
-          { key: "type", values: ["no-limit", "block", "limit"] },
-        ),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
-          action: __S(400, __c25, 0),
+          action: __S(1090, __c34, 2),
           actor: S.String,
           condition: S.String,
           name: S.String,
-          resource: __S(416, __c26, 0),
+          resource: __S(1091, __c34, 3),
           enabled: S.optional(S.Boolean),
         })
           .pipe(
@@ -7128,56 +7222,103 @@ function __c25(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreatePolicyRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          except: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreatePolicyRequestActionCase1" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          technique: S.String,
+          type: S.String,
+          alerts: S.optional(__S(1154, __c36, 2)),
+          period: S.optional(S.String),
+          window: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreatePolicyRequestActionCase2" });
     case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type", "except"],
-            ["amount", "technique", "type", "alerts", "period", "window"],
-          ],
-          { key: "type", values: ["no-limit", "block", "limit"] },
-        ),
-      );
+      return S.Union([__S(1152, __c36, 0), __S(1088, __c34, 0), __S(1089, __c34, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
+          models: S.optional(__S(160, __c5, 0)),
+          providers: S.optional(__S(160, __c5, 0)),
+        }),
+      ).annotate({ identifier: "CreatePolicyRequestResource" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
-          action: __S(402, __c25, 2),
+          action: __S(1157, __c36, 5),
           actor: S.String,
           condition: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
           enabled: S.Boolean,
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
-          resource: __S(432, __c27, 0),
+          resource: __S(1158, __c36, 6),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreatePolicyResponse" });
   }
 }
-function __c26(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          models: S.optional(__S(64, __c4, 0)),
-          providers: S.optional(__S(64, __c4, 0)),
+          type: S.String,
         }),
-      ).annotate({ identifier: "CreatePolicyRequestResource" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "CreatePolicyRequestActionType" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          models: S.optional(S.NullOr(__S(64, __c4, 0))),
-          providers: S.optional(S.NullOr(__S(64, __c4, 0))),
+          percentage: S.Number,
+        }),
+      ).annotate({ identifier: "CreatePolicyRequestActionCase2AlertsItem" });
+    case 2:
+      return S.Array(__S(1153, __c36, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          except: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CreatePolicyResponseActionCase1" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          technique: S.String,
+          type: S.String,
+          alerts: S.optional(S.NullOr(__S(1154, __c36, 2))),
+          period: S.optional(S.NullOr(S.String)),
+          window: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreatePolicyResponseActionCase2" });
+    case 5:
+      return S.Union([__S(1152, __c36, 0), __S(1155, __c36, 3), __S(1156, __c36, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          models: S.optional(S.NullOr(__S(160, __c5, 0))),
+          providers: S.optional(S.NullOr(__S(160, __c5, 0))),
         }),
       ).annotate({ identifier: "CreatePolicyResponseResource" });
   }
 }
-function __c28(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7219,31 +7360,41 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateProviderConfigResponse" });
   }
 }
-function __c29(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          conditions: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateVersionRequestElementsItemCase1Properties" });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(643, __c20, 3),
+          properties: __S(1216, __c38, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DynamicRoutingCreateVersionRequestElementsItemCase1" });
     case 2:
+      return S.Union([
+        __S(642, __c20, 2),
+        __S(1217, __c38, 1),
+        __S(646, __c20, 6),
+        __S(649, __c20, 9),
+        __S(651, __c20, 11),
+        __S(646, __c20, 6),
+      ]);
+    case 3:
+      return S.Array(__S(1218, __c38, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           id: S.String.pipe(T.Label()),
-          elements: __S(465, __c29, 1),
+          elements: __S(1219, __c38, 3),
         })
           .pipe(
             T.Http({
@@ -7254,28 +7405,12 @@ function __c29(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateVersionDynamicRoutingRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
-    case 4:
-      return S.Array(__S(467, __c29, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          elements: __S(468, __c29, 4),
+          elements: __S(653, __c20, 13),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
@@ -7284,7 +7419,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateVersionDynamicRoutingResponse" });
   }
 }
-function __c30(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7322,14 +7457,14 @@ function __c30(j: number): any {
         S.Struct({
           balance: S.Number,
           hasDefaultPaymentMethod: S.Boolean.pipe(T.Body("has_default_payment_method")),
-          paymentMethod: __S(481, __c30, 1).pipe(T.Body("payment_method")),
-          topupConfig: __S(482, __c30, 2).pipe(T.Body("topup_config")),
+          paymentMethod: __S(1249, __c39, 1).pipe(T.Body("payment_method")),
+          topupConfig: __S(1250, __c39, 2).pipe(T.Body("topup_config")),
           firstTopupSuccess: S.optional(S.NullOr(S.Boolean).pipe(T.Body("first_topup_success"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreditBalanceBillingResponse" });
   }
 }
-function __c31(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7346,61 +7481,9 @@ function __c31(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteAiGatewayRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["action", "enabled", "profiles"],
-          ["enabled", "policies"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          cacheInvalidateOnUpdate: S.Boolean.pipe(T.Body("cache_invalidate_on_update")),
-          cacheTtl: S.Number.pipe(T.Body("cache_ttl")),
-          collectLogs: S.Boolean.pipe(T.Body("collect_logs")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          internalId: S.String.pipe(T.Body("internal_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          rateLimitingInterval: S.Number.pipe(T.Body("rate_limiting_interval")),
-          rateLimitingLimit: S.Number.pipe(T.Body("rate_limiting_limit")),
-          authentication: S.optional(S.NullOr(S.Boolean)),
-          byokOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("byok_only"))),
-          dlp: S.optional(S.NullOr(__S(497, __c31, 1))),
-          fedrampLevel: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_level"))),
-          fedrampMode: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_mode"))),
-          guardrails: S.optional(S.NullOr(__S(85, __c5, 5))),
-          isDefault: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_default"))),
-          logClassification: S.optional(S.NullOr(S.Boolean).pipe(T.Body("log_classification"))),
-          logManagement: S.optional(S.NullOr(S.Number).pipe(T.Body("log_management"))),
-          logManagementStrategy: S.optional(
-            S.NullOr(S.String).pipe(T.Body("log_management_strategy")),
-          ),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          logpushPublicKey: S.optional(S.NullOr(S.String).pipe(T.Body("logpush_public_key"))),
-          multiproviderEnabled: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("multiprovider_enabled")),
-          ),
-          otel: S.optional(S.NullOr(__S(88, __c5, 8))),
-          rateLimitingTechnique: S.optional(
-            S.NullOr(S.String).pipe(T.Body("rate_limiting_technique")),
-          ),
-          retryBackoff: S.optional(S.NullOr(S.String).pipe(T.Body("retry_backoff"))),
-          retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
-          retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
-          spendLimits: S.optional(S.NullOr(__S(91, __c5, 11)).pipe(T.Body("spend_limits"))),
-          storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
-          stripe: S.optional(S.NullOr(__S(83, __c5, 3))),
-          workersAiBillingMode: S.optional(
-            S.NullOr(S.String).pipe(T.Body("workers_ai_billing_mode")),
-          ),
-          zdr: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteAiGatewayResponse" });
   }
 }
-function __c32(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7418,7 +7501,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteBillingSpendingLimitRequest" });
   }
 }
-function __c33(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7436,7 +7519,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteBillingTopupConfigRequest" });
   }
 }
-function __c34(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7455,7 +7538,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteCustomProviderRequest" });
   }
 }
-function __c35(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7473,35 +7556,9 @@ function __c35(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteDatasetRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Array(__S(561, __c35, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(562, __c35, 2),
-        }),
-      ).annotate({ identifier: "DatasetsDeleteResponseFiltersItem" });
-    case 4:
-      return S.Array(__S(563, __c35, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enable: S.Boolean,
-          filters: __S(564, __c35, 4),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteDatasetResponse" });
   }
 }
-function __c36(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7519,36 +7576,9 @@ function __c36(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteDynamicRoutingRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(577, __c36, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          elements: __S(578, __c36, 2),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteDynamicRoutingResponse" });
   }
 }
-function __c37(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7566,60 +7596,16 @@ function __c37(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteEvaluationRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Array(__S(593, __c37, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(594, __c37, 2),
-        }),
-      ).annotate({ identifier: "EvaluationsDeleteResponseDatasetsItemFiltersItem" });
-    case 4:
-      return S.Array(__S(595, __c37, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          accountTag: S.String.pipe(T.Body("account_tag")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enable: S.Boolean,
-          filters: __S(596, __c37, 4),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "EvaluationsDeleteResponseDatasetsItem" });
-    case 6:
-      return S.Array(__S(597, __c37, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          datasets: __S(598, __c37, 6),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          processed: S.Boolean,
-          results: __S(321, __c20, 1),
-          totalLogs: S.Number.pipe(T.Body("total_logs")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteEvaluationResponse" });
   }
 }
-function __c38(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
-          filters: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          filters: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
           orderByDirection: S.optional(S.String.pipe(T.Query("order_by_direction"))),
@@ -7635,7 +7621,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteLogRequest" });
   }
 }
-function __c39(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -7643,7 +7629,7 @@ function __c39(j: number): any {
       });
   }
 }
-function __c40(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7663,7 +7649,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteModelAliasRequest" });
   }
 }
-function __c41(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7689,7 +7675,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DeletePolicyResponse" });
   }
 }
-function __c42(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7709,31 +7695,20 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DeleteProviderConfigRequest" });
   }
 }
-function __c43(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type", "except"],
-            ["amount", "technique", "type", "alerts", "period", "window"],
-          ],
-          { key: "type", values: ["no-limit", "block", "limit"] },
-        ),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           id: S.String.pipe(T.Label()),
-          action: S.optional(__S(688, __c43, 0)),
+          action: S.optional(__S(1090, __c34, 2)),
           actor: S.optional(S.String),
           condition: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           name: S.optional(S.String),
-          resource: S.optional(__S(416, __c26, 0)),
+          resource: S.optional(__S(1091, __c34, 3)),
         })
           .pipe(
             T.Http({
@@ -7744,34 +7719,9 @@ function __c43(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditPolicyRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type", "except"],
-            ["amount", "technique", "type", "alerts", "period", "window"],
-          ],
-          { key: "type", values: ["no-limit", "block", "limit"] },
-        ),
-      );
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          action: __S(690, __c43, 2),
-          actor: S.String,
-          condition: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enabled: S.Boolean,
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          resource: __S(432, __c27, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditPolicyResponse" });
   }
 }
-function __c44(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7788,61 +7738,9 @@ function __c44(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAiGatewayRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["action", "enabled", "profiles"],
-          ["enabled", "policies"],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          cacheInvalidateOnUpdate: S.Boolean.pipe(T.Body("cache_invalidate_on_update")),
-          cacheTtl: S.Number.pipe(T.Body("cache_ttl")),
-          collectLogs: S.Boolean.pipe(T.Body("collect_logs")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          internalId: S.String.pipe(T.Body("internal_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          rateLimitingInterval: S.Number.pipe(T.Body("rate_limiting_interval")),
-          rateLimitingLimit: S.Number.pipe(T.Body("rate_limiting_limit")),
-          authentication: S.optional(S.NullOr(S.Boolean)),
-          byokOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("byok_only"))),
-          dlp: S.optional(S.NullOr(__S(705, __c44, 1))),
-          fedrampLevel: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_level"))),
-          fedrampMode: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_mode"))),
-          guardrails: S.optional(S.NullOr(__S(85, __c5, 5))),
-          isDefault: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_default"))),
-          logClassification: S.optional(S.NullOr(S.Boolean).pipe(T.Body("log_classification"))),
-          logManagement: S.optional(S.NullOr(S.Number).pipe(T.Body("log_management"))),
-          logManagementStrategy: S.optional(
-            S.NullOr(S.String).pipe(T.Body("log_management_strategy")),
-          ),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          logpushPublicKey: S.optional(S.NullOr(S.String).pipe(T.Body("logpush_public_key"))),
-          multiproviderEnabled: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("multiprovider_enabled")),
-          ),
-          otel: S.optional(S.NullOr(__S(88, __c5, 8))),
-          rateLimitingTechnique: S.optional(
-            S.NullOr(S.String).pipe(T.Body("rate_limiting_technique")),
-          ),
-          retryBackoff: S.optional(S.NullOr(S.String).pipe(T.Body("retry_backoff"))),
-          retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
-          retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
-          spendLimits: S.optional(S.NullOr(__S(91, __c5, 11)).pipe(T.Body("spend_limits"))),
-          storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
-          stripe: S.optional(S.NullOr(__S(83, __c5, 3))),
-          workersAiBillingMode: S.optional(
-            S.NullOr(S.String).pipe(T.Body("workers_ai_billing_mode")),
-          ),
-          zdr: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAiGatewayResponse" });
   }
 }
-function __c45(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7869,13 +7767,13 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          config: __S(721, __c45, 1),
+          config: __S(1729, __c54, 1),
           enabled: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingSpendingLimitResponse" });
   }
 }
-function __c46(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7903,7 +7801,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetBillingTopupConfigResponse" });
   }
 }
-function __c47(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7922,7 +7820,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetCustomProviderRequest" });
   }
 }
-function __c48(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7940,35 +7838,9 @@ function __c48(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDatasetRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Array(__S(769, __c48, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(770, __c48, 2),
-        }),
-      ).annotate({ identifier: "DatasetsGetResponseFiltersItem" });
-    case 4:
-      return S.Array(__S(771, __c48, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enable: S.Boolean,
-          filters: __S(772, __c48, 4),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDatasetResponse" });
   }
 }
-function __c49(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7986,38 +7858,9 @@ function __c49(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDynamicRoutingRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(785, __c49, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          deployment: __S(272, __c17, 0),
-          elements: __S(786, __c49, 2),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          version: __S(288, __c18, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDynamicRoutingResponse" });
   }
 }
-function __c50(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8035,53 +7878,9 @@ function __c50(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetEvaluationRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Array(__S(801, __c50, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(802, __c50, 2),
-        }),
-      ).annotate({ identifier: "EvaluationsGetResponseDatasetsItemFiltersItem" });
-    case 4:
-      return S.Array(__S(803, __c50, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          accountTag: S.String.pipe(T.Body("account_tag")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enable: S.Boolean,
-          filters: __S(804, __c50, 4),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "EvaluationsGetResponseDatasetsItem" });
-    case 6:
-      return S.Array(__S(805, __c50, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          datasets: __S(806, __c50, 6),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          processed: S.Boolean,
-          results: __S(321, __c20, 1),
-          totalLogs: S.Number.pipe(T.Body("total_logs")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEvaluationResponse" });
   }
 }
-function __c51(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8136,7 +7935,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetLogResponse" });
   }
 }
-function __c52(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8156,7 +7955,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetModelAliasRequest" });
   }
 }
-function __c53(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8185,9 +7984,9 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "GetPoliciesUsageResponseUsageByDimensionValueItem" });
     case 2:
-      return S.Array(__S(849, __c53, 1));
+      return S.Array(__S(1985, __c62, 1));
     case 3:
-      return S.Record(S.String, __S(850, __c53, 2));
+      return S.Record(S.String, __S(1986, __c62, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -8195,12 +7994,12 @@ function __c53(j: number): any {
           start: S.String,
           totalCost: S.Number.pipe(T.Body("total_cost")),
           totalRequests: S.Number.pipe(T.Body("total_requests")),
-          usageByDimension: __S(851, __c53, 3).pipe(T.Body("usage_by_dimension")),
+          usageByDimension: __S(1987, __c62, 3).pipe(T.Body("usage_by_dimension")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPoliciesUsageResponse" });
   }
 }
-function __c54(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8218,34 +8017,9 @@ function __c54(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPolicyRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type", "except"],
-            ["amount", "technique", "type", "alerts", "period", "window"],
-          ],
-          { key: "type", values: ["no-limit", "block", "limit"] },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          action: __S(865, __c54, 1),
-          actor: S.String,
-          condition: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enabled: S.Boolean,
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          resource: __S(432, __c27, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPolicyResponse" });
   }
 }
-function __c55(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8269,7 +8043,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetUrlResponse" });
   }
 }
-function __c56(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8289,29 +8063,13 @@ function __c56(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetVersionDynamicRoutingRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(897, __c56, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           active: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          data: __S(257, __c16, 1),
-          elements: __S(898, __c56, 2),
+          data: __S(653, __c20, 13),
+          elements: __S(653, __c20, 13),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
@@ -8321,7 +8079,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetVersionDynamicRoutingResponse" });
   }
 }
-function __c57(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8358,7 +8116,7 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "BillingInvoiceHistoryResponseInvoicesItem" });
     case 2:
-      return S.Array(__S(913, __c57, 1));
+      return S.Array(__S(2113, __c66, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8371,13 +8129,13 @@ function __c57(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          invoices: __S(914, __c57, 2),
-          pagination: __S(915, __c57, 3),
+          invoices: __S(2114, __c66, 2),
+          pagination: __S(2115, __c66, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "InvoiceHistoryBillingResponse" });
   }
 }
-function __c58(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8420,23 +8178,23 @@ function __c58(j: number): any {
         identifier: "BillingInvoicePreviewResponseInvoiceLinesItemPretaxCreditAmountsItem",
       });
     case 4:
-      return S.Array(__S(931, __c58, 3));
+      return S.Array(__S(2147, __c67, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           amount: S.Number,
           currency: S.String,
           description: S.String,
-          period: __S(929, __c58, 1),
-          pricing: __S(930, __c58, 2),
+          period: __S(2145, __c67, 1),
+          pricing: __S(2146, __c67, 2),
           quantity: S.Number,
           pretaxCreditAmounts: S.optional(
-            S.NullOr(__S(932, __c58, 4)).pipe(T.Body("pretax_credit_amounts")),
+            S.NullOr(__S(2148, __c67, 4)).pipe(T.Body("pretax_credit_amounts")),
           ),
         }),
       ).annotate({ identifier: "BillingInvoicePreviewResponseInvoiceLinesItem" });
     case 6:
-      return S.Array(__S(933, __c58, 5));
+      return S.Array(__S(2149, __c67, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -8445,7 +8203,7 @@ function __c58(j: number): any {
           amountPaid: S.Number.pipe(T.Body("amount_paid")),
           amountRemaining: S.Number.pipe(T.Body("amount_remaining")),
           currency: S.String,
-          invoiceLines: __S(934, __c58, 6).pipe(T.Body("invoice_lines")),
+          invoiceLines: __S(2150, __c67, 6).pipe(T.Body("invoice_lines")),
           periodEnd: S.Number.pipe(T.Body("period_end")),
           periodStart: S.Number.pipe(T.Body("period_start")),
           status: S.String,
@@ -8453,7 +8211,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "InvoicePreviewBillingResponse" });
   }
 }
-function __c59(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8469,13 +8227,6 @@ function __c59(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAiGatewaysRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["action", "enabled", "profiles"],
-          ["enabled", "policies"],
-        ]),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -8489,10 +8240,10 @@ function __c59(j: number): any {
           rateLimitingLimit: S.Number.pipe(T.Body("rate_limiting_limit")),
           authentication: S.optional(S.NullOr(S.Boolean)),
           byokOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("byok_only"))),
-          dlp: S.optional(S.NullOr(__S(945, __c59, 1))),
+          dlp: S.optional(S.NullOr(__S(197, __c6, 5))),
           fedrampLevel: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_level"))),
           fedrampMode: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_mode"))),
-          guardrails: S.optional(S.NullOr(__S(85, __c5, 5))),
+          guardrails: S.optional(S.NullOr(__S(203, __c6, 11))),
           isDefault: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_default"))),
           logClassification: S.optional(S.NullOr(S.Boolean).pipe(T.Body("log_classification"))),
           logManagement: S.optional(S.NullOr(S.Number).pipe(T.Body("log_management"))),
@@ -8504,34 +8255,34 @@ function __c59(j: number): any {
           multiproviderEnabled: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("multiprovider_enabled")),
           ),
-          otel: S.optional(S.NullOr(__S(88, __c5, 8))),
+          otel: S.optional(S.NullOr(__S(205, __c6, 13))),
           rateLimitingTechnique: S.optional(
             S.NullOr(S.String).pipe(T.Body("rate_limiting_technique")),
           ),
           retryBackoff: S.optional(S.NullOr(S.String).pipe(T.Body("retry_backoff"))),
           retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
           retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
-          spendLimits: S.optional(S.NullOr(__S(91, __c5, 11)).pipe(T.Body("spend_limits"))),
+          spendLimits: S.optional(S.NullOr(__S(208, __c6, 16)).pipe(T.Body("spend_limits"))),
           storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
-          stripe: S.optional(S.NullOr(__S(83, __c5, 3))),
+          stripe: S.optional(S.NullOr(__S(201, __c6, 9))),
           workersAiBillingMode: S.optional(
             S.NullOr(S.String).pipe(T.Body("workers_ai_billing_mode")),
           ),
           zdr: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "ListResultItem" });
+    case 2:
+      return S.Array(__S(2177, __c68, 1));
     case 3:
-      return S.Array(__S(946, __c59, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(947, __c59, 3).pipe(T.EnvelopePayload()),
+          result: __S(2178, __c68, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAiGatewaysResponse" });
   }
 }
-function __c60(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8573,17 +8324,17 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "CustomProvidersListResultItem" });
     case 2:
-      return S.Array(__S(961, __c60, 1));
+      return S.Array(__S(2209, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(962, __c60, 2).pipe(T.EnvelopePayload()),
+          result: __S(2210, __c69, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCustomProvidersResponse" });
   }
 }
-function __c61(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8606,43 +8357,29 @@ function __c61(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDatasetsRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Array(__S(977, __c61, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(978, __c61, 2),
-        }),
-      ).annotate({ identifier: "DatasetsListResultItemFiltersItem" });
-    case 4:
-      return S.Array(__S(979, __c61, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
           enable: S.Boolean,
-          filters: __S(980, __c61, 4),
+          filters: __S(546, __c17, 2),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
         }),
       ).annotate({ identifier: "DatasetsListResultItem" });
-    case 6:
-      return S.Array(__S(981, __c61, 5));
-    case 7:
+    case 2:
+      return S.Array(__S(2241, __c70, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(982, __c61, 6).pipe(T.EnvelopePayload()),
+          result: __S(2242, __c70, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDatasetsResponse" });
   }
 }
-function __c62(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8663,11 +8400,11 @@ function __c62(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDeploymentsDynamicRoutingRequest" });
     case 1:
-      return S.Array(__S(272, __c17, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deployments: __S(993, __c62, 1),
+          deployments: __S(2273, __c71, 1),
           orderBy: S.String.pipe(T.Body("order_by")),
           orderByDirection: S.String.pipe(T.Body("order_by_direction")),
           page: S.Number,
@@ -8677,12 +8414,12 @@ function __c62(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(994, __c62, 2),
+          data: __S(2274, __c71, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDeploymentsDynamicRoutingResponse" });
   }
 }
-function __c63(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8702,56 +8439,44 @@ function __c63(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDynamicRoutingsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
+      return S.Array(__S(2336, __c73, 0));
     case 2:
-      return S.Array(__S(1009, __c63, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountTag: S.String.pipe(T.Body("account_tag")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          deployment: __S(272, __c17, 0),
-          elements: __S(1010, __c63, 2),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          version: __S(288, __c18, 0),
-        }),
-      ).annotate({ identifier: "DynamicRoutingListResponseDataRoutesItem" });
-    case 4:
-      return S.Array(__S(1011, __c63, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           orderBy: S.String.pipe(T.Body("order_by")),
           orderByDirection: S.String.pipe(T.Body("order_by_direction")),
           page: S.Number,
           perPage: S.Number.pipe(T.Body("per_page")),
-          routes: __S(1012, __c63, 4),
+          routes: __S(2305, __c72, 1),
         }),
       ).annotate({ identifier: "DynamicRoutingListResponseData" });
-    case 6:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1013, __c63, 5),
+          data: __S(2306, __c72, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDynamicRoutingsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          accountTag: S.String.pipe(T.Body("account_tag")),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          deployment: __S(768, __c24, 0),
+          elements: __S(653, __c20, 13),
+          gatewayId: S.String.pipe(T.Body("gateway_id")),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          version: __S(800, __c25, 0),
+        }),
+      ).annotate({ identifier: "DynamicRoutingListResponseDataRoutesItem" });
+  }
+}
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8774,61 +8499,31 @@ function __c64(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEvaluationsRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Array(__S(1025, __c64, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(1026, __c64, 2),
-        }),
-      ).annotate({ identifier: "EvaluationsListResultItemDatasetsItemFiltersItem" });
-    case 4:
-      return S.Array(__S(1027, __c64, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          accountId: S.String.pipe(T.Body("account_id")),
-          accountTag: S.String.pipe(T.Body("account_tag")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enable: S.Boolean,
-          filters: __S(1028, __c64, 4),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "EvaluationsListResultItemDatasetsItem" });
-    case 6:
-      return S.Array(__S(1029, __c64, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          datasets: __S(1030, __c64, 6),
+          datasets: __S(897, __c28, 1),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
           processed: S.Boolean,
-          results: __S(321, __c20, 1),
+          results: __S(899, __c28, 3),
           totalLogs: S.Number.pipe(T.Body("total_logs")),
         }),
       ).annotate({ identifier: "EvaluationsListResultItem" });
-    case 8:
-      return S.Array(__S(1031, __c64, 7));
-    case 9:
+    case 2:
+      return S.Array(__S(2369, __c74, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1032, __c64, 8).pipe(T.EnvelopePayload()),
+          result: __S(2370, __c74, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEvaluationsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8862,17 +8557,17 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "EvaluationTypesListResultItem" });
     case 2:
-      return S.Array(__S(1041, __c65, 1));
+      return S.Array(__S(2401, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1042, __c65, 2).pipe(T.EnvelopePayload()),
+          result: __S(2402, __c75, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEvaluationTypesResponse" });
   }
 }
-function __c66(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8883,7 +8578,7 @@ function __c66(j: number): any {
           direction: S.optional(S.String.pipe(T.Query())),
           endDate: S.optional(S.String.pipe(T.Query("end_date"))),
           feedback: S.optional(S.String.pipe(T.Query())),
-          filters: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          filters: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           maxCost: S.optional(S.Number.pipe(T.Query("max_cost"))),
           maxDuration: S.optional(S.Number.pipe(T.Query("max_duration"))),
           maxTokensIn: S.optional(S.Number.pipe(T.Query("max_tokens_in"))),
@@ -8943,17 +8638,17 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "LogsListResultItem" });
     case 2:
-      return S.Array(__S(1057, __c66, 1));
+      return S.Array(__S(2433, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1058, __c66, 2).pipe(T.EnvelopePayload()),
+          result: __S(2434, __c76, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLogsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8978,21 +8673,21 @@ function __c67(j: number): any {
           id: S.String,
           createdAt: S.Number.pipe(T.Body("created_at")),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
-          models: __S(353, __c22, 1),
+          models: __S(961, __c30, 1),
           name: S.String,
           updatedAt: S.Number.pipe(T.Body("updated_at")),
-          routing: S.optional(S.NullOr(__S(354, __c22, 2))),
+          routing: S.optional(S.NullOr(__S(962, __c30, 2))),
         }),
       ).annotate({ identifier: "ListModelAliasesResultItem" });
     case 2:
-      return S.Array(__S(1073, __c67, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
-        __S(1074, __c67, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2466, __c77, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListModelAliasesResponse" });
   }
 }
-function __c68(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9012,39 +8707,28 @@ function __c68(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPoliciesRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type", "except"],
-            ["amount", "technique", "type", "alerts", "period", "window"],
-          ],
-          { key: "type", values: ["no-limit", "block", "limit"] },
-        ),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          action: __S(1089, __c68, 1),
+          action: __S(1157, __c36, 5),
           actor: S.String,
           condition: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
           enabled: S.Boolean,
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
-          resource: __S(432, __c27, 0),
+          resource: __S(1158, __c36, 6),
         }),
       ).annotate({ identifier: "ListPoliciesResultItem" });
+    case 2:
+      return S.Array(__S(2497, __c78, 1));
     case 3:
-      return S.Array(__S(1090, __c68, 2));
-    case 4:
       return S.suspend(() =>
-        __S(1091, __c68, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2498, __c78, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPoliciesResponse" });
   }
 }
-function __c69(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9080,17 +8764,17 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "ProviderConfigsListResultItem" });
     case 2:
-      return S.Array(__S(1105, __c69, 1));
+      return S.Array(__S(2529, __c79, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1106, __c69, 2).pipe(T.EnvelopePayload()),
+          result: __S(2530, __c79, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListProviderConfigsResponse" });
   }
 }
-function __c70(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9111,7 +8795,7 @@ function __c70(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListVersionsDynamicRoutingRequest" });
     case 1:
-      return S.Array(__S(288, __c18, 0));
+      return S.Array(__S(800, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9119,18 +8803,18 @@ function __c70(j: number): any {
           orderByDirection: S.String.pipe(T.Body("order_by_direction")),
           page: S.Number,
           perPage: S.Number.pipe(T.Body("per_page")),
-          versions: __S(1121, __c70, 1),
+          versions: __S(2561, __c80, 1),
         }),
       ).annotate({ identifier: "DynamicRoutingListVersionsResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1122, __c70, 2),
+          data: __S(2562, __c80, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListVersionsDynamicRoutingResponse" });
   }
 }
-function __c71(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9150,57 +8834,25 @@ function __c71(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchDynamicRoutingRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "properties", "type"],
-            ["id", "outputs", "type"],
-          ],
-          { key: "type", values: ["start", "conditional", "percentage", "rate", "model", "end"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(1137, __c71, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          accountTag: S.String.pipe(T.Body("account_tag")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          deployment: __S(272, __c17, 0),
-          elements: __S(1138, __c71, 2),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          version: __S(288, __c18, 0),
-        }),
-      ).annotate({ identifier: "DynamicRoutingUpdateResponseRoute" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          route: __S(1139, __c71, 3),
+          route: __S(2336, __c73, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchDynamicRoutingResponse" });
   }
 }
-function __c72(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
+      return S.Record(S.String, __S(512, __c16, 0));
     case 1:
-      return S.Record(S.String, __S(1152, __c72, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           id: S.String.pipe(T.Label()),
           feedback: S.optional(S.Number),
-          metadata: S.optional(__S(1153, __c72, 1)),
+          metadata: S.optional(__S(2624, __c82, 0)),
           score: S.optional(S.Number),
         })
           .pipe(
@@ -9214,7 +8866,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "PatchLogRequest" });
   }
 }
-function __c73(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9234,7 +8886,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "RequestLogRequest" });
   }
 }
-function __c74(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9254,7 +8906,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ResponseLogRequest" });
   }
 }
-function __c75(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9280,27 +8932,20 @@ function __c75(j: number): any {
       ).annotate({ identifier: "StatusBillingTopupResponse" });
   }
 }
-function __c76(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["action", "enabled", "profiles"],
-          ["enabled", "policies"],
-        ]),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          headers: __S(86, __c5, 6),
+          headers: __S(128, __c4, 0),
           url: S.String,
           authorization: S.optional(S.String),
           contentType: S.optional(S.String.pipe(T.Body("content_type"))),
         }),
       ).annotate({ identifier: "UpdateRequestOtelItem" });
+    case 1:
+      return S.Array(__S(2752, __c86, 0));
     case 2:
-      return S.Array(__S(1217, __c76, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
@@ -9308,22 +8953,22 @@ function __c76(j: number): any {
           window: S.Number,
           id: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          metadata: S.optional(__S(86, __c5, 6)),
-          model: S.optional(__S(80, __c5, 0)),
-          provider: S.optional(__S(80, __c5, 0)),
+          metadata: S.optional(__S(128, __c4, 0)),
+          model: S.optional(__S(198, __c6, 6)),
+          provider: S.optional(__S(198, __c6, 6)),
           technique: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateRequestSpendLimitsRulesItem" });
+    case 3:
+      return S.Array(__S(2754, __c86, 2));
     case 4:
-      return S.Array(__S(1219, __c76, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          rules: S.optional(__S(1220, __c76, 4)),
+          rules: S.optional(__S(2755, __c86, 3)),
         }),
       ).annotate({ identifier: "UpdateRequestSpendLimits" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -9335,22 +8980,22 @@ function __c76(j: number): any {
           rateLimitingLimit: S.NullOr(S.Number).pipe(T.Body("rate_limiting_limit")),
           authentication: S.optional(S.Boolean),
           byokOnly: S.optional(S.Boolean.pipe(T.Body("byok_only"))),
-          dlp: S.optional(__S(1216, __c76, 0)),
-          guardrails: S.optional(__S(97, __c6, 1)),
+          dlp: S.optional(__S(197, __c6, 5)),
+          guardrails: S.optional(__S(257, __c8, 1)),
           logClassification: S.optional(S.Boolean.pipe(T.Body("log_classification"))),
           logManagement: S.optional(S.Number.pipe(T.Body("log_management"))),
           logManagementStrategy: S.optional(S.String.pipe(T.Body("log_management_strategy"))),
           logpush: S.optional(S.Boolean),
           logpushPublicKey: S.optional(S.String.pipe(T.Body("logpush_public_key"))),
           multiproviderEnabled: S.optional(S.Boolean.pipe(T.Body("multiprovider_enabled"))),
-          otel: S.optional(__S(1218, __c76, 2)),
+          otel: S.optional(__S(2753, __c86, 1)),
           rateLimitingTechnique: S.optional(S.String.pipe(T.Body("rate_limiting_technique"))),
           retryBackoff: S.optional(S.String.pipe(T.Body("retry_backoff"))),
           retryDelay: S.optional(S.Number.pipe(T.Body("retry_delay"))),
           retryMaxAttempts: S.optional(S.Number.pipe(T.Body("retry_max_attempts"))),
-          spendLimits: S.optional(__S(1221, __c76, 5).pipe(T.Body("spend_limits"))),
+          spendLimits: S.optional(__S(2756, __c86, 4).pipe(T.Body("spend_limits"))),
           storeId: S.optional(S.String.pipe(T.Body("store_id"))),
-          stripe: S.optional(__S(83, __c5, 3)),
+          stripe: S.optional(__S(201, __c6, 9)),
           workersAiBillingMode: S.optional(S.String.pipe(T.Body("workers_ai_billing_mode"))),
           zdr: S.optional(S.Boolean),
         })
@@ -9363,84 +9008,18 @@ function __c76(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateAiGatewayRequest" });
-    case 7:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["action", "enabled", "profiles"],
-          ["enabled", "policies"],
-        ]),
-      );
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          cacheInvalidateOnUpdate: S.Boolean.pipe(T.Body("cache_invalidate_on_update")),
-          cacheTtl: S.Number.pipe(T.Body("cache_ttl")),
-          collectLogs: S.Boolean.pipe(T.Body("collect_logs")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          internalId: S.String.pipe(T.Body("internal_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          rateLimitingInterval: S.Number.pipe(T.Body("rate_limiting_interval")),
-          rateLimitingLimit: S.Number.pipe(T.Body("rate_limiting_limit")),
-          authentication: S.optional(S.NullOr(S.Boolean)),
-          byokOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("byok_only"))),
-          dlp: S.optional(S.NullOr(__S(1223, __c76, 7))),
-          fedrampLevel: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_level"))),
-          fedrampMode: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_mode"))),
-          guardrails: S.optional(S.NullOr(__S(85, __c5, 5))),
-          isDefault: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_default"))),
-          logClassification: S.optional(S.NullOr(S.Boolean).pipe(T.Body("log_classification"))),
-          logManagement: S.optional(S.NullOr(S.Number).pipe(T.Body("log_management"))),
-          logManagementStrategy: S.optional(
-            S.NullOr(S.String).pipe(T.Body("log_management_strategy")),
-          ),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          logpushPublicKey: S.optional(S.NullOr(S.String).pipe(T.Body("logpush_public_key"))),
-          multiproviderEnabled: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("multiprovider_enabled")),
-          ),
-          otel: S.optional(S.NullOr(__S(88, __c5, 8))),
-          rateLimitingTechnique: S.optional(
-            S.NullOr(S.String).pipe(T.Body("rate_limiting_technique")),
-          ),
-          retryBackoff: S.optional(S.NullOr(S.String).pipe(T.Body("retry_backoff"))),
-          retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
-          retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
-          spendLimits: S.optional(S.NullOr(__S(91, __c5, 11)).pipe(T.Body("spend_limits"))),
-          storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
-          stripe: S.optional(S.NullOr(__S(83, __c5, 3))),
-          workersAiBillingMode: S.optional(
-            S.NullOr(S.String).pipe(T.Body("workers_ai_billing_mode")),
-          ),
-          zdr: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateAiGatewayResponse" });
   }
 }
-function __c77(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Array(__S(1232, __c77, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(1233, __c77, 1),
-        }),
-      ).annotate({ identifier: "DatasetsUpdateRequestFiltersItem" });
-    case 3:
-      return S.Array(__S(1234, __c77, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           id: S.String.pipe(T.Label()),
           enable: S.Boolean,
-          filters: __S(1235, __c77, 3),
+          filters: __S(546, __c17, 2),
           name: S.String,
         })
           .pipe(
@@ -9452,35 +9031,9 @@ function __c77(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateDatasetRequest" });
-    case 5:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 6:
-      return S.Array(__S(1237, __c77, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          operator: S.String,
-          value: __S(1238, __c77, 6),
-        }),
-      ).annotate({ identifier: "DatasetsUpdateResponseFiltersItem" });
-    case 8:
-      return S.Array(__S(1239, __c77, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enable: S.Boolean,
-          filters: __S(1240, __c77, 8),
-          gatewayId: S.String.pipe(T.Body("gateway_id")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateDatasetResponse" });
   }
 }
-function __c78(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9488,9 +9041,9 @@ function __c78(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           id: S.String.pipe(T.Label()),
-          models: __S(385, __c24, 1),
+          models: __S(1025, __c32, 1),
           name: S.String,
-          routing: S.optional(__S(386, __c24, 2)),
+          routing: S.optional(__S(1026, __c32, 2)),
         })
           .pipe(
             T.Http({
@@ -9503,7 +9056,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "UpdateModelAliasRequest" });
   }
 }
-function __c79(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9532,11 +9085,11 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "BillingUsageHistoryResponseHistoryItem" });
     case 2:
-      return S.Array(__S(1265, __c79, 1));
+      return S.Array(__S(2849, __c89, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          history: __S(1266, __c79, 2),
+          history: __S(2850, __c89, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UsageHistoryBillingResponse" });
   }

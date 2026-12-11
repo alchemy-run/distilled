@@ -2477,7 +2477,7 @@ export const abortAllSuperSlurperJob: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AbortAllSuperSlurperJobRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<AbortAllSuperSlurperJobResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<AbortAllSuperSlurperJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2494,8 +2494,8 @@ export const abortSuperSlurperJob: API.OperationMethod<
   AbortSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<AbortSuperSlurperJobRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<AbortSuperSlurperJobResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<AbortSuperSlurperJobRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<AbortSuperSlurperJobResponse>,
   errors: [SuperSlurperJobOperationFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2512,8 +2512,8 @@ export const bucketsDomainsCustomCreateLegacy: API.OperationMethod<
   BucketsDomainsCustomCreateLegacyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<BucketsDomainsCustomCreateLegacyRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<BucketsDomainsCustomCreateLegacyResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<BucketsDomainsCustomCreateLegacyRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<BucketsDomainsCustomCreateLegacyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2533,8 +2533,8 @@ export const bucketsDomainsCustomDeleteLegacy: API.OperationMethod<
   BucketsDomainsCustomDeleteLegacyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<BucketsDomainsCustomDeleteLegacyRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<BucketsDomainsCustomDeleteLegacyResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<BucketsDomainsCustomDeleteLegacyRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<BucketsDomainsCustomDeleteLegacyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2554,8 +2554,8 @@ export const bucketsDomainsCustomListLegacy: API.OperationMethod<
   BucketsDomainsCustomListLegacyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<BucketsDomainsCustomListLegacyRequest>,
-  output: __S(99, __c6, 3) as any as S.Schema<BucketsDomainsCustomListLegacyResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<BucketsDomainsCustomListLegacyRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<BucketsDomainsCustomListLegacyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2580,8 +2580,8 @@ export const createBucket: API.OperationMethod<
   CreateBucketError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<CreateBucketRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<CreateBucketResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<CreateBucketRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<CreateBucketResponse>,
   errors: [InvalidBucketName, BucketAlreadyExists, InvalidRoute, BucketRecreationBlocked],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2602,8 +2602,8 @@ export const createBucketDomainCustom: API.OperationMethod<
   CreateBucketDomainCustomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CreateBucketDomainCustomRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<CreateBucketDomainCustomResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<CreateBucketDomainCustomRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<CreateBucketDomainCustomResponse>,
   errors: [NoSuchBucket, InvalidBucketName, CustomDomainInUse],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2623,8 +2623,8 @@ export const createBucketsJob: API.OperationMethod<
   CreateBucketsJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<CreateBucketsJobRequest>,
-  output: __S(194, __c12, 2) as any as S.Schema<CreateBucketsJobResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateBucketsJobRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<CreateBucketsJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2644,8 +2644,8 @@ export const createSuperSlurperJob: API.OperationMethod<
   CreateSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(210, __c13, 2) as any as S.Schema<CreateSuperSlurperJobRequest>,
-  output: __S(211, __c13, 3) as any as S.Schema<CreateSuperSlurperJobResponse>,
+  input: __S(125, __c15, 5) as any as S.Schema<CreateSuperSlurperJobRequest>,
+  output: __S(126, __c15, 6) as any as S.Schema<CreateSuperSlurperJobResponse>,
   errors: [SuperSlurperPreconnectivityFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2662,8 +2662,8 @@ export const createTemporaryCredential: API.OperationMethod<
   CreateTemporaryCredentialError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<CreateTemporaryCredentialRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<CreateTemporaryCredentialResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<CreateTemporaryCredentialRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<CreateTemporaryCredentialResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2685,8 +2685,8 @@ export const deleteBucket: API.OperationMethod<
   DeleteBucketError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DeleteBucketRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<DeleteBucketResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<DeleteBucketRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<DeleteBucketResponse>,
   errors: [NoSuchBucket, BucketNotEmpty, InvalidRoute, NoRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2706,8 +2706,8 @@ export const deleteBucketCors: API.OperationMethod<
   DeleteBucketCorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<DeleteBucketCorsRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<DeleteBucketCorsResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<DeleteBucketCorsRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<DeleteBucketCorsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2727,8 +2727,8 @@ export const deleteBucketDomainCustom: API.OperationMethod<
   DeleteBucketDomainCustomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeleteBucketDomainCustomRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<DeleteBucketDomainCustomResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DeleteBucketDomainCustomRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<DeleteBucketDomainCustomResponse>,
   errors: [DomainNotFound, NoSuchBucket],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2753,8 +2753,8 @@ export const deleteBucketEventNotification: API.OperationMethod<
   DeleteBucketEventNotificationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<DeleteBucketEventNotificationRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<DeleteBucketEventNotificationResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteBucketEventNotificationRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<DeleteBucketEventNotificationResponse>,
   errors: [BucketNotFound, EventNotificationConfigNotFound, QueueNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2774,8 +2774,8 @@ export const deleteBucketObject: API.OperationMethod<
   DeleteBucketObjectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteBucketObjectRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<DeleteBucketObjectResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteBucketObjectRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<DeleteBucketObjectResponse>,
   errors: [NoSuchBucket, NoSuchKey],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2798,8 +2798,8 @@ export const deleteBucketSippy: API.OperationMethod<
   DeleteBucketSippyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DeleteBucketSippyRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<DeleteBucketSippyResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DeleteBucketSippyRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<DeleteBucketSippyResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2818,8 +2818,8 @@ export const deleteObjects: API.OperationMethod<
   DeleteObjectsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DeleteObjectsRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<DeleteObjectsResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteObjectsRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<DeleteObjectsResponse>,
   errors: [NoSuchBucket, InvalidRoute, NoRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2839,8 +2839,8 @@ export const getBucket: API.OperationMethod<
   GetBucketError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetBucketRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<GetBucketResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<GetBucketRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<GetBucketResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2864,8 +2864,8 @@ export const getBucketCors: API.OperationMethod<
   GetBucketCorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetBucketCorsRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<GetBucketCorsResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<GetBucketCorsRequest>,
+  output: __S(244, __c30, 4) as any as S.Schema<GetBucketCorsResponse>,
   errors: [NoSuchBucket, InvalidRoute, NoCorsConfiguration],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2889,8 +2889,8 @@ export const getBucketDomainCustom: API.OperationMethod<
   GetBucketDomainCustomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetBucketDomainCustomRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<GetBucketDomainCustomResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetBucketDomainCustomRequest>,
+  output: __S(249, __c31, 1) as any as S.Schema<GetBucketDomainCustomResponse>,
   errors: [DomainNotFound, NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2917,8 +2917,8 @@ export const getBucketEventNotification: API.OperationMethod<
   GetBucketEventNotificationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetBucketEventNotificationRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<GetBucketEventNotificationResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetBucketEventNotificationRequest>,
+  output: __S(257, __c32, 1) as any as S.Schema<GetBucketEventNotificationResponse>,
   errors: [
     BucketNotFound,
     NoEventNotificationConfig,
@@ -2945,8 +2945,8 @@ export const getBucketLifecycle: API.OperationMethod<
   GetBucketLifecycleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetBucketLifecycleRequest>,
-  output: __S(505, __c31, 9) as any as S.Schema<GetBucketLifecycleResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<GetBucketLifecycleRequest>,
+  output: __S(277, __c34, 5) as any as S.Schema<GetBucketLifecycleResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2966,8 +2966,8 @@ export const getBucketLocalUploads: API.OperationMethod<
   GetBucketLocalUploadsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetBucketLocalUploadsRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<GetBucketLocalUploadsResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<GetBucketLocalUploadsRequest>,
+  output: __S(297, __c37, 1) as any as S.Schema<GetBucketLocalUploadsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2987,8 +2987,8 @@ export const getBucketLock: API.OperationMethod<
   GetBucketLockError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetBucketLockRequest>,
-  output: __S(548, __c34, 4) as any as S.Schema<GetBucketLockResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetBucketLockRequest>,
+  output: __S(307, __c38, 3) as any as S.Schema<GetBucketLockResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3008,8 +3008,8 @@ export const getBucketObject: API.OperationMethod<
   GetBucketObjectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<GetBucketObjectRequest>,
-  output: __S(561, __c35, 1) as any as S.Schema<GetBucketObjectResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<GetBucketObjectRequest>,
+  output: __S(321, __c40, 1) as any as S.Schema<GetBucketObjectResponse>,
   errors: [NoSuchBucket, InvalidRoute, NoSuchKey],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3032,8 +3032,8 @@ export const getBucketSippy: API.OperationMethod<
   GetBucketSippyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetBucketSippyRequest>,
-  output: __S(594, __c37, 2) as any as S.Schema<GetBucketSippyResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetBucketSippyRequest>,
+  output: __S(338, __c42, 2) as any as S.Schema<GetBucketSippyResponse>,
   errors: [NoSuchBucket, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3053,8 +3053,8 @@ export const getBucketsJob: API.OperationMethod<
   GetBucketsJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetBucketsJobRequest>,
-  output: __S(610, __c38, 2) as any as S.Schema<GetBucketsJobResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<GetBucketsJobRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<GetBucketsJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3074,8 +3074,8 @@ export const getSuperSlurperJob: API.OperationMethod<
   GetSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetSuperSlurperJobRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<GetSuperSlurperJobResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<GetSuperSlurperJobRequest>,
+  output: __S(353, __c44, 1) as any as S.Schema<GetSuperSlurperJobResponse>,
   errors: [SuperSlurperJobOperationFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3092,8 +3092,8 @@ export const listBucketDomainCustoms: API.OperationMethod<
   ListBucketDomainCustomsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<ListBucketDomainCustomsRequest>,
-  output: __S(659, __c41, 3) as any as S.Schema<ListBucketDomainCustomsResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<ListBucketDomainCustomsRequest>,
+  output: __S(371, __c46, 3) as any as S.Schema<ListBucketDomainCustomsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3113,8 +3113,8 @@ export const listBucketDomainManageds: API.OperationMethod<
   ListBucketDomainManagedsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<ListBucketDomainManagedsRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<ListBucketDomainManagedsResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<ListBucketDomainManagedsRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<ListBucketDomainManagedsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3139,8 +3139,8 @@ export const listBucketEventNotifications: API.OperationMethod<
   ListBucketEventNotificationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<ListBucketEventNotificationsRequest>,
-  output: __S(707, __c44, 3) as any as S.Schema<ListBucketEventNotificationsResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<ListBucketEventNotificationsRequest>,
+  output: __S(395, __c49, 3) as any as S.Schema<ListBucketEventNotificationsResponse>,
   errors: [NoSuchBucket, InvalidRoute, NoEventNotificationConfig, BucketNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3160,8 +3160,8 @@ export const listBucketMetrics: API.OperationMethod<
   ListBucketMetricsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<ListBucketMetricsRequest>,
-  output: __S(723, __c45, 3) as any as S.Schema<ListBucketMetricsResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<ListBucketMetricsRequest>,
+  output: __S(403, __c50, 3) as any as S.Schema<ListBucketMetricsResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3180,8 +3180,8 @@ export const listBucketObjects: API.PaginatedOperationMethod<
   BucketsObjectsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c46, 0) as any as S.Schema<ListBucketObjectsRequest>,
-    output: __S(741, __c46, 5) as any as S.Schema<ListBucketObjectsResponse>,
+    input: __S(408, __c51, 0) as any as S.Schema<ListBucketObjectsRequest>,
+    output: __S(413, __c51, 5) as any as S.Schema<ListBucketObjectsResponse>,
     errors: [NoSuchBucket],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3212,8 +3212,8 @@ export const listBuckets: API.PaginatedOperationMethod<
   BucketsListResponseBucketsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(752, __c47, 0) as any as S.Schema<ListBucketsRequest>,
-    output: __S(755, __c47, 3) as any as S.Schema<ListBucketsResponse>,
+    input: __S(416, __c52, 0) as any as S.Schema<ListBucketsRequest>,
+    output: __S(419, __c52, 3) as any as S.Schema<ListBucketsResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3239,8 +3239,8 @@ export const listBucketsJobs: API.OperationMethod<
   ListBucketsJobsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ListBucketsJobsRequest>,
-  output: __S(771, __c48, 3) as any as S.Schema<ListBucketsJobsResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<ListBucketsJobsRequest>,
+  output: __S(426, __c53, 2) as any as S.Schema<ListBucketsJobsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3262,8 +3262,8 @@ export const listSuperSlurperJobLogs: API.PaginatedOperationMethod<
   SuperSlurperJobsLogsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(784, __c49, 0) as any as S.Schema<ListSuperSlurperJobLogsRequest>,
-    output: __S(787, __c49, 3) as any as S.Schema<ListSuperSlurperJobLogsResponse>,
+    input: __S(432, __c54, 0) as any as S.Schema<ListSuperSlurperJobLogsRequest>,
+    output: __S(435, __c54, 3) as any as S.Schema<ListSuperSlurperJobLogsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3285,8 +3285,8 @@ export const listSuperSlurperJobs: API.PaginatedOperationMethod<
   SuperSlurperJobsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(800, __c50, 0) as any as S.Schema<ListSuperSlurperJobsRequest>,
-    output: __S(804, __c50, 4) as any as S.Schema<ListSuperSlurperJobsResponse>,
+    input: __S(440, __c55, 0) as any as S.Schema<ListSuperSlurperJobsRequest>,
+    output: __S(443, __c55, 3) as any as S.Schema<ListSuperSlurperJobsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3306,8 +3306,8 @@ export const patchBucket: API.OperationMethod<
   PatchBucketError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<PatchBucketRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<PatchBucketResponse>,
+  input: __S(448, __c56, 0) as any as S.Schema<PatchBucketRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<PatchBucketResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3327,8 +3327,8 @@ export const pauseSuperSlurperJob: API.OperationMethod<
   PauseSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<PauseSuperSlurperJobRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<PauseSuperSlurperJobResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<PauseSuperSlurperJobRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<PauseSuperSlurperJobResponse>,
   errors: [SuperSlurperJobOperationFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3345,8 +3345,8 @@ export const progressSuperSlurperJob: API.OperationMethod<
   ProgressSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ProgressSuperSlurperJobRequest>,
-  output: __S(849, __c53, 1) as any as S.Schema<ProgressSuperSlurperJobResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<ProgressSuperSlurperJobRequest>,
+  output: __S(465, __c58, 1) as any as S.Schema<ProgressSuperSlurperJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3363,8 +3363,8 @@ export const putBucketCors: API.OperationMethod<
   PutBucketCorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(867, __c54, 3) as any as S.Schema<PutBucketCorsRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<PutBucketCorsResponse>,
+  input: __S(475, __c59, 3) as any as S.Schema<PutBucketCorsRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<PutBucketCorsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3384,8 +3384,8 @@ export const putBucketDomainManaged: API.OperationMethod<
   PutBucketDomainManagedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<PutBucketDomainManagedRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<PutBucketDomainManagedResponse>,
+  input: __S(480, __c60, 0) as any as S.Schema<PutBucketDomainManagedRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<PutBucketDomainManagedResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3411,8 +3411,8 @@ export const putBucketEventNotification: API.OperationMethod<
   PutBucketEventNotificationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(898, __c56, 2) as any as S.Schema<PutBucketEventNotificationRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<PutBucketEventNotificationResponse>,
+  input: __S(490, __c61, 2) as any as S.Schema<PutBucketEventNotificationRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<PutBucketEventNotificationResponse>,
   errors: [
     BucketNotFound,
     InvalidEventNotificationConfig,
@@ -3438,8 +3438,8 @@ export const putBucketLifecycle: API.OperationMethod<
   PutBucketLifecycleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(920, __c57, 8) as any as S.Schema<PutBucketLifecycleRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<PutBucketLifecycleResponse>,
+  input: __S(500, __c62, 4) as any as S.Schema<PutBucketLifecycleRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<PutBucketLifecycleResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3459,8 +3459,8 @@ export const putBucketLocalUploads: API.OperationMethod<
   PutBucketLocalUploadsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<PutBucketLocalUploadsRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<PutBucketLocalUploadsResponse>,
+  input: __S(504, __c63, 0) as any as S.Schema<PutBucketLocalUploadsRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<PutBucketLocalUploadsResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3480,8 +3480,8 @@ export const putBucketLock: API.OperationMethod<
   PutBucketLockError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(947, __c59, 3) as any as S.Schema<PutBucketLockRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<PutBucketLockResponse>,
+  input: __S(514, __c64, 2) as any as S.Schema<PutBucketLockRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<PutBucketLockResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3501,8 +3501,8 @@ export const putBucketSippy: API.OperationMethod<
   PutBucketSippyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(962, __c60, 2) as any as S.Schema<PutBucketSippyRequest>,
-  output: __S(594, __c37, 2) as any as S.Schema<PutBucketSippyResponse>,
+  input: __S(526, __c65, 6) as any as S.Schema<PutBucketSippyRequest>,
+  output: __S(338, __c42, 2) as any as S.Schema<PutBucketSippyResponse>,
   errors: [InvalidUpstreamCredentials, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3522,8 +3522,8 @@ export const resumeSuperSlurperJob: API.OperationMethod<
   ResumeSuperSlurperJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ResumeSuperSlurperJobRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<ResumeSuperSlurperJobResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<ResumeSuperSlurperJobRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ResumeSuperSlurperJobResponse>,
   errors: [SuperSlurperJobOperationFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3540,8 +3540,8 @@ export const sourceSuperSlurperConnectivityPrecheck: API.OperationMethod<
   SourceSuperSlurperConnectivityPrecheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(993, __c62, 1) as any as S.Schema<SourceSuperSlurperConnectivityPrecheckRequest>,
-  output: __S(1008, __c63, 0) as any as S.Schema<SourceSuperSlurperConnectivityPrecheckResponse>,
+  input: __S(537, __c67, 1) as any as S.Schema<SourceSuperSlurperConnectivityPrecheckRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<SourceSuperSlurperConnectivityPrecheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3558,8 +3558,8 @@ export const targetSuperSlurperConnectivityPrecheck: API.OperationMethod<
   TargetSuperSlurperConnectivityPrecheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<TargetSuperSlurperConnectivityPrecheckRequest>,
-  output: __S(1008, __c63, 0) as any as S.Schema<TargetSuperSlurperConnectivityPrecheckResponse>,
+  input: __S(552, __c69, 0) as any as S.Schema<TargetSuperSlurperConnectivityPrecheckRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<TargetSuperSlurperConnectivityPrecheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3576,8 +3576,8 @@ export const updateBucketDomainCustom: API.OperationMethod<
   UpdateBucketDomainCustomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<UpdateBucketDomainCustomRequest>,
-  output: __S(1041, __c65, 1) as any as S.Schema<UpdateBucketDomainCustomResponse>,
+  input: __S(560, __c70, 0) as any as S.Schema<UpdateBucketDomainCustomRequest>,
+  output: __S(561, __c70, 1) as any as S.Schema<UpdateBucketDomainCustomResponse>,
   errors: [NoSuchBucket],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3597,8 +3597,8 @@ export const uploadBucketObject: API.OperationMethod<
   UploadBucketObjectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<UploadBucketObjectRequest>,
-  output: __S(1057, __c66, 1) as any as S.Schema<UploadBucketObjectResponse>,
+  input: __S(568, __c71, 0) as any as S.Schema<UploadBucketObjectRequest>,
+  output: __S(569, __c71, 1) as any as S.Schema<UploadBucketObjectResponse>,
   errors: [NoSuchBucket],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3761,19 +3761,19 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String,
-          status: __S(128, __c8, 0),
-          ciphers: S.optional(S.NullOr(__S(112, __c7, 0))),
+          status: __S(64, __c8, 0),
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
           minTLS: S.optional(S.NullOr(S.String)),
           zoneId: S.optional(S.NullOr(S.String)),
           zoneName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BucketsDomainsCustomListLegacyResponseDomainsItem" });
     case 2:
-      return S.Array(__S(97, __c6, 1));
+      return S.Array(__S(49, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(98, __c6, 2),
+          domains: __S(50, __c6, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BucketsDomainsCustomListLegacyResponse" });
   }
@@ -3836,7 +3836,7 @@ function __c11(j: number): any {
           domain: S.String,
           enabled: S.Boolean,
           zoneId: S.String,
-          ciphers: S.optional(__S(112, __c7, 0)),
+          ciphers: S.optional(__S(56, __c7, 0)),
           minTLS: S.optional(S.String),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
@@ -3856,7 +3856,7 @@ function __c11(j: number): any {
           domain: S.String,
           enabled: S.Boolean,
           zoneId: S.String,
-          ciphers: S.optional(S.NullOr(__S(112, __c7, 0))),
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
           minTLS: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateBucketDomainCustomResponse" });
@@ -3886,56 +3886,126 @@ function __c12(j: number): any {
           .pipe(T.Jurisdiction())
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateBucketsJobRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "jobType", "prefixDelete", "startTime", "status", "endTime"],
-            ["id", "jobType", "startTime", "status", "storageClassMigration", "endTime"],
-          ],
-          { key: "jobType", values: ["prefixDelete", "storageClassMigration"] },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(193, __c12, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBucketsJobResponse" });
   }
 }
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["bucket", "secret", "vendor", "endpoint", "keys", "pathPrefix", "region"],
-            ["bucket", "secret", "vendor", "keys", "pathPrefix"],
-            ["bucket", "secret", "vendor", "jurisdiction", "keys", "pathPrefix"],
-          ],
-          { key: "vendor", values: ["s3", "gcs", "r2"] },
-        ),
-      );
+      return S.suspend(() =>
+        __S(116, __c14, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBucketsJobResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deletedObjects: S.Number,
+          prefix: S.String,
+          isBucketClear: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CreateBucketsJobResultPrefixDeletePrefixDelete" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          jobType: S.String,
+          prefixDelete: __S(112, __c14, 0),
+          startTime: S.String,
+          status: S.String,
+          endTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateBucketsJobResultPrefixDelete" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          destinationStorageClass: S.String,
+          migratedObjects: S.Number,
+          sourceStorageClass: S.String,
+          failedBytes: S.optional(S.NullOr(S.Number)),
+          failedObjects: S.optional(S.NullOr(S.Number)),
+          migratedBytes: S.optional(S.NullOr(S.Number)),
+          migratedMetadataBytes: S.optional(S.NullOr(S.Number)),
+          skippedBytes: S.optional(S.NullOr(S.Number)),
+          skippedObjects: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({
+        identifier: "CreateBucketsJobResultStorageClassMigrationStorageClassMigration",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          jobType: S.String,
+          startTime: S.String,
+          status: S.String,
+          storageClassMigration: __S(114, __c14, 2),
+          endTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateBucketsJobResultStorageClassMigration" });
+    case 4:
+      return S.Union([__S(113, __c14, 1), __S(115, __c14, 3)]);
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.String,
+          secret: __S(136, __c17, 0),
+          vendor: S.String,
+          endpoint: S.optional(S.String),
+          keys: S.optional(__S(56, __c7, 0)),
+          pathPrefix: S.optional(S.String),
+          region: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SuperSlurperJobsCreateRequestSourceR2SlurperS3SourceSchema" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           bucket: S.String,
-          secret: __S(224, __c14, 0),
+          secret: __S(128, __c16, 0),
+          vendor: S.String,
+          keys: S.optional(__S(56, __c7, 0)),
+          pathPrefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchema" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.String,
+          secret: __S(136, __c17, 0),
+          vendor: S.String,
+          jurisdiction: S.optional(S.String),
+          keys: S.optional(__S(56, __c7, 0)),
+          pathPrefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SuperSlurperJobsCreateRequestSourceR2SlurperR2SourceSchema" });
+    case 3:
+      return S.Union([__S(120, __c15, 0), __S(121, __c15, 1), __S(122, __c15, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.String,
+          secret: __S(136, __c17, 0),
           vendor: S.String,
           jurisdiction: S.optional(S.String),
         }),
       ).annotate({ identifier: "SuperSlurperJobsCreateRequestTarget" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           overwrite: S.optional(S.Boolean),
-          source: S.optional(__S(208, __c13, 0)),
-          target: S.optional(__S(209, __c13, 1)),
+          source: S.optional(__S(123, __c15, 3)),
+          target: S.optional(__S(124, __c15, 4)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/slurper/jobs", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSuperSlurperJobRequest" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
@@ -3943,7 +4013,20 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateSuperSlurperJobResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clientEmail: S.String,
+          privateKey: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({
+        identifier: "SuperSlurperJobsCreateRequestSourceR2SlurperGcsSourceSchemaSecret",
+      });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3956,7 +4039,7 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3965,10 +4048,10 @@ function __c15(j: number): any {
           bucket: S.String,
           parentAccessKeyId: S.String,
           ttlSeconds: S.Number,
-          actions: S.optional(__S(256, __c16, 0)),
-          objects: S.optional(__S(112, __c7, 0)),
+          actions: S.optional(__S(152, __c19, 0)),
+          objects: S.optional(__S(56, __c7, 0)),
           permission: S.optional(S.String),
-          prefixes: S.optional(__S(112, __c7, 0)),
+          prefixes: S.optional(__S(56, __c7, 0)),
         })
           .pipe(
             T.Http({
@@ -3989,13 +4072,13 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateTemporaryCredentialResponse" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4016,7 +4099,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteBucketRequest" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4024,7 +4107,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteBucketResponse" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4045,7 +4128,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteBucketCorsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4067,7 +4150,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteBucketDomainCustomRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4089,7 +4172,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteBucketEventNotificationRequest" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4117,7 +4200,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteBucketObjectResponse" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4138,7 +4221,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteBucketSippyRequest" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4148,7 +4231,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteBucketSippyResponse" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4156,7 +4239,7 @@ function __c25(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           prefix: S.optional(S.String.pipe(T.Query())),
-          body: S.optional(__S(112, __c7, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(56, __c7, 0).pipe(T.HttpBody())),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -4171,7 +4254,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteObjectsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4192,7 +4275,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetBucketRequest" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4214,31 +4297,31 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          methods: __S(256, __c16, 0),
-          origins: __S(112, __c7, 0),
-          headers: S.optional(S.NullOr(__S(112, __c7, 0))),
+          methods: __S(152, __c19, 0),
+          origins: __S(56, __c7, 0),
+          headers: S.optional(S.NullOr(__S(56, __c7, 0))),
         }),
       ).annotate({ identifier: "BucketsCorsGetResponseRulesItemAllowed" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          allowed: __S(433, __c27, 1),
+          allowed: __S(241, __c30, 1),
           id: S.optional(S.NullOr(S.String)),
-          exposeHeaders: S.optional(S.NullOr(__S(112, __c7, 0))),
+          exposeHeaders: S.optional(S.NullOr(__S(56, __c7, 0))),
           maxAgeSeconds: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "BucketsCorsGetResponseRulesItem" });
     case 3:
-      return S.Array(__S(434, __c27, 2));
+      return S.Array(__S(242, __c30, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(S.NullOr(__S(435, __c27, 3))),
+          rules: S.optional(S.NullOr(__S(243, __c30, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketCorsResponse" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4263,8 +4346,8 @@ function __c28(j: number): any {
         S.Struct({
           domain: S.String,
           enabled: S.Boolean,
-          status: __S(128, __c8, 0),
-          ciphers: S.optional(S.NullOr(__S(112, __c7, 0))),
+          status: __S(64, __c8, 0),
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
           minTLS: S.optional(S.NullOr(S.String)),
           zoneId: S.optional(S.NullOr(S.String)),
           zoneName: S.optional(S.NullOr(S.String)),
@@ -4272,7 +4355,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetBucketDomainCustomResponse" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4297,17 +4380,17 @@ function __c29(j: number): any {
         S.Struct({
           queueId: S.optional(S.NullOr(S.String)),
           queueName: S.optional(S.NullOr(S.String)),
-          rules: S.optional(S.NullOr(__S(481, __c30, 1))),
+          rules: S.optional(S.NullOr(__S(265, __c33, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketEventNotificationResponse" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(256, __c16, 0),
+          actions: __S(152, __c19, 0),
           createdAt: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           prefix: S.optional(S.NullOr(S.String)),
@@ -4316,10 +4399,10 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "BucketsEventNotificationsGetResponseRulesItem" });
     case 1:
-      return S.Array(__S(480, __c30, 0));
+      return S.Array(__S(264, __c33, 0));
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4341,68 +4424,53 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(S.NullOr(__S(513, __c32, 1))),
+          condition: S.optional(S.NullOr(__S(289, __c36, 1))),
         }),
       ).annotate({
         identifier: "BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransition",
       });
     case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["maxAge", "type"],
-            ["date", "type"],
-          ],
-          { key: "type", values: ["Age", "Date"] },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(S.NullOr(__S(290, __c36, 2))),
+        }),
+      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItemDeleteObjectsTransition" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(S.NullOr(__S(498, __c31, 2))),
+          id: S.String,
+          conditions: __S(288, __c36, 0),
+          enabled: S.Boolean,
+          abortMultipartUploadsTransition: S.optional(S.NullOr(__S(273, __c34, 1))),
+          deleteObjectsTransition: S.optional(S.NullOr(__S(274, __c34, 2))),
+          storageClassTransitions: S.optional(S.NullOr(__S(292, __c36, 4))),
         }),
-      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItemDeleteObjectsTransition" });
+      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItem" });
     case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["maxAge", "type"],
-            ["date", "type"],
-          ],
-          { key: "type", values: ["Age", "Date"] },
-        ),
-      );
+      return S.Array(__S(275, __c34, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          condition: __S(500, __c31, 4),
-          storageClass: S.String,
-        }),
-      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItem" });
-    case 6:
-      return S.Array(__S(501, __c31, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          conditions: __S(512, __c32, 0),
-          enabled: S.Boolean,
-          abortMultipartUploadsTransition: S.optional(S.NullOr(__S(497, __c31, 1))),
-          deleteObjectsTransition: S.optional(S.NullOr(__S(499, __c31, 3))),
-          storageClassTransitions: S.optional(S.NullOr(__S(502, __c31, 6))),
-        }),
-      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItem" });
-    case 8:
-      return S.Array(__S(503, __c31, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          rules: S.optional(S.NullOr(__S(504, __c31, 8))),
+          rules: S.optional(S.NullOr(__S(276, __c34, 4))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketLifecycleResponse" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BucketsLifecycleGetResponseRulesItemDeleteObjectsTransitionConditionR2LifecycleDateCondition",
+      });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4419,9 +4487,20 @@ function __c32(j: number): any {
       ).annotate({
         identifier: "BucketsLifecycleGetResponseRulesItemAbortMultipartUploadsTransitionCondition",
       });
+    case 2:
+      return S.Union([__S(289, __c36, 1), __S(280, __c35, 0)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          condition: __S(290, __c36, 2),
+          storageClass: S.String,
+        }),
+      ).annotate({ identifier: "BucketsLifecycleGetResponseRulesItemStorageClassTransitionsItem" });
+    case 4:
+      return S.Array(__S(291, __c36, 3));
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4446,7 +4525,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetBucketLocalUploadsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4466,32 +4545,46 @@ function __c34(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketLockRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["maxAgeSeconds", "type"], ["date", "type"], ["type"]], {
-          key: "type",
-          values: ["Age", "Date", "Indefinite"],
-        }),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          condition: __S(545, __c34, 1),
+          condition: __S(314, __c39, 2),
           enabled: S.Boolean,
           prefix: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BucketsLocksGetResponseRulesItem" });
+    case 2:
+      return S.Array(__S(305, __c38, 1));
     case 3:
-      return S.Array(__S(546, __c34, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(S.NullOr(__S(547, __c34, 3))),
+          rules: S.optional(S.NullOr(__S(306, __c38, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketLockResponse" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          maxAgeSeconds: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BucketsLocksGetResponseRulesItemConditionR2LockRuleAgeCondition" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "BucketsLocksGetResponseRulesItemConditionR2LockRuleIndefiniteCondition",
+      });
+    case 2:
+      return S.Union([__S(312, __c39, 0), __S(280, __c35, 0), __S(313, __c39, 1)]);
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4530,7 +4623,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetBucketObjectResponse" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4551,7 +4644,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetBucketSippyRequest" });
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4575,14 +4668,14 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          destination: S.optional(S.NullOr(__S(592, __c37, 0))),
+          destination: S.optional(S.NullOr(__S(336, __c42, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          source: S.optional(S.NullOr(__S(593, __c37, 1))),
+          source: S.optional(S.NullOr(__S(337, __c42, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketSippyResponse" });
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4602,23 +4695,9 @@ function __c38(j: number): any {
           .pipe(T.Jurisdiction())
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBucketsJobRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "jobType", "prefixDelete", "startTime", "status", "endTime"],
-            ["id", "jobType", "startTime", "status", "storageClassMigration", "endTime"],
-          ],
-          { key: "jobType", values: ["prefixDelete", "storageClassMigration"] },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(609, __c38, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBucketsJobResponse" });
   }
 }
-function __c39(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4636,33 +4715,53 @@ function __c39(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSuperSlurperJobRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["bucket", "endpoint", "keys", "pathPrefix", "vendor"],
-            ["bucket", "keys", "pathPrefix", "vendor"],
-            ["bucket", "jurisdiction", "keys", "pathPrefix", "vendor"],
-          ],
-          { key: "vendor", values: ["s3", "gcs", "r2"] },
-        ),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String)),
           finishedAt: S.optional(S.NullOr(S.String)),
           overwrite: S.optional(S.NullOr(S.Boolean)),
-          source: S.optional(S.NullOr(__S(625, __c39, 1))),
+          source: S.optional(S.NullOr(__S(363, __c45, 3))),
           status: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(640, __c40, 0))),
+          target: S.optional(S.NullOr(__S(364, __c45, 4))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSuperSlurperJobResponse" });
   }
 }
-function __c40(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.optional(S.NullOr(S.String)),
+          endpoint: S.optional(S.NullOr(S.String)),
+          keys: S.optional(S.NullOr(__S(56, __c7, 0))),
+          pathPrefix: S.optional(S.NullOr(S.String)),
+          vendor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SuperSlurperJobsGetResponseSourceS3SourceResponseSchema" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.optional(S.NullOr(S.String)),
+          keys: S.optional(S.NullOr(__S(56, __c7, 0))),
+          pathPrefix: S.optional(S.NullOr(S.String)),
+          vendor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SuperSlurperJobsGetResponseSourceGcsSourceResponseSchema" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.optional(S.NullOr(S.String)),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          keys: S.optional(S.NullOr(__S(56, __c7, 0))),
+          pathPrefix: S.optional(S.NullOr(S.String)),
+          vendor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SuperSlurperJobsGetResponseSourceR2SourceResponseSchema" });
+    case 3:
+      return S.Union([__S(360, __c45, 0), __S(361, __c45, 1), __S(362, __c45, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           bucket: S.optional(S.NullOr(S.String)),
@@ -4672,7 +4771,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "SuperSlurperJobsGetResponseTarget" });
   }
 }
-function __c41(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4696,24 +4795,24 @@ function __c41(j: number): any {
         S.Struct({
           domain: S.String,
           enabled: S.Boolean,
-          status: __S(128, __c8, 0),
-          ciphers: S.optional(S.NullOr(__S(112, __c7, 0))),
+          status: __S(64, __c8, 0),
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
           minTLS: S.optional(S.NullOr(S.String)),
           zoneId: S.optional(S.NullOr(S.String)),
           zoneName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BucketsDomainsCustomListResponseDomainsItem" });
     case 2:
-      return S.Array(__S(657, __c41, 1));
+      return S.Array(__S(369, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(658, __c41, 2),
+          domains: __S(370, __c46, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketDomainCustomsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4734,7 +4833,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ListBucketDomainManagedsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4746,7 +4845,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ListBucketDomainManagedsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4770,21 +4869,21 @@ function __c44(j: number): any {
         S.Struct({
           queueId: S.optional(S.NullOr(S.String)),
           queueName: S.optional(S.NullOr(S.String)),
-          rules: S.optional(S.NullOr(__S(481, __c30, 1))),
+          rules: S.optional(S.NullOr(__S(265, __c33, 1))),
         }),
       ).annotate({ identifier: "BucketsEventNotificationsListResponseQueuesItem" });
     case 2:
-      return S.Array(__S(705, __c44, 1));
+      return S.Array(__S(393, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           bucketName: S.optional(S.NullOr(S.String)),
-          queues: S.optional(S.NullOr(__S(706, __c44, 2))),
+          queues: S.optional(S.NullOr(__S(394, __c49, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketEventNotificationsResponse" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4805,20 +4904,20 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          published: S.optional(S.NullOr(__S(721, __c45, 1))),
-          uploaded: S.optional(S.NullOr(__S(721, __c45, 1))),
+          published: S.optional(S.NullOr(__S(401, __c50, 1))),
+          uploaded: S.optional(S.NullOr(__S(401, __c50, 1))),
         }),
       ).annotate({ identifier: "BucketsMetricsListResponseInfrequentAccess" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          infrequentAccess: S.optional(S.NullOr(__S(722, __c45, 2))),
-          standard: S.optional(S.NullOr(__S(722, __c45, 2))),
+          infrequentAccess: S.optional(S.NullOr(__S(402, __c50, 2))),
+          standard: S.optional(S.NullOr(__S(402, __c50, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketMetricsResponse" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4858,9 +4957,9 @@ function __c46(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          customMetadata: S.optional(S.NullOr(__S(737, __c46, 1)).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(S.NullOr(__S(409, __c51, 1)).pipe(T.Body("custom_metadata"))),
           etag: S.optional(S.NullOr(S.String)),
-          httpMetadata: S.optional(S.NullOr(__S(738, __c46, 2)).pipe(T.Body("http_metadata"))),
+          httpMetadata: S.optional(S.NullOr(__S(410, __c51, 2)).pipe(T.Body("http_metadata"))),
           key: S.optional(S.NullOr(S.String)),
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           size: S.optional(S.NullOr(S.Number)),
@@ -4869,17 +4968,17 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "BucketsObjectsListResultItem" });
     case 4:
-      return S.Array(__S(739, __c46, 3));
+      return S.Array(__S(411, __c51, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(740, __c46, 4).pipe(T.EnvelopePayload()),
+          result: __S(412, __c51, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketObjectsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4908,17 +5007,17 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "BucketsListResponseBucketsItem" });
     case 2:
-      return S.Array(__S(753, __c47, 1));
+      return S.Array(__S(417, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          buckets: __S(754, __c47, 2),
+          buckets: __S(418, __c52, 2),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4942,27 +5041,17 @@ function __c48(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketsJobsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "jobType", "prefixDelete", "startTime", "status", "endTime"],
-            ["id", "jobType", "startTime", "status", "storageClassMigration", "endTime"],
-          ],
-          { key: "jobType", values: ["prefixDelete", "storageClassMigration"] },
-        ),
-      );
+      return S.Array(__S(116, __c14, 4));
     case 2:
-      return S.Array(__S(769, __c48, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          jobs: __S(770, __c48, 2),
+          jobs: __S(425, __c53, 1),
           nextContinuationToken: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBucketsJobsResponse" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4992,17 +5081,17 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "SuperSlurperJobsLogsListResultItem" });
     case 2:
-      return S.Array(__S(785, __c49, 1));
+      return S.Array(__S(433, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(786, __c49, 2).pipe(T.EnvelopePayload()),
+          result: __S(434, __c54, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSuperSlurperJobLogsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5015,40 +5104,29 @@ function __c50(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSuperSlurperJobsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["bucket", "endpoint", "keys", "pathPrefix", "vendor"],
-            ["bucket", "keys", "pathPrefix", "vendor"],
-            ["bucket", "jurisdiction", "keys", "pathPrefix", "vendor"],
-          ],
-          { key: "vendor", values: ["s3", "gcs", "r2"] },
-        ),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String)),
           finishedAt: S.optional(S.NullOr(S.String)),
           overwrite: S.optional(S.NullOr(S.Boolean)),
-          source: S.optional(S.NullOr(__S(801, __c50, 1))),
+          source: S.optional(S.NullOr(__S(363, __c45, 3))),
           status: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(640, __c40, 0))),
+          target: S.optional(S.NullOr(__S(364, __c45, 4))),
         }),
       ).annotate({ identifier: "SuperSlurperJobsListResultItem" });
+    case 2:
+      return S.Array(__S(441, __c55, 1));
     case 3:
-      return S.Array(__S(802, __c50, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(803, __c50, 3).pipe(T.EnvelopePayload()),
+          result: __S(442, __c55, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSuperSlurperJobsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5070,7 +5148,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "PatchBucketRequest" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5089,7 +5167,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "PauseSuperSlurperJobRequest" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5120,33 +5198,33 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ProgressSuperSlurperJobResponse" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          methods: __S(256, __c16, 0),
-          origins: __S(112, __c7, 0),
-          headers: S.optional(__S(112, __c7, 0)),
+          methods: __S(152, __c19, 0),
+          origins: __S(56, __c7, 0),
+          headers: S.optional(__S(56, __c7, 0)),
         }),
       ).annotate({ identifier: "BucketsCorsUpdateRequestRulesItemAllowed" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          allowed: __S(864, __c54, 0),
+          allowed: __S(472, __c59, 0),
           id: S.optional(S.String),
-          exposeHeaders: S.optional(__S(112, __c7, 0)),
+          exposeHeaders: S.optional(__S(56, __c7, 0)),
           maxAgeSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BucketsCorsUpdateRequestRulesItem" });
     case 2:
-      return S.Array(__S(865, __c54, 1));
+      return S.Array(__S(473, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          rules: S.optional(__S(866, __c54, 2)),
+          rules: S.optional(__S(474, __c59, 2)),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5161,7 +5239,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "PutBucketCorsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5183,26 +5261,26 @@ function __c55(j: number): any {
       ).annotate({ identifier: "PutBucketDomainManagedRequest" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(256, __c16, 0),
+          actions: __S(152, __c19, 0),
           description: S.optional(S.String),
           prefix: S.optional(S.String),
           suffix: S.optional(S.String),
         }),
       ).annotate({ identifier: "BucketsEventNotificationsUpdateRequestRulesItem" });
     case 1:
-      return S.Array(__S(896, __c56, 0));
+      return S.Array(__S(488, __c61, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           queueId: S.String.pipe(T.Label("queue_id")),
-          rules: __S(897, __c56, 1),
+          rules: __S(489, __c61, 1),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5217,72 +5295,41 @@ function __c56(j: number): any {
       ).annotate({ identifier: "PutBucketEventNotificationRequest" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(513, __c32, 1)),
+          condition: S.optional(__S(289, __c36, 1)),
         }),
       ).annotate({
         identifier: "BucketsLifecycleUpdateRequestRulesItemAbortMultipartUploadsTransition",
       });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["maxAge", "type"],
-            ["date", "type"],
-          ],
-          { key: "type", values: ["Age", "Date"] },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(__S(290, __c36, 2)),
+        }),
+      ).annotate({ identifier: "BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransition" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(913, __c57, 1)),
-        }),
-      ).annotate({ identifier: "BucketsLifecycleUpdateRequestRulesItemDeleteObjectsTransition" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["maxAge", "type"],
-            ["date", "type"],
-          ],
-          { key: "type", values: ["Age", "Date"] },
-        ),
-      );
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          condition: __S(915, __c57, 3),
-          storageClass: S.String,
-        }),
-      ).annotate({
-        identifier: "BucketsLifecycleUpdateRequestRulesItemStorageClassTransitionsItem",
-      });
-    case 5:
-      return S.Array(__S(916, __c57, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String,
-          conditions: __S(512, __c32, 0),
+          conditions: __S(288, __c36, 0),
           enabled: S.Boolean,
-          abortMultipartUploadsTransition: S.optional(__S(912, __c57, 0)),
-          deleteObjectsTransition: S.optional(__S(914, __c57, 2)),
-          storageClassTransitions: S.optional(__S(917, __c57, 5)),
+          abortMultipartUploadsTransition: S.optional(__S(496, __c62, 0)),
+          deleteObjectsTransition: S.optional(__S(497, __c62, 1)),
+          storageClassTransitions: S.optional(__S(292, __c36, 4)),
         }),
       ).annotate({ identifier: "BucketsLifecycleUpdateRequestRulesItem" });
-    case 7:
-      return S.Array(__S(918, __c57, 6));
-    case 8:
+    case 3:
+      return S.Array(__S(498, __c62, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          rules: S.optional(__S(919, __c57, 7)),
+          rules: S.optional(__S(499, __c62, 3)),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5297,7 +5344,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "PutBucketLifecycleRequest" });
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5317,32 +5364,25 @@ function __c58(j: number): any {
       ).annotate({ identifier: "PutBucketLocalUploadsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["maxAgeSeconds", "type"], ["date", "type"], ["type"]], {
-          key: "type",
-          values: ["Age", "Date", "Indefinite"],
-        }),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          condition: __S(944, __c59, 0),
+          condition: __S(314, __c39, 2),
           enabled: S.Boolean,
           prefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "BucketsLocksUpdateRequestRulesItem" });
+    case 1:
+      return S.Array(__S(512, __c64, 0));
     case 2:
-      return S.Array(__S(945, __c59, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          rules: S.optional(__S(946, __c59, 2)),
+          rules: S.optional(__S(513, __c64, 1)),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5357,7 +5397,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "PutBucketLockRequest" });
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5368,24 +5408,57 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "BucketsSippyUpdateRequestDestination" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["accessKeyId", "bucket", "provider", "region", "secretAccessKey"],
-            ["bucket", "clientEmail", "privateKey", "provider"],
-            ["accessKeyId", "bucketUrl", "provider", "secretAccessKey"],
-            ["accountKey", "accountName", "container", "provider", "sasToken"],
-          ],
-          { key: "provider", values: ["aws", "gcs", "s3", "azure"] },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          bucket: S.optional(S.String),
+          provider: S.optional(S.String),
+          region: S.optional(S.String),
+          secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "BucketsSippyUpdateRequestSourceR2EnableSippyAws" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.optional(S.String),
+          clientEmail: S.optional(S.String),
+          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          provider: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BucketsSippyUpdateRequestSourceR2EnableSippyGcs" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          bucketUrl: S.optional(S.String),
+          provider: S.optional(S.String),
+          secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "BucketsSippyUpdateRequestSourceR2EnableSippyS3" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accountKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          accountName: S.optional(S.String),
+          container: S.optional(S.String),
+          provider: S.optional(S.String),
+          sasToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "BucketsSippyUpdateRequestSourceR2EnableSippyAzure" });
+    case 5:
+      return S.Union([
+        __S(521, __c65, 1),
+        __S(522, __c65, 2),
+        __S(523, __c65, 3),
+        __S(524, __c65, 4),
+      ]);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          destination: S.optional(__S(960, __c60, 0)),
-          source: S.optional(__S(961, __c60, 1)),
+          destination: S.optional(__S(520, __c65, 0)),
+          source: S.optional(__S(525, __c65, 5)),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
         })
           .pipe(
@@ -5400,7 +5473,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "PutBucketSippyRequest" });
   }
 }
-function __c61(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5419,24 +5492,19 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ResumeSuperSlurperJobRequest" });
   }
 }
-function __c62(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["accessKeyId", "secretAccessKey"],
-          ["clientEmail", "privateKey"],
-        ]),
-      );
+      return S.Union([__S(136, __c17, 0), __S(128, __c16, 0)]);
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucket: S.String,
-          secret: __S(992, __c62, 0),
+          secret: __S(536, __c67, 0),
           vendor: S.String,
           endpoint: S.optional(S.String),
-          keys: S.optional(__S(112, __c7, 0)),
+          keys: S.optional(__S(56, __c7, 0)),
           pathPrefix: S.optional(S.String),
           region: S.optional(S.String),
           jurisdiction: S.optional(S.String),
@@ -5452,7 +5520,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "SourceSuperSlurperConnectivityPrecheckRequest" });
   }
 }
-function __c63(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5462,14 +5530,14 @@ function __c63(j: number): any {
       ).annotate({ identifier: "SourceSuperSlurperConnectivityPrecheckResponse" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucket: S.String,
-          secret: __S(224, __c14, 0),
+          secret: __S(136, __c17, 0),
           vendor: S.String,
           jurisdiction: S.optional(S.String),
         })
@@ -5484,7 +5552,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "TargetSuperSlurperConnectivityPrecheckRequest" });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5492,7 +5560,7 @@ function __c65(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           domain: S.String.pipe(T.Label()),
-          ciphers: S.optional(__S(112, __c7, 0)),
+          ciphers: S.optional(__S(56, __c7, 0)),
           enabled: S.optional(S.Boolean),
           minTLS: S.optional(S.String),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
@@ -5511,14 +5579,14 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String,
-          ciphers: S.optional(S.NullOr(__S(112, __c7, 0))),
+          ciphers: S.optional(S.NullOr(__S(56, __c7, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           minTLS: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateBucketDomainCustomResponse" });
   }
 }
-function __c66(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

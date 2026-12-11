@@ -279,8 +279,8 @@ export const getJob: API.OperationMethod<
   GetJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetJobRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<GetJobResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetJobRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -297,8 +297,8 @@ export const jobsLogs: API.OperationMethod<
   JobsLogsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<JobsLogsRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<JobsLogsResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<JobsLogsRequest>,
+  output: __S(51, __c3, 3) as any as S.Schema<JobsLogsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -315,8 +315,8 @@ export const listJobs: API.OperationMethod<
   ListJobsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ListJobsRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<ListJobsResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<ListJobsRequest>,
+  output: __S(66, __c4, 2) as any as S.Schema<ListJobsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -333,8 +333,8 @@ export const search: API.OperationMethod<
   SearchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41, __c5, 1) as any as S.Schema<SearchRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<SearchResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<SearchRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<SearchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -351,8 +351,8 @@ export const searchAi: API.OperationMethod<
   SearchAiError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(57, __c7, 1) as any as S.Schema<SearchAiRequest>,
-  output: __S(58, __c7, 2) as any as S.Schema<SearchAiResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<SearchAiRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<SearchAiResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -365,8 +365,8 @@ export type SyncError = CloudflareOpError;
 /** Starts synchronization for an AutoRAG. */
 export const sync: API.OperationMethod<SyncRequest, SyncResponse, SyncError, CloudflareOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(64, __c8, 0) as any as S.Schema<SyncRequest>,
-    output: __S(65, __c8, 1) as any as S.Schema<SyncResponse>,
+    input: __S(128, __c8, 0) as any as S.Schema<SyncRequest>,
+    output: __S(129, __c8, 1) as any as S.Schema<SyncResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflareProtocol,
@@ -471,9 +471,9 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "JobsLogsResultItem" });
     case 2:
-      return S.Array(__S(25, __c3, 1));
+      return S.Array(__S(49, __c3, 1));
     case 3:
-      return S.suspend(() => __S(26, __c3, 2).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => __S(50, __c3, 2).pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "JobsLogsResponse",
       });
   }
@@ -496,9 +496,9 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListJobsRequest" });
     case 1:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(32, __c2, 0));
     case 2:
-      return S.suspend(() => __S(33, __c4, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => __S(65, __c4, 1).pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "ListJobsResponse",
       });
   }
@@ -506,22 +506,15 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["key", "type", "value"],
-          ["filters", "type"],
-        ]),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
           query: S.String,
-          filters: S.optional(__S(40, __c5, 0)),
+          filters: S.optional(__S(100, __c6, 4)),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          rankingOptions: S.optional(__S(48, __c6, 0).pipe(T.Body("ranking_options"))),
-          reranking: S.optional(__S(49, __c6, 1)),
+          rankingOptions: S.optional(__S(101, __c6, 5).pipe(T.Body("ranking_options"))),
+          reranking: S.optional(__S(102, __c6, 6)),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
         }).pipe(
           T.Http({
@@ -531,11 +524,11 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           searchQuery: S.String.pipe(T.Body("search_query")),
-          data: S.optional(S.NullOr(__S(53, __c6, 5))),
+          data: S.optional(S.NullOr(__S(106, __c6, 10))),
           hasMore: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_more"))),
           nextPage: S.optional(S.NullOr(S.String).pipe(T.Body("next_page"))),
           object: S.optional(S.NullOr(S.String)),
@@ -546,62 +539,76 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, S.Number, S.Boolean]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          type: S.String,
+          value: __S(96, __c6, 0),
+        }),
+      ).annotate({ identifier: "SearchRequestFiltersCase0" });
+    case 2:
+      return S.Array(__S(97, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          filters: __S(98, __c6, 2),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SearchRequestFiltersCase1" });
+    case 4:
+      return S.Union([__S(97, __c6, 1), __S(99, __c6, 3)]);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           ranker: S.optional(S.String),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
         }),
       ).annotate({ identifier: "SearchRequestRankingOptions" });
-    case 1:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           model: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchRequestReranking" });
-    case 2:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SearchResponseDataItemContentItem" });
-    case 3:
-      return S.Array(__S(50, __c6, 2));
-    case 4:
+    case 8:
+      return S.Array(__S(103, __c6, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           score: S.Number,
           attributes: S.optional(S.NullOr(S.Unknown)),
-          content: S.optional(S.NullOr(__S(51, __c6, 3))),
+          content: S.optional(S.NullOr(__S(104, __c6, 8))),
           fileId: S.optional(S.NullOr(S.String).pipe(T.Body("file_id"))),
           filename: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SearchResponseDataItem" });
-    case 5:
-      return S.Array(__S(52, __c6, 4));
+    case 10:
+      return S.Array(__S(105, __c6, 9));
   }
 }
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["key", "type", "value"],
-          ["filters", "type"],
-        ]),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
           query: S.String,
-          filters: S.optional(__S(56, __c7, 0)),
+          filters: S.optional(__S(100, __c6, 4)),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
           model: S.optional(S.String),
-          rankingOptions: S.optional(__S(48, __c6, 0).pipe(T.Body("ranking_options"))),
-          reranking: S.optional(__S(49, __c6, 1)),
+          rankingOptions: S.optional(__S(101, __c6, 5).pipe(T.Body("ranking_options"))),
+          reranking: S.optional(__S(102, __c6, 6)),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           stream: S.optional(S.Boolean),
           systemPrompt: S.optional(S.String.pipe(T.Body("system_prompt"))),
@@ -613,12 +620,12 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchAiRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           response: S.String,
           searchQuery: S.String.pipe(T.Body("search_query")),
-          data: S.optional(S.NullOr(__S(53, __c6, 5))),
+          data: S.optional(S.NullOr(__S(106, __c6, 10))),
           hasMore: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_more"))),
           nextPage: S.optional(S.NullOr(S.String).pipe(T.Body("next_page"))),
           object: S.optional(S.NullOr(S.String)),

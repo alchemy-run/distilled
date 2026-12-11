@@ -3340,8 +3340,8 @@ export const createPageRule: API.OperationMethod<
   CreatePageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2, __c0, 2) as any as S.Schema<CreatePageRuleRequest>,
-  output: __S(5, __c0, 5) as any as S.Schema<CreatePageRuleResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreatePageRuleRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<CreatePageRuleResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3358,8 +3358,8 @@ export const deletePageRule: API.OperationMethod<
   DeletePageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeletePageRuleRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<DeletePageRuleResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeletePageRuleRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<DeletePageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3376,8 +3376,8 @@ export const getPageRule: API.OperationMethod<
   GetPageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetPageRuleRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<GetPageRuleResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetPageRuleRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<GetPageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3394,8 +3394,8 @@ export const listPageRules: API.OperationMethod<
   ListPageRulesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ListPageRulesRequest>,
-  output: __S(45, __c5, 5) as any as S.Schema<ListPageRulesResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListPageRulesRequest>,
+  output: __S(195, __c6, 3) as any as S.Schema<ListPageRulesResponse>,
   errors: [Forbidden, InvalidZoneIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3412,8 +3412,8 @@ export const patchPageRule: API.OperationMethod<
   PatchPageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(50, __c6, 2) as any as S.Schema<PatchPageRuleRequest>,
-  output: __S(53, __c6, 5) as any as S.Schema<PatchPageRuleResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<PatchPageRuleRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<PatchPageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3430,8 +3430,8 @@ export const updatePageRule: API.OperationMethod<
   UpdatePageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(58, __c7, 2) as any as S.Schema<UpdatePageRuleRequest>,
-  output: __S(61, __c7, 5) as any as S.Schema<UpdatePageRuleResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<UpdatePageRuleRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<UpdatePageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3444,213 +3444,185 @@ export const updatePageRule: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-          ],
-          {
-            key: "id",
-            values: [
-              "always_use_https",
-              "automatic_https_rewrites",
-              "browser_cache_ttl",
-              "browser_check",
-              "bypass_cache_on_cookie",
-              "cache_by_device_type",
-              "cache_deception_armor",
-              "cache_key_fields",
-              "cache_level",
-              "cache_on_cookie",
-              "cache_ttl_by_status",
-              "disable_apps",
-              "disable_performance",
-              "disable_security",
-              "disable_zaraz",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "explicit_cache_control",
-              "forwarding_url",
-              "host_header_override",
-              "ip_geolocation",
-              "mirage",
-              "opportunistic_encryption",
-              "origin_error_page_pass_thru",
-              "polish",
-              "resolve_override",
-              "respect_strong_etag",
-              "response_buffering",
-              "rocket_loader",
-              "security_level",
-              "sort_query_string_for_cache",
-              "ssl",
-              "true_client_ip_header",
-              "waf",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(0, __c0, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          actions: __S(1, __c0, 1),
-          targets: __S(17, __c2, 1),
+          actions: __S(111, __c3, 15),
+          targets: __S(113, __c3, 17),
           priority: S.optional(S.Number),
           status: S.optional(S.String),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/pagerules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreatePageRuleRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-          ],
-          {
-            key: "id",
-            values: [
-              "always_use_https",
-              "automatic_https_rewrites",
-              "browser_cache_ttl",
-              "browser_check",
-              "bypass_cache_on_cookie",
-              "cache_by_device_type",
-              "cache_deception_armor",
-              "cache_key_fields",
-              "cache_level",
-              "cache_on_cookie",
-              "cache_ttl_by_status",
-              "disable_apps",
-              "disable_performance",
-              "disable_security",
-              "disable_zaraz",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "explicit_cache_control",
-              "forwarding_url",
-              "host_header_override",
-              "ip_geolocation",
-              "mirage",
-              "opportunistic_encryption",
-              "origin_error_page_pass_thru",
-              "polish",
-              "resolve_override",
-              "respect_strong_etag",
-              "response_buffering",
-              "rocket_loader",
-              "security_level",
-              "sort_query_string_for_cache",
-              "ssl",
-              "true_client_ip_header",
-              "waf",
-            ],
-          },
-        ),
-      );
-    case 4:
-      return S.Array(__S(3, __c0, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          actions: __S(4, __c0, 4),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          priority: S.Number,
-          status: S.String,
-          targets: __S(10, __c1, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreatePageRuleResponse" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(32, __c1, 0)]);
+    case 2:
+      return S.Union([S.Number, S.String]);
+    case 3:
+      return S.Record(S.String, __S(34, __c1, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           operator: S.String,
           value: S.String,
         }),
       ).annotate({ identifier: "CreateRequestTargetsItemConstraint" });
-    case 1:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          constraint: S.optional(S.NullOr(__S(8, __c1, 0))),
+          id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemAlwaysUseHTTPS" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemAutomaticHTTPSRewrites" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemBrowserCacheTTL" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemBypassCacheOnCookie" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          checkPresence: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("check_presence"))),
+          include: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueCookie" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          checkPresence: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("check_presence"))),
+          exclude: S.optional(S.NullOr(__S(32, __c1, 0))),
+          include: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueHeader" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          resolved: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueHost" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          exclude: S.optional(S.NullOr(__S(33, __c1, 1))),
+          include: S.optional(S.NullOr(__S(33, __c1, 1))),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueQueryString" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          deviceType: S.optional(S.NullOr(S.Boolean).pipe(T.Body("device_type"))),
+          geo: S.optional(S.NullOr(S.Boolean)),
+          lang: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValueUser" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          cookie: S.optional(S.NullOr(__S(41, __c1, 9))),
+          header: S.optional(S.NullOr(__S(42, __c1, 10))),
+          host: S.optional(S.NullOr(__S(43, __c1, 11))),
+          queryString: S.optional(S.NullOr(__S(44, __c1, 12)).pipe(T.Body("query_string"))),
+          user: S.optional(S.NullOr(__S(45, __c1, 13))),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFieldsValue" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(__S(46, __c1, 14))),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemCacheKeyFields" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(__S(35, __c1, 3))),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemCacheTTLByStatus" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
+          url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemForwardingURLValue" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(__S(49, __c1, 17))),
+        }),
+      ).annotate({ identifier: "CreateResponseActionsItemForwardingURL" });
+    case 19:
+      return S.Union([
+        __S(37, __c1, 5),
+        __S(38, __c1, 6),
+        __S(39, __c1, 7),
+        __S(38, __c1, 6),
+        __S(40, __c1, 8),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(47, __c1, 15),
+        __S(38, __c1, 6),
+        __S(40, __c1, 8),
+        __S(48, __c1, 16),
+        __S(37, __c1, 5),
+        __S(37, __c1, 5),
+        __S(37, __c1, 5),
+        __S(37, __c1, 5),
+        __S(39, __c1, 7),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(50, __c1, 18),
+        __S(40, __c1, 8),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(40, __c1, 8),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+      ]);
+    case 20:
+      return S.Array(__S(51, __c1, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          constraint: S.optional(S.NullOr(__S(36, __c1, 4))),
           target: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateResponseTargetsItem" });
-    case 2:
-      return S.Array(__S(9, __c1, 1));
+    case 22:
+      return S.Array(__S(53, __c1, 21));
   }
 }
 function __c2(j: number): any {
@@ -3658,15 +3630,171 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          constraint: S.optional(__S(8, __c1, 0)),
-          target: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestTargetsItem" });
-    case 1:
-      return S.Array(__S(16, __c2, 0));
+          id: S.String,
+          actions: __S(52, __c1, 20),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          priority: S.Number,
+          status: S.String,
+          targets: __S(54, __c1, 22),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePageRuleResponse" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemAlwaysUseHTTPS" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemAutomaticHTTPSRewrites" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          value: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemBrowserCacheTTL" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemBypassCacheOnCookie" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          checkPresence: S.optional(__S(32, __c1, 0).pipe(T.Body("check_presence"))),
+          include: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueCookie" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          checkPresence: S.optional(__S(32, __c1, 0).pipe(T.Body("check_presence"))),
+          exclude: S.optional(__S(32, __c1, 0)),
+          include: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueHeader" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          resolved: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueHost" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          exclude: S.optional(__S(33, __c1, 1)),
+          include: S.optional(__S(33, __c1, 1)),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueQueryString" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          deviceType: S.optional(S.Boolean.pipe(T.Body("device_type"))),
+          geo: S.optional(S.Boolean),
+          lang: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValueUser" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          cookie: S.optional(__S(100, __c3, 4)),
+          header: S.optional(__S(101, __c3, 5)),
+          host: S.optional(__S(102, __c3, 6)),
+          queryString: S.optional(__S(103, __c3, 7).pipe(T.Body("query_string"))),
+          user: S.optional(__S(104, __c3, 8)),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFieldsValue" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          value: S.optional(__S(105, __c3, 9)),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemCacheKeyFields" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          value: S.optional(__S(35, __c1, 3)),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemCacheTTLByStatus" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          statusCode: S.optional(S.Number.pipe(T.Body("status_code"))),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemForwardingURLValue" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          value: S.optional(__S(108, __c3, 12)),
+        }),
+      ).annotate({ identifier: "CreateRequestActionsItemForwardingURL" });
+    case 14:
+      return S.Union([
+        __S(96, __c3, 0),
+        __S(97, __c3, 1),
+        __S(98, __c3, 2),
+        __S(97, __c3, 1),
+        __S(99, __c3, 3),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(106, __c3, 10),
+        __S(97, __c3, 1),
+        __S(99, __c3, 3),
+        __S(107, __c3, 11),
+        __S(96, __c3, 0),
+        __S(96, __c3, 0),
+        __S(96, __c3, 0),
+        __S(96, __c3, 0),
+        __S(98, __c3, 2),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(109, __c3, 13),
+        __S(99, __c3, 3),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(99, __c3, 3),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+      ]);
+    case 15:
+      return S.Array(__S(110, __c3, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          constraint: S.optional(__S(36, __c1, 4)),
+          target: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestTargetsItem" });
+    case 17:
+      return S.Array(__S(112, __c3, 16));
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3691,7 +3819,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeletePageRuleResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3704,103 +3832,9 @@ function __c4(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPageRuleRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-          ],
-          {
-            key: "id",
-            values: [
-              "always_use_https",
-              "automatic_https_rewrites",
-              "browser_cache_ttl",
-              "browser_check",
-              "bypass_cache_on_cookie",
-              "cache_by_device_type",
-              "cache_deception_armor",
-              "cache_key_fields",
-              "cache_level",
-              "cache_on_cookie",
-              "cache_ttl_by_status",
-              "disable_apps",
-              "disable_performance",
-              "disable_security",
-              "disable_zaraz",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "explicit_cache_control",
-              "forwarding_url",
-              "host_header_override",
-              "ip_geolocation",
-              "mirage",
-              "opportunistic_encryption",
-              "origin_error_page_pass_thru",
-              "polish",
-              "resolve_override",
-              "respect_strong_etag",
-              "response_buffering",
-              "rocket_loader",
-              "security_level",
-              "sort_query_string_for_cache",
-              "ssl",
-              "true_client_ip_header",
-              "waf",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.Array(__S(33, __c4, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          actions: __S(34, __c4, 2),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          priority: S.Number,
-          status: S.String,
-          targets: __S(10, __c1, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPageRuleResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3815,393 +3849,53 @@ function __c5(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPageRulesRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-          ],
-          {
-            key: "id",
-            values: [
-              "always_use_https",
-              "automatic_https_rewrites",
-              "browser_cache_ttl",
-              "browser_check",
-              "bypass_cache_on_cookie",
-              "cache_by_device_type",
-              "cache_deception_armor",
-              "cache_key_fields",
-              "cache_level",
-              "cache_on_cookie",
-              "cache_ttl_by_status",
-              "disable_apps",
-              "disable_performance",
-              "disable_security",
-              "disable_zaraz",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "explicit_cache_control",
-              "forwarding_url",
-              "host_header_override",
-              "ip_geolocation",
-              "mirage",
-              "opportunistic_encryption",
-              "origin_error_page_pass_thru",
-              "polish",
-              "resolve_override",
-              "respect_strong_etag",
-              "response_buffering",
-              "rocket_loader",
-              "security_level",
-              "sort_query_string_for_cache",
-              "ssl",
-              "true_client_ip_header",
-              "waf",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.Array(__S(41, __c5, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          actions: __S(42, __c5, 2),
+          actions: __S(52, __c1, 20),
           createdOn: S.String.pipe(T.Body("created_on")),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           priority: S.Number,
           status: S.String,
-          targets: __S(10, __c1, 2),
+          targets: __S(54, __c1, 22),
         }),
       ).annotate({ identifier: "ListResultItem" });
-    case 4:
-      return S.Array(__S(43, __c5, 3));
-    case 5:
+    case 2:
+      return S.Array(__S(193, __c6, 1));
+    case 3:
       return S.suspend(() =>
-        __S(44, __c5, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(194, __c6, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPageRulesResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-          ],
-          {
-            key: "id",
-            values: [
-              "always_use_https",
-              "automatic_https_rewrites",
-              "browser_cache_ttl",
-              "browser_check",
-              "bypass_cache_on_cookie",
-              "cache_by_device_type",
-              "cache_deception_armor",
-              "cache_key_fields",
-              "cache_level",
-              "cache_on_cookie",
-              "cache_ttl_by_status",
-              "disable_apps",
-              "disable_performance",
-              "disable_security",
-              "disable_zaraz",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "explicit_cache_control",
-              "forwarding_url",
-              "host_header_override",
-              "ip_geolocation",
-              "mirage",
-              "opportunistic_encryption",
-              "origin_error_page_pass_thru",
-              "polish",
-              "resolve_override",
-              "respect_strong_etag",
-              "response_buffering",
-              "rocket_loader",
-              "security_level",
-              "sort_query_string_for_cache",
-              "ssl",
-              "true_client_ip_header",
-              "waf",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(48, __c6, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           pageruleId: S.String.pipe(T.Label("pagerule_id")),
-          actions: S.optional(__S(49, __c6, 1)),
+          actions: S.optional(__S(111, __c3, 15)),
           priority: S.optional(S.Number),
           status: S.optional(S.String),
-          targets: S.optional(__S(17, __c2, 1)),
+          targets: S.optional(__S(113, __c3, 17)),
         })
           .pipe(
             T.Http({ method: "PATCH", uri: "/zones/{zone_id}/pagerules/{pagerule_id}", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchPageRuleRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-          ],
-          {
-            key: "id",
-            values: [
-              "always_use_https",
-              "automatic_https_rewrites",
-              "browser_cache_ttl",
-              "browser_check",
-              "bypass_cache_on_cookie",
-              "cache_by_device_type",
-              "cache_deception_armor",
-              "cache_key_fields",
-              "cache_level",
-              "cache_on_cookie",
-              "cache_ttl_by_status",
-              "disable_apps",
-              "disable_performance",
-              "disable_security",
-              "disable_zaraz",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "explicit_cache_control",
-              "forwarding_url",
-              "host_header_override",
-              "ip_geolocation",
-              "mirage",
-              "opportunistic_encryption",
-              "origin_error_page_pass_thru",
-              "polish",
-              "resolve_override",
-              "respect_strong_etag",
-              "response_buffering",
-              "rocket_loader",
-              "security_level",
-              "sort_query_string_for_cache",
-              "ssl",
-              "true_client_ip_header",
-              "waf",
-            ],
-          },
-        ),
-      );
-    case 4:
-      return S.Array(__S(51, __c6, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          actions: __S(52, __c6, 4),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          priority: S.Number,
-          status: S.String,
-          targets: __S(10, __c1, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchPageRuleResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-          ],
-          {
-            key: "id",
-            values: [
-              "always_use_https",
-              "automatic_https_rewrites",
-              "browser_cache_ttl",
-              "browser_check",
-              "bypass_cache_on_cookie",
-              "cache_by_device_type",
-              "cache_deception_armor",
-              "cache_key_fields",
-              "cache_level",
-              "cache_on_cookie",
-              "cache_ttl_by_status",
-              "disable_apps",
-              "disable_performance",
-              "disable_security",
-              "disable_zaraz",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "explicit_cache_control",
-              "forwarding_url",
-              "host_header_override",
-              "ip_geolocation",
-              "mirage",
-              "opportunistic_encryption",
-              "origin_error_page_pass_thru",
-              "polish",
-              "resolve_override",
-              "respect_strong_etag",
-              "response_buffering",
-              "rocket_loader",
-              "security_level",
-              "sort_query_string_for_cache",
-              "ssl",
-              "true_client_ip_header",
-              "waf",
-            ],
-          },
-        ),
-      );
-    case 1:
-      return S.Array(__S(56, __c7, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           pageruleId: S.String.pipe(T.Label("pagerule_id")),
-          actions: __S(57, __c7, 1),
-          targets: __S(17, __c2, 1),
+          actions: __S(111, __c3, 15),
+          targets: __S(113, __c3, 17),
           priority: S.optional(S.Number),
           status: S.optional(S.String),
         })
@@ -4210,100 +3904,6 @@ function __c7(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdatePageRuleRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-            ["id", "value"],
-          ],
-          {
-            key: "id",
-            values: [
-              "always_use_https",
-              "automatic_https_rewrites",
-              "browser_cache_ttl",
-              "browser_check",
-              "bypass_cache_on_cookie",
-              "cache_by_device_type",
-              "cache_deception_armor",
-              "cache_key_fields",
-              "cache_level",
-              "cache_on_cookie",
-              "cache_ttl_by_status",
-              "disable_apps",
-              "disable_performance",
-              "disable_security",
-              "disable_zaraz",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "explicit_cache_control",
-              "forwarding_url",
-              "host_header_override",
-              "ip_geolocation",
-              "mirage",
-              "opportunistic_encryption",
-              "origin_error_page_pass_thru",
-              "polish",
-              "resolve_override",
-              "respect_strong_etag",
-              "response_buffering",
-              "rocket_loader",
-              "security_level",
-              "sort_query_string_for_cache",
-              "ssl",
-              "true_client_ip_header",
-              "waf",
-            ],
-          },
-        ),
-      );
-    case 4:
-      return S.Array(__S(59, __c7, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          actions: __S(60, __c7, 4),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          priority: S.Number,
-          status: S.String,
-          targets: __S(10, __c1, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdatePageRuleResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

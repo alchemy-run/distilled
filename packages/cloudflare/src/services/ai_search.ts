@@ -6285,8 +6285,8 @@ export const chatCompletionsInstance: API.OperationMethod<
   ChatCompletionsInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c0, 6) as any as S.Schema<ChatCompletionsInstanceRequest>,
-  output: __S(11, __c0, 11) as any as S.Schema<ChatCompletionsInstanceResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<ChatCompletionsInstanceRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<ChatCompletionsInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6303,8 +6303,8 @@ export const chatCompletionsNamespace: API.OperationMethod<
   ChatCompletionsNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(102, __c6, 6) as any as S.Schema<ChatCompletionsNamespaceRequest>,
-  output: __S(107, __c6, 11) as any as S.Schema<ChatCompletionsNamespaceResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<ChatCompletionsNamespaceRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<ChatCompletionsNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6321,8 +6321,8 @@ export const chatCompletionsNamespaceInstance: API.OperationMethod<
   ChatCompletionsNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(150, __c9, 6) as any as S.Schema<ChatCompletionsNamespaceInstanceRequest>,
-  output: __S(155, __c9, 11) as any as S.Schema<ChatCompletionsNamespaceInstanceResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<ChatCompletionsNamespaceInstanceRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<ChatCompletionsNamespaceInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6339,8 +6339,8 @@ export const chunksNamespaceInstanceItem: API.OperationMethod<
   ChunksNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ChunksNamespaceInstanceItemRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<ChunksNamespaceInstanceItemResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<ChunksNamespaceInstanceItemRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<ChunksNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6364,8 +6364,8 @@ export const createInstance: API.OperationMethod<
   CreateInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CreateInstanceRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<CreateInstanceResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<CreateInstanceRequest>,
+  output: __S(309, __c19, 5) as any as S.Schema<CreateInstanceResponse>,
   errors: [
     ValidationError,
     NotFound,
@@ -6395,8 +6395,8 @@ export const createInstanceJob: API.OperationMethod<
   CreateInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateInstanceJobRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<CreateInstanceJobResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreateInstanceJobRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<CreateInstanceJobResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, UnableToConnect, SyncInCooldown],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6413,8 +6413,8 @@ export const createNamespace: API.OperationMethod<
   CreateNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<CreateNamespaceRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<CreateNamespaceResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<CreateNamespaceRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<CreateNamespaceResponse>,
   errors: [NamespaceAlreadyExists, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6442,8 +6442,8 @@ export const createNamespaceInstance: API.OperationMethod<
   CreateNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<CreateNamespaceInstanceRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<CreateNamespaceInstanceResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<CreateNamespaceInstanceRequest>,
+  output: __S(309, __c19, 5) as any as S.Schema<CreateNamespaceInstanceResponse>,
   errors: [
     ValidationError,
     NamespaceNotFound,
@@ -6471,8 +6471,8 @@ export const createNamespaceInstanceJob: API.OperationMethod<
   CreateNamespaceInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<CreateNamespaceInstanceJobRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<CreateNamespaceInstanceJobResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<CreateNamespaceInstanceJobRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<CreateNamespaceInstanceJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6489,8 +6489,8 @@ export const createOrUpdateNamespaceInstanceItem: API.OperationMethod<
   CreateOrUpdateNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<CreateOrUpdateNamespaceInstanceItemRequest>,
-  output: __S(419, __c26, 3) as any as S.Schema<CreateOrUpdateNamespaceInstanceItemResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<CreateOrUpdateNamespaceInstanceItemRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<CreateOrUpdateNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6513,8 +6513,8 @@ export const createToken: API.OperationMethod<
   CreateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateTokenRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<CreateTokenResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<CreateTokenRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<CreateTokenResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, InvalidTokenCredentials, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6536,8 +6536,8 @@ export const deleteInstance: API.OperationMethod<
   DeleteInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DeleteInstanceRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<DeleteInstanceResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<DeleteInstanceRequest>,
+  output: __S(309, __c19, 5) as any as S.Schema<DeleteInstanceResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6554,8 +6554,8 @@ export const deleteNamespace: API.OperationMethod<
   DeleteNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DeleteNamespaceRequest>,
-  output: __S(496, __c31, 0) as any as S.Schema<DeleteNamespaceResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<DeleteNamespaceRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<DeleteNamespaceResponse>,
   errors: [NamespaceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6578,8 +6578,8 @@ export const deleteNamespaceInstance: API.OperationMethod<
   DeleteNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<DeleteNamespaceInstanceRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<DeleteNamespaceInstanceResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<DeleteNamespaceInstanceRequest>,
+  output: __S(309, __c19, 5) as any as S.Schema<DeleteNamespaceInstanceResponse>,
   errors: [ValidationError, NamespaceNotFound, AiSearchInstanceNotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6596,8 +6596,8 @@ export const deleteNamespaceInstanceItem: API.OperationMethod<
   DeleteNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<DeleteNamespaceInstanceItemRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<DeleteNamespaceInstanceItemResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DeleteNamespaceInstanceItemRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<DeleteNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6621,8 +6621,8 @@ export const deleteToken: API.OperationMethod<
   DeleteTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<DeleteTokenRequest>,
-  output: __S(496, __c31, 0) as any as S.Schema<DeleteTokenResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<DeleteTokenRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<DeleteTokenResponse>,
   errors: [
     ValidationError,
     NotFound,
@@ -6646,8 +6646,8 @@ export const downloadNamespaceInstanceItem: API.OperationMethod<
   DownloadNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<DownloadNamespaceInstanceItemRequest>,
-  output: __S(561, __c35, 1) as any as S.Schema<DownloadNamespaceInstanceItemResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<DownloadNamespaceInstanceItemRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<DownloadNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6664,8 +6664,8 @@ export const getInstanceJob: API.OperationMethod<
   GetInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetInstanceJobRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<GetInstanceJobResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetInstanceJobRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<GetInstanceJobResponse>,
   errors: [ValidationError, NotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6682,8 +6682,8 @@ export const getNamespaceInstanceItem: API.OperationMethod<
   GetNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<GetNamespaceInstanceItemRequest>,
-  output: __S(595, __c37, 3) as any as S.Schema<GetNamespaceInstanceItemResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetNamespaceInstanceItemRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<GetNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6700,8 +6700,8 @@ export const getNamespaceInstanceJob: API.OperationMethod<
   GetNamespaceInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetNamespaceInstanceJobRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<GetNamespaceInstanceJobResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetNamespaceInstanceJobRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<GetNamespaceInstanceJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6720,8 +6720,8 @@ export const listInstanceJobs: API.PaginatedOperationMethod<
   InstancesJobsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(624, __c39, 0) as any as S.Schema<ListInstanceJobsRequest>,
-    output: __S(642, __c40, 2) as any as S.Schema<ListInstanceJobsResponse>,
+    input: __S(688, __c43, 0) as any as S.Schema<ListInstanceJobsRequest>,
+    output: __S(706, __c44, 2) as any as S.Schema<ListInstanceJobsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6749,8 +6749,8 @@ export const listInstances: API.PaginatedOperationMethod<
   InstancesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(656, __c41, 0) as any as S.Schema<ListInstancesRequest>,
-    output: __S(679, __c42, 7) as any as S.Schema<ListInstancesResponse>,
+    input: __S(720, __c45, 0) as any as S.Schema<ListInstancesRequest>,
+    output: __S(743, __c46, 7) as any as S.Schema<ListInstancesResponse>,
     errors: [InvalidRoute, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6778,8 +6778,8 @@ export const listNamespaceInstanceItems: API.PaginatedOperationMethod<
   NamespacesInstancesItemsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(688, __c43, 0) as any as S.Schema<ListNamespaceInstanceItemsRequest>,
-    output: __S(693, __c43, 5) as any as S.Schema<ListNamespaceInstanceItemsResponse>,
+    input: __S(752, __c47, 0) as any as S.Schema<ListNamespaceInstanceItemsRequest>,
+    output: __S(755, __c47, 3) as any as S.Schema<ListNamespaceInstanceItemsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6807,8 +6807,8 @@ export const listNamespaceInstanceJobs: API.PaginatedOperationMethod<
   NamespacesInstancesJobsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(704, __c44, 0) as any as S.Schema<ListNamespaceInstanceJobsRequest>,
-    output: __S(642, __c40, 2) as any as S.Schema<ListNamespaceInstanceJobsResponse>,
+    input: __S(768, __c48, 0) as any as S.Schema<ListNamespaceInstanceJobsRequest>,
+    output: __S(706, __c44, 2) as any as S.Schema<ListNamespaceInstanceJobsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6840,8 +6840,8 @@ export const listNamespaceInstances: API.PaginatedOperationMethod<
   NamespacesInstancesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(720, __c45, 0) as any as S.Schema<ListNamespaceInstancesRequest>,
-    output: __S(679, __c42, 7) as any as S.Schema<ListNamespaceInstancesResponse>,
+    input: __S(784, __c49, 0) as any as S.Schema<ListNamespaceInstancesRequest>,
+    output: __S(743, __c46, 7) as any as S.Schema<ListNamespaceInstancesResponse>,
     errors: [NamespaceNotFound, InvalidRoute, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6869,8 +6869,8 @@ export const listNamespaces: API.PaginatedOperationMethod<
   NamespacesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c46, 0) as any as S.Schema<ListNamespacesRequest>,
-    output: __S(739, __c46, 3) as any as S.Schema<ListNamespacesResponse>,
+    input: __S(800, __c50, 0) as any as S.Schema<ListNamespacesRequest>,
+    output: __S(803, __c50, 3) as any as S.Schema<ListNamespacesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6898,8 +6898,8 @@ export const listTokens: API.PaginatedOperationMethod<
   TokensListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(752, __c47, 0) as any as S.Schema<ListTokensRequest>,
-    output: __S(755, __c47, 3) as any as S.Schema<ListTokensResponse>,
+    input: __S(816, __c51, 0) as any as S.Schema<ListTokensRequest>,
+    output: __S(819, __c51, 3) as any as S.Schema<ListTokensResponse>,
     errors: [InvalidRoute, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6925,8 +6925,8 @@ export const logsInstanceJob: API.OperationMethod<
   LogsInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<LogsInstanceJobRequest>,
-  output: __S(786, __c49, 2) as any as S.Schema<LogsInstanceJobResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<LogsInstanceJobRequest>,
+  output: __S(850, __c53, 2) as any as S.Schema<LogsInstanceJobResponse>,
   errors: [ValidationError, NotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6943,8 +6943,8 @@ export const logsNamespaceInstanceItem: API.OperationMethod<
   LogsNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<LogsNamespaceInstanceItemRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<LogsNamespaceInstanceItemResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<LogsNamespaceInstanceItemRequest>,
+  output: __S(867, __c54, 3) as any as S.Schema<LogsNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6961,8 +6961,8 @@ export const logsNamespaceInstanceJob: API.OperationMethod<
   LogsNamespaceInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<LogsNamespaceInstanceJobRequest>,
-  output: __S(786, __c49, 2) as any as S.Schema<LogsNamespaceInstanceJobResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<LogsNamespaceInstanceJobRequest>,
+  output: __S(850, __c53, 2) as any as S.Schema<LogsNamespaceInstanceJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6979,8 +6979,8 @@ export const moveNamespacesInstance: API.OperationMethod<
   MoveNamespacesInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<MoveNamespacesInstanceRequest>,
-  output: __S(496, __c31, 0) as any as S.Schema<MoveNamespacesInstanceResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<MoveNamespacesInstanceRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<MoveNamespacesInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6997,8 +6997,8 @@ export const patchNamespaceInstanceJob: API.OperationMethod<
   PatchNamespaceInstanceJobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<PatchNamespaceInstanceJobRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<PatchNamespaceInstanceJobResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<PatchNamespaceInstanceJobRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<PatchNamespaceInstanceJobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7020,8 +7020,8 @@ export const readInstance: API.OperationMethod<
   ReadInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ReadInstanceRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<ReadInstanceResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<ReadInstanceRequest>,
+  output: __S(309, __c19, 5) as any as S.Schema<ReadInstanceResponse>,
   errors: [ValidationError, AiSearchInstanceNotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7038,8 +7038,8 @@ export const readNamespace: API.OperationMethod<
   ReadNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ReadNamespaceRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<ReadNamespaceResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<ReadNamespaceRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<ReadNamespaceResponse>,
   errors: [NamespaceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7062,8 +7062,8 @@ export const readNamespaceInstance: API.OperationMethod<
   ReadNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ReadNamespaceInstanceRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<ReadNamespaceInstanceResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<ReadNamespaceInstanceRequest>,
+  output: __S(309, __c19, 5) as any as S.Schema<ReadNamespaceInstanceResponse>,
   errors: [ValidationError, NamespaceNotFound, AiSearchInstanceNotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7086,8 +7086,8 @@ export const readToken: API.OperationMethod<
   ReadTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ReadTokenRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<ReadTokenResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<ReadTokenRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<ReadTokenResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, TokenNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7104,8 +7104,8 @@ export const searchInstance: API.OperationMethod<
   SearchInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(934, __c58, 6) as any as S.Schema<SearchInstanceRequest>,
-  output: __S(944, __c59, 0) as any as S.Schema<SearchInstanceResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<SearchInstanceRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<SearchInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7122,8 +7122,8 @@ export const searchNamespace: API.OperationMethod<
   SearchNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(966, __c60, 6) as any as S.Schema<SearchNamespaceRequest>,
-  output: __S(969, __c60, 9) as any as S.Schema<SearchNamespaceResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<SearchNamespaceRequest>,
+  output: __S(1043, __c65, 3) as any as S.Schema<SearchNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7140,8 +7140,8 @@ export const searchNamespaceInstance: API.OperationMethod<
   SearchNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(982, __c61, 6) as any as S.Schema<SearchNamespaceInstanceRequest>,
-  output: __S(944, __c59, 0) as any as S.Schema<SearchNamespaceInstanceResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<SearchNamespaceInstanceRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<SearchNamespaceInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7158,8 +7158,8 @@ export const statsInstance: API.OperationMethod<
   StatsInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<StatsInstanceRequest>,
-  output: __S(1011, __c63, 3) as any as S.Schema<StatsInstanceResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<StatsInstanceRequest>,
+  output: __S(1091, __c68, 3) as any as S.Schema<StatsInstanceResponse>,
   errors: [ValidationError, NotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7176,8 +7176,8 @@ export const statsNamespaceInstance: API.OperationMethod<
   StatsNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<StatsNamespaceInstanceRequest>,
-  output: __S(1011, __c63, 3) as any as S.Schema<StatsNamespaceInstanceResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<StatsNamespaceInstanceRequest>,
+  output: __S(1091, __c68, 3) as any as S.Schema<StatsNamespaceInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7194,8 +7194,8 @@ export const syncNamespaceInstanceItem: API.OperationMethod<
   SyncNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<SyncNamespaceInstanceItemRequest>,
-  output: __S(1043, __c65, 3) as any as S.Schema<SyncNamespaceInstanceItemResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<SyncNamespaceInstanceItemRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<SyncNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7218,8 +7218,8 @@ export const updateInstance: API.OperationMethod<
   UpdateInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<UpdateInstanceResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<UpdateInstanceRequest>,
+  output: __S(309, __c19, 5) as any as S.Schema<UpdateInstanceResponse>,
   errors: [ValidationError, NotFound, InvalidRoute, InvalidTokenCredentials, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7236,8 +7236,8 @@ export const updateNamespace: API.OperationMethod<
   UpdateNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<UpdateNamespaceRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<UpdateNamespaceResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<UpdateNamespaceRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<UpdateNamespaceResponse>,
   errors: [NamespaceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7262,8 +7262,8 @@ export const updateNamespaceInstance: API.OperationMethod<
   UpdateNamespaceInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<UpdateNamespaceInstanceRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<UpdateNamespaceInstanceResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<UpdateNamespaceInstanceRequest>,
+  output: __S(309, __c19, 5) as any as S.Schema<UpdateNamespaceInstanceResponse>,
   errors: [
     ValidationError,
     NamespaceNotFound,
@@ -7295,8 +7295,8 @@ export const updateToken: API.OperationMethod<
   UpdateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<UpdateTokenRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<UpdateTokenResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<UpdateTokenRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<UpdateTokenResponse>,
   errors: [
     ValidationError,
     NotFound,
@@ -7320,8 +7320,8 @@ export const uploadNamespaceInstanceItem: API.OperationMethod<
   UploadNamespaceInstanceItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1137, __c71, 1) as any as S.Schema<UploadNamespaceInstanceItemRequest>,
-  output: __S(1142, __c71, 6) as any as S.Schema<UploadNamespaceInstanceItemResponse>,
+  input: __S(1217, __c76, 1) as any as S.Schema<UploadNamespaceInstanceItemRequest>,
+  output: __S(1222, __c76, 6) as any as S.Schema<UploadNamespaceInstanceItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7334,37 +7334,12 @@ export const uploadNamespaceInstanceItem: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.NullOr(__S(0, __c0, 0))),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "InstancesChatCompletionsRequestMessagesItem" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 4:
-      return S.Record(S.String, __S(3, __c0, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          cache: S.optional(__S(64, __c4, 0)),
-          customMetadata: S.optional(__S(4, __c0, 4).pipe(T.Body("custom_metadata"))),
-          queryRewrite: S.optional(__S(65, __c4, 1).pipe(T.Body("query_rewrite"))),
-          reranking: S.optional(__S(66, __c4, 2)),
-          retrieval: S.optional(__S(67, __c4, 3)),
-        }),
-      ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptions" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          messages: __S(2, __c0, 2),
-          aiSearchOptions: S.optional(__S(5, __c0, 5).pipe(T.Body("ai_search_options"))),
+          messages: __S(17, __c1, 1),
+          aiSearchOptions: S.optional(__S(128, __c8, 0).pipe(T.Body("ai_search_options"))),
           model: S.optional(S.String),
           stream: S.optional(S.Boolean),
         })
@@ -7377,34 +7352,6 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ChatCompletionsInstanceRequest" });
-    case 7:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          content: __S(7, __c0, 7),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "InstancesChatCompletionsResponseChoicesItemMessage" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          message: __S(8, __c0, 8),
-          index: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "InstancesChatCompletionsResponseChoicesItem" });
-    case 10:
-      return S.Array(__S(9, __c0, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          choices: __S(10, __c0, 10),
-          chunks: __S(81, __c5, 1),
-          id: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          object: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ChatCompletionsInstanceResponse" });
   }
 }
 function __c1(j: number): any {
@@ -7412,20 +7359,74 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          metadata: S.optional(S.NullOr(__S(32, __c2, 0))),
-          timestamp: S.optional(S.NullOr(S.Number)),
+          content: S.optional(S.NullOr(__S(103, __c6, 7))),
+          role: S.String,
         }),
-      ).annotate({ identifier: "InstancesChatCompletionsResponseChunksItemItem" });
+      ).annotate({ identifier: "InstancesChatCompletionsRequestMessagesItem" });
+    case 1:
+      return S.Array(__S(16, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          filename: S.String,
+          fileData: S.optional(S.NullOr(S.String).pipe(T.Body("file_data"))),
+          fileId: S.optional(S.NullOr(S.String).pipe(T.Body("file_id"))),
+        }),
+      ).annotate({
+        identifier: "InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2File",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          file: __S(18, __c1, 2),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "InstancesChatCompletionsResponseChoicesItemMessageContentCase1ItemCase2",
+      });
+    case 4:
+      return S.Union([__S(96, __c6, 0), __S(98, __c6, 2), __S(19, __c1, 3)]);
+    case 5:
+      return S.Array(__S(20, __c1, 4));
+    case 6:
+      return S.Union([S.String, __S(21, __c1, 5)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(22, __c1, 6),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "InstancesChatCompletionsResponseChoicesItemMessage" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          message: __S(23, __c1, 7),
+          index: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "InstancesChatCompletionsResponseChoicesItem" });
+    case 9:
+      return S.Array(__S(24, __c1, 8));
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          metadata: S.optional(S.NullOr(__S(48, __c3, 0))),
+          timestamp: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "InstancesChatCompletionsResponseChunksItemItem" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7437,19 +7438,78 @@ function __c3(j: number): any {
         identifier: "InstancesChatCompletionsRequestAiSearchOptionsRetrievalBoostByItem",
       });
     case 1:
-      return S.Array(__S(48, __c3, 0));
+      return S.Array(__S(64, __c4, 0));
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, S.Number, S.Boolean]);
+    case 1:
+      return S.Record(S.String, __S(80, __c5, 0));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase0",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+        }),
+      ).annotate({
+        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1ImageUrl",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          imageUrl: __S(97, __c6, 1).pipe(T.Body("image_url")),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase1",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          filename: S.String,
+          fileData: S.optional(S.String.pipe(T.Body("file_data"))),
+          fileId: S.optional(S.String.pipe(T.Body("file_id"))),
+        }),
+      ).annotate({
+        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2File",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          file: __S(99, __c6, 3),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "InstancesChatCompletionsRequestMessagesItemContentCase1ItemCase2",
+      });
+    case 5:
+      return S.Union([__S(96, __c6, 0), __S(98, __c6, 2), __S(100, __c6, 4)]);
+    case 6:
+      return S.Array(__S(101, __c6, 5));
+    case 7:
+      return S.Union([S.String, __S(102, __c6, 6)]);
+    case 8:
       return S.suspend(() =>
         S.Struct({
           cacheThreshold: S.optional(S.String.pipe(T.Body("cache_threshold"))),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptionsCache" });
-    case 1:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
@@ -7457,7 +7517,7 @@ function __c4(j: number): any {
           rewritePrompt: S.optional(S.String.pipe(T.Body("rewrite_prompt"))),
         }),
       ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptionsQueryRewrite" });
-    case 2:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
@@ -7465,12 +7525,12 @@ function __c4(j: number): any {
           model: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptionsReranking" });
-    case 3:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          boostBy: S.optional(__S(49, __c3, 1).pipe(T.Body("boost_by"))),
+          boostBy: S.optional(__S(65, __c4, 1).pipe(T.Body("boost_by"))),
           contextExpansion: S.optional(S.Number.pipe(T.Body("context_expansion"))),
-          filters: S.optional(__S(32, __c2, 0)),
+          filters: S.optional(__S(48, __c3, 0)),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
           keywordMatchMode: S.optional(S.String.pipe(T.Body("keyword_match_mode"))),
           matchThreshold: S.optional(S.Number.pipe(T.Body("match_threshold"))),
@@ -7479,7 +7539,7 @@ function __c4(j: number): any {
           returnOnFailure: S.optional(S.Boolean.pipe(T.Body("return_on_failure"))),
         }),
       ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptionsRetrieval" });
-    case 4:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           fusionMethod: S.optional(S.NullOr(S.String).pipe(T.Body("fusion_method"))),
@@ -7492,61 +7552,59 @@ function __c4(j: number): any {
       ).annotate({ identifier: "InstancesChatCompletionsResponseChunksItemScoringDetails" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          choices: __S(25, __c1, 9),
+          chunks: __S(130, __c8, 2),
+          id: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          object: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ChatCompletionsInstanceResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cache: S.optional(__S(104, __c6, 8)),
+          customMetadata: S.optional(__S(81, __c5, 1).pipe(T.Body("custom_metadata"))),
+          queryRewrite: S.optional(__S(105, __c6, 9).pipe(T.Body("query_rewrite"))),
+          reranking: S.optional(__S(106, __c6, 10)),
+          retrieval: S.optional(__S(107, __c6, 11)),
+        }),
+      ).annotate({ identifier: "InstancesChatCompletionsRequestAiSearchOptions" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           score: S.Number,
           text: S.String,
           type: S.String,
-          item: S.optional(S.NullOr(__S(16, __c1, 0))),
+          item: S.optional(S.NullOr(__S(32, __c2, 0))),
           mediaEndMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_end_ms"))),
           mediaStartMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_start_ms"))),
-          scoringDetails: S.optional(S.NullOr(__S(68, __c4, 4)).pipe(T.Body("scoring_details"))),
+          scoringDetails: S.optional(S.NullOr(__S(108, __c6, 12)).pipe(T.Body("scoring_details"))),
           sourceMediaType: S.optional(S.NullOr(S.String).pipe(T.Body("source_media_type"))),
         }),
       ).annotate({ identifier: "InstancesChatCompletionsResponseChunksItem" });
-    case 1:
-      return S.Array(__S(80, __c5, 0));
+    case 2:
+      return S.Array(__S(129, __c8, 1));
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Record(S.String, __S(96, __c6, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          instanceIds: __S(112, __c7, 0).pipe(T.Body("instance_ids")),
-          cache: S.optional(__S(64, __c4, 0)),
-          customMetadata: S.optional(__S(97, __c6, 1).pipe(T.Body("custom_metadata"))),
-          queryRewrite: S.optional(__S(65, __c4, 1).pipe(T.Body("query_rewrite"))),
-          reranking: S.optional(__S(66, __c4, 2)),
-          retrieval: S.optional(__S(67, __c4, 3)),
-        }),
-      ).annotate({ identifier: "NamespacesChatCompletionsRequestAiSearchOptions" });
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.NullOr(__S(99, __c6, 3))),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "NamespacesChatCompletionsRequestMessagesItem" });
-    case 5:
-      return S.Array(__S(100, __c6, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String.pipe(T.Label()),
-          aiSearchOptions: __S(98, __c6, 2).pipe(T.Body("ai_search_options")),
-          messages: __S(101, __c6, 5),
+          aiSearchOptions: __S(176, __c11, 0).pipe(T.Body("ai_search_options")),
+          messages: __S(17, __c1, 1),
           model: S.optional(S.String),
           stream: S.optional(S.Boolean),
         })
@@ -7559,29 +7617,11 @@ function __c6(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ChatCompletionsNamespaceRequest" });
-    case 7:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 8:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          content: __S(103, __c6, 7),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "NamespacesChatCompletionsResponseChoicesItemMessage" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          message: __S(104, __c6, 8),
-          index: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "NamespacesChatCompletionsResponseChoicesItem" });
-    case 10:
-      return S.Array(__S(105, __c6, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          choices: __S(106, __c6, 10),
-          chunks: __S(129, __c8, 1),
+          choices: __S(25, __c1, 9),
+          chunks: __S(178, __c11, 2),
           id: S.optional(S.NullOr(S.String)),
           model: S.optional(S.NullOr(S.String)),
           object: S.optional(S.NullOr(S.String)),
@@ -7589,15 +7629,26 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ChatCompletionsNamespaceResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceIds: __S(160, __c10, 0).pipe(T.Body("instance_ids")),
+          cache: S.optional(__S(104, __c6, 8)),
+          customMetadata: S.optional(__S(81, __c5, 1).pipe(T.Body("custom_metadata"))),
+          queryRewrite: S.optional(__S(105, __c6, 9).pipe(T.Body("query_rewrite"))),
+          reranking: S.optional(__S(106, __c6, 10)),
+          retrieval: S.optional(__S(107, __c6, 11)),
+        }),
+      ).annotate({ identifier: "NamespacesChatCompletionsRequestAiSearchOptions" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -7605,52 +7656,27 @@ function __c8(j: number): any {
           score: S.Number,
           text: S.String,
           type: S.String,
-          item: S.optional(S.NullOr(__S(16, __c1, 0))),
+          item: S.optional(S.NullOr(__S(32, __c2, 0))),
           mediaEndMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_end_ms"))),
           mediaStartMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_start_ms"))),
-          scoringDetails: S.optional(S.NullOr(__S(68, __c4, 4)).pipe(T.Body("scoring_details"))),
+          scoringDetails: S.optional(S.NullOr(__S(108, __c6, 12)).pipe(T.Body("scoring_details"))),
           sourceMediaType: S.optional(S.NullOr(S.String).pipe(T.Body("source_media_type"))),
         }),
       ).annotate({ identifier: "NamespacesChatCompletionsResponseChunksItem" });
-    case 1:
-      return S.Array(__S(128, __c8, 0));
+    case 2:
+      return S.Array(__S(177, __c11, 1));
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.NullOr(__S(144, __c9, 0))),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "NamespacesInstancesChatCompletionsRequestMessagesItem" });
-    case 2:
-      return S.Array(__S(145, __c9, 1));
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 4:
-      return S.Record(S.String, __S(147, __c9, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          cache: S.optional(__S(64, __c4, 0)),
-          customMetadata: S.optional(__S(148, __c9, 4).pipe(T.Body("custom_metadata"))),
-          queryRewrite: S.optional(__S(65, __c4, 1).pipe(T.Body("query_rewrite"))),
-          reranking: S.optional(__S(66, __c4, 2)),
-          retrieval: S.optional(__S(67, __c4, 3)),
-        }),
-      ).annotate({ identifier: "NamespacesInstancesChatCompletionsRequestAiSearchOptions" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          messages: __S(146, __c9, 2),
-          aiSearchOptions: S.optional(__S(149, __c9, 5).pipe(T.Body("ai_search_options"))),
+          messages: __S(17, __c1, 1),
+          aiSearchOptions: S.optional(__S(128, __c8, 0).pipe(T.Body("ai_search_options"))),
           model: S.optional(S.String),
           stream: S.optional(S.Boolean),
         })
@@ -7663,37 +7689,9 @@ function __c9(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ChatCompletionsNamespaceInstanceRequest" });
-    case 7:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          content: __S(151, __c9, 7),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "NamespacesInstancesChatCompletionsResponseChoicesItemMessage" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          message: __S(152, __c9, 8),
-          index: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "NamespacesInstancesChatCompletionsResponseChoicesItem" });
-    case 10:
-      return S.Array(__S(153, __c9, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          choices: __S(154, __c9, 10),
-          chunks: __S(81, __c5, 1),
-          id: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          object: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ChatCompletionsNamespaceInstanceResponse" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7718,7 +7716,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          item: __S(16, __c1, 0),
+          item: __S(32, __c2, 0),
           text: S.String,
           endByte: S.optional(S.NullOr(S.Number).pipe(T.Body("end_byte"))),
           mediaEndMs: S.optional(S.NullOr(S.Number).pipe(T.Body("media_end_ms"))),
@@ -7728,14 +7726,14 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "NamespacesInstancesItemsChunksResultItem" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
       return S.suspend(() =>
-        __S(162, __c10, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(210, __c13, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ChunksNamespaceInstanceItemResponse" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7750,25 +7748,25 @@ function __c11(j: number): any {
           chunk: S.optional(S.Boolean),
           chunkOverlap: S.optional(S.Number.pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.Number.pipe(T.Body("chunk_size"))),
-          customMetadata: S.optional(__S(241, __c15, 1).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(__S(289, __c18, 1).pipe(T.Body("custom_metadata"))),
           embeddingModel: S.optional(S.String.pipe(T.Body("embedding_model"))),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
           hybridSearchEnabled: S.optional(S.Boolean.pipe(T.Body("hybrid_search_enabled"))),
-          indexMethod: S.optional(__S(242, __c15, 2).pipe(T.Body("index_method"))),
-          indexingOptions: S.optional(__S(272, __c17, 0).pipe(T.Body("indexing_options"))),
+          indexMethod: S.optional(__S(290, __c18, 2).pipe(T.Body("index_method"))),
+          indexingOptions: S.optional(__S(320, __c20, 0).pipe(T.Body("indexing_options"))),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          metadata: S.optional(__S(273, __c17, 1)),
+          metadata: S.optional(__S(321, __c20, 1)),
           publicEndpointParams: S.optional(
-            __S(274, __c17, 2).pipe(T.Body("public_endpoint_params")),
+            __S(322, __c20, 2).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.Boolean),
           rerankingModel: S.optional(S.String.pipe(T.Body("reranking_model"))),
-          retrievalOptions: S.optional(__S(275, __c17, 3).pipe(T.Body("retrieval_options"))),
+          retrievalOptions: S.optional(__S(323, __c20, 3).pipe(T.Body("retrieval_options"))),
           rewriteModel: S.optional(S.String.pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
           source: S.optional(S.String),
-          sourceParams: S.optional(__S(225, __c14, 1).pipe(T.Body("source_params"))),
+          sourceParams: S.optional(__S(273, __c17, 1).pipe(T.Body("source_params"))),
           syncInterval: S.optional(S.Number.pipe(T.Body("sync_interval"))),
           tokenId: S.optional(S.String.pipe(T.Body("token_id"))),
           type: S.optional(S.String),
@@ -7784,7 +7782,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateInstanceRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7811,7 +7809,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "InstancesCreateResponsePublicEndpointParamsRateLimit" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7838,7 +7836,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "InstancesCreateRequestPublicEndpointParamsRateLimit" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7850,17 +7848,17 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          d1: S.optional(__S(224, __c14, 0)),
-          excludeItems: S.optional(__S(112, __c7, 0).pipe(T.Body("exclude_items"))),
-          includeItems: S.optional(__S(112, __c7, 0).pipe(T.Body("include_items"))),
+          d1: S.optional(__S(272, __c17, 0)),
+          excludeItems: S.optional(__S(160, __c10, 0).pipe(T.Body("exclude_items"))),
+          includeItems: S.optional(__S(160, __c10, 0).pipe(T.Body("include_items"))),
           prefix: S.optional(S.String),
           r2Jurisdiction: S.optional(S.String.pipe(T.Body("r2_jurisdiction"))),
-          webCrawler: S.optional(__S(278, __c17, 6).pipe(T.Body("web_crawler"))),
+          webCrawler: S.optional(__S(326, __c20, 6).pipe(T.Body("web_crawler"))),
         }),
       ).annotate({ identifier: "InstancesCreateRequestSourceParams" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7870,7 +7868,7 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "InstancesCreateRequestCustomMetadataItem" });
     case 1:
-      return S.Array(__S(240, __c15, 0));
+      return S.Array(__S(288, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7895,7 +7893,7 @@ function __c15(j: number): any {
         identifier: "InstancesCreateRequestSourceParamsWebCrawlerParseOptionsContentSelectorItem",
       });
     case 5:
-      return S.Array(__S(244, __c15, 4));
+      return S.Array(__S(292, __c18, 4));
     case 6:
       return S.Record(S.String, S.String);
     case 7:
@@ -7925,7 +7923,7 @@ function __c15(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("created_from_aisearch_wizard")),
           ),
           createdFromEmdashPlugin: S.optional(
-            S.NullOr(__S(243, __c15, 3)).pipe(T.Body("created_from_emdash_plugin")),
+            S.NullOr(__S(291, __c18, 3)).pipe(T.Body("created_from_emdash_plugin")),
           ),
           workerDomain: S.optional(S.NullOr(S.String).pipe(T.Body("worker_domain"))),
         }),
@@ -7933,18 +7931,20 @@ function __c15(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          authorizedHosts: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("authorized_hosts"))),
-          chatCompletionsEndpoint: S.optional(
-            S.NullOr(__S(192, __c12, 0)).pipe(T.Body("chat_completions_endpoint")),
+          authorizedHosts: S.optional(
+            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("authorized_hosts")),
           ),
-          customDomains: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("custom_domains"))),
+          chatCompletionsEndpoint: S.optional(
+            S.NullOr(__S(240, __c15, 0)).pipe(T.Body("chat_completions_endpoint")),
+          ),
+          customDomains: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("custom_domains"))),
           defaultDomainEnabled: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("default_domain_enabled")),
           ),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          mcp: S.optional(S.NullOr(__S(193, __c12, 1))),
-          rateLimit: S.optional(S.NullOr(__S(194, __c12, 2)).pipe(T.Body("rate_limit"))),
-          searchEndpoint: S.optional(S.NullOr(__S(192, __c12, 0)).pipe(T.Body("search_endpoint"))),
+          mcp: S.optional(S.NullOr(__S(241, __c15, 1))),
+          rateLimit: S.optional(S.NullOr(__S(242, __c15, 2)).pipe(T.Body("rate_limit"))),
+          searchEndpoint: S.optional(S.NullOr(__S(240, __c15, 0)).pipe(T.Body("search_endpoint"))),
         }),
       ).annotate({ identifier: "InstancesCreateResponsePublicEndpointParams" });
     case 11:
@@ -7967,12 +7967,12 @@ function __c15(j: number): any {
             S.NullOr(S.String).pipe(T.Body("browser_rendering_wait_until")),
           ),
           contentSelector: S.optional(
-            S.NullOr(__S(245, __c15, 5)).pipe(T.Body("content_selector")),
+            S.NullOr(__S(293, __c18, 5)).pipe(T.Body("content_selector")),
           ),
-          includeHeaders: S.optional(S.NullOr(__S(246, __c15, 6)).pipe(T.Body("include_headers"))),
+          includeHeaders: S.optional(S.NullOr(__S(294, __c18, 6)).pipe(T.Body("include_headers"))),
           includeImages: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_images"))),
           specificSitemaps: S.optional(
-            S.NullOr(__S(112, __c7, 0)).pipe(T.Body("specific_sitemaps")),
+            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("specific_sitemaps")),
           ),
           useBrowserRendering: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("use_browser_rendering")),
@@ -7983,16 +7983,16 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           discoverOptions: S.optional(
-            S.NullOr(__S(251, __c15, 11)).pipe(T.Body("discover_options")),
+            S.NullOr(__S(299, __c18, 11)).pipe(T.Body("discover_options")),
           ),
-          parseOptions: S.optional(S.NullOr(__S(252, __c15, 12)).pipe(T.Body("parse_options"))),
+          parseOptions: S.optional(S.NullOr(__S(300, __c18, 12)).pipe(T.Body("parse_options"))),
           parseType: S.optional(S.NullOr(S.String).pipe(T.Body("parse_type"))),
-          crawlOptions: S.optional(S.NullOr(__S(247, __c15, 7)).pipe(T.Body("crawl_options"))),
+          crawlOptions: S.optional(S.NullOr(__S(295, __c18, 7)).pipe(T.Body("crawl_options"))),
         }),
       ).annotate({ identifier: "InstancesCreateResponseSourceParamsWebCrawler" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8002,11 +8002,11 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "InstancesCreateResponseRetrievalOptionsBoostByItem" });
     case 1:
-      return S.Array(__S(256, __c16, 0));
+      return S.Array(__S(304, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          boostBy: S.optional(S.NullOr(__S(257, __c16, 1)).pipe(T.Body("boost_by"))),
+          boostBy: S.optional(S.NullOr(__S(305, __c19, 1)).pipe(T.Body("boost_by"))),
           keywordMatchMode: S.optional(S.NullOr(S.String).pipe(T.Body("keyword_match_mode"))),
         }),
       ).annotate({ identifier: "InstancesCreateResponseRetrievalOptions" });
@@ -8020,12 +8020,12 @@ function __c16(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          d1: S.optional(S.NullOr(__S(259, __c16, 3))),
-          excludeItems: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("exclude_items"))),
-          includeItems: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("include_items"))),
+          d1: S.optional(S.NullOr(__S(307, __c19, 3))),
+          excludeItems: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("exclude_items"))),
+          includeItems: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("include_items"))),
           prefix: S.optional(S.NullOr(S.String)),
           r2Jurisdiction: S.optional(S.NullOr(S.String).pipe(T.Body("r2_jurisdiction"))),
-          webCrawler: S.optional(S.NullOr(__S(253, __c15, 13)).pipe(T.Body("web_crawler"))),
+          webCrawler: S.optional(S.NullOr(__S(301, __c18, 13)).pipe(T.Body("web_crawler"))),
         }),
       ).annotate({ identifier: "InstancesCreateResponseSourceParams" });
     case 5:
@@ -8042,7 +8042,7 @@ function __c16(j: number): any {
           chunkOverlap: S.optional(S.NullOr(S.Number).pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.NullOr(S.Number).pipe(T.Body("chunk_size"))),
           createdBy: S.optional(S.NullOr(S.String).pipe(T.Body("created_by"))),
-          customMetadata: S.optional(S.NullOr(__S(241, __c15, 1)).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(S.NullOr(__S(289, __c18, 1)).pipe(T.Body("custom_metadata"))),
           embeddingModel: S.optional(S.NullOr(S.String).pipe(T.Body("embedding_model"))),
           enable: S.optional(S.NullOr(S.Boolean)),
           engineVersion: S.optional(S.NullOr(S.Number).pipe(T.Body("engine_version"))),
@@ -8050,30 +8050,30 @@ function __c16(j: number): any {
           hybridSearchEnabled: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("hybrid_search_enabled")),
           ),
-          indexMethod: S.optional(S.NullOr(__S(242, __c15, 2)).pipe(T.Body("index_method"))),
+          indexMethod: S.optional(S.NullOr(__S(290, __c18, 2)).pipe(T.Body("index_method"))),
           indexingOptions: S.optional(
-            S.NullOr(__S(248, __c15, 8)).pipe(T.Body("indexing_options")),
+            S.NullOr(__S(296, __c18, 8)).pipe(T.Body("indexing_options")),
           ),
           lastActivity: S.optional(S.NullOr(S.String).pipe(T.Body("last_activity"))),
           maxNumResults: S.optional(S.NullOr(S.Number).pipe(T.Body("max_num_results"))),
-          metadata: S.optional(S.NullOr(__S(249, __c15, 9))),
+          metadata: S.optional(S.NullOr(__S(297, __c18, 9))),
           modifiedBy: S.optional(S.NullOr(S.String).pipe(T.Body("modified_by"))),
           namespace: S.optional(S.NullOr(S.String)),
           paused: S.optional(S.NullOr(S.Boolean)),
           publicEndpointId: S.optional(S.NullOr(S.String).pipe(T.Body("public_endpoint_id"))),
           publicEndpointParams: S.optional(
-            S.NullOr(__S(250, __c15, 10)).pipe(T.Body("public_endpoint_params")),
+            S.NullOr(__S(298, __c18, 10)).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.NullOr(S.Boolean)),
           rerankingModel: S.optional(S.NullOr(S.String).pipe(T.Body("reranking_model"))),
           retrievalOptions: S.optional(
-            S.NullOr(__S(258, __c16, 2)).pipe(T.Body("retrieval_options")),
+            S.NullOr(__S(306, __c19, 2)).pipe(T.Body("retrieval_options")),
           ),
           rewriteModel: S.optional(S.NullOr(S.String).pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.NullOr(S.Boolean).pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("score_threshold"))),
           source: S.optional(S.NullOr(S.String)),
-          sourceParams: S.optional(S.NullOr(__S(260, __c16, 4)).pipe(T.Body("source_params"))),
+          sourceParams: S.optional(S.NullOr(__S(308, __c19, 4)).pipe(T.Body("source_params"))),
           status: S.optional(S.NullOr(S.String)),
           syncInterval: S.optional(S.NullOr(S.Number).pipe(T.Body("sync_interval"))),
           tokenId: S.optional(S.NullOr(S.String).pipe(T.Body("token_id"))),
@@ -8082,7 +8082,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateInstanceResponse" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8099,7 +8099,7 @@ function __c17(j: number): any {
             S.Boolean.pipe(T.Body("created_from_aisearch_wizard")),
           ),
           createdFromEmdashPlugin: S.optional(
-            __S(243, __c15, 3).pipe(T.Body("created_from_emdash_plugin")),
+            __S(291, __c18, 3).pipe(T.Body("created_from_emdash_plugin")),
           ),
           workerDomain: S.optional(S.String.pipe(T.Body("worker_domain"))),
         }),
@@ -8107,22 +8107,22 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          authorizedHosts: S.optional(__S(112, __c7, 0).pipe(T.Body("authorized_hosts"))),
+          authorizedHosts: S.optional(__S(160, __c10, 0).pipe(T.Body("authorized_hosts"))),
           chatCompletionsEndpoint: S.optional(
-            __S(208, __c13, 0).pipe(T.Body("chat_completions_endpoint")),
+            __S(256, __c16, 0).pipe(T.Body("chat_completions_endpoint")),
           ),
-          customDomains: S.optional(__S(112, __c7, 0).pipe(T.Body("custom_domains"))),
+          customDomains: S.optional(__S(160, __c10, 0).pipe(T.Body("custom_domains"))),
           defaultDomainEnabled: S.optional(S.Boolean.pipe(T.Body("default_domain_enabled"))),
           enabled: S.optional(S.Boolean),
-          mcp: S.optional(__S(209, __c13, 1)),
-          rateLimit: S.optional(__S(210, __c13, 2).pipe(T.Body("rate_limit"))),
-          searchEndpoint: S.optional(__S(208, __c13, 0).pipe(T.Body("search_endpoint"))),
+          mcp: S.optional(__S(257, __c16, 1)),
+          rateLimit: S.optional(__S(258, __c16, 2).pipe(T.Body("rate_limit"))),
+          searchEndpoint: S.optional(__S(256, __c16, 0).pipe(T.Body("search_endpoint"))),
         }),
       ).annotate({ identifier: "InstancesCreateRequestPublicEndpointParams" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          boostBy: S.optional(__S(49, __c3, 1).pipe(T.Body("boost_by"))),
+          boostBy: S.optional(__S(65, __c4, 1).pipe(T.Body("boost_by"))),
           keywordMatchMode: S.optional(S.String.pipe(T.Body("keyword_match_mode"))),
         }),
       ).annotate({ identifier: "InstancesCreateRequestRetrievalOptions" });
@@ -8143,25 +8143,25 @@ function __c17(j: number): any {
           browserRenderingWaitUntil: S.optional(
             S.String.pipe(T.Body("browser_rendering_wait_until")),
           ),
-          contentSelector: S.optional(__S(245, __c15, 5).pipe(T.Body("content_selector"))),
-          includeHeaders: S.optional(__S(246, __c15, 6).pipe(T.Body("include_headers"))),
+          contentSelector: S.optional(__S(293, __c18, 5).pipe(T.Body("content_selector"))),
+          includeHeaders: S.optional(__S(294, __c18, 6).pipe(T.Body("include_headers"))),
           includeImages: S.optional(S.Boolean.pipe(T.Body("include_images"))),
-          specificSitemaps: S.optional(__S(112, __c7, 0).pipe(T.Body("specific_sitemaps"))),
+          specificSitemaps: S.optional(__S(160, __c10, 0).pipe(T.Body("specific_sitemaps"))),
           useBrowserRendering: S.optional(S.Boolean.pipe(T.Body("use_browser_rendering"))),
         }),
       ).annotate({ identifier: "InstancesCreateRequestSourceParamsWebCrawlerParseOptions" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          discoverOptions: S.optional(__S(276, __c17, 4).pipe(T.Body("discover_options"))),
-          parseOptions: S.optional(__S(277, __c17, 5).pipe(T.Body("parse_options"))),
+          discoverOptions: S.optional(__S(324, __c20, 4).pipe(T.Body("discover_options"))),
+          parseOptions: S.optional(__S(325, __c20, 5).pipe(T.Body("parse_options"))),
           parseType: S.optional(S.String.pipe(T.Body("parse_type"))),
-          crawlOptions: S.optional(__S(247, __c15, 7).pipe(T.Body("crawl_options"))),
+          crawlOptions: S.optional(__S(295, __c18, 7).pipe(T.Body("crawl_options"))),
         }),
       ).annotate({ identifier: "InstancesCreateRequestSourceParamsWebCrawler" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8181,7 +8181,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateInstanceJobRequest" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8197,7 +8197,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateInstanceJobResponse" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8206,7 +8206,7 @@ function __c20(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           publicEndpointParams: S.optional(
-            __S(368, __c23, 0).pipe(T.Body("public_endpoint_params")),
+            __S(416, __c26, 0).pipe(T.Body("public_endpoint_params")),
           ),
         })
           .pipe(
@@ -8220,31 +8220,33 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateNamespaceRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authorizedHosts: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("authorized_hosts"))),
-          chatCompletionsEndpoint: S.optional(
-            S.NullOr(__S(192, __c12, 0)).pipe(T.Body("chat_completions_endpoint")),
+          authorizedHosts: S.optional(
+            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("authorized_hosts")),
           ),
-          customDomains: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("custom_domains"))),
+          chatCompletionsEndpoint: S.optional(
+            S.NullOr(__S(240, __c15, 0)).pipe(T.Body("chat_completions_endpoint")),
+          ),
+          customDomains: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("custom_domains"))),
           defaultDomainEnabled: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("default_domain_enabled")),
           ),
           enabled: S.optional(S.NullOr(S.Boolean)),
           instancesAllowed: S.optional(
-            S.NullOr(__S(112, __c7, 0)).pipe(T.Body("instances_allowed")),
+            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("instances_allowed")),
           ),
-          mcp: S.optional(S.NullOr(__S(193, __c12, 1))),
-          rateLimit: S.optional(S.NullOr(__S(194, __c12, 2)).pipe(T.Body("rate_limit"))),
-          searchEndpoint: S.optional(S.NullOr(__S(192, __c12, 0)).pipe(T.Body("search_endpoint"))),
+          mcp: S.optional(S.NullOr(__S(241, __c15, 1))),
+          rateLimit: S.optional(S.NullOr(__S(242, __c15, 2)).pipe(T.Body("rate_limit"))),
+          searchEndpoint: S.optional(S.NullOr(__S(240, __c15, 0)).pipe(T.Body("search_endpoint"))),
         }),
       ).annotate({ identifier: "NamespacesCreateResponsePublicEndpointParams" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8254,33 +8256,33 @@ function __c22(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           publicEndpointId: S.optional(S.NullOr(S.String).pipe(T.Body("public_endpoint_id"))),
           publicEndpointParams: S.optional(
-            S.NullOr(__S(336, __c21, 0)).pipe(T.Body("public_endpoint_params")),
+            S.NullOr(__S(384, __c24, 0)).pipe(T.Body("public_endpoint_params")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateNamespaceResponse" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authorizedHosts: S.optional(__S(112, __c7, 0).pipe(T.Body("authorized_hosts"))),
+          authorizedHosts: S.optional(__S(160, __c10, 0).pipe(T.Body("authorized_hosts"))),
           chatCompletionsEndpoint: S.optional(
-            __S(208, __c13, 0).pipe(T.Body("chat_completions_endpoint")),
+            __S(256, __c16, 0).pipe(T.Body("chat_completions_endpoint")),
           ),
-          customDomains: S.optional(__S(112, __c7, 0).pipe(T.Body("custom_domains"))),
+          customDomains: S.optional(__S(160, __c10, 0).pipe(T.Body("custom_domains"))),
           defaultDomainEnabled: S.optional(S.Boolean.pipe(T.Body("default_domain_enabled"))),
           enabled: S.optional(S.Boolean),
-          instancesAllowed: S.optional(__S(112, __c7, 0).pipe(T.Body("instances_allowed"))),
-          mcp: S.optional(__S(209, __c13, 1)),
-          rateLimit: S.optional(__S(210, __c13, 2).pipe(T.Body("rate_limit"))),
-          searchEndpoint: S.optional(__S(208, __c13, 0).pipe(T.Body("search_endpoint"))),
+          instancesAllowed: S.optional(__S(160, __c10, 0).pipe(T.Body("instances_allowed"))),
+          mcp: S.optional(__S(257, __c16, 1)),
+          rateLimit: S.optional(__S(258, __c16, 2).pipe(T.Body("rate_limit"))),
+          searchEndpoint: S.optional(__S(256, __c16, 0).pipe(T.Body("search_endpoint"))),
         }),
       ).annotate({ identifier: "NamespacesCreateRequestPublicEndpointParams" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8296,25 +8298,25 @@ function __c24(j: number): any {
           chunk: S.optional(S.Boolean),
           chunkOverlap: S.optional(S.Number.pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.Number.pipe(T.Body("chunk_size"))),
-          customMetadata: S.optional(__S(241, __c15, 1).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(__S(289, __c18, 1).pipe(T.Body("custom_metadata"))),
           embeddingModel: S.optional(S.String.pipe(T.Body("embedding_model"))),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
           hybridSearchEnabled: S.optional(S.Boolean.pipe(T.Body("hybrid_search_enabled"))),
-          indexMethod: S.optional(__S(242, __c15, 2).pipe(T.Body("index_method"))),
-          indexingOptions: S.optional(__S(272, __c17, 0).pipe(T.Body("indexing_options"))),
+          indexMethod: S.optional(__S(290, __c18, 2).pipe(T.Body("index_method"))),
+          indexingOptions: S.optional(__S(320, __c20, 0).pipe(T.Body("indexing_options"))),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          metadata: S.optional(__S(273, __c17, 1)),
+          metadata: S.optional(__S(321, __c20, 1)),
           publicEndpointParams: S.optional(
-            __S(274, __c17, 2).pipe(T.Body("public_endpoint_params")),
+            __S(322, __c20, 2).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.Boolean),
           rerankingModel: S.optional(S.String.pipe(T.Body("reranking_model"))),
-          retrievalOptions: S.optional(__S(275, __c17, 3).pipe(T.Body("retrieval_options"))),
+          retrievalOptions: S.optional(__S(323, __c20, 3).pipe(T.Body("retrieval_options"))),
           rewriteModel: S.optional(S.String.pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
           source: S.optional(S.String),
-          sourceParams: S.optional(__S(225, __c14, 1).pipe(T.Body("source_params"))),
+          sourceParams: S.optional(__S(273, __c17, 1).pipe(T.Body("source_params"))),
           syncInterval: S.optional(S.Number.pipe(T.Body("sync_interval"))),
           tokenId: S.optional(S.String.pipe(T.Body("token_id"))),
           type: S.optional(S.String),
@@ -8330,7 +8332,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateNamespaceInstanceRequest" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8351,7 +8353,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateNamespaceInstanceJobRequest" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8372,11 +8374,11 @@ function __c26(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOrUpdateNamespaceInstanceItemRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Record(S.String, __S(417, __c26, 1));
-    case 3:
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -8386,7 +8388,7 @@ function __c26(j: number): any {
           fileSize: S.Number.pipe(T.Body("file_size")),
           key: S.String,
           lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          metadata: __S(418, __c26, 2),
+          metadata: __S(81, __c5, 1),
           namespace: S.String,
           nextAction: S.String.pipe(T.Body("next_action")),
           sourceId: S.String.pipe(T.Body("source_id")),
@@ -8396,7 +8398,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateNamespaceInstanceItemResponse" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8414,7 +8416,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateTokenRequest" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8432,7 +8434,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateTokenResponse" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8451,7 +8453,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteInstanceRequest" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8470,7 +8472,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8478,7 +8480,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceResponse" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8498,7 +8500,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceInstanceRequest" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8525,7 +8527,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceInstanceItemResponse" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8544,7 +8546,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteTokenRequest" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8569,7 +8571,7 @@ function __c35(j: number): any {
       });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8589,7 +8591,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetInstanceJobRequest" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8608,31 +8610,9 @@ function __c37(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetNamespaceInstanceItemRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Record(S.String, __S(593, __c37, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          checksum: S.String,
-          chunksCount: S.Number.pipe(T.Body("chunks_count")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          fileSize: S.Number.pipe(T.Body("file_size")),
-          key: S.String,
-          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          metadata: __S(594, __c37, 2),
-          namespace: S.String,
-          nextAction: S.String.pipe(T.Body("next_action")),
-          sourceId: S.String.pipe(T.Body("source_id")),
-          status: S.String,
-          error: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetNamespaceInstanceItemResponse" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8653,7 +8633,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetNamespaceInstanceJobRequest" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8674,7 +8654,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "ListInstanceJobsRequest" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8689,17 +8669,17 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "InstancesJobsListResultItem" });
     case 1:
-      return S.Array(__S(640, __c40, 0));
+      return S.Array(__S(704, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(641, __c40, 1).pipe(T.EnvelopePayload()),
+          result: __S(705, __c44, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInstanceJobsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8720,7 +8700,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ListInstancesRequest" });
   }
 }
-function __c42(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8731,11 +8711,11 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "InstancesListResultItemRetrievalOptionsBoostByItem" });
     case 1:
-      return S.Array(__S(672, __c42, 0));
+      return S.Array(__S(736, __c46, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          boostBy: S.optional(S.NullOr(__S(673, __c42, 1)).pipe(T.Body("boost_by"))),
+          boostBy: S.optional(S.NullOr(__S(737, __c46, 1)).pipe(T.Body("boost_by"))),
           keywordMatchMode: S.optional(S.NullOr(S.String).pipe(T.Body("keyword_match_mode"))),
         }),
       ).annotate({ identifier: "InstancesListResultItemRetrievalOptions" });
@@ -8749,12 +8729,12 @@ function __c42(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          d1: S.optional(S.NullOr(__S(675, __c42, 3))),
-          excludeItems: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("exclude_items"))),
-          includeItems: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.Body("include_items"))),
+          d1: S.optional(S.NullOr(__S(739, __c46, 3))),
+          excludeItems: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("exclude_items"))),
+          includeItems: S.optional(S.NullOr(__S(160, __c10, 0)).pipe(T.Body("include_items"))),
           prefix: S.optional(S.NullOr(S.String)),
           r2Jurisdiction: S.optional(S.NullOr(S.String).pipe(T.Body("r2_jurisdiction"))),
-          webCrawler: S.optional(S.NullOr(__S(253, __c15, 13)).pipe(T.Body("web_crawler"))),
+          webCrawler: S.optional(S.NullOr(__S(301, __c18, 13)).pipe(T.Body("web_crawler"))),
         }),
       ).annotate({ identifier: "InstancesListResultItemSourceParams" });
     case 5:
@@ -8771,31 +8751,31 @@ function __c42(j: number): any {
           chunkSize: S.Number.pipe(T.Body("chunk_size")),
           createdAt: S.String.pipe(T.Body("created_at")),
           createdBy: S.String.pipe(T.Body("created_by")),
-          customMetadata: __S(241, __c15, 1).pipe(T.Body("custom_metadata")),
+          customMetadata: __S(289, __c18, 1).pipe(T.Body("custom_metadata")),
           embeddingModel: S.String.pipe(T.Body("embedding_model")),
           enable: S.Boolean,
           engineVersion: S.Number.pipe(T.Body("engine_version")),
           fusionMethod: S.String.pipe(T.Body("fusion_method")),
           hybridSearchEnabled: S.Boolean.pipe(T.Body("hybrid_search_enabled")),
-          indexMethod: __S(242, __c15, 2).pipe(T.Body("index_method")),
-          indexingOptions: __S(248, __c15, 8).pipe(T.Body("indexing_options")),
+          indexMethod: __S(290, __c18, 2).pipe(T.Body("index_method")),
+          indexingOptions: __S(296, __c18, 8).pipe(T.Body("indexing_options")),
           lastActivity: S.String.pipe(T.Body("last_activity")),
           maxNumResults: S.Number.pipe(T.Body("max_num_results")),
-          metadata: __S(249, __c15, 9),
+          metadata: __S(297, __c18, 9),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           modifiedBy: S.String.pipe(T.Body("modified_by")),
           namespace: S.String,
           paused: S.Boolean,
           publicEndpointId: S.String.pipe(T.Body("public_endpoint_id")),
-          publicEndpointParams: __S(250, __c15, 10).pipe(T.Body("public_endpoint_params")),
+          publicEndpointParams: __S(298, __c18, 10).pipe(T.Body("public_endpoint_params")),
           reranking: S.Boolean,
           rerankingModel: S.String.pipe(T.Body("reranking_model")),
-          retrievalOptions: __S(674, __c42, 2).pipe(T.Body("retrieval_options")),
+          retrievalOptions: __S(738, __c46, 2).pipe(T.Body("retrieval_options")),
           rewriteModel: S.String.pipe(T.Body("rewrite_model")),
           rewriteQuery: S.Boolean.pipe(T.Body("rewrite_query")),
           scoreThreshold: S.Number.pipe(T.Body("score_threshold")),
           source: S.String,
-          sourceParams: __S(676, __c42, 4).pipe(T.Body("source_params")),
+          sourceParams: __S(740, __c46, 4).pipe(T.Body("source_params")),
           status: S.String,
           summarization: S.Boolean,
           summarizationModel: S.String.pipe(T.Body("summarization_model")),
@@ -8810,17 +8790,17 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "InstancesListResultItem" });
     case 6:
-      return S.Array(__S(677, __c42, 5));
+      return S.Array(__S(741, __c46, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          result: __S(678, __c42, 6).pipe(T.EnvelopePayload()),
+          result: __S(742, __c46, 6).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
 }
-function __c43(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8848,10 +8828,6 @@ function __c43(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespaceInstanceItemsRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Record(S.String, __S(689, __c43, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -8861,7 +8837,7 @@ function __c43(j: number): any {
           fileSize: S.Number.pipe(T.Body("file_size")),
           key: S.String,
           lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          metadata: __S(690, __c43, 2),
+          metadata: __S(81, __c5, 1),
           namespace: S.String,
           nextAction: S.String.pipe(T.Body("next_action")),
           sourceId: S.String.pipe(T.Body("source_id")),
@@ -8869,18 +8845,18 @@ function __c43(j: number): any {
           error: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "NamespacesInstancesItemsListResultItem" });
-    case 4:
-      return S.Array(__S(691, __c43, 3));
-    case 5:
+    case 2:
+      return S.Array(__S(753, __c47, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(692, __c43, 4).pipe(T.EnvelopePayload()),
+          result: __S(754, __c47, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespaceInstanceItemsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8902,7 +8878,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ListNamespaceInstanceJobsRequest" });
   }
 }
-function __c45(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8927,7 +8903,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ListNamespaceInstancesRequest" });
   }
 }
-function __c46(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8954,22 +8930,22 @@ function __c46(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           publicEndpointId: S.optional(S.NullOr(S.String).pipe(T.Body("public_endpoint_id"))),
           publicEndpointParams: S.optional(
-            S.NullOr(__S(336, __c21, 0)).pipe(T.Body("public_endpoint_params")),
+            S.NullOr(__S(384, __c24, 0)).pipe(T.Body("public_endpoint_params")),
           ),
         }),
       ).annotate({ identifier: "NamespacesListResultItem" });
     case 2:
-      return S.Array(__S(737, __c46, 1));
+      return S.Array(__S(801, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(738, __c46, 2).pipe(T.EnvelopePayload()),
+          result: __S(802, __c50, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespacesResponse" });
   }
 }
-function __c47(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8999,17 +8975,17 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "TokensListResultItem" });
     case 2:
-      return S.Array(__S(753, __c47, 1));
+      return S.Array(__S(817, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(754, __c47, 2).pipe(T.EnvelopePayload()),
+          result: __S(818, __c51, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTokensResponse" });
   }
 }
-function __c48(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9031,7 +9007,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "LogsInstanceJobRequest" });
   }
 }
-function __c49(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9043,14 +9019,14 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "InstancesJobsLogsResultItem" });
     case 1:
-      return S.Array(__S(784, __c49, 0));
+      return S.Array(__S(848, __c53, 0));
     case 2:
       return S.suspend(() =>
-        __S(785, __c49, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(849, __c53, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "LogsInstanceJobResponse" });
   }
 }
-function __c50(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9084,14 +9060,14 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "NamespacesInstancesItemsLogsResultItem" });
     case 2:
-      return S.Array(__S(801, __c50, 1));
+      return S.Array(__S(865, __c54, 1));
     case 3:
       return S.suspend(() =>
-        __S(802, __c50, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(866, __c54, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "LogsNamespaceInstanceItemResponse" });
   }
 }
-function __c51(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9114,7 +9090,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "LogsNamespaceInstanceJobRequest" });
   }
 }
-function __c52(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9135,7 +9111,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "MoveNamespacesInstanceRequest" });
   }
 }
-function __c53(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9157,7 +9133,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "PatchNamespaceInstanceJobRequest" });
   }
 }
-function __c54(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9176,7 +9152,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ReadInstanceRequest" });
   }
 }
-function __c55(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9195,7 +9171,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ReadNamespaceRequest" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9215,7 +9191,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ReadNamespaceInstanceRequest" });
   }
 }
-function __c57(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9234,40 +9210,15 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ReadTokenRequest" });
   }
 }
-function __c58(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Record(S.String, __S(928, __c58, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cache: S.optional(__S(64, __c4, 0)),
-          customMetadata: S.optional(__S(929, __c58, 1).pipe(T.Body("custom_metadata"))),
-          queryRewrite: S.optional(__S(65, __c4, 1).pipe(T.Body("query_rewrite"))),
-          reranking: S.optional(__S(66, __c4, 2)),
-          retrieval: S.optional(__S(67, __c4, 3)),
-        }),
-      ).annotate({ identifier: "InstancesSearchRequestAiSearchOptions" });
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          content: __S(931, __c58, 3),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "InstancesSearchRequestMessagesItem" });
-    case 5:
-      return S.Array(__S(932, __c58, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          aiSearchOptions: S.optional(__S(930, __c58, 2).pipe(T.Body("ai_search_options"))),
-          messages: S.optional(__S(933, __c58, 5)),
+          aiSearchOptions: S.optional(__S(128, __c8, 0).pipe(T.Body("ai_search_options"))),
+          messages: S.optional(__S(1009, __c63, 1)),
           query: S.optional(S.String),
         })
           .pipe(
@@ -9281,53 +9232,40 @@ function __c58(j: number): any {
       ).annotate({ identifier: "SearchInstanceRequest" });
   }
 }
-function __c59(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          chunks: __S(81, __c5, 1),
+          content: __S(103, __c6, 7),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "InstancesSearchRequestMessagesItem" });
+    case 1:
+      return S.Array(__S(1008, __c63, 0));
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          chunks: __S(130, __c8, 2),
           queryKind: S.String.pipe(T.Body("query_kind")),
           searchQuery: S.optional(S.NullOr(S.String).pipe(T.Body("search_query"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchInstanceResponse" });
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Record(S.String, __S(960, __c60, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          instanceIds: __S(112, __c7, 0).pipe(T.Body("instance_ids")),
-          cache: S.optional(__S(64, __c4, 0)),
-          customMetadata: S.optional(__S(961, __c60, 1).pipe(T.Body("custom_metadata"))),
-          queryRewrite: S.optional(__S(65, __c4, 1).pipe(T.Body("query_rewrite"))),
-          reranking: S.optional(__S(66, __c4, 2)),
-          retrieval: S.optional(__S(67, __c4, 3)),
-        }),
-      ).annotate({ identifier: "NamespacesSearchRequestAiSearchOptions" });
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          content: __S(963, __c60, 3),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "NamespacesSearchRequestMessagesItem" });
-    case 5:
-      return S.Array(__S(964, __c60, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String.pipe(T.Label()),
-          aiSearchOptions: __S(962, __c60, 2).pipe(T.Body("ai_search_options")),
-          messages: S.optional(__S(965, __c60, 5)),
+          aiSearchOptions: __S(176, __c11, 0).pipe(T.Body("ai_search_options")),
+          messages: S.optional(__S(1009, __c63, 1)),
           query: S.optional(S.String),
         })
           .pipe(
@@ -9339,61 +9277,36 @@ function __c60(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchNamespaceRequest" });
-    case 7:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           instanceId: S.String.pipe(T.Body("instance_id")),
           message: S.String,
         }),
       ).annotate({ identifier: "NamespacesSearchResponseErrorsItem" });
-    case 8:
-      return S.Array(__S(967, __c60, 7));
-    case 9:
+    case 2:
+      return S.Array(__S(1041, __c65, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          chunks: __S(129, __c8, 1),
+          chunks: __S(178, __c11, 2),
           queryKind: S.String.pipe(T.Body("query_kind")),
-          errors: S.optional(S.NullOr(__S(968, __c60, 8))),
+          errors: S.optional(S.NullOr(__S(1042, __c65, 2))),
           searchQuery: S.optional(S.NullOr(S.String).pipe(T.Body("search_query"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchNamespaceResponse" });
   }
 }
-function __c61(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Record(S.String, __S(976, __c61, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cache: S.optional(__S(64, __c4, 0)),
-          customMetadata: S.optional(__S(977, __c61, 1).pipe(T.Body("custom_metadata"))),
-          queryRewrite: S.optional(__S(65, __c4, 1).pipe(T.Body("query_rewrite"))),
-          reranking: S.optional(__S(66, __c4, 2)),
-          retrieval: S.optional(__S(67, __c4, 3)),
-        }),
-      ).annotate({ identifier: "NamespacesInstancesSearchRequestAiSearchOptions" });
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          content: __S(979, __c61, 3),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "NamespacesInstancesSearchRequestMessagesItem" });
-    case 5:
-      return S.Array(__S(980, __c61, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          aiSearchOptions: S.optional(__S(978, __c61, 2).pipe(T.Body("ai_search_options"))),
-          messages: S.optional(__S(981, __c61, 5)),
+          aiSearchOptions: S.optional(__S(128, __c8, 0).pipe(T.Body("ai_search_options"))),
+          messages: S.optional(__S(1009, __c63, 1)),
           query: S.optional(S.String),
         })
           .pipe(
@@ -9407,7 +9320,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "SearchNamespaceInstanceRequest" });
   }
 }
-function __c62(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9426,7 +9339,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "StatsInstanceRequest" });
   }
 }
-function __c63(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9446,8 +9359,8 @@ function __c63(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          r2: S.optional(S.NullOr(__S(1008, __c63, 0))),
-          vectorize: S.optional(S.NullOr(__S(1009, __c63, 1))),
+          r2: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          vectorize: S.optional(S.NullOr(__S(1089, __c68, 1))),
         }),
       ).annotate({ identifier: "InstancesStatsResponseEngine" });
     case 3:
@@ -9455,11 +9368,11 @@ function __c63(j: number): any {
         S.Struct({
           completed: S.optional(S.NullOr(S.Number)),
           degraded: S.optional(S.NullOr(S.Boolean)),
-          engine: S.optional(S.NullOr(__S(1010, __c63, 2))),
+          engine: S.optional(S.NullOr(__S(1090, __c68, 2))),
           error: S.optional(S.NullOr(S.Number)),
-          fileEmbedErrors: S.optional(S.NullOr(__S(32, __c2, 0)).pipe(T.Body("file_embed_errors"))),
+          fileEmbedErrors: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("file_embed_errors"))),
           indexSourceErrors: S.optional(
-            S.NullOr(__S(32, __c2, 0)).pipe(T.Body("index_source_errors")),
+            S.NullOr(__S(48, __c3, 0)).pipe(T.Body("index_source_errors")),
           ),
           lastActivity: S.optional(S.NullOr(S.String).pipe(T.Body("last_activity"))),
           outdated: S.optional(S.NullOr(S.Number)),
@@ -9470,7 +9383,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "StatsInstanceResponse" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9490,7 +9403,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "StatsNamespaceInstanceRequest" });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9511,31 +9424,9 @@ function __c65(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SyncNamespaceInstanceItemRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 2:
-      return S.Record(S.String, __S(1041, __c65, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          checksum: S.String,
-          chunksCount: S.Number.pipe(T.Body("chunks_count")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          fileSize: S.Number.pipe(T.Body("file_size")),
-          key: S.String,
-          lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          metadata: __S(1042, __c65, 2),
-          namespace: S.String,
-          nextAction: S.String.pipe(T.Body("next_action")),
-          sourceId: S.String.pipe(T.Body("source_id")),
-          status: S.String,
-          error: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SyncNamespaceInstanceItemResponse" });
   }
 }
-function __c66(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9550,25 +9441,25 @@ function __c66(j: number): any {
           chunk: S.optional(S.Boolean),
           chunkOverlap: S.optional(S.Number.pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.Number.pipe(T.Body("chunk_size"))),
-          customMetadata: S.optional(__S(241, __c15, 1).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(__S(289, __c18, 1).pipe(T.Body("custom_metadata"))),
           embeddingModel: S.optional(S.String.pipe(T.Body("embedding_model"))),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
-          indexMethod: S.optional(__S(242, __c15, 2).pipe(T.Body("index_method"))),
-          indexingOptions: S.optional(__S(272, __c17, 0).pipe(T.Body("indexing_options"))),
+          indexMethod: S.optional(__S(290, __c18, 2).pipe(T.Body("index_method"))),
+          indexingOptions: S.optional(__S(320, __c20, 0).pipe(T.Body("indexing_options"))),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          metadata: S.optional(__S(273, __c17, 1)),
+          metadata: S.optional(__S(321, __c20, 1)),
           paused: S.optional(S.Boolean),
           publicEndpointParams: S.optional(
-            __S(274, __c17, 2).pipe(T.Body("public_endpoint_params")),
+            __S(322, __c20, 2).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.Boolean),
           rerankingModel: S.optional(S.String.pipe(T.Body("reranking_model"))),
-          retrievalOptions: S.optional(__S(275, __c17, 3).pipe(T.Body("retrieval_options"))),
+          retrievalOptions: S.optional(__S(323, __c20, 3).pipe(T.Body("retrieval_options"))),
           rewriteModel: S.optional(S.String.pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
           source: S.optional(S.String),
-          sourceParams: S.optional(__S(1073, __c67, 1).pipe(T.Body("source_params"))),
+          sourceParams: S.optional(__S(1153, __c72, 1).pipe(T.Body("source_params"))),
           summarization: S.optional(S.Boolean),
           summarizationModel: S.optional(S.String.pipe(T.Body("summarization_model"))),
           syncInterval: S.optional(S.Number.pipe(T.Body("sync_interval"))),
@@ -9592,7 +9483,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "UpdateInstanceRequest" });
   }
 }
-function __c67(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9604,17 +9495,17 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          d1: S.optional(__S(1072, __c67, 0)),
-          excludeItems: S.optional(__S(112, __c7, 0).pipe(T.Body("exclude_items"))),
-          includeItems: S.optional(__S(112, __c7, 0).pipe(T.Body("include_items"))),
+          d1: S.optional(__S(1152, __c72, 0)),
+          excludeItems: S.optional(__S(160, __c10, 0).pipe(T.Body("exclude_items"))),
+          includeItems: S.optional(__S(160, __c10, 0).pipe(T.Body("include_items"))),
           prefix: S.optional(S.String),
           r2Jurisdiction: S.optional(S.String.pipe(T.Body("r2_jurisdiction"))),
-          webCrawler: S.optional(__S(278, __c17, 6).pipe(T.Body("web_crawler"))),
+          webCrawler: S.optional(__S(326, __c20, 6).pipe(T.Body("web_crawler"))),
         }),
       ).annotate({ identifier: "InstancesUpdateRequestSourceParams" });
   }
 }
-function __c68(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9623,7 +9514,7 @@ function __c68(j: number): any {
           name: S.String.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
           publicEndpointParams: S.optional(
-            __S(368, __c23, 0).pipe(T.Body("public_endpoint_params")),
+            __S(416, __c26, 0).pipe(T.Body("public_endpoint_params")),
           ),
         })
           .pipe(
@@ -9637,7 +9528,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "UpdateNamespaceRequest" });
   }
 }
-function __c69(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9653,25 +9544,25 @@ function __c69(j: number): any {
           chunk: S.optional(S.Boolean),
           chunkOverlap: S.optional(S.Number.pipe(T.Body("chunk_overlap"))),
           chunkSize: S.optional(S.Number.pipe(T.Body("chunk_size"))),
-          customMetadata: S.optional(__S(241, __c15, 1).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(__S(289, __c18, 1).pipe(T.Body("custom_metadata"))),
           embeddingModel: S.optional(S.String.pipe(T.Body("embedding_model"))),
           fusionMethod: S.optional(S.String.pipe(T.Body("fusion_method"))),
-          indexMethod: S.optional(__S(242, __c15, 2).pipe(T.Body("index_method"))),
-          indexingOptions: S.optional(__S(272, __c17, 0).pipe(T.Body("indexing_options"))),
+          indexMethod: S.optional(__S(290, __c18, 2).pipe(T.Body("index_method"))),
+          indexingOptions: S.optional(__S(320, __c20, 0).pipe(T.Body("indexing_options"))),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          metadata: S.optional(__S(273, __c17, 1)),
+          metadata: S.optional(__S(321, __c20, 1)),
           paused: S.optional(S.Boolean),
           publicEndpointParams: S.optional(
-            __S(274, __c17, 2).pipe(T.Body("public_endpoint_params")),
+            __S(322, __c20, 2).pipe(T.Body("public_endpoint_params")),
           ),
           reranking: S.optional(S.Boolean),
           rerankingModel: S.optional(S.String.pipe(T.Body("reranking_model"))),
-          retrievalOptions: S.optional(__S(275, __c17, 3).pipe(T.Body("retrieval_options"))),
+          retrievalOptions: S.optional(__S(323, __c20, 3).pipe(T.Body("retrieval_options"))),
           rewriteModel: S.optional(S.String.pipe(T.Body("rewrite_model"))),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
           source: S.optional(S.String),
-          sourceParams: S.optional(__S(1073, __c67, 1).pipe(T.Body("source_params"))),
+          sourceParams: S.optional(__S(1153, __c72, 1).pipe(T.Body("source_params"))),
           summarization: S.optional(S.Boolean),
           summarizationModel: S.optional(S.String.pipe(T.Body("summarization_model"))),
           syncInterval: S.optional(S.Number.pipe(T.Body("sync_interval"))),
@@ -9695,7 +9586,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "UpdateNamespaceInstanceRequest" });
   }
 }
-function __c70(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9718,7 +9609,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "UpdateTokenRequest" });
   }
 }
-function __c71(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9734,7 +9625,7 @@ function __c71(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           namespace: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          file: __S(1136, __c71, 0),
+          file: __S(1216, __c76, 0),
         })
           .pipe(
             T.Http({
@@ -9746,24 +9637,24 @@ function __c71(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UploadNamespaceInstanceItemRequest" });
     case 2:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          expectedType: S.String.pipe(T.Body("expected_type")),
+          field: S.String,
+        }),
+      ).annotate({ identifier: "NamespacesInstancesItemsUploadResponseWarningsItemCase0" });
     case 3:
-      return S.Record(S.String, __S(1138, __c71, 2));
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          field: S.String,
+        }),
+      ).annotate({ identifier: "NamespacesInstancesItemsUploadResponseWarningsItemCase1" });
     case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["code", "expectedType", "field"],
-            ["code", "field"],
-          ],
-          {
-            key: "code",
-            values: ["custom_metadata_value_not_indexed", "custom_metadata_field_not_filterable"],
-          },
-        ),
-      );
+      return S.Union([__S(1218, __c76, 2), __S(1219, __c76, 3)]);
     case 5:
-      return S.Array(__S(1140, __c71, 4));
+      return S.Array(__S(1220, __c76, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -9774,13 +9665,13 @@ function __c71(j: number): any {
           fileSize: S.Number.pipe(T.Body("file_size")),
           key: S.String,
           lastSeenAt: S.String.pipe(T.Body("last_seen_at")),
-          metadata: __S(1139, __c71, 3),
+          metadata: __S(81, __c5, 1),
           namespace: S.String,
           nextAction: S.String.pipe(T.Body("next_action")),
           sourceId: S.String.pipe(T.Body("source_id")),
           status: S.String,
           error: S.optional(S.NullOr(S.String)),
-          warnings: S.optional(S.NullOr(__S(1141, __c71, 5))),
+          warnings: S.optional(S.NullOr(__S(1221, __c76, 5))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UploadNamespaceInstanceItemResponse" });
   }

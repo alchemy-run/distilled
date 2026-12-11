@@ -459,7 +459,7 @@ export const createIndex: API.OperationMethod<
   CreateIndexError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(57, __c14, 1) as any as S.Schema<CreateIndexRequest>,
+  input: __S(59, __c14, 3) as any as S.Schema<CreateIndexRequest>,
   output: __S(60, __c15, 0) as any as S.Schema<CreateIndexResponse>,
   errors: [IndexAlreadyExists, IndexInvalidName, IndexInvalidConfig],
   serviceErrors: CloudflareServiceErrors,
@@ -1075,12 +1075,25 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["dimensions", "metric"], ["preset"]]));
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.Number,
+          metric: S.String,
+        }),
+      ).annotate({ identifier: "IndexesCreateRequestConfigIndexDimensionConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          preset: S.String,
+        }),
+      ).annotate({ identifier: "IndexesCreateRequestConfigVectorizeIndexPresetConfiguration" });
+    case 2:
+      return S.Union([__S(56, __c14, 0), __S(57, __c14, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          config: __S(56, __c14, 0),
+          config: __S(58, __c14, 2),
           name: S.String,
           description: S.optional(S.String),
         })

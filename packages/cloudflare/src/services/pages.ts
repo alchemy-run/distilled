@@ -4795,7 +4795,7 @@ export const createProject: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(932, __c29, 4) as any as S.Schema<CreateProjectResponse>,
+  output: __S(1088, __c34, 0) as any as S.Schema<CreateProjectResponse>,
   errors: [ProjectAlreadyExists, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4952,7 +4952,7 @@ export const getProject: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(356, __c11, 4) as any as S.Schema<GetProjectResponse>,
+  output: __S(1088, __c34, 0) as any as S.Schema<GetProjectResponse>,
   errors: [ProjectNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5086,7 +5086,7 @@ export const listProjects: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(544, __c17, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(550, __c17, 6) as any as S.Schema<ListProjectsResponse>,
+    output: __S(547, __c17, 3) as any as S.Schema<ListProjectsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5113,7 +5113,7 @@ export const patchProject: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<PatchProjectRequest>,
-  output: __S(580, __c18, 4) as any as S.Schema<PatchProjectResponse>,
+  output: __S(1088, __c34, 0) as any as S.Schema<PatchProjectResponse>,
   errors: [ProjectNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5492,65 +5492,6 @@ function __c11(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetProjectRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "value"],
-            ["type", "value"],
-          ],
-          { key: "type", values: ["plain_text", "secret_text"] },
-        ),
-      );
-    case 2:
-      return S.Record(S.String, __S(353, __c11, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          aliases: __S(832, __c26, 0),
-          buildConfig: __S(992, __c31, 0).pipe(T.Body("build_config")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentTrigger: __S(994, __c31, 2).pipe(T.Body("deployment_trigger")),
-          envVars: __S(354, __c11, 2).pipe(T.Body("env_vars")),
-          environment: S.String,
-          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
-          latestStage: __S(995, __c31, 3).pipe(T.Body("latest_stage")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          projectId: S.String.pipe(T.Body("project_id")),
-          projectName: S.String.pipe(T.Body("project_name")),
-          shortId: S.String.pipe(T.Body("short_id")),
-          source: __S(997, __c31, 5),
-          stages: __S(998, __c31, 6),
-          url: S.String,
-          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
-          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
-        }),
-      ).annotate({ identifier: "ProjectsGetResponseLatestDeployment" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          canonicalDeployment: __S(1024, __c32, 0).pipe(T.Body("canonical_deployment")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentConfigs: __S(1075, __c33, 19).pipe(T.Body("deployment_configs")),
-          framework: S.String,
-          frameworkVersion: S.String.pipe(T.Body("framework_version")),
-          latestDeployment: __S(355, __c11, 3).pipe(T.Body("latest_deployment")),
-          name: S.String,
-          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
-          productionBranch: S.String.pipe(T.Body("production_branch")),
-          productionScriptName: S.String.pipe(T.Body("production_script_name")),
-          usesFunctions: S.Boolean.pipe(T.Body("uses_functions")),
-          buildConfig: S.optional(S.NullOr(__S(992, __c31, 0)).pipe(T.Body("build_config"))),
-          buildImageAutoUpgrade: S.optional(
-            S.NullOr(__S(1076, __c33, 20)).pipe(T.Body("build_image_auto_upgrade")),
-          ),
-          domains: S.optional(S.NullOr(__S(832, __c26, 0))),
-          source: S.optional(S.NullOr(__S(997, __c31, 5))),
-          subdomain: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetProjectResponse" });
   }
 }
 function __c12(j: number): any {
@@ -5718,41 +5659,6 @@ function __c17(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "value"],
-            ["type", "value"],
-          ],
-          { key: "type", values: ["plain_text", "secret_text"] },
-        ),
-      );
-    case 2:
-      return S.Record(S.String, __S(545, __c17, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          aliases: __S(832, __c26, 0),
-          buildConfig: __S(992, __c31, 0).pipe(T.Body("build_config")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentTrigger: __S(994, __c31, 2).pipe(T.Body("deployment_trigger")),
-          envVars: __S(546, __c17, 2).pipe(T.Body("env_vars")),
-          environment: S.String,
-          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
-          latestStage: __S(995, __c31, 3).pipe(T.Body("latest_stage")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          projectId: S.String.pipe(T.Body("project_id")),
-          projectName: S.String.pipe(T.Body("project_name")),
-          shortId: S.String.pipe(T.Body("short_id")),
-          source: __S(997, __c31, 5),
-          stages: __S(998, __c31, 6),
-          url: S.String,
-          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
-          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
-        }),
-      ).annotate({ identifier: "ProjectsListResultItemLatestDeployment" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5761,7 +5667,7 @@ function __c17(j: number): any {
           deploymentConfigs: __S(1075, __c33, 19).pipe(T.Body("deployment_configs")),
           framework: S.String,
           frameworkVersion: S.String.pipe(T.Body("framework_version")),
-          latestDeployment: __S(547, __c17, 3).pipe(T.Body("latest_deployment")),
+          latestDeployment: __S(1079, __c33, 23).pipe(T.Body("latest_deployment")),
           name: S.String,
           previewScriptName: S.String.pipe(T.Body("preview_script_name")),
           productionBranch: S.String.pipe(T.Body("production_branch")),
@@ -5769,19 +5675,19 @@ function __c17(j: number): any {
           usesFunctions: S.Boolean.pipe(T.Body("uses_functions")),
           buildConfig: S.optional(S.NullOr(__S(992, __c31, 0)).pipe(T.Body("build_config"))),
           buildImageAutoUpgrade: S.optional(
-            S.NullOr(__S(1076, __c33, 20)).pipe(T.Body("build_image_auto_upgrade")),
+            S.NullOr(__S(1080, __c33, 24)).pipe(T.Body("build_image_auto_upgrade")),
           ),
           domains: S.optional(S.NullOr(__S(832, __c26, 0))),
           source: S.optional(S.NullOr(__S(997, __c31, 5))),
           subdomain: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ProjectsListResultItem" });
-    case 5:
-      return S.Array(__S(548, __c17, 4));
-    case 6:
+    case 2:
+      return S.Array(__S(545, __c17, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(549, __c17, 5).pipe(T.EnvelopePayload()),
+          result: __S(546, __c17, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListProjectsResponse" });
@@ -5794,11 +5700,11 @@ function __c18(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           projectName: S.String.pipe(T.Label("project_name")),
-          buildConfig: S.optional(__S(1088, __c34, 0).pipe(T.Body("build_config"))),
-          deploymentConfigs: S.optional(__S(1092, __c34, 4).pipe(T.Body("deployment_configs"))),
+          buildConfig: S.optional(__S(1120, __c35, 0).pipe(T.Body("build_config"))),
+          deploymentConfigs: S.optional(__S(1124, __c35, 4).pipe(T.Body("deployment_configs"))),
           name: S.optional(S.String),
           productionBranch: S.optional(S.String.pipe(T.Body("production_branch"))),
-          source: S.optional(__S(1094, __c34, 6)),
+          source: S.optional(__S(1126, __c35, 6)),
         })
           .pipe(
             T.Http({
@@ -5809,65 +5715,6 @@ function __c18(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchProjectRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "value"],
-            ["type", "value"],
-          ],
-          { key: "type", values: ["plain_text", "secret_text"] },
-        ),
-      );
-    case 2:
-      return S.Record(S.String, __S(577, __c18, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          aliases: __S(832, __c26, 0),
-          buildConfig: __S(992, __c31, 0).pipe(T.Body("build_config")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentTrigger: __S(994, __c31, 2).pipe(T.Body("deployment_trigger")),
-          envVars: __S(578, __c18, 2).pipe(T.Body("env_vars")),
-          environment: S.String,
-          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
-          latestStage: __S(995, __c31, 3).pipe(T.Body("latest_stage")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          projectId: S.String.pipe(T.Body("project_id")),
-          projectName: S.String.pipe(T.Body("project_name")),
-          shortId: S.String.pipe(T.Body("short_id")),
-          source: __S(997, __c31, 5),
-          stages: __S(998, __c31, 6),
-          url: S.String,
-          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
-          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
-        }),
-      ).annotate({ identifier: "ProjectsEditResponseLatestDeployment" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          canonicalDeployment: __S(1024, __c32, 0).pipe(T.Body("canonical_deployment")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentConfigs: __S(1075, __c33, 19).pipe(T.Body("deployment_configs")),
-          framework: S.String,
-          frameworkVersion: S.String.pipe(T.Body("framework_version")),
-          latestDeployment: __S(579, __c18, 3).pipe(T.Body("latest_deployment")),
-          name: S.String,
-          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
-          productionBranch: S.String.pipe(T.Body("production_branch")),
-          productionScriptName: S.String.pipe(T.Body("production_script_name")),
-          usesFunctions: S.Boolean.pipe(T.Body("uses_functions")),
-          buildConfig: S.optional(S.NullOr(__S(992, __c31, 0)).pipe(T.Body("build_config"))),
-          buildImageAutoUpgrade: S.optional(
-            S.NullOr(__S(1076, __c33, 20)).pipe(T.Body("build_image_auto_upgrade")),
-          ),
-          domains: S.optional(S.NullOr(__S(832, __c26, 0))),
-          source: S.optional(S.NullOr(__S(997, __c31, 5))),
-          subdomain: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchProjectResponse" });
   }
 }
 function __c19(j: number): any {
@@ -6053,72 +5900,13 @@ function __c29(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
           productionBranch: S.String.pipe(T.Body("production_branch")),
-          buildConfig: S.optional(__S(1088, __c34, 0).pipe(T.Body("build_config"))),
-          deploymentConfigs: S.optional(__S(1092, __c34, 4).pipe(T.Body("deployment_configs"))),
-          source: S.optional(__S(1094, __c34, 6)),
+          buildConfig: S.optional(__S(1120, __c35, 0).pipe(T.Body("build_config"))),
+          deploymentConfigs: S.optional(__S(1124, __c35, 4).pipe(T.Body("deployment_configs"))),
+          source: S.optional(__S(1126, __c35, 6)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/pages/projects", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateProjectRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "value"],
-            ["type", "value"],
-          ],
-          { key: "type", values: ["plain_text", "secret_text"] },
-        ),
-      );
-    case 2:
-      return S.Record(S.String, __S(929, __c29, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          aliases: __S(832, __c26, 0),
-          buildConfig: __S(992, __c31, 0).pipe(T.Body("build_config")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentTrigger: __S(994, __c31, 2).pipe(T.Body("deployment_trigger")),
-          envVars: __S(930, __c29, 2).pipe(T.Body("env_vars")),
-          environment: S.String,
-          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
-          latestStage: __S(995, __c31, 3).pipe(T.Body("latest_stage")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          projectId: S.String.pipe(T.Body("project_id")),
-          projectName: S.String.pipe(T.Body("project_name")),
-          shortId: S.String.pipe(T.Body("short_id")),
-          source: __S(997, __c31, 5),
-          stages: __S(998, __c31, 6),
-          url: S.String,
-          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
-          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
-        }),
-      ).annotate({ identifier: "ProjectsCreateResponseLatestDeployment" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          canonicalDeployment: __S(1024, __c32, 0).pipe(T.Body("canonical_deployment")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentConfigs: __S(1075, __c33, 19).pipe(T.Body("deployment_configs")),
-          framework: S.String,
-          frameworkVersion: S.String.pipe(T.Body("framework_version")),
-          latestDeployment: __S(931, __c29, 3).pipe(T.Body("latest_deployment")),
-          name: S.String,
-          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
-          productionBranch: S.String.pipe(T.Body("production_branch")),
-          productionScriptName: S.String.pipe(T.Body("production_script_name")),
-          usesFunctions: S.Boolean.pipe(T.Body("uses_functions")),
-          buildConfig: S.optional(S.NullOr(__S(992, __c31, 0)).pipe(T.Body("build_config"))),
-          buildImageAutoUpgrade: S.optional(
-            S.NullOr(__S(1076, __c33, 20)).pipe(T.Body("build_image_auto_upgrade")),
-          ),
-          domains: S.optional(S.NullOr(__S(832, __c26, 0))),
-          source: S.optional(S.NullOr(__S(997, __c31, 5))),
-          subdomain: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
 function __c30(j: number): any {
@@ -6366,6 +6154,40 @@ function __c33(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "ProjectsCreateResponseLatestDeploymentEnvVarsValuePlainText" });
+    case 21:
+      return S.Union([__S(1076, __c33, 20), __S(1076, __c33, 20)]);
+    case 22:
+      return S.Record(S.String, __S(1077, __c33, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          aliases: __S(832, __c26, 0),
+          buildConfig: __S(992, __c31, 0).pipe(T.Body("build_config")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          deploymentTrigger: __S(994, __c31, 2).pipe(T.Body("deployment_trigger")),
+          envVars: __S(1078, __c33, 22).pipe(T.Body("env_vars")),
+          environment: S.String,
+          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
+          latestStage: __S(995, __c31, 3).pipe(T.Body("latest_stage")),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          projectId: S.String.pipe(T.Body("project_id")),
+          projectName: S.String.pipe(T.Body("project_name")),
+          shortId: S.String.pipe(T.Body("short_id")),
+          source: __S(997, __c31, 5),
+          stages: __S(998, __c31, 6),
+          url: S.String,
+          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
+          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
+        }),
+      ).annotate({ identifier: "ProjectsCreateResponseLatestDeployment" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
           fromVersion: S.Number.pipe(T.Body("from_version")),
           toVersion: S.Number.pipe(T.Body("to_version")),
         }),
@@ -6373,6 +6195,34 @@ function __c33(j: number): any {
   }
 }
 function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          canonicalDeployment: __S(1024, __c32, 0).pipe(T.Body("canonical_deployment")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          deploymentConfigs: __S(1075, __c33, 19).pipe(T.Body("deployment_configs")),
+          framework: S.String,
+          frameworkVersion: S.String.pipe(T.Body("framework_version")),
+          latestDeployment: __S(1079, __c33, 23).pipe(T.Body("latest_deployment")),
+          name: S.String,
+          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
+          productionBranch: S.String.pipe(T.Body("production_branch")),
+          productionScriptName: S.String.pipe(T.Body("production_script_name")),
+          usesFunctions: S.Boolean.pipe(T.Body("uses_functions")),
+          buildConfig: S.optional(S.NullOr(__S(992, __c31, 0)).pipe(T.Body("build_config"))),
+          buildImageAutoUpgrade: S.optional(
+            S.NullOr(__S(1080, __c33, 24)).pipe(T.Body("build_image_auto_upgrade")),
+          ),
+          domains: S.optional(S.NullOr(__S(832, __c26, 0))),
+          source: S.optional(S.NullOr(__S(997, __c31, 5))),
+          subdomain: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateProjectResponse" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6394,7 +6244,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ProjectsCreateRequestDeploymentConfigsPreviewServicesValue" });
     case 2:
-      return S.Record(S.String, __S(1089, __c34, 1));
+      return S.Record(S.String, __S(1121, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6422,7 +6272,7 @@ function __c34(j: number): any {
           placement: S.optional(__S(1067, __c33, 11)),
           queueProducers: S.optional(__S(1069, __c33, 13).pipe(T.Body("queue_producers"))),
           r2Buckets: S.optional(__S(960, __c30, 0).pipe(T.Body("r2_buckets"))),
-          services: S.optional(__S(1090, __c34, 2)),
+          services: S.optional(__S(1122, __c35, 2)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
           vectorizeBindings: S.optional(__S(1071, __c33, 15).pipe(T.Body("vectorize_bindings"))),
           wranglerConfigHash: S.optional(S.String.pipe(T.Body("wrangler_config_hash"))),
@@ -6431,8 +6281,8 @@ function __c34(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          preview: S.optional(__S(1091, __c34, 3)),
-          production: S.optional(__S(1091, __c34, 3)),
+          preview: S.optional(__S(1123, __c35, 3)),
+          production: S.optional(__S(1123, __c35, 3)),
         }),
       ).annotate({ identifier: "ProjectsCreateRequestDeploymentConfigs" });
     case 5:
@@ -6462,7 +6312,7 @@ function __c34(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          config: __S(1093, __c34, 5),
+          config: __S(1125, __c35, 5),
           type: S.String,
         }),
       ).annotate({ identifier: "ProjectsCreateRequestSource" });

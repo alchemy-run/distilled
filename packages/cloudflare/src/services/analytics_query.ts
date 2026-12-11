@@ -248,7 +248,7 @@ export const dataSecurityContentFindingsTopN: API.OperationMethod<
   DataSecurityContentFindingsTopNError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c0, 4) as any as S.Schema<DataSecurityContentFindingsTopNRequest>,
+  input: __S(0, __c0, 0) as any as S.Schema<DataSecurityContentFindingsTopNRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<DataSecurityContentFindingsTopNResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -266,7 +266,7 @@ export const dataSecurityFindingsSummary: API.OperationMethod<
   DataSecurityFindingsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c3, 4) as any as S.Schema<DataSecurityFindingsSummaryRequest>,
+  input: __S(24, __c3, 0) as any as S.Schema<DataSecurityFindingsSummaryRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<DataSecurityFindingsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -284,8 +284,8 @@ export const dataSecurityFindingsTimeseries: API.OperationMethod<
   DataSecurityFindingsTimeseriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c5, 4) as any as S.Schema<DataSecurityFindingsTimeseriesRequest>,
-  output: __S(45, __c5, 5) as any as S.Schema<DataSecurityFindingsTimeseriesResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DataSecurityFindingsTimeseriesRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<DataSecurityFindingsTimeseriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -302,7 +302,7 @@ export const summary: API.OperationMethod<
   SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c6, 4) as any as S.Schema<SummaryRequest>,
+  input: __S(48, __c6, 0) as any as S.Schema<SummaryRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -320,8 +320,8 @@ export const timeseries: API.OperationMethod<
   TimeseriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c8, 4) as any as S.Schema<TimeseriesRequest>,
-  output: __S(69, __c8, 5) as any as S.Schema<TimeseriesResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<TimeseriesRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<TimeseriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -334,7 +334,7 @@ export type TopNError = CloudflareOpError;
 /** Returns the top N results for a dataset by a specified stat. Includes an array of result rows, each containing the requested stats and group-by dimensions. */
 export const topN: API.OperationMethod<TopNRequest, TopNResponse, TopNError, CloudflareOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(76, __c9, 4) as any as S.Schema<TopNRequest>,
+    input: __S(72, __c9, 0) as any as S.Schema<TopNRequest>,
     output: __S(16, __c2, 0) as any as S.Schema<TopNResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
@@ -348,24 +348,10 @@ export const topN: API.OperationMethod<TopNRequest, TopNResponse, TopNError, Clo
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Array(__S(0, __c0, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          op: S.String,
-          values: __S(1, __c0, 1),
-        }),
-      ).annotate({ identifier: "DataSecurityContentFindingsTopNRequestFiltersItem" });
-    case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          filters: __S(3, __c0, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
           n: S.Number,
           to: S.String,
@@ -382,15 +368,29 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Union([S.String, S.Number, S.Boolean]);
     case 1:
       return S.Array(__S(8, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          op: S.String,
+          values: __S(9, __c1, 1),
+        }),
+      ).annotate({ identifier: "DataSecurityContentFindingsTopNRequestFiltersItem" });
+    case 3:
+      return S.Array(__S(10, __c1, 2));
+    case 4:
+      return S.Record(S.String, S.Unknown);
+    case 5:
+      return S.Array(__S(12, __c1, 4));
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(9, __c1, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => __S(13, __c1, 5).pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "DataSecurityContentFindingsTopNResponse",
       });
   }
@@ -398,24 +398,10 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Array(__S(24, __c3, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          op: S.String,
-          values: __S(25, __c3, 1),
-        }),
-      ).annotate({ identifier: "DataSecurityFindingsSummaryRequestFiltersItem" });
-    case 3:
-      return S.Array(__S(26, __c3, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          filters: __S(27, __c3, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
           to: S.String,
         }).pipe(
@@ -433,8 +419,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currentTotal: __S(9, __c1, 1),
-          previousTotal: __S(9, __c1, 1),
+          currentTotal: __S(13, __c1, 5),
+          previousTotal: __S(13, __c1, 5),
         }),
       ).annotate({ identifier: "DataSecurityFindingsSummaryResponse" });
   }
@@ -442,24 +428,10 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Array(__S(40, __c5, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          op: S.String,
-          values: __S(41, __c5, 1),
-        }),
-      ).annotate({ identifier: "DataSecurityFindingsTimeseriesRequestFiltersItem" });
-    case 3:
-      return S.Array(__S(42, __c5, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          filters: __S(43, __c5, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
           to: S.String,
         }).pipe(
@@ -470,10 +442,10 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DataSecurityFindingsTimeseriesRequest" });
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          slots: __S(9, __c1, 1),
+          slots: __S(13, __c1, 5),
           resolution: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DataSecurityFindingsTimeseriesResponse" });
@@ -482,25 +454,11 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Array(__S(48, __c6, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          op: S.String,
-          values: __S(49, __c6, 1),
-        }),
-      ).annotate({ identifier: "SummaryRequestFiltersItem" });
-    case 3:
-      return S.Array(__S(50, __c6, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dataset: S.String.pipe(T.Label()),
-          filters: __S(51, __c6, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
           groupBy: __S(56, __c7, 0),
           stats: __S(56, __c7, 0),
@@ -524,25 +482,11 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Array(__S(64, __c8, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          op: S.String,
-          values: __S(65, __c8, 1),
-        }),
-      ).annotate({ identifier: "TimeseriesRequestFiltersItem" });
-    case 3:
-      return S.Array(__S(66, __c8, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dataset: S.String.pipe(T.Label()),
-          filters: __S(67, __c8, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
           groupBy: __S(56, __c7, 0),
           resolution: S.String,
@@ -556,11 +500,11 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "TimeseriesRequest" });
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           resolution: S.String,
-          slots: __S(9, __c1, 1),
+          slots: __S(13, __c1, 5),
         }),
       ).annotate({ identifier: "TimeseriesResponse" });
   }
@@ -568,25 +512,11 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
-    case 1:
-      return S.Array(__S(72, __c9, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          op: S.String,
-          values: __S(73, __c9, 1),
-        }),
-      ).annotate({ identifier: "TopNRequestFiltersItem" });
-    case 3:
-      return S.Array(__S(74, __c9, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dataset: S.String.pipe(T.Label()),
-          filters: __S(75, __c9, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
           groupBy: __S(56, __c7, 0),
           n: S.Number,
