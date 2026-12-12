@@ -1,0 +1,15 @@
+{
+  "description": "Mark credential-bearing ingest key URLs sensitive on both create and list responses so they decode as Redacted<string> (or null when unavailable).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.ingest_keys#CreateIngestKeyResponse/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.ingest_keys#ListIngestKeysResponseObjectsItem/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

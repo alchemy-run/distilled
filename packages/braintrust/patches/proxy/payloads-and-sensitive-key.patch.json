@@ -1,0 +1,150 @@
+{
+  "description": "Add open httpPayload request bodies to AI Proxy endpoints omitted by upstream OpenAPI, restore greedy path label on ProxyPath, and mark temporary proxy credential key sensitive. Expose the x-bt-endpoint-name routing header on model calls, as used by the official braintrustdata/braintrust-proxy source (ENDPOINT_NAME_HEADER), so callers can pin a test-owned Azure endpoint without forwarding endpoint_name into the upstream JSON body.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.proxy#ProxycredentialsResponse/members/key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.proxy#ProxyAutoRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#httpPayload": {},
+              "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
+            }
+          },
+          "endpoint_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "x-bt-endpoint-name",
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/dev.braintrust.proxy#Proxyauto/input/target",
+      "value": "dev.braintrust.proxy#ProxyAutoRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.proxy#ProxyChatCompletionsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#httpPayload": {},
+              "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
+            }
+          },
+          "endpoint_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "x-bt-endpoint-name",
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/dev.braintrust.proxy#ProxychatCompletions/input/target",
+      "value": "dev.braintrust.proxy#ProxyChatCompletionsRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.proxy#ProxyCompletionsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#httpPayload": {},
+              "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
+            }
+          },
+          "endpoint_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "x-bt-endpoint-name",
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/dev.braintrust.proxy#Proxycompletions/input/target",
+      "value": "dev.braintrust.proxy#ProxyCompletionsRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.proxy#ProxyEmbeddingsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#httpPayload": {},
+              "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
+            }
+          },
+          "endpoint_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "x-bt-endpoint-name",
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/dev.braintrust.proxy#Proxyembeddings/input/target",
+      "value": "dev.braintrust.proxy#ProxyEmbeddingsRequest"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/dev.braintrust.proxy#ProxyPath/traits/smithy.api#http/uri",
+      "value": "/v1/proxy/{path_+}"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.proxy#ProxyPathRequest/members/body",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
+        }
+      }
+    }
+  ]
+}
