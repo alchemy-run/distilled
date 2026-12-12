@@ -26,14 +26,24 @@ const normalizeBaseUrl = (raw: string): Effect.Effect<string, ConfigError> => {
   const trimmed = raw.trim().replace(/\/+$/, "");
   try {
     const parsed = new URL(trimmed);
-    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    const local = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
+    if (
+      parsed.username ||
+      parsed.password ||
+      parsed.search ||
+      parsed.hash ||
+      (parsed.protocol !== "https:" && !(local && parsed.protocol === "http:"))
+    ) {
       return Effect.fail(
-        new ConfigError({ message: `BRAINTRUST_API_URL must use http(s): ${raw}` }),
+        new ConfigError({
+          message:
+            "Use an HTTPS Braintrust base URL without credentials, query or fragment (HTTP allowed on loopback).",
+        }),
       );
     }
     return Effect.succeed(trimmed);
   } catch {
-    return Effect.fail(new ConfigError({ message: `Invalid BRAINTRUST_API_URL: ${raw}` }));
+    return Effect.fail(new ConfigError({ message: "Invalid BRAINTRUST_API_URL" }));
   }
 };
 
@@ -42,24 +52,23 @@ export class Credentials
     "BraintrustCredentials",
   ) {}
 
-/** Layer from a redacted API key + optional base URL. */
-export const fromApiKey = (config: {
+/** Validate credentials supplied by an external profile or runtime host. */
+export const validateCredentials = Effect.fn("Braintrust.validateCredentials")(function* (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.gen(function* () {
-      if (Redacted.value(config.apiKey).trim().length === 0) {
-        return yield* new ConfigError({ message: "Braintrust API key must not be empty" });
-      }
-      const apiBaseUrl = yield* normalizeBaseUrl(config.apiBaseUrl ?? DEFAULT_API_BASE_URL);
-      return Effect.succeed({
-        apiKey: config.apiKey,
-        apiBaseUrl,
-      });
-    }),
-  );
+}) {
+  if (!Redacted.value(config.apiKey).trim()) {
+    return yield* new ConfigError({ message: "Braintrust API key must not be empty" });
+  }
+  const apiBaseUrl = yield* normalizeBaseUrl(config.apiBaseUrl ?? DEFAULT_API_BASE_URL);
+  return { apiKey: config.apiKey, apiBaseUrl };
+});
+
+/** Layer from a redacted API key and optional base URL. */
+export const fromApiKey = (
+  config: Parameters<typeof validateCredentials>[0],
+): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(Credentials, validateCredentials(config).pipe(Effect.map(Effect.succeed)));
 
 /**
  * Reads `BRAINTRUST_API_KEY` (required) and `BRAINTRUST_API_URL` /

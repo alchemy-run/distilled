@@ -38,7 +38,11 @@ export class PaymentRequired
     /*@__PURE__*/ Schema.TaggedError<PaymentRequired>()("PaymentRequired", {
       message: Schema.String,
     }),
-    [{ status: 402 }],
+    [
+      { status: 402 },
+      { status: 403, message: { includes: "subroute=billing" } },
+      { status: 403, message: { includes: "not available on your current plan" } },
+    ],
   ) {}
 
 /**
@@ -68,15 +72,34 @@ export class AIProviderNotConfigured
     [{ status: 404, message: { includes: "No provider found for" } }],
   ) {}
 
-/**
- * HTTP 403 with `"does not exist"` -- Braintrust returns 403 `ForbiddenError`
- * with `"Missing read access to <type> id <id>, or the <type> does not exist"`
- * for deleted or nonexistent resources to prevent object enumeration.
- */
-export class ResourceNotFound
-  extends /*@__PURE__*/ Schema.TaggedError<ResourceNotFound>()("ResourceNotFound", {
-    message: Schema.String,
-  }).pipe(Category.withNotFoundError) {}
+/** A deleted object and revoked read access have the same response. Never infer absence. */
+export class ResourceInaccessible
+  extends /*@__PURE__*/ applyErrorMatchers(
+    /*@__PURE__*/ Schema.TaggedError<ResourceInaccessible>()("ResourceInaccessible", {
+      message: Schema.String,
+    }).pipe(Category.withAuthError),
+    [{ status: 403, message: { matches: "^Missing .+ access to .+, or .+ does not exist" } }],
+  ) {}
+
+/** Minting a token requires an owner service token or a UI session. */
+export class ServiceTokenRequiresServiceToken
+  extends /*@__PURE__*/ applyErrorMatchers(
+    /*@__PURE__*/ Schema.TaggedError<ServiceTokenRequiresServiceToken>()(
+      "ServiceTokenRequiresServiceToken",
+      {
+        message: Schema.String,
+      },
+    ).pipe(Category.withAuthError),
+    [
+      {
+        status: 403,
+        message: {
+          includes:
+            "Cannot create a service token. Use the Braintrust UI or a service token instead.",
+        },
+      },
+    ],
+  ) {}
 
 /** Unknown Braintrust error -- returned when nothing else matches the failure. */
 export class UnknownBraintrustError
@@ -101,6 +124,7 @@ export const BraintrustServiceErrors = [
   PaymentRequired,
   DataPlaneRedirectError,
   AIProviderNotConfigured,
-  ResourceNotFound,
+  ResourceInaccessible,
+  ServiceTokenRequiresServiceToken,
 ] as const;
 export type BraintrustServiceError = InstanceType<(typeof BraintrustServiceErrors)[number]>;

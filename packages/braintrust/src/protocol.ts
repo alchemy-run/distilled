@@ -13,8 +13,6 @@ import { Credentials } from "./credentials.ts";
 import {
   BraintrustParseError,
   DataPlaneRedirectError,
-  PaymentRequired,
-  ResourceNotFound,
   UnknownBraintrustError,
   type BraintrustServiceError,
 } from "./errors.ts";
@@ -45,8 +43,8 @@ export const BraintrustProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  classifyError: ({ status, body, message: fallback }) => {
-    const message = extractMessage(body, fallback);
+  errorEnvelope: (body) => ({ message: extractMessage(body, "") || undefined }),
+  classifyError: ({ status, body, message }) => {
     const record = body && typeof body === "object" ? (body as Record<string, unknown>) : undefined;
 
     if (status === 421) {
@@ -55,22 +53,6 @@ export const BraintrustProtocol = /*@__PURE__*/ restProtocol({
         redirectUrl: typeof record?.RedirectUrl === "string" ? record.RedirectUrl : undefined,
         orgName: typeof record?.OrgName === "string" ? record.OrgName : undefined,
       });
-    }
-
-    if (
-      status === 402 ||
-      (status === 403 &&
-        (message.includes("subroute=billing") ||
-          message.includes("not available on your current plan")))
-    ) {
-      return new PaymentRequired({ message });
-    }
-
-    if (
-      (status === 400 || status === 403 || status === 404) &&
-      message.includes("does not exist")
-    ) {
-      return new ResourceNotFound({ message });
     }
 
     return undefined;
