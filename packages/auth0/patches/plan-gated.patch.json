@@ -1,0 +1,445 @@
+{
+  "description": "Plan-gated W5a resources. Observed live on the test tenant (trial), 2026-12-11: POST /network-acls answers 403 insufficient_scope 'Please upgrade your subscription to enable Tenant ACL Management.' (NetworkAclNotEntitled); a missing network ACL answers 404 'NetworkACL with this ID was not found' (catalog probe). GET/PATCH /self-service-profiles/{id} and GET .../custom-text/{language}/{page} for a deleted profile answer 404 'Profile with ID: <id> not found' / 'Profile with id <id> not found' (no errorCode); DELETE answers 204, so it gets no tag. A missing token exchange profile answers 404 'Token exchange profile not found.'. PATCH /prompts/{prompt}/screen/{screen}/rendering on a tenant without a custom domain answers 403 operation_not_supported 'This feature requires at least one custom domain to be configured for the tenant.' (CustomDomainRequired). On a connection without SCIM configuration, GET/PATCH /connections/{id}/scim-configuration, GET/POST .../tokens and GET .../default-mapping answer 404 'Not Found' (no errorCode); DELETE .../tokens/{tokenId} of a deleted token answers the same; DELETE .../scim-configuration answers 204. On a deleted connection every SCIM operation answers 404 inexistent_connection (ConnectionNotFound, from not-found.patch.json).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#NetworkAclNotEntitled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The tenant's plan does not include Tenant ACL Management: 403 `insufficient_scope` \"Please upgrade your subscription to enable Tenant ACL Management.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "includes": "Tenant ACL Management"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostNetworkAcls/errors/-",
+      "value": {
+        "target": "com.auth0.api#NetworkAclNotEntitled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutNetworkAclsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#NetworkAclNotEntitled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchNetworkAclsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#NetworkAclNotEntitled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#NetworkAclNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The network ACL does not exist: 404 \"NetworkACL with this ID was not found\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "NetworkACL with this ID was not found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetNetworkAclsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#NetworkAclNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutNetworkAclsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#NetworkAclNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchNetworkAclsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#NetworkAclNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteNetworkAclsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#NetworkAclNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#SelfServiceProfileNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The self-service profile does not exist: 404 with no `errorCode`, \"Profile with ID: <id> not found\" (PATCH says \"Profile with id <id> not found\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "matches": "^Profile with (ID|id):? \\S+ not found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSelfServiceProfilesById/errors/-",
+      "value": {
+        "target": "com.auth0.api#SelfServiceProfileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchSelfServiceProfilesById/errors/-",
+      "value": {
+        "target": "com.auth0.api#SelfServiceProfileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSelfServiceProfileCustomText/errors/-",
+      "value": {
+        "target": "com.auth0.api#SelfServiceProfileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutSelfServiceProfileCustomText/errors/-",
+      "value": {
+        "target": "com.auth0.api#SelfServiceProfileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#TokenExchangeProfileNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The token exchange profile does not exist: 404 \"Token exchange profile not found.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "Token exchange profile not found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetTokenExchangeProfilesById/errors/-",
+      "value": {
+        "target": "com.auth0.api#TokenExchangeProfileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchTokenExchangeProfilesById/errors/-",
+      "value": {
+        "target": "com.auth0.api#TokenExchangeProfileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#CustomDomainRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The feature needs a custom domain on the tenant: 403 `operation_not_supported` \"This feature requires at least one custom domain to be configured for the tenant.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/errorCode": "operation_not_supported"
+              },
+              "message": {
+                "includes": "custom domain"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchRendering/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ScimConfigurationNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The connection has no SCIM configuration: 404 with no `errorCode`, message \"Not Found\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "Not Found"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetScimConfiguration/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimConfigurationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchScimConfiguration/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimConfigurationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetScimTokens/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimConfigurationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostScimToken/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimConfigurationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDefaultMapping/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimConfigurationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ScimTokenNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The SCIM token (or the connection's SCIM configuration) does not exist: 404 with no `errorCode`, message \"Not Found\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "Not Found"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteTokensByTokenId/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimTokenNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetScimConfiguration/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostScimConfiguration/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchScimConfiguration/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteScimConfiguration/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetScimTokens/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostScimToken/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteTokensByTokenId/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ScimNotSupported",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The connection's strategy has no inbound SCIM (a database or social connection): 404 \"This connection type does not support SCIM. \u2026\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "does not support SCIM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetScimConfiguration/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostScimConfiguration/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetScimTokens/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostScimToken/errors/-",
+      "value": {
+        "target": "com.auth0.api#ScimNotSupported"
+      }
+    }
+  ]
+}

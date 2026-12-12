@@ -46,6 +46,21 @@ export class Auth0ParseError
   }).pipe(Category.withParseError) {}
 
 /**
+ * The OAuth client-credentials exchange the credentials make failed: the
+ * tenant's `/oauth/token` endpoint could not be reached, refused the client
+ * (wrong id or secret, or the application is not authorized for the
+ * Management API), answered with something that is not a token, or did not
+ * answer in time. `status` is the token endpoint's HTTP status, when it
+ * answered. It is a failure of a request at run time, so it is not a
+ * `ConfigError`.
+ */
+export class TokenRequestFailed
+  extends /*@__PURE__*/ Schema.TaggedError<TokenRequestFailed>()("TokenRequestFailed", {
+    message: Schema.String,
+    status: /*@__PURE__*/ Schema.optional(Schema.Number),
+  }).pipe(Category.withAuthError) {}
+
+/**
  * The errors declared on the Auth0 service: any operation can return them, and
  * every generated operation lists them as its `serviceErrors`. Today that is
  * each of core's status classes (401, 403, 404, 429, the 5xx ...).
