@@ -110,6 +110,22 @@ export interface CancelJobRequest {
   /** Robots job ID returned by job creation or listing (rjob_...). */
   JOB_ID: string;
 }
+/** Workflow type that created this job. */
+export type JobSummaryWorkflow =
+  | "analyze-structure"
+  | "summarize"
+  | "generate-contextual-text"
+  | "moderate"
+  | "generate-chapters"
+  | "find-scenes"
+  | "edit-captions"
+  | "translate-captions"
+  | "translate-audio"
+  | "ask-questions"
+  | "find-key-moments"
+  | "generate-engagement-insights"
+  | "generate-premium-captions"
+  | "find-best-thumbnails";
 /** Current job status. */
 export type JobStatus = "pending" | "processing" | "completed" | "errored" | "cancelled";
 export interface JobSummaryLinksSelf {
@@ -123,7 +139,8 @@ export interface JobSummaryLinks {
 export interface JobSummary {
   /** Unique job identifier. */
   id: string;
-  workflow: unknown;
+  /** Workflow type that created this job. */
+  workflow: JobSummaryWorkflow;
   status: JobStatus;
   /** Unix timestamp (seconds) when the job was created. */
   created_at: number;
@@ -864,12 +881,171 @@ export type DirectiveBinding =
   | GeneratePremiumCaptionsDirectiveBinding
   | FindBestThumbnailsDirectiveBinding;
 export type DirectiveBindings = Array<DirectiveBinding>;
+export type DirectiveNumberPredicateValueCase1List = Array<number>;
+/** Finite nonnegative number, or a list of them for in and not_in. Values are compared without rounding or unit conversion. */
+export type DirectiveNumberPredicateValue = number | DirectiveNumberPredicateValueCase1List;
+/** Compares a numeric asset field. Unsupported field and operator combinations are rejected with 422. */
+export interface DirectiveNumberPredicate {
+  /** Numeric asset field: duration (seconds, including fractional seconds) or max_stored_frame_rate (frames per second). */
+  field: string;
+  /** One of equals, not_equals, greater_than, greater_than_or_equal, less_than, less_than_or_equal, in, not_in. in and not_in take a list of 1-50 values; every other operator takes a single value. Missing or inapplicable asset fields, including unknown frame rate, fail every comparison, including not_equals and not_in. */
+  operator: string;
+  /** Finite nonnegative number, or a list of them for in and not_in. Values are compared without rounding or unit conversion. */
+  value: DirectiveNumberPredicateValue;
+}
+export type DirectiveStringPredicateValueCase1List = Array<string>;
+/** String, or a list of them for in and not_in. Text fields compare literal, case-sensitive strings of 1-1024 characters with whitespace preserved and no Unicode normalization. ingest_type takes on_demand_url, on_demand_direct_upload, on_demand_clip. resolution_tier takes 720p, 1080p, 1440p, 2160p, audio-only. aspect_ratio takes a positive integer width:height, each component at most 4294967295, normalized by greatest common divisor (32:18 becomes 16:9). */
+export type DirectiveStringPredicateValue = string | DirectiveStringPredicateValueCase1List;
+/** Compares a text, ingest type, resolution tier or aspect ratio asset field. Unsupported field and operator combinations are rejected with 422. */
+export interface DirectiveStringPredicate {
+  /** Text asset field: meta.title, meta.creator_id, meta.external_id, passthrough, ingest_type, resolution_tier or aspect_ratio. */
+  field: string;
+  /** One of equals, not_equals, contains, in, not_in. contains applies to the text fields only. in and not_in take a list of 1-50 values; every other operator takes a single value. Missing or inapplicable asset fields, including unknown frame rate, fail every comparison, including not_equals and not_in. */
+  operator: string;
+  /** String, or a list of them for in and not_in. Text fields compare literal, case-sensitive strings of 1-1024 characters with whitespace preserved and no Unicode normalization. ingest_type takes on_demand_url, on_demand_direct_upload, on_demand_clip. resolution_tier takes 720p, 1080p, 1440p, 2160p, audio-only. aspect_ratio takes a positive integer width:height, each component at most 4294967295, normalized by greatest common divisor (32:18 becomes 16:9). */
+  value: DirectiveStringPredicateValue;
+}
+/** Matches when every child condition matches. */
+export type DirectiveConditionAndAndList = Array<DirectiveCondition>;
+export interface DirectiveConditionAnd {
+  /** Matches when every child condition matches. */
+  and: DirectiveConditionAndAndList;
+}
+/** Matches when at least one child condition matches. */
+export type DirectiveConditionOrOrList = Array<DirectiveCondition>;
+export interface DirectiveConditionOr {
+  /** Matches when at least one child condition matches. */
+  or: DirectiveConditionOrOrList;
+}
+/** One predicate {field, operator, value}, an AND group {and: [...]}, or an OR group {or: [...]}. AND requires every child to match; OR requires at least one. Groups may nest up to three logical levels and contain at most 25 predicates across the complete expression. */
+export type DirectiveCondition =
+  | DirectiveNumberPredicate
+  | DirectiveStringPredicate
+  | DirectiveConditionAnd
+  | DirectiveConditionOr;
+/** Optional automation settings for a v1 Directive. Omitted settings default to enabled=false and conditions=null. Null conditions select all eligible new assets when automation is enabled. */
+export interface DirectiveAutomationCreate {
+  /** Whether automation is enabled for this Directive. */
+  enabled?: boolean | undefined;
+  conditions?: DirectiveCondition | null | undefined;
+}
 export interface CreateDirectiveRequest {
   /** Human-readable directive name. */
   name: string;
   subject: DirectiveSubject;
   resources?: unknown | undefined;
   bindings: DirectiveBindings;
+  automation?: DirectiveAutomationCreate | undefined;
+}
+/** A caption or audio track on the asset. */
+export type DirectiveTrackResourceType = "video.asset.track";
+/** Match subtitle text tracks or audio tracks. Other text track types are not eligible. */
+export type DirectiveTrackResourceKind = "subtitles" | "audio";
+export type DirectiveSourceExternalVia = "external";
+/** Wait for an externally produced resource to become ready. */
+export interface DirectiveSourceExternal {
+  via: DirectiveSourceExternalVia;
+}
+export type DirectiveSourceRequiredVia = "required";
+/** Require the resource to be ready when the run starts. */
+export interface DirectiveSourceRequired {
+  via: DirectiveSourceRequiredVia;
+}
+export type DirectiveSourceWorkflowVia = "workflow";
+/** Wait for the declared producer binding and its resource. */
+export interface DirectiveSourceWorkflow {
+  via: DirectiveSourceWorkflowVia;
+  /** The reference_id of the workflow binding in this directive that produces the resource. */
+  binding: string;
+}
+export type DirectiveSourceGenerateSubtitlesVia = "mux_api";
+export type DirectiveSourceGenerateSubtitlesAction = "generate_subtitles";
+/** Parameters for the generate_subtitles engine action. */
+export interface DirectiveSourceGenerateSubtitlesParameters {
+  /** BCP 47 language code for the generated subtitles (e.g. "en"). Defaults to "auto", which detects the language from the audio. */
+  language_code?: string | undefined;
+  /** BCP 47 language code of the audio track to transcribe. When omitted, the first audio track on the asset is used. */
+  source_audio_language_code?: string | undefined;
+}
+/** Generate subtitles from the asset audio. */
+export interface DirectiveSourceGenerateSubtitles {
+  via: DirectiveSourceGenerateSubtitlesVia;
+  action: DirectiveSourceGenerateSubtitlesAction;
+  parameters?: DirectiveSourceGenerateSubtitlesParameters | undefined;
+}
+export type DirectiveSourceCreateTrackVia = "mux_api";
+export type DirectiveSourceCreateTrackAction = "create_track";
+/** The kind of track to create. "text" tracks are ingested as subtitles. */
+export type DirectiveSourceCreateTrackParametersType = "text" | "audio";
+/** Parameters for the create_track engine action. */
+export interface DirectiveSourceCreateTrackParameters {
+  /** Publicly reachable URL of the track file to ingest. */
+  url: string;
+  /** BCP 47 language code of the track (e.g. "en"). */
+  language_code: string;
+  /** The kind of track to create. "text" tracks are ingested as subtitles. */
+  type: DirectiveSourceCreateTrackParametersType;
+}
+/** Ingest a text subtitle track or audio track from a URL. */
+export interface DirectiveSourceCreateTrack {
+  via: DirectiveSourceCreateTrackVia;
+  action: DirectiveSourceCreateTrackAction;
+  parameters: DirectiveSourceCreateTrackParameters;
+}
+export type DirectiveSourceGenerateShotsVia = "mux_api";
+export type DirectiveSourceGenerateShotsAction = "generate_shots";
+/** How shot images are derived. Defaults to "create_storyboards". */
+export type DirectiveSourceGenerateShotsParametersImageSource =
+  | "create_storyboards"
+  | "use_shot_midpoint";
+/** Parameters for the generate_shots engine action. */
+export interface DirectiveSourceGenerateShotsParameters {
+  /** How shot images are derived. Defaults to "create_storyboards". */
+  image_source?: DirectiveSourceGenerateShotsParametersImageSource | undefined;
+}
+/** Generate the asset shot-detection output. */
+export interface DirectiveSourceGenerateShots {
+  via: DirectiveSourceGenerateShotsVia;
+  action: DirectiveSourceGenerateShotsAction;
+  parameters?: DirectiveSourceGenerateShotsParameters | undefined;
+}
+export type DirectiveSourceMuxApi =
+  | DirectiveSourceGenerateSubtitles
+  | DirectiveSourceCreateTrack
+  | DirectiveSourceGenerateShots;
+/** How the resource is materialized. Defaults to an external source. */
+export type DirectiveSource =
+  | DirectiveSourceExternal
+  | DirectiveSourceRequired
+  | DirectiveSourceWorkflow
+  | DirectiveSourceMuxApi;
+export interface DirectiveTrackResource {
+  /** Customer-chosen resource identifier, unique within resources. Binding `inputs` entries reference this handle. */
+  reference_id: string;
+  /** A caption or audio track on the asset. */
+  type: DirectiveTrackResourceType;
+  /** Match subtitle text tracks or audio tracks. Other text track types are not eligible. */
+  kind: DirectiveTrackResourceKind;
+  source?: DirectiveSource | undefined;
+  /** BCP 47 language code the track must match (e.g. "en"). When omitted, any language of the declared kind matches. */
+  language_code?: string | undefined;
+}
+/** The asset's shot-detection output. */
+export type DirectiveShotsResourceType = "video.asset.shots";
+export interface DirectiveShotsResource {
+  /** Customer-chosen resource identifier, unique within resources. Binding `inputs` entries reference this handle. */
+  reference_id: string;
+  /** The asset's shot-detection output. */
+  type: DirectiveShotsResourceType;
+  source?: DirectiveSource | undefined;
+}
+export type DirectiveResource = DirectiveTrackResource | DirectiveShotsResource;
+export type DirectiveResources = Array<DirectiveResource>;
+/** When enabled, automation starts this Directive for eligible new assets when they become ready. Enabling automation does not scan or backfill the existing asset library. Allow up to one minute for automation changes to take effect. Disabling automation preserves its conditions. Runs already started continue and use billable Robots units at the normal workflow rates. Manual starts and explicit asset attachments are independent of these conditions. */
+export interface DirectiveAutomation {
+  /** Whether automation is enabled for this Directive. */
+  enabled: boolean;
+  conditions: DirectiveCondition | null;
 }
 export interface DirectiveSelfLink {
   /** URL to the directive in its creation API version. */
@@ -882,8 +1058,9 @@ export interface Directive {
   /** Human-readable directive name. */
   name: string;
   subject: DirectiveSubject;
-  resources: unknown;
+  resources: DirectiveResources;
   bindings: DirectiveBindings;
+  automation: DirectiveAutomation;
   /** Opaque directive identifier (drv_...). */
   id: string;
   _links: DirectiveLinks;
@@ -1389,6 +1566,8 @@ export interface AskQuestionsJobOutputsAnswersItem {
   reasoning: string;
   /** Whether the question was skipped due to irrelevance to the video content. */
   skipped: boolean;
+  /** Seconds from the start of the asset to the moment that supports the answer. Omitted when the question is skipped or when no single moment supports the answer. */
+  timestamp?: number | undefined;
 }
 /** One answer per question, in the same order as the input questions. */
 export type AskQuestionsJobOutputsAnswersList = Array<AskQuestionsJobOutputsAnswersItem>;
@@ -1430,6 +1609,8 @@ export interface GetDirectiveRunRequest {
   /** Run ID returned by directive run creation or listing (drvrun_...). */
   RUN_ID: string;
 }
+/** Server-managed run origin: manual for an API start, attachment for an explicit asset attachment, or automation for automatic asset selection. Attachment takes precedence when the same event also matches automation. An existing run retains its origin. */
+export type DirectiveRunTriggerSource = "manual" | "attachment" | "automation";
 export type DirectiveRunStatus =
   | "pending"
   | "dispatching"
@@ -1495,6 +1676,7 @@ export type DirectiveNodeState =
   | DirectiveNodeWaitingForSourceBindings;
 /** Per-binding state in configuration order. Failed nodes retain their reason diagnostic. */
 export type DirectiveNodeStates = Array<DirectiveNodeState>;
+/** A Directive execution for one asset. An in-progress run prevents another run of the same Directive on the same asset. This does not guarantee exactly-once execution: a later start after the previous run finishes can create another run. */
 export interface DirectiveRun {
   /** Opaque run identifier (drvrun_...). */
   id: string;
@@ -1502,6 +1684,8 @@ export interface DirectiveRun {
   directive_id: string;
   /** Bare Mux asset ID targeted by the run. */
   subject_id: string;
+  /** What started the run. Null means historical or unknown. */
+  trigger_source: DirectiveRunTriggerSource | null;
   status: DirectiveRunStatus;
   node_states: DirectiveNodeStates;
   /** Run start Unix timestamp in seconds. */
@@ -2193,6 +2377,8 @@ export interface DirectiveSummary {
   /** Last update Unix timestamp in seconds. */
   updated_at: number;
   _links: DirectiveLinks;
+  /** Automation settings for a v1 Directive; null for a v0 Directive. */
+  automation: DirectiveAutomation | null;
 }
 export type DirectiveListResponseDataList = Array<DirectiveSummary>;
 export interface DirectiveListResponse {
@@ -2224,6 +2410,40 @@ export interface RunDirectiveRequest {
   asset_id: string;
 }
 export interface RunDirectiveResponse {}
+export type DirectiveAutomationPatchConditionsValueCase1List = Array<number>;
+/** Finite nonnegative number, or a list of them for in and not_in. Values are compared without rounding or unit conversion. */
+export type DirectiveAutomationPatchConditionsValue =
+  | number
+  | DirectiveAutomationPatchConditionsValueCase1List;
+/** Matches when every child condition matches. */
+export type DirectiveAutomationPatchConditionsAndList = Array<DirectiveCondition>;
+/** Matches when at least one child condition matches. */
+export type DirectiveAutomationPatchConditionsOrList = Array<DirectiveCondition>;
+export interface DirectiveAutomationPatchConditions {
+  /** Numeric asset field: duration (seconds, including fractional seconds) or max_stored_frame_rate (frames per second). */
+  field?: string | undefined;
+  /** One of equals, not_equals, greater_than, greater_than_or_equal, less_than, less_than_or_equal, in, not_in. in and not_in take a list of 1-50 values; every other operator takes a single value. Missing or inapplicable asset fields, including unknown frame rate, fail every comparison, including not_equals and not_in. */
+  operator?: string | undefined;
+  /** Finite nonnegative number, or a list of them for in and not_in. Values are compared without rounding or unit conversion. */
+  value?: DirectiveAutomationPatchConditionsValue | undefined;
+  /** Matches when every child condition matches. */
+  and?: DirectiveAutomationPatchConditionsAndList | undefined;
+  /** Matches when at least one child condition matches. */
+  or?: DirectiveAutomationPatchConditionsOrList | undefined;
+}
+/** Partial automation settings. Omit enabled or conditions to preserve the corresponding saved value. A supplied condition object replaces the entire expression; null clears filtering and selects all eligible new assets. Disabling preserves the saved conditions. */
+export interface DirectiveAutomationPatch {
+  /** Whether automation is enabled for this Directive. */
+  enabled?: boolean | undefined;
+  conditions?: DirectiveAutomationPatchConditions | undefined;
+}
+export interface UpdateDirectiveRequest {
+  /** Directive ID returned by directive creation or listing (drv_...). */
+  DIRECTIVE_ID: string;
+  /** Human-readable directive name. */
+  name?: string | undefined;
+  automation?: DirectiveAutomationPatch | undefined;
+}
 /** Individual error messages describing what went wrong. */
 export type ErrorDetailMessagesList = Array<string>;
 export interface ErrorDetail {
@@ -2233,6 +2453,8 @@ export interface ErrorDetail {
   code?: string | undefined;
   /** Individual error messages describing what went wrong. */
   messages: ErrorDetailMessagesList;
+  /** Whether sending the same request again, unchanged, may succeed. Absent when not stated. */
+  retryable?: boolean | undefined;
 }
 export interface ErrorResponse {
   error: ErrorDetail;
@@ -2245,8 +2467,8 @@ export const cancelJob: API.OperationMethod<
   CancelJobError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<CancelJobRequest>,
-  output: __S(1473, __c46, 1) as any as S.Schema<CancelJobResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<CancelJobRequest>,
+  output: __S(1505, __c47, 1) as any as S.Schema<CancelJobResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2268,8 +2490,8 @@ export const createAnalyzeStructureJob: API.OperationMethod<
   CreateAnalyzeStructureJobError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<CreateAnalyzeStructureJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateAnalyzeStructureJobResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<CreateAnalyzeStructureJobRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateAnalyzeStructureJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2291,8 +2513,8 @@ export const createAskQuestionsJob: API.OperationMethod<
   CreateAskQuestionsJobError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<CreateAskQuestionsJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateAskQuestionsJobResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<CreateAskQuestionsJobRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateAskQuestionsJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2302,15 +2524,15 @@ export const createAskQuestionsJob: API.OperationMethod<
 }));
 
 export type CreateDirectiveError = BadRequest | Forbidden | UnprocessableEntity | MuxOpError;
-/** Create a directive Creates a new directive that defines which Robots workflows should run against Mux assets, and under what resource conditions. */
+/** Create a directive Creates a new directive that defines which Robots workflows should run against Mux assets, and under what resource conditions. Automation is optional and disabled by default. When enabled, automation starts this Directive for eligible new assets when they become ready. Enabling automation does not scan or backfill the existing asset library. Allow up to one minute for automation changes to take effect. Disabling automation preserves its conditions. Runs already started continue and use billable Robots units at the normal workflow rates. Manual starts and explicit asset attachments are independent of these conditions. */
 export const createDirective: API.OperationMethod<
   CreateDirectiveRequest,
   DirectiveResponse,
   CreateDirectiveError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<CreateDirectiveRequest>,
-  output: __S(1859, __c58, 3) as any as S.Schema<DirectiveResponse>,
+  input: __S(1857, __c58, 1) as any as S.Schema<CreateDirectiveRequest>,
+  output: __S(1924, __c60, 4) as any as S.Schema<DirectiveResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2332,8 +2554,8 @@ export const createEditCaptionsJob: API.OperationMethod<
   CreateEditCaptionsJobError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<CreateEditCaptionsJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateEditCaptionsJobResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<CreateEditCaptionsJobRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateEditCaptionsJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2356,7 +2578,7 @@ export const createFindBestThumbnailsJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<CreateFindBestThumbnailsJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateFindBestThumbnailsJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateFindBestThumbnailsJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2379,7 +2601,7 @@ export const createFindKeyMomentsJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<CreateFindKeyMomentsJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateFindKeyMomentsJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateFindKeyMomentsJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2402,7 +2624,7 @@ export const createGenerateChaptersJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CreateGenerateChaptersJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateGenerateChaptersJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateGenerateChaptersJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2425,7 +2647,7 @@ export const createGenerateContextualTextJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<CreateGenerateContextualTextJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateGenerateContextualTextJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateGenerateContextualTextJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2448,7 +2670,7 @@ export const createGenerateEngagementInsightsJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<CreateGenerateEngagementInsightsJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateGenerateEngagementInsightsJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateGenerateEngagementInsightsJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2471,7 +2693,7 @@ export const createGeneratePremiumCaptionsJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<CreateGeneratePremiumCaptionsJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateGeneratePremiumCaptionsJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateGeneratePremiumCaptionsJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2494,7 +2716,7 @@ export const createModerateJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<CreateModerateJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateModerateJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateModerateJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2517,7 +2739,7 @@ export const createSummarizeJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<CreateSummarizeJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateSummarizeJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateSummarizeJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2540,7 +2762,7 @@ export const createTranslateAudioJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreateTranslateAudioJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateTranslateAudioJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateTranslateAudioJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2563,7 +2785,7 @@ export const createTranslateCaptionsJob: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<CreateTranslateCaptionsJobRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<CreateTranslateCaptionsJobResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CreateTranslateCaptionsJobResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2573,7 +2795,7 @@ export const createTranslateCaptionsJob: API.OperationMethod<
 }));
 
 export type DeleteDirectiveError = Forbidden | NotFound | UnprocessableEntity | MuxOpError;
-/** Delete a directive Deletes a directive. After this call, subsequent GET and LIST requests will no longer return it and new directive runs cannot be triggered for it. In-flight runs that have already read the directive config continue to completion. */
+/** Delete a directive Deletes a directive. After this call, subsequent GET and LIST requests will no longer return it and new directive runs cannot be triggered for it. In-flight runs that have already read the directive config continue to completion. Deleting a Directive stops future automatic starts. Runs already started continue and use billable Robots units. */
 export const deleteDirective: API.OperationMethod<
   DeleteDirectiveRequest,
   DeleteDirectiveResponse,
@@ -2581,7 +2803,7 @@ export const deleteDirective: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<DeleteDirectiveRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<DeleteDirectiveResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<DeleteDirectiveResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2635,7 +2857,7 @@ export const getDirective: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<GetDirectiveRequest>,
-  output: __S(1859, __c58, 3) as any as S.Schema<DirectiveResponse>,
+  output: __S(1924, __c60, 4) as any as S.Schema<DirectiveResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
@@ -2896,7 +3118,7 @@ export const listDirectiveRuns: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListDirectivesError = Forbidden | UnprocessableEntity | MuxOpError;
-/** List directives Returns active v0 and v1 directive summaries, newest first. Follow each self link to retrieve the owning-version configuration. */
+/** List directives Returns active v0 and v1 Directive summaries, newest first. Entries include automation settings for v1 Directives and null for v0 Directives. Follow each self link to retrieve the configuration through its owning API version. */
 export const listDirectives: API.PaginatedOperationMethod<
   ListDirectivesRequest,
   DirectiveListResponse,
@@ -2956,13 +3178,36 @@ export const runDirective: API.OperationMethod<
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<RunDirectiveRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<RunDirectiveResponse>,
+  output: __S(1728, __c54, 0) as any as S.Schema<RunDirectiveResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RunDirective",
+}));
+
+export type UpdateDirectiveError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | MuxOpError;
+/** Update a directive Update a v1 Directive name and/or automation atomically. Omitted fields are preserved, including omitted fields inside automation. Conditions are replaced as a complete expression; null clears them. Only name and automation are editable; subject, resources and bindings cannot be edited. Empty update objects are successful no-ops. Returns the complete Directive. When enabled, automation starts this Directive for eligible new assets when they become ready. Enabling automation does not scan or backfill the existing asset library. Allow up to one minute for automation changes to take effect. Disabling automation preserves its conditions. Runs already started continue and use billable Robots units at the normal workflow rates. Manual starts and explicit asset attachments are independent of these conditions. */
+export const updateDirective: API.OperationMethod<
+  UpdateDirectiveRequest,
+  DirectiveResponse,
+  UpdateDirectiveError,
+  MuxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1475, __c46, 3) as any as S.Schema<UpdateDirectiveRequest>,
+  output: __S(1924, __c60, 4) as any as S.Schema<DirectiveResponse>,
+  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: MuxServiceErrors,
+  protocol: MuxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateDirective",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -2976,6 +3221,7 @@ function __c0(j: number): any {
           type: S.String,
           code: S.optional(S.String),
           messages: __S(0, __c0, 0),
+          retryable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ErrorDetail" });
     case 2:
@@ -3008,7 +3254,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(1664, __c52, 0)),
+          scope: S.optional(__S(1696, __c53, 0)),
           selection_strategy: S.optional(S.String),
           looking_for: S.optional(S.String),
           audience: S.optional(S.String),
@@ -3043,12 +3289,12 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(1664, __c52, 0)),
+          scope: S.optional(__S(1696, __c53, 0)),
           selection_strategy: S.optional(S.String),
           title_style: S.optional(S.String),
           audience: S.optional(S.String),
           brand_terms: S.optional(__S(0, __c0, 0)),
-          topic_taxonomy: S.optional(__S(1602, __c50, 2)),
+          topic_taxonomy: S.optional(__S(1634, __c51, 2)),
           rubric_priorities: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "FindKeyMomentsOutputSteering" });
@@ -3123,7 +3369,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(1664, __c52, 0)),
+          scope: S.optional(__S(1696, __c53, 0)),
           audience: S.optional(S.String),
           voice: S.optional(S.String),
           call_to_action: S.optional(S.String),
@@ -3256,7 +3502,7 @@ function __c15(j: number): any {
           thresholds: S.optional(__S(480, __c15, 0)),
           sampling_interval: S.optional(S.Number),
           max_samples: S.optional(S.Number),
-          output_steering: S.optional(__S(1760, __c55, 0)),
+          output_steering: S.optional(__S(1792, __c56, 0)),
           on_flagged: S.optional(__S(481, __c15, 1)),
           include_transcript: S.optional(S.Boolean),
         }),
@@ -3279,8 +3525,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(1664, __c52, 0)),
-          tag_taxonomy: S.optional(__S(1602, __c50, 2)),
+          scope: S.optional(__S(1696, __c53, 0)),
+          tag_taxonomy: S.optional(__S(1634, __c51, 2)),
           summary_style: S.optional(S.String),
           audience: S.optional(S.String),
           brand_terms: S.optional(__S(0, __c0, 0)),
@@ -3496,7 +3742,7 @@ function __c23(j: number): any {
           created_at: S.Number,
           updated_at: S.Number,
           workflow: S.String,
-          parameters: __S(1633, __c51, 1),
+          parameters: __S(1665, __c52, 1),
           status: S.String,
           errors: S.optional(__S(770, __c24, 2)),
           resources: S.optional(__S(774, __c24, 6)),
@@ -3545,7 +3791,7 @@ function __c24(j: number): any {
           id: S.String,
           meta: S.optional(__S(771, __c24, 3)),
           passthrough: S.optional(S.String),
-          _links: __S(1537, __c48, 1),
+          _links: __S(1569, __c49, 1),
         }),
       ).annotate({ identifier: "SlimlineAsset" });
     case 5:
@@ -3598,6 +3844,7 @@ function __c27(j: number): any {
           confidence: S.Number,
           reasoning: S.String,
           skipped: S.Boolean,
+          timestamp: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AskQuestionsJobOutputsAnswersItem" });
     case 2:
@@ -3618,7 +3865,7 @@ function __c27(j: number): any {
           created_at: S.Number,
           updated_at: S.Number,
           workflow: S.String,
-          parameters: __S(1794, __c56, 2),
+          parameters: __S(1826, __c57, 2),
           status: S.String,
           errors: S.optional(__S(770, __c24, 2)),
           resources: S.optional(__S(774, __c24, 6)),
@@ -3676,6 +3923,7 @@ function __c30(j: number): any {
           id: S.String,
           directive_id: S.String,
           subject_id: S.String,
+          trigger_source: S.NullOr(S.String),
           status: S.String,
           node_states: __S(960, __c30, 0),
           started_at: S.Number,
@@ -3713,7 +3961,7 @@ function __c31(j: number): any {
           created_at: S.Number,
           updated_at: S.Number,
           workflow: S.String,
-          parameters: __S(1925, __c60, 5),
+          parameters: __S(1989, __c62, 5),
           status: S.String,
           errors: S.optional(__S(770, __c24, 2)),
           resources: S.optional(__S(774, __c24, 6)),
@@ -4387,7 +4635,8 @@ function __c43(j: number): any {
           name: S.String,
           created_at: S.Number,
           updated_at: S.Number,
-          _links: __S(1537, __c48, 1),
+          _links: __S(1569, __c49, 1),
+          automation: S.NullOr(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "DirectiveSummary" });
     case 2:
@@ -4414,7 +4663,7 @@ function __c44(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/robots/v1/jobs", code: 200 })),
       ).annotate({ identifier: "ListJobsRequest" });
     case 1:
-      return S.Array(__S(1504, __c47, 0));
+      return S.Array(__S(1536, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4440,6 +4689,39 @@ function __c45(j: number): any {
 function __c46(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.optional(S.String),
+          operator: S.optional(S.String),
+          value: S.optional(S.Unknown),
+          and: S.optional(__S(1472, __c46, 0)),
+          or: S.optional(__S(1472, __c46, 0)),
+        }),
+      ).annotate({ identifier: "DirectiveAutomationPatchConditions" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          conditions: S.optional(__S(1473, __c46, 1)),
+        }),
+      ).annotate({ identifier: "DirectiveAutomationPatch" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DIRECTIVE_ID: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          automation: S.optional(__S(1474, __c46, 2)),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/robots/v1/directives/{DIRECTIVE_ID}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateDirectiveRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           JOB_ID: S.String.pipe(T.Label()),
@@ -4448,27 +4730,27 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1504, __c47, 0),
+          data: __S(1536, __c48, 0),
         }),
       ).annotate({ identifier: "CancelJobResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          workflow: S.Unknown,
+          workflow: S.String,
           status: S.String,
           created_at: S.Number,
           updated_at: S.Number,
-          _links: __S(1537, __c48, 1),
+          _links: __S(1569, __c49, 1),
         }),
       ).annotate({ identifier: "JobSummary" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4479,23 +4761,23 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: __S(1536, __c48, 0),
+          self: __S(1568, __c49, 0),
         }),
       ).annotate({ identifier: "JobSummaryLinks" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           passthrough: S.optional(S.String),
-          parameters: __S(1633, __c51, 1),
+          parameters: __S(1665, __c52, 1),
         }).pipe(T.Http({ method: "POST", uri: "/robots/v1/jobs/analyze-structure", code: 200 })),
       ).annotate({ identifier: "CreateAnalyzeStructureJobRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4506,26 +4788,26 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "OutputSteeringTaxonomyValue" });
     case 1:
-      return S.Array(__S(1600, __c50, 0));
+      return S.Array(__S(1632, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          values: __S(1601, __c50, 1),
+          values: __S(1633, __c51, 1),
           allow_other: S.Boolean,
         }),
       ).annotate({ identifier: "OutputSteeringTaxonomy" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(1664, __c52, 0)),
+          scope: S.optional(__S(1696, __c53, 0)),
           audience: S.optional(S.String),
           brand_terms: S.optional(__S(0, __c0, 0)),
-          topic_taxonomy: S.optional(__S(1602, __c50, 2)),
+          topic_taxonomy: S.optional(__S(1634, __c51, 2)),
           granularity: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnalyzeStructureOutputSteering" });
@@ -4535,14 +4817,14 @@ function __c51(j: number): any {
           asset_id: S.String,
           language_code: S.optional(S.String),
           output_language_code: S.optional(S.String),
-          output_steering: S.optional(__S(1632, __c51, 0)),
+          output_steering: S.optional(__S(1664, __c52, 0)),
           update_asset_meta: S.optional(S.Boolean),
           update_asset_chapters: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AnalyzeStructureJobParameters" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4553,7 +4835,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "OutputSteeringScope" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4561,28 +4843,28 @@ function __c53(j: number): any {
       });
   }
 }
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          passthrough: S.optional(S.String),
-          parameters: __S(1794, __c56, 2),
-        }).pipe(T.Http({ method: "POST", uri: "/robots/v1/jobs/ask-questions", code: 200 })),
-      ).annotate({ identifier: "CreateAskQuestionsJobRequest" });
-  }
-}
 function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(1664, __c52, 0)),
+          passthrough: S.optional(S.String),
+          parameters: __S(1826, __c57, 2),
+        }).pipe(T.Http({ method: "POST", uri: "/robots/v1/jobs/ask-questions", code: 200 })),
+      ).annotate({ identifier: "CreateAskQuestionsJobRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          scope: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "AskQuestionsOutputSteering" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4593,33 +4875,52 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "AskQuestionsJobParametersQuestionsItem" });
     case 1:
-      return S.Array(__S(1792, __c56, 0));
+      return S.Array(__S(1824, __c57, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           asset_id: S.String,
-          questions: __S(1793, __c56, 1),
+          questions: __S(1825, __c57, 1),
           language_code: S.optional(S.String),
           max_free_form_answer_length: S.optional(S.Number),
-          output_steering: S.optional(__S(1760, __c55, 0)),
+          output_steering: S.optional(__S(1792, __c56, 0)),
         }),
       ).annotate({ identifier: "AskQuestionsJobParameters" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          enabled: S.optional(S.Boolean),
+          conditions: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "DirectiveAutomationCreate" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
-          subject: __S(1856, __c58, 0),
+          subject: __S(1920, __c60, 0),
           resources: S.optional(S.Unknown),
-          bindings: __S(1857, __c58, 1),
+          bindings: __S(1921, __c60, 1),
+          automation: S.optional(__S(1856, __c58, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/robots/v1/directives", code: 200 })),
       ).annotate({ identifier: "CreateDirectiveRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          conditions: S.NullOr(S.Unknown),
+        }),
+      ).annotate({ identifier: "DirectiveAutomation" });
+  }
+}
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4630,38 +4931,41 @@ function __c58(j: number): any {
     case 1:
       return S.Array(S.Unknown);
     case 2:
+      return S.Array(S.Unknown);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          subject: __S(1856, __c58, 0),
-          resources: S.Unknown,
-          bindings: __S(1857, __c58, 1),
+          subject: __S(1920, __c60, 0),
+          resources: __S(1922, __c60, 2),
+          bindings: __S(1921, __c60, 1),
+          automation: __S(1888, __c59, 0),
           id: S.String,
-          _links: __S(1537, __c48, 1),
+          _links: __S(1569, __c49, 1),
           created_at: S.Number,
           updated_at: S.Number,
         }),
       ).annotate({ identifier: "Directive" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1858, __c58, 2),
+          data: __S(1923, __c60, 3),
         }),
       ).annotate({ identifier: "DirectiveResponse" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           passthrough: S.optional(S.String),
-          parameters: __S(1925, __c60, 5),
+          parameters: __S(1989, __c62, 5),
         }).pipe(T.Http({ method: "POST", uri: "/robots/v1/jobs/edit-captions", code: 200 })),
       ).annotate({ identifier: "CreateEditCaptionsJobRequest" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4681,7 +4985,7 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "EditCaptionsDirectiveBindingParametersReplacementsItem" });
     case 2:
-      return S.Array(__S(1921, __c60, 1));
+      return S.Array(__S(1985, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4690,15 +4994,15 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "EditCaptionsSpeakerReplacement" });
     case 4:
-      return S.Array(__S(1923, __c60, 3));
+      return S.Array(__S(1987, __c62, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           asset_id: S.String,
           track_id: S.String,
-          auto_censor_profanity: S.optional(__S(1920, __c60, 0)),
-          replacements: S.optional(__S(1922, __c60, 2)),
-          speaker_replacements: S.optional(__S(1924, __c60, 4)),
+          auto_censor_profanity: S.optional(__S(1984, __c62, 0)),
+          replacements: S.optional(__S(1986, __c62, 2)),
+          speaker_replacements: S.optional(__S(1988, __c62, 4)),
           upload_to_mux: S.optional(S.Boolean),
           replace_existing_tracks: S.optional(S.String),
           track_name: S.optional(S.String),
