@@ -114,7 +114,11 @@ export class IdempotencyKeyReused
     [{ status: 409, body: { "/code": "IDEMPOTENCY_KEY_REUSED" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `INSUFFICIENT_BALANCE` (HTTP 402, source `DAYTONA_API`). */
@@ -184,7 +188,11 @@ export class NoMacAvailable
     [{ status: 409, body: { "/code": "NO_MAC_AVAILABLE" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `ORG_SUSPENDED` (HTTP 402, source `DAYTONA_API`). */

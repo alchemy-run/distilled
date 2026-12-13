@@ -67,7 +67,11 @@ export class EmailAccessDenied
     [{ status: 403, body: { "/code": "EMAIL_ACCESS_DENIED" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `LIMIT_EXCEEDED` (HTTP 429, source `DAYTONA_API`). */
@@ -167,7 +171,11 @@ export class SignupNotInvited
     [{ status: 403, body: { "/code": "SIGNUP_NOT_INVITED" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `USER_SUSPENDED` (HTTP 403, source `DAYTONA_API`). */
@@ -185,7 +193,11 @@ export class UserSuspended
     [{ status: 403, body: { "/code": "USER_SUSPENDED" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ExchangeTokenRequest {

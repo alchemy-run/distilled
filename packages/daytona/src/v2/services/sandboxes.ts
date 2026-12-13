@@ -205,7 +205,11 @@ export class GpuAccessUnderReview
     [{ status: 403, body: { "/code": "GPU_ACCESS_UNDER_REVIEW" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `IDEMPOTENCY_KEY_REUSED` (HTTP 409, source `DAYTONA_API`). */
@@ -344,7 +348,11 @@ export class MacosOutboundProxyRemovalRequiresStop
     [{ status: 409, body: { "/code": "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL` (HTTP 400, source `DAYTONA_API`). */
