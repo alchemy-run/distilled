@@ -453,6 +453,8 @@ export interface BatchUpdateFormRequest {
   requests?: RequestList | undefined;
 }
 export interface BatchUpdateFormsRequest extends BatchUpdateFormRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The form ID. */
   formId: string;
 }
@@ -512,6 +514,8 @@ export interface BatchUpdateFormResponse {
   replies?: ResponseList | undefined;
 }
 export interface CreateFormsRequest extends Form {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Whether the form is unpublished. If set to `true`, the form doesn't accept responses. If set to `false` or unset, the form is published and accepts responses. */
   unpublished?: boolean | undefined;
 }
@@ -557,10 +561,14 @@ export interface CreateWatchRequest {
   watchId?: string | undefined;
 }
 export interface CreateFormsWatchesRequest extends CreateWatchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the Form to watch. */
   formId: string;
 }
 export interface DeleteFormsWatchesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Form. */
   formId: string;
   /** Required. The ID of the Watch to delete. */
@@ -569,10 +577,14 @@ export interface DeleteFormsWatchesRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetFormsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The form ID. */
   formId: string;
 }
 export interface GetFormsResponsesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The response ID within the form. */
   responseId: string;
   /** Required. The form ID. */
@@ -643,6 +655,8 @@ export interface FormResponse {
   createTime?: string | undefined;
 }
 export interface ListFormsResponsesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Which form responses to return. Currently, the only supported filters are: * timestamp > *N* which means to get all form responses submitted after (but not at) timestamp *N*. * timestamp >= *N* which means to get all form responses submitted at and after timestamp *N*. For both supported filters, timestamp must be formatted in RFC3339 UTC "Zulu" format. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z". */
   filter?: string | undefined;
   /** A page token returned by a previous list response. If this field is set, the form and the values of the filter must be the same as for the original request. */
@@ -661,6 +675,8 @@ export interface ListFormResponsesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListFormsWatchesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the Form whose watches to list. */
   formId: string;
 }
@@ -673,6 +689,8 @@ export interface ListWatchesResponse {
 /** Renew an existing Watch for seven days. */
 export type RenewWatchRequest = TextItem;
 export interface RenewFormsWatchesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Watch to renew. */
   watchId: string;
   /** Required. The ID of the Form. */
@@ -688,6 +706,8 @@ export interface SetPublishSettingsRequest {
   updateMask?: string | undefined;
 }
 export interface SetPublishSettingsFormsRequest extends SetPublishSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the form. You can get the id from Form.form_id field. */
   formId: string;
 }
@@ -887,6 +907,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -915,6 +936,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           formId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -939,6 +961,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           watchId: S.String.pipe(T.Label()),
           formId: S.String.pipe(T.Label()),
           body: S.optional(__S(160, __c5, 0).pipe(T.HttpBody())),
@@ -966,6 +989,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             formId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1068,6 +1092,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(138, __c4, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             formId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1395,6 +1420,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(219, __c6, 27),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             unpublished: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -1417,6 +1443,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(320, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             formId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1462,6 +1489,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           formId: S.String.pipe(T.Label()),
           watchId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1479,6 +1507,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           formId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1495,6 +1524,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           responseId: S.String.pipe(T.Label()),
           formId: S.String.pipe(T.Label()),
         }).pipe(

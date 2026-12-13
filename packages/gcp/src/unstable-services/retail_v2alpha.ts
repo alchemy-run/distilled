@@ -86,6 +86,8 @@ export class NotFound
 /** Request for AcceptTerms method. */
 export interface GoogleCloudRetailV2alphaAcceptTermsRequest {}
 export interface AcceptTermsProjectsRetailProjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the project. Format: `projects/{project_number_or_id}/retailProject` */
   project: string;
   /** Request body */
@@ -238,6 +240,8 @@ export interface GoogleCloudRetailV2alphaAddCatalogAttributeRequest {
   catalogAttribute?: GoogleCloudRetailV2alphaCatalogAttribute | undefined;
 }
 export interface AddCatalogAttributeProjectsLocationsCatalogsAttributesConfigRequest extends GoogleCloudRetailV2alphaAddCatalogAttributeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full AttributesConfig resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/attributesConfig` */
   attributesConfig: string;
 }
@@ -266,6 +270,8 @@ export interface GoogleCloudRetailV2alphaAddControlRequest {
   controlId?: string | undefined;
 }
 export interface AddControlProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2alphaAddControlRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The source ServingConfig resource name . Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/servingConfigs/{serving_config_id}` */
   servingConfig: string;
 }
@@ -359,6 +365,8 @@ export interface GoogleCloudRetailV2alphaAddFulfillmentPlacesRequest {
   addTime?: string | undefined;
 }
 export interface AddFulfillmentPlacesProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2alphaAddFulfillmentPlacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Product, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/some_product_id`. If the caller does not have permission to access the Product, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. */
   product: string;
 }
@@ -458,6 +466,8 @@ export interface GoogleCloudRetailV2alphaAddLocalInventoriesRequest {
   addMask?: string | undefined;
 }
 export interface AddLocalInventoriesProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2alphaAddLocalInventoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Product, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/some_product_id`. If the caller does not have permission to access the Product, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. */
   product: string;
 }
@@ -467,6 +477,8 @@ export interface GoogleCloudRetailV2alphaBatchRemoveCatalogAttributesRequest {
   attributeKeys?: StringList | undefined;
 }
 export interface BatchRemoveCatalogAttributesProjectsLocationsCatalogsAttributesConfigRequest extends GoogleCloudRetailV2alphaBatchRemoveCatalogAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The attributes config resource shared by all catalog attributes being deleted. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/attributesConfig` */
   attributesConfig: string;
 }
@@ -509,6 +521,8 @@ export interface GoogleCloudRetailV2alphaBatchUpdateGenerativeQuestionConfigsReq
   requests?: GoogleCloudRetailV2alphaUpdateGenerativeQuestionConfigRequestList | undefined;
 }
 export interface BatchUpdateProjectsLocationsCatalogsGenerativeQuestionRequest extends GoogleCloudRetailV2alphaBatchUpdateGenerativeQuestionConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Resource name of the parent catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   parent: string;
 }
@@ -533,6 +547,8 @@ export interface GoogleCloudRetailV2alphaCollectUserEventRequest {
   rawJson?: string | undefined;
 }
 export interface CollectProjectsLocationsCatalogsUserEventsRequest extends GoogleCloudRetailV2alphaCollectUserEventRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent catalog name, such as `projects/1234/locations/global/catalogs/default_catalog`. */
   parent: string;
 }
@@ -546,6 +562,8 @@ export interface GoogleApiHttpBody {
   contentType?: string | undefined;
 }
 export interface CompleteQueryProjectsLocationsCatalogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The query used to generate suggestions. The maximum number of allowed characters is 255. */
   query?: string | undefined;
   /** The entity for customers who run multiple entities, domains, sites, or regions, for example, `Google US`, `Google Ads`, `Waymo`, `google.com`, `youtube.com`, etc. If this is set, it must be an exact match with UserEvent.entity to get per-entity autocomplete results. This field will be applied to `completion_results` only. It has no effect on the `attribute_results`. Also, this entity should be limited to 256 characters, if too long, it will be truncated to 256 characters in both generation and serving time, and may lead to mis-match. To ensure it works, please set the entity with string within 256 characters. */
@@ -777,6 +795,8 @@ export interface GoogleCloudRetailV2alphaConversationalSearchRequest {
   userLabels?: StringMap | undefined;
 }
 export interface ConversationalSearchProjectsLocationsCatalogsPlacementsRequest extends GoogleCloudRetailV2alphaConversationalSearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the search engine placement, such as `projects/*\/locations/global/catalogs/default_catalog/placements/default_search` or `projects/*\/locations/global/catalogs/default_catalog/servingConfigs/default_serving_config` This field is used to identify the serving config name and the set of models that will be used to make the search. */
   placement: string;
 }
@@ -843,6 +863,8 @@ export interface GoogleCloudRetailV2alphaConversationalSearchResponse {
   refinedSearch?: GoogleCloudRetailV2alphaConversationalSearchResponseRefinedSearchList | undefined;
 }
 export interface ConversationalSearchProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2alphaConversationalSearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the search engine placement, such as `projects/*\/locations/global/catalogs/default_catalog/placements/default_search` or `projects/*\/locations/global/catalogs/default_catalog/servingConfigs/default_serving_config` This field is used to identify the serving config name and the set of models that will be used to make the search. */
   placement: string;
 }
@@ -979,6 +1001,8 @@ export interface GoogleCloudRetailV2alphaProduct {
   sizes?: StringList | undefined;
 }
 export interface CreateProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2alphaProduct {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the Product, which will become the final component of the Product.name. If the caller does not have permission to create the Product, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. This field must be unique among all Products with the same parent. Otherwise, an ALREADY_EXISTS error is returned. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
   productId?: string | undefined;
   /** Required. The parent catalog resource name, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch`. */
@@ -1150,6 +1174,8 @@ export interface GoogleCloudRetailV2alphaControl {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsCatalogsControlsRequest extends GoogleCloudRetailV2alphaControl {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the Control, which will become the final component of the Control's resource name. This value should be 4-63 characters, and valid characters are /a-z-_/. */
   controlId?: string | undefined;
   /** Required. Full resource name of parent catalog. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
@@ -1197,6 +1223,8 @@ export interface GoogleCloudRetailV2alphaMerchantCenterAccountLink {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsCatalogsMerchantCenterAccountLinksRequest extends GoogleCloudRetailV2alphaMerchantCenterAccountLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The branch resource where this MerchantCenterAccountLink will be created. Format: `projects/{PROJECT_NUMBER}/locations/global/catalogs/{CATALOG_ID}` */
   parent: string;
 }
@@ -1323,18 +1351,24 @@ export interface GoogleCloudRetailV2alphaModel {
   optimizationObjective?: string | undefined;
 }
 export interface CreateProjectsLocationsCatalogsModelsRequest extends GoogleCloudRetailV2alphaModel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource under which to create the model. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
   parent: string;
   /** Optional. Whether to run a dry run to validate the request (without actually creating the model). */
   dryRun?: boolean | undefined;
 }
 export interface CreateProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2alphaServingConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
   parent: string;
   /** Required. The ID to use for the ServingConfig, which will become the final component of the ServingConfig's resource name. This value should be 4-63 characters, and valid characters are /a-z-_/. */
   servingConfigId?: string | undefined;
 }
 export interface DeleteProjectsLocationsCatalogsBranchesProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Product, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/some_product_id`. If the caller does not have permission to delete the Product, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the Product to delete does not exist, a NOT_FOUND error is returned. The Product to delete can neither be a Product.Type.COLLECTION Product member nor a Product.Type.PRIMARY Product with more than one variants. Otherwise, an INVALID_ARGUMENT error is returned. All inventory information for the named Product will be deleted. */
   name: string;
   /** This value only applies to the case when the target product is of type PRIMARY. When deleting a product of VARIANT/COLLECTION type, this value will be ignored. When set to true, the subsequent variant products will be deleted. When set to false, if the primary product has active variant products, an error will be returned. */
@@ -1343,18 +1377,26 @@ export interface DeleteProjectsLocationsCatalogsBranchesProductsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface DeleteProjectsLocationsCatalogsControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Control to delete. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/controls/{control_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCatalogsMerchantCenterAccountLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/merchantCenterAccountLinks/{merchant_center_account_link_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCatalogsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Model to delete. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCatalogsServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ServingConfig to delete. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/servingConfigs/{serving_config_id}` */
   name: string;
 }
@@ -1368,6 +1410,8 @@ export interface GoogleCloudRetailV2alphaEnrollSolutionRequest {
   solution?: GoogleCloudRetailV2alphaEnrollSolutionRequestSolutionEnum | (string & {}) | undefined;
 }
 export interface EnrollSolutionProjectsRequest extends GoogleCloudRetailV2alphaEnrollSolutionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent. Format: `projects/{project_number_or_id}` */
   project: string;
 }
@@ -1400,6 +1444,8 @@ export interface GoogleCloudRetailV2alphaExportAnalyticsMetricsRequest {
   outputConfig?: GoogleCloudRetailV2alphaOutputConfig | undefined;
 }
 export interface ExportAnalyticsMetricsProjectsLocationsCatalogsRequest extends GoogleCloudRetailV2alphaExportAnalyticsMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the parent catalog. Expected format: `projects/*\/locations/*\/catalogs/*` */
   catalog: string;
 }
@@ -1411,6 +1457,8 @@ export interface GoogleCloudRetailV2alphaExportProductsRequest {
   outputConfig?: GoogleCloudRetailV2alphaOutputConfig | undefined;
 }
 export interface ExportProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2alphaExportProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of a Branch, and `default_branch` for branch_id component is supported. For example `projects/1234/locations/global/catalogs/default_catalog/branches/default_branch` */
   parent: string;
 }
@@ -1418,10 +1466,14 @@ export interface ExportProjectsLocationsCatalogsBranchesProductsRequest extends 
 export type GoogleCloudRetailV2alphaExportUserEventsRequest =
   GoogleCloudRetailV2alphaExportProductsRequest;
 export interface ExportProjectsLocationsCatalogsUserEventsRequest extends GoogleCloudRetailV2alphaExportProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of a Catalog. For example `projects/1234/locations/global/catalogs/default_catalog` */
   parent: string;
 }
 export interface GetAlertConfigProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full AlertConfig resource name. Format: projects/{project_number}/alertConfig */
   name: string;
 }
@@ -1458,10 +1510,14 @@ export interface GoogleCloudRetailV2alphaAlertConfig {
   alertPolicies?: GoogleCloudRetailV2alphaAlertConfigAlertPolicyList | undefined;
 }
 export interface GetAttributesConfigProjectsLocationsCatalogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full AttributesConfig resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/attributesConfig` */
   name: string;
 }
 export interface GetCompletionConfigProjectsLocationsCatalogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full CompletionConfig resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/completionConfig` */
   name: string;
 }
@@ -1522,6 +1578,8 @@ export interface GoogleCloudRetailV2alphaCompletionConfig {
   name?: string | undefined;
 }
 export interface GetConversationalSearchCustomizationConfigProjectsLocationsCatalogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the parent catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   name: string;
 }
@@ -1586,6 +1644,8 @@ export interface GoogleCloudRetailV2alphaConversationalSearchCustomizationConfig
   retailerDisplayName?: string | undefined;
 }
 export interface GetDefaultBranchProjectsLocationsCatalogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent catalog resource name, such as `projects/*\/locations/global/catalogs/default_catalog`. */
   catalog: string;
 }
@@ -1599,6 +1659,8 @@ export interface GoogleCloudRetailV2alphaGetDefaultBranchResponse {
   branch?: string | undefined;
 }
 export interface GetGenerativeQuestionFeatureProjectsLocationsCatalogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the parent catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   catalog: string;
 }
@@ -1612,6 +1674,8 @@ export interface GoogleCloudRetailV2alphaGenerativeQuestionsFeatureConfig {
   minimumProducts?: number | undefined;
 }
 export interface GetLoggingConfigProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full LoggingConfig resource name. Format: projects/{project_number}/loggingConfig */
   name: string;
 }
@@ -1656,6 +1720,8 @@ export type GetProjectsLocationsCatalogsBranchesViewEnum =
   | "BRANCH_VIEW_BASIC"
   | "BRANCH_VIEW_FULL";
 export interface GetProjectsLocationsCatalogsBranchesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The view to apply to the returned Branch. Defaults to [Branch.BranchView.BASIC] if unspecified. See documentation of fields of Branch to find what fields are excluded from BASIC view. */
   view?: GetProjectsLocationsCatalogsBranchesViewEnum | (string & {}) | undefined;
   /** Required. The name of the branch to retrieve. Format: `projects/*\/locations/global/catalogs/default_catalog/branches/some_branch_id`. "default_branch" can be used as a special branch_id, it returns the default branch that has been set for the catalog. */
@@ -1705,42 +1771,62 @@ export interface GoogleCloudRetailV2alphaBranch {
   displayName?: string | undefined;
 }
 export interface GetProjectsLocationsCatalogsBranchesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCatalogsBranchesPlacesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCatalogsBranchesProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Product, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/some_product_id`. If the caller does not have permission to access the Product, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested Product does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface GetProjectsLocationsCatalogsControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Control to get. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/controls/{control_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCatalogsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Model to get. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog}/models/{model_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCatalogsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCatalogsServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ServingConfig to get. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/servingConfigs/{serving_config_id}` */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetRetailProjectProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the project. Format: `projects/{project_number_or_id}/retailProject` */
   name: string;
 }
@@ -1795,6 +1881,8 @@ export interface GoogleCloudRetailV2alphaImportProductsRequest {
   skipDefaultBranchProtection?: boolean | undefined;
 }
 export interface ImportProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2alphaImportProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. `projects/1234/locations/global/catalogs/default_catalog/branches/default_branch` If no updateMask is specified, requires products.create permission. If updateMask is specified, requires products.update permission. */
   parent: string;
 }
@@ -1806,6 +1894,8 @@ export interface GoogleCloudRetailV2alphaImportCompletionDataRequest {
   inputConfig?: GoogleCloudRetailV2alphaCompletionDataInputConfig | undefined;
 }
 export interface ImportProjectsLocationsCatalogsCompletionDataRequest extends GoogleCloudRetailV2alphaImportCompletionDataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The catalog which the suggestions dataset belongs to. Format: `projects/1234/locations/global/catalogs/default_catalog`. */
   parent: string;
 }
@@ -1926,10 +2016,14 @@ export interface GoogleCloudRetailV2alphaImportUserEventsRequest {
   inputConfig?: GoogleCloudRetailV2alphaUserEventInputConfig | undefined;
 }
 export interface ImportProjectsLocationsCatalogsUserEventsRequest extends GoogleCloudRetailV2alphaImportUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. `projects/1234/locations/global/catalogs/default_catalog` */
   parent: string;
 }
 export interface ListEnrolledSolutionsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent. Format: `projects/{project_number_or_id}` */
   parent: string;
 }
@@ -1947,6 +2041,8 @@ export interface GoogleCloudRetailV2alphaListEnrolledSolutionsResponse {
     | undefined;
 }
 export interface ListProjectsLocationsCatalogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account resource name with an associated location. If the caller does not have permission to list Catalogs under this location, regardless of whether or not this location exists, a PERMISSION_DENIED error is returned. */
   parent: string;
   /** A page token ListCatalogsResponse.next_page_token, received from a previous CatalogService.ListCatalogs call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to CatalogService.ListCatalogs must match the call that provided the page token. Otherwise, an INVALID_ARGUMENT error is returned. */
@@ -2018,6 +2114,8 @@ export type ListProjectsLocationsCatalogsBranchesViewEnum =
   | "BRANCH_VIEW_BASIC"
   | "BRANCH_VIEW_FULL";
 export interface ListProjectsLocationsCatalogsBranchesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The view to apply to the returned Branch. Defaults to [Branch.BranchView.BASIC] if unspecified. See documentation of fields of Branch to find what fields are excluded from BASIC view. */
   view?: ListProjectsLocationsCatalogsBranchesViewEnum | (string & {}) | undefined;
   /** Required. The parent catalog resource name. */
@@ -2030,6 +2128,8 @@ export interface GoogleCloudRetailV2alphaListBranchesResponse {
   branches?: GoogleCloudRetailV2alphaBranchList | undefined;
 }
 export interface ListProjectsLocationsCatalogsBranchesProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent branch resource name, such as `projects/*\/locations/global/catalogs/default_catalog/branches/0`. Use `default_branch` as the branch ID, to list products under the default branch. If the caller does not have permission to list Products under this branch, regardless of whether or not this branch exists, a PERMISSION_DENIED error is returned. */
   parent: string;
   /** Maximum number of Products to return. If unspecified, defaults to 100. The maximum allowed value is 1000. Values above 1000 will be coerced to 1000. If this field is negative, an INVALID_ARGUMENT error is returned. */
@@ -2053,6 +2153,8 @@ export interface GoogleCloudRetailV2alphaListProductsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCatalogsControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The catalog resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
   parent: string;
   /** Optional. A filter to apply on the list results. Supported features: * List all the products under the parent branch if filter is unset. * List controls that are used in a single ServingConfig: 'serving_config = "boosted_home_page_cvr"' */
@@ -2071,6 +2173,8 @@ export interface GoogleCloudRetailV2alphaListControlsResponse {
   controls?: GoogleCloudRetailV2alphaControlList | undefined;
 }
 export interface ListProjectsLocationsCatalogsGenerativeQuestionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the parent catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   parent: string;
 }
@@ -2080,6 +2184,8 @@ export interface GoogleCloudRetailV2alphaListGenerativeQuestionConfigsResponse {
   generativeQuestionConfigs?: GoogleCloudRetailV2alphaGenerativeQuestionConfigList | undefined;
 }
 export interface ListProjectsLocationsCatalogsMerchantCenterAccountLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent Catalog of the resource. It must match this format: `projects/{PROJECT_NUMBER}/locations/global/catalogs/{CATALOG_ID}` */
   parent: string;
 }
@@ -2091,6 +2197,8 @@ export interface GoogleCloudRetailV2alphaListMerchantCenterAccountLinksResponse 
   merchantCenterAccountLinks?: GoogleCloudRetailV2alphaMerchantCenterAccountLinkList | undefined;
 }
 export interface ListProjectsLocationsCatalogsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent for which to list models. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
   parent: string;
   /** Optional. A page token, received from a previous `ListModels` call. Provide this to retrieve the subsequent page. */
@@ -2107,6 +2215,8 @@ export interface GoogleCloudRetailV2alphaListModelsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCatalogsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page token. */
@@ -2129,6 +2239,8 @@ export interface GoogleLongrunningListOperationsResponse {
   operations?: GoogleLongrunningOperationList | undefined;
 }
 export interface ListProjectsLocationsCatalogsServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListServingConfigs` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. The catalog resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
@@ -2146,6 +2258,8 @@ export interface GoogleCloudRetailV2alphaListServingConfigsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list filter. */
@@ -2158,6 +2272,8 @@ export interface ListProjectsLocationsOperationsRequest {
   name: string;
 }
 export interface ListProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list page token. */
@@ -2173,6 +2289,8 @@ export interface PatchProjectsLocationsCatalogsRequest extends Omit<
   GoogleCloudRetailV2alphaCatalog,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates which fields in the provided Catalog to update. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned. */
   updateMask?: string | undefined;
   /** Required. Immutable. The fully qualified resource name of the catalog. */
@@ -2182,6 +2300,8 @@ export interface PatchProjectsLocationsCatalogsBranchesProductsRequest extends O
   GoogleCloudRetailV2alphaProduct,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided Product to update. The immutable and output only fields are NOT supported. If not set, all supported fields (the fields that are neither immutable nor output only) are updated. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned. The attribute key can be updated by setting the mask path as "attributes.${key_name}". If a key name is present in the mask but not in the patching product from the request, this key will be deleted after the update. */
   updateMask?: string | undefined;
   /** Immutable. Full resource name of the product, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/product_id`. */
@@ -2193,6 +2313,8 @@ export interface PatchProjectsLocationsCatalogsControlsRequest extends Omit<
   GoogleCloudRetailV2alphaControl,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided Control to update. The following are NOT supported: * Control.name If not set or empty, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. Fully qualified name `projects/*\/locations/global/catalogs/*\/controls/*` */
@@ -2202,6 +2324,8 @@ export interface PatchProjectsLocationsCatalogsModelsRequest extends Omit<
   GoogleCloudRetailV2alphaModel,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates which fields in the provided 'model' to update. If not set, by default updates all fields. */
   updateMask?: string | undefined;
   /** Required. The fully qualified resource name of the model. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` catalog_id has char limit of 50. recommendation_model_id has char limit of 40. */
@@ -2211,6 +2335,8 @@ export interface PatchProjectsLocationsCatalogsServingConfigsRequest extends Omi
   GoogleCloudRetailV2alphaServingConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided ServingConfig to update. The following are NOT supported: * ServingConfig.name If not set, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. Fully qualified name `projects/*\/locations/global/catalogs/*\/servingConfig/*` */
@@ -2219,6 +2345,8 @@ export interface PatchProjectsLocationsCatalogsServingConfigsRequest extends Omi
 /** Request for pausing training of a model. */
 export type GoogleCloudRetailV2alphaPauseModelRequest = GoogleCloudRetailV2alphaAcceptTermsRequest;
 export interface PauseProjectsLocationsCatalogsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the model to pause. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` */
   name: string;
   /** Request body */
@@ -2242,6 +2370,8 @@ export interface GoogleCloudRetailV2alphaPredictRequest {
   userEvent?: GoogleCloudRetailV2alphaUserEvent | undefined;
 }
 export interface PredictProjectsLocationsCatalogsPlacementsRequest extends GoogleCloudRetailV2alphaPredictRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the format: `{placement=projects/*\/locations/global/catalogs/default_catalog/servingConfigs/*}` or `{placement=projects/*\/locations/global/catalogs/default_catalog/placements/*}`. We recommend using the `servingConfigs` resource. `placements` is a legacy resource. The ID of the Recommendations AI serving config or placement. Before you can request predictions from your model, you must create at least one serving config or placement for it. For more information, see [Manage serving configs] (https://cloud.google.com/retail/docs/manage-configs). The full list of available serving configs can be seen at https://console.cloud.google.com/ai/retail/catalogs/default_catalog/configs */
   placement: string;
 }
@@ -2266,6 +2396,8 @@ export interface GoogleCloudRetailV2alphaPredictResponse {
   validateOnly?: boolean | undefined;
 }
 export interface PredictProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2alphaPredictRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the format: `{placement=projects/*\/locations/global/catalogs/default_catalog/servingConfigs/*}` or `{placement=projects/*\/locations/global/catalogs/default_catalog/placements/*}`. We recommend using the `servingConfigs` resource. `placements` is a legacy resource. The ID of the Recommendations AI serving config or placement. Before you can request predictions from your model, you must create at least one serving config or placement for it. For more information, see [Manage serving configs] (https://cloud.google.com/retail/docs/manage-configs). The full list of available serving configs can be seen at https://console.cloud.google.com/ai/retail/catalogs/default_catalog/configs */
   placement: string;
 }
@@ -2277,6 +2409,8 @@ export interface GoogleCloudRetailV2alphaPurgeProductsRequest {
   filter?: string | undefined;
 }
 export interface PurgeProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2alphaPurgeProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the branch under which the products are created. The format is `projects/${projectId}/locations/global/catalogs/${catalogId}/branches/${branchId}` */
   parent: string;
 }
@@ -2288,6 +2422,8 @@ export interface GoogleCloudRetailV2alphaPurgeUserEventsRequest {
   filter?: string | undefined;
 }
 export interface PurgeProjectsLocationsCatalogsUserEventsRequest extends GoogleCloudRetailV2alphaPurgeUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the catalog under which the events are created. The format is `projects/${projectId}/locations/global/catalogs/${catalogId}` */
   parent: string;
 }
@@ -2304,6 +2440,8 @@ export interface GoogleCloudRetailV2alphaRejoinUserEventsRequest {
     | undefined;
 }
 export interface RejoinProjectsLocationsCatalogsUserEventsRequest extends GoogleCloudRetailV2alphaRejoinUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent catalog resource name, such as `projects/1234/locations/global/catalogs/default_catalog`. */
   parent: string;
 }
@@ -2313,6 +2451,8 @@ export interface GoogleCloudRetailV2alphaRemoveCatalogAttributeRequest {
   key?: string | undefined;
 }
 export interface RemoveCatalogAttributeProjectsLocationsCatalogsAttributesConfigRequest extends GoogleCloudRetailV2alphaRemoveCatalogAttributeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full AttributesConfig resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/attributesConfig` */
   attributesConfig: string;
 }
@@ -2322,6 +2462,8 @@ export interface GoogleCloudRetailV2alphaRemoveControlRequest {
   controlId?: string | undefined;
 }
 export interface RemoveControlProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2alphaRemoveControlRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The source ServingConfig resource name . Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/servingConfigs/{serving_config_id}` */
   servingConfig: string;
 }
@@ -2337,6 +2479,8 @@ export interface GoogleCloudRetailV2alphaRemoveFulfillmentPlacesRequest {
   placeIds?: StringList | undefined;
 }
 export interface RemoveFulfillmentPlacesProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2alphaRemoveFulfillmentPlacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Product, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/some_product_id`. If the caller does not have permission to access the Product, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. */
   product: string;
 }
@@ -2350,6 +2494,8 @@ export interface GoogleCloudRetailV2alphaRemoveLocalInventoriesRequest {
   placeIds?: StringList | undefined;
 }
 export interface RemoveLocalInventoriesProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2alphaRemoveLocalInventoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Product, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/some_product_id`. If the caller does not have permission to access the Product, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. */
   product: string;
 }
@@ -2361,12 +2507,16 @@ export interface GoogleCloudRetailV2alphaReplaceCatalogAttributeRequest {
   updateMask?: string | undefined;
 }
 export interface ReplaceCatalogAttributeProjectsLocationsCatalogsAttributesConfigRequest extends GoogleCloudRetailV2alphaReplaceCatalogAttributeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full AttributesConfig resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/attributesConfig` */
   attributesConfig: string;
 }
 /** Request for resuming training of a model. */
 export type GoogleCloudRetailV2alphaResumeModelRequest = GoogleCloudRetailV2alphaAcceptTermsRequest;
 export interface ResumeProjectsLocationsCatalogsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the model to resume. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` */
   name: string;
   /** Request body */
@@ -2572,6 +2722,8 @@ export interface GoogleCloudRetailV2alphaSearchRequest {
   entity?: string | undefined;
 }
 export interface SearchProjectsLocationsCatalogsPlacementsRequest extends GoogleCloudRetailV2alphaSearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Retail Search serving config, such as `projects/*\/locations/global/catalogs/default_catalog/servingConfigs/default_serving_config` or the name of the legacy placement resource, such as `projects/*\/locations/global/catalogs/default_catalog/placements/default_search`. This field is used to identify the serving config name and the set of models that are used to make the search. */
   placement: string;
 }
@@ -2714,6 +2866,8 @@ export interface GoogleCloudRetailV2alphaSearchResponse {
   pinControlMetadata?: GoogleCloudRetailV2alphaPinControlMetadata | undefined;
 }
 export interface SearchProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2alphaSearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Retail Search serving config, such as `projects/*\/locations/global/catalogs/default_catalog/servingConfigs/default_serving_config` or the name of the legacy placement resource, such as `projects/*\/locations/global/catalogs/default_catalog/placements/default_search`. This field is used to identify the serving config name and the set of models that are used to make the search. */
   placement: string;
 }
@@ -2727,6 +2881,8 @@ export interface GoogleCloudRetailV2alphaSetDefaultBranchRequest {
   force?: boolean | undefined;
 }
 export interface SetDefaultBranchProjectsLocationsCatalogsRequest extends GoogleCloudRetailV2alphaSetDefaultBranchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Full resource name of the catalog, such as `projects/*\/locations/global/catalogs/default_catalog`. */
   catalog: string;
 }
@@ -2742,12 +2898,16 @@ export interface GoogleCloudRetailV2alphaSetInventoryRequest {
   setMask?: string | undefined;
 }
 export interface SetInventoryProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2alphaSetInventoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Full resource name of the product, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/product_id`. */
   name: string;
 }
 /** Request to manually start a tuning process now (instead of waiting for the periodically scheduled tuning to happen). */
 export type GoogleCloudRetailV2alphaTuneModelRequest = GoogleCloudRetailV2alphaAcceptTermsRequest;
 export interface TuneProjectsLocationsCatalogsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the model to tune. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` */
   name: string;
   /** Request body */
@@ -2757,6 +2917,8 @@ export interface UpdateAlertConfigProjectsRequest extends Omit<
   GoogleCloudRetailV2alphaAlertConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided AlertConfig to update. If not set, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Required. Immutable. The name of the AlertConfig singleton resource. Format: projects/*\/alertConfig */
@@ -2766,6 +2928,8 @@ export interface UpdateAttributesConfigProjectsLocationsCatalogsRequest extends 
   GoogleCloudRetailV2alphaAttributesConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates which fields in the provided AttributesConfig to update. The following is the only supported field: * AttributesConfig.catalog_attributes If not set, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Required. Immutable. The fully qualified resource name of the attribute config. Format: `projects/*\/locations/*\/catalogs/*\/attributesConfig` */
@@ -2775,6 +2939,8 @@ export interface UpdateCompletionConfigProjectsLocationsCatalogsRequest extends 
   GoogleCloudRetailV2alphaCompletionConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Immutable. Fully qualified name `projects/*\/locations/*\/catalogs/*\/completionConfig` */
   name: string;
   /** Optional. Indicates which fields in the provided CompletionConfig to update. The following are the only supported fields: * CompletionConfig.matching_order * CompletionConfig.max_suggestions * CompletionConfig.min_prefix_length * CompletionConfig.auto_learning If not set, all supported fields are updated. */
@@ -2784,6 +2950,8 @@ export interface UpdateConversationalSearchCustomizationConfigProjectsLocationsC
   GoogleCloudRetailV2alphaConversationalSearchCustomizationConfig,
   "catalog"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   catalog: string;
   /** Optional. Indicates which fields in the provided ConversationalSearchCustomizationConfig to update. If not set or empty, all supported fields are updated. */
@@ -2793,6 +2961,8 @@ export interface UpdateGenerativeQuestionFeatureProjectsLocationsCatalogsRequest
   GoogleCloudRetailV2alphaGenerativeQuestionsFeatureConfig,
   "catalog"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the affected catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   catalog: string;
   /** Optional. Indicates which fields in the provided GenerativeQuestionsFeatureConfig to update. If not set or empty, all supported fields are updated. */
@@ -2802,6 +2972,8 @@ export interface UpdateGenerativeQuestionProjectsLocationsCatalogsRequest extend
   GoogleCloudRetailV2alphaGenerativeQuestionConfig,
   "catalog"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   catalog: string;
   /** Optional. Indicates which fields in the provided GenerativeQuestionConfig to update. The following are NOT supported: * GenerativeQuestionConfig.frequency If not set or empty, all supported fields are updated. */
@@ -2811,12 +2983,16 @@ export interface UpdateLoggingConfigProjectsRequest extends Omit<
   GoogleCloudRetailV2alphaLoggingConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided LoggingConfig to update. The following are the only supported fields: * LoggingConfig.default_log_generation_rule * LoggingConfig.service_log_generation_rules If not set, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Required. Immutable. The name of the LoggingConfig singleton resource. Format: projects/*\/loggingConfig */
   name: string;
 }
 export interface WriteProjectsLocationsCatalogsUserEventsRequest extends GoogleCloudRetailV2alphaUserEvent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, the user event will be written asynchronously after validation, and the API will respond without waiting for the write. Therefore, silent failures can occur even if the API returns success. In case of silent failures, error messages can be found in Stackdriver logs. */
   writeAsync?: boolean | undefined;
   /** Required. The parent catalog resource name, such as `projects/1234/locations/global/catalogs/default_catalog`. */
@@ -5013,6 +5189,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2, __c0, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5072,6 +5249,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5097,6 +5275,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           entity: S.optional(S.String.pipe(T.Query())),
           catalog: S.String.pipe(T.Label()),
@@ -5195,6 +5374,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(229, __c7, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             placement: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5369,6 +5549,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(229, __c7, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             placement: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5390,6 +5571,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(426, __c13, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             productId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -5504,6 +5686,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(499, __c15, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             controlId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -5666,6 +5849,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(546, __c17, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5718,6 +5902,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(617, __c19, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dryRun: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -5811,6 +5996,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(2720, __c85, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             servingConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5829,6 +6015,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -5846,6 +6033,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5862,6 +6050,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5880,6 +6069,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5896,6 +6086,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5920,6 +6111,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(832, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5939,6 +6131,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(899, __c28, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             catalog: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5990,6 +6183,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(899, __c28, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6009,6 +6203,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(899, __c28, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6026,6 +6221,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6071,6 +6267,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6087,6 +6284,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6157,6 +6355,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6226,6 +6425,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           catalog: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6250,6 +6450,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           catalog: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6278,6 +6479,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6322,6 +6524,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -6375,6 +6578,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6391,6 +6595,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6407,6 +6612,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6423,6 +6629,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           body: S.optional(__S(1632, __c51, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6465,6 +6672,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6481,6 +6689,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6497,6 +6706,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6513,6 +6723,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6529,6 +6740,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6545,6 +6757,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6561,6 +6774,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6605,6 +6819,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(1954, __c61, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6648,6 +6863,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(2016, __c63, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6690,6 +6906,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(2051, __c64, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6786,6 +7003,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(2112, __c66, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             attributesConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6905,6 +7123,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6927,6 +7146,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7003,6 +7223,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -7028,6 +7249,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7057,6 +7279,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7089,6 +7312,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7105,6 +7329,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7129,6 +7354,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7156,6 +7382,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7190,6 +7417,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7219,6 +7447,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7285,6 +7514,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -7305,6 +7535,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -7327,6 +7558,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2342, __c73, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7347,6 +7579,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(426, __c13, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
@@ -7368,6 +7601,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(499, __c15, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7388,6 +7622,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(617, __c19, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7408,6 +7643,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(2720, __c85, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7426,6 +7662,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1632, __c51, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7445,6 +7682,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             placement: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7498,6 +7736,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             placement: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7526,6 +7765,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(3168, __c99, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             product: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7581,6 +7821,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7611,6 +7852,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7636,6 +7878,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(3392, __c106, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7661,6 +7904,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(3424, __c107, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             attributesConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7682,6 +7926,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7710,6 +7955,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(3488, __c109, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             product: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7739,6 +7985,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             product: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7767,6 +8014,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(3552, __c111, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             attributesConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7786,6 +8034,7 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1632, __c51, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7805,6 +8054,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(3662, __c114, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             placement: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8064,6 +8314,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(3680, __c115, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             product: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8137,6 +8388,7 @@ function __c118(j: number): any {
         S.Extend(
           __S(3662, __c114, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             placement: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8164,6 +8416,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(3808, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             catalog: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8192,6 +8445,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(3840, __c120, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8209,6 +8463,7 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1632, __c51, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8228,6 +8483,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(1028, __c32, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8248,6 +8504,7 @@ function __c123(j: number): any {
         S.Extend(
           __S(2185, __c68, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8268,6 +8525,7 @@ function __c124(j: number): any {
         S.Extend(
           __S(1184, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8288,6 +8546,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(1254, __c39, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             catalog: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8310,6 +8569,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(1344, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             catalog: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8330,6 +8590,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(64, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             catalog: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8356,6 +8617,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(4096, __c128, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             attributesConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8384,6 +8646,7 @@ function __c129(j: number): any {
         S.Extend(
           __S(1411, __c44, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8404,6 +8667,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(2086, __c65, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             writeAsync: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),

@@ -101,6 +101,8 @@ export interface InstancesAcquireSsrsLeaseRequest {
   acquireSsrsLeaseContext?: AcquireSsrsLeaseContext | undefined;
 }
 export interface AcquireSsrsLeaseInstancesRequest extends InstancesAcquireSsrsLeaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This doesn't include the project ID. It's composed of lowercase letters, numbers, and hyphens, and it must start with a letter. The total length must be 98 characters or less (Example: instance-id). */
   instance: string;
   /** Required. ID of the project that contains the instance (Example: project-id). */
@@ -114,6 +116,8 @@ export interface SqlInstancesAcquireSsrsLeaseResponse {
   operationId?: string | undefined;
 }
 export interface AddEntraIdCertificateInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -578,6 +582,8 @@ export interface Operation {
   acquireSsrsLeaseContext?: AcquireSsrsLeaseContext | undefined;
 }
 export interface AddServerCaInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Project ID of the project that contains the instance. */
@@ -586,6 +592,8 @@ export interface AddServerCaInstancesRequest {
   instance: string;
 }
 export interface AddServerCertificateInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -594,6 +602,8 @@ export interface AddServerCertificateInstancesRequest {
   project: string;
 }
 export interface CancelOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Instance operation ID. */
@@ -645,6 +655,8 @@ export interface InstancesCloneRequest {
   cloneContext?: CloneContext | undefined;
 }
 export interface CloneInstancesRequest extends InstancesCloneRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the source Cloud SQL instance. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -653,6 +665,8 @@ export interface CloneInstancesRequest extends InstancesCloneRequest {
   instance: string;
 }
 export interface ConnectResolveRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   dnsName: string;
   /** Required. The region of the instance. */
@@ -2014,6 +2028,8 @@ export interface Backup {
   backupInterval?: Interval | undefined;
 }
 export interface CreateBackupBackupsRequest extends Backup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this backup is created. Format: projects/{project} */
   parent: string;
 }
@@ -2147,6 +2163,8 @@ export interface BlueGreenDeployment {
   state?: BlueGreenDeploymentStateEnum | (string & {}) | undefined;
 }
 export interface CreateBlueGreenDeploymentsRequest extends BlueGreenDeployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this blue-green deployment will be created. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Required. The ID to use for the blue-green deployment, which will become the final component of the deployment's resource name. */
@@ -2160,6 +2178,8 @@ export interface SslCertsCreateEphemeralRequest {
   access_token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface CreateEphemeralSslCertsRequest extends SslCertsCreateEphemeralRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -2168,10 +2188,14 @@ export interface CreateEphemeralSslCertsRequest extends SslCertsCreateEphemeralR
   project: string;
 }
 export interface DeleteBackupBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the backup to delete. Format: projects/{project}/backups/{backup} */
   name: string;
 }
 export interface DeleteBackupRunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the backup run to delete. To find a backup run ID, use the [list](https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1beta4/backupRuns/list) method. */
   id: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -2180,12 +2204,16 @@ export interface DeleteBackupRunsRequest {
   project: string;
 }
 export interface DeleteBlueGreenDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, and the switchover is complete, this deletes the old source instance along with the deployment. */
   deleteOldSource?: boolean | undefined;
   /** Required. The name of the blue-green deployment to delete. Format: projects/{project}/locations/{location}/blueGreenDeployments/{blue_green_deployment} */
   name: string;
 }
 export interface DeleteCustomerManagedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and have a maximum length of 10 characters. */
@@ -2194,6 +2222,8 @@ export interface DeleteCustomerManagedCertificatesRequest {
   project: string;
 }
 export interface DeleteDatabasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the database to be deleted in the instance. */
   database: string;
   /** Project ID of the project that contains the instance. */
@@ -2204,6 +2234,8 @@ export interface DeleteDatabasesRequest {
   location?: string | undefined;
 }
 export interface DeleteInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Retention period of the final backup. */
@@ -2220,6 +2252,8 @@ export interface DeleteInstancesRequest {
   finalBackupExpiryTime?: string | undefined;
 }
 export interface DeleteSslCertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Sha1 FingerPrint. */
@@ -2228,6 +2262,8 @@ export interface DeleteSslCertsRequest {
   instance: string;
 }
 export interface DeleteUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Host of the user in the instance. */
   host?: string | undefined;
   /** Database instance ID. This does not include the project ID. */
@@ -2252,6 +2288,8 @@ export interface InstancesDemoteRequest {
   demoteContext?: DemoteContext | undefined;
 }
 export interface DemoteInstancesRequest extends InstancesDemoteRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Required. The project ID of the project that contains the instance. */
@@ -2300,6 +2338,8 @@ export interface InstancesDemoteMasterRequest {
   demoteMasterContext?: DemoteMasterContext | undefined;
 }
 export interface DemoteMasterInstancesRequest extends InstancesDemoteMasterRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL instance name. */
   instance: string;
   /** ID of the project that contains the instance. */
@@ -2331,6 +2371,8 @@ export interface ExecuteSqlPayload {
   user?: string | undefined;
 }
 export interface ExecuteSqlInstancesRequest extends ExecuteSqlPayload {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -2424,6 +2466,8 @@ export interface ExecuteSqlReadOnlyPayload {
   database?: string | undefined;
 }
 export interface ExecuteSqlReadOnlyInstancesRequest extends ExecuteSqlReadOnlyPayload {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Database instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -2448,6 +2492,8 @@ export interface InstancesExportRequest {
   exportContext?: ExportContext | undefined;
 }
 export interface ExportInstancesRequest extends InstancesExportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance to be exported. */
   project: string;
   /** The Cloud SQL instance ID. This doesn't include the project ID. */
@@ -2468,6 +2514,8 @@ export interface InstancesFailoverRequest {
   failoverContext?: FailoverContext | undefined;
 }
 export interface FailoverInstancesRequest extends InstancesFailoverRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -2487,6 +2535,8 @@ export interface GenerateEphemeralCertRequest {
   public_key?: string | undefined;
 }
 export interface GenerateEphemeralCertConnectRequest extends GenerateEphemeralCertRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Project ID of the project that contains the instance. */
@@ -2498,10 +2548,14 @@ export interface GenerateEphemeralCertResponse {
   ephemeralCert?: SslCert | undefined;
 }
 export interface GetBackupBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the backup to retrieve. Format: projects/{project}/backups/{backup} */
   name: string;
 }
 export interface GetBackupRunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** The ID of this backup run. */
@@ -2625,12 +2679,16 @@ export type GetBlueGreenDeploymentsViewEnum =
   | "BASIC"
   | "DETAILED";
 export interface GetBlueGreenDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies whether to return the basic or detailed view of the resource in the response. */
   view?: GetBlueGreenDeploymentsViewEnum | (string & {}) | undefined;
   /** Required. The name of the blue-green deployment to retrieve. Format: projects/{project}/locations/{location}/blueGreenDeployments/{blue_green_deployment} */
   name: string;
 }
 export interface GetConnectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -2639,6 +2697,8 @@ export interface GetConnectRequest {
   readTime?: string | undefined;
 }
 export interface GetDatabasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Name of the database in the instance. */
@@ -2676,6 +2736,8 @@ export interface Database {
   kind?: string | undefined;
 }
 export interface GetDiskShrinkConfigProjectsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Project ID of the project that contains the instance. */
@@ -2693,6 +2755,8 @@ export interface SqlInstancesGetDiskShrinkConfigResponse {
   minimalTargetSizeGb?: string | undefined;
 }
 export interface GetInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -2701,6 +2765,8 @@ export interface GetInstancesRequest {
   instance: string;
 }
 export interface GetLatestRecoveryTimeProjectsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The timestamp used to identify the time when the source instance is deleted. If this instance is deleted, then you must set the timestamp. */
   sourceInstanceDeletionTime?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -2720,6 +2786,8 @@ export interface SqlInstancesGetLatestRecoveryTimeResponse {
   earliestRecoveryTime?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Instance operation ID. */
   operation: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -2728,6 +2796,8 @@ export interface GetOperationsRequest {
   project: string;
 }
 export interface GetSslCertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Sha1 FingerPrint. */
@@ -2736,6 +2806,8 @@ export interface GetSslCertsRequest {
   project: string;
 }
 export interface GetUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Host of a user of the instance. */
   host?: string | undefined;
   /** Database instance ID. This does not include the project ID. */
@@ -2837,6 +2909,8 @@ export interface InstancesImportRequest {
   importContext?: ImportContext | undefined;
 }
 export interface ImportInstancesRequest extends InstancesImportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -2845,12 +2919,16 @@ export interface ImportInstancesRequest extends InstancesImportRequest {
   instance: string;
 }
 export interface InsertBackupRunsRequest extends Omit<BackupRun, "instance"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
 }
 export interface InsertDatabasesRequest extends Omit<Database, "project" | "instance"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Database instance ID. This does not include the project ID. */
@@ -2859,6 +2937,8 @@ export interface InsertDatabasesRequest extends Omit<Database, "project" | "inst
   project: string;
 }
 export interface InsertInstancesRequest extends Omit<DatabaseInstance, "project"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project to which the newly created Cloud SQL instances should belong. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -2870,6 +2950,8 @@ export interface SslCertsInsertRequest {
   commonName?: string | undefined;
 }
 export interface InsertSslCertsRequest extends SslCertsInsertRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Project ID of the project that contains the instance. */
@@ -2894,6 +2976,8 @@ export interface SslCertsInsertResponse {
   operation?: Operation | undefined;
 }
 export interface InsertUsersRequest extends Omit<User, "project" | "instance"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Database instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -2902,6 +2986,8 @@ export interface InsertUsersRequest extends Omit<User, "project" | "instance"> {
   project: string;
 }
 export interface ListBackupRunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** A previously-returned page token representing part of the larger set of results to view. */
@@ -2922,6 +3008,8 @@ export interface BackupRunsListResponse {
   items: BackupRunList;
 }
 export interface ListBackupsBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of backups to return per response. The service might return fewer backups than this value. If a value for this parameter isn't specified, then, at most, 500 backups are returned. The maximum value is 2,000. Any values that you set, which are greater than 2,000, are changed to 2,000. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListBackups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListBackups` must match the call that provided the page token. */
@@ -2943,6 +3031,8 @@ export interface ListBackupsResponse {
   warnings?: ApiWarningList | undefined;
 }
 export interface ListBlueGreenDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListBlueGreenDeployments` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. The parent resource whose blue-green deployments are to be listed. Format: projects/{project}/locations/{location} */
@@ -2963,6 +3053,8 @@ export interface ListBlueGreenDeploymentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomerManagedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
@@ -3012,6 +3104,8 @@ export interface ListCustomerManagedCertificatesResponse {
   customerManagedCertificates?: CustomerManagedCertificateConfigList | undefined;
 }
 export interface ListDatabasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -3028,6 +3122,8 @@ export interface DatabasesListResponse {
   items?: DatabaseList | undefined;
 }
 export interface ListEntraIdCertificatesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Required. Project ID of the project that contains the instance. */
@@ -3050,6 +3146,8 @@ export type ListFlagsFlagScopeEnum =
   | "SQL_FLAG_SCOPE_DATABASE"
   | "SQL_FLAG_SCOPE_CONNECTION_POOL";
 export interface ListFlagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Database type and version you want to retrieve flags for. By default, this method returns flags for all database types and versions. */
   databaseVersion?: string | undefined;
   /** Optional. Specify the scope of flags to be returned by SqlFlagsListService. Return list of database flags if unspecified. */
@@ -3164,6 +3262,8 @@ export interface FlagsListResponse {
   kind?: string | undefined;
 }
 export interface ListInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A previously-returned page token representing part of the larger set of results to view. */
   pageToken?: string | undefined;
   /** The maximum number of instances to return. The service may return fewer than this value. If unspecified, at most 500 instances are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
@@ -3188,6 +3288,8 @@ export interface InstancesListResponse {
   items: DatabaseInstanceList;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance?: string | undefined;
   /** A previously-returned page token representing part of the larger set of results to view. */
@@ -3210,6 +3312,8 @@ export interface OperationsListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListServerCasInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Project ID of the project that contains the instance. */
@@ -3226,6 +3330,8 @@ export interface InstancesListServerCasResponse {
   certs?: SslCertList | undefined;
 }
 export interface ListServerCertificatesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -3245,6 +3351,8 @@ export interface InstancesListServerCertificatesResponse {
   kind?: string | undefined;
 }
 export interface ListSslCertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -3258,6 +3366,8 @@ export interface SslCertsListResponse {
   items?: SslCertList | undefined;
 }
 export interface ListTiersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project for which to list tiers. */
   project: string;
 }
@@ -3283,6 +3393,8 @@ export interface TiersListResponse {
   items?: TierList | undefined;
 }
 export interface ListUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -3301,6 +3413,8 @@ export interface UsersListResponse {
   items?: UserList | undefined;
 }
 export interface ListWorkloadCapturesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
@@ -3348,6 +3462,8 @@ export interface WorkloadCapturesListResponse {
   workloadCaptures?: WorkloadCaptureList | undefined;
 }
 export interface PatchDatabasesRequest extends Omit<Database, "project" | "instance"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Database instance ID. This does not include the project ID. */
   instance: string;
   /** Name of the database to be updated in the instance. */
@@ -3358,6 +3474,8 @@ export interface PatchDatabasesRequest extends Omit<Database, "project" | "insta
   location?: string | undefined;
 }
 export interface PatchInstancesRequest extends Omit<DatabaseInstance, "project"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Set PSC config to the same value as the existing config to reconcile the PSC networking. */
@@ -3375,6 +3493,8 @@ export interface PerformDiskShrinkContext {
   targetSizeGb?: string | undefined;
 }
 export interface PerformDiskShrinkProjectsInstancesRequest extends PerformDiskShrinkContext {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -3406,6 +3526,8 @@ export interface PointInTimeRestoreContext {
   privateNetwork?: string | undefined;
 }
 export interface PointInTimeRestoreInstancesRequest extends PointInTimeRestoreContext {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where you created this instance. Format: projects/{project} */
   parent: string;
 }
@@ -3415,6 +3537,8 @@ export interface InstancesPreCheckMajorVersionUpgradeRequest {
   preCheckMajorVersionUpgradeContext?: PreCheckMajorVersionUpgradeContext | undefined;
 }
 export interface PreCheckMajorVersionUpgradeInstancesRequest extends InstancesPreCheckMajorVersionUpgradeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -3423,6 +3547,8 @@ export interface PreCheckMajorVersionUpgradeInstancesRequest extends InstancesPr
   project: string;
 }
 export interface PromoteReplicaInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the project that contains the read replica. */
   project: string;
   /** Cloud SQL read replica instance name. */
@@ -3447,6 +3573,8 @@ export interface SqlInstancesReconcileNetworkingRequest {
   location?: string | undefined;
 }
 export interface ReconcileNetworkingProjectsInstancesRequest extends SqlInstancesReconcileNetworkingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. */
   instance: string;
   /** Required. Project ID of the project that contains the instance. */
@@ -3469,6 +3597,8 @@ export interface InstancesReencryptRequest {
   backupReencryptionConfig?: BackupReencryptionConfig | undefined;
 }
 export interface ReencryptInstancesRequest extends InstancesReencryptRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the project that contains the instance. */
   project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -3477,6 +3607,8 @@ export interface ReencryptInstancesRequest extends InstancesReencryptRequest {
   location?: string | undefined;
 }
 export interface ReleaseSsrsLeaseInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Required. The Cloud SQL instance ID. This doesn't include the project ID. It's composed of lowercase letters, numbers, and hyphens, and it must start with a letter. The total length must be 98 characters or less (Example: instance-id). */
@@ -3506,6 +3638,8 @@ export interface SqlInstancesRescheduleMaintenanceRequestBody {
   reschedule?: Reschedule | undefined;
 }
 export interface RescheduleMaintenanceProjectsInstancesRequest extends SqlInstancesRescheduleMaintenanceRequestBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the project that contains the instance. */
   project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -3519,6 +3653,8 @@ export interface SqlInstancesResetReplicaSizeRequest {
   location?: string | undefined;
 }
 export interface ResetReplicaSizeProjectsInstancesRequest extends SqlInstancesResetReplicaSizeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL read replica instance name. */
   instance: string;
   /** ID of the project that contains the read replica. */
@@ -3529,6 +3665,8 @@ export type ResetSslConfigInstancesModeEnum =
   | "ALL"
   | "SYNC_FROM_PRIMARY";
 export interface ResetSslConfigInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -3539,6 +3677,8 @@ export interface ResetSslConfigInstancesRequest {
   mode?: ResetSslConfigInstancesModeEnum | (string & {}) | undefined;
 }
 export interface RestartInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Project ID of the project that contains the instance to be restarted. */
@@ -3573,6 +3713,8 @@ export interface InstancesRestoreBackupRequest {
   restoreInstanceSettings?: DatabaseInstance | undefined;
 }
 export interface RestoreBackupInstancesRequest extends InstancesRestoreBackupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Project ID of the project that contains the instance. */
@@ -3593,6 +3735,8 @@ export interface InstancesRotateEntraIdCertificateRequest {
   rotateEntraIdCertificateContext?: RotateEntraIdCertificateContext | undefined;
 }
 export interface RotateEntraIdCertificateInstancesRequest extends InstancesRotateEntraIdCertificateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
@@ -3613,6 +3757,8 @@ export interface InstancesRotateServerCaRequest {
   rotateServerCaContext?: RotateServerCaContext | undefined;
 }
 export interface RotateServerCaInstancesRequest extends InstancesRotateServerCaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -3633,6 +3779,8 @@ export interface InstancesRotateServerCertificateRequest {
   rotateServerCertificateContext?: RotateServerCertificateContext | undefined;
 }
 export interface RotateServerCertificateInstancesRequest extends InstancesRotateServerCertificateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -3686,12 +3834,16 @@ export interface SqlInstancesStartExternalSyncRequest {
   mysqlSyncConfig?: MySqlSyncConfig | undefined;
 }
 export interface StartExternalSyncProjectsInstancesRequest extends SqlInstancesStartExternalSyncRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the project that contains the instance. */
   project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
 }
 export interface StartInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the project that contains the instance to be started. */
   project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
@@ -3705,6 +3857,8 @@ export interface WorkloadCapturesStartReplayRequest {
   startWorkloadReplayContext?: StartWorkloadReplayContext | undefined;
 }
 export interface StartReplayWorkloadCapturesRequest extends WorkloadCapturesStartReplayRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
@@ -3713,6 +3867,8 @@ export interface StartReplayWorkloadCapturesRequest extends WorkloadCapturesStar
   workloadId: string;
 }
 export interface StartReplicaInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud SQL read replica instance name. */
   instance: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -3726,12 +3882,16 @@ export interface WorkloadCapturesStartRequest {
   startWorkloadCaptureContext?: StartWorkloadCaptureContext | undefined;
 }
 export interface StartWorkloadCapturesRequest extends WorkloadCapturesStartRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
 }
 export interface StopInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the project that contains the instance to be stopped. */
   project: string;
   /** Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance. */
@@ -3745,12 +3905,16 @@ export interface WorkloadCapturesStopReplayRequest {
   stopWorkloadReplayContext?: StopWorkloadReplayContext | undefined;
 }
 export interface StopReplayWorkloadCapturesRequest extends WorkloadCapturesStopReplayRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID of the target replay instance. This does not include the project ID. */
   instance: string;
   /** Required. Project ID of the project that contains the target replay instance. */
   project: string;
 }
 export interface StopReplicaInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** ID of the project that contains the read replica. */
@@ -3764,6 +3928,8 @@ export interface WorkloadCapturesStopRequest {
   stopWorkloadCaptureContext?: StopWorkloadCaptureContext | undefined;
 }
 export interface StopWorkloadCapturesRequest extends WorkloadCapturesStopRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
@@ -3772,12 +3938,16 @@ export interface StopWorkloadCapturesRequest extends WorkloadCapturesStopRequest
 /** Request message for switching over a `BlueGreenDeployment` resource. */
 export type SwitchoverBlueGreenDeploymentRequest = StopWorkloadReplayContext;
 export interface SwitchoverBlueGreenDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the blue-green deployment to switch over. Format: projects/{project}/locations/{location}/blueGreenDeployments/{blue_green_deployment} */
   name: string;
   /** Request body */
   body?: StopWorkloadReplayContext | undefined;
 }
 export interface SwitchoverInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Optional. (MySQL and PostgreSQL only) Cloud SQL instance operations timeout, which is a sum of all database operations. Default value is 10 minutes and can be modified to a maximum value of 24 hours. */
@@ -3800,6 +3970,8 @@ export interface InstancesTruncateLogRequest {
   truncateLogContext?: TruncateLogContext | undefined;
 }
 export interface TruncateLogInstancesRequest extends InstancesTruncateLogRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Project ID of the Cloud SQL project. */
@@ -3808,6 +3980,8 @@ export interface TruncateLogInstancesRequest extends InstancesTruncateLogRequest
   instance: string;
 }
 export interface UpdateBackupBackupsRequest extends Omit<Backup, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields that you can update. You can update only the description and retention period of the final backup. */
   updateMask?: string | undefined;
   /** Output only. The resource name of the backup. Format: projects/{project}/backups/{backup}. */
@@ -3823,6 +3997,8 @@ export interface UpdateCustomerManagedCertificateRequest {
   customerManagedCertificateConfig?: CustomerManagedCertificateConfig | undefined;
 }
 export interface UpdateCustomerManagedCertificatesRequest extends UpdateCustomerManagedCertificateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Required. Project ID of the project that contains the instance. */
@@ -3831,6 +4007,8 @@ export interface UpdateCustomerManagedCertificatesRequest extends UpdateCustomer
   certificateBundle: string;
 }
 export interface UpdateDatabasesRequest extends Omit<Database, "project" | "instance"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Name of the database to be updated in the instance. */
@@ -3841,6 +4019,8 @@ export interface UpdateDatabasesRequest extends Omit<Database, "project" | "inst
   location?: string | undefined;
 }
 export interface UpdateInstancesRequest extends Omit<DatabaseInstance, "project"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -3852,6 +4032,8 @@ export interface UpdateUsersRequest extends Omit<
   User,
   "project" | "serverRoles" | "name" | "host" | "databaseRoles" | "instance"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the user in the instance. */
   name?: string | undefined;
   /** Database instance ID. This does not include the project ID. */
@@ -3915,6 +4097,8 @@ export interface SqlInstancesVerifyExternalSyncSettingsRequest {
     | undefined;
 }
 export interface VerifyExternalSyncSettingsProjectsInstancesRequest extends SqlInstancesVerifyExternalSyncSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
@@ -5808,6 +5992,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dnsName: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
         }).pipe(
@@ -5915,6 +6100,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(353, __c11, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6563,6 +6749,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(425, __c13, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             blueGreenDeploymentId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6667,6 +6854,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(448, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
@@ -6686,6 +6874,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6702,6 +6891,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -6720,6 +6910,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deleteOldSource: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -6737,6 +6928,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           certificateBundle: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -6755,6 +6947,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           database: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
@@ -6774,6 +6967,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           finalBackupTtlDays: S.optional(S.String.pipe(T.Query())),
           enableFinalBackup: S.optional(S.Boolean.pipe(T.Query())),
@@ -6796,6 +6990,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           sha1Fingerprint: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
@@ -6814,6 +7009,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           host: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -6849,6 +7045,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(737, __c23, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
@@ -6904,6 +7101,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(771, __c24, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
@@ -6938,6 +7136,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(800, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
@@ -7048,6 +7247,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(864, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -7084,6 +7284,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
@@ -7118,6 +7319,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(929, __c29, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
@@ -7148,6 +7350,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
@@ -7172,6 +7375,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7188,6 +7392,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
@@ -7234,6 +7439,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -7251,6 +7457,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
           readTime: S.optional(S.String.pipe(T.Query())),
@@ -7269,6 +7476,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
@@ -7313,6 +7521,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
@@ -7339,6 +7548,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
@@ -7357,6 +7567,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sourceInstanceDeletionTime: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
@@ -7384,6 +7595,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           operation: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -7402,6 +7614,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           sha1Fingerprint: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -7420,6 +7633,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           host: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -7504,6 +7718,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(1440, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
@@ -7554,6 +7769,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(1536, __c48, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
@@ -7575,6 +7791,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1056, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
           }),
@@ -7595,6 +7812,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(1185, __c37, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
@@ -7616,6 +7834,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(307, __c9, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7642,6 +7861,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1664, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
@@ -7678,6 +7898,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(1412, __c44, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -7697,6 +7918,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -7726,6 +7948,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7761,6 +7984,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7790,6 +8014,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
         }).pipe(
@@ -7845,6 +8070,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -8134,6 +8360,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -8161,6 +8388,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
@@ -8197,6 +8425,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           databaseVersion: S.optional(S.String.pipe(T.Query())),
           flagScope: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8241,6 +8470,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -8272,6 +8502,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -8302,6 +8533,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
@@ -8320,6 +8552,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -8347,6 +8580,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
         }).pipe(
@@ -8371,6 +8605,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8406,6 +8641,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
@@ -8434,6 +8670,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
@@ -8452,6 +8689,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
         }).pipe(
@@ -8495,6 +8733,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(1185, __c37, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             database: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
@@ -8517,6 +8756,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(307, __c9, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             reconcilePscNetworking: S.optional(S.Boolean.pipe(T.Query())),
             reconcilePscNetworkingForce: S.optional(S.Boolean.pipe(T.Query())),
@@ -8546,6 +8786,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(2624, __c82, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
@@ -8582,6 +8823,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(2656, __c83, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8607,6 +8849,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -8626,6 +8869,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
           failover: S.optional(S.Boolean.pipe(T.Query())),
@@ -8661,6 +8905,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(2753, __c86, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
@@ -8694,6 +8939,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(2785, __c87, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
@@ -8713,6 +8959,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -8731,6 +8978,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -8764,6 +9012,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2881, __c90, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
@@ -8791,6 +9040,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2912, __c91, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
@@ -8809,6 +9059,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
@@ -8828,6 +9079,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
@@ -8868,6 +9120,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(3009, __c94, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
@@ -8895,6 +9148,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(3040, __c95, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
@@ -8933,6 +9187,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
@@ -8967,6 +9222,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(3137, __c98, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -9000,6 +9256,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(3168, __c99, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
           }),
@@ -9037,6 +9294,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
@@ -9055,6 +9313,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           operation: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
@@ -9081,6 +9340,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(3296, __c103, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
             workloadId: S.String.pipe(T.Label()),
@@ -9100,6 +9360,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -9126,6 +9387,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(3360, __c105, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
@@ -9144,6 +9406,7 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
@@ -9170,6 +9433,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(3424, __c107, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
@@ -9188,6 +9452,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
@@ -9214,6 +9479,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(3488, __c109, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
           }),
@@ -9232,6 +9498,7 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1952, __c61, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -9249,6 +9516,7 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           dbTimeout: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
@@ -9283,6 +9551,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(3585, __c112, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
@@ -9335,6 +9604,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(3618, __c113, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
@@ -9356,6 +9626,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(353, __c11, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -9384,6 +9655,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(3680, __c115, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
             certificateBundle: S.String.pipe(T.Label()),
@@ -9405,6 +9677,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(1185, __c37, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             database: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
@@ -9427,6 +9700,7 @@ function __c117(j: number): any {
         S.Extend(
           __S(307, __c9, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
@@ -9448,6 +9722,7 @@ function __c118(j: number): any {
         S.Extend(
           __S(1412, __c44, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             databaseRoles: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
@@ -9488,6 +9763,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(3808, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
           }),

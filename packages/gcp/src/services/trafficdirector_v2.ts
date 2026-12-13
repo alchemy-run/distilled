@@ -172,7 +172,10 @@ export interface ClientStatusRequest {
   /** Management server can use these match criteria to identify clients. The match follows OR semantics. */
   nodeMatchers?: NodeMatcherList | undefined;
 }
-export interface Client_statusDiscoveryRequest extends ClientStatusRequest {}
+export interface Client_statusDiscoveryRequest extends ClientStatusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 export interface DynamicScopedRouteConfigs {
@@ -521,7 +524,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "ClientStatusRequest" });
     case 15:
       return S.suspend(() =>
-        S.Extend(__S(14, __c0, 14), S.Struct({})).pipe(
+        S.Extend(
+          __S(14, __c0, 14),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/discovery:client_status",

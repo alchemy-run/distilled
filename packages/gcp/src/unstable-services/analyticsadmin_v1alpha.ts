@@ -90,6 +90,8 @@ export interface GoogleAnalyticsAdminV1alphaAcknowledgeUserDataCollectionRequest
   acknowledgement?: string | undefined;
 }
 export interface AcknowledgeUserDataCollectionPropertiesRequest extends GoogleAnalyticsAdminV1alphaAcknowledgeUserDataCollectionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The property for which to acknowledge user data collection. */
   property: string;
 }
@@ -98,6 +100,8 @@ export interface GoogleAnalyticsAdminV1alphaAcknowledgeUserDataCollectionRespons
 /** Request message for ApproveDisplayVideo360AdvertiserLinkProposal RPC. */
 export interface GoogleAnalyticsAdminV1alphaApproveDisplayVideo360AdvertiserLinkProposalRequest {}
 export interface ApprovePropertiesDisplayVideo360AdvertiserLinkProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DisplayVideo360AdvertiserLinkProposal to approve. Example format: properties/1234/displayVideo360AdvertiserLinkProposals/5678 */
   name: string;
   /** Request body */
@@ -129,6 +133,8 @@ export interface GoogleAnalyticsAdminV1alphaApproveDisplayVideo360AdvertiserLink
 export type GoogleAnalyticsAdminV1alphaArchiveAudienceRequest =
   GoogleAnalyticsAdminV1alphaApproveDisplayVideo360AdvertiserLinkProposalRequest;
 export interface ArchivePropertiesAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234/audiences/5678 */
   name: string;
   /** Request body */
@@ -140,6 +146,8 @@ export interface GoogleProtobufEmpty {}
 export type GoogleAnalyticsAdminV1alphaArchiveCustomDimensionRequest =
   GoogleAnalyticsAdminV1alphaApproveDisplayVideo360AdvertiserLinkProposalRequest;
 export interface ArchivePropertiesCustomDimensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the CustomDimension to archive. Example format: properties/1234/customDimensions/5678 */
   name: string;
   /** Request body */
@@ -149,6 +157,8 @@ export interface ArchivePropertiesCustomDimensionsRequest {
 export type GoogleAnalyticsAdminV1alphaArchiveCustomMetricRequest =
   GoogleAnalyticsAdminV1alphaApproveDisplayVideo360AdvertiserLinkProposalRequest;
 export interface ArchivePropertiesCustomMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the CustomMetric to archive. Example format: properties/1234/customMetrics/5678 */
   name: string;
   /** Request body */
@@ -179,6 +189,8 @@ export interface GoogleAnalyticsAdminV1alphaBatchCreateAccessBindingsRequest {
   requests?: GoogleAnalyticsAdminV1alphaCreateAccessBindingRequestList | undefined;
 }
 export interface BatchCreateAccountsAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaBatchCreateAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account or property that owns the access bindings. The parent field in the CreateAccessBindingRequest messages must either be empty or match this field. Formats: - accounts/{account} - properties/{property} */
   parent: string;
 }
@@ -190,6 +202,8 @@ export interface GoogleAnalyticsAdminV1alphaBatchCreateAccessBindingsResponse {
   accessBindings?: GoogleAnalyticsAdminV1alphaAccessBindingList | undefined;
 }
 export interface BatchCreatePropertiesAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaBatchCreateAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account or property that owns the access bindings. The parent field in the CreateAccessBindingRequest messages must either be empty or match this field. Formats: - accounts/{account} - properties/{property} */
   parent: string;
 }
@@ -206,14 +220,20 @@ export interface GoogleAnalyticsAdminV1alphaBatchDeleteAccessBindingsRequest {
   requests?: GoogleAnalyticsAdminV1alphaDeleteAccessBindingRequestList | undefined;
 }
 export interface BatchDeleteAccountsAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaBatchDeleteAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account or property that owns the access bindings. The parent of all provided values for the 'names' field in DeleteAccessBindingRequest messages must match this field. Formats: - accounts/{account} - properties/{property} */
   parent: string;
 }
 export interface BatchDeletePropertiesAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaBatchDeleteAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account or property that owns the access bindings. The parent of all provided values for the 'names' field in DeleteAccessBindingRequest messages must match this field. Formats: - accounts/{account} - properties/{property} */
   parent: string;
 }
 export interface BatchGetAccountsAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The names of the access bindings to retrieve. A maximum of 1000 access bindings can be retrieved in a batch. Formats: - accounts/{account}/accessBindings/{accessBinding} - properties/{property}/accessBindings/{accessBinding} */
   names?: StringList | undefined;
   /** Required. The account or property that owns the access bindings. The parent of all provided values for the 'names' field must match this field. Formats: - accounts/{account} - properties/{property} */
@@ -225,6 +245,8 @@ export interface GoogleAnalyticsAdminV1alphaBatchGetAccessBindingsResponse {
   accessBindings?: GoogleAnalyticsAdminV1alphaAccessBindingList | undefined;
 }
 export interface BatchGetPropertiesAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account or property that owns the access bindings. The parent of all provided values for the 'names' field must match this field. Formats: - accounts/{account} - properties/{property} */
   parent: string;
   /** Required. The names of the access bindings to retrieve. A maximum of 1000 access bindings can be retrieved in a batch. Formats: - accounts/{account}/accessBindings/{accessBinding} - properties/{property}/accessBindings/{accessBinding} */
@@ -243,6 +265,8 @@ export interface GoogleAnalyticsAdminV1alphaBatchUpdateAccessBindingsRequest {
   requests?: GoogleAnalyticsAdminV1alphaUpdateAccessBindingRequestList | undefined;
 }
 export interface BatchUpdateAccountsAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaBatchUpdateAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account or property that owns the access bindings. The parent of all provided AccessBinding in UpdateAccessBindingRequest messages must match this field. Formats: - accounts/{account} - properties/{property} */
   parent: string;
 }
@@ -252,6 +276,8 @@ export interface GoogleAnalyticsAdminV1alphaBatchUpdateAccessBindingsResponse {
   accessBindings?: GoogleAnalyticsAdminV1alphaAccessBindingList | undefined;
 }
 export interface BatchUpdatePropertiesAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaBatchUpdateAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account or property that owns the access bindings. The parent of all provided AccessBinding in UpdateAccessBindingRequest messages must match this field. Formats: - accounts/{account} - properties/{property} */
   parent: string;
 }
@@ -259,6 +285,8 @@ export interface BatchUpdatePropertiesAccessBindingsRequest extends GoogleAnalyt
 export type GoogleAnalyticsAdminV1alphaCancelDisplayVideo360AdvertiserLinkProposalRequest =
   GoogleAnalyticsAdminV1alphaApproveDisplayVideo360AdvertiserLinkProposalRequest;
 export interface CancelPropertiesDisplayVideo360AdvertiserLinkProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DisplayVideo360AdvertiserLinkProposal to cancel. Example format: properties/1234/displayVideo360AdvertiserLinkProposals/5678 */
   name: string;
   /** Request body */
@@ -311,6 +339,8 @@ export interface GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposa
   advertiserId?: string | undefined;
 }
 export interface CreateAccountsAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaAccessBinding {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Formats: - accounts/{account} - properties/{property} */
   parent: string;
 }
@@ -383,8 +413,13 @@ export interface GoogleAnalyticsAdminV1alphaProperty {
   /** Output only. The Google Analytics service level that applies to this property. */
   serviceLevel?: GoogleAnalyticsAdminV1alphaPropertyServiceLevelEnum | (string & {}) | undefined;
 }
-export interface CreatePropertiesRequest extends GoogleAnalyticsAdminV1alphaProperty {}
+export interface CreatePropertiesRequest extends GoogleAnalyticsAdminV1alphaProperty {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface CreatePropertiesAccessBindingsRequest extends GoogleAnalyticsAdminV1alphaAccessBinding {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Formats: - accounts/{account} - properties/{property} */
   parent: string;
 }
@@ -396,6 +431,8 @@ export interface GoogleAnalyticsAdminV1alphaAdSenseLink {
   name?: string | undefined;
 }
 export interface CreatePropertiesAdSenseLinksRequest extends GoogleAnalyticsAdminV1alphaAdSenseLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The property for which to create an AdSense Link. Format: properties/{propertyId} Example: properties/1234 */
   parent: string;
 }
@@ -612,6 +649,8 @@ export interface GoogleAnalyticsAdminV1alphaAudience {
   createTime?: string | undefined;
 }
 export interface CreatePropertiesAudiencesRequest extends GoogleAnalyticsAdminV1alphaAudience {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
@@ -639,6 +678,8 @@ export interface GoogleAnalyticsAdminV1alphaBigQueryLink {
   name?: string | undefined;
 }
 export interface CreatePropertiesBigQueryLinksRequest extends GoogleAnalyticsAdminV1alphaBigQueryLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
@@ -689,6 +730,8 @@ export interface CreatePropertiesCalculatedMetricsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaCalculatedMetric,
   "calculatedMetricId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the calculated metric which will become the final component of the calculated metric's resource name. This value should be 1-80 characters and valid characters are /[a-zA-Z0-9_]/, no spaces allowed. calculated_metric_id must be unique between all calculated metrics under a property. The calculated_metric_id is used when referencing this calculated metric from external APIs, for example, "calcMetric:{calculated_metric_id}". */
   calculatedMetricId?: string | undefined;
   /** Required. Format: properties/{property_id} Example: properties/1234 */
@@ -769,6 +812,8 @@ export interface GoogleAnalyticsAdminV1alphaChannelGroup {
   displayName?: string | undefined;
 }
 export interface CreatePropertiesChannelGroupsRequest extends GoogleAnalyticsAdminV1alphaChannelGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The property for which to create a ChannelGroup. Example format: properties/1234 */
   parent: string;
 }
@@ -806,6 +851,8 @@ export interface GoogleAnalyticsAdminV1alphaConversionEvent {
   createTime?: string | undefined;
 }
 export interface CreatePropertiesConversionEventsRequest extends GoogleAnalyticsAdminV1alphaConversionEvent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the parent property where this conversion event will be created. Format: properties/123 */
   parent: string;
 }
@@ -830,6 +877,8 @@ export interface GoogleAnalyticsAdminV1alphaCustomDimension {
   displayName?: string | undefined;
 }
 export interface CreatePropertiesCustomDimensionsRequest extends GoogleAnalyticsAdminV1alphaCustomDimension {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
@@ -876,6 +925,8 @@ export interface GoogleAnalyticsAdminV1alphaCustomMetric {
     | undefined;
 }
 export interface CreatePropertiesCustomMetricsRequest extends GoogleAnalyticsAdminV1alphaCustomMetric {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
@@ -927,6 +978,8 @@ export interface GoogleAnalyticsAdminV1alphaDataStream {
   updateTime?: string | undefined;
 }
 export interface CreatePropertiesDataStreamsRequest extends GoogleAnalyticsAdminV1alphaDataStream {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
@@ -985,6 +1038,8 @@ export interface GoogleAnalyticsAdminV1alphaEventCreateRule {
   parameterMutations?: GoogleAnalyticsAdminV1alphaParameterMutationList | undefined;
 }
 export interface CreatePropertiesDataStreamsEventCreateRulesRequest extends GoogleAnalyticsAdminV1alphaEventCreateRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/123/dataStreams/456 */
   parent: string;
 }
@@ -1002,6 +1057,8 @@ export interface GoogleAnalyticsAdminV1alphaEventEditRule {
   displayName?: string | undefined;
 }
 export interface CreatePropertiesDataStreamsEventEditRulesRequest extends GoogleAnalyticsAdminV1alphaEventEditRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/123/dataStreams/456 */
   parent: string;
 }
@@ -1015,6 +1072,8 @@ export interface GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret {
   secretValue?: string | Redacted.Redacted<string> | undefined;
 }
 export interface CreatePropertiesDataStreamsMeasurementProtocolSecretsRequest extends GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this secret will be created. Format: properties/{property}/dataStreams/{dataStream} */
   parent: string;
 }
@@ -1077,14 +1136,20 @@ export interface GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema {
   postbackWindowTwo?: GoogleAnalyticsAdminV1alphaPostbackWindow | undefined;
 }
 export interface CreatePropertiesDataStreamsSKAdNetworkConversionValueSchemaRequest extends GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this schema will be created. Format: properties/{property}/dataStreams/{dataStream} */
   parent: string;
 }
 export interface CreatePropertiesDisplayVideo360AdvertiserLinkProposalsRequest extends GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
 export interface CreatePropertiesDisplayVideo360AdvertiserLinksRequest extends GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
@@ -1156,6 +1221,8 @@ export interface GoogleAnalyticsAdminV1alphaExpandedDataSet {
     | undefined;
 }
 export interface CreatePropertiesExpandedDataSetsRequest extends GoogleAnalyticsAdminV1alphaExpandedDataSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
@@ -1169,6 +1236,8 @@ export interface GoogleAnalyticsAdminV1alphaFirebaseLink {
   createTime?: string | undefined;
 }
 export interface CreatePropertiesFirebaseLinksRequest extends GoogleAnalyticsAdminV1alphaFirebaseLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: properties/{property_id} Example: `properties/1234` */
   parent: string;
 }
@@ -1190,6 +1259,8 @@ export interface GoogleAnalyticsAdminV1alphaGoogleAdsLink {
   canManageClients?: boolean | undefined;
 }
 export interface CreatePropertiesGoogleAdsLinksRequest extends GoogleAnalyticsAdminV1alphaGoogleAdsLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
@@ -1225,6 +1296,8 @@ export interface GoogleAnalyticsAdminV1alphaKeyEvent {
   name?: string | undefined;
 }
 export interface CreatePropertiesKeyEventsRequest extends GoogleAnalyticsAdminV1alphaKeyEvent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the parent property where this Key Event will be created. Format: properties/123 */
   parent: string;
 }
@@ -1271,6 +1344,8 @@ export interface GoogleAnalyticsAdminV1alphaReportingDataAnnotation {
   systemGenerated?: boolean | undefined;
 }
 export interface CreatePropertiesReportingDataAnnotationsRequest extends GoogleAnalyticsAdminV1alphaReportingDataAnnotation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The property for which to create a Reporting Data Annotation. Format: properties/property_id Example: properties/123 */
   parent: string;
 }
@@ -1282,6 +1357,8 @@ export interface GoogleAnalyticsAdminV1alphaRollupPropertySourceLink {
   name?: string | undefined;
 }
 export interface CreatePropertiesRollupPropertySourceLinksRequest extends GoogleAnalyticsAdminV1alphaRollupPropertySourceLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: properties/{property_id} Example: properties/1234 */
   parent: string;
 }
@@ -1303,6 +1380,8 @@ export interface GoogleAnalyticsAdminV1alphaSearchAds360Link {
   name?: string | undefined;
 }
 export interface CreatePropertiesSearchAds360LinksRequest extends GoogleAnalyticsAdminV1alphaSearchAds360Link {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
 }
@@ -1377,6 +1456,8 @@ export interface GoogleAnalyticsAdminV1alphaSubpropertyEventFilter {
   applyToProperty?: string | undefined;
 }
 export interface CreatePropertiesSubpropertyEventFiltersRequest extends GoogleAnalyticsAdminV1alphaSubpropertyEventFilter {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ordinary property for which to create a subproperty event filter. Format: properties/property_id Example: properties/123 */
   parent: string;
 }
@@ -1387,7 +1468,10 @@ export interface GoogleAnalyticsAdminV1alphaCreateRollupPropertyRequest {
   /** Optional. The resource names of properties that will be sources to the created roll-up property. */
   sourceProperties?: StringList | undefined;
 }
-export interface CreateRollupPropertyPropertiesRequest extends GoogleAnalyticsAdminV1alphaCreateRollupPropertyRequest {}
+export interface CreateRollupPropertyPropertiesRequest extends GoogleAnalyticsAdminV1alphaCreateRollupPropertyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleAnalyticsAdminV1alphaRollupPropertySourceLinkList =
   Array<GoogleAnalyticsAdminV1alphaRollupPropertySourceLink>;
 /** Response message for CreateRollupProperty RPC. */
@@ -1398,102 +1482,152 @@ export interface GoogleAnalyticsAdminV1alphaCreateRollupPropertyResponse {
   rollupProperty?: GoogleAnalyticsAdminV1alphaProperty | undefined;
 }
 export interface DeleteAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Account to soft-delete. Format: accounts/{account} Example: "accounts/100" */
   name: string;
 }
 export interface DeleteAccountsAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Formats: - accounts/{account}/accessBindings/{accessBinding} - properties/{property}/accessBindings/{accessBinding} */
   name: string;
 }
 export interface DeletePropertiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Property to soft-delete. Format: properties/{property_id} Example: "properties/1000" */
   name: string;
 }
 export interface DeletePropertiesAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Formats: - accounts/{account}/accessBindings/{accessBinding} - properties/{property}/accessBindings/{accessBinding} */
   name: string;
 }
 export interface DeletePropertiesAdSenseLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Unique identifier for the AdSense Link to be deleted. Format: properties/{propertyId}/adSenseLinks/{linkId} Example: properties/1234/adSenseLinks/5678 */
   name: string;
 }
 export interface DeletePropertiesBigQueryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The BigQueryLink to delete. Example format: properties/1234/bigQueryLinks/5678 */
   name: string;
 }
 export interface DeletePropertiesCalculatedMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the CalculatedMetric to delete. Format: properties/{property_id}/calculatedMetrics/{calculated_metric_id} Example: properties/1234/calculatedMetrics/Metric01 */
   name: string;
 }
 export interface DeletePropertiesChannelGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ChannelGroup to delete. Example format: properties/1234/channelGroups/5678 */
   name: string;
 }
 export interface DeletePropertiesConversionEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the conversion event to delete. Format: properties/{property}/conversionEvents/{conversion_event} Example: "properties/123/conversionEvents/456" */
   name: string;
 }
 export interface DeletePropertiesDataStreamsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DataStream to delete. Example format: properties/1234/dataStreams/5678 */
   name: string;
 }
 export interface DeletePropertiesDataStreamsEventCreateRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/123/dataStreams/456/eventCreateRules/789 */
   name: string;
 }
 export interface DeletePropertiesDataStreamsEventEditRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/123/dataStreams/456/eventEditRules/789 */
   name: string;
 }
 export interface DeletePropertiesDataStreamsMeasurementProtocolSecretsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the MeasurementProtocolSecret to delete. Format: properties/{property}/dataStreams/{dataStream}/measurementProtocolSecrets/{measurementProtocolSecret} */
   name: string;
 }
 export interface DeletePropertiesDataStreamsSKAdNetworkConversionValueSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SKAdNetworkConversionValueSchema to delete. Format: properties/{property}/dataStreams/{dataStream}/sKAdNetworkConversionValueSchema/{skadnetwork_conversion_value_schema} */
   name: string;
 }
 export interface DeletePropertiesDisplayVideo360AdvertiserLinkProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DisplayVideo360AdvertiserLinkProposal to delete. Example format: properties/1234/displayVideo360AdvertiserLinkProposals/5678 */
   name: string;
 }
 export interface DeletePropertiesDisplayVideo360AdvertiserLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DisplayVideo360AdvertiserLink to delete. Example format: properties/1234/displayVideo360AdvertiserLinks/5678 */
   name: string;
 }
 export interface DeletePropertiesExpandedDataSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234/expandedDataSets/5678 */
   name: string;
 }
 export interface DeletePropertiesFirebaseLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: properties/{property_id}/firebaseLinks/{firebase_link_id} Example: `properties/1234/firebaseLinks/5678` */
   name: string;
 }
 export interface DeletePropertiesGoogleAdsLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234/googleAdsLinks/5678 */
   name: string;
 }
 export interface DeletePropertiesKeyEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Key Event to delete. Format: properties/{property}/keyEvents/{key_event} Example: "properties/123/keyEvents/456" */
   name: string;
 }
 export interface DeletePropertiesReportingDataAnnotationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Reporting Data Annotation to delete. Format: properties/property_id/reportingDataAnnotations/reporting_data_annotation Example: properties/123/reportingDataAnnotations/456 */
   name: string;
 }
 export interface DeletePropertiesRollupPropertySourceLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: properties/{property_id}/rollupPropertySourceLinks/{rollup_property_source_link_id} Example: properties/1234/rollupPropertySourceLinks/5678 */
   name: string;
 }
 export interface DeletePropertiesSearchAds360LinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SearchAds360Link to delete. Example format: properties/1234/SearchAds360Links/5678 */
   name: string;
 }
 export interface DeletePropertiesSubpropertyEventFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the subproperty event filter to delete. Format: properties/property_id/subpropertyEventFilters/subproperty_event_filter Example: properties/123/subpropertyEventFilters/456 */
   name: string;
 }
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account to lookup. Format: accounts/{account} Example: "accounts/100" */
   name: string;
 }
@@ -1515,10 +1649,14 @@ export interface GoogleAnalyticsAdminV1alphaAccount {
   displayName?: string | undefined;
 }
 export interface GetAccountsAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the access binding to retrieve. Formats: - accounts/{account}/accessBindings/{accessBinding} - properties/{property}/accessBindings/{accessBinding} */
   name: string;
 }
 export interface GetAttributionSettingsPropertiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the attribution settings to retrieve. Format: properties/{property}/attributionSettings */
   name: string;
 }
@@ -1567,6 +1705,8 @@ export interface GoogleAnalyticsAdminV1alphaAttributionSettings {
     | undefined;
 }
 export interface GetDataRedactionSettingsPropertiesDataStreamsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the settings to lookup. Format: properties/{property}/dataStreams/{data_stream}/dataRedactionSettings Example: "properties/1000/dataStreams/2000/dataRedactionSettings" */
   name: string;
 }
@@ -1582,6 +1722,8 @@ export interface GoogleAnalyticsAdminV1alphaDataRedactionSettings {
   queryParameterRedactionEnabled?: boolean | undefined;
 }
 export interface GetDataRetentionSettingsPropertiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the settings to lookup. Format: properties/{property}/dataRetentionSettings Example: "properties/1000/dataRetentionSettings" */
   name: string;
 }
@@ -1617,6 +1759,8 @@ export interface GoogleAnalyticsAdminV1alphaDataRetentionSettings {
   name?: string | undefined;
 }
 export interface GetDataSharingSettingsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the settings to lookup. Format: accounts/{account}/dataSharingSettings Example: `accounts/1000/dataSharingSettings` */
   name: string;
 }
@@ -1636,6 +1780,8 @@ export interface GoogleAnalyticsAdminV1alphaDataSharingSettings {
   sharingWithGoogleAnySalesEnabled?: boolean | undefined;
 }
 export interface GetEnhancedMeasurementSettingsPropertiesDataStreamsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the settings to lookup. Format: properties/{property}/dataStreams/{data_stream}/enhancedMeasurementSettings Example: "properties/1000/dataStreams/2000/enhancedMeasurementSettings" */
   name: string;
 }
@@ -1665,6 +1811,8 @@ export interface GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings {
   searchQueryParameter?: string | undefined;
 }
 export interface GetGlobalSiteTagPropertiesDataStreamsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the site tag to lookup. Note that site tags are singletons and do not have unique IDs. Format: properties/{property_id}/dataStreams/{stream_id}/globalSiteTag Example: `properties/123/dataStreams/456/globalSiteTag` */
   name: string;
 }
@@ -1676,6 +1824,8 @@ export interface GoogleAnalyticsAdminV1alphaGlobalSiteTag {
   name?: string | undefined;
 }
 export interface GetGoogleSignalsSettingsPropertiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the google signals settings to retrieve. Format: properties/{property}/googleSignalsSettings */
   name: string;
 }
@@ -1697,98 +1847,146 @@ export interface GoogleAnalyticsAdminV1alphaGoogleSignalsSettings {
   name?: string | undefined;
 }
 export interface GetPropertiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the property to lookup. Format: properties/{property_id} Example: "properties/1000" */
   name: string;
 }
 export interface GetPropertiesAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the access binding to retrieve. Formats: - accounts/{account}/accessBindings/{accessBinding} - properties/{property}/accessBindings/{accessBinding} */
   name: string;
 }
 export interface GetPropertiesAdSenseLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Unique identifier for the AdSense Link requested. Format: properties/{propertyId}/adSenseLinks/{linkId} Example: properties/1234/adSenseLinks/5678 */
   name: string;
 }
 export interface GetPropertiesAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Audience to get. Example format: properties/1234/audiences/5678 */
   name: string;
 }
 export interface GetPropertiesBigQueryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the BigQuery link to lookup. Format: properties/{property_id}/bigQueryLinks/{bigquery_link_id} Example: properties/123/bigQueryLinks/456 */
   name: string;
 }
 export interface GetPropertiesCalculatedMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the CalculatedMetric to get. Format: properties/{property_id}/calculatedMetrics/{calculated_metric_id} Example: properties/1234/calculatedMetrics/Metric01 */
   name: string;
 }
 export interface GetPropertiesChannelGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ChannelGroup to get. Example format: properties/1234/channelGroups/5678 */
   name: string;
 }
 export interface GetPropertiesConversionEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the conversion event to retrieve. Format: properties/{property}/conversionEvents/{conversion_event} Example: "properties/123/conversionEvents/456" */
   name: string;
 }
 export interface GetPropertiesCustomDimensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the CustomDimension to get. Example format: properties/1234/customDimensions/5678 */
   name: string;
 }
 export interface GetPropertiesCustomMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the CustomMetric to get. Example format: properties/1234/customMetrics/5678 */
   name: string;
 }
 export interface GetPropertiesDataStreamsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DataStream to get. Example format: properties/1234/dataStreams/5678 */
   name: string;
 }
 export interface GetPropertiesDataStreamsEventCreateRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the EventCreateRule to get. Example format: properties/123/dataStreams/456/eventCreateRules/789 */
   name: string;
 }
 export interface GetPropertiesDataStreamsEventEditRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the EventEditRule to get. Example format: properties/123/dataStreams/456/eventEditRules/789 */
   name: string;
 }
 export interface GetPropertiesDataStreamsMeasurementProtocolSecretsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the measurement protocol secret to lookup. Format: properties/{property}/dataStreams/{dataStream}/measurementProtocolSecrets/{measurementProtocolSecret} */
   name: string;
 }
 export interface GetPropertiesDataStreamsSKAdNetworkConversionValueSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of SKAdNetwork conversion value schema to look up. Format: properties/{property}/dataStreams/{dataStream}/sKAdNetworkConversionValueSchema/{skadnetwork_conversion_value_schema} */
   name: string;
 }
 export interface GetPropertiesDisplayVideo360AdvertiserLinkProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DisplayVideo360AdvertiserLinkProposal to get. Example format: properties/1234/displayVideo360AdvertiserLinkProposals/5678 */
   name: string;
 }
 export interface GetPropertiesDisplayVideo360AdvertiserLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DisplayVideo360AdvertiserLink to get. Example format: properties/1234/displayVideo360AdvertiserLink/5678 */
   name: string;
 }
 export interface GetPropertiesExpandedDataSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ExpandedDataSet to get. Example format: properties/1234/expandedDataSets/5678 */
   name: string;
 }
 export interface GetPropertiesKeyEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Key Event to retrieve. Format: properties/{property}/keyEvents/{key_event} Example: "properties/123/keyEvents/456" */
   name: string;
 }
 export interface GetPropertiesReportingDataAnnotationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Reporting Data Annotation to lookup. Format: properties/property_id/reportingDataAnnotations/reportingDataAnnotation Example: properties/123/reportingDataAnnotations/456 */
   name: string;
 }
 export interface GetPropertiesRollupPropertySourceLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the roll-up property source link to lookup. Format: properties/{property_id}/rollupPropertySourceLinks/{rollup_property_source_link_id} Example: properties/123/rollupPropertySourceLinks/456 */
   name: string;
 }
 export interface GetPropertiesSearchAds360LinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SearchAds360Link to get. Example format: properties/1234/SearchAds360Link/5678 */
   name: string;
 }
 export interface GetPropertiesSubpropertyEventFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the subproperty event filter to lookup. Format: properties/property_id/subpropertyEventFilters/subproperty_event_filter Example: properties/123/subpropertyEventFilters/456 */
   name: string;
 }
 export interface GetPropertiesSubpropertySyncConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the SubpropertySyncConfig to lookup. Format: properties/{ordinary_property_id}/subpropertySyncConfigs/{subproperty_id} Example: properties/1234/subpropertySyncConfigs/5678 */
   name: string;
 }
@@ -1809,6 +2007,8 @@ export interface GoogleAnalyticsAdminV1alphaSubpropertySyncConfig {
     | undefined;
 }
 export interface GetReportingIdentitySettingsPropertiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the settings to lookup. Format: properties/{property}/reportingIdentitySettings Example: "properties/1000/reportingIdentitySettings" */
   name: string;
 }
@@ -1828,6 +2028,8 @@ export interface GoogleAnalyticsAdminV1alphaReportingIdentitySettings {
     | undefined;
 }
 export interface GetUserProvidedDataSettingsPropertiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user provided data settings to retrieve. Format: properties/{property}/userProvidedDataSettings */
   name: string;
 }
@@ -1841,6 +2043,8 @@ export interface GoogleAnalyticsAdminV1alphaUserProvidedDataSettings {
   automaticallyDetectedDataCollectionEnabled?: boolean | undefined;
 }
 export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListAccounts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccounts` must match the call that provided the page token. */
@@ -1857,6 +2061,8 @@ export interface GoogleAnalyticsAdminV1alphaListAccountsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListAccessBindings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccessBindings` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of access bindings to return. The service may return fewer than this value. If unspecified, at most 200 access bindings will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
@@ -1872,6 +2078,8 @@ export interface GoogleAnalyticsAdminV1alphaListAccessBindingsResponse {
   accessBindings?: GoogleAnalyticsAdminV1alphaAccessBindingList | undefined;
 }
 export interface ListAccountSummariesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of AccountSummary resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListAccountSummaries` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountSummaries` must match the call that provided the page token. */
@@ -1918,6 +2126,8 @@ export interface GoogleAnalyticsAdminV1alphaListAccountSummariesResponse {
   accountSummaries?: GoogleAnalyticsAdminV1alphaAccountSummaryList | undefined;
 }
 export interface ListPropertiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. An expression for filtering the results of the request. Fields eligible for filtering are: `parent:`(The resource name of the parent account/property) or `ancestor:`(The resource name of the parent account) or `firebase_project:`(The id or number of the linked firebase project). Some examples of filters: ``` | Filter | Description | |-----------------------------|-------------------------------------------| | parent:accounts/123 | The account with account id: 123. | | parent:properties/123 | The property with property id: 123. | | ancestor:accounts/123 | The account with account id: 123. | | firebase_project:project-id | The firebase project with id: project-id. | | firebase_project:123 | The firebase project with number: 123. | ``` */
   filter?: string | undefined;
   /** Whether to include soft-deleted (ie: "trashed") Properties in the results. Properties can be inspected to determine whether they are deleted or not. */
@@ -1936,6 +2146,8 @@ export interface GoogleAnalyticsAdminV1alphaListPropertiesResponse {
   properties?: GoogleAnalyticsAdminV1alphaPropertyList | undefined;
 }
 export interface ListPropertiesAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of access bindings to return. The service may return fewer than this value. If unspecified, at most 200 access bindings will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListAccessBindings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccessBindings` must match the call that provided the page token. */
@@ -1944,6 +2156,8 @@ export interface ListPropertiesAccessBindingsRequest {
   parent: string;
 }
 export interface ListPropertiesAdSenseLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the parent property. Format: properties/{propertyId} Example: properties/1234 */
   parent: string;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
@@ -1961,6 +2175,8 @@ export interface GoogleAnalyticsAdminV1alphaListAdSenseLinksResponse {
   adsenseLinks?: GoogleAnalyticsAdminV1alphaAdSenseLinkList | undefined;
 }
 export interface ListPropertiesAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
   /** Required. Example format: properties/1234 */
@@ -1977,6 +2193,8 @@ export interface GoogleAnalyticsAdminV1alphaListAudiencesResponse {
   audiences?: GoogleAnalyticsAdminV1alphaAudienceList | undefined;
 }
 export interface ListPropertiesBigQueryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the property to list BigQuery links under. Format: properties/{property_id} Example: properties/1234 */
   parent: string;
   /** The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
@@ -1994,6 +2212,8 @@ export interface GoogleAnalyticsAdminV1alphaListBigQueryLinksResponse {
   bigqueryLinks?: GoogleAnalyticsAdminV1alphaBigQueryLinkList | undefined;
 }
 export interface ListPropertiesCalculatedMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
   /** Optional. A page token, received from a previous `ListCalculatedMetrics` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCalculatedMetrics` must match the call that provided the page token. */
@@ -2011,6 +2231,8 @@ export interface GoogleAnalyticsAdminV1alphaListCalculatedMetricsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesChannelGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The property for which to list ChannelGroups. Example format: properties/1234 */
   parent: string;
   /** A page token, received from a previous `ListChannelGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListChannelGroups` must match the call that provided the page token. */
@@ -2028,6 +2250,8 @@ export interface GoogleAnalyticsAdminV1alphaListChannelGroupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesConversionEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the parent property. Example: 'properties/123' */
   parent: string;
   /** Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
@@ -2045,6 +2269,8 @@ export interface GoogleAnalyticsAdminV1alphaListConversionEventsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesCustomDimensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListCustomDimensions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCustomDimensions` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
@@ -2062,6 +2288,8 @@ export interface GoogleAnalyticsAdminV1alphaListCustomDimensionsResponse {
   customDimensions?: GoogleAnalyticsAdminV1alphaCustomDimensionList | undefined;
 }
 export interface ListPropertiesCustomMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
   /** Required. Example format: properties/1234 */
@@ -2079,6 +2307,8 @@ export interface GoogleAnalyticsAdminV1alphaListCustomMetricsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesDataStreamsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListDataStreams` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDataStreams` must match the call that provided the page token. */
@@ -2096,6 +2326,8 @@ export interface GoogleAnalyticsAdminV1alphaListDataStreamsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesDataStreamsEventCreateRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListEventCreateRules` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListEventCreateRules` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. Example format: properties/123/dataStreams/456 */
@@ -2113,6 +2345,8 @@ export interface GoogleAnalyticsAdminV1alphaListEventCreateRulesResponse {
   eventCreateRules?: GoogleAnalyticsAdminV1alphaEventCreateRuleList | undefined;
 }
 export interface ListPropertiesDataStreamsEventEditRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/123/dataStreams/456 */
   parent: string;
   /** Optional. A page token, received from a previous `ListEventEditRules` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListEventEditRules` must match the call that provided the page token. */
@@ -2130,6 +2364,8 @@ export interface GoogleAnalyticsAdminV1alphaListEventEditRulesResponse {
   eventEditRules?: GoogleAnalyticsAdminV1alphaEventEditRuleList | undefined;
 }
 export interface ListPropertiesDataStreamsMeasurementProtocolSecretsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of resources to return. If unspecified, at most 10 resources will be returned. The maximum value is 10. Higher values will be coerced to the maximum. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListMeasurementProtocolSecrets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMeasurementProtocolSecrets` must match the call that provided the page token. */
@@ -2147,6 +2383,8 @@ export interface GoogleAnalyticsAdminV1alphaListMeasurementProtocolSecretsRespon
   measurementProtocolSecrets?: GoogleAnalyticsAdminV1alphaMeasurementProtocolSecretList | undefined;
 }
 export interface ListPropertiesDataStreamsSKAdNetworkConversionValueSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The DataStream resource to list schemas for. Format: properties/{property_id}/dataStreams/{dataStream} Example: properties/1234/dataStreams/5678 */
   parent: string;
   /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
@@ -2166,6 +2404,8 @@ export interface GoogleAnalyticsAdminV1alphaListSKAdNetworkConversionValueSchema
     | undefined;
 }
 export interface ListPropertiesDisplayVideo360AdvertiserLinkProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
   pageSize?: number | undefined;
   /** Required. Example format: properties/1234 */
@@ -2185,6 +2425,8 @@ export interface GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinkPro
     | undefined;
 }
 export interface ListPropertiesDisplayVideo360AdvertiserLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListDisplayVideo360AdvertiserLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDisplayVideo360AdvertiserLinks` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum). */
@@ -2204,6 +2446,8 @@ export interface GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinksRe
     | undefined;
 }
 export interface ListPropertiesExpandedDataSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListExpandedDataSets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListExpandedDataSet` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. Example format: properties/1234 */
@@ -2221,6 +2465,8 @@ export interface GoogleAnalyticsAdminV1alphaListExpandedDataSetsResponse {
   expandedDataSets?: GoogleAnalyticsAdminV1alphaExpandedDataSetList | undefined;
 }
 export interface ListPropertiesFirebaseLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: properties/{property_id} Example: `properties/1234` */
   parent: string;
   /** Optional. A page token, received from a previous `ListFirebaseLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFirebaseLinks` must match the call that provided the page token. */
@@ -2238,6 +2484,8 @@ export interface GoogleAnalyticsAdminV1alphaListFirebaseLinksResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesGoogleAdsLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
   /** Optional. A page token, received from a previous `ListGoogleAdsLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGoogleAdsLinks` must match the call that provided the page token. */
@@ -2255,6 +2503,8 @@ export interface GoogleAnalyticsAdminV1alphaListGoogleAdsLinksResponse {
   googleAdsLinks?: GoogleAnalyticsAdminV1alphaGoogleAdsLinkList | undefined;
 }
 export interface ListPropertiesKeyEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the parent property. Example: 'properties/123' */
   parent: string;
   /** Optional. A page token, received from a previous `ListKeyEvents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListKeyEvents` must match the call that provided the page token. */
@@ -2271,6 +2521,8 @@ export interface GoogleAnalyticsAdminV1alphaListKeyEventsResponse {
   keyEvents?: GoogleAnalyticsAdminV1alphaKeyEventList | undefined;
 }
 export interface ListPropertiesReportingDataAnnotationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filter that restricts which reporting data annotations under the parent property are listed. Supported fields are: * 'name' * `title` * `description` * `annotation_date` * `annotation_date_range` * `color` Additionally, this API provides the following helper functions: * annotation_duration() : the duration that this annotation marks, [durations](https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/duration.proto). expect a numeric representation of seconds followed by an `s` suffix. * is_annotation_in_range(start_date, end_date) : if the annotation is in the range specified by the `start_date` and `end_date`. The dates are in ISO-8601 format, for example `2031-06-28`. Supported operations: * `=` : equals * `!=` : not equals * `<` : less than * `>` : greater than * `<=` : less than or equals * `>=` : greater than or equals * `:` : has operator * `=~` : [regular expression](https://github.com/google/re2/wiki/Syntax) match * `!~` : [regular expression](https://github.com/google/re2/wiki/Syntax) does not match * `NOT` : Logical not * `AND` : Logical and * `OR` : Logical or Examples: 1. `title="Holiday Sale"` 2. `description=~"[Bb]ig [Gg]ame.*[Ss]ale"` 3. `is_annotation_in_range("2025-12-25", "2026-01-16") = true` 4. `annotation_duration() >= 172800s AND title:BOGO` */
   filter?: string | undefined;
   /** Required. Resource name of the property. Format: properties/property_id Example: properties/123 */
@@ -2290,6 +2542,8 @@ export interface GoogleAnalyticsAdminV1alphaListReportingDataAnnotationsResponse
   nextPageToken?: string | undefined;
 }
 export interface ListPropertiesRollupPropertySourceLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListRollupPropertySourceLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRollupPropertySourceLinks` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
@@ -2305,6 +2559,8 @@ export interface GoogleAnalyticsAdminV1alphaListRollupPropertySourceLinksRespons
   rollupPropertySourceLinks?: GoogleAnalyticsAdminV1alphaRollupPropertySourceLinkList | undefined;
 }
 export interface ListPropertiesSearchAds360LinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/1234 */
   parent: string;
   /** A page token, received from a previous `ListSearchAds360Links` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSearchAds360Links` must match the call that provided the page token. */
@@ -2322,6 +2578,8 @@ export interface GoogleAnalyticsAdminV1alphaListSearchAds360LinksResponse {
   searchAds360Links?: GoogleAnalyticsAdminV1alphaSearchAds360LinkList | undefined;
 }
 export interface ListPropertiesSubpropertyEventFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
   pageSize?: number | undefined;
   /** Required. Resource name of the ordinary property. Format: properties/property_id Example: properties/123 */
@@ -2339,6 +2597,8 @@ export interface GoogleAnalyticsAdminV1alphaListSubpropertyEventFiltersResponse 
   subpropertyEventFilters?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilterList | undefined;
 }
 export interface ListPropertiesSubpropertySyncConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum) */
   pageSize?: number | undefined;
   /** Required. Resource name of the property. Format: properties/property_id Example: properties/123 */
@@ -2356,6 +2616,8 @@ export interface GoogleAnalyticsAdminV1alphaListSubpropertySyncConfigsResponse {
   nextPageToken?: string | undefined;
 }
 export interface PatchAccountsRequest extends Omit<GoogleAnalyticsAdminV1alphaAccount, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of this account. Format: accounts/{account} Example: "accounts/100" */
@@ -2365,10 +2627,14 @@ export interface PatchAccountsAccessBindingsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaAccessBinding,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Resource name of this binding. Format: accounts/{account}/accessBindings/{access_binding} or properties/{property}/accessBindings/{access_binding} Example: "accounts/100/accessBindings/200" */
   name: string;
 }
 export interface PatchPropertiesRequest extends Omit<GoogleAnalyticsAdminV1alphaProperty, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name of this property. Format: properties/{property_id} Example: "properties/1000" */
   name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -2378,6 +2644,8 @@ export interface PatchPropertiesAccessBindingsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaAccessBinding,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Resource name of this binding. Format: accounts/{account}/accessBindings/{access_binding} or properties/{property}/accessBindings/{access_binding} Example: "accounts/100/accessBindings/200" */
   name: string;
 }
@@ -2385,6 +2653,8 @@ export interface PatchPropertiesAudiencesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaAudience,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource name for this Audience resource. Format: properties/{propertyId}/audiences/{audienceId} */
   name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -2394,6 +2664,8 @@ export interface PatchPropertiesBigQueryLinksRequest extends Omit<
   GoogleAnalyticsAdminV1alphaBigQueryLink,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Resource name of this BigQuery link. Format: 'properties/{property_id}/bigQueryLinks/{bigquery_link_id}' Format: 'properties/1234/bigQueryLinks/abc567' */
   name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -2403,6 +2675,8 @@ export interface PatchPropertiesCalculatedMetricsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaCalculatedMetric,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Identifier. Resource name for this CalculatedMetric. Format: 'properties/{property_id}/calculatedMetrics/{calculated_metric_id}' */
@@ -2412,6 +2686,8 @@ export interface PatchPropertiesChannelGroupsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaChannelGroup,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource name for this Channel Group resource. Format: properties/{property}/channelGroups/{channel_group} */
   name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -2421,6 +2697,8 @@ export interface PatchPropertiesConversionEventsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaConversionEvent,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of this conversion event. Format: properties/{property}/conversionEvents/{conversion_event} */
@@ -2430,6 +2708,8 @@ export interface PatchPropertiesCustomDimensionsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaCustomDimension,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name for this CustomDimension resource. Format: properties/{property}/customDimensions/{customDimension} */
   name: string;
   /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -2439,6 +2719,8 @@ export interface PatchPropertiesCustomMetricsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaCustomMetric,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Identifier. Resource name for this CustomMetric resource. Format: properties/{property}/customMetrics/{customMetric} */
@@ -2448,6 +2730,8 @@ export interface PatchPropertiesDataStreamsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaDataStream,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of this Data Stream. Format: properties/{property_id}/dataStreams/{stream_id} Example: "properties/1000/dataStreams/2000" */
@@ -2457,6 +2741,8 @@ export interface PatchPropertiesDataStreamsEventCreateRulesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaEventCreateRule,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Resource name for this EventCreateRule resource. Format: properties/{property}/dataStreams/{data_stream}/eventCreateRules/{event_create_rule} */
   name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -2466,6 +2752,8 @@ export interface PatchPropertiesDataStreamsEventEditRulesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaEventEditRule,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Identifier. Resource name for this EventEditRule resource. Format: properties/{property}/dataStreams/{data_stream}/eventEditRules/{event_edit_rule} */
@@ -2475,6 +2763,8 @@ export interface PatchPropertiesDataStreamsMeasurementProtocolSecretsRequest ext
   GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name of this secret. This secret may be a child of any type of stream. Format: properties/{property}/dataStreams/{dataStream}/measurementProtocolSecrets/{measurementProtocolSecret} */
   name: string;
   /** Required. The list of fields to be updated. Omitted fields will not be updated. */
@@ -2484,6 +2774,8 @@ export interface PatchPropertiesDataStreamsSKAdNetworkConversionValueSchemaReque
   GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Omitted fields will not be updated. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of the schema. This will be child of ONLY an iOS stream, and there can be at most one such child under an iOS stream. Format: properties/{property}/dataStreams/{dataStream}/sKAdNetworkConversionValueSchema */
@@ -2493,6 +2785,8 @@ export interface PatchPropertiesDisplayVideo360AdvertiserLinksRequest extends Om
   GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name for this DisplayVideo360AdvertiserLink resource. Format: properties/{propertyId}/displayVideo360AdvertiserLinks/{linkId} Note: linkId is not the Display & Video 360 Advertiser ID */
   name: string;
   /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -2502,6 +2796,8 @@ export interface PatchPropertiesExpandedDataSetsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaExpandedDataSet,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Output only. The resource name for this ExpandedDataSet resource. Format: properties/{property_id}/expandedDataSets/{expanded_data_set} */
@@ -2511,6 +2807,8 @@ export interface PatchPropertiesGoogleAdsLinksRequest extends Omit<
   GoogleAnalyticsAdminV1alphaGoogleAdsLink,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Format: properties/{propertyId}/googleAdsLinks/{googleAdsLinkId} Note: googleAdsLinkId is not the Google Ads customer ID. */
   name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -2520,6 +2818,8 @@ export interface PatchPropertiesKeyEventsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaKeyEvent,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Output only. Resource name of this key event. Format: properties/{property}/keyEvents/{key_event} */
@@ -2529,6 +2829,8 @@ export interface PatchPropertiesReportingDataAnnotationsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaReportingDataAnnotation,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Required. Identifier. Resource name of this Reporting Data Annotation. Format: 'properties/{property_id}/reportingDataAnnotations/{reporting_data_annotation}' Format: 'properties/123/reportingDataAnnotations/456' */
@@ -2538,6 +2840,8 @@ export interface PatchPropertiesSearchAds360LinksRequest extends Omit<
   GoogleAnalyticsAdminV1alphaSearchAds360Link,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name for this SearchAds360Link resource. Format: properties/{propertyId}/searchAds360Links/{linkId} Note: linkId is not the Search Ads 360 advertiser ID */
   name: string;
   /** Required. The list of fields to be updated. Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -2547,6 +2851,8 @@ export interface PatchPropertiesSubpropertyEventFiltersRequest extends Omit<
   GoogleAnalyticsAdminV1alphaSubpropertyEventFilter,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Output only. Format: properties/{ordinary_property_id}/subpropertyEventFilters/{sub_property_event_filter} Example: properties/1234/subpropertyEventFilters/5678 */
@@ -2556,6 +2862,8 @@ export interface PatchPropertiesSubpropertySyncConfigsRequest extends Omit<
   GoogleAnalyticsAdminV1alphaSubpropertySyncConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Output only. Identifier. Format: properties/{ordinary_property_id}/subpropertySyncConfigs/{subproperty_id} Example: properties/1234/subpropertySyncConfigs/5678 */
@@ -2568,7 +2876,10 @@ export interface GoogleAnalyticsAdminV1alphaProvisionAccountTicketRequest {
   /** The account to create. */
   account?: GoogleAnalyticsAdminV1alphaAccount | undefined;
 }
-export interface ProvisionAccountTicketAccountsRequest extends GoogleAnalyticsAdminV1alphaProvisionAccountTicketRequest {}
+export interface ProvisionAccountTicketAccountsRequest extends GoogleAnalyticsAdminV1alphaProvisionAccountTicketRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response message for ProvisionAccountTicket RPC. */
 export interface GoogleAnalyticsAdminV1alphaProvisionAccountTicketResponse {
   /** The param to be passed in the ToS link. */
@@ -2590,7 +2901,10 @@ export interface GoogleAnalyticsAdminV1alphaProvisionSubpropertyRequest {
   /** Optional. The subproperty event filter to create on an ordinary property. */
   subpropertyEventFilter?: GoogleAnalyticsAdminV1alphaSubpropertyEventFilter | undefined;
 }
-export interface ProvisionSubpropertyPropertiesRequest extends GoogleAnalyticsAdminV1alphaProvisionSubpropertyRequest {}
+export interface ProvisionSubpropertyPropertiesRequest extends GoogleAnalyticsAdminV1alphaProvisionSubpropertyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response message for ProvisionSubproperty RPC. */
 export interface GoogleAnalyticsAdminV1alphaProvisionSubpropertyResponse {
   /** The created subproperty event filter. */
@@ -2604,6 +2918,8 @@ export interface GoogleAnalyticsAdminV1alphaReorderEventEditRulesRequest {
   eventEditRules?: StringList | undefined;
 }
 export interface ReorderPropertiesDataStreamsEventEditRulesRequest extends GoogleAnalyticsAdminV1alphaReorderEventEditRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Example format: properties/123/dataStreams/456 */
   parent: string;
 }
@@ -2778,6 +3094,8 @@ export interface GoogleAnalyticsAdminV1alphaRunAccessReportRequest {
   offset?: string | undefined;
 }
 export interface RunAccessReportAccountsRequest extends GoogleAnalyticsAdminV1alphaRunAccessReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Data Access Report supports requesting at the property level or account level. If requested at the account level, Data Access Reports include all access for all properties under that account. To request at the property level, entity should be for example 'properties/123' if "123" is your Google Analytics property ID. To request at the account level, entity should be for example 'accounts/1234' if "1234" is your Google Analytics Account ID. */
   entity: string;
 }
@@ -2851,6 +3169,8 @@ export interface GoogleAnalyticsAdminV1alphaRunAccessReportResponse {
   metricHeaders?: GoogleAnalyticsAdminV1alphaAccessMetricHeaderList | undefined;
 }
 export interface RunAccessReportPropertiesRequest extends GoogleAnalyticsAdminV1alphaRunAccessReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Data Access Report supports requesting at the property level or account level. If requested at the account level, Data Access Reports include all access for all properties under that account. To request at the property level, entity should be for example 'properties/123' if "123" is your Google Analytics property ID. To request at the account level, entity should be for example 'accounts/1234' if "1234" is your Google Analytics Account ID. */
   entity: string;
 }
@@ -2922,6 +3242,8 @@ export interface GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequest {
   pageToken?: string | undefined;
 }
 export interface SearchChangeHistoryEventsAccountsRequest extends GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account resource for which to return change history resources. Format: accounts/{account} Example: `accounts/100` */
   account: string;
 }
@@ -3057,6 +3379,8 @@ export interface GoogleAnalyticsAdminV1alphaSubmitUserDeletionRequest {
   userId?: string | undefined;
 }
 export interface SubmitUserDeletionPropertiesRequest extends GoogleAnalyticsAdminV1alphaSubmitUserDeletionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the property to submit user deletion for. */
   name: string;
 }
@@ -3069,6 +3393,8 @@ export interface UpdateAttributionSettingsPropertiesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaAttributionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Output only. Resource name of this attribution settings resource. Format: properties/{property_id}/attributionSettings Example: "properties/1000/attributionSettings" */
@@ -3078,6 +3404,8 @@ export interface UpdateDataRedactionSettingsPropertiesDataStreamsRequest extends
   GoogleAnalyticsAdminV1alphaDataRedactionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Name of this Data Redaction Settings resource. Format: properties/{property_id}/dataStreams/{data_stream}/dataRedactionSettings Example: "properties/1000/dataStreams/2000/dataRedactionSettings" */
   name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -3087,6 +3415,8 @@ export interface UpdateDataRetentionSettingsPropertiesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaDataRetentionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name for this DataRetentionSetting resource. Format: properties/{property}/dataRetentionSettings */
   name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -3096,6 +3426,8 @@ export interface UpdateEnhancedMeasurementSettingsPropertiesDataStreamsRequest e
   GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Resource name of the Enhanced Measurement Settings. Format: properties/{property_id}/dataStreams/{data_stream}/enhancedMeasurementSettings Example: "properties/1000/dataStreams/2000/enhancedMeasurementSettings" */
   name: string;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
@@ -3105,6 +3437,8 @@ export interface UpdateGoogleSignalsSettingsPropertiesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaGoogleSignalsSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. Field names must be in snake case (e.g., "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Output only. Resource name of this setting. Format: properties/{property_id}/googleSignalsSettings Example: "properties/1000/googleSignalsSettings" */
@@ -3114,6 +3448,8 @@ export interface UpdateReportingIdentitySettingsPropertiesRequest extends Omit<
   GoogleAnalyticsAdminV1alphaReportingIdentitySettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Identifier. Resource name for this reporting identity settings singleton resource. Format: properties/{property_id}/reportingIdentitySettings Example: "properties/1234/reportingIdentitySettings" */
   name: string;
   /** Optional. The list of fields to be updated. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. If omitted, the service will treat it as an implied field mask equivalent to all fields that are populated. */
@@ -7037,6 +7373,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(6370, __c199, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7054,6 +7391,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7070,6 +7408,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7098,6 +7437,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7125,6 +7465,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7153,6 +7494,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
@@ -7180,6 +7522,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7209,6 +7552,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7256,6 +7600,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7284,6 +7629,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7302,6 +7648,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7331,6 +7678,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(514, __c16, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7366,6 +7714,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7393,6 +7742,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7420,6 +7770,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7447,6 +7798,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7474,6 +7826,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7501,6 +7854,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7528,6 +7882,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7555,6 +7910,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7582,6 +7938,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7609,6 +7966,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7638,6 +7996,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(514, __c16, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7655,6 +8014,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7684,6 +8044,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7715,6 +8076,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7744,6 +8106,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7773,6 +8136,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7800,6 +8164,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7827,6 +8192,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7854,6 +8220,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7881,6 +8248,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7909,6 +8277,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7936,6 +8305,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           names: S.optional(__S(6464, __c202, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -7953,6 +8323,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7980,6 +8351,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8007,6 +8379,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8036,6 +8409,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(5440, __c170, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8056,6 +8430,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(6496, __c203, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8075,6 +8450,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(2816, __c88, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8095,6 +8471,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(6496, __c203, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8114,6 +8491,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(3024, __c94, 16),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8134,6 +8512,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(3072, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8154,6 +8533,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(3168, __c99, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8172,6 +8552,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           names: S.optional(__S(6464, __c202, 0).pipe(T.Query())),
         }).pipe(
@@ -8191,6 +8572,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(3240, __c101, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8211,6 +8593,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(3297, __c103, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8231,6 +8614,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(3360, __c105, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8251,6 +8635,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(3424, __c107, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8271,6 +8656,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(3491, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8291,6 +8677,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(3584, __c112, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8311,6 +8698,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(3648, __c114, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8331,6 +8719,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8351,6 +8740,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(3781, __c118, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8373,6 +8763,7 @@ function __c59(j: number): any {
         S.Extend(
           __S(4736, __c148, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8393,6 +8784,7 @@ function __c60(j: number): any {
         S.Extend(
           __S(1954, __c61, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8430,6 +8822,7 @@ function __c62(j: number): any {
         S.Extend(
           __S(3940, __c123, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8450,6 +8843,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(4064, __c127, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8470,6 +8864,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(4129, __c129, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8490,6 +8885,7 @@ function __c65(j: number): any {
         S.Extend(
           __S(4258, __c133, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8510,6 +8906,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8530,6 +8927,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(4454, __c139, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8550,6 +8948,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8574,7 +8973,12 @@ function __c69(j: number): any {
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaProvisionAccountTicketRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(2208, __c69, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(2208, __c69, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha/accounts:provisionAccountTicket",
@@ -8602,7 +9006,12 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaProvisionSubpropertyRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(2240, __c70, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(2240, __c70, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha/properties:provisionSubproperty",
@@ -8632,6 +9041,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(2272, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8651,6 +9061,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(1954, __c61, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8670,6 +9081,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(2385, __c74, 17),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             entity: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8852,6 +9264,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(2385, __c74, 17),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             entity: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8884,6 +9297,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2432, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             account: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8980,6 +9394,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(2464, __c77, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9005,6 +9420,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(5568, __c174, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -9025,6 +9441,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(5632, __c176, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -9045,6 +9462,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(5696, __c178, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -9065,6 +9483,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(5792, __c181, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -9085,6 +9504,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(5888, __c184, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -9105,6 +9525,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(160, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -9123,6 +9544,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4192, __c131, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -9169,6 +9591,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(6496, __c203, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9185,7 +9608,12 @@ function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(2816, __c88, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(2816, __c88, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha/properties",
@@ -9224,6 +9652,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(6496, __c203, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9243,6 +9672,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2912, __c91, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9273,6 +9703,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(3024, __c94, 16),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9442,6 +9873,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(3072, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9480,6 +9912,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(3168, __c99, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             calculatedMetricId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -9523,6 +9956,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(3240, __c101, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9604,6 +10038,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3297, __c103, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9648,6 +10083,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(3360, __c105, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9682,6 +10118,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(3424, __c107, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9717,6 +10154,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(3491, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9775,6 +10213,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3584, __c112, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9832,6 +10271,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(3648, __c114, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9865,6 +10305,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9896,6 +10337,7 @@ function __c117(j: number): any {
         S.Extend(
           __S(3781, __c118, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9962,6 +10404,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(2721, __c85, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9981,6 +10424,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(4736, __c148, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10000,6 +10444,7 @@ function __c121(j: number): any {
         S.Extend(
           __S(3940, __c123, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10070,6 +10515,7 @@ function __c124(j: number): any {
         S.Extend(
           __S(4000, __c125, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10101,6 +10547,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(4064, __c127, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10136,6 +10583,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(4129, __c129, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10184,6 +10632,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(4160, __c130, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             property: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10211,6 +10660,7 @@ function __c132(j: number): any {
         S.Extend(
           __S(4258, __c133, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10261,6 +10711,7 @@ function __c134(j: number): any {
         S.Extend(
           __S(4320, __c135, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10291,6 +10742,7 @@ function __c136(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10326,6 +10778,7 @@ function __c138(j: number): any {
         S.Extend(
           __S(4454, __c139, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10394,7 +10847,12 @@ function __c140(j: number): any {
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaCreateRollupPropertyRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(4480, __c140, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(4480, __c140, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha/properties:createRollupProperty",
@@ -10422,6 +10880,7 @@ function __c142(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10438,6 +10897,7 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10454,6 +10914,7 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10470,6 +10931,7 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10486,6 +10948,7 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10502,6 +10965,7 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4192, __c131, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -10543,6 +11007,7 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10559,6 +11024,7 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10575,6 +11041,7 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10591,6 +11058,7 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10607,6 +11075,7 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10623,6 +11092,7 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10639,6 +11109,7 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10655,6 +11126,7 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10671,6 +11143,7 @@ function __c157(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10689,6 +11162,7 @@ function __c158(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10705,6 +11179,7 @@ function __c159(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4192, __c131, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -10722,6 +11197,7 @@ function __c160(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10738,6 +11214,7 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10754,6 +11231,7 @@ function __c162(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10770,6 +11248,7 @@ function __c163(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10786,6 +11265,7 @@ function __c164(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10802,6 +11282,7 @@ function __c165(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10818,6 +11299,7 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10834,6 +11316,7 @@ function __c167(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10850,6 +11333,7 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10866,6 +11350,7 @@ function __c169(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10898,6 +11383,7 @@ function __c171(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4192, __c131, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -10915,6 +11401,7 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10931,6 +11418,7 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10961,6 +11449,7 @@ function __c175(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10990,6 +11479,7 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11019,6 +11509,7 @@ function __c179(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11046,6 +11537,7 @@ function __c180(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11082,6 +11574,7 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11105,6 +11598,7 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11133,6 +11627,7 @@ function __c185(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11149,6 +11644,7 @@ function __c186(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11165,6 +11661,7 @@ function __c187(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4192, __c131, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -11182,6 +11679,7 @@ function __c188(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11198,6 +11696,7 @@ function __c189(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11214,6 +11713,7 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11230,6 +11730,7 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11246,6 +11747,7 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11262,6 +11764,7 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11278,6 +11781,7 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11294,6 +11798,7 @@ function __c195(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11310,6 +11815,7 @@ function __c196(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11326,6 +11832,7 @@ function __c197(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11344,6 +11851,7 @@ function __c198(j: number): any {
         S.Extend(
           __S(6370, __c199, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11414,6 +11922,7 @@ function __c204(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11430,6 +11939,7 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11446,6 +11956,7 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11462,6 +11973,7 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11478,6 +11990,7 @@ function __c208(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11494,6 +12007,7 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11510,6 +12024,7 @@ function __c210(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11526,6 +12041,7 @@ function __c211(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11542,6 +12058,7 @@ function __c212(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11558,6 +12075,7 @@ function __c213(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

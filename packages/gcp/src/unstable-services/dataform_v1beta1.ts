@@ -86,6 +86,8 @@ export class NotFound
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -96,6 +98,8 @@ export interface Empty {}
 /** `CancelWorkflowInvocation` request message. */
 export type CancelWorkflowInvocationRequest = CancelOperationRequest;
 export interface CancelProjectsLocationsRepositoriesWorkflowInvocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workflow invocation resource's name. */
   name: string;
   /** Request body */
@@ -113,6 +117,8 @@ export interface CheckoutWorkspaceBranchRequest {
   createIfNotExists?: boolean | undefined;
 }
 export interface CheckoutProjectsLocationsRepositoriesWorkspacesRequest extends CheckoutWorkspaceBranchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace resource name. Format: projects/{project}/locations/{location}/repositories/{repository}/workspaces/{workspace} */
   name: string;
 }
@@ -155,6 +161,8 @@ export interface CommitRepositoryChangesRequest {
   requiredHeadCommitSha?: string | undefined;
 }
 export interface CommitProjectsLocationsRepositoriesRequest extends CommitRepositoryChangesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository's name. */
   name: string;
 }
@@ -174,12 +182,16 @@ export interface CommitWorkspaceChangesRequest {
   commitMessage?: string | undefined;
 }
 export interface CommitProjectsLocationsRepositoriesWorkspacesRequest extends CommitWorkspaceChangesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   name: string;
 }
 /** `CommitWorkspaceChanges` response message. */
 export interface CommitWorkspaceChangesResponse {}
 export interface ComputeAccessTokenStatusProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository's name. */
   name: string;
 }
@@ -316,6 +328,8 @@ export interface CompilationResult {
   workspace?: string | undefined;
 }
 export interface CreateLongRunningProjectsLocationsRepositoriesCompilationResultsRequest extends CompilationResult {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository in which to create the compilation result. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
 }
@@ -367,6 +381,8 @@ export interface Workspace {
   createTime?: string | undefined;
 }
 export interface CreateLongRunningProjectsLocationsRepositoriesWorkspacesRequest extends Workspace {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository in which to create the workspace. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
   /** Required. The ID to use for the workspace, which will become the final component of the workspace's resource name. */
@@ -392,6 +408,8 @@ export interface Folder {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsFoldersRequest extends Folder {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated: This field is not used. The resource name is generated automatically. The ID to use for the Folder, which will become the final component of the Folder's resource name. */
   folderId?: string | undefined;
   /** Required. The location in which to create the Folder. Must be in the format `projects/*\/locations/*`. */
@@ -481,12 +499,16 @@ export interface Repository {
   kmsKeyName?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesRequest extends Repository {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. */
   repositoryId?: string | undefined;
   /** Required. The location in which to create the repository. Must be in the format `projects/*\/locations/*`. */
   parent: string;
 }
 export interface CreateProjectsLocationsRepositoriesCompilationResultsRequest extends CompilationResult {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository in which to create the compilation result. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
 }
@@ -522,6 +544,8 @@ export interface ReleaseConfig {
   internalMetadata?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesReleaseConfigsRequest extends ReleaseConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the release config, which will become the final component of the release config's resource name. */
   releaseConfigId?: string | undefined;
   /** Required. The repository in which to create the release config. Must be in the format `projects/*\/locations/*\/repositories/*`. */
@@ -655,6 +679,8 @@ export interface WorkflowConfig {
   disabled?: boolean | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesWorkflowConfigsRequest extends WorkflowConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository in which to create the workflow config. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
   /** Required. The ID to use for the workflow config, which will become the final component of the workflow config's resource name. */
@@ -700,10 +726,14 @@ export interface WorkflowInvocation {
   invocationConfig?: InvocationConfig | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesWorkflowInvocationsRequest extends WorkflowInvocation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository in which to create the workflow invocation. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
 }
 export interface CreateProjectsLocationsRepositoriesWorkspacesRequest extends Workspace {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the workspace, which will become the final component of the workspace's resource name. */
   workspaceId?: string | undefined;
   /** Required. The repository in which to create the workspace. Must be in the format `projects/*\/locations/*\/repositories/*`. */
@@ -725,6 +755,8 @@ export interface TeamFolder {
   internalMetadata?: string | undefined;
 }
 export interface CreateProjectsLocationsTeamFoldersRequest extends TeamFolder {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location in which to create the TeamFolder. Must be in the format `projects/*\/locations/*`. */
   parent: string;
   /** Deprecated: This field is not used. The resource name is generated automatically. The ID to use for the TeamFolder, which will become the final component of the TeamFolder's resource name. */
@@ -738,6 +770,8 @@ export interface DeleteBranchRequest {
   branch?: string | undefined;
 }
 export interface DeleteBranchProjectsLocationsRepositoriesWorkspacesRequest extends DeleteBranchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace resource name. Format: projects/{project}/locations/{location}/repositories/{repository}/workspaces/{workspace} */
   name: string;
 }
@@ -749,40 +783,58 @@ export interface DeleteRepositoryLongRunningRequest {
   force?: boolean | undefined;
 }
 export interface DeleteLongRunningProjectsLocationsRepositoriesRequest extends DeleteRepositoryLongRunningRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository's name. */
   name: string;
 }
 export interface DeleteProjectsLocationsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Folder's name. */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository's name. */
   name: string;
   /** Optional. If set to true, child resources of this repository (compilation results and workflow invocations) will also be deleted. Otherwise, the request will only succeed if the repository has no child resources. **Note:** *This flag doesn't support deletion of workspaces, release configs or workflow configs. If any of such resources exists in the repository, the request will fail.*. */
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsRepositoriesReleaseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The release config's name. */
   name: string;
 }
 export interface DeleteProjectsLocationsRepositoriesWorkflowConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workflow config's name. */
   name: string;
 }
 export interface DeleteProjectsLocationsRepositoriesWorkflowInvocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workflow invocation resource's name. */
   name: string;
 }
 export interface DeleteProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace resource's name. */
   name: string;
 }
 export interface DeleteProjectsLocationsTeamFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The TeamFolder's name. */
   name: string;
 }
@@ -792,12 +844,16 @@ export interface DeleteFolderTreeRequest {
   force?: boolean | undefined;
 }
 export interface DeleteTreeProjectsLocationsFoldersRequest extends DeleteFolderTreeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Folder's name. Format: projects/{project}/locations/{location}/folders/{folder} */
   name: string;
 }
 /** `DeleteTeamFolderTree` request message. */
 export type DeleteTeamFolderTreeRequest = DeleteFolderTreeRequest;
 export interface DeleteTreeProjectsLocationsTeamFoldersRequest extends DeleteFolderTreeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The TeamFolder's name. Format: projects/{project}/locations/{location}/teamFolders/{team_folder} */
   name: string;
 }
@@ -807,6 +863,8 @@ export type FetchBranchesProjectsLocationsRepositoriesWorkspacesFilterEnum =
   | "REMOTE_ONLY"
   | "ALL";
 export interface FetchBranchesProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of branches to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Required. The workspace resource name. Format: projects/{project}/locations/{location}/repositories/{repository}/workspaces/{workspace} */
@@ -846,6 +904,8 @@ export interface FetchWorkspaceBranchesResponse {
   branches?: BranchMetadataList | undefined;
 }
 export interface FetchCurrentBranchProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace resource name. Format: projects/{project}/locations/{location}/repositories/{repository}/workspaces/{workspace} */
   name: string;
 }
@@ -855,6 +915,8 @@ export interface FetchCurrentWorkspaceBranchResponse {
   branchName?: string | undefined;
 }
 export interface FetchFileDiffProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
   /** Required. The file's full path including filename, relative to the workspace root. */
@@ -866,6 +928,8 @@ export interface FetchFileDiffResponse {
   formattedDiff?: string | undefined;
 }
 export interface FetchFileGitStatusesProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   name: string;
 }
@@ -889,6 +953,8 @@ export interface FetchFileGitStatusesResponse {
   uncommittedFileChanges?: UncommittedFileChangeList | undefined;
 }
 export interface FetchGitAheadBehindProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   name: string;
   /** Optional. The name of the branch in the Git remote against which this workspace should be compared. If left unset, the repository's default branch name will be used. */
@@ -902,6 +968,8 @@ export interface FetchGitAheadBehindResponse {
   commitsBehind?: number | undefined;
 }
 export interface FetchHistoryProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token received from a previous `FetchRepositoryHistory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchRepositoryHistory`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The repository's name. */
@@ -918,6 +986,8 @@ export interface FetchRepositoryHistoryResponse {
   commits?: CommitLogEntryList | undefined;
 }
 export interface FetchHistoryProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token received from a previous `FetchWorkspaceHistory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchWorkspaceHistory`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The workspace's name. */
@@ -935,6 +1005,8 @@ export interface FetchWorkspaceHistoryResponse {
   commits?: CommitLogEntryList | undefined;
 }
 export interface FetchRemoteBranchesProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository's name. */
   name: string;
 }
@@ -944,6 +1016,8 @@ export interface FetchRemoteBranchesResponse {
   branches?: StringList | undefined;
 }
 export interface GetConfigProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The config name. */
   name: string;
 }
@@ -957,6 +1031,8 @@ export interface Config {
   defaultKmsKeyName?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -993,24 +1069,32 @@ export interface Policy {
   version?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsTeamFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -1028,38 +1112,56 @@ export interface Location {
   name?: string | undefined;
 }
 export interface GetProjectsLocationsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Folder's name. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository's name. */
   name: string;
 }
 export interface GetProjectsLocationsRepositoriesCompilationResultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The compilation result's name. */
   name: string;
 }
 export interface GetProjectsLocationsRepositoriesReleaseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The release config's name. */
   name: string;
 }
 export interface GetProjectsLocationsRepositoriesWorkflowConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workflow config's name. */
   name: string;
 }
 export interface GetProjectsLocationsRepositoriesWorkflowInvocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workflow invocation resource's name. */
   name: string;
 }
 export interface GetProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   name: string;
 }
 export interface GetProjectsLocationsTeamFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The TeamFolder's name. */
   name: string;
 }
@@ -1069,12 +1171,16 @@ export interface InstallNpmPackagesRequest {
   pipelineConfig?: PipelineConfig | undefined;
 }
 export interface InstallNpmPackagesProjectsLocationsRepositoriesWorkspacesRequest extends InstallNpmPackagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
 }
 /** `InstallNpmPackages` response message. */
 export interface InstallNpmPackagesResponse {}
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
@@ -1095,6 +1201,8 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -1117,6 +1225,8 @@ export interface ListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of repositories to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Filter for the returned list. */
@@ -1139,6 +1249,8 @@ export interface ListRepositoriesResponse {
   repositories?: RepositoryList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesCompilationResultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filter for the returned list. */
   filter?: string | undefined;
   /** Optional. Page token received from a previous `ListCompilationResults` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCompilationResults`, with the exception of `page_size`, must match the call that provided the page token. */
@@ -1161,6 +1273,8 @@ export interface ListCompilationResultsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRepositoriesReleaseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token received from a previous `ListReleaseConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReleaseConfigs`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The repository in which to list release configs. Must be in the format `projects/*\/locations/*\/repositories/*`. */
@@ -1179,6 +1293,8 @@ export interface ListReleaseConfigsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesWorkflowConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository in which to list workflow configs. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
   /** Optional. Maximum number of workflow configs to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
@@ -1197,6 +1313,8 @@ export interface ListWorkflowConfigsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesWorkflowInvocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token received from a previous `ListWorkflowInvocations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkflowInvocations`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Filter for the returned list. */
@@ -1219,6 +1337,8 @@ export interface ListWorkflowInvocationsResponse {
   workflowInvocations?: WorkflowInvocationList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filter for the returned list. */
   filter?: string | undefined;
   /** Optional. Page token received from a previous `ListWorkspaces` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkspaces`, with the exception of `page_size`, must match the call that provided the page token. */
@@ -1246,6 +1366,8 @@ export interface MakeDirectoryRequest {
   path?: string | undefined;
 }
 export interface MakeDirectoryProjectsLocationsRepositoriesWorkspacesRequest extends MakeDirectoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
 }
@@ -1259,6 +1381,8 @@ export interface MoveDirectoryRequest {
   newPath?: string | undefined;
 }
 export interface MoveDirectoryProjectsLocationsRepositoriesWorkspacesRequest extends MoveDirectoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
 }
@@ -1272,6 +1396,8 @@ export interface MoveFileRequest {
   newPath?: string | undefined;
 }
 export interface MoveFileProjectsLocationsRepositoriesWorkspacesRequest extends MoveFileRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
 }
@@ -1283,6 +1409,8 @@ export interface MoveFolderRequest {
   destinationContainingFolder?: string | undefined;
 }
 export interface MoveProjectsLocationsFoldersRequest extends MoveFolderRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full resource name of the Folder to move. */
   name: string;
 }
@@ -1292,16 +1420,22 @@ export interface MoveRepositoryRequest {
   destinationContainingFolder?: string | undefined;
 }
 export interface MoveProjectsLocationsRepositoriesRequest extends MoveRepositoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full resource name of the repository to move. */
   name: string;
 }
 export interface PatchProjectsLocationsFoldersRequest extends Omit<Folder, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The Folder's name. */
   name: string;
   /** Optional. Specifies the fields to be updated in the Folder. If left unset, all fields that can be updated, will be updated. A few fields cannot be updated and will be ignored if specified in the update_mask (e.g. parent_name, team_folder_name). */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsRepositoriesRequest extends Omit<Repository, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the fields to be updated in the repository. If left unset, all fields will be updated. */
   updateMask?: string | undefined;
   /** Identifier. The repository's name. */
@@ -1311,6 +1445,8 @@ export interface PatchProjectsLocationsRepositoriesReleaseConfigsRequest extends
   ReleaseConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The release config's name. */
   name: string;
   /** Optional. Specifies the fields to be updated in the release config. If left unset, all fields will be updated. */
@@ -1320,12 +1456,16 @@ export interface PatchProjectsLocationsRepositoriesWorkflowConfigsRequest extend
   WorkflowConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the fields to be updated in the workflow config. If left unset, all fields will be updated. */
   updateMask?: string | undefined;
   /** Identifier. The workflow config's name. */
   name: string;
 }
 export interface PatchProjectsLocationsTeamFoldersRequest extends Omit<TeamFolder, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the fields to be updated in the Folder. If left unset, all fields will be updated. */
   updateMask?: string | undefined;
   /** Identifier. The TeamFolder's name. */
@@ -1339,6 +1479,8 @@ export interface PullGitCommitsRequest {
   remoteBranch?: string | undefined;
 }
 export interface PullProjectsLocationsRepositoriesWorkspacesRequest extends PullGitCommitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   name: string;
 }
@@ -1350,12 +1492,16 @@ export interface PushGitCommitsRequest {
   remoteBranch?: string | undefined;
 }
 export interface PushProjectsLocationsRepositoriesWorkspacesRequest extends PushGitCommitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   name: string;
 }
 /** `PushGitCommits` response message. */
 export interface PushGitCommitsResponse {}
 export interface QueryContentsProjectsLocationsTeamFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token received from a previous `QueryTeamFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryTeamFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
@@ -1383,6 +1529,8 @@ export interface QueryTeamFolderContentsResponse {
   entries?: TeamFolderContentsEntryList | undefined;
 }
 export interface QueryDirectoryContentsProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The Commit SHA for the commit to query from. If unset, the directory will be queried from HEAD. */
   commitSha?: string | undefined;
   /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
@@ -1423,6 +1571,8 @@ export type QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesViewEnu
   | "DIRECTORY_CONTENTS_VIEW_BASIC"
   | "DIRECTORY_CONTENTS_VIEW_METADATA";
 export interface QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the metadata to return for each directory entry. If unspecified, the default is `DIRECTORY_CONTENTS_VIEW_BASIC`. Currently the `DIRECTORY_CONTENTS_VIEW_METADATA` view is not supported by CMEK-protected workspaces. */
   view?:
     | QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesViewEnum
@@ -1445,6 +1595,8 @@ export interface QueryDirectoryContentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface QueryFolderContentsProjectsLocationsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token received from a previous `QueryFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
@@ -1472,6 +1624,8 @@ export interface QueryFolderContentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface QueryProjectsLocationsRepositoriesCompilationResultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Optional filter for the returned list. Filtering is only currently supported on the `file_path` field. */
   filter?: string | undefined;
   /** Optional. Page token received from a previous `QueryCompilationResultActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryCompilationResultActions`, with the exception of `page_size`, must match the call that provided the page token. */
@@ -1788,6 +1942,8 @@ export interface QueryCompilationResultActionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface QueryProjectsLocationsRepositoriesWorkflowInvocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of workflow invocations to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Required. The workflow invocation's name. */
@@ -1904,6 +2060,8 @@ export interface QueryWorkflowInvocationActionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface QueryUserRootContentsProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token received from a previous `QueryUserRootContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryUserRootFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. Location of the user root folder to list contents for. Format: projects/*\/locations/* */
@@ -1926,6 +2084,8 @@ export interface QueryUserRootContentsResponse {
   entries?: RootContentsEntryList | undefined;
 }
 export interface ReadFileProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The repository's name. */
   name: string;
   /** Required. Full file path to read including filename, from repository root. */
@@ -1939,6 +2099,8 @@ export interface ReadRepositoryFileResponse {
   contents?: string | undefined;
 }
 export interface ReadFileProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The file's full path including filename, relative to the workspace root. */
   path?: string | undefined;
   /** Required. The workspace's name. */
@@ -1954,6 +2116,8 @@ export interface ReadFileResponse {
 /** `RemoveDirectory` request message. */
 export type RemoveDirectoryRequest = MakeDirectoryRequest;
 export interface RemoveDirectoryProjectsLocationsRepositoriesWorkspacesRequest extends MakeDirectoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
 }
@@ -1965,6 +2129,8 @@ export interface RemoveFileRequest {
   path?: string | undefined;
 }
 export interface RemoveFileProjectsLocationsRepositoriesWorkspacesRequest extends RemoveFileRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
 }
@@ -1978,12 +2144,16 @@ export interface ResetWorkspaceChangesRequest {
   paths?: StringList | undefined;
 }
 export interface ResetProjectsLocationsRepositoriesWorkspacesRequest extends ResetWorkspaceChangesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   name: string;
 }
 /** `ResetWorkspaceChanges` response message. */
 export interface ResetWorkspaceChangesResponse {}
 export interface SearchFilesProjectsLocationsRepositoriesWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
   /** Optional. Page token received from a previous `SearchFilesRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchFilesRequest`, with the exception of `page_size`, must match the call that provided the page token. */
@@ -2019,6 +2189,8 @@ export interface SearchFilesResponse {
   searchResults?: SearchResultList | undefined;
 }
 export interface SearchProjectsLocationsTeamFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token received from a previous `SearchTeamFolders` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchTeamFolders`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of `TeamFolders` to return. The server may return fewer items than requested. If unspecified, the server will pick a default of `page_size` = 50. */
@@ -2049,18 +2221,26 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsFoldersRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsRepositoriesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsRepositoriesWorkspacesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsTeamFoldersRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2072,6 +2252,8 @@ export interface SyncWorkspaceRefsRequest {
   deepen?: number | undefined;
 }
 export interface SyncWorkspaceRefsProjectsLocationsRepositoriesWorkspacesRequest extends SyncWorkspaceRefsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace resource name. Format: projects/{project}/locations/{location}/repositories/{repository}/workspaces/{workspace} */
   name: string;
 }
@@ -2083,6 +2265,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsFoldersRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2092,18 +2276,26 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsRepositoriesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsRepositoriesWorkspacesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsTeamFoldersRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface UpdateConfigProjectsLocationsRequest extends Omit<Config, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the fields to be updated in the config. */
   updateMask?: string | undefined;
   /** Identifier. The config name. */
@@ -2117,6 +2309,8 @@ export interface WriteFileRequest {
   contents?: string | undefined;
 }
 export interface WriteFileProjectsLocationsRepositoriesWorkspacesRequest extends WriteFileRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The workspace's name. */
   workspace: string;
 }
@@ -4480,6 +4674,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(323, __c10, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4666,6 +4861,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             workspace: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4685,6 +4881,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             workspaceId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4724,6 +4921,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             folderId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -4761,6 +4959,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(580, __c18, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             repositoryId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -4849,6 +5048,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(323, __c10, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4868,6 +5068,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(674, __c21, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             releaseConfigId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -4916,6 +5117,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(808, __c25, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             workflowConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5035,6 +5237,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(864, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5085,6 +5288,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             workspaceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -5105,6 +5309,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(992, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             teamFolderId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5147,6 +5352,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1024, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5166,6 +5372,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5193,6 +5400,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5209,6 +5417,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5225,6 +5434,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -5242,6 +5452,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5258,6 +5469,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5274,6 +5486,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5290,6 +5503,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5306,6 +5520,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5324,6 +5539,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5343,6 +5559,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5360,6 +5577,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5408,6 +5626,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5432,6 +5651,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           workspace: S.String.pipe(T.Label()),
           path: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5455,6 +5675,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5488,6 +5709,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           remoteBranch: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5514,6 +5736,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5545,6 +5768,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5571,6 +5795,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5593,6 +5818,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1792, __c56, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5616,6 +5842,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5644,6 +5871,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -5692,6 +5920,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -5709,6 +5938,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -5726,6 +5956,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -5743,6 +5974,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5773,6 +6005,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5789,6 +6022,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5805,6 +6039,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5821,6 +6056,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5837,6 +6073,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1792, __c56, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5854,6 +6091,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5870,6 +6108,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5886,6 +6125,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5902,6 +6142,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5918,6 +6159,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5942,6 +6184,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2432, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             workspace: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5961,6 +6204,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5990,6 +6234,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6020,6 +6265,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -6050,6 +6296,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -6090,6 +6337,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(2592, __c81, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6107,6 +6355,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6135,6 +6384,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6163,6 +6413,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6193,6 +6444,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -6225,6 +6477,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             workspace: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6254,6 +6507,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(2848, __c89, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             workspace: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6284,6 +6538,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2848, __c89, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             workspace: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6303,6 +6558,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2944, __c92, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6332,6 +6588,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(2944, __c92, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6351,6 +6608,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6395,6 +6653,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(3043, __c95, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6441,6 +6700,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(580, __c18, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6461,6 +6721,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(674, __c21, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6481,6 +6742,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(808, __c25, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6501,6 +6763,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(992, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6528,6 +6791,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3264, __c102, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6553,6 +6817,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(3296, __c103, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6570,6 +6835,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -6606,6 +6872,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           commitSha: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -6654,6 +6921,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           path: S.optional(S.String.pipe(T.Query())),
           workspace: S.String.pipe(T.Label()),
@@ -6683,6 +6951,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6733,6 +7002,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6756,6 +7026,7 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7013,6 +7284,7 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7107,6 +7379,7 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7134,6 +7407,7 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           path: S.optional(S.String.pipe(T.Query())),
           commitSha: S.optional(S.String.pipe(T.Query())),
@@ -7152,6 +7426,7 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.optional(S.String.pipe(T.Query())),
           workspace: S.String.pipe(T.Label()),
           revision: S.optional(S.String.pipe(T.Query())),
@@ -7178,6 +7453,7 @@ function __c118(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             workspace: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7197,6 +7473,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             workspace: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7223,6 +7500,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(3840, __c120, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7240,6 +7518,7 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           workspace: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7275,6 +7554,7 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -7310,6 +7590,7 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7334,6 +7615,7 @@ function __c124(j: number): any {
         S.Extend(
           __S(4000, __c125, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7363,6 +7645,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(4000, __c125, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7382,6 +7665,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(4000, __c125, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7401,6 +7685,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(4000, __c125, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7427,6 +7712,7 @@ function __c129(j: number): any {
         S.Extend(
           __S(4128, __c129, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7446,6 +7732,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(4192, __c131, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7475,6 +7762,7 @@ function __c132(j: number): any {
         S.Extend(
           __S(4192, __c131, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7494,6 +7782,7 @@ function __c133(j: number): any {
         S.Extend(
           __S(4192, __c131, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7515,6 +7804,7 @@ function __c134(j: number): any {
         S.Extend(
           __S(4192, __c131, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7534,6 +7824,7 @@ function __c135(j: number): any {
         S.Extend(
           __S(1856, __c58, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),

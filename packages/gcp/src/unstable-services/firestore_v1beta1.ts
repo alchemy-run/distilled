@@ -133,6 +133,8 @@ export interface BatchGetDocumentsRequest {
   documents?: StringList | undefined;
 }
 export interface BatchGetProjectsDatabasesDocumentsRequest extends BatchGetDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
   database: string;
 }
@@ -295,6 +297,8 @@ export interface BatchWriteRequest {
   requestOptions?: RequestOptions | undefined;
 }
 export interface BatchWriteProjectsDatabasesDocumentsRequest extends BatchWriteRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
   database: string;
 }
@@ -333,6 +337,8 @@ export interface BeginTransactionRequest {
   requestOptions?: RequestOptions | undefined;
 }
 export interface BeginTransactionProjectsDatabasesDocumentsRequest extends BeginTransactionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
   database: string;
 }
@@ -351,6 +357,8 @@ export interface CommitRequest {
   transaction?: string | undefined;
 }
 export interface CommitProjectsDatabasesDocumentsRequest extends CommitRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
   database: string;
 }
@@ -421,6 +429,8 @@ export interface GoogleLongrunningOperation {
   response?: DocumentMap | undefined;
 }
 export interface DeleteProjectsDatabasesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, the target document must exist. When set to `false`, the target document must not exist. */
   "currentDocument.exists"?: boolean | undefined;
   /** Required. The resource name of the Document to delete. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
@@ -433,6 +443,8 @@ export interface DeleteProjectsDatabasesDocumentsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsDatabasesIndexesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The index name. For example: `projects/{project_id}/databases/{database_id}/indexes/{index_id}` */
   name: string;
 }
@@ -459,6 +471,8 @@ export interface ExecutePipelineRequest {
   structuredPipeline?: StructuredPipeline | undefined;
 }
 export interface ExecutePipelineProjectsDatabasesDocumentsRequest extends ExecutePipelineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Database identifier, in the form `projects/{project}/databases/{database}`. */
   database: string;
 }
@@ -487,10 +501,14 @@ export interface GoogleFirestoreAdminV1beta1ExportDocumentsRequest {
   outputUriPrefix?: string | undefined;
 }
 export interface ExportDocumentsProjectsDatabasesRequest extends GoogleFirestoreAdminV1beta1ExportDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Database to export. Should be of the form: `projects/{project_id}/databases/{database_id}`. */
   name: string;
 }
 export interface GetProjectsDatabasesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
   "mask.fieldPaths"?: StringList | undefined;
   /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
@@ -503,6 +521,8 @@ export interface GetProjectsDatabasesDocumentsRequest {
   readTime?: string | undefined;
 }
 export interface GetProjectsDatabasesIndexesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the index. For example: `projects/{project_id}/databases/{database_id}/indexes/{index_id}` */
   name: string;
 }
@@ -514,6 +534,8 @@ export interface GoogleFirestoreAdminV1beta1ImportDocumentsRequest {
   inputUriPrefix?: string | undefined;
 }
 export interface ImportDocumentsProjectsDatabasesRequest extends GoogleFirestoreAdminV1beta1ImportDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Database to import into. Should be of the form: `projects/{project_id}/databases/{database_id}`. */
   name: string;
 }
@@ -529,6 +551,8 @@ export interface ListCollectionIdsRequest {
   readTime?: string | undefined;
 }
 export interface ListCollectionIdsProjectsDatabasesDocumentsRequest extends ListCollectionIdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent document. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` Use `projects/{project_id}/databases/{database_id}/documents` to list top-level collections. */
   parent: string;
 }
@@ -540,6 +564,8 @@ export interface ListCollectionIdsResponse {
   collectionIds?: StringList | undefined;
 }
 export interface ListDocumentsProjectsDatabasesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` */
   parent: string;
   /** Optional. The optional ordering of the documents to return. For example: `priority desc, __name__ desc`. This mirrors the `ORDER BY` used in Firestore queries but in a string representation. When absent, documents are ordered based on `__name__ ASC`. */
@@ -739,6 +765,8 @@ export interface ListenRequest {
   labels?: StringMap | undefined;
 }
 export interface ListenProjectsDatabasesDocumentsRequest extends ListenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
   database: string;
 }
@@ -821,6 +849,8 @@ export interface ListenResponse {
   documentDelete?: DocumentDelete | undefined;
 }
 export interface ListProjectsDatabasesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of documents to return in a single response. Firestore may return fewer than this value. */
   pageSize?: number | undefined;
   /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` */
@@ -845,6 +875,8 @@ export interface ListProjectsDatabasesDocumentsRequest {
   "mask.fieldPaths"?: StringList | undefined;
 }
 export interface ListProjectsDatabasesIndexesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The database name. For example: `projects/{project_id}/databases/{database_id}` */
   parent: string;
   /** The standard List page size. */
@@ -877,6 +909,8 @@ export interface PartitionQueryRequest {
   readTime?: string | undefined;
 }
 export interface PartitionQueryProjectsDatabasesDocumentsRequest extends PartitionQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents`. Document resource names are not supported; only database resource names can be specified. */
   parent: string;
 }
@@ -910,6 +944,8 @@ export interface RollbackRequest {
   requestOptions?: RequestOptions | undefined;
 }
 export interface RollbackProjectsDatabasesDocumentsRequest extends RollbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
   database: string;
 }
@@ -965,6 +1001,8 @@ export interface RunAggregationQueryRequest {
   newTransaction?: TransactionOptions | undefined;
 }
 export interface RunAggregationQueryProjectsDatabasesDocumentsRequest extends RunAggregationQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` */
   parent: string;
 }
@@ -1023,6 +1061,8 @@ export interface RunQueryRequest {
   newTransaction?: TransactionOptions | undefined;
 }
 export interface RunQueryProjectsDatabasesDocumentsRequest extends RunQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` */
   parent: string;
 }
@@ -1055,6 +1095,8 @@ export interface WriteRequest {
   streamId?: string | undefined;
 }
 export interface WriteProjectsDatabasesDocumentsRequest extends WriteRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. This is only required in the first message. */
   database: string;
 }
@@ -1616,6 +1658,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "currentDocument.exists": S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "currentDocument.updateTime": S.optional(S.String.pipe(T.Query())),
@@ -1641,6 +1684,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1677,6 +1721,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(49, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1724,6 +1769,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(80, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1741,6 +1787,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "mask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
           "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1761,6 +1808,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1786,6 +1834,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1814,6 +1863,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(144, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1838,6 +1888,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           recursive: S.optional(S.Boolean.pipe(T.Query())),
@@ -1911,6 +1962,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(195, __c12, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2096,6 +2148,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           transaction: S.optional(S.String.pipe(T.Query())),
@@ -2122,6 +2175,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2163,6 +2217,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(256, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2222,6 +2277,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(288, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2282,6 +2338,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(309, __c19, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2359,6 +2416,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(336, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2399,6 +2457,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(352, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2438,6 +2497,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(368, __c23, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2608,6 +2668,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(480, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2727,6 +2788,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(576, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2760,6 +2822,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(592, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(

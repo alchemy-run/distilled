@@ -2068,6 +2068,8 @@ export interface BatchUpdatePresentationRequest {
   writeControl?: WriteControl | undefined;
 }
 export interface BatchUpdatePresentationsRequest extends BatchUpdatePresentationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The presentation to apply the updates to. */
   presentationId: string;
 }
@@ -2220,13 +2222,18 @@ export interface Presentation {
   /** The slide masters in the presentation. A slide master contains all common page elements and the common properties for a set of layouts. They serve three purposes: - Placeholder shapes on a master contain the default text styles and shape properties of all placeholder shapes on pages that use that master. - The master page properties define the common page properties inherited by its layouts. - Any other shapes on the master slide appear on all slides using that master, regardless of their layout. */
   masters?: PageList | undefined;
 }
-export interface CreatePresentationsRequest extends Presentation {}
+export interface CreatePresentationsRequest extends Presentation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GetPresentationsCommentsViewModeEnum =
   | "COMMENTS_VIEW_MODE_UNSPECIFIED"
   | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
   | "COMMENTS_VIEW_MODE_OMITTED"
   | "COMMENTS_VIEW_MODE_INCLUDED";
 export interface GetPresentationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the presentation to retrieve. */
   presentationId: string;
   /** The comments view mode to apply to the presentation. This allows viewing the presentation with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. */
@@ -2238,6 +2245,8 @@ export type GetPresentationsPagesCommentsViewModeEnum =
   | "COMMENTS_VIEW_MODE_OMITTED"
   | "COMMENTS_VIEW_MODE_INCLUDED";
 export interface GetPresentationsPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The comments view mode to apply to the page. This allows viewing the page with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. */
   commentsViewMode?: GetPresentationsPagesCommentsViewModeEnum | (string & {}) | undefined;
   /** The object ID of the page to retrieve. */
@@ -2253,6 +2262,8 @@ export type GetThumbnailPresentationsPagesThumbnailProperties_thumbnailSizeEnum 
   | "WIDTH2000_PX";
 export type GetThumbnailPresentationsPagesThumbnailProperties_mimeTypeEnum = "PNG";
 export interface GetThumbnailPresentationsPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The optional thumbnail image size. If you don't specify the size, the server chooses a default size of the image. */
   "thumbnailProperties.thumbnailSize"?:
     | GetThumbnailPresentationsPagesThumbnailProperties_thumbnailSizeEnum
@@ -2892,6 +2903,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(60, __c1, 28),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             presentationId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3633,7 +3645,12 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(225, __c7, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(225, __c7, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/presentations",
@@ -3670,6 +3687,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           presentationId: S.String.pipe(T.Label()),
           commentsViewMode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3687,6 +3705,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           commentsViewMode: S.optional(S.String.pipe(T.Query())),
           pageObjectId: S.String.pipe(T.Label()),
           presentationId: S.String.pipe(T.Label()),
@@ -3705,6 +3724,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "thumbnailProperties.thumbnailSize": S.optional(S.String.pipe(T.Query())),
           pageObjectId: S.String.pipe(T.Label()),
           presentationId: S.String.pipe(T.Label()),

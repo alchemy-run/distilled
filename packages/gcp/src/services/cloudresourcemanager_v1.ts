@@ -91,16 +91,22 @@ export interface ClearOrgPolicyRequest {
   etag?: string | undefined;
 }
 export interface ClearOrgPolicyFoldersRequest extends ClearOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource for the `Policy` to clear. */
   resource: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface ClearOrgPolicyOrganizationsRequest extends ClearOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource for the `Policy` to clear. */
   resource: string;
 }
 export interface ClearOrgPolicyProjectsRequest extends ClearOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource for the `Policy` to clear. */
   resource: string;
 }
@@ -120,7 +126,10 @@ export interface Lien {
   /** Concise user-visible strings indicating why an action cannot be performed on a resource. Maximum length of 200 characters. Example: 'Holds production API key' */
   reason?: string | undefined;
 }
-export interface CreateLiensRequest extends Lien {}
+export interface CreateLiensRequest extends Lien {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type StringMap = { [key: string]: string | undefined };
 export type ProjectManagementTypeEnum = "MANAGEMENT_TYPE_UNSPECIFIED" | "SELF_MANAGED" | "HUB";
 export type ProjectLifecycleStateEnum =
@@ -160,7 +169,10 @@ export interface Project {
   /** An optional reference to a parent Resource. Supported parent types include "organization" and "folder". Once set, the parent cannot be cleared. The `parent` can be set on creation or using the `UpdateProject` method; the end user must have the `resourcemanager.projects.create` permission on the parent. */
   parent?: ResourceId | undefined;
 }
-export interface CreateProjectsRequest extends Project {}
+export interface CreateProjectsRequest extends Project {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
@@ -186,16 +198,22 @@ export interface Operation {
   done?: boolean | undefined;
 }
 export interface DeleteLiensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name/identifier of the Lien to delete. */
   name: string;
 }
 export interface DeleteProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Project ID (for example, `foo-bar-123`). Required. */
   projectId: string;
 }
 /** The request sent to the GetAncestry method. */
 export interface GetAncestryRequest {}
 export interface GetAncestryProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Project ID (for example, `my-project-123`). */
   projectId: string;
   /** Request body */
@@ -218,6 +236,8 @@ export interface GetEffectiveOrgPolicyRequest {
   constraint?: string | undefined;
 }
 export interface GetEffectiveOrgPolicyFoldersRequest extends GetEffectiveOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the resource to start computing the effective `Policy`. */
   resource: string;
 }
@@ -260,10 +280,14 @@ export interface OrgPolicy {
   constraint?: string | undefined;
 }
 export interface GetEffectiveOrgPolicyOrganizationsRequest extends GetEffectiveOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the resource to start computing the effective `Policy`. */
   resource: string;
 }
 export interface GetEffectiveOrgPolicyProjectsRequest extends GetEffectiveOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the resource to start computing the effective `Policy`. */
   resource: string;
 }
@@ -278,6 +302,8 @@ export interface GetIamPolicyRequest {
   options?: GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyOrganizationsRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -335,18 +361,26 @@ export interface Policy {
   etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetLiensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name/identifier of the Lien. */
   name: string;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the Organization to fetch. This is the organization's relative path in the API, formatted as "organizations/[organizationId]". For example, "organizations/1234". */
   name: string;
 }
@@ -378,18 +412,26 @@ export interface GetOrgPolicyRequest {
   constraint?: string | undefined;
 }
 export interface GetOrgPolicyFoldersRequest extends GetOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource the `Policy` is set on. */
   resource: string;
 }
 export interface GetOrgPolicyOrganizationsRequest extends GetOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource the `Policy` is set on. */
   resource: string;
 }
 export interface GetOrgPolicyProjectsRequest extends GetOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource the `Policy` is set on. */
   resource: string;
 }
 export interface GetProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Project ID (for example, `my-project-123`). */
   projectId: string;
 }
@@ -401,6 +443,8 @@ export interface ListAvailableOrgPolicyConstraintsRequest {
   pageSize?: number | undefined;
 }
 export interface ListAvailableOrgPolicyConstraintsFoldersRequest extends ListAvailableOrgPolicyConstraintsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource to list `Constraints` for. */
   resource: string;
 }
@@ -440,14 +484,20 @@ export interface ListAvailableOrgPolicyConstraintsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAvailableOrgPolicyConstraintsOrganizationsRequest extends ListAvailableOrgPolicyConstraintsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource to list `Constraints` for. */
   resource: string;
 }
 export interface ListAvailableOrgPolicyConstraintsProjectsRequest extends ListAvailableOrgPolicyConstraintsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource to list `Constraints` for. */
   resource: string;
 }
 export interface ListLiensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. This is a suggestion for the server. The server can return fewer liens than requested. If unspecified, server picks an appropriate default. */
   pageSize?: number | undefined;
   /** Required. The name of the resource to list all attached Liens. For example, `projects/1234`. (google.api.field_policy).resource_type annotation is not set since the parent depends on the meta api implementation. This field could be a project or other sub project resources. */
@@ -471,6 +521,8 @@ export interface ListOrgPoliciesRequest {
   pageToken?: string | undefined;
 }
 export interface ListOrgPoliciesFoldersRequest extends ListOrgPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource to list Policies for. */
   resource: string;
 }
@@ -483,14 +535,20 @@ export interface ListOrgPoliciesResponse {
   policies?: OrgPolicyList | undefined;
 }
 export interface ListOrgPoliciesOrganizationsRequest extends ListOrgPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource to list Policies for. */
   resource: string;
 }
 export interface ListOrgPoliciesProjectsRequest extends ListOrgPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource to list Policies for. */
   resource: string;
 }
 export interface ListProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A pagination token returned from a previous call to ListProjects that indicates from where listing should continue. */
   pageToken?: string | undefined;
   /** Optional. An expression for filtering the results of the request. Filter rules are case insensitive. If multiple fields are included in a filter query, the query will return results that match any of the fields. Some eligible fields for filtering are: + `name` + `id` + `labels.` (where *key* is the name of a label) + `parent.type` + `parent.id` + `lifecycleState` Some examples of filter queries: | Query | Description | |------------------|-----------------------------------------------------| | name:how* | The project's name starts with "how". | | name:Howl | The project's name is `Howl` or `howl`. | | name:HOWL | Equivalent to above. | | NAME:howl | Equivalent to above. | | labels.color:* | The project has the label `color`. | | labels.color:red | The project's label `color` has the value `red`. | | labels.color:red labels.size:big | The project's label `color` has the value `red` or its label `size` has the value `big`. | | lifecycleState:DELETE_REQUESTED | Only show projects that are pending deletion.| If no filter is specified, the call will return projects for which the user has the `resourcemanager.projects.get` permission. NOTE: To perform a by-parent query (eg., what projects are directly in a Folder), the caller must have the `resourcemanager.projects.list` permission on the parent and the filter must contain both a `parent.type` and a `parent.id` restriction (example: "parent.type:folder parent.id:123"). In this case an alternate search index is used which provides more consistent results. */
@@ -515,7 +573,10 @@ export interface SearchOrganizationsRequest {
   /** The maximum number of Organizations to return in the response. The server can return fewer organizations than requested. If unspecified, server picks an appropriate default. */
   pageSize?: number | undefined;
 }
-export interface SearchOrganizationsRequest_ extends SearchOrganizationsRequest {}
+export interface SearchOrganizationsRequest_ extends SearchOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type OrganizationList = Array<Organization>;
 /** The response returned from the `SearchOrganizations` method. */
 export interface SearchOrganizationsResponse {
@@ -532,10 +593,14 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyOrganizationsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -545,14 +610,20 @@ export interface SetOrgPolicyRequest {
   policy?: OrgPolicy | undefined;
 }
 export interface SetOrgPolicyFoldersRequest extends SetOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the resource to attach the `Policy`. */
   resource: string;
 }
 export interface SetOrgPolicyOrganizationsRequest extends SetOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the resource to attach the `Policy`. */
   resource: string;
 }
 export interface SetOrgPolicyProjectsRequest extends SetOrgPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the resource to attach the `Policy`. */
   resource: string;
 }
@@ -562,6 +633,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsOrganizationsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -571,18 +644,24 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 /** The request sent to the UndeleteProject method. */
 export type UndeleteProjectRequest = GetAncestryRequest;
 export interface UndeleteProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project ID (for example, `foo-bar-123`). */
   projectId: string;
   /** Request body */
   body?: GetAncestryRequest | undefined;
 }
 export interface UpdateProjectsRequest extends Omit<Project, "projectId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID (for example, `my-project-123`). Required. */
   projectId: string;
 }
@@ -1355,6 +1434,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1371,6 +1451,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           body: S.optional(__S(336, __c42, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1404,6 +1485,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1465,6 +1547,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1484,6 +1567,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1503,6 +1587,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(65, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1588,6 +1673,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(65, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1605,6 +1691,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1621,6 +1708,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1637,6 +1725,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1675,6 +1764,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1694,6 +1784,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1713,6 +1804,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1730,6 +1822,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1748,6 +1841,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(160, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1806,6 +1900,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(160, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1825,6 +1920,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(160, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1842,6 +1938,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1871,6 +1968,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(200, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1910,6 +2008,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(200, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1929,6 +2028,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(200, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1946,6 +2046,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1980,7 +2081,12 @@ function __c29(j: number): any {
       ).annotate({ identifier: "SearchOrganizationsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(232, __c29, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(232, __c29, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/organizations:search",
@@ -2006,6 +2112,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(248, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2036,6 +2143,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(248, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2055,6 +2163,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(272, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2084,6 +2193,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(272, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2103,6 +2213,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(272, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2122,6 +2233,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(304, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2151,6 +2263,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(304, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2170,6 +2283,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(328, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2204,6 +2318,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           body: S.optional(__S(336, __c42, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2223,6 +2338,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(425, __c53, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2242,6 +2358,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(328, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2261,6 +2378,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(328, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2277,7 +2395,12 @@ function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(384, __c48, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(384, __c48, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/liens",
@@ -2312,7 +2435,12 @@ function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(425, __c53, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(425, __c53, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/projects",
@@ -2386,6 +2514,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

@@ -104,6 +104,8 @@ export interface AddSubnetworkRequest {
   subnetwork?: string | undefined;
 }
 export interface AddSubnetworkServicesRequest extends AddSubnetworkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A tenant project in the service producer organization, in the following format: services/{service}/{collection-id}/{resource-id}. {collection-id} is the cloud resource collection type that represents the tenant project. Only `projects` are supported. {resource-id} is the tenant project numeric id, such as `123456`. {service} the name of the peering service, such as `service-peering.example.com`. This service must already be enabled in the service consumer's project. */
   parent: string;
 }
@@ -143,14 +145,20 @@ export interface GoogleCloudServicenetworkingV1betaConnection {
   peering?: string | undefined;
 }
 export interface CreateServicesConnectionsRequest extends GoogleCloudServicenetworkingV1betaConnection {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The service that is managing peering connectivity for a service producer's organization. For Google services that support this functionality, this value is `services/servicenetworking.googleapis.com`. */
   parent: string;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListServicesConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The service that is managing peering connectivity for a service producer's organization. For Google services that support this functionality, this value is `services/servicenetworking.googleapis.com`. If you specify `-` as the parameter value, all configured public peering services are listed. */
   parent: string;
   /** The name of service consumer's VPC network that's connected with service producer network through a private connection. The network name must be in the following format: `projects/{project}/global/networks/{network}`. {project} is a project number, such as in `12345` that includes the VPC service consumer's VPC network. {network} is the name of the service consumer's VPC network. */
@@ -171,10 +179,14 @@ export interface SearchRangeRequest {
   network?: string | undefined;
 }
 export interface SearchRangeServicesRequest extends SearchRangeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. This is in a form services/{service}. {service} the name of the private access management service, for example 'service-peering.example.com'. */
   parent: string;
 }
 export interface UpdateConnectionsServicesRequest extends GoogleCloudServicenetworkingV1betaConnection {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The service producer peering service that is managing peering connectivity for a service producer organization. For Google services that support this functionality, this is `services/servicenetworking.googleapis.com`. */
   name: string;
   /** If a previously defined allocated range is removed, force flag must be set to true. */
@@ -321,6 +333,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -372,6 +385,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(16, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -402,6 +416,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -418,6 +433,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           network: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -452,6 +468,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(28, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -471,6 +488,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(16, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             force: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),

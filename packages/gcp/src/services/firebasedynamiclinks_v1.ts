@@ -205,7 +205,10 @@ export interface CreateManagedShortLinkRequest {
   /** Information about the Dynamic Link to be shortened. [Learn more](https://firebase.google.com/docs/reference/dynamic-links/link-shortener). */
   dynamicLinkInfo?: DynamicLinkInfo | undefined;
 }
-export interface CreateManagedShortLinksRequest extends CreateManagedShortLinkRequest {}
+export interface CreateManagedShortLinksRequest extends CreateManagedShortLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DynamicLinkWarningWarningCodeEnum =
   | "CODE_UNSPECIFIED"
   | "NOT_IN_PROJECT_ANDROID_PACKAGE_NAME"
@@ -290,7 +293,10 @@ export interface CreateShortDynamicLinkRequest {
   /** Google SDK version. Version takes the form "$major.$minor.$patch" */
   sdkVersion?: string | undefined;
 }
-export interface CreateShortLinksRequest extends CreateShortDynamicLinkRequest {}
+export interface CreateShortLinksRequest extends CreateShortDynamicLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response to create a short Dynamic Link. */
 export interface CreateShortDynamicLinkResponse {
   /** Preview link to show the link flow chart. (debug info.) */
@@ -301,6 +307,8 @@ export interface CreateShortDynamicLinkResponse {
   shortLink?: string | undefined;
 }
 export interface GetLinkStatsV1Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Google SDK version. Version takes the form "$major.$minor.$patch" */
   sdkVersion?: string | undefined;
   /** Dynamic Link URL. e.g. https://abcd.app.goo.gl/wxyz */
@@ -386,7 +394,10 @@ export interface GetIosPostInstallAttributionRequest {
   /** Google SDK version. Version takes the form "$major.$minor.$patch" */
   sdkVersion?: string | undefined;
 }
-export interface InstallAttributionV1Request extends GetIosPostInstallAttributionRequest {}
+export interface InstallAttributionV1Request extends GetIosPostInstallAttributionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GetIosPostInstallAttributionResponseRequestIpVersionEnum =
   | "UNKNOWN_IP_VERSION"
   | "IP_V4"
@@ -440,7 +451,10 @@ export interface GetIosReopenAttributionRequest {
   /** FDL link to be verified from an app universal link open. The FDL link can be one of: 1) short FDL. e.g. .page.link/, or 2) long FDL. e.g. .page.link/?{query params}, or 3) Invite FDL. e.g. .page.link/i/ */
   requestedLink?: string | undefined;
 }
-export interface ReopenAttributionV1Request extends GetIosReopenAttributionRequest {}
+export interface ReopenAttributionV1Request extends GetIosReopenAttributionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response for iSDK to get reopen attribution for app universal link open deeplinking. This endpoint is meant for only iOS requests. */
 export interface GetIosReopenAttributionResponse {
   /** Scion source value to be propagated by iSDK to Scion at app-reopen. */
@@ -574,7 +588,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CreateManagedShortLinkRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(0, __c0, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(0, __c0, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/managedShortLinks:create",
@@ -725,7 +744,12 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateShortDynamicLinkRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(48, __c3, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(48, __c3, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/shortLinks",
@@ -748,6 +772,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sdkVersion: S.optional(S.String.pipe(T.Query())),
           dynamicLink: S.String.pipe(T.Label()),
           durationDays: S.optional(S.String.pipe(T.Query())),
@@ -807,7 +832,12 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetIosPostInstallAttributionRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(81, __c5, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(81, __c5, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/installAttribution",
@@ -850,7 +880,12 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetIosReopenAttributionRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(96, __c6, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(96, __c6, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/reopenAttribution",

@@ -90,6 +90,8 @@ export interface AddPublicKeyRequest {
   key?: string | undefined;
 }
 export interface AddPublicKeyUsersEnvironmentsRequest extends AddPublicKeyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Environment this key should be added to, e.g. `users/me/environments/default`. */
   environment: string;
 }
@@ -127,12 +129,16 @@ export interface AuthorizeEnvironmentRequest {
   idToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface AuthorizeUsersEnvironmentsRequest extends AuthorizeEnvironmentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource that should receive the credentials, for example `users/me/environments/default` or `users/someone@example.com/environments/default`. */
   name: string;
 }
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -141,10 +147,14 @@ export interface CancelOperationsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface GenerateAccessTokenUsersEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The environment to generate the access token for. */
   environment: string;
   /** Desired expiration time of the access token. This value must be at most 24 hours in the future. If a value is not specified, the token's expiration time will be set to a default value of 1 hour in the future. */
@@ -158,10 +168,14 @@ export interface GenerateAccessTokenResponse {
   accessToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetUsersEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the requested resource, for example `users/me/environments/default` or `users/someone@example.com/environments/default`. */
   name: string;
 }
@@ -194,6 +208,8 @@ export interface Environment {
   sshPort?: number | undefined;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
@@ -221,6 +237,8 @@ export interface RemovePublicKeyRequest {
   key?: string | undefined;
 }
 export interface RemovePublicKeyUsersEnvironmentsRequest extends RemovePublicKeyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Environment this key should be removed from, e.g. `users/me/environments/default`. */
   environment: string;
 }
@@ -232,6 +250,8 @@ export interface StartEnvironmentRequest {
   publicKeys?: StringList | undefined;
 }
 export interface StartUsersEnvironmentsRequest extends StartEnvironmentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the resource that should be started, for example `users/me/environments/default` or `users/someone@example.com/environments/default`. */
   name: string;
 }
@@ -442,6 +462,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -478,6 +499,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -510,6 +532,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(24, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             environment: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -536,6 +559,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(16, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -555,6 +579,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(24, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             environment: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -618,6 +643,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(32, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -635,6 +661,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(40, __c10, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -658,6 +685,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -674,6 +702,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           environment: S.String.pipe(T.Label()),
           expireTime: S.optional(S.String.pipe(T.Query())),
           ttl: S.optional(S.String.pipe(T.Query())),
@@ -698,6 +727,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

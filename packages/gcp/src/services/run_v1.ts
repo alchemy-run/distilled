@@ -86,6 +86,8 @@ export class NotFound
 /** Request message for cancelling an execution. */
 export interface CancelExecutionRequest {}
 export interface CancelNamespacesExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the execution to cancel. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
   /** Request body */
@@ -580,6 +582,8 @@ export interface DomainMapping {
   spec?: DomainMappingSpec | undefined;
 }
 export interface CreateNamespacesDomainmappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The namespace in which the domain mapping should be created. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
@@ -625,6 +629,8 @@ export interface Instance {
   spec?: InstanceSpec | undefined;
 }
 export interface CreateNamespacesInstancesRequest extends Instance {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** Required. The resource's parent. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/instances` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` Parent resource namespace. */
@@ -691,6 +697,8 @@ export interface Job {
   spec?: JobSpec | undefined;
 }
 export interface CreateNamespacesJobsRequest extends Job {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The namespace in which the job should be created. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
   /** Optional. Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
@@ -784,6 +792,8 @@ export interface Service {
   spec?: ServiceSpec | undefined;
 }
 export interface CreateNamespacesServicesRequest extends Service {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource's parent. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/services` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` */
   parent: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
@@ -833,24 +843,32 @@ export interface WorkerPool {
   apiVersion?: string | undefined;
 }
 export interface CreateNamespacesWorkerpoolsRequest extends WorkerPool {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource's parent. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/workerpools` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` */
   parent: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
 }
 export interface CreateProjectsLocationsDomainmappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** Required. The namespace in which the domain mapping should be created. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
 }
 export interface CreateProjectsLocationsServicesRequest extends Service {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource's parent. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/services` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` */
   parent: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
 }
 export interface DeleteNamespacesDomainmappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud Run currently ignores this parameter. */
   apiVersion?: string | undefined;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
@@ -912,6 +930,8 @@ export interface Status {
   code?: number | undefined;
 }
 export interface DeleteNamespacesExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the propagation policy of delete. Cloud Run currently ignores this setting. */
   propagationPolicy?: string | undefined;
   /** Required. The name of the execution to delete. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
@@ -922,6 +942,8 @@ export interface DeleteNamespacesExecutionsRequest {
   apiVersion?: string | undefined;
 }
 export interface DeleteNamespacesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the propagation policy of delete. Cloud Run currently ignores this setting, and deletes in the background. Please see kubernetes.io/docs/concepts/workloads/controllers/garbage-collection/ for more information. */
   propagationPolicy?: string | undefined;
   /** Required. The fully qualified name of the Instance to delete. It can be any of the following forms: * `namespaces/{project_id_or_number}/instances/{instance_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/instances/{instance_name}` * `projects/{project_id_or_number}/regions/{region}/instances/{instance_name}` Parent resource namespace. */
@@ -934,6 +956,8 @@ export interface DeleteNamespacesInstancesRequest {
   apiVersion?: string | undefined;
 }
 export interface DeleteNamespacesJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Cloud Run currently ignores this parameter. */
   apiVersion?: string | undefined;
   /** Required. The name of the job to delete. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
@@ -946,6 +970,8 @@ export interface DeleteNamespacesJobsRequest {
   dryRun?: string | undefined;
 }
 export interface DeleteNamespacesRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud Run currently ignores this parameter. */
   apiVersion?: string | undefined;
   /** Specifies the propagation policy of delete. Cloud Run currently ignores this setting, and deletes in the background. */
@@ -958,6 +984,8 @@ export interface DeleteNamespacesRevisionsRequest {
   dryRun?: string | undefined;
 }
 export interface DeleteNamespacesServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Not supported, and ignored by Cloud Run. */
   apiVersion?: string | undefined;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
@@ -970,12 +998,16 @@ export interface DeleteNamespacesServicesRequest {
   kind?: string | undefined;
 }
 export interface DeleteNamespacesWorkerpoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the worker pool to delete. It can be any of the following forms: * `namespaces/{project_id_or_number}/workerpools/{worker_pool_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/workerpools/{worker_pool_name}` * `projects/{project_id_or_number}/regions/{region}/workerpools/{worker_pool_name}` */
   name: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
 }
 export interface DeleteProjectsLocationsDomainmappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the domain mapping to delete. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
   /** Cloud Run currently ignores this parameter. */
@@ -988,12 +1020,16 @@ export interface DeleteProjectsLocationsDomainmappingsRequest {
   dryRun?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsLocationsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** The name of the revision to delete. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
@@ -1006,6 +1042,8 @@ export interface DeleteProjectsLocationsRevisionsRequest {
   apiVersion?: string | undefined;
 }
 export interface DeleteProjectsLocationsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** Required. The fully qualified name of the service to delete. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
@@ -1018,6 +1056,8 @@ export interface DeleteProjectsLocationsServicesRequest {
   propagationPolicy?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -1077,24 +1117,32 @@ export interface Policy {
   etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetIamPolicyProjectsLocationsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetIamPolicyProjectsLocationsWorkerpoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetNamespacesConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the configuration to retrieve. For Cloud Run, replace {namespace_id} with the project ID or number. */
   name: string;
 }
@@ -1128,22 +1176,32 @@ export interface Configuration {
   spec?: ConfigurationSpec | undefined;
 }
 export interface GetNamespacesDomainmappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the domain mapping to retrieve. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
 export interface GetNamespacesExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the execution to retrieve. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
 export interface GetNamespacesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the Instance to retrieve. It can be any of the following forms: * `namespaces/{project_id_or_number}/instances/{instance_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/instances/{instance_name}` * `projects/{project_id_or_number}/regions/{region}/instances/{instance_name}` Parent resource namespace. */
   name: string;
 }
 export interface GetNamespacesJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the job to retrieve. It takes the form namespaces/{namespace}/jobs/{job_name} and the `endpoint` must be regional. Replace {namespace} with the project ID or number. */
   name: string;
 }
 export interface GetNamespacesRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the revision to retrieve. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
@@ -1197,6 +1255,8 @@ export interface Revision {
   spec?: RevisionSpec | undefined;
 }
 export interface GetNamespacesRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the route to retrieve. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
@@ -1232,10 +1292,14 @@ export interface Route {
   spec?: RouteSpec | undefined;
 }
 export interface GetNamespacesServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the service to retrieve. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
   name: string;
 }
 export interface GetNamespacesTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the task to retrieve. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
@@ -1292,18 +1356,26 @@ export interface Task {
   kind?: string | undefined;
 }
 export interface GetNamespacesWorkerpoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the worker pool to retrieve. It can be any of the following forms: * `namespaces/{project_id_or_number}/workerpools/{worker_pool_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/workerpools/{worker_pool_name}` * `projects/{project_id_or_number}/regions/{region}/workerpools/{worker_pool_name}` */
   name: string;
 }
 export interface GetProjectsLocationsConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the configuration to retrieve. For Cloud Run, replace {namespace_id} with the project ID or number. */
   name: string;
 }
 export interface GetProjectsLocationsDomainmappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the domain mapping to retrieve. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -1321,18 +1393,26 @@ export interface GoogleLongrunningOperation {
   response?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the revision to retrieve. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
 export interface GetProjectsLocationsRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the route to retrieve. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
 export interface GetProjectsLocationsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the service to retrieve. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
   name: string;
 }
 export interface ListNamespacesAuthorizeddomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent Project resource. Example: `projects/myproject`. */
   parent: string;
   /** Maximum results to return per page. */
@@ -1356,6 +1436,8 @@ export interface ListAuthorizedDomainsResponse {
   domains?: AuthorizedDomainList | undefined;
 }
 export interface ListNamespacesConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Encoded string to continue paging. */
   continue?: string | undefined;
   /** Not supported by Cloud Run. */
@@ -1388,6 +1470,8 @@ export interface ListConfigurationsResponse {
   apiVersion?: string | undefined;
 }
 export interface ListNamespacesDomainmappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The namespace from which the domain mappings should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
   /** Not currently used by Cloud Run. */
@@ -1420,6 +1504,8 @@ export interface ListDomainMappingsResponse {
   metadata?: ListMeta | undefined;
 }
 export interface ListNamespacesExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
   includeUninitialized?: boolean | undefined;
   /** Optional. Not supported by Cloud Run. */
@@ -1452,6 +1538,8 @@ export interface ListExecutionsResponse {
   apiVersion?: string | undefined;
 }
 export interface ListNamespacesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
   includeUninitialized?: boolean | undefined;
   /** Optional. Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
@@ -1484,6 +1572,8 @@ export interface ListInstancesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListNamespacesJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of records that should be returned. */
   limit?: number | undefined;
   /** Optional. Not supported by Cloud Run. */
@@ -1516,6 +1606,8 @@ export interface ListJobsResponse {
   metadata?: ListMeta | undefined;
 }
 export interface ListNamespacesRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of records that should be returned. */
   limit?: number | undefined;
   /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
@@ -1548,6 +1640,8 @@ export interface ListRevisionsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListNamespacesRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
   watch?: boolean | undefined;
   /** Optional. Encoded string to continue paging. */
@@ -1580,6 +1674,8 @@ export interface ListRoutesResponse {
   apiVersion?: string | undefined;
 }
 export interface ListNamespacesServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of records that should be returned. */
   limit?: number | undefined;
   /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
@@ -1612,6 +1708,8 @@ export interface ListServicesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListNamespacesTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
   watch?: boolean | undefined;
   /** Optional. Not supported by Cloud Run. */
@@ -1644,6 +1742,8 @@ export interface ListTasksResponse {
   metadata?: ListMeta | undefined;
 }
 export interface ListNamespacesWorkerpoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of records that should be returned. */
   limit?: number | undefined;
   /** =, !=, exists, in, and notIn. */
@@ -1668,6 +1768,8 @@ export interface ListWorkerPoolsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsAuthorizeddomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent Project resource. Example: `projects/myproject`. */
   parent: string;
   /** Maximum results to return per page. */
@@ -1676,6 +1778,8 @@ export interface ListProjectsAuthorizeddomainsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
@@ -1709,6 +1813,8 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAuthorizeddomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
   /** Name of the parent Project resource. Example: `projects/myproject`. */
@@ -1717,6 +1823,8 @@ export interface ListProjectsLocationsAuthorizeddomainsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Encoded string to continue paging. */
   continue?: string | undefined;
   /** Not supported by Cloud Run. */
@@ -1735,6 +1843,8 @@ export interface ListProjectsLocationsConfigurationsRequest {
   watch?: boolean | undefined;
 }
 export interface ListProjectsLocationsDomainmappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
   fieldSelector?: string | undefined;
   /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
@@ -1753,6 +1863,8 @@ export interface ListProjectsLocationsDomainmappingsRequest {
   limit?: number | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of records that should be returned. Requested page size cannot exceed 100. If not set or set to less than or equal to 0, the default page size is 100. . */
   pageSize?: number | undefined;
   /** Token identifying which result to start with, which is returned by a previous list call. */
@@ -1775,6 +1887,8 @@ export interface GoogleLongrunningListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
   fieldSelector?: string | undefined;
   /** The namespace from which the revisions should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
@@ -1793,6 +1907,8 @@ export interface ListProjectsLocationsRevisionsRequest {
   continue?: string | undefined;
 }
 export interface ListProjectsLocationsRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
   labelSelector?: string | undefined;
   /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
@@ -1811,6 +1927,8 @@ export interface ListProjectsLocationsRoutesRequest {
   fieldSelector?: string | undefined;
 }
 export interface ListProjectsLocationsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Encoded string to continue paging. */
   continue?: string | undefined;
   /** Not supported, and ignored by Cloud Run. */
@@ -1829,30 +1947,40 @@ export interface ListProjectsLocationsServicesRequest {
   limit?: number | undefined;
 }
 export interface ReplaceInstanceNamespacesInstancesRequest extends Instance {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** Required. The fully qualified name of the Instance being replaced. It can be any of the following forms: * `namespaces/{project_id_or_number}/instances/{instance_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/instances/{instance_name}` * `projects/{project_id_or_number}/regions/{region}/instances/{instance_name}` Parent resource namespace. */
   name: string;
 }
 export interface ReplaceJobNamespacesJobsRequest extends Job {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** Required. The name of the job being replaced. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
 export interface ReplaceServiceNamespacesServicesRequest extends Service {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the service to replace. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
   name: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
 }
 export interface ReplaceServiceProjectsLocationsServicesRequest extends Service {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the service to replace. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
   name: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
 }
 export interface ReplaceWorkerPoolNamespacesWorkerpoolsRequest extends WorkerPool {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** Required. The fully qualified name of the worker pool to replace. It can be any of the following forms: * `namespaces/{project_id_or_number}/workerpools/{worker_pool_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/workerpools/{worker_pool_name}` * `projects/{project_id_or_number}/regions/{region}/workerpools/{worker_pool_name}` */
@@ -1887,6 +2015,8 @@ export interface RunJobRequest {
   overrides?: Overrides | undefined;
 }
 export interface RunNamespacesJobsRequest extends RunJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the job to run. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
@@ -1898,18 +2028,26 @@ export interface SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsInstancesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsJobsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsServicesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsWorkerpoolsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1919,12 +2057,16 @@ export interface StartInstanceRequest {
   dryRun?: string | undefined;
 }
 export interface StartNamespacesInstancesRequest extends StartInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Instance to run. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
 /** Request message for stopping a running Instance. */
 export type StopInstanceRequest = StartInstanceRequest;
 export interface StopNamespacesInstancesRequest extends StartInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Instance to run. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
@@ -1934,6 +2076,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsInstancesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1943,14 +2087,20 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsJobsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsServicesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsWorkerpoolsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1960,6 +2110,8 @@ export interface GoogleLongrunningWaitOperationRequest {
   timeout?: string | undefined;
 }
 export interface WaitProjectsLocationsOperationsRequest extends GoogleLongrunningWaitOperationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to wait on. */
   name: string;
 }
@@ -3526,6 +3678,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2084, __c65, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dryRun: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -3546,6 +3699,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(3426, __c107, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dryRun: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3564,6 +3718,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           apiVersion: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
@@ -3632,6 +3787,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String.pipe(T.Query())),
@@ -3651,6 +3807,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String.pipe(T.Query())),
@@ -3671,6 +3828,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           apiVersion: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String.pipe(T.Query())),
@@ -3691,6 +3849,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           apiVersion: S.optional(S.String.pipe(T.Query())),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3711,6 +3870,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           apiVersion: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
@@ -3731,6 +3891,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           dryRun: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3748,6 +3909,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String.pipe(T.Query())),
           apiVersion: S.optional(S.String.pipe(T.Query())),
@@ -3764,6 +3926,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -3776,6 +3939,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String.pipe(T.Query())),
@@ -3792,6 +3956,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String.pipe(T.Query())),
@@ -3808,6 +3973,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -3875,6 +4041,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -3892,6 +4059,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -3909,6 +4077,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -3926,6 +4095,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3971,6 +4141,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3987,6 +4158,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4003,6 +4175,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4019,6 +4192,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4035,6 +4209,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4095,6 +4270,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4141,6 +4317,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4157,6 +4334,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4228,6 +4406,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4244,6 +4423,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -4256,6 +4436,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -4268,6 +4449,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -4294,6 +4476,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -4706,6 +4889,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -4718,6 +4902,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -4730,6 +4915,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -4742,6 +4928,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4780,6 +4967,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
@@ -4819,6 +5007,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
@@ -4858,6 +5047,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
           watch: S.optional(S.Boolean.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
@@ -4893,6 +5083,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
           watch: S.optional(S.Boolean.pipe(T.Query())),
@@ -4928,6 +5119,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -4963,6 +5155,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -5004,6 +5197,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(2084, __c65, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dryRun: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5064,6 +5258,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           watch: S.optional(S.Boolean.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
@@ -5103,6 +5298,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
@@ -5142,6 +5338,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           watch: S.optional(S.Boolean.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
@@ -5177,6 +5374,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5208,6 +5406,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5226,6 +5425,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(1376, __c43, 0).pipe(T.Query())),
@@ -5265,6 +5465,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5283,6 +5484,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -5306,6 +5508,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
           watch: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5329,6 +5532,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -5361,6 +5565,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2530, __c79, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dryRun: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -5413,6 +5618,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
@@ -5436,6 +5642,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
           watch: S.optional(S.Boolean.pipe(T.Query())),
@@ -5459,6 +5666,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           watch: S.optional(S.Boolean.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
@@ -5484,6 +5692,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(2530, __c79, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dryRun: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5504,6 +5713,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(2948, __c92, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dryRun: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5524,6 +5734,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(3426, __c107, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             dryRun: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5544,6 +5755,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(3426, __c107, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             dryRun: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5560,6 +5772,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(3556, __c111, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dryRun: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5606,6 +5819,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(2819, __c88, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5625,6 +5839,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5655,6 +5870,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2948, __c92, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dryRun: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5723,6 +5939,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5742,6 +5959,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5761,6 +5979,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5780,6 +5999,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5809,6 +6029,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5828,6 +6049,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(3200, __c100, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5857,6 +6079,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(3200, __c100, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5876,6 +6099,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3200, __c100, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5895,6 +6119,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(3200, __c100, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5920,6 +6145,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5939,6 +6165,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(3426, __c107, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dryRun: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6047,6 +6274,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3556, __c111, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dryRun: S.optional(S.String.pipe(T.Query())),
           }),

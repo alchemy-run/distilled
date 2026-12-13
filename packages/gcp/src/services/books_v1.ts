@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface AcceptPromoofferRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** device device */
   device?: string | undefined;
   /** device serial */
@@ -103,6 +105,8 @@ export interface AcceptPromoofferRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface AddBookCloudloadingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The document name. It can be set only if the drive_document_id is set. */
   name?: string | undefined;
   /** The document MIME type. It can be set only if the drive_document_id is set. */
@@ -124,6 +128,8 @@ export type AddVolumeMylibraryBookshelvesReasonEnum =
   | "IOS_SEARCH"
   | "ONBOARDING";
 export interface AddVolumeMylibraryBookshelvesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** ID of bookshelf to which to add a volume. */
@@ -134,22 +140,30 @@ export interface AddVolumeMylibraryBookshelvesRequest {
   reason?: AddVolumeMylibraryBookshelvesReasonEnum | (string & {}) | undefined;
 }
 export interface ClearVolumesMylibraryBookshelvesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of bookshelf from which to remove a volume. */
   shelf: string;
   /** String to identify the originator of this request. */
   source?: string | undefined;
 }
 export interface DeleteBookCloudloadingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of the book to be removed. */
   volumeId: string;
 }
 export interface DeleteMylibraryAnnotationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** The ID for the annotation to delete. */
   annotationId: string;
 }
 export interface DismissPromoofferRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** device android_id */
   androidId?: string | undefined;
   /** Offer to dimiss */
@@ -166,6 +180,8 @@ export interface DismissPromoofferRequest {
   serial?: string | undefined;
 }
 export interface GetBookshelvesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of bookshelf to retrieve. */
   shelf: string;
   /** ID of user for whom to retrieve bookshelves. */
@@ -196,6 +212,8 @@ export interface Bookshelf {
   created?: string | undefined;
 }
 export interface GetFamilyInfoFamilysharingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
 }
@@ -217,6 +235,8 @@ export interface FamilyInfo {
   membership?: FamilyInfoMembership | undefined;
 }
 export interface GetLayersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The volume to retrieve layers for. */
   volumeId: string;
   /** String to identify the originator of this request. */
@@ -256,6 +276,8 @@ export interface Layersummary {
   selfLink?: string | undefined;
 }
 export interface GetLayersAnnotationDataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requested pixel height for any images. If height is provided width must also be provided. */
   h?: number | undefined;
   /** The ID of the annotation data to retrieve. */
@@ -380,6 +402,8 @@ export interface DictionaryAnnotationdata {
   kind?: string | undefined;
 }
 export interface GetLayersVolumeAnnotationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID for the layer to get the annotations. */
   layerId: string;
   /** The ID of the volume annotation to retrieve. */
@@ -442,12 +466,16 @@ export interface Volumeannotation {
   selectedText?: string | undefined;
 }
 export interface GetMylibraryBookshelvesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** ID of bookshelf to retrieve. */
   shelf: string;
 }
 export interface GetMylibraryReadingpositionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of volume for which to retrieve a reading position. */
   volumeId: string;
   /** String to identify the originator of this request. */
@@ -472,6 +500,8 @@ export interface ReadingPosition {
   epubCfiPosition?: string | undefined;
 }
 export interface GetNotificationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** String to identify the notification. */
@@ -504,6 +534,8 @@ export type GetPersonalizedstreamMaxAllowedMaturityRatingEnum =
   | "MATURE"
   | "not-mature";
 export interface GetPersonalizedstreamRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating recommendations. */
   locale?: string | undefined;
   /** The maximum allowed maturity rating of returned recommendations. Books with a higher maturity rating are filtered out. */
@@ -919,6 +951,8 @@ export interface Discoveryclusters {
   clusters?: DiscoveryclustersClustersItemList | undefined;
 }
 export interface GetPromoofferRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** device android_id */
   androidId?: string | undefined;
   /** device model */
@@ -955,6 +989,8 @@ export interface Offers {
   kind?: string | undefined;
 }
 export interface GetSeriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String that identifies the series */
   series_id: StringList;
 }
@@ -995,6 +1031,8 @@ export interface Series {
   kind?: string | undefined;
 }
 export interface GetSeriesMembershipRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String that identifies the series */
   series_id: string;
   /** The value of the nextToken from the previous page. */
@@ -1009,6 +1047,8 @@ export interface Seriesmembership {
   member?: VolumeList | undefined;
 }
 export interface GetUserSettingsMyconfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unused. Added only to workaround TEX mandatory request template requirement */
   country?: string | undefined;
 }
@@ -1039,6 +1079,8 @@ export interface Usersettings {
 }
 export type GetVolumesProjectionEnum = "PROJECTION_UNDEFINED" | "FULL" | "LITE";
 export interface GetVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set to true to include non-comics series. Defaults to false. */
   includeNonComicsSeries?: boolean | undefined;
   /** string to identify the originator of this request. */
@@ -1121,6 +1163,8 @@ export interface Annotation {
   volumeId?: string | undefined;
 }
 export interface InsertMylibraryAnnotationsRequest extends Annotation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** Requests that only the summary of the specified layer be provided in the response. */
@@ -1131,6 +1175,8 @@ export interface InsertMylibraryAnnotationsRequest extends Annotation {
   country?: string | undefined;
 }
 export interface ListBookshelvesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of user for whom to retrieve bookshelves. */
   userId: string;
   /** String to identify the originator of this request. */
@@ -1144,6 +1190,8 @@ export interface Bookshelves {
   kind?: string | undefined;
 }
 export interface ListBookshelvesVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** ID of bookshelf to retrieve volumes. */
@@ -1166,6 +1214,8 @@ export interface Volumes {
   items?: VolumeList | undefined;
 }
 export interface ListCategoriesOnboardingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ISO-639-1 language and ISO-3166-1 country code. Default is en-US if unset. */
   locale?: string | undefined;
 }
@@ -1186,6 +1236,8 @@ export type ListCategoryVolumesOnboardingMaxAllowedMaturityRatingEnum =
   | "MATURE"
   | "not-mature";
 export interface ListCategoryVolumesOnboardingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ISO-639-1 language and ISO-3166-1 country code. Default is en-US if unset. */
   locale?: string | undefined;
   /** The value of the nextToken from the previous page. */
@@ -1208,6 +1260,8 @@ export interface Volume2 {
   nextPageToken?: string | undefined;
 }
 export interface ListLayersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of results to return */
   maxResults?: number | undefined;
   /** The value of the nextToken from the previous page. */
@@ -1229,6 +1283,8 @@ export interface Layersummaries {
   kind?: string | undefined;
 }
 export interface ListLayersAnnotationDataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The content version for the requested volume. */
   contentVersion: string;
   /** The volume to retrieve annotation data for. */
@@ -1335,6 +1391,8 @@ export interface Annotationsdata {
   nextPageToken?: string | undefined;
 }
 export interface ListLayersVolumeAnnotationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The end offset to end retrieving data from. */
   endOffset?: string | undefined;
   /** The start offset to start retrieving data from. */
@@ -1380,6 +1438,8 @@ export interface Volumeannotations {
   kind?: string | undefined;
 }
 export interface ListMylibraryAnnotationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** RFC 3339 timestamp to restrict to items updated since this timestamp (inclusive). */
   updatedMin?: string | undefined;
   /** The layer ID(s) to limit annotation by. */
@@ -1413,6 +1473,8 @@ export interface Annotations {
   items: AnnotationList;
 }
 export interface ListMylibraryBookshelvesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
 }
@@ -1421,6 +1483,8 @@ export type ListMylibraryBookshelvesVolumesProjectionEnum =
   | "FULL"
   | "LITE";
 export interface ListMylibraryBookshelvesVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The bookshelf ID or name retrieve volumes for. */
   shelf: string;
   /** Full-text search query string in this bookshelf. */
@@ -1439,6 +1503,8 @@ export interface ListMylibraryBookshelvesVolumesRequest {
   maxResults?: number | undefined;
 }
 export interface ListOfflineMetadataDictionaryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The device/version ID from which to request the data. */
   cpksver: string;
 }
@@ -1476,6 +1542,8 @@ export type ListVolumesFilterEnum =
   | "paid-ebooks"
   | "partial";
 export interface ListVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Restrict information returned to a set of selected fields. */
   projection?: ListVolumesProjectionEnum | (string & {}) | undefined;
   /** Restrict to books or magazines. */
@@ -1515,6 +1583,8 @@ export type ListVolumesAssociatedMaxAllowedMaturityRatingEnum =
   | "MATURE"
   | "not-mature";
 export interface ListVolumesAssociatedRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Association type. */
   association?: ListVolumesAssociatedAssociationEnum | (string & {}) | undefined;
   /** String to identify the originator of this request. */
@@ -1551,6 +1621,8 @@ export type ListVolumesMybooksAcquireMethodEnumList = Array<
   ListVolumesMybooksAcquireMethodEnum | (string & {})
 >;
 export interface ListVolumesMybooksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ISO-3166-1 code to override the IP-based location. */
   country?: string | undefined;
   /** Maximum number of results to return. */
@@ -1571,6 +1643,8 @@ export type ListVolumesRecommendedMaxAllowedMaturityRatingEnum =
   | "MATURE"
   | "not-mature";
 export interface ListVolumesRecommendedRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum allowed maturity rating of returned recommendations. Books with a higher maturity rating are filtered out. */
   maxAllowedMaturityRating?:
     | ListVolumesRecommendedMaxAllowedMaturityRatingEnum
@@ -1590,6 +1664,8 @@ export type ListVolumesUseruploadedProcessingStateEnumList = Array<
   ListVolumesUseruploadedProcessingStateEnum | (string & {})
 >;
 export interface ListVolumesUseruploadedRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Index of the first result to return (starts at 0) */
@@ -1604,6 +1680,8 @@ export interface ListVolumesUseruploadedRequest {
   locale?: string | undefined;
 }
 export interface MoveVolumeMylibraryBookshelvesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of volume to move. */
   volumeId: string;
   /** String to identify the originator of this request. */
@@ -1615,6 +1693,8 @@ export interface MoveVolumeMylibraryBookshelvesRequest {
 }
 export type RateVolumesRecommendedRatingEnum = "RATING_UNDEFINED" | "HAVE_IT" | "NOT_INTERESTED";
 export interface RateVolumesRecommendedRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating recommendations. */
   locale?: string | undefined;
   /** ID of the source volume. */
@@ -1628,6 +1708,8 @@ export interface BooksVolumesRecommendedRateResponse {
   consistency_token?: string | undefined;
 }
 export interface ReleaseDownloadAccessMyconfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** ISO-639-1, ISO-3166-1 codes for message localization, i.e. en_US. */
@@ -1646,6 +1728,8 @@ export interface DownloadAccesses {
 }
 export type RemoveVolumeMylibraryBookshelvesReasonEnum = "REASON_UNDEFINED" | "ONBOARDING";
 export interface RemoveVolumeMylibraryBookshelvesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** ID of bookshelf from which to remove a volume. */
@@ -1661,6 +1745,8 @@ export type RequestAccessMyconfigLicenseTypesEnum =
   | "CONCURRENT"
   | "DOWNLOAD";
 export interface RequestAccessMyconfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ISO-639-1, ISO-3166-1 codes for message localization, i.e. en_US. */
   locale?: string | undefined;
   /** The device/version ID from which to request the restrictions. */
@@ -1715,6 +1801,8 @@ export type SetPositionMylibraryReadingpositionsActionEnum =
   | "scroll"
   | "search";
 export interface SetPositionMylibraryReadingpositionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** RFC 3339 UTC format timestamp associated with this reading position. */
   timestamp: string;
   /** ID of volume for which to update the reading position. */
@@ -1731,6 +1819,8 @@ export interface SetPositionMylibraryReadingpositionsRequest {
   deviceCookie?: string | undefined;
 }
 export interface ShareFamilysharingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The docid to share. */
   docId?: string | undefined;
   /** String to identify the originator of this request. */
@@ -1739,6 +1829,8 @@ export interface ShareFamilysharingRequest {
   volumeId?: string | undefined;
 }
 export interface SummaryMylibraryAnnotationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. String to identify the originator of this request. */
   source?: string | undefined;
   /** Array of layer IDs to get the summary for. */
@@ -1763,6 +1855,8 @@ export type SyncVolumeLicensesMyconfigFeaturesEnumList = Array<
   SyncVolumeLicensesMyconfigFeaturesEnum | (string & {})
 >;
 export interface SyncVolumeLicensesMyconfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** String to identify the originator of this request. */
   source: string;
   /** The client nonce value. */
@@ -1781,6 +1875,8 @@ export interface SyncVolumeLicensesMyconfigRequest {
   showPreorders?: boolean | undefined;
 }
 export interface UnshareFamilysharingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The volume to unshare. */
   volumeId?: string | undefined;
   /** The docid to unshare. */
@@ -1788,14 +1884,22 @@ export interface UnshareFamilysharingRequest {
   /** String to identify the originator of this request. */
   source?: string | undefined;
 }
-export interface UpdateBookCloudloadingRequest extends BooksCloudloadingResource {}
+export interface UpdateBookCloudloadingRequest extends BooksCloudloadingResource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface UpdateMylibraryAnnotationsRequest extends Annotation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID for the annotation to update. */
   annotationId: string;
   /** String to identify the originator of this request. */
   source?: string | undefined;
 }
-export interface UpdateUserSettingsMyconfigRequest extends Usersettings {}
+export interface UpdateUserSettingsMyconfigRequest extends Usersettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type AcceptPromoofferError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Accepts the promo offer. */
 export const acceptPromooffer: API.OperationMethod<
@@ -2788,6 +2892,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           androidId: S.optional(S.String.pipe(T.Query())),
           offerId: S.optional(S.String.pipe(T.Query())),
           product: S.optional(S.String.pipe(T.Query())),
@@ -2810,6 +2915,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           shelf: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
@@ -2847,6 +2953,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2880,6 +2987,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
           summaryId: S.String.pipe(T.Label()),
@@ -2927,6 +3035,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           h: S.optional(S.Number.pipe(T.Query())),
           annotationDataId: S.String.pipe(T.Label()),
           w: S.optional(S.Number.pipe(T.Query())),
@@ -3072,6 +3181,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           layerId: S.String.pipe(T.Label()),
           annotationId: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
@@ -3137,6 +3247,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           shelf: S.String.pipe(T.Label()),
         }).pipe(
@@ -3154,6 +3265,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
           contentVersion: S.optional(S.String.pipe(T.Query())),
@@ -3188,6 +3300,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           notification_id: S.String.pipe(T.Query()),
           locale: S.optional(S.String.pipe(T.Query())),
@@ -3227,6 +3340,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           maxAllowedMaturityRating: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
@@ -3625,6 +3739,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           androidId: S.optional(S.String.pipe(T.Query())),
           model: S.optional(S.String.pipe(T.Query())),
           product: S.optional(S.String.pipe(T.Query())),
@@ -3677,6 +3792,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           series_id: __S(160, __c5, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -3744,6 +3860,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           series_id: S.String.pipe(T.Query()),
           page_token: S.optional(S.String.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
@@ -3770,6 +3887,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           country: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3821,6 +3939,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeNonComicsSeries: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           user_library_consistent_read: S.optional(S.Boolean.pipe(T.Query())),
@@ -3845,6 +3964,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(867, __c27, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             source: S.optional(S.String.pipe(T.Query())),
             showOnlySummaryInResponse: S.optional(S.Boolean.pipe(T.Query())),
             annotationId: S.optional(S.String.pipe(T.Query())),
@@ -3919,6 +4039,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3949,6 +4070,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           shelf: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -3982,6 +4104,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4015,6 +4138,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           categoryId: S.optional(__S(160, __c5, 0).pipe(T.Query())),
@@ -4043,6 +4167,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
@@ -4073,6 +4198,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           contentVersion: S.String.pipe(T.Query()),
           volumeId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4178,6 +4304,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           endOffset: S.optional(S.String.pipe(T.Query())),
           startOffset: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
@@ -4220,6 +4347,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           updatedMin: S.optional(S.String.pipe(T.Query())),
           layerIds: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           volumeId: S.optional(S.String.pipe(T.Query())),
@@ -4256,6 +4384,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4272,6 +4401,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           shelf: S.String.pipe(T.Label()),
           q: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
@@ -4295,6 +4425,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           cpksver: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -4330,6 +4461,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
           printType: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -4359,6 +4491,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           association: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
@@ -4379,6 +4512,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           country: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           startIndex: S.optional(S.Number.pipe(T.Query())),
@@ -4407,6 +4541,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           device: S.optional(S.String.pipe(T.Query())),
           serial: S.optional(S.String.pipe(T.Query())),
           model: S.optional(S.String.pipe(T.Query())),
@@ -4436,6 +4571,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxAllowedMaturityRating: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
@@ -4454,6 +4590,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           startIndex: S.optional(S.Number.pipe(T.Query())),
           processingState: S.optional(__S(1408, __c44, 0).pipe(T.Query())),
@@ -4475,6 +4612,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Query()),
           source: S.optional(S.String.pipe(T.Query())),
           shelf: S.String.pipe(T.Label()),
@@ -4494,6 +4632,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Query()),
           rating: S.String.pipe(T.Query()),
@@ -4519,6 +4658,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           volumeIds: __S(160, __c5, 0).pipe(T.Query()),
@@ -4547,6 +4687,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           shelf: S.String.pipe(T.Label()),
           volumeId: S.String.pipe(T.Query()),
@@ -4566,6 +4707,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           cpksver: S.String.pipe(T.Query()),
           source: S.String.pipe(T.Query()),
@@ -4611,6 +4753,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           timestamp: S.String.pipe(T.Query()),
           volumeId: S.String.pipe(T.Label()),
           action: S.optional(S.String.pipe(T.Query())),
@@ -4633,6 +4776,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           docId: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           volumeId: S.optional(S.String.pipe(T.Query())),
@@ -4651,6 +4795,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           layerIds: __S(160, __c5, 0).pipe(T.Query()),
           volumeId: S.String.pipe(T.Query()),
@@ -4688,6 +4833,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           mime_type: S.optional(S.String.pipe(T.Query())),
           drive_document_id: S.optional(S.String.pipe(T.Query())),
@@ -4720,6 +4866,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.String.pipe(T.Query()),
           nonce: S.String.pipe(T.Query()),
           volumeIds: S.optional(__S(160, __c5, 0).pipe(T.Query())),
@@ -4743,6 +4890,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           volumeId: S.optional(S.String.pipe(T.Query())),
           docId: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
@@ -4760,7 +4908,12 @@ function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(1856, __c58, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1856, __c58, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "books/v1/cloudloading/updateBook",
@@ -4777,6 +4930,7 @@ function __c62(j: number): any {
         S.Extend(
           __S(867, __c27, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             annotationId: S.String.pipe(T.Label()),
             source: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4794,7 +4948,12 @@ function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(771, __c24, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(771, __c24, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "books/v1/myconfig/updateUserSettings",
@@ -4809,6 +4968,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           shelf: S.String.pipe(T.Label()),
           volumeId: S.String.pipe(T.Query()),
@@ -4828,6 +4988,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           shelf: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4845,6 +5006,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -4861,6 +5023,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           annotationId: S.String.pipe(T.Label()),
         }).pipe(

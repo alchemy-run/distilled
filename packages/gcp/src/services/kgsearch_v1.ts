@@ -58,6 +58,8 @@ export class NotFound
 
 export type StringList = Array<string>;
 export interface SearchEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of entity id to be used for search instead of query string. To specify multiple ids in the HTTP request, repeat the parameter in the URL as in ...?ids=A&ids=B */
   ids?: StringList | undefined;
   /** The literal query string for search. */
@@ -109,6 +111,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           types: S.optional(__S(0, __c0, 0).pipe(T.Query())),

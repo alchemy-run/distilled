@@ -261,10 +261,14 @@ export interface DataSource {
   supplementalProductDataSource?: SupplementalProductDataSource | undefined;
 }
 export interface CreateAccountsDataSourcesRequest extends DataSource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account where this data source will be created. Format: `accounts/{account}` */
   parent: string;
 }
 export interface DeleteAccountsDataSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the data source to delete. Format: `accounts/{account}/dataSources/{datasource}` */
   name: string;
 }
@@ -273,16 +277,22 @@ export interface Empty {}
 /** Request message for the FetchDataSource method. */
 export type FetchDataSourceRequest = MerchantReviewDataSource;
 export interface FetchAccountsDataSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the data source resource to fetch. Format: `accounts/{account}/dataSources/{datasource}` */
   name: string;
   /** Request body */
   body?: MerchantReviewDataSource | undefined;
 }
 export interface GetAccountsDataSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the data source to retrieve. Format: `accounts/{account}/dataSources/{datasource}` */
   name: string;
 }
 export interface GetAccountsDataSourcesFileUploadsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the data source file upload to retrieve. Format: `accounts/{account}/dataSources/{datasource}/fileUploads/latest` */
   name: string;
 }
@@ -328,6 +338,8 @@ export interface FileUpload {
   processingState?: FileUploadProcessingStateEnum | undefined;
 }
 export interface ListAccountsDataSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to list data sources for. Format: `accounts/{account}` */
   parent: string;
   /** Optional. The maximum number of data sources to return. The service may return fewer than this value. The maximum value is 1000; values above 1000 will be coerced to 1000. If unspecified, the maximum number of data sources will be returned. */
@@ -344,6 +356,8 @@ export interface ListDataSourcesResponse {
   dataSources?: DataSourceList | undefined;
 }
 export interface PatchAccountsDataSourcesRequest extends Omit<DataSource, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of data source fields to be updated. Fields specified in the update mask without a value specified in the body will be deleted from the data source. Providing special "*" value for full data source replacement is not supported. For example, If you insert `updateMask=displayName` in the request, it will only update the `displayName` leaving all other fields untouched. */
   updateMask?: string | undefined;
   /** Required. Identifier. The name of the data source. Format: `accounts/{account}/dataSources/{datasource}` */
@@ -505,6 +519,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(62, __c3, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -525,6 +540,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(62, __c3, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -667,6 +683,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -683,6 +700,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(32, __c2, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -700,6 +718,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -716,6 +735,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -758,6 +778,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),

@@ -91,6 +91,8 @@ export interface ApproveApprovalRequest {
   message?: string | undefined;
 }
 export interface ApproveApprovalsRequest extends ApproveApprovalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the approval to approve. */
   approvalId: string;
   /** Required. The ID of the file that the approval is on. */
@@ -169,6 +171,8 @@ export interface CancelApprovalRequest {
   message?: string | undefined;
 }
 export interface CancelApprovalsRequest extends CancelApprovalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the file that the approval is on. */
   fileId: string;
   /** Required. The ID of the approval to cancel. */
@@ -180,6 +184,8 @@ export interface CommentApprovalRequest {
   message?: string | undefined;
 }
 export interface CommentApprovalsRequest extends CommentApprovalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the approval to comment on. */
   approvalId: string;
   /** Required. The ID of the file that the approval is on. */
@@ -653,6 +659,8 @@ export interface File {
   trashed?: boolean | undefined;
 }
 export interface CopyFilesRequest extends File {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated: Copying files into multiple folders is no longer supported. Use shortcuts instead. */
   enforceSingleParent?: boolean | undefined;
   /** A comma-separated list of IDs of labels to include in the `labelInfo` part of the response. */
@@ -738,6 +746,8 @@ export interface Comment {
   content?: string | undefined;
 }
 export interface CreateCommentsRequest extends Comment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file. */
   fileId: string;
 }
@@ -837,10 +847,14 @@ export interface Drive {
   colorRgb?: string | undefined;
 }
 export interface CreateDrivesRequest extends Drive {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. An ID, such as a random UUID, which uniquely identifies this user's request for idempotent creation of a shared drive. A repeated request by the same user and with the same request ID will avoid creating duplicates by attempting to create the same shared drive. If the shared drive already exists a 409 error will be returned. */
   requestId: string;
 }
 export interface CreateFilesRequest extends File {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A comma-separated list of IDs of labels to include in the `labelInfo` part of the response. */
   includeLabels?: string | undefined;
   /** Specifies which additional view's permissions to include in the response. Only `published` is supported. */
@@ -865,6 +879,8 @@ export interface CreateFilesRequest extends File {
   mediaContentType?: string | undefined;
 }
 export interface CreatePermissionsRequest extends Permission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file or shared drive. */
   fileId: string;
   /** A plain text custom message to include in the notification email. */
@@ -887,6 +903,8 @@ export interface CreatePermissionsRequest extends Permission {
   enforceSingleParent?: boolean | undefined;
 }
 export interface CreateRepliesRequest extends Reply {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the comment. */
   commentId: string;
   /** The ID of the file. */
@@ -988,18 +1006,24 @@ export interface TeamDrive {
   restrictions?: TeamDriveRestrictions | undefined;
 }
 export interface CreateTeamdrivesRequest extends TeamDrive {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. An ID, such as a random UUID, which uniquely identifies this user's request for idempotent creation of a Team Drive. A repeated request by the same user and with the same request ID will avoid creating duplicates by attempting to create the same Team Drive. If the Team Drive already exists a 409 error will be returned. */
   requestId: string;
 }
 /** Request for declining an approval as a reviewer. */
 export type DeclineApprovalRequest = ApproveApprovalRequest;
 export interface DeclineApprovalsRequest extends ApproveApprovalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the file that the approval is on. */
   fileId: string;
   /** Required. The ID of the approval to decline. */
   approvalId: string;
 }
 export interface DeleteCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the comment. */
   commentId: string;
   /** The ID of the file. */
@@ -1007,6 +1031,8 @@ export interface DeleteCommentsRequest {
 }
 export interface DeleteCommentsResponse {}
 export interface DeleteDrivesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the shared drive. */
   driveId: string;
   /** Whether any items inside the shared drive should also be deleted. This option is only supported when `useDomainAdminAccess` is also set to `true`. */
@@ -1016,6 +1042,8 @@ export interface DeleteDrivesRequest {
 }
 export interface DeleteDrivesResponse {}
 export interface DeleteFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated: Use `supportsAllDrives` instead. */
   supportsTeamDrives?: boolean | undefined;
   /** Whether the requesting application supports both My Drives and shared drives. */
@@ -1027,6 +1055,8 @@ export interface DeleteFilesRequest {
 }
 export interface DeleteFilesResponse {}
 export interface DeletePermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated: Use `supportsAllDrives` instead. */
   supportsTeamDrives?: boolean | undefined;
   /** The ID of the file or shared drive. */
@@ -1042,6 +1072,8 @@ export interface DeletePermissionsRequest {
 }
 export interface DeletePermissionsResponse {}
 export interface DeleteRepliesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the reply. */
   replyId: string;
   /** The ID of the comment. */
@@ -1051,6 +1083,8 @@ export interface DeleteRepliesRequest {
 }
 export interface DeleteRepliesResponse {}
 export interface DeleteRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file. */
   fileId: string;
   /** The ID of the revision. */
@@ -1058,11 +1092,15 @@ export interface DeleteRevisionsRequest {
 }
 export interface DeleteRevisionsResponse {}
 export interface DeleteTeamdrivesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the Team Drive */
   teamDriveId: string;
 }
 export interface DeleteTeamdrivesResponse {}
 export interface DownloadFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The revision ID of the file to download. This field can only be set when downloading blob files, Google Docs, and Google Sheets. Returns `INVALID_ARGUMENT` if downloading a specific revision on the file is unsupported. */
   revisionId?: string | undefined;
   /** Required. The ID of the file to download. */
@@ -1095,6 +1133,8 @@ export interface Operation {
   done?: boolean | undefined;
 }
 export interface EmptyTrashFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set, empties the trash of the provided shared drive. */
   driveId?: string | undefined;
   /** Deprecated: If an item isn't in a shared drive and its last parent is deleted but the item itself isn't, the item will be placed under its owner's root. */
@@ -1102,6 +1142,8 @@ export interface EmptyTrashFilesRequest {
 }
 export interface EmptyTrashFilesResponse {}
 export interface ExportFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file. */
   fileId: string;
   /** Required. The MIME type of the format requested for this export. For a list of supported MIME types, see [Export MIME types for Google Workspace documents](/workspace/drive/api/guides/ref-export-formats). */
@@ -1109,6 +1151,8 @@ export interface ExportFilesRequest {
 }
 export interface ExportFilesResponse {}
 export interface GenerateCseTokenFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file for which the JWT should be generated. If not provided, an id will be generated. */
   fileId?: string | undefined;
   /** The ID of the expected parent of the file. Used when generating a JWT for a new CSE file. If specified, the parent will be fetched, and if the parent is a shared drive item, the shared drive's policy will be used to determine the KACLS that should be used. It is invalid to specify both file_id and parent in a single request. */
@@ -1128,6 +1172,8 @@ export interface GenerateCseTokenResponse {
   currentKaclsId?: string | undefined;
 }
 export interface GenerateIdsFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The space in which the IDs can be used to create files. Supported values are `drive` and `appDataFolder`. (Default: `drive`.) For more information, see [File organization](https://developers.google.com/workspace/drive/api/guides/about-files#file-organization). */
   space?: string | undefined;
   /** The type of items which the IDs can be used for. Supported values are `files` and `shortcuts`. Note that `shortcuts` are only supported in the `drive` `space`. (Default: `files`.) For more information, see [File organization](https://developers.google.com/workspace/drive/api/guides/about-files#file-organization). */
@@ -1144,7 +1190,10 @@ export interface GeneratedIds {
   /** Identifies what kind of resource this is. Value: the fixed string `"drive#generatedIds"`. */
   kind?: string | undefined;
 }
-export interface GetAboutRequest {}
+export interface GetAboutRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type StringListMap = { [key: string]: StringList | undefined };
 export interface AboutDriveThemesItem {
   /** The color of this theme as an RGB hex string. */
@@ -1204,6 +1253,8 @@ export interface About {
   exportFormats?: StringListMap | undefined;
 }
 export interface GetAccessproposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the item the request is on. */
   fileId: string;
   /** Required. The ID of the access proposal to resolve. */
@@ -1235,12 +1286,16 @@ export interface AccessProposal {
   requestMessage?: string | undefined;
 }
 export interface GetApprovalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the approval. */
   approvalId: string;
   /** Required. The ID of the file that the approval is on. */
   fileId: string;
 }
 export interface GetAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the app. */
   appId: string;
 }
@@ -1305,6 +1360,8 @@ export interface App {
   kind?: string | undefined;
 }
 export interface GetCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file. */
   fileId: string;
   /** The ID of the comment. */
@@ -1313,12 +1370,16 @@ export interface GetCommentsRequest {
   includeDeleted?: boolean | undefined;
 }
 export interface GetDrivesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Issue the request as a domain administrator; if set to true, then the requester will be granted access if they are an administrator of the domain to which the shared drive belongs. */
   useDomainAdminAccess?: boolean | undefined;
   /** The ID of the shared drive. */
   driveId: string;
 }
 export interface GetFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file. */
   fileId: string;
   /** Whether the user is acknowledging the risk of downloading known malware or other abusive files. This is only applicable when the `alt` parameter is set to `media` and the user is the owner of the file or an organizer of the shared drive in which the file resides. */
@@ -1333,10 +1394,14 @@ export interface GetFilesRequest {
   includeLabels?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Issue the request as a domain administrator. If set to `true`, and if the following additional conditions are met, the requester is granted access: 1. The file ID parameter refers to a shared drive. 2. The requester is an administrator of the domain to which the shared drive belongs. For more information, see [Manage shared drives as domain administrators](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives#manage-administrators). */
   useDomainAdminAccess?: boolean | undefined;
   /** The ID of the file. */
@@ -1349,6 +1414,8 @@ export interface GetPermissionsRequest {
   supportsTeamDrives?: boolean | undefined;
 }
 export interface GetRepliesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to return deleted replies. Deleted replies don't include their original content. */
   includeDeleted?: boolean | undefined;
   /** The ID of the comment. */
@@ -1359,6 +1426,8 @@ export interface GetRepliesRequest {
   fileId: string;
 }
 export interface GetRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether the user is acknowledging the risk of downloading known malware or other abusive files. This is only applicable when the `alt` parameter is set to `media` and the user is the owner of the file or an organizer of the shared drive in which the file resides. */
   acknowledgeAbuse?: boolean | undefined;
   /** The ID of the file. */
@@ -1398,6 +1467,8 @@ export interface Revision {
   publishedOutsideDomain?: boolean | undefined;
 }
 export interface GetStartPageTokenChangesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether the requesting application supports both My Drives and shared drives. */
   supportsAllDrives?: boolean | undefined;
   /** Deprecated: Use `driveId` instead. */
@@ -1414,16 +1485,22 @@ export interface StartPageToken {
   kind?: string | undefined;
 }
 export interface GetTeamdrivesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Issue the request as a domain administrator; if set to true, then the requester will be granted access if they are an administrator of the domain to which the Team Drive belongs. */
   useDomainAdminAccess?: boolean | undefined;
   /** The ID of the Team Drive */
   teamDriveId: string;
 }
 export interface HideDrivesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the shared drive. */
   driveId: string;
 }
 export interface ListAccessproposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The continuation token on the list of access requests. */
   pageToken?: string | undefined;
   /** Required. The ID of the item the request is on. */
@@ -1440,6 +1517,8 @@ export interface ListAccessProposalsResponse {
   accessProposals?: AccessProposalList | undefined;
 }
 export interface ListApprovalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response. */
   pageToken?: string | undefined;
   /** The maximum number of approvals to return. When not set, at most 100 approvals are returned. */
@@ -1458,6 +1537,8 @@ export interface ApprovalList {
   items: ApprovalList_;
 }
 export interface ListAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A language or locale code, as defined by BCP 47, with some extensions from Unicode's LDML format (http://www.unicode.org/reports/tr35/). */
   languageCode?: string | undefined;
   /** A comma-separated list of file extensions to limit returned results. All results within the given app query scope which can open any of the given MIME types will be included in the response. If `appFilterExtensions` are provided as well, the result is a union of the two resulting app lists. */
@@ -1478,6 +1559,8 @@ export interface AppList {
   defaultAppIds?: StringList | undefined;
 }
 export interface ListChangesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A comma-separated list of spaces to query within the corpora. Supported values are 'drive' and 'appDataFolder'. */
   spaces?: string | undefined;
   /** Whether to include changes indicating that items have been removed from the list of changes, for example by deletion or loss of access. */
@@ -1545,6 +1628,8 @@ export interface ChangeList {
   newStartPageToken?: string | undefined;
 }
 export interface ListCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token for continuing a previous list request on the next page. This should be set to the value of 'nextPageToken' from the previous response. */
   pageToken?: string | undefined;
   /** Whether to include deleted comments. Deleted comments will not include their original content. */
@@ -1567,6 +1652,8 @@ export interface CommentList {
   nextPageToken?: string | undefined;
 }
 export interface ListDrivesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of shared drives to return. The service may return fewer than this value. If unspecified, at most 10 shared drives will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Page token for shared drives. */
@@ -1588,6 +1675,8 @@ export interface DriveList {
 }
 export type ListFilesCorpusEnum = "domain" | "user";
 export interface ListFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated: Use `includeItemsFromAllDrives` instead. */
   includeTeamDriveItems?: boolean | undefined;
   /** A comma-separated list of IDs of labels to include in the `labelInfo` part of the response. */
@@ -1632,6 +1721,8 @@ export interface FileList {
   kind?: string | undefined;
 }
 export interface ListLabelsFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of labels to return per page. When not set, defaults to 100. */
   maxResults?: number | undefined;
   /** The ID for the file. */
@@ -1649,6 +1740,8 @@ export interface LabelList {
   labels?: LabelList_ | undefined;
 }
 export interface ListPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of permissions to return. The service may return fewer than this value. If unspecified, at most 100 permissions will be returned for shared drives, and the entire list of permissions for non-shared drives. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Deprecated: Use `supportsAllDrives` instead. */
@@ -1674,6 +1767,8 @@ export interface PermissionList {
   kind?: string | undefined;
 }
 export interface ListRepliesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of replies to return. The service may return fewer than this value. If unspecified, at most 20 replies will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** The ID of the comment. */
@@ -1695,6 +1790,8 @@ export interface ReplyList {
   nextPageToken?: string | undefined;
 }
 export interface ListRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token for continuing a previous list request on the next page. This should be set to the value of 'nextPageToken' from the previous response. */
   pageToken?: string | undefined;
   /** The ID of the file. */
@@ -1713,6 +1810,8 @@ export interface RevisionList {
   revisions?: RevisionList_ | undefined;
 }
 export interface ListTeamdrivesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of Team Drives to return. */
   pageSize?: number | undefined;
   /** Query string for searching Team Drives. */
@@ -1772,6 +1871,8 @@ export interface ModifyLabelsRequest {
   labelModifications?: LabelModificationList | undefined;
 }
 export interface ModifyLabelsFilesRequest extends ModifyLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file to which the labels belong. */
   fileId: string;
 }
@@ -1806,6 +1907,8 @@ export interface ReassignApprovalRequest {
   message?: string | undefined;
 }
 export interface ReassignApprovalsRequest extends ReassignApprovalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the approval to reassign. */
   approvalId: string;
   /** Required. The ID of the file that the approval is on. */
@@ -1824,6 +1927,8 @@ export interface ResolveAccessProposalRequest {
   role?: StringList | undefined;
 }
 export interface ResolveAccessproposalsRequest extends ResolveAccessProposalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the access proposal to resolve. */
   proposalId: string;
   /** Required. The ID of the item the request is on. */
@@ -1851,6 +1956,8 @@ export interface StartApprovalRequest {
   reviewerEmails?: StringList | undefined;
 }
 export interface StartApprovalsRequest extends StartApprovalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the file that the approval is created on. */
   fileId: string;
 }
@@ -1877,25 +1984,36 @@ export interface Channel {
   /** A version-specific identifier for the watched resource. */
   resourceUri?: string | undefined;
 }
-export interface StopChannelsRequest extends Channel {}
+export interface StopChannelsRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface StopChannelsResponse {}
 export interface UnhideDrivesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the shared drive. */
   driveId: string;
 }
 export interface UpdateCommentsRequest extends Comment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file. */
   fileId: string;
   /** The ID of the comment. */
   commentId: string;
 }
 export interface UpdateDrivesRequest extends Drive {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the shared drive. */
   driveId: string;
   /** Issue the request as a domain administrator; if set to true, then the requester will be granted access if they are an administrator of the domain to which the shared drive belongs. */
   useDomainAdminAccess?: boolean | undefined;
 }
 export interface UpdateFilesRequest extends File {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the file. */
   fileId: string;
   /** Specifies which additional view's permissions to include in the response. Only `published` is supported. */
@@ -1924,6 +2042,8 @@ export interface UpdateFilesRequest extends File {
   mediaContentType?: string | undefined;
 }
 export interface UpdatePermissionsRequest extends Permission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to transfer ownership to the specified user and downgrade the current owner to a writer. This parameter is required as an acknowledgement of the side effect. For more information, see [Transfer file ownership](https://developers.google.com//workspace/drive/api/guides/transfer-file). */
   transferOwnership?: boolean | undefined;
   /** Whether to remove the expiration date. */
@@ -1942,6 +2062,8 @@ export interface UpdatePermissionsRequest extends Permission {
   fileId: string;
 }
 export interface UpdateRepliesRequest extends Reply {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the reply. */
   replyId: string;
   /** The ID of the file. */
@@ -1950,18 +2072,24 @@ export interface UpdateRepliesRequest extends Reply {
   commentId: string;
 }
 export interface UpdateRevisionsRequest extends Revision {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the revision. */
   revisionId: string;
   /** The ID of the file. */
   fileId: string;
 }
 export interface UpdateTeamdrivesRequest extends TeamDrive {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Issue the request as a domain administrator; if set to true, then the requester will be granted access if they are an administrator of the domain to which the Team Drive belongs. */
   useDomainAdminAccess?: boolean | undefined;
   /** The ID of the Team Drive */
   teamDriveId: string;
 }
 export interface WatchChangesRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of changes to return. The service may return fewer than this value. If unspecified, at most 100 changes will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Whether changes should include the file resource if the file is still accessible by the user at the time of the request, even when a file was removed from the list of changes and there will be no further change entries for this file. */
@@ -1992,6 +2120,8 @@ export interface WatchChangesRequest extends Channel {
   includePermissionsForView?: string | undefined;
 }
 export interface WatchFilesRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether the requesting application supports both My Drives and shared drives. */
   supportsAllDrives?: boolean | undefined;
   /** Specifies which additional view's permissions to include in the response. Only `published` is supported. */
@@ -3163,6 +3293,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1230, __c76, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             includeLabels: S.optional(S.String.pipe(T.Query())),
             includePermissionsForView: S.optional(S.String.pipe(T.Query())),
             enforceSingleParent: S.optional(S.Boolean.pipe(T.Query())),
@@ -3197,6 +3328,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(1156, __c72, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fileId: S.String.pipe(T.Label()),
             emailMessage: S.optional(S.String.pipe(T.Query())),
             transferOwnership: S.optional(S.Boolean.pipe(T.Query())),
@@ -3225,6 +3357,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(1280, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             commentId: S.String.pipe(T.Label()),
             fileId: S.String.pipe(T.Label()),
           }),
@@ -3245,6 +3378,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(67, __c4, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.String.pipe(T.Query()),
           }),
         ).pipe(
@@ -3331,6 +3465,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(592, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fileId: S.String.pipe(T.Label()),
             approvalId: S.String.pipe(T.Label()),
           }),
@@ -3349,6 +3484,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           commentId: S.String.pipe(T.Label()),
           fileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3372,6 +3508,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           driveId: S.String.pipe(T.Label()),
           allowItemDeletion: S.optional(S.Boolean.pipe(T.Query())),
           useDomainAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -3390,6 +3527,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           supportsTeamDrives: S.optional(S.Boolean.pipe(T.Query())),
           supportsAllDrives: S.optional(S.Boolean.pipe(T.Query())),
           enforceSingleParent: S.optional(S.Boolean.pipe(T.Query())),
@@ -3409,6 +3547,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           supportsTeamDrives: S.optional(S.Boolean.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           permissionId: S.String.pipe(T.Label()),
@@ -3430,6 +3569,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           replyId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
           fileId: S.String.pipe(T.Label()),
@@ -3448,6 +3588,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           revisionId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3465,6 +3606,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           teamDriveId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3481,6 +3623,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           revisionId: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           mimeType: S.optional(S.String.pipe(T.Query())),
@@ -3525,6 +3668,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           driveId: S.optional(S.String.pipe(T.Query())),
           enforceSingleParent: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3542,6 +3686,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           mimeType: S.String.pipe(T.Query()),
         }).pipe(
@@ -3559,6 +3704,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fileId: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3586,6 +3732,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           space: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
@@ -3611,7 +3758,9 @@ function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({ method: "GET", uri: "about", baseUrl: "https://www.googleapis.com/drive/v3/" }),
         ),
       ).annotate({ identifier: "GetAboutRequest" });
@@ -3671,6 +3820,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           proposalId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3713,6 +3863,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           approvalId: S.String.pipe(T.Label()),
           fileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3730,6 +3881,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3789,6 +3941,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
           includeDeleted: S.optional(S.Boolean.pipe(T.Query())),
@@ -3807,6 +3960,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           useDomainAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           driveId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3824,6 +3978,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           acknowledgeAbuse: S.optional(S.Boolean.pipe(T.Query())),
           supportsTeamDrives: S.optional(S.Boolean.pipe(T.Query())),
@@ -3845,6 +4000,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3861,6 +4017,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           useDomainAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           permissionId: S.String.pipe(T.Label()),
@@ -3881,6 +4038,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeDeleted: S.optional(S.Boolean.pipe(T.Query())),
           commentId: S.String.pipe(T.Label()),
           replyId: S.String.pipe(T.Label()),
@@ -3900,6 +4058,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           acknowledgeAbuse: S.optional(S.Boolean.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           revisionId: S.String.pipe(T.Label()),
@@ -3941,6 +4100,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           supportsAllDrives: S.optional(S.Boolean.pipe(T.Query())),
           teamDriveId: S.optional(S.String.pipe(T.Query())),
           driveId: S.optional(S.String.pipe(T.Query())),
@@ -3967,6 +4127,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           useDomainAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           teamDriveId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3986,6 +4147,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(592, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             approvalId: S.String.pipe(T.Label()),
             fileId: S.String.pipe(T.Label()),
           }),
@@ -4060,6 +4222,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           driveId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4076,6 +4239,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4103,6 +4267,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
@@ -4131,6 +4296,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           appFilterMimeTypes: S.optional(S.String.pipe(T.Query())),
           appFilterExtensions: S.optional(S.String.pipe(T.Query())),
@@ -4156,6 +4322,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           spaces: S.optional(S.String.pipe(T.Query())),
           includeRemoved: S.optional(S.Boolean.pipe(T.Query())),
           teamDriveId: S.optional(S.String.pipe(T.Query())),
@@ -4212,6 +4379,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           includeDeleted: S.optional(S.Boolean.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
@@ -4242,6 +4410,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
@@ -4267,6 +4436,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeTeamDriveItems: S.optional(S.Boolean.pipe(T.Query())),
           includeLabels: S.optional(S.String.pipe(T.Query())),
           corpus: S.optional(S.String.pipe(T.Query())),
@@ -4304,6 +4474,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4330,6 +4501,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           supportsTeamDrives: S.optional(S.Boolean.pipe(T.Query())),
           includePermissionsForView: S.optional(S.String.pipe(T.Query())),
@@ -4362,6 +4534,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(592, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fileId: S.String.pipe(T.Label()),
             approvalId: S.String.pipe(T.Label()),
           }),
@@ -4380,6 +4553,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           commentId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4408,6 +4582,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4436,6 +4611,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
           useDomainAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -4500,6 +4676,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(868, __c54, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4551,6 +4728,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(884, __c55, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             approvalId: S.String.pipe(T.Label()),
             fileId: S.String.pipe(T.Label()),
           }),
@@ -4580,6 +4758,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(896, __c56, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             proposalId: S.String.pipe(T.Label()),
             fileId: S.String.pipe(T.Label()),
           }),
@@ -4610,6 +4789,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(912, __c57, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4626,7 +4806,12 @@ function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(944, __c59, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(944, __c59, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "channels/stop",
@@ -4660,6 +4845,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           driveId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4678,6 +4864,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(1313, __c82, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fileId: S.String.pipe(T.Label()),
             commentId: S.String.pipe(T.Label()),
           }),
@@ -4698,6 +4885,7 @@ function __c62(j: number): any {
         S.Extend(
           __S(592, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             approvalId: S.String.pipe(T.Label()),
             fileId: S.String.pipe(T.Label()),
           }),
@@ -4718,6 +4906,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(1347, __c84, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             driveId: S.String.pipe(T.Label()),
             useDomainAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -4738,6 +4927,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(1230, __c76, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fileId: S.String.pipe(T.Label()),
             includePermissionsForView: S.optional(S.String.pipe(T.Query())),
             supportsTeamDrives: S.optional(S.Boolean.pipe(T.Query())),
@@ -4774,6 +4964,7 @@ function __c65(j: number): any {
         S.Extend(
           __S(1156, __c72, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             transferOwnership: S.optional(S.Boolean.pipe(T.Query())),
             removeExpiration: S.optional(S.Boolean.pipe(T.Query())),
             permissionId: S.String.pipe(T.Label()),
@@ -4800,6 +4991,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(1280, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             replyId: S.String.pipe(T.Label()),
             fileId: S.String.pipe(T.Label()),
             commentId: S.String.pipe(T.Label()),
@@ -4821,6 +5013,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(528, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             revisionId: S.String.pipe(T.Label()),
             fileId: S.String.pipe(T.Label()),
           }),
@@ -4841,6 +5034,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(67, __c4, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             useDomainAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
             teamDriveId: S.String.pipe(T.Label()),
           }),
@@ -4861,6 +5055,7 @@ function __c69(j: number): any {
         S.Extend(
           __S(944, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             pageSize: S.optional(S.Number.pipe(T.Query())),
             includeCorpusRemovals: S.optional(S.Boolean.pipe(T.Query())),
             includeRemoved: S.optional(S.Boolean.pipe(T.Query())),
@@ -4893,6 +5088,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(944, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             supportsAllDrives: S.optional(S.Boolean.pipe(T.Query())),
             includePermissionsForView: S.optional(S.String.pipe(T.Query())),
             fileId: S.String.pipe(T.Label()),
@@ -4917,6 +5113,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(1230, __c76, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enforceSingleParent: S.optional(S.Boolean.pipe(T.Query())),
             includeLabels: S.optional(S.String.pipe(T.Query())),
             copyComments: S.optional(S.Boolean.pipe(T.Query())),
@@ -5295,6 +5492,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(1313, __c82, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5370,6 +5568,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(1347, __c84, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.String.pipe(T.Query()),
           }),
         ).pipe(

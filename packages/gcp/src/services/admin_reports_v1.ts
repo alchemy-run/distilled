@@ -85,6 +85,8 @@ export class NotFound
   ) {}
 
 export interface GetCustomerUsageReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID of the customer to retrieve data for. */
   customerId?: string | undefined;
   /** Represents the date the usage occurred, based on UTC-8:00 (Pacific Standard Time). The timestamp is in the [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601), `yyyy-mm-dd`. */
@@ -167,6 +169,8 @@ export interface UsageReports {
 }
 export type GetEntityUsageReportsEntityTypeEnum = "gplus_communities";
 export interface GetEntityUsageReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `filters` query string is a comma-separated list of an application's event parameters where the parameter's value is manipulated by a relational operator. The `filters` query string includes the name of the application whose usage is returned in the report. The application values for the Entities usage report include `accounts`, `docs`, and `gmail`. Filters are in the form `[application name]:parameter name[parameter value],...`. In this example, the `<>` 'not equal to' operator is URL-encoded in the request's query string (%3C%3E): GET https://www.googleapis.com/admin/reports/v1/usage/gplus_communities/all/dates/2017-12-01 ?parameters=gplus:community_name,gplus:num_total_members &filters=gplus:num_total_members%3C%3E0 The relational operators include: - `==` - 'equal to'. - `<>` - 'not equal to'. It is URL-encoded (%3C%3E). - `<` - 'less than'. It is URL-encoded (%3C). - `<=` - 'less than or equal to'. It is URL-encoded (%3C=). - `>` - 'greater than'. It is URL-encoded (%3E). - `>=` - 'greater than or equal to'. It is URL-encoded (%3E=). Filters can only be applied to numeric parameters. */
   filters?: string | undefined;
   /** Determines how many activity records are shown on each response page. For example, if the request sets `maxResults=1` and the report has two activities, the report has two pages. The response's `nextPageToken` property has the token to the second page. */
@@ -185,6 +189,8 @@ export interface GetEntityUsageReportsRequest {
   customerId?: string | undefined;
 }
 export interface GetUserUsageReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Determines how many activity records are shown on each response page. For example, if the request sets `maxResults=1` and the report has two activities, the report has two pages. The response's `nextPageToken` property has the token to the second page. The `maxResults` query string is optional. */
   maxResults?: number | undefined;
   /** ID of the organizational unit to report on. User activity will be shown only for users who belong to the specified organizational unit. Data before Dec 17, 2018 doesn't appear in the filtered results. */
@@ -248,6 +254,8 @@ export type ListActivitiesApplicationNameEnum =
   | "workspace_studio"
   | "gemini_notebook";
 export interface ListActivitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the organizational unit to report on. Activity records will be shown only for users who belong to the specified organizational unit. Data before Dec 17, 2018 doesn't appear in the filtered results. */
   orgUnitID?: string | undefined;
   /** Optional. Used to filter on the `statusCode` field present in [`Status`](#status) message. **Usage** ``` GET...&statusFilter=statusCode="200" GET...&statusFilter=statusCode=%22200%22 ``` */
@@ -666,7 +674,10 @@ export interface Channel {
   /** A UUID or similar unique string that identifies this channel. */
   id?: string | undefined;
 }
-export interface StopChannelsRequest extends Channel {}
+export interface StopChannelsRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface StopChannelsResponse {}
 export type WatchActivitiesApplicationNameEnum =
   | "access_transparency"
@@ -692,6 +703,8 @@ export type WatchActivitiesApplicationNameEnum =
   | "keep"
   | "classroom";
 export interface WatchActivitiesRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `filters` query string is a comma-separated list composed of event parameters manipulated by relational operators. Event parameters are in the form `{parameter1 name}{relational operator}{parameter1 value},{parameter2 name}{relational operator}{parameter2 value},...` These event parameters are associated with a specific `eventName`. An empty report is returned if the request's parameter doesn't belong to the `eventName`. For more information about the available `eventName` fields for each application and their associated parameters, go to the [ApplicationName](#applicationname) table, then click through to the Activity Events page in the Appendix for the application you want. In the following Drive activity examples, the returned list consists of all `edit` events where the `doc_id` parameter value matches the conditions defined by the relational operator. In the first example, the request returns all edited documents with a `doc_id` value equal to `12345`. In the second example, the report returns any edited documents where the `doc_id` value is not equal to `98765`. The `<>` operator is URL-encoded in the request's query string (`%3C%3E`): ``` GET...&eventName=edit&filters=doc_id==12345 GET...&eventName=edit&filters=doc_id%3C%3E98765 ``` A `filters` query supports these relational operators: * `==`--'equal to'. * `<>`--'not equal to'. Must be URL-encoded (%3C%3E). * `<`--'less than'. Must be URL-encoded (%3C). * `<=`--'less than or equal to'. Must be URL-encoded (%3C=). * `>`--'greater than'. Must be URL-encoded (%3E). * `>=`--'greater than or equal to'. Must be URL-encoded (%3E=). **Note:** The API doesn't accept multiple values of the same parameter. If a parameter is supplied more than once in the API request, the API only accepts the last value of that parameter. In addition, if an invalid parameter is supplied in the API request, the API ignores that parameter and returns the response corresponding to the remaining valid parameters. If no parameters are requested, all parameters are returned. */
   filters?: string | undefined;
   /** The name of the event being queried by the API. Each `eventName` is related to a specific Google Workspace service or feature which the API organizes into types of events. An example is the Google Calendar events in the Admin console application's reports. The Calendar Settings `type` structure has all of the Calendar `eventName` activities reported by the API. When an administrator changes a Calendar setting, the API reports this activity in the Calendar Settings `type` and `eventName` parameters. For more information about `eventName` query strings and parameters, see the list of event names for various applications above in `applicationName`. */
@@ -839,6 +852,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.optional(S.String.pipe(T.Query())),
           date: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -930,6 +944,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           entityKey: S.String.pipe(T.Label()),
@@ -953,6 +968,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           orgUnitID: S.optional(S.String.pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
@@ -977,6 +993,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orgUnitID: S.optional(S.String.pipe(T.Query())),
           statusFilter: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -1314,7 +1331,12 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(225, __c7, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(225, __c7, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "admin/reports_v1/channels/stop",
@@ -1354,6 +1376,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(225, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             filters: S.optional(S.String.pipe(T.Query())),
             eventName: S.optional(S.String.pipe(T.Query())),
             applicationName: S.String.pipe(T.Label()),

@@ -132,7 +132,10 @@ export interface ManagedService {
   /** ID of the project that produces and owns this service. */
   producerProjectId?: string | undefined;
 }
-export interface CreateServicesRequest extends ManagedService {}
+export interface CreateServicesRequest extends ManagedService {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
@@ -1130,6 +1133,8 @@ export interface Service {
   systemTypes?: TypeList | undefined;
 }
 export interface CreateServicesConfigsRequest extends Service {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the service. See the [overview](https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. */
   serviceName: string;
 }
@@ -1167,10 +1172,14 @@ export interface Rollout {
   trafficPercentStrategy?: TrafficPercentStrategy | undefined;
 }
 export interface CreateServicesRolloutsRequest extends Omit<Rollout, "serviceName"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the service. See the [overview](https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. */
   serviceName: string;
 }
 export interface DeleteServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the service. See the [overview](https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. */
   serviceName: string;
 }
@@ -1181,7 +1190,10 @@ export interface GenerateConfigReportRequest {
   /** Optional. Service configuration against which the comparison will be done. For this version of API, the supported types are google.api.servicemanagement.v1.ConfigRef, google.api.servicemanagement.v1.ConfigSource, and google.api.Service */
   oldConfig?: DocumentMap | undefined;
 }
-export interface GenerateConfigReportServicesRequest extends GenerateConfigReportRequest {}
+export interface GenerateConfigReportServicesRequest extends GenerateConfigReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DiagnosticKindEnum = "WARNING" | "ERROR";
 /** Represents a diagnostic message (error or warning) */
 export interface Diagnostic {
@@ -1237,6 +1249,8 @@ export interface GenerateConfigReportResponse {
 }
 export type GetConfigServicesViewEnum = "BASIC" | "FULL";
 export interface GetConfigServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The id of the service configuration resource. This field must be specified for the server to return all fields, including `SourceInfo`. */
   configId?: string | undefined;
   /** Required. The name of the service. See the [overview](https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. */
@@ -1255,6 +1269,8 @@ export interface GetIamPolicyRequest {
   options?: GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyServicesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1312,19 +1328,27 @@ export interface Policy {
   version?: number | undefined;
 }
 export interface GetIamPolicyServicesConsumersRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the service. See the `ServiceManager` overview for naming requirements. For example: `example.googleapis.com`. */
   serviceName: string;
 }
 export type GetServicesConfigsViewEnum = "BASIC" | "FULL";
 export interface GetServicesConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the service. See the [overview](https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. */
   serviceName: string;
   /** Specifies which parts of the Service Config should be returned in the response. */
@@ -1333,12 +1357,16 @@ export interface GetServicesConfigsRequest {
   configId: string;
 }
 export interface GetServicesRolloutsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The id of the rollout resource. */
   rolloutId: string;
   /** Required. The name of the service. See the [overview](https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. */
   serviceName: string;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -1361,6 +1389,8 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The max number of items to include in the response list. Page size is 50 if not specified. Maximum value is 500. */
   pageSize?: number | undefined;
   /** Token identifying which result to start with; returned by a previous list call. */
@@ -1379,6 +1409,8 @@ export interface ListServicesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListServicesConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token of the page to retrieve. */
   pageToken?: string | undefined;
   /** The max number of items to include in the response list. Page size is 50 if not specified. Maximum value is 100. */
@@ -1395,6 +1427,8 @@ export interface ListServiceConfigsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListServicesRolloutsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The max number of items to include in the response list. Page size is 50 if not specified. Maximum value is 100. */
   pageSize?: number | undefined;
   /** Required. Use `filter` to return subset of rollouts. The following filters are supported: -- By status. For example, `filter='status=SUCCESS'` -- By strategy. For example, `filter='strategy=TrafficPercentStrategy'` */
@@ -1420,10 +1454,14 @@ export interface SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyServicesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyServicesConsumersRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1459,6 +1497,8 @@ export interface SubmitConfigSourceRequest {
   validateOnly?: boolean | undefined;
 }
 export interface SubmitServicesConfigsRequest extends SubmitConfigSourceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the service. See the [overview](https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. */
   serviceName: string;
 }
@@ -1468,6 +1508,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsServicesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1477,10 +1519,14 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsServicesConsumersRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface UndeleteServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the service. See the [overview](https://cloud.google.com/service-management/overview) for naming requirements. For example: `example.googleapis.com`. */
   serviceName: string;
 }
@@ -1944,6 +1990,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           serviceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1966,7 +2013,12 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GenerateConfigReportRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(32, __c1, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(32, __c1, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/services:generateConfigReport",
@@ -2028,6 +2080,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           configId: S.optional(S.String.pipe(T.Query())),
           serviceName: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
@@ -2048,6 +2101,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(129, __c4, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2133,6 +2187,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(129, __c4, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2150,6 +2205,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2166,6 +2222,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           serviceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2182,6 +2239,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           serviceName: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           configId: S.String.pipe(T.Label()),
@@ -2200,6 +2258,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           rolloutId: S.String.pipe(T.Label()),
           serviceName: S.String.pipe(T.Label()),
         }).pipe(
@@ -2217,6 +2276,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2247,6 +2307,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           producerProjectId: S.optional(S.String.pipe(T.Query())),
@@ -2275,6 +2336,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           serviceName: S.String.pipe(T.Label()),
@@ -2302,6 +2364,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           serviceName: S.String.pipe(T.Label()),
@@ -2332,6 +2395,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(512, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2362,6 +2426,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(512, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2405,6 +2470,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(579, __c18, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2424,6 +2490,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(640, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2453,6 +2520,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(640, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2470,6 +2538,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           serviceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2485,7 +2554,12 @@ function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(768, __c24, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(768, __c24, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/services",
@@ -2547,6 +2621,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(1067, __c33, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3310,6 +3385,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1123, __c35, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
           }),
         ).pipe(

@@ -368,6 +368,8 @@ export interface BatchRunPivotReportsRequest {
   requests?: RunPivotReportRequestList | undefined;
 }
 export interface BatchRunPivotReportsPropertiesRequest extends BatchRunPivotReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). This property must be specified for the batch. The property within RunPivotReportRequest may either be unspecified or consistent with this property. Example: properties/1234 */
   property: string;
 }
@@ -609,6 +611,8 @@ export interface BatchRunReportsRequest {
   requests?: RunReportRequestList | undefined;
 }
 export interface BatchRunReportsPropertiesRequest extends BatchRunReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). This property must be specified for the batch. The property within RunReportRequest may either be unspecified or consistent with this property. Example: properties/1234 */
   property: string;
 }
@@ -664,6 +668,8 @@ export interface CheckCompatibilityRequest {
   dimensionFilter?: FilterExpression | undefined;
 }
 export interface CheckCompatibilityPropertiesRequest extends CheckCompatibilityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Google Analytics property identifier whose events are tracked. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). `property` should be the same value as in your `runReport` request. Example: properties/1234 */
   property: string;
 }
@@ -784,6 +790,8 @@ export interface AudienceExport {
   audienceDisplayName?: string | undefined;
 }
 export interface CreatePropertiesAudienceExportsRequest extends AudienceExport {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this audience export will be created. Format: `properties/{property}` */
   parent: string;
 }
@@ -812,6 +820,8 @@ export interface Operation {
   error?: Status | undefined;
 }
 export interface GetMetadataPropertiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the metadata to retrieve. This name field is specified in the URL path and not URL parameters. Property is a numeric Google Analytics property identifier. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Example: properties/1234/metadata Set the Property ID to 0 for dimensions and metrics common to all properties. In this special mode, this method will not return custom dimensions and metrics. */
   name: string;
 }
@@ -839,10 +849,14 @@ export interface Metadata {
   dimensions?: DimensionMetadataList | undefined;
 }
 export interface GetPropertiesAudienceExportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The audience export resource name. Format: `properties/{property}/audienceExports/{audience_export}` */
   name: string;
 }
 export interface ListPropertiesAudienceExportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListAudienceExports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAudienceExports` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of audience exports to return. The service may return fewer than this value. If unspecified, at most 200 audience exports will be returned. The maximum value is 1000 (higher values will be coerced to the maximum). */
@@ -866,6 +880,8 @@ export interface QueryAudienceExportRequest {
   offset?: string | undefined;
 }
 export interface QueryPropertiesAudienceExportsRequest extends QueryAudienceExportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the audience export to retrieve users from. Format: `properties/{property}/audienceExports/{audience_export}` */
   name: string;
 }
@@ -888,6 +904,8 @@ export interface QueryAudienceExportResponse {
   audienceExport?: AudienceExport | undefined;
 }
 export interface RunPivotReportPropertiesRequest extends Omit<RunPivotReportRequest, "property"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Within a batch request, this property should either be unspecified or consistent with the batch-level property. Example: properties/1234 */
   property: string;
 }
@@ -932,6 +950,8 @@ export interface RunRealtimeReportRequest {
   returnPropertyQuota?: boolean | undefined;
 }
 export interface RunRealtimeReportPropertiesRequest extends RunRealtimeReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Example: properties/1234 */
   property: string;
 }
@@ -957,6 +977,8 @@ export interface RunRealtimeReportResponse {
   rowCount?: number | undefined;
 }
 export interface RunReportPropertiesRequest extends Omit<RunReportRequest, "property"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Within a batch request, this property should either be unspecified or consistent with the batch-level property. Example: properties/1234 */
   property: string;
 }
@@ -1207,6 +1229,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1243,6 +1266,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1270,6 +1294,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(226, __c7, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             property: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1313,6 +1338,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(98, __c3, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             property: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1346,6 +1372,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             property: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1373,6 +1400,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(161, __c5, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             property: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1811,6 +1839,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(449, __c14, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             property: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1888,6 +1917,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(512, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             property: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1961,6 +1991,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(609, __c19, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2021,6 +2052,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2060,6 +2092,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

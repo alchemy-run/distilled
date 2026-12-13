@@ -58,6 +58,8 @@ export class NotFound
   ) {}
 
 export interface GetCustomerLicenseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the application. */
   applicationId: string;
   /** The ID of the customer. */
@@ -87,6 +89,8 @@ export interface CustomerLicense {
   editions?: EditionsList | undefined;
 }
 export interface GetUserLicenseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the application. */
   applicationId: string;
   /** The ID of the user. */
@@ -152,6 +156,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationId: S.String.pipe(T.Label()),
           customerId: S.String.pipe(T.Label()),
         }).pipe(
@@ -190,6 +195,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(

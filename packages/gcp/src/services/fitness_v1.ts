@@ -147,6 +147,8 @@ export interface AggregateRequest {
   bucketBySession?: BucketBySession | undefined;
 }
 export interface AggregateUsersDatasetRequest extends AggregateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Aggregate data for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
 }
@@ -342,16 +344,22 @@ export interface DataSource {
   device?: Device | undefined;
 }
 export interface CreateUsersDataSourcesRequest extends DataSource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Create the data source for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
 }
 export interface DeleteUsersDataSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The data stream ID of the data source to delete. */
   dataSourceId: string;
   /** Retrieve a data source for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
 }
 export interface DeleteUsersDataSourcesDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The data stream ID of the data source that created the dataset. */
   dataSourceId: string;
   /** Dataset identifier that is a composite of the minimum data point start time and maximum data point end time represented as nanoseconds from the epoch. The ID is formatted like: "startTime-endTime" where startTime and endTime are 64 bit integers. */
@@ -361,6 +369,8 @@ export interface DeleteUsersDataSourcesDatasetsRequest {
 }
 export interface DeleteUsersDataSourcesDatasetsResponse {}
 export interface DeleteUsersSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Delete a session for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
   /** The ID of the session to be deleted. */
@@ -368,12 +378,16 @@ export interface DeleteUsersSessionsRequest {
 }
 export interface DeleteUsersSessionsResponse {}
 export interface GetUsersDataSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Retrieve a data source for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
   /** The data stream ID of the data source to retrieve. */
   dataSourceId: string;
 }
 export interface GetUsersDataSourcesDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Retrieve a dataset for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
   /** If specified, no more than this many data points will be included in the dataset. If there are more data points in the dataset, nextPageToken will be set in the dataset response. The limit is applied from the end of the time range. That is, if pageToken is absent, the limit most recent data points will be returned. */
@@ -387,6 +401,8 @@ export interface GetUsersDataSourcesDatasetsRequest {
 }
 export type StringList = Array<string>;
 export interface ListUsersDataSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The names of data types to include in the list. If not specified, all data sources will be returned. */
   dataTypeName?: StringList | undefined;
   /** List data sources for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
@@ -398,6 +414,8 @@ export interface ListDataSourcesResponse {
   dataSource?: DataSourceList | undefined;
 }
 export interface ListUsersDataSourcesDataPointChangesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The data stream ID of the data source that created the dataset. */
   dataSourceId: string;
   /** The continuation token, which is used to page through large result sets. To get the next page of results, set this parameter to the value of nextPageToken from the previous response. */
@@ -419,6 +437,8 @@ export interface ListDataPointChangesResponse {
 }
 export type IntegerList = Array<number>;
 export interface ListUsersSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The continuation token, which is used for incremental syncing. To get the next batch of changes, set this parameter to the value of nextPageToken from the previous response. The page token is ignored if either start or end time is specified. If none of start time, end time, and the page token is specified, sessions modified in the last 30 days are returned. */
   pageToken?: string | undefined;
   /** An RFC3339 timestamp. Only sessions starting before endTime and ending after startTime up to (endTime + 1 day) will be included in the response. If this time is omitted but startTime is specified, all sessions ending after startTime to the end of time will be returned. */
@@ -444,6 +464,8 @@ export interface ListSessionsResponse {
   deletedSession?: SessionList | undefined;
 }
 export interface PatchUsersDataSourcesDatasetsRequest extends Omit<Dataset, "dataSourceId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This field is not used, and can be safely omitted. */
   datasetId: string;
   /** Patch a dataset for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
@@ -452,12 +474,16 @@ export interface PatchUsersDataSourcesDatasetsRequest extends Omit<Dataset, "dat
   dataSourceId: string;
 }
 export interface UpdateUsersDataSourcesRequest extends DataSource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The data stream ID of the data source to update. */
   dataSourceId: string;
   /** Update the data source for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
 }
 export interface UpdateUsersSessionsRequest extends Session {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Create sessions for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
   /** The ID of the session to be created. */
@@ -719,6 +745,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           dataSourceId: S.String.pipe(T.Label()),
@@ -741,6 +768,7 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dataTypeName: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -766,6 +794,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dataSourceId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
@@ -796,6 +825,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
@@ -830,6 +860,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(144, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
             dataSourceId: S.String.pipe(T.Label()),
@@ -851,6 +882,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(228, __c14, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataSourceId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -871,6 +903,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(160, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             sessionId: S.String.pipe(T.Label()),
           }),
@@ -941,6 +974,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(118, __c7, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1077,6 +1111,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(228, __c14, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1138,6 +1173,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dataSourceId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1155,6 +1191,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dataSourceId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -1181,6 +1218,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           sessionId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1198,6 +1236,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           dataSourceId: S.String.pipe(T.Label()),
         }).pipe(

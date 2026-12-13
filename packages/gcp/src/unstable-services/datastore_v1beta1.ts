@@ -102,6 +102,8 @@ export interface GoogleDatastoreAdminV1beta1ExportEntitiesRequest {
   entityFilter?: GoogleDatastoreAdminV1beta1EntityFilter | undefined;
 }
 export interface ExportProjectsRequest extends GoogleDatastoreAdminV1beta1ExportEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID against which to make the request. */
   projectId: string;
 }
@@ -139,6 +141,8 @@ export interface GoogleDatastoreAdminV1beta1ImportEntitiesRequest {
   inputUrl?: string | undefined;
 }
 export interface ImportProjectsRequest extends GoogleDatastoreAdminV1beta1ImportEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID against which to make the request. */
   projectId: string;
 }
@@ -194,6 +198,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -258,6 +263,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(16, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(

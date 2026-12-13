@@ -1277,6 +1277,8 @@ export interface BatchUpdateDocumentRequest {
   requests?: RequestList | undefined;
 }
 export interface BatchUpdateDocumentsRequest extends BatchUpdateDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the document to update. */
   documentId: string;
 }
@@ -2539,7 +2541,10 @@ export interface Document {
   /** Output only. The style of the document. Legacy field: Instead, use Document.tabs.documentTab.documentStyle, which exposes the actual document content from all tabs when the includeTabsContent parameter is set to `true`. If `false` or unset, this field contains information about the first tab in the document. */
   documentStyle?: DocumentStyle | undefined;
 }
-export interface CreateDocumentsRequest extends Document {}
+export interface CreateDocumentsRequest extends Document {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GetDocumentsCommentsViewModeEnum =
   | "COMMENTS_VIEW_MODE_UNSPECIFIED"
   | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
@@ -2551,6 +2556,8 @@ export type GetDocumentsSuggestionsViewModeEnum =
   | "PREVIEW_SUGGESTIONS_ACCEPTED"
   | "PREVIEW_WITHOUT_SUGGESTIONS";
 export interface GetDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the document to retrieve. */
   documentId: string;
   /** The comments view mode to apply to the document. This allows viewing the document with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. If you set comments_view_mode to any value, you must also set include_tabs_content to `true` or use a field mask that references the Document.tabs field (or any subfield). If you set comments_view_mode to COMMENTS_VIEW_MODE_INCLUDED, you must also explicitly set suggestions_view_mode to SUGGESTIONS_INLINE. If you set comments_view_mode to COMMENTS_VIEW_MODE_INCLUDED or COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS, you may not set suggestions_view_mode to PREVIEW_WITHOUT_SUGGESTIONS or PREVIEW_SUGGESTIONS_ACCEPTED. */
@@ -3110,6 +3117,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(58, __c1, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             documentId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3681,7 +3689,12 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(305, __c9, 17), S.Struct({})).pipe(
+        S.Extend(
+          __S(305, __c9, 17),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({ method: "POST", uri: "v1/documents", baseUrl: "https://docs.googleapis.com/" }),
         ),
       ).annotate({ identifier: "CreateDocumentsRequest" });
@@ -4537,6 +4550,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           documentId: S.String.pipe(T.Label()),
           commentsViewMode: S.optional(S.String.pipe(T.Query())),
           suggestionsViewMode: S.optional(S.String.pipe(T.Query())),

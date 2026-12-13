@@ -87,6 +87,8 @@ export class NotFound
 /** Request message for MarkAlertAsBenign. */
 export interface MarkAlertAsBenignRequest {}
 export interface BenignProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to mark as a benign. Format: projects/{project}/alerts/{alert} */
   name: string;
   /** Request body */
@@ -619,10 +621,14 @@ export interface MarkAlertAsDuplicateRequest {
   duplicateOf?: string | undefined;
 }
 export interface DuplicateProjectsAlertsRequest extends MarkAlertAsDuplicateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to mark as a duplicate. Format: projects/{project}/alerts/{alert} */
   name: string;
 }
 export interface EnumerateFacetsProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent of the alerts. */
   parent: string;
   /** Optional. Filter on what alerts will be enumerated. */
@@ -660,6 +666,8 @@ export interface EnumerateAlertFacetsResponse {
 /** Request message for MarkAlertAsEscalated. */
 export type MarkAlertAsEscalatedRequest = MarkAlertAsBenignRequest;
 export interface EscalateProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to mark as escalated. Format: projects/{project}/alerts/{alert} */
   name: string;
   /** Request body */
@@ -668,6 +676,8 @@ export interface EscalateProjectsAlertsRequest {
 /** Request message for MarkAlertAsFalsePositive. */
 export type MarkAlertAsFalsePositiveRequest = MarkAlertAsBenignRequest;
 export interface FalsePositiveProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to mark as a false positive. Format: projects/{project}/alerts/{alert} */
   name: string;
   /** Request body */
@@ -681,6 +691,8 @@ export interface GenerateOrgProfileConfigurationRequest {
   domain?: string | undefined;
 }
 export interface GenerateOrgProfileProjectsRequest extends GenerateOrgProfileConfigurationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project to generate the profile for. Format: projects/{project} */
   name: string;
 }
@@ -709,6 +721,8 @@ export interface Operation {
   name?: string | undefined;
 }
 export interface GetPasswordProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to get password for. Format: projects/{project}/alerts/{alert} */
   name: string;
 }
@@ -718,10 +732,14 @@ export interface GetPasswordResponse {
   password?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to get. Format: projects/{project}/alerts/{alert} */
   name: string;
 }
 export interface GetProjectsAlertsDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert document to get. Format: projects/{project}/alerts/{alert}/documents/{document} */
   name: string;
 }
@@ -764,6 +782,8 @@ export interface AlertDocument {
   title?: string | undefined;
 }
 export interface GetProjectsConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the configuration to get. Format: vaults/{vault}/configurations/{configuration} */
   name: string;
 }
@@ -1132,6 +1152,8 @@ export interface Configuration {
   detail?: ConfigurationDetail | undefined;
 }
 export interface GetProjectsFindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the finding to get. */
   name: string;
 }
@@ -1258,6 +1280,8 @@ export interface Finding {
   displayName?: string | undefined;
 }
 export interface ListProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page size. Default to 100 alerts per page. Maximum is 1000 alerts per page. */
   pageSize?: number | undefined;
   /** Optional. Order by criteria in the csv format: "field1, field2 desc" or "field1, field2" or "field1 asc, field2". If a field is specified without `asc` or `desc`, ascending order is used by default. Supported fields for ordering are identical to those supported for filtering. Examples: * `audit.create_time desc` * `audit.update_time asc` * `audit.create_time desc, severity_analysis.severity_level desc` */
@@ -1278,6 +1302,8 @@ export interface ListAlertsResponse {
   alerts?: AlertList | undefined;
 }
 export interface ListProjectsConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token. */
   pageToken?: string | undefined;
   /** Optional. Page size. */
@@ -1298,6 +1324,8 @@ export interface ListConfigurationsResponse {
   configurations?: ConfigurationList | undefined;
 }
 export interface ListProjectsConfigurationsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token provided by the API */
   pageToken?: string | undefined;
   /** Optional. Page Size */
@@ -1327,6 +1355,8 @@ export interface ListConfigurationRevisionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsFindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent of the findings. */
   parent: string;
   /** Optional. Filter criteria. */
@@ -1349,6 +1379,8 @@ export interface ListFindingsResponse {
 /** Request message for MarkAlertAsNotActionable. */
 export type MarkAlertAsNotActionableRequest = MarkAlertAsBenignRequest;
 export interface NotActionableProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to mark as a not actionable. Format: projects/{project}/alerts/{alert} */
   name: string;
   /** Request body */
@@ -1357,6 +1389,8 @@ export interface NotActionableProjectsAlertsRequest {
 /** Request message for MarkAlertAsRead. */
 export type MarkAlertAsReadRequest = MarkAlertAsBenignRequest;
 export interface ReadProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to mark as read. Format: projects/{project}/alerts/{alert} */
   name: string;
   /** Request body */
@@ -1365,12 +1399,16 @@ export interface ReadProjectsAlertsRequest {
 /** Request message for MarkAlertAsResolved. */
 export type MarkAlertAsResolvedRequest = MarkAlertAsBenignRequest;
 export interface ResolveProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to mark as resolved. Format: projects/{project}/alerts/{alert} */
   name: string;
   /** Request body */
   body?: MarkAlertAsBenignRequest | undefined;
 }
 export interface SearchProjectsFindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token. */
   pageToken?: string | undefined;
   /** Optional. Page size. */
@@ -1392,6 +1430,8 @@ export interface SearchFindingsResponse {
 /** Request message for MarkAlertAsTrackedExternally. */
 export type MarkAlertAsTrackedExternallyRequest = MarkAlertAsBenignRequest;
 export interface TrackExternallyProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to mark as tracked externally. Format: projects/{project}/alerts/{alert} */
   name: string;
   /** Request body */
@@ -1400,12 +1440,16 @@ export interface TrackExternallyProjectsAlertsRequest {
 /** Request message for MarkAlertAsTriaged. */
 export type MarkAlertAsTriagedRequest = MarkAlertAsBenignRequest;
 export interface TriageProjectsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alert to mark as a triaged. Format: projects/{project}/alerts/{alert} */
   name: string;
   /** Request body */
   body?: MarkAlertAsBenignRequest | undefined;
 }
 export interface UpsertProjectsConfigurationsRequest extends Configuration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent of the configuration. */
   parent: string;
   /** Optional. Time that the configuration should be considered to have been published. This is an advanced feature used when onboarding and bulk loading data from other systems. Do not set this field without consulting with the API team. */
@@ -1858,6 +1902,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1880,6 +1925,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1896,6 +1942,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1938,6 +1985,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2225,6 +2273,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2317,6 +2366,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2346,6 +2396,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2375,6 +2426,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2412,6 +2464,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -2445,6 +2498,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(800, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2462,6 +2516,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(800, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2479,6 +2534,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(800, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2496,6 +2552,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
@@ -2516,6 +2573,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(800, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2533,6 +2591,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(800, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2552,6 +2611,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(164, __c5, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             publishTime: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2576,6 +2636,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(800, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2924,6 +2985,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(832, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2941,6 +3003,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2986,6 +3049,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(800, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3003,6 +3067,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(800, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3029,6 +3094,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

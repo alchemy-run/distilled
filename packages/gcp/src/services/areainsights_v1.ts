@@ -185,7 +185,10 @@ export interface ComputeInsightsRequest {
   /** Required. Insights to compute. Currently only INSIGHT_COUNT and INSIGHT_PLACES are supported. */
   insights?: ComputeInsightsRequestInsightsItemEnumList | undefined;
 }
-export interface ComputeInsightsV1Request extends ComputeInsightsRequest {}
+export interface ComputeInsightsV1Request extends ComputeInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Holds information about a place */
 export interface PlaceInsight {
   /** The unique identifier of the place. This resource name can be used to retrieve details about the place using the [Places API](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places/get). */
@@ -302,7 +305,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "ComputeInsightsRequest" });
     case 13:
       return S.suspend(() =>
-        S.Extend(__S(12, __c0, 12), S.Struct({})).pipe(
+        S.Extend(
+          __S(12, __c0, 12),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1:computeInsights",

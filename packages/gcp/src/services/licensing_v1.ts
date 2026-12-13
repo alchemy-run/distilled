@@ -101,6 +101,8 @@ export class NotFound
   ) {}
 
 export interface DeleteLicenseAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes. */
   userId: string;
   /** A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs. */
@@ -111,6 +113,8 @@ export interface DeleteLicenseAssignmentsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetLicenseAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes. */
   userId: string;
   /** A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs. */
@@ -143,12 +147,16 @@ export interface LicenseAssignmentInsert {
   userId?: string | undefined;
 }
 export interface InsertLicenseAssignmentsRequest extends LicenseAssignmentInsert {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs. */
   skuId: string;
   /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
   productId: string;
 }
 export interface ListForProductAndSkuLicenseAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token to fetch the next page of data. The `maxResults` query string is related to the `pageToken` since `maxResults` determines how many entries are returned on each page. This is an optional query string. If not specified, the server returns the first page. */
   pageToken?: string | undefined;
   /** The `maxResults` query string determines how many entries are returned on each page of a large response. This is an optional parameter. The value must be a positive number. */
@@ -172,6 +180,8 @@ export interface LicenseAssignmentList {
   etag?: string | undefined;
 }
 export interface ListForProductLicenseAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token to fetch the next page of data. The `maxResults` query string is related to the `pageToken` since `maxResults` determines how many entries are returned on each page. This is an optional query string. If not specified, the server returns the first page. */
   pageToken?: string | undefined;
   /** The `maxResults` query string determines how many entries are returned on each page of a large response. This is an optional parameter. The value must be a positive number. */
@@ -185,6 +195,8 @@ export interface PatchLicenseAssignmentsRequest extends Omit<
   LicenseAssignment,
   "userId" | "productId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
   productId: string;
   /** The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes. */
@@ -196,6 +208,8 @@ export interface UpdateLicenseAssignmentsRequest extends Omit<
   LicenseAssignment,
   "userId" | "productId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes. */
   userId: string;
   /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
@@ -377,6 +391,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(8, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
             currentSkuId: S.String.pipe(T.Label()),
@@ -398,6 +413,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(8, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             currentSkuId: S.String.pipe(T.Label()),
@@ -417,6 +433,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           skuId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
@@ -437,6 +454,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           skuId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
@@ -480,6 +498,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(10, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             skuId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
           }),
@@ -498,6 +517,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           customerId: S.String.pipe(T.Query()),
@@ -533,6 +553,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),

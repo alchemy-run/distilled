@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -112,6 +114,8 @@ export interface Operation {
   response?: DocumentMap | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list filter. */
@@ -135,6 +139,8 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListVoicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Recommended. [BCP-47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt) language tag. If not specified, the API will return all supported voices. If specified, the ListVoices call will only return voices that can be used to synthesize this language_code. For example, if you specify `"en-NZ"`, all `"en-NZ"` voices will be returned. If you specify `"no"`, both `"no-\*"` (Norwegian) and `"nb-\*"` (Norwegian Bokmal) voices will be returned. */
   languageCode?: string | undefined;
 }
@@ -293,6 +299,8 @@ export interface SynthesizeLongAudioRequest {
   outputGcsUri?: string | undefined;
 }
 export interface SynthesizeLongAudioProjectsLocationsRequest extends SynthesizeLongAudioRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource states of the request in the form of `projects/*\/locations/*`. */
   parent: string;
 }
@@ -352,7 +360,10 @@ export interface SynthesizeSpeechRequest {
   /** Optional. Advanced voice options. */
   advancedVoiceOptions?: AdvancedVoiceOptions | undefined;
 }
-export interface SynthesizeTextRequest extends SynthesizeSpeechRequest {}
+export interface SynthesizeTextRequest extends SynthesizeSpeechRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** This contains a mapping between a certain point in the input text and a corresponding time in the output audio. */
 export interface Timepoint {
   /** Timepoint name as received from the client within `` tag. */
@@ -474,6 +485,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -516,6 +528,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -552,6 +565,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -596,6 +610,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(80, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -745,7 +760,12 @@ function __c7(j: number): any {
       ).annotate({ identifier: "SynthesizeSpeechRequest" });
     case 6:
       return S.suspend(() =>
-        S.Extend(__S(117, __c7, 5), S.Struct({})).pipe(
+        S.Extend(
+          __S(117, __c7, 5),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1/text:synthesize",

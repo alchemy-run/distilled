@@ -85,11 +85,15 @@ export class NotFound
   ) {}
 
 export interface ClearCalendarsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
 }
 export interface ClearCalendarsResponse {}
 export interface DeleteAclRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
   /** ACL rule identifier. */
@@ -97,17 +101,23 @@ export interface DeleteAclRequest {
 }
 export interface DeleteAclResponse {}
 export interface DeleteCalendarListRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
 }
 export interface DeleteCalendarListResponse {}
 export interface DeleteCalendarsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
 }
 export interface DeleteCalendarsResponse {}
 export type DeleteEventsSendUpdatesEnum = "all" | "externalOnly" | "none";
 export interface DeleteEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Guests who should receive notifications about the deletion of the event. The default is externalOnly. */
   sendUpdates?: DeleteEventsSendUpdatesEnum | (string & {}) | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
@@ -119,6 +129,8 @@ export interface DeleteEventsRequest {
 }
 export interface DeleteEventsResponse {}
 export interface GetAclRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
   /** ACL rule identifier. */
@@ -143,6 +155,8 @@ export interface AclRule {
   kind?: string | undefined;
 }
 export interface GetCalendarListRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
 }
@@ -214,6 +228,8 @@ export interface CalendarListEntry {
   deleted?: boolean | undefined;
 }
 export interface GetCalendarsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
 }
@@ -272,7 +288,10 @@ export interface Calendar {
   /** The time zone of the calendar. (Formatted as an IANA Time Zone Database name, e.g. "Europe/Zurich".) Optional. */
   timeZone?: string | undefined;
 }
-export interface GetColorsRequest {}
+export interface GetColorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface ColorDefinition {
   /** The background color associated with this color definition. */
   background?: string | undefined;
@@ -291,6 +310,8 @@ export interface Colors {
   updated?: string | undefined;
 }
 export interface GetEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Time zone used in the response. Optional. The default is the time zone of the calendar. */
   timeZone?: string | undefined;
   /** The maximum number of attendees to include in the response. If there are more than the specified number of attendees, only the participant is returned. Optional. */
@@ -614,6 +635,8 @@ export interface Event {
   kind?: string | undefined;
 }
 export interface GetSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of the user setting. */
   setting: string;
 }
@@ -628,6 +651,8 @@ export interface Setting {
   id?: string | undefined;
 }
 export interface ImportEventsRequest extends Event {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether API client performing operation supports event attachments. Optional. The default is False. */
   supportsAttachments?: boolean | undefined;
   /** Version number of the event label feature supported by the API client. Version 0 assumes no event label support and processes the colorId field for color management. Version 1 enables support for event labels, and processes the eventLabelId in the event's body. In this case, the colorId field is ignored. The default is 0. */
@@ -638,18 +663,27 @@ export interface ImportEventsRequest extends Event {
   conferenceDataVersion?: number | undefined;
 }
 export interface InsertAclRequest extends AclRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
   /** Whether to send notifications about the calendar sharing change. Optional. The default is True. */
   sendNotifications?: boolean | undefined;
 }
 export interface InsertCalendarListRequest extends CalendarListEntry {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). If this feature is used, the index-based colorId field will be set to the best matching option automatically. Optional. The default is False. */
   colorRgbFormat?: boolean | undefined;
 }
-export interface InsertCalendarsRequest extends Calendar {}
+export interface InsertCalendarsRequest extends Calendar {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type InsertEventsSendUpdatesEnum = "all" | "externalOnly" | "none";
 export interface InsertEventsRequest extends Event {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether API client performing operation supports event attachments. Optional. The default is False. */
   supportsAttachments?: boolean | undefined;
   /** Deprecated. Please use sendUpdates instead. Whether to send notifications about the creation of the new event. Note that some emails might still be sent even if you set the value to false. The default is false. */
@@ -666,6 +700,8 @@ export interface InsertEventsRequest extends Event {
   calendarId: string;
 }
 export interface InstancesEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The original start time of the instance in the result. Optional. */
   originalStart?: string | undefined;
   /** Maximum number of events returned on one result page. By default the value is 250 events. The page size can never be larger than 2500 events. Optional. */
@@ -715,6 +751,8 @@ export interface Events {
   accessRole?: string | undefined;
 }
 export interface ListAclRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. It makes the result of this list request contain only entries that have changed since then. All entries deleted since the previous list request will always be in the result set and it is not allowed to set showDeleted to False. If the syncToken expires, the server will respond with a 410 GONE response code and the client should clear its storage and perform a full synchronization without any syncToken. Learn more about incremental synchronization. Optional. The default is to return all entries. */
   syncToken?: string | undefined;
   /** Whether to include deleted ACLs in the result. Deleted ACLs are represented by role equal to "none". Deleted ACLs will always be included if syncToken is provided. Optional. The default is False. */
@@ -746,6 +784,8 @@ export type ListCalendarListMinAccessRoleEnum =
   | "writer"
   | "writerWithoutPrivateAccess";
 export interface ListCalendarListRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of entries returned on one result page. By default the value is 100 entries. The page size can never be larger than 250 entries. Optional. */
   maxResults?: number | undefined;
   /** Whether to include deleted calendar list entries in the result. Optional. The default is False. */
@@ -784,6 +824,8 @@ export type ListEventsEventTypesEnum =
   | "workingLocation";
 export type ListEventsEventTypesEnumList = Array<ListEventsEventTypesEnum | (string & {})>;
 export interface ListEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Upper bound (exclusive) for an event's start time to filter by. Optional. The default is not to filter by start time. Must be an RFC3339 timestamp with mandatory time zone offset, for example, 2011-06-03T10:00:00-07:00, 2011-06-03T10:00:00Z. Milliseconds may be provided but are ignored. If timeMin is set, timeMax must be greater than timeMin. */
   timeMax?: string | undefined;
   /** Token specifying which result page to return. Optional. */
@@ -824,6 +866,8 @@ export interface ListEventsRequest {
   q?: string | undefined;
 }
 export interface ListSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. It makes the result of this list request contain only entries that have changed since then. If the syncToken expires, the server will respond with a 410 GONE response code and the client should clear its storage and perform a full synchronization without any syncToken. Learn more about incremental synchronization. Optional. The default is to return all entries. */
   syncToken?: string | undefined;
   /** Maximum number of entries returned on one result page. By default the value is 100 entries. The page size can never be larger than 250 entries. Optional. */
@@ -846,6 +890,8 @@ export interface Settings {
 }
 export type MoveEventsSendUpdatesEnum = "all" | "externalOnly" | "none";
 export interface MoveEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. Please use sendUpdates instead. Whether to send notifications about the change of the event's organizer. Note that some emails might still be sent even if you set the value to false. The default is false. */
   sendNotifications?: boolean | undefined;
   /** Calendar identifier of the target calendar where the event is to be moved to. */
@@ -858,6 +904,8 @@ export interface MoveEventsRequest {
   calendarId: string;
 }
 export interface PatchAclRequest extends AclRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to send notifications about the calendar sharing change. Note that there are no notifications on access removal. Optional. The default is True. */
   sendNotifications?: boolean | undefined;
   /** ACL rule identifier. */
@@ -866,17 +914,23 @@ export interface PatchAclRequest extends AclRule {
   calendarId: string;
 }
 export interface PatchCalendarListRequest extends CalendarListEntry {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). If this feature is used, the index-based colorId field will be set to the best matching option automatically. Optional. The default is False. */
   colorRgbFormat?: boolean | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
 }
 export interface PatchCalendarsRequest extends Calendar {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
 }
 export type PatchEventsSendUpdatesEnum = "all" | "externalOnly" | "none";
 export interface PatchEventsRequest extends Event {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Event identifier. */
   eventId: string;
   /** Version number of conference data supported by the API client. Version 0 assumes no conference data support and ignores conference data in the event's body. Version 1 enables support for copying of ConferenceData as well as for creating new conferences using the createRequest field of conferenceData. The default is 0. */
@@ -915,7 +969,10 @@ export interface FreeBusyRequest {
   /** List of calendars and/or groups to query. */
   items?: FreeBusyRequestItemList | undefined;
 }
-export interface QueryFreebusyRequest extends FreeBusyRequest {}
+export interface QueryFreebusyRequest extends FreeBusyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface Calendar_Error {
   /** Specific reason for the error. Some of the possible values are: - "groupTooBig" - The group of users requested is too large for a single query. - "tooManyCalendarsRequested" - The number of calendars requested is too large for a single query. - "notFound" - The requested resource was not found. - "internalError" - The API service has encountered an internal error. Additional error types may be added in the future, so clients should gracefully handle additional error statuses not included in this list. */
   reason?: string | undefined;
@@ -958,6 +1015,8 @@ export interface FreeBusyResponse {
 }
 export type QuickAddEventsSendUpdatesEnum = "all" | "externalOnly" | "none";
 export interface QuickAddEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Guests who should receive notifications about the creation of the new event. The default is externalOnly. */
   sendUpdates?: QuickAddEventsSendUpdatesEnum | (string & {}) | undefined;
   /** Deprecated. Please use sendUpdates instead. Whether to send notifications about the creation of the event. Note that some emails might still be sent even if you set the value to false. The default is false. */
@@ -989,9 +1048,14 @@ export interface Channel {
   /** Identifies this as a notification channel used to watch for changes to a resource, which is "api#channel". */
   kind?: string | undefined;
 }
-export interface StopChannelsRequest extends Channel {}
+export interface StopChannelsRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface StopChannelsResponse {}
 export interface TransferOwnershipCalendarsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs, call the calendarList.list method. */
   calendarId: string;
   /** When true, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the Manage Calendars privilege. This method currently only supports admin access, thus only true is accepted for this field. */
@@ -1001,6 +1065,8 @@ export interface TransferOwnershipCalendarsRequest {
 }
 export interface TransferOwnershipCalendarsResponse {}
 export interface UpdateAclRequest extends AclRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ACL rule identifier. */
   ruleId: string;
   /** Whether to send notifications about the calendar sharing change. Note that there are no notifications on access removal. Optional. The default is True. */
@@ -1009,17 +1075,23 @@ export interface UpdateAclRequest extends AclRule {
   calendarId: string;
 }
 export interface UpdateCalendarListRequest extends CalendarListEntry {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). If this feature is used, the index-based colorId field will be set to the best matching option automatically. Optional. The default is False. */
   colorRgbFormat?: boolean | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
 }
 export interface UpdateCalendarsRequest extends Calendar {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. */
   calendarId: string;
 }
 export type UpdateEventsSendUpdatesEnum = "all" | "externalOnly" | "none";
 export interface UpdateEventsRequest extends Event {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of attendees to include in the response. If there are more than the specified number of attendees, only the participant is returned. Optional. */
   maxAttendees?: number | undefined;
   /** Guests who should receive notifications about the event update (for example, title changes, etc.). The default is externalOnly. */
@@ -1040,6 +1112,8 @@ export interface UpdateEventsRequest extends Event {
   alwaysIncludeEmail?: boolean | undefined;
 }
 export interface WatchAclRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to include deleted ACLs in the result. Deleted ACLs are represented by role equal to "none". Deleted ACLs will always be included if syncToken is provided. Optional. The default is False. */
   showDeleted?: boolean | undefined;
   /** Token specifying which result page to return. Optional. */
@@ -1058,6 +1132,8 @@ export type WatchCalendarListMinAccessRoleEnum =
   | "writer"
   | "writerWithoutPrivateAccess";
 export interface WatchCalendarListRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. It makes the result of this list request contain only entries that have changed since then. If only read-only fields such as calendar properties or ACLs have changed, the entry won't be returned. All entries deleted and hidden since the previous list request will always be in the result set and it is not allowed to set showDeleted neither showHidden to False. To ensure client state consistency minAccessRole and showOwnOrganizationOnly query parameters cannot be specified together with nextSyncToken. If the syncToken expires, the server will respond with a 410 GONE response code and the client should clear its storage and perform a full synchronization without any syncToken. Learn more about incremental synchronization. Optional. The default is to return all entries. */
   syncToken?: string | undefined;
   /** The minimum access role for the user in the returned entries. Optional. The default is no restriction. */
@@ -1083,6 +1159,8 @@ export type WatchEventsEventTypesEnum =
   | "workingLocation";
 export type WatchEventsEventTypesEnumList = Array<WatchEventsEventTypesEnum | (string & {})>;
 export interface WatchEventsRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of events returned on one result page. The number of events in the resulting page may be less than this value, or none at all, even if there are more events matching the query. Incomplete pages can be detected by a non-empty nextPageToken field in the response. By default the value is 250 events. The page size can never be larger than 2500 events. Optional. */
   maxResults?: number | undefined;
   /** The order of the events returned in the result. Optional. The default is an unspecified, stable order. */
@@ -1123,6 +1201,8 @@ export interface WatchEventsRequest extends Channel {
   maxAttendees?: number | undefined;
 }
 export interface WatchSettingsRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token specifying which result page to return. Optional. */
   pageToken?: string | undefined;
   /** Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. It makes the result of this list request contain only entries that have changed since then. If the syncToken expires, the server will respond with a 410 GONE response code and the client should clear its storage and perform a full synchronization without any syncToken. Learn more about incremental synchronization. Optional. The default is to return all entries. */
@@ -1819,6 +1899,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1909,6 +1990,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1978,7 +2060,9 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "colors",
@@ -2011,6 +2095,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           timeZone: S.optional(S.String.pipe(T.Query())),
           maxAttendees: S.optional(S.Number.pipe(T.Query())),
           eventId: S.String.pipe(T.Label()),
@@ -2297,6 +2382,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           setting: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2328,6 +2414,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(346, __c10, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             supportsAttachments: S.optional(S.Boolean.pipe(T.Query())),
             eventLabelVersion: S.optional(S.Number.pipe(T.Query())),
             calendarId: S.String.pipe(T.Label()),
@@ -2350,6 +2437,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(1601, __c50, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             calendarId: S.String.pipe(T.Label()),
             sendNotifications: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -2370,6 +2458,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(131, __c4, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             colorRgbFormat: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -2386,7 +2475,12 @@ function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(198, __c6, 6), S.Struct({})).pipe(
+        S.Extend(
+          __S(198, __c6, 6),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "calendars",
@@ -2403,6 +2497,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(346, __c10, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             supportsAttachments: S.optional(S.Boolean.pipe(T.Query())),
             sendNotifications: S.optional(S.Boolean.pipe(T.Query())),
             eventLabelVersion: S.optional(S.Number.pipe(T.Query())),
@@ -2426,6 +2521,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           originalStart: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
@@ -2474,6 +2570,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           syncToken: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -2506,6 +2603,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2540,6 +2638,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           timeMax: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           iCalUID: S.optional(S.String.pipe(T.Query())),
@@ -2580,6 +2679,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           syncToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2610,6 +2710,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sendNotifications: S.optional(S.Boolean.pipe(T.Query())),
           destination: S.String.pipe(T.Query()),
           sendUpdates: S.optional(S.String.pipe(T.Query())),
@@ -2632,6 +2733,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(1601, __c50, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sendNotifications: S.optional(S.Boolean.pipe(T.Query())),
             ruleId: S.String.pipe(T.Label()),
             calendarId: S.String.pipe(T.Label()),
@@ -2653,6 +2755,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(131, __c4, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             colorRgbFormat: S.optional(S.Boolean.pipe(T.Query())),
             calendarId: S.String.pipe(T.Label()),
           }),
@@ -2673,6 +2776,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(198, __c6, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             calendarId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2692,6 +2796,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(346, __c10, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             eventId: S.String.pipe(T.Label()),
             conferenceDataVersion: S.optional(S.Number.pipe(T.Query())),
             maxAttendees: S.optional(S.Number.pipe(T.Query())),
@@ -2735,7 +2840,12 @@ function __c30(j: number): any {
       ).annotate({ identifier: "FreeBusyRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(962, __c30, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(962, __c30, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "freeBusy",
@@ -2796,6 +2906,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sendUpdates: S.optional(S.String.pipe(T.Query())),
           sendNotifications: S.optional(S.Boolean.pipe(T.Query())),
           text: S.String.pipe(T.Query()),
@@ -2814,7 +2925,12 @@ function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(1056, __c33, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1056, __c33, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "channels/stop",
@@ -2848,6 +2964,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
           useAdminAccess: S.Boolean.pipe(T.Query()),
           newDataOwner: S.String.pipe(T.Query()),
@@ -2868,6 +2985,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1601, __c50, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             ruleId: S.String.pipe(T.Label()),
             sendNotifications: S.optional(S.Boolean.pipe(T.Query())),
             calendarId: S.String.pipe(T.Label()),
@@ -2889,6 +3007,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(131, __c4, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             colorRgbFormat: S.optional(S.Boolean.pipe(T.Query())),
             calendarId: S.String.pipe(T.Label()),
           }),
@@ -2909,6 +3028,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(198, __c6, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             calendarId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2928,6 +3048,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(346, __c10, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             maxAttendees: S.optional(S.Number.pipe(T.Query())),
             sendUpdates: S.optional(S.String.pipe(T.Query())),
             supportsAttachments: S.optional(S.Boolean.pipe(T.Query())),
@@ -2955,6 +3076,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(1056, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             showDeleted: S.optional(S.Boolean.pipe(T.Query())),
             pageToken: S.optional(S.String.pipe(T.Query())),
             maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -2978,6 +3100,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1056, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             syncToken: S.optional(S.String.pipe(T.Query())),
             minAccessRole: S.optional(S.String.pipe(T.Query())),
             showDeleted: S.optional(S.Boolean.pipe(T.Query())),
@@ -3001,6 +3124,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3025,6 +3149,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(1056, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             maxResults: S.optional(S.Number.pipe(T.Query())),
             orderBy: S.optional(S.String.pipe(T.Query())),
             showHiddenInvitations: S.optional(S.Boolean.pipe(T.Query())),
@@ -3062,6 +3187,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1056, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             pageToken: S.optional(S.String.pipe(T.Query())),
             syncToken: S.optional(S.String.pipe(T.Query())),
             maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -3081,6 +3207,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
           ruleId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3098,6 +3225,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3114,6 +3242,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3130,6 +3259,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sendUpdates: S.optional(S.String.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
           sendNotifications: S.optional(S.Boolean.pipe(T.Query())),
@@ -3149,6 +3279,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           calendarId: S.String.pipe(T.Label()),
           ruleId: S.String.pipe(T.Label()),
         }).pipe(

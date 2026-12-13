@@ -101,6 +101,8 @@ export class NotFound
 /** The request message for Operations.CancelOperation. */
 export interface GoogleLongrunningCancelOperationRequest {}
 export interface CancelOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -109,6 +111,8 @@ export interface CancelOperationsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface CheckEnablementStatusCustomersEnterpriseSecurityInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer to check the enablement status for. Format: customers/{customer_id} */
   customer: string;
 }
@@ -129,12 +133,16 @@ export interface GoogleChromeManagementVersionsV1ClaimCertificateProvisioningPro
   callerInstanceId?: string | undefined;
 }
 export interface ClaimCustomersCertificateProvisioningProcessesRequest extends GoogleChromeManagementVersionsV1ClaimCertificateProvisioningProcessRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the `CertificateProvisioningProcess` to claim. The name pattern is given as `customers/{customer}/certificateProvisioningProcesses/{certificate_provisioning_process}` with `{customer}` being the obfuscated customer id and `{certificate_provisioning_process}` being the certificate provisioning process id. */
   name: string;
 }
 /** Response message for claiming a certificate provisioning process. */
 export interface GoogleChromeManagementVersionsV1ClaimCertificateProvisioningProcessResponse {}
 export interface CountActiveDevicesCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   "date.day"?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
@@ -152,6 +160,8 @@ export interface GoogleChromeManagementV1CountActiveDevicesResponse {
   thirtyDaysCount?: string | undefined;
 }
 export interface CountChromeAppRequestsCustomersAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Customer id or "my_customer" to use the customer associated to the account making the request. */
   customer: string;
   /** Maximum number of results to return. Maximum and default are 50, anything above will be coerced to 50. */
@@ -192,6 +202,8 @@ export interface GoogleChromeManagementV1CountChromeAppRequestsResponse {
   totalSize?: number | undefined;
 }
 export interface CountChromeBrowsersNeedingAttentionCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID of the organizational unit. If omitted, all data will be returned. */
   orgUnitId?: string | undefined;
   /** Required. The customer ID or "my_customer" prefixed with "customers/". */
@@ -207,6 +219,8 @@ export interface GoogleChromeManagementV1CountChromeBrowsersNeedingAttentionResp
   noRecentActivityCount?: string | undefined;
 }
 export interface CountChromeCrashEventsCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Query string to filter results, AND-separated fields in EBNF syntax. Supported filter fields: * major_browser_version * minor_browser_version * browser_channel * device_platform * past_number_days Example: `major_browser_version = 'M115' AND past_number_days = '28'`. */
   filter?: string | undefined;
   /** If specified, only count the number of crash events of the devices in this organizational unit. */
@@ -244,6 +258,8 @@ export interface GoogleChromeManagementV1CountChromeCrashEventsResponse {
     | undefined;
 }
 export interface CountChromeDevicesReachingAutoExpirationDateCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The organizational unit ID, if omitted, will return data for all organizational units. */
   orgUnitId?: string | undefined;
   /** Required. The customer ID or "my_customer" prefixed with "customers/". */
@@ -288,6 +304,8 @@ export interface GoogleChromeManagementV1CountChromeDevicesReachingAutoExpiratio
   deviceAueCountReports?: GoogleChromeManagementV1DeviceAueCountReportList | undefined;
 }
 export interface CountChromeDevicesThatNeedAttentionCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer ID or "my_customer" prefixed with "customers/". */
   customer: string;
   /** Required. Mask of the fields that should be populated in the returned report. */
@@ -309,6 +327,8 @@ export interface GoogleChromeManagementV1CountChromeDevicesThatNeedAttentionResp
   unsupportedPolicyCount?: string | undefined;
 }
 export interface CountChromeHardwareFleetDevicesCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID of the organizational unit. If omitted, all data will be returned. */
   orgUnitId?: string | undefined;
   /** Required. The customer ID or "my_customer". */
@@ -337,6 +357,8 @@ export interface GoogleChromeManagementV1CountChromeHardwareFleetDevicesResponse
   memoryReports?: GoogleChromeManagementV1DeviceHardwareCountReportList | undefined;
 }
 export interface CountChromeProfileVersionsCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Customer id or "my_customer" to use the customer associated to the account making the request. */
   customer: string;
   /** Optional. Maximum number of results to return. Maximum and default are 100. */
@@ -388,6 +410,8 @@ export interface GoogleChromeManagementV1CountChromeProfileVersionsResponse {
   totalSize?: number | undefined;
 }
 export interface CountChromeVersionsCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Customer id or "my_customer" to use the customer associated to the account making the request. */
   customer: string;
   /** Maximum number of results to return. Maximum and default are 100. */
@@ -409,6 +433,8 @@ export interface GoogleChromeManagementV1CountChromeVersionsResponse {
   totalSize?: number | undefined;
 }
 export interface CountDevicesPerBootTypeCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "date.year"?: number | undefined;
   /** Required. Obfuscated customer ID prefixed with "customers/C" or "customers/my_customer". */
@@ -428,6 +454,8 @@ export interface GoogleChromeManagementV1CountDevicesPerBootTypeResponse {
   verifiedBootTypeCount?: string | undefined;
 }
 export interface CountDevicesPerReleaseChannelCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Obfuscated customer ID prefixed with "customers/C" or "customers/my_customer". */
   customer: string;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
@@ -457,6 +485,8 @@ export interface GoogleChromeManagementV1CountDevicesPerReleaseChannelResponse {
   canaryChannelCount?: string | undefined;
 }
 export interface CountInstalledAppsCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field used to order results. Supported order by fields: * app_name * app_type * install_type * number_of_permissions * total_install_count * app_id * manifest_versions * risk_score */
   orderBy?: string | undefined;
   /** Token to specify the page of the request to be returned. */
@@ -573,6 +603,8 @@ export interface GoogleChromeManagementV1CountInstalledAppsResponse {
   totalSize?: number | undefined;
 }
 export interface CountPrintJobsByPrinterCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Query string to filter results, AND-separated fields in EBNF syntax. Note: OR operations are not supported in this filter. Note: Only >= and <= comparators are supported in this filter. Supported filter fields: * complete_time */
   filter?: string | undefined;
   /** The ID of the organizational unit for printers. If specified, only data for printers from the specified organizational unit will be returned. If omitted, data for printers from all organizational units will be returned. */
@@ -613,6 +645,8 @@ export interface GoogleChromeManagementV1CountPrintJobsByPrinterResponse {
   nextPageToken?: string | undefined;
 }
 export interface CountPrintJobsByUserCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field used to order results. If omitted, results will be ordered in ascending order of the 'user_email' field. Supported order_by fields: * user_email * job_count * printer_count * device_count */
   orderBy?: string | undefined;
   /** The ID of the organizational unit for printers. If specified, only print jobs initiated with printers from the specified organizational unit will be counted. If omitted, all print jobs will be counted. */
@@ -903,6 +937,8 @@ export interface GoogleChromeManagementVersionsV1ConnectorConfig {
   details?: GoogleChromeManagementVersionsV1ConnectorConfigDetails | undefined;
 }
 export interface CreateCustomersConnectorConfigsRequest extends GoogleChromeManagementVersionsV1ConnectorConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer} */
   parent: string;
   /** Optional. ID to use for the connector config, which becomes the final component of the connector config's resource name. If provided, the ID must be 1-36 characters long, and contain only lowercase letters, digits, and hyphens. It must start with a letter, and end with a letter or number. If not provided, the connector config will be assigned a random UUID. */
@@ -945,6 +981,8 @@ export interface GoogleChromeManagementVersionsV1EnrollmentToken {
   createTime?: string | undefined;
 }
 export interface CreateCustomersEnrollmentTokensRequest extends GoogleChromeManagementVersionsV1EnrollmentToken {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the enrollment token, which will become the final component of the enrollment token's resource name. This value must be local-unique under the customer and is optional. If not provided, it will be auto-generated. If provided, it must be 1-63 characters long and match the regular expression `[a-zA-Z0-9._-]+`. */
   enrollmentTokenId?: string | undefined;
   /** Required. The parent resource where this enrollment token will be created. Format: customers/{customer} */
@@ -996,6 +1034,8 @@ export interface GoogleChromeManagementVersionsV1ChromeBrowserProfileCommand {
   name?: string | undefined;
 }
 export interface CreateCustomersProfilesCommandsRequest extends GoogleChromeManagementVersionsV1ChromeBrowserProfileCommand {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id}/profiles/{profile_permanent_id} */
   parent: string;
 }
@@ -1052,26 +1092,38 @@ export interface GoogleChromeManagementV1TelemetryNotificationConfig {
   filter?: GoogleChromeManagementV1TelemetryNotificationFilter | undefined;
 }
 export interface CreateCustomersTelemetryNotificationConfigsRequest extends GoogleChromeManagementV1TelemetryNotificationConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this notification config will be created. Format: `customers/{customer}` */
   parent: string;
 }
 export interface DeleteCustomersChromeBrowsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id}/chromeBrowsers/{browser_permanent_id} */
   name: string;
 }
 export interface DeleteCustomersConnectorConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer}/connectorConfigs/{connector_config} */
   name: string;
 }
 export interface DeleteCustomersProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id}/profiles/{profile_permanent_id} */
   name: string;
 }
 export interface DeleteCustomersTelemetryNotificationConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the notification config to delete. Format: `customers/{customer}/telemetry/notificationConfigs/{notification_config}` */
   name: string;
 }
 export interface DeleteOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
@@ -1079,6 +1131,8 @@ export interface DeleteOperationsRequest {
 export type GoogleChromeManagementVersionsV1DisableInsightsRequest =
   GoogleLongrunningCancelOperationRequest;
 export interface DisableCustomersEnterpriseSecurityInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer to disable insights for. Format: customers/{customer} */
   customer: string;
   /** Request body */
@@ -1101,6 +1155,8 @@ export interface GoogleChromeManagementVersionsV1EnableInsightsRequest {
   targetOus?: StringList | undefined;
 }
 export interface EnableCustomersEnterpriseSecurityInsightsRequest extends GoogleChromeManagementVersionsV1EnableInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer to enable insights for. Format: customers/{customer} */
   customer: string;
 }
@@ -1116,6 +1172,8 @@ export interface GoogleChromeManagementVersionsV1EnableInsightsResponse {
     | undefined;
 }
 export interface EnumeratePrintJobsCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Customer ID prefixed with "customers/" or "customers/my_customer" to use the customer associated to the account making the request. */
   customer: string;
   /** The number of print jobs in the page from 0 to 100 inclusive, if page_size is not specified or zero, the size will be 50. */
@@ -1183,6 +1241,8 @@ export interface GoogleChromeManagementV1EnumeratePrintJobsResponse {
   totalSize?: string | undefined;
 }
 export interface FetchDevicesRequestingExtensionCustomersAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer ID or "my_customer" prefixed with "customers/". */
   customer: string;
   /** Optional. Maximum number of results to return. Maximum and default are 50. Any page size larger than 50 will be coerced to 50. */
@@ -1213,6 +1273,8 @@ export interface GoogleChromeManagementV1FetchDevicesRequestingExtensionResponse
   totalSize?: number | undefined;
 }
 export interface FetchUsersRequestingExtensionCustomersAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The extension for which we want to find the requesting users. */
   extensionId?: string | undefined;
   /** Optional. Token to specify the page of the request to be returned. Token expires after 1 day. */
@@ -1250,6 +1312,8 @@ export type FindInstalledAppDevicesCustomersReportsAppTypeEnum =
   | "HOSTED_APP"
   | "ANDROID_APP";
 export interface FindInstalledAppDevicesCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Type of the app. Optional. If not provided, an app type will be inferred from the format of the app ID. */
   appType?: FindInstalledAppDevicesCustomersReportsAppTypeEnum | (string & {}) | undefined;
   /** Required. Customer id or "my_customer" to use the customer associated to the account making the request. */
@@ -1292,6 +1356,8 @@ export type FindInstalledAppProfilesCustomersReportsAppTypeEnum =
   | "HOSTED_APP"
   | "ANDROID_APP";
 export interface FindInstalledAppProfilesCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Customer id or "my_customer" to use the customer associated to the account making the request. */
   customer: string;
   /** Optional. Maximum number of results to return. Maximum and default are 100. */
@@ -1332,6 +1398,8 @@ export interface GoogleChromeManagementV1FindInstalledAppProfilesResponse {
   totalSize?: number | undefined;
 }
 export interface FindSaasUsageBrowsersCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `FindSaasUsageBrowsers` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. The filter expression to narrow down the SaaS browser reports to return. Supported operators are: =, !=, <, <=, >, >=, :. Logical operators AND, OR, and NOT are supported. Supported fields: * machine * os_platform * first_navigation_time * last_navigation_time * org_unit_id */
@@ -1383,6 +1451,8 @@ export interface GoogleChromeManagementV1FindSaasUsageBrowsersResponse {
   nextPageToken?: string | undefined;
 }
 export interface FindSaasUsageCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `FindSaasUsageReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FindSaasUsageReports` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The filter expression to narrow down the SaaS reports to return. Supported operators are: =, !=, <, <=, >, >=, :. Logical operators AND, OR, and NOT are supported. Supported fields: * app * org_unit_id * first_navigation_time * last_navigation_time * category * organization * founded_year * headquarters * primary_domain * domains * encryption_protocols * visits_count * distinct_users_count * distinct_browsers_count * content_transfer_count Example: `(first_navigation_time < "2026-01-31T00:00:00Z" AND last_navigation_time > "2026-01-01T00:00:00Z") AND visits_count > 100` */
@@ -1446,6 +1516,8 @@ export interface GoogleChromeManagementV1FindSaasUsageReportsResponse {
   saasReports?: GoogleChromeManagementV1SaasUsageReportList | undefined;
 }
 export interface FindSaasUsageProfilesCustomersReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The order by expression to sort the SaaS profile reports. Supported fields: * email * os_platform * first_navigation_time * last_navigation_time Default order is ascending. To specify descending order for a field, append " desc". */
   orderBy?: string | undefined;
   /** Required. Obfuscated customer ID prefixed with "customers/C" or "customers/my_customer". */
@@ -1497,6 +1569,8 @@ export interface GoogleChromeManagementV1FindSaasUsageProfilesResponse {
   nextPageToken?: string | undefined;
 }
 export interface GetCustomersAppsAndroidRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The app for which details are being queried. Examples: "customers/my_customer/apps/chrome/gmbmikajjgmnabiglmofipeabaddhgne@2.1.2" for the Save to Google Drive Chrome extension version 2.1.2, "customers/my_customer/apps/android/com.google.android.apps.docs" for the Google Drive Android app's latest version. */
   name: string;
 }
@@ -1622,14 +1696,20 @@ export interface GoogleChromeManagementV1AppDetails {
   appId?: string | undefined;
 }
 export interface GetCustomersAppsChromeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The app for which details are being queried. Examples: "customers/my_customer/apps/chrome/gmbmikajjgmnabiglmofipeabaddhgne@2.1.2" for the Save to Google Drive Chrome extension version 2.1.2, "customers/my_customer/apps/android/com.google.android.apps.docs" for the Google Drive Android app's latest version. */
   name: string;
 }
 export interface GetCustomersAppsWebRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The app for which details are being queried. Examples: "customers/my_customer/apps/chrome/gmbmikajjgmnabiglmofipeabaddhgne@2.1.2" for the Save to Google Drive Chrome extension version 2.1.2, "customers/my_customer/apps/android/com.google.android.apps.docs" for the Google Drive Android app's latest version. */
   name: string;
 }
 export interface GetCustomersCertificateProvisioningProcessesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the `CertificateProvisioningProcess` to return. The name pattern is given as `customers/{customer}/certificateProvisioningProcesses/{certificate_provisioning_process}` with `{customer}` being the obfuscated customer id and `{certificate_provisioning_process}` being the certificate provisioning process id. */
   name: string;
 }
@@ -1744,6 +1824,8 @@ export interface GoogleChromeManagementVersionsV1CertificateProvisioningProcess 
   genericCaConnection?: GoogleChromeManagementVersionsV1ScepCaConnection | undefined;
 }
 export interface GetCustomersCertificateProvisioningProcessesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -1761,6 +1843,8 @@ export interface GoogleLongrunningOperation {
   error?: GoogleRpcStatus | undefined;
 }
 export interface GetCustomersChromeBrowsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id}/chromeBrowsers/{browser_permanent_id} */
   name: string;
 }
@@ -2048,14 +2132,20 @@ export interface GoogleChromeManagementVersionsV1ChromeBrowser {
   annotatedUser?: string | undefined;
 }
 export interface GetCustomersConnectorConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer}/connectorConfigs/{connector_config} */
   name: string;
 }
 export interface GetCustomersEnrollmentTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the enrollment token to retrieve. Format: customers/{customer}/enrollmentTokens/{token_permanent_id} */
   name: string;
 }
 export interface GetCustomersProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id}/profiles/{profile_permanent_id} */
   name: string;
 }
@@ -2255,10 +2345,14 @@ export interface GoogleChromeManagementVersionsV1ChromeBrowserProfile {
   browserChannel?: string | undefined;
 }
 export interface GetCustomersProfilesCommandsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id}/profiles/{profile_permanent_id}/commands/{command_id} */
   name: string;
 }
 export interface GetCustomersTelemetryDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Read mask to specify which fields to return. Supported read_mask paths are: - name - org_unit_id - device_id - serial_number - cpu_info - cpu_status_report - memory_info - memory_status_report - network_info - network_diagnostics_report - network_status_report - os_update_status - graphics_info - graphics_status_report - battery_info - battery_status_report - storage_info - storage_status_report - thunderbolt_info - audio_status_report - boot_performance_report - heartbeat_status_report - network_bandwidth_report - peripherals_report - kiosk_app_status_report - app_report - runtime_counters_report */
   readMask?: string | undefined;
   /** Required. Name of the `TelemetryDevice` to return. */
@@ -2917,6 +3011,8 @@ export interface GoogleChromeManagementV1TelemetryDevice {
   kioskAppStatusReport?: GoogleChromeManagementV1KioskAppStatusReportList | undefined;
 }
 export interface GetCustomersTelemetryUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the `TelemetryUser` to return. */
   name: string;
   /** Read mask to specify which fields to return. Supported read_mask paths are: - name - org_unit_id - user_id - user_email - user_device.device_id - user_device.audio_status_report - user_device.device_activity_report - user_device.network_bandwidth_report - user_device.peripherals_report - user_device.app_report */
@@ -2971,6 +3067,8 @@ export interface GoogleChromeManagementV1TelemetryUser {
   orgUnitId?: string | undefined;
 }
 export interface GetSubscriptionInfoCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the customer subscription info to retrieve. Format: customers/{customer}/subscriptionInfo */
   name: string;
 }
@@ -3013,6 +3111,8 @@ export interface GoogleChromeManagementVersionsV1SubscriptionInfo {
     | undefined;
 }
 export interface ListCustomersChromeBrowsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id} */
   parent: string;
   /** Optional. The filter used to filter browsers. The following fields can be used in the filter: * `browser_permanent_id` * `virtual_device_id` * `last_policy_fetch_time` * `os_platform` * `os_architecture` * `os_version` * `machine_name` * `annotated_location` * `annotated_user` * `annotated_asset_id` * `annotated_note` * `org_unit_path` * `org_unit_id` * `last_registration_time` * `os_platform_version` * `browser_version` * `last_status_report_time` * `extension_count` * `policy_count` * `last_device_user` * `last_activity_time` * `device_id_collision` The following functions can be used in the filter: * `in_group(string)`: Filters browsers that belong to the specified Cloud Identity group resource name (e.g. `in_group("groups/{group_id}")`). Any of the above fields or functions can be used to specify a filter, and filtering by multiple fields or functions is supported with AND operator. String type, Integer type fields and enum type fields support `=` and `:` operators. The timestamp type fields support `=`, `<=` and `>=` operators. Timestamps expect an RFC-3339 formatted string (e.g., `"2012-04-21T11:30:00-04:00"`). Values can be enclosed in double quotes or single quotes, or be left unquoted; quote values that contain whitespace or special characters. Empty or blank values (such as `""` or `''`) and values containing double quote characters are not supported. Wildcard `*` is only supported for `machine_name`, `annotated_asset_id`, and `browser_version`. In addition, global string literal filtering without a field name is supported: a single term (e.g., `ABC`) matches if any indexed string field contains `ABC`, and multiple terms joined by `AND` or whitespace (e.g., `machine AND 73` or `machine 73`) match browsers where every term appears in at least one indexed string field (whereas a single quoted phrase like `"machine 73"` matches the contiguous phrase within a single field). */
@@ -3034,6 +3134,8 @@ export interface GoogleChromeManagementVersionsV1ListChromeBrowsersResponse {
   chromeBrowsers?: GoogleChromeManagementVersionsV1ChromeBrowserList | undefined;
 }
 export interface ListCustomersConnectorConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer} */
   parent: string;
   /** Optional. A page token, received from a previous `ListConnectorConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListConnectorConfigs` must match the call that provided the page token. */
@@ -3051,6 +3153,8 @@ export interface GoogleChromeManagementVersionsV1ListConnectorConfigsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomersEnrollmentTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this enrollment token will be created. Format: customers/{customer} */
   parent: string;
   /** Optional. Filter to apply to list results. The following fields can be used in the filter: * `device_type` (currently only `"CHROME_BROWSER"` is supported) * `token_state` (supported values: `"ACTIVE"`, `"EXPIRED"`, `"REVOKED"`) * `org_unit_path` The full path of the org unit, such as `/Montreal/Sales`. * `org_unit_id` The obfuscated id of the org unit, not the full path. */
@@ -3070,6 +3174,8 @@ export interface GoogleChromeManagementVersionsV1ListEnrollmentTokensResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomersProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The page token used to retrieve a specific page of the listing request. */
   pageToken?: string | undefined;
   /** Required. Format: customers/{customer_id} */
@@ -3093,6 +3199,8 @@ export interface GoogleChromeManagementVersionsV1ListChromeBrowserProfilesRespon
   totalSize?: string | undefined;
 }
 export interface ListCustomersProfilesCommandsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id}/profiles/{profile_permanent_id} */
   parent: string;
   /** Optional. The page token used to retrieve a specific page of the listing request. */
@@ -3114,6 +3222,8 @@ export interface GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommand
   totalSize?: string | undefined;
 }
 export interface ListCustomersTelemetryDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Customer id or "my_customer" to use the customer associated to the account making the request. */
   parent: string;
   /** Optional. Only include resources that match the filter. Requests that don't specify a "reports_timestamp" value will default to returning only recent reports. Specify "reports_timestamp>=0" to get all report data. Supported filter fields: * `org_unit_id` * `serial_number` * `device_id` * `reports_timestamp`: Accepts either the Unix Epoch milliseconds format or the RFC3339 UTC "Zulu" format with nanosecond resolution and up to nine fractional digits. Both formats should be surrounded by simple double quotes. Examples: "2014-10-02T15:01:23Z", "2014-10-02T15:01:23.045123456Z", "1679283943823". * `status`: Equality (`=`) only; accepts the case-insensitive values `ACTIVE` (default unless filtering by `device_id`), `DISABLED`, `DEPROVISIONED`, or `ALL` (any of those three states). May be specified at most once and cannot be combined with `device_id`. */
@@ -3134,6 +3244,8 @@ export interface GoogleChromeManagementV1ListTelemetryDevicesResponse {
   devices?: GoogleChromeManagementV1TelemetryDeviceList | undefined;
 }
 export interface ListCustomersTelemetryEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of results to return. Default value is 100. Maximum value is 1000. */
   pageSize?: number | undefined;
   /** Optional. Token to specify next page in the list. */
@@ -3470,6 +3582,8 @@ export interface GoogleChromeManagementV1ListTelemetryEventsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomersTelemetryNotificationConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of notification configs to return. The service may return fewer than this value. If unspecified, at most 100 notification configs will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Required. The parent which owns the notification configs. */
@@ -3489,6 +3603,8 @@ export interface GoogleChromeManagementV1ListTelemetryNotificationConfigsRespons
     | undefined;
 }
 export interface ListCustomersTelemetryUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token to specify next page in the list. */
   pageToken?: string | undefined;
   /** Read mask to specify which fields to return. Supported read_mask paths are: - name - org_unit_id - user_id - user_email - user_device.device_id - user_device.audio_status_report - user_device.device_activity_report - user_device.network_bandwidth_report - user_device.peripherals_report - user_device.app_report */
@@ -3510,6 +3626,8 @@ export interface GoogleChromeManagementV1ListTelemetryUsersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page size. */
@@ -3539,6 +3657,8 @@ export interface GoogleChromeManagementVersionsV1MoveChromeBrowsersRequest {
   destinationOrgUnitId?: string | undefined;
 }
 export interface MoveCustomersChromeBrowsersRequest extends GoogleChromeManagementVersionsV1MoveChromeBrowsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id} */
   parent: string;
 }
@@ -3550,6 +3670,8 @@ export interface GoogleChromeManagementVersionsV1MoveThirdPartyProfileUserReques
   destinationOrgUnit?: string | undefined;
 }
 export interface MoveCustomersThirdPartyProfileUsersRequest extends GoogleChromeManagementVersionsV1MoveThirdPartyProfileUserRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: customers/{customer_id}/thirdPartyProfileUsers/{third_party_profile_user_id} */
   name: string;
 }
@@ -3569,6 +3691,8 @@ export interface PatchCustomersChromeBrowsersRequest extends Omit<
   GoogleChromeManagementVersionsV1ChromeBrowser,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Format: customers/{customer_id}/chromeBrowsers/{browser_permanent_id} */
   name: string;
   /** Optional. The update mask that can be used to specify which fields to update. */
@@ -3578,6 +3702,8 @@ export interface PatchCustomersConnectorConfigsRequest extends Omit<
   GoogleChromeManagementVersionsV1ConnectorConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The update mask that can be used to specify which fields to update. */
   updateMask?: string | undefined;
   /** Identifier. Format: customers/{customer}/connectorConfigs/{connector_config} */
@@ -3605,6 +3731,8 @@ export type QueryContentTransfersBreakdownsCustomersEnterpriseSecurityInsightsMe
   | "CONTENT_TRANSFERS_METRIC_SENSITIVE_DOWNLOADS"
   | "CONTENT_TRANSFERS_METRIC_SENSITIVE_PRINTS";
 export interface QueryContentTransfersBreakdownsCustomersEnterpriseSecurityInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The dimension to break down the content transfers by. Defaults to USER. */
   breakdown?:
     | QueryContentTransfersBreakdownsCustomersEnterpriseSecurityInsightsBreakdownEnum
@@ -3669,6 +3797,8 @@ export interface GoogleChromeManagementVersionsV1QueryContentTransfersBreakdowns
     | undefined;
 }
 export interface QueryContentTransfersCustomersEnterpriseSecurityInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The filter to apply to the request. For syntax, see AIP-160. Data is not available for events older than 180 days, and may be unavailable or inaccurate for time ranges less than 4 hours. If `event_time` is not specified, results will be returned for the last 30 days. Supported fields for filtering: - `event_time` Supported operators: - `>=` and `<=` for `event_time` Supported conjunctions: - `AND` Example: `event_time >= "2024-01-01T00:00:00Z" AND event_time <= "2024-01-02T00:00:00Z"` */
   filter?: string | undefined;
   /** Required. The customer ID in the format "customers/{customer_id}". */
@@ -3698,6 +3828,8 @@ export type QueryUrlVisitsBreakdownsCustomersEnterpriseSecurityInsightsMetricEnu
   | "URL_VISITS_METRIC_MEDIUM_RISK_URL_VISITS"
   | "URL_VISITS_METRIC_LOW_RISK_URL_VISITS";
 export interface QueryUrlVisitsBreakdownsCustomersEnterpriseSecurityInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `QueryUrlVisitsBreakdowns` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryUrlVisitsBreakdowns` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The fixed time range to return the breakdowns for. Defaults to FIXED_TIME_RANGE_FOUR_WEEKS. Fixed time ranges are used to allow for precomputation and optimize response times. */
@@ -3754,6 +3886,8 @@ export interface GoogleChromeManagementVersionsV1QueryUrlVisitsBreakdownsRespons
   nextPageToken?: string | undefined;
 }
 export interface QueryUrlVisitsCustomersEnterpriseSecurityInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer ID in the format "customers/{customer_id}". */
   customer: string;
   /** Optional. The filter to apply to the request. For syntax, see AIP-160. Data is not available for events older than 180 days, and may be unavailable or inaccurate for time ranges less than 4 hours. If `event_time` is not specified, results will be returned for the last 30 days. Supported fields for filtering: - `event_time` Supported operators: - `>=` and `<=` for `event_time` Supported conjunctions: - `AND` Example: `event_time >= "2024-01-01T00:00:00Z" AND event_time <= "2024-01-02T00:00:00Z"` */
@@ -3770,6 +3904,8 @@ export interface GoogleChromeManagementVersionsV1QueryUrlVisitsResponse {
 export type GoogleChromeManagementVersionsV1RevokeEnrollmentTokenRequest =
   GoogleLongrunningCancelOperationRequest;
 export interface RevokeCustomersEnrollmentTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the enrollment token to revoke. Format: customers/{customer}/enrollmentTokens/{token_permanent_id} */
   name: string;
   /** Request body */
@@ -3781,6 +3917,8 @@ export interface GoogleChromeManagementVersionsV1SetFailureRequest {
   errorMessage?: string | undefined;
 }
 export interface SetFailureCustomersCertificateProvisioningProcessesRequest extends GoogleChromeManagementVersionsV1SetFailureRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the `CertificateProvisioningProcess` to return. The name pattern is given as `customers/{customer}/certificateProvisioningProcesses/{certificate_provisioning_process}` with `{customer}` being the obfuscated customer id and `{certificate_provisioning_process}` being the certificate provisioning process id. */
   name: string;
 }
@@ -3801,6 +3939,8 @@ export interface GoogleChromeManagementVersionsV1SignDataRequest {
     | undefined;
 }
 export interface SignDataCustomersCertificateProvisioningProcessesRequest extends GoogleChromeManagementVersionsV1SignDataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the `CertificateProvisioningProcess` to return. The name pattern is given as `customers/{customer}/certificateProvisioningProcesses/{certificate_provisioning_process}` with `{customer}` being the obfuscated customer id and `{certificate_provisioning_process}` being the certificate provisioning process id. */
   name: string;
 }
@@ -3810,6 +3950,8 @@ export interface GoogleChromeManagementVersionsV1UploadCertificateRequest {
   certificatePem?: string | undefined;
 }
 export interface UploadCertificateCustomersCertificateProvisioningProcessesRequest extends GoogleChromeManagementVersionsV1UploadCertificateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the `CertificateProvisioningProcess` to return. The name pattern is given as `customers/{customer}/certificateProvisioningProcesses/{certificate_provisioning_process}` with `{customer}` being the obfuscated customer id and `{certificate_provisioning_process}` being the certificate provisioning process id. */
   name: string;
 }
@@ -5668,6 +5810,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orgUnitId: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -5695,6 +5838,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orgUnitId: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -5744,6 +5888,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orgUnitId: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           minAueDate: S.optional(S.String.pipe(T.Query())),
@@ -5785,6 +5930,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           readMask: S.optional(S.String.pipe(T.Query())),
           orgUnitId: S.optional(S.String.pipe(T.Query())),
@@ -5815,6 +5961,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orgUnitId: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           readMask: S.optional(S.String.pipe(T.Query())),
@@ -5851,6 +5998,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orgUnitId: S.optional(S.String.pipe(T.Query())),
@@ -5895,6 +6043,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5923,6 +6072,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "date.year": S.optional(S.Number.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           "date.day": S.optional(S.Number.pipe(T.Query())),
@@ -5950,6 +6100,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           "date.year": S.optional(S.Number.pipe(T.Query())),
           "date.month": S.optional(S.Number.pipe(T.Query())),
@@ -5982,6 +6133,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
@@ -6066,6 +6218,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           printerOrgUnitId: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -6108,6 +6261,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           printerOrgUnitId: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
@@ -6151,6 +6305,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(589, __c18, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             connectorConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6301,6 +6456,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(640, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enrollmentTokenId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -6341,6 +6497,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(737, __c23, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6392,6 +6549,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(802, __c25, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6438,6 +6596,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6454,6 +6613,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6470,6 +6630,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6486,6 +6647,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6502,6 +6664,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6518,6 +6681,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           body: S.optional(__S(1824, __c57, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6543,6 +6707,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1024, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6560,6 +6725,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -6609,6 +6775,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6646,6 +6813,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           extensionId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
@@ -6683,6 +6851,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appType: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6723,6 +6892,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -6765,6 +6935,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           app: S.optional(S.String.pipe(T.Query())),
@@ -6808,6 +6979,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
@@ -6864,6 +7036,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6907,6 +7080,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7016,6 +7190,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7032,6 +7207,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7048,6 +7224,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7134,6 +7311,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7164,6 +7342,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7358,6 +7537,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7374,6 +7554,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7390,6 +7571,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7514,6 +7696,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1824, __c57, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7539,6 +7722,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7555,6 +7739,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -8039,6 +8224,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           readMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8093,6 +8279,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8141,6 +8328,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8170,6 +8358,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -8197,6 +8386,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8225,6 +8415,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -8257,6 +8448,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -8287,6 +8479,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -8316,6 +8509,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8342,6 +8536,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
@@ -8488,6 +8683,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8517,6 +8713,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -8546,6 +8743,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -8585,6 +8783,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8612,6 +8811,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(2592, __c81, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8646,6 +8846,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(1652, __c51, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8666,6 +8867,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(589, __c18, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8684,6 +8886,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           breakdown: S.optional(S.String.pipe(T.Query())),
           fixedTimeRange: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8739,6 +8942,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -8774,6 +8978,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8791,6 +8996,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           fixedTimeRange: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -8845,6 +9051,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8870,6 +9077,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1824, __c57, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8895,6 +9103,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(2944, __c92, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8921,6 +9130,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(2976, __c93, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8946,6 +9156,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(3008, __c94, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8965,6 +9176,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "date.day": S.optional(S.Number.pipe(T.Query())),
           "date.month": S.optional(S.Number.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
@@ -8991,6 +9203,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),

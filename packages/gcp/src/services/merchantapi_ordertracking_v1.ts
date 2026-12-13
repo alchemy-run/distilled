@@ -201,6 +201,8 @@ export interface CreateAccountsOrderTrackingSignalsRequest extends Omit<
   OrderTrackingSignal,
   "orderTrackingSignalId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The ID that uniquely identifies this order tracking signal. */
   orderTrackingSignalId?: string | undefined;
   /** Required. The account of the business for which the order signal is created. Format: accounts/{account} */
@@ -324,6 +326,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(10, __c0, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             orderTrackingSignalId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),

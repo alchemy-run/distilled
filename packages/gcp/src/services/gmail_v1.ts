@@ -91,6 +91,8 @@ export interface BatchDeleteMessagesRequest {
   ids?: StringList | undefined;
 }
 export interface BatchDeleteUsersMessagesRequest extends BatchDeleteMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -124,6 +126,8 @@ export interface BatchModifyMessagesRequest {
   addLabelIds?: StringList | undefined;
 }
 export interface BatchModifyUsersMessagesRequest extends BatchModifyMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -191,6 +195,8 @@ export interface Draft {
   id?: string | undefined;
 }
 export interface CreateUsersDraftsRequest extends Draft {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/*. At most 36700160 bytes. The other members of the input are its metadata. */
@@ -231,6 +237,8 @@ export interface Label {
   messagesTotal?: number | undefined;
 }
 export interface CreateUsersLabelsRequest extends Label {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -251,6 +259,8 @@ export interface CseIdentity {
   emailAddress?: string | undefined;
 }
 export interface CreateUsersSettingsCseIdentitiesRequest extends CseIdentity {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
 }
@@ -296,6 +306,8 @@ export interface CseKeyPair {
   keyPairId?: string | undefined;
 }
 export interface CreateUsersSettingsCseKeypairsRequest extends CseKeyPair {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The type of certificate chain validation to perform at creation. The request will be rejected if the uploaded chain fails to satisfy the requested validation checks. When unspecified, this parameter defaults to `all`. */
   chainValidation?: CreateUsersSettingsCseKeypairsChainValidationEnum | (string & {}) | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
@@ -315,6 +327,8 @@ export interface Delegate {
   verificationStatus?: DelegateVerificationStatusEnum | (string & {}) | undefined;
 }
 export interface CreateUsersSettingsDelegatesRequest extends Delegate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -359,6 +373,8 @@ export interface Filter {
   criteria?: FilterCriteria | undefined;
 }
 export interface CreateUsersSettingsFiltersRequest extends Filter {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -374,6 +390,8 @@ export interface ForwardingAddress {
   verificationStatus?: ForwardingAddressVerificationStatusEnum | (string & {}) | undefined;
 }
 export interface CreateUsersSettingsForwardingAddressesRequest extends ForwardingAddress {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -414,10 +432,14 @@ export interface SendAs {
   displayName?: string | undefined;
 }
 export interface CreateUsersSettingsSendAsRequest extends SendAs {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface DeleteUsersDraftsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the draft to delete. */
@@ -425,6 +447,8 @@ export interface DeleteUsersDraftsRequest {
 }
 export interface DeleteUsersDraftsResponse {}
 export interface DeleteUsersLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the label to delete. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
@@ -432,6 +456,8 @@ export interface DeleteUsersLabelsRequest {
 }
 export interface DeleteUsersLabelsResponse {}
 export interface DeleteUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the message to delete. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
@@ -439,6 +465,8 @@ export interface DeleteUsersMessagesRequest {
 }
 export interface DeleteUsersMessagesResponse {}
 export interface DeleteUsersSettingsCseIdentitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The primary email address associated with the client-side encryption identity configuration that's removed. */
@@ -446,6 +474,8 @@ export interface DeleteUsersSettingsCseIdentitiesRequest {
 }
 export interface DeleteUsersSettingsCseIdentitiesResponse {}
 export interface DeleteUsersSettingsDelegatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
   /** The email address of the user to be removed as a delegate. */
@@ -453,6 +483,8 @@ export interface DeleteUsersSettingsDelegatesRequest {
 }
 export interface DeleteUsersSettingsDelegatesResponse {}
 export interface DeleteUsersSettingsFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the filter to be deleted. */
@@ -460,6 +492,8 @@ export interface DeleteUsersSettingsFiltersRequest {
 }
 export interface DeleteUsersSettingsFiltersResponse {}
 export interface DeleteUsersSettingsForwardingAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
   /** The forwarding address to be deleted. */
@@ -467,6 +501,8 @@ export interface DeleteUsersSettingsForwardingAddressesRequest {
 }
 export interface DeleteUsersSettingsForwardingAddressesResponse {}
 export interface DeleteUsersSettingsSendAsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The send-as alias to be deleted. */
   sendAsEmail: string;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
@@ -474,6 +510,8 @@ export interface DeleteUsersSettingsSendAsRequest {
 }
 export interface DeleteUsersSettingsSendAsResponse {}
 export interface DeleteUsersSettingsSendAsSmimeInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The immutable ID for the SmimeInfo. */
   id: string;
   /** The email address that appears in the "From:" header for mail sent using this alias. */
@@ -483,6 +521,8 @@ export interface DeleteUsersSettingsSendAsSmimeInfoRequest {
 }
 export interface DeleteUsersSettingsSendAsSmimeInfoResponse {}
 export interface DeleteUsersThreadsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** ID of the Thread to delete. */
@@ -492,6 +532,8 @@ export interface DeleteUsersThreadsResponse {}
 /** Requests to turn off a client-side encryption key pair. */
 export interface DisableCseKeyPairRequest {}
 export interface DisableUsersSettingsCseKeypairsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The identifier of the key pair to turn off. */
@@ -502,6 +544,8 @@ export interface DisableUsersSettingsCseKeypairsRequest {
 /** Requests to turn on a client-side encryption key pair. */
 export type EnableCseKeyPairRequest = DisableCseKeyPairRequest;
 export interface EnableUsersSettingsCseKeypairsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The identifier of the key pair to turn on. */
@@ -510,6 +554,8 @@ export interface EnableUsersSettingsCseKeypairsRequest {
   body?: DisableCseKeyPairRequest | undefined;
 }
 export interface GetAutoForwardingUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -529,6 +575,8 @@ export interface AutoForwarding {
   emailAddress?: string | undefined;
 }
 export interface GetImapUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -549,6 +597,8 @@ export interface ImapSettings {
   expungeBehavior?: ImapSettingsExpungeBehaviorEnum | (string & {}) | undefined;
 }
 export interface GetLanguageUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -558,6 +608,8 @@ export interface LanguageSettings {
   displayLanguage?: string | undefined;
 }
 export interface GetPopUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -580,6 +632,8 @@ export interface PopSettings {
   accessWindow?: PopSettingsAccessWindowEnum | (string & {}) | undefined;
 }
 export interface GetProfileUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -596,6 +650,8 @@ export interface Profile {
 }
 export type GetUsersDraftsFormatEnum = "minimal" | "full" | "raw" | "metadata";
 export interface GetUsersDraftsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the draft to retrieve. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
@@ -604,6 +660,8 @@ export interface GetUsersDraftsRequest {
   format?: GetUsersDraftsFormatEnum | (string & {}) | undefined;
 }
 export interface GetUsersLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the label to retrieve. */
@@ -611,6 +669,8 @@ export interface GetUsersLabelsRequest {
 }
 export type GetUsersMessagesFormatEnum = "minimal" | "full" | "raw" | "metadata";
 export interface GetUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the message to retrieve. This ID is usually retrieved using `messages.list`. The ID is also contained in the result when a message is inserted (`messages.insert`) or imported (`messages.import`). */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
@@ -621,6 +681,8 @@ export interface GetUsersMessagesRequest {
   metadataHeaders?: StringList | undefined;
 }
 export interface GetUsersMessagesAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the attachment. */
   id: string;
   /** The ID of the message containing the attachment. */
@@ -629,42 +691,56 @@ export interface GetUsersMessagesAttachmentsRequest {
   userId: string;
 }
 export interface GetUsersSettingsCseIdentitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The primary email address associated with the client-side encryption identity configuration that's retrieved. */
   cseEmailAddress: string;
 }
 export interface GetUsersSettingsCseKeypairsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The identifier of the key pair to retrieve. */
   keyPairId: string;
 }
 export interface GetUsersSettingsDelegatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
   /** The email address of the user whose delegate relationship is to be retrieved. */
   delegateEmail: string;
 }
 export interface GetUsersSettingsFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the filter to be fetched. */
   id: string;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface GetUsersSettingsForwardingAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The forwarding address to be retrieved. */
   forwardingEmail: string;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface GetUsersSettingsSendAsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
   /** The send-as alias to be retrieved. */
   sendAsEmail: string;
 }
 export interface GetUsersSettingsSendAsSmimeInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The immutable ID for the SmimeInfo. */
   id: string;
   /** The email address that appears in the "From:" header for mail sent using this alias. */
@@ -691,6 +767,8 @@ export interface SmimeInfo {
 }
 export type GetUsersThreadsFormatEnum = "full" | "metadata" | "minimal";
 export interface GetUsersThreadsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the thread to retrieve. */
   id: string;
   /** When given and format is METADATA, only include headers specified. */
@@ -713,6 +791,8 @@ export interface Thread {
   historyId?: string | undefined;
 }
 export interface GetVacationUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -737,6 +817,8 @@ export interface VacationSettings {
 }
 export type ImportUsersMessagesInternalDateSourceEnum = "receivedTime" | "dateHeader";
 export interface ImportUsersMessagesRequest extends Message {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** Ignore the Gmail spam classifier decision and never mark this email as SPAM in the mailbox. */
@@ -754,6 +836,8 @@ export interface ImportUsersMessagesRequest extends Message {
 }
 export type InsertUsersMessagesInternalDateSourceEnum = "receivedTime" | "dateHeader";
 export interface InsertUsersMessagesRequest extends Message {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Mark the email as permanently deleted (not TRASH) and only visible in Google Vault to a Vault administrator. Only used for Google Workspace accounts. */
   deleted?: boolean | undefined;
   /** Source for Gmail's internal date of the message. */
@@ -766,12 +850,16 @@ export interface InsertUsersMessagesRequest extends Message {
   mediaContentType?: string | undefined;
 }
 export interface InsertUsersSettingsSendAsSmimeInfoRequest extends SmimeInfo {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The email address that appears in the "From:" header for mail sent using this alias. */
   sendAsEmail: string;
 }
 export interface ListUsersDraftsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Include drafts from `SPAM` and `TRASH` in the results. */
   includeSpamTrash?: boolean | undefined;
   /** Page token to retrieve a specific page of results in the list. */
@@ -801,6 +889,8 @@ export type ListUsersHistoryHistoryTypesEnumList = Array<
   ListUsersHistoryHistoryTypesEnum | (string & {})
 >;
 export interface ListUsersHistoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Only return messages with a label matching the ID. */
   labelId?: string | undefined;
   /** History types to be returned by the function */
@@ -857,6 +947,8 @@ export interface ListHistoryResponse {
   history?: HistoryList | undefined;
 }
 export interface ListUsersLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -866,6 +958,8 @@ export interface ListLabelsResponse {
   labels?: LabelList | undefined;
 }
 export interface ListUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page token to retrieve a specific page of results in the list. */
   pageToken?: string | undefined;
   /** Only return messages with labels that match all of the specified label IDs. Messages in a thread might have labels that other messages in the same thread don't have. To learn more, see [Manage labels on messages and threads](https://developers.google.com/workspace/gmail/api/guides/labels#manage_labels_on_messages_threads). */
@@ -888,6 +982,8 @@ export interface ListMessagesResponse {
   resultSizeEstimate?: number | undefined;
 }
 export interface ListUsersSettingsCseIdentitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The number of identities to return. If not provided, the page size will default to 20 entries. */
   pageSize?: number | undefined;
   /** Pagination token indicating which page of identities to return. If the token is not supplied, then the API will return the first page of results. */
@@ -903,6 +999,8 @@ export interface ListCseIdentitiesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListUsersSettingsCseKeypairsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The number of key pairs to return. If not provided, the page size will default to 20 entries. */
   pageSize?: number | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
@@ -918,6 +1016,8 @@ export interface ListCseKeyPairsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListUsersSettingsDelegatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -928,6 +1028,8 @@ export interface ListDelegatesResponse {
   delegates?: DelegateList | undefined;
 }
 export interface ListUsersSettingsFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -938,6 +1040,8 @@ export interface ListFiltersResponse {
   filter?: FilterList | undefined;
 }
 export interface ListUsersSettingsForwardingAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -948,6 +1052,8 @@ export interface ListForwardingAddressesResponse {
   forwardingAddresses?: ForwardingAddressList | undefined;
 }
 export interface ListUsersSettingsSendAsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -958,6 +1064,8 @@ export interface ListSendAsResponse {
   sendAs?: SendAsList | undefined;
 }
 export interface ListUsersSettingsSendAsSmimeInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The email address that appears in the "From:" header for mail sent using this alias. */
@@ -969,6 +1077,8 @@ export interface ListSmimeInfoResponse {
   smimeInfo?: SmimeInfoList | undefined;
 }
 export interface ListUsersThreadsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Only return threads matching the specified query. Supports the same query format as the Gmail search box. For example, `"from:someuser@example.com rfc822msgid: is:unread"`. Parameter cannot be used when accessing the api using the gmail.metadata scope. */
   q?: string | undefined;
   /** Page token to retrieve a specific page of results in the list. */
@@ -1002,6 +1112,8 @@ export interface ModifyMessageRequest {
   addClassificationLabels?: ClassificationLabelValueList | undefined;
 }
 export interface ModifyUsersMessagesRequest extends ModifyMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the message to modify. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
@@ -1014,6 +1126,8 @@ export interface ModifyThreadRequest {
   removeLabelIds?: StringList | undefined;
 }
 export interface ModifyUsersThreadsRequest extends ModifyThreadRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the thread to modify. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
@@ -1022,6 +1136,8 @@ export interface ModifyUsersThreadsRequest extends ModifyThreadRequest {
 /** Request to obliterate a CSE key pair. */
 export type ObliterateCseKeyPairRequest = DisableCseKeyPairRequest;
 export interface ObliterateUsersSettingsCseKeypairsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The identifier of the key pair to obliterate. */
   keyPairId: string;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
@@ -1031,24 +1147,32 @@ export interface ObliterateUsersSettingsCseKeypairsRequest {
 }
 export interface ObliterateUsersSettingsCseKeypairsResponse {}
 export interface PatchUsersLabelsRequest extends Omit<Label, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the label to update. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface PatchUsersSettingsCseIdentitiesRequest extends Omit<CseIdentity, "emailAddress"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The email address of the client-side encryption identity to update. */
   emailAddress: string;
 }
 export interface PatchUsersSettingsSendAsRequest extends Omit<SendAs, "sendAsEmail"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The send-as alias to be updated. */
   sendAsEmail: string;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface SendUsersDraftsRequest extends Draft {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/*. At most 36700160 bytes. The other members of the input are its metadata. */
@@ -1057,6 +1181,8 @@ export interface SendUsersDraftsRequest extends Draft {
   mediaContentType?: string | undefined;
 }
 export interface SendUsersMessagesRequest extends Message {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/*. At most 36700160 bytes. The other members of the input are its metadata. */
@@ -1065,6 +1191,8 @@ export interface SendUsersMessagesRequest extends Message {
   mediaContentType?: string | undefined;
 }
 export interface SetDefaultUsersSettingsSendAsSmimeInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The email address that appears in the "From:" header for mail sent using this alias. */
   sendAsEmail: string;
   /** The immutable ID for the SmimeInfo. */
@@ -1074,51 +1202,71 @@ export interface SetDefaultUsersSettingsSendAsSmimeInfoRequest {
 }
 export interface SetDefaultUsersSettingsSendAsSmimeInfoResponse {}
 export interface StopUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface StopUsersResponse {}
 export interface TrashUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the message to Trash. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface TrashUsersThreadsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the thread to Trash. */
   id: string;
 }
 export interface UntrashUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the message to remove from Trash. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UntrashUsersThreadsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the thread to remove from Trash. */
   id: string;
 }
 export interface UpdateAutoForwardingUsersSettingsRequest extends AutoForwarding {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdateImapUsersSettingsRequest extends ImapSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdateLanguageUsersSettingsRequest extends LanguageSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdatePopUsersSettingsRequest extends PopSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdateUsersDraftsRequest extends Omit<Draft, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the draft to update. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
@@ -1129,22 +1277,30 @@ export interface UpdateUsersDraftsRequest extends Omit<Draft, "id"> {
   mediaContentType?: string | undefined;
 }
 export interface UpdateUsersLabelsRequest extends Omit<Label, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the label to update. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdateUsersSettingsSendAsRequest extends Omit<SendAs, "sendAsEmail"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The send-as alias to be updated. */
   sendAsEmail: string;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdateVacationUsersSettingsRequest extends VacationSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface VerifyUsersSettingsSendAsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
   /** The send-as alias to be verified. */
@@ -1165,6 +1321,8 @@ export interface WatchRequest {
   labelFilterAction?: WatchRequestLabelFilterActionEnum | (string & {}) | undefined;
 }
 export interface WatchUsersRequest extends WatchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -2752,6 +2910,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2782,6 +2941,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(50, __c3, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2835,6 +2995,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(80, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2865,6 +3026,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(113, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2910,6 +3072,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -2927,6 +3090,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2944,6 +3108,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2961,6 +3126,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           cseEmailAddress: S.String.pipe(T.Label()),
         }).pipe(
@@ -2978,6 +3144,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           delegateEmail: S.String.pipe(T.Label()),
         }).pipe(
@@ -2995,6 +3162,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -3012,6 +3180,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           forwardingEmail: S.String.pipe(T.Label()),
         }).pipe(
@@ -3029,6 +3198,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sendAsEmail: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3046,6 +3216,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           sendAsEmail: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -3064,6 +3235,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -3081,6 +3253,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           keyPairId: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
@@ -3099,6 +3272,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           keyPairId: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
@@ -3117,6 +3291,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3145,6 +3320,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3174,6 +3350,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3200,6 +3377,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3227,6 +3405,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3252,6 +3431,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
@@ -3270,6 +3450,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -3287,6 +3468,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
@@ -3306,6 +3488,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           messageId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -3324,6 +3507,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           cseEmailAddress: S.String.pipe(T.Label()),
         }).pipe(
@@ -3341,6 +3525,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           keyPairId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3358,6 +3543,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           delegateEmail: S.String.pipe(T.Label()),
         }).pipe(
@@ -3375,6 +3561,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3392,6 +3579,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           forwardingEmail: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3417,6 +3605,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(608, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3448,6 +3637,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           sendAsEmail: S.String.pipe(T.Label()),
         }).pipe(
@@ -3465,6 +3655,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           sendAsEmail: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -3499,6 +3690,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           metadataHeaders: S.optional(__S(640, __c40, 0).pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
@@ -3537,6 +3729,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3572,6 +3765,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1108, __c69, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             neverMarkSpam: S.optional(S.Boolean.pipe(T.Query())),
             internalDateSource: S.optional(S.String.pipe(T.Query())),
@@ -3602,6 +3796,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(1108, __c69, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             deleted: S.optional(S.Boolean.pipe(T.Query())),
             internalDateSource: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
@@ -3630,6 +3825,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(688, __c43, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             sendAsEmail: S.String.pipe(T.Label()),
           }),
@@ -3648,6 +3844,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeSpamTrash: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
@@ -3680,6 +3877,7 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           labelId: S.optional(S.String.pipe(T.Query())),
           historyTypes: S.optional(__S(848, __c53, 0).pipe(T.Query())),
           startHistoryId: S.optional(S.String.pipe(T.Query())),
@@ -3739,6 +3937,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3775,6 +3974,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(880, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3814,6 +4014,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           labelIds: S.optional(__S(640, __c40, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -3843,6 +4044,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
@@ -3870,6 +4072,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3897,6 +4100,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3921,6 +4125,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3945,6 +4150,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3969,6 +4175,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3993,6 +4200,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           sendAsEmail: S.String.pipe(T.Label()),
         }).pipe(
@@ -4018,6 +4226,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -4060,6 +4269,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(1056, __c66, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -4080,6 +4290,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(1120, __c70, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -4177,6 +4388,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(1136, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -4195,6 +4407,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           keyPairId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
@@ -4215,6 +4428,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(1313, __c82, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -4235,6 +4449,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(1505, __c94, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             emailAddress: S.String.pipe(T.Label()),
           }),
@@ -4255,6 +4470,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(113, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sendAsEmail: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -4275,6 +4491,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(1120, __c70, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -4301,6 +4518,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(1108, __c69, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -4325,6 +4543,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sendAsEmail: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -4343,6 +4562,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4359,6 +4579,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4378,6 +4599,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(1313, __c82, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4421,6 +4643,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -4438,6 +4661,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4455,6 +4679,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -4474,6 +4699,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(336, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4493,6 +4719,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(368, __c23, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4512,6 +4739,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(400, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4531,6 +4759,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(432, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4550,6 +4779,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(1120, __c70, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
@@ -4577,6 +4807,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(1313, __c82, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -4597,6 +4828,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(113, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sendAsEmail: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -4617,6 +4849,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(1505, __c94, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4655,6 +4888,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(768, __c48, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4672,6 +4906,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           sendAsEmail: S.String.pipe(T.Label()),
         }).pipe(
@@ -4700,6 +4935,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(1552, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4726,6 +4962,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(1588, __c99, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             chainValidation: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),

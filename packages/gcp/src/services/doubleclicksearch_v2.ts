@@ -181,7 +181,10 @@ export interface ReportRequest {
   /** Synchronous report only. Zero-based index of the first row to return. Acceptable values are `0` to `50000`, inclusive. Defaults to `0`. */
   startRow?: number | undefined;
 }
-export interface GenerateReportsRequest extends ReportRequest {}
+export interface GenerateReportsRequest extends ReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A row in a DoubleClick Search report. */
 export type ReportRow = { [key: string]: unknown | undefined };
 export type ReportRowList = Array<ReportRow>;
@@ -214,6 +217,8 @@ export interface Report {
   statisticsTimeZone?: string | undefined;
 }
 export interface GetByCustomerIdConversionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The number of conversions to return per call. */
   rowCount: number;
   /** Numeric ID of the campaign. */
@@ -338,6 +343,8 @@ export interface ConversionList {
   kind?: string | undefined;
 }
 export interface GetConversionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Numeric ID of the ad group. */
   adGroupId?: string | undefined;
   /** Numeric ID of the agency. */
@@ -364,6 +371,8 @@ export interface GetConversionRequest {
   advertiserId: string;
 }
 export interface GetFileReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the report. */
   reportId: string;
   /** The index of the report fragment to download. */
@@ -371,6 +380,8 @@ export interface GetFileReportsRequest {
 }
 export interface GetFileReportsResponse {}
 export interface GetIdMappingFileReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Legacy SA360 advertiser ID. */
   advertiserId: string;
   /** Legacy SA360 agency ID. */
@@ -379,11 +390,18 @@ export interface GetIdMappingFileReportsRequest {
 /** File returned to https://developers.google.com/search-ads/v2/reference/reports/getIdMappingFile. */
 export interface IdMappingFile {}
 export interface GetReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the report request being polled. */
   reportId: string;
 }
-export interface InsertConversionRequest extends ConversionList {}
+export interface InsertConversionRequest extends ConversionList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface ListSavedColumnsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** DS ID of the agency. */
   agencyId: string;
   /** DS ID of the advertiser. */
@@ -406,7 +424,10 @@ export interface SavedColumnList {
   /** The saved columns being requested. */
   items?: SavedColumnList_ | undefined;
 }
-export interface RequestReportsRequest extends ReportRequest {}
+export interface RequestReportsRequest extends ReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A message containing availability data relevant to DoubleClick Search. */
 export interface Availability {
   /** DS agency ID. */
@@ -430,13 +451,19 @@ export interface UpdateAvailabilityRequest {
   /** The availabilities being requested. */
   availabilities?: AvailabilityList | undefined;
 }
-export interface UpdateAvailabilityConversionRequest extends UpdateAvailabilityRequest {}
+export interface UpdateAvailabilityConversionRequest extends UpdateAvailabilityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** The response to a update availability request. */
 export interface UpdateAvailabilityResponse {
   /** The availabilities being returned. */
   availabilities?: AvailabilityList | undefined;
 }
-export interface UpdateConversionRequest extends ConversionList {}
+export interface UpdateConversionRequest extends ConversionList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GenerateReportsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Generates and returns a report immediately. */
 export const generateReports: API.OperationMethod<
@@ -645,7 +672,12 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(134, __c8, 6), S.Struct({})).pipe(
+        S.Extend(
+          __S(134, __c8, 6),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "doubleclicksearch/v2/conversion",
@@ -660,6 +692,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           agencyId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
         }).pipe(
@@ -693,7 +726,12 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(105, __c6, 9), S.Struct({})).pipe(
+        S.Extend(
+          __S(105, __c6, 9),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "doubleclicksearch/v2/reports",
@@ -727,7 +765,12 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpdateAvailabilityRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(50, __c3, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(50, __c3, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "doubleclicksearch/v2/conversion/updateAvailability",
@@ -741,7 +784,12 @@ function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(134, __c8, 6), S.Struct({})).pipe(
+        S.Extend(
+          __S(134, __c8, 6),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "PUT",
             uri: "doubleclicksearch/v2/conversion",
@@ -755,7 +803,12 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(105, __c6, 9), S.Struct({})).pipe(
+        S.Extend(
+          __S(105, __c6, 9),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "doubleclicksearch/v2/reports/generate",
@@ -879,6 +932,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           rowCount: S.Number.pipe(T.Query()),
           campaignId: S.optional(S.String.pipe(T.Query())),
           adId: S.optional(S.String.pipe(T.Query())),
@@ -977,6 +1031,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           adGroupId: S.optional(S.String.pipe(T.Query())),
           agencyId: S.String.pipe(T.Label()),
           campaignId: S.optional(S.String.pipe(T.Query())),
@@ -1004,6 +1059,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
           reportFragment: S.Number.pipe(T.Label()),
         }).pipe(
@@ -1027,6 +1083,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           agencyId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1044,6 +1101,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

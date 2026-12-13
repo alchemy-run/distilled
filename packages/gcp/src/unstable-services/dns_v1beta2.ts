@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface CancelOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -219,6 +221,8 @@ export interface Change {
   isServing?: boolean | undefined;
 }
 export interface CreateChangesRequest extends Change {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
@@ -379,6 +383,8 @@ export interface ManagedZone {
   dnsName?: string | undefined;
 }
 export interface CreateManagedZonesRequest extends ManagedZone {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
@@ -408,6 +414,8 @@ export interface OutboundEndpoint {
   name?: string | undefined;
 }
 export interface CreateOutboundEndpointsRequest extends OutboundEndpoint {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project and location where this OutboundEndpoint will be created. Format: projects/{project}/locations/{location} */
   parent: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
@@ -510,12 +518,16 @@ export interface Policy {
   enableLogging?: boolean | undefined;
 }
 export interface CreatePoliciesRequest extends Policy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
 }
 export interface CreateResourceRecordSetsRequest extends ResourceRecordSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
@@ -552,6 +564,8 @@ export interface ResponsePolicy {
   labels?: StringMap | undefined;
 }
 export interface CreateResponsePoliciesRequest extends ResponsePolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
@@ -575,6 +589,8 @@ export interface ResponsePolicyRule {
   behavior?: ResponsePolicyRuleBehaviorEnum | (string & {}) | undefined;
 }
 export interface CreateResponsePolicyRulesRequest extends ResponsePolicyRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** User assigned name of the Response Policy containing the Response Policy Rule. */
@@ -583,6 +599,8 @@ export interface CreateResponsePolicyRulesRequest extends ResponsePolicyRule {
   project: string;
 }
 export interface DeleteManagedZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
@@ -592,10 +610,14 @@ export interface DeleteManagedZonesRequest {
 }
 export interface DeleteManagedZonesResponse {}
 export interface DeleteOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteOutboundEndpointsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Optional. An optional request ID to identify requests. */
@@ -604,6 +626,8 @@ export interface DeleteOutboundEndpointsRequest {
   name: string;
 }
 export interface DeletePoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** User given friendly name of the policy addressed by this request. */
@@ -613,6 +637,8 @@ export interface DeletePoliciesRequest {
 }
 export interface DeletePoliciesResponse {}
 export interface DeleteResourceRecordSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
@@ -626,6 +652,8 @@ export interface DeleteResourceRecordSetsRequest {
 }
 export interface DeleteResourceRecordSetsResponse {}
 export interface DeleteResponsePoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
@@ -635,6 +663,8 @@ export interface DeleteResponsePoliciesRequest {
 }
 export interface DeleteResponsePoliciesResponse {}
 export interface DeleteResponsePolicyRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User assigned name of the Response Policy containing the Response Policy Rule. */
   responsePolicy: string;
   /** Identifies the project addressed by this request. */
@@ -646,6 +676,8 @@ export interface DeleteResponsePolicyRulesRequest {
 }
 export interface DeleteResponsePolicyRulesResponse {}
 export interface GetChangesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
   /** The identifier of the requested change, from a previous ResourceRecordSetsChangeResponse. */
@@ -656,6 +688,8 @@ export interface GetChangesRequest {
   clientOperationId?: string | undefined;
 }
 export interface GetDnsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
   /** Identifies the project addressed by this request. */
@@ -717,6 +751,8 @@ export interface GoogleIamV1GetIamPolicyRequest {
   options?: GoogleIamV1GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyManagedZonesRequest extends GoogleIamV1GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -774,6 +810,8 @@ export interface GoogleIamV1Policy {
   auditConfigs?: GoogleIamV1AuditConfigList | undefined;
 }
 export interface GetLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -791,6 +829,8 @@ export interface Location {
   labels?: StringMap | undefined;
 }
 export interface GetManagedZoneOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
@@ -832,6 +872,8 @@ export interface Operation {
   id?: string | undefined;
 }
 export interface GetManagedZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
@@ -840,16 +882,22 @@ export interface GetManagedZonesRequest {
   clientOperationId?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetOutboundEndpointsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the OutboundEndpoint to retrieve. Format: projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint} */
   name: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
 }
 export interface GetPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** User given friendly name of the policy addressed by this request. */
@@ -858,6 +906,8 @@ export interface GetPoliciesRequest {
   clientOperationId?: string | undefined;
 }
 export interface GetProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
 }
@@ -929,6 +979,8 @@ export interface Project {
   number?: string | undefined;
 }
 export interface GetResourceRecordSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Fully qualified domain name. */
   name: string;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
@@ -941,6 +993,8 @@ export interface GetResourceRecordSetsRequest {
   project: string;
 }
 export interface GetResponsePoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
@@ -949,6 +1003,8 @@ export interface GetResponsePoliciesRequest {
   responsePolicy: string;
 }
 export interface GetResponsePolicyRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** User assigned name of the Response Policy containing the Response Policy Rule. */
@@ -960,6 +1016,8 @@ export interface GetResponsePolicyRulesRequest {
 }
 export type ListChangesSortByEnum = "changeSequence";
 export interface ListChangesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
   /** Identifies the project addressed by this request. */
@@ -984,6 +1042,8 @@ export interface ChangesListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListDnsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** An optional comma-separated list of digest types to compute and display for key signing keys. If omitted, the recommended digest type is computed and displayed. */
   digestType?: string | undefined;
   /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
@@ -1006,6 +1066,8 @@ export interface DnsKeysListResponse {
   kind?: string | undefined;
 }
 export interface ListLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
@@ -1027,6 +1089,8 @@ export interface ListLocationsResponse {
 }
 export type ListManagedZoneOperationsSortByEnum = "startTime" | "id";
 export interface ListManagedZoneOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the managed zone addressed by this request. */
   managedZone: string;
   /** Identifies the project addressed by this request. */
@@ -1048,6 +1112,8 @@ export interface ManagedZoneOperationsListResponse {
   operations?: OperationList | undefined;
 }
 export interface ListManagedZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
   pageToken?: string | undefined;
   /** Restricts the list to return only zones with this domain name. */
@@ -1067,6 +1133,8 @@ export interface ManagedZonesListResponse {
   kind?: string | undefined;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page token. */
@@ -1089,6 +1157,8 @@ export interface GoogleLongrunningListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOutboundEndpointsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token received from a previous List call. */
   pageToken?: string | undefined;
   /** Required. The parent project and location from which to list resources. Format: projects/{project}/locations/{location} */
@@ -1108,6 +1178,8 @@ export interface ListOutboundEndpointsResponse {
   outboundEndpoints?: OutboundEndpointList | undefined;
 }
 export interface ListPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
   maxResults?: number | undefined;
   /** Identifies the project addressed by this request. */
@@ -1125,6 +1197,8 @@ export interface PoliciesListResponse {
   kind?: string | undefined;
 }
 export interface ListResourceRecordSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** Specify a record type to view only those records. You must also specify the `name` parameter. The `type` parameter is not supported and must be omitted when you use `filter`. */
@@ -1149,6 +1223,8 @@ export interface ResourceRecordSetsListResponse {
   rrsets?: ResourceRecordSetList | undefined;
 }
 export interface ListResponsePoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
@@ -1164,6 +1240,8 @@ export interface ResponsePoliciesListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListResponsePolicyRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
   maxResults?: number | undefined;
   /** User assigned name of the Response Policy to list. */
@@ -1181,6 +1259,8 @@ export interface ResponsePolicyRulesListResponse {
   nextPageToken?: string | undefined;
 }
 export interface PatchManagedZonesRequest extends ManagedZone {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
@@ -1189,6 +1269,8 @@ export interface PatchManagedZonesRequest extends ManagedZone {
   project: string;
 }
 export interface PatchOutboundEndpointsRequest extends Omit<OutboundEndpoint, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the OutboundEndpoint. Format: `projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint}` */
   name: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
@@ -1199,6 +1281,8 @@ export interface PatchOutboundEndpointsRequest extends Omit<OutboundEndpoint, "n
   updateMask?: string | undefined;
 }
 export interface PatchPoliciesRequest extends Policy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** User given friendly name of the policy addressed by this request. */
@@ -1210,6 +1294,8 @@ export interface PoliciesPatchResponse {
   policy?: Policy | undefined;
 }
 export interface PatchResourceRecordSetsRequest extends Omit<ResourceRecordSet, "type" | "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Fully qualified domain name. */
   name: string;
   /** Identifies the project addressed by this request. */
@@ -1222,6 +1308,8 @@ export interface PatchResourceRecordSetsRequest extends Omit<ResourceRecordSet, 
   type: string;
 }
 export interface PatchResponsePoliciesRequest extends ResponsePolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User assigned name of the response policy addressed by this request. */
   responsePolicy: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
@@ -1233,6 +1321,8 @@ export interface ResponsePoliciesPatchResponse {
   responsePolicy?: ResponsePolicy | undefined;
 }
 export interface PatchResponsePolicyRulesRequest extends ResponsePolicyRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User assigned name of the Response Policy containing the Response Policy Rule. */
   responsePolicy: string;
   /** User assigned name of the Response Policy Rule addressed by this request. */
@@ -1253,6 +1343,8 @@ export interface GoogleIamV1SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyManagedZonesRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1262,6 +1354,8 @@ export interface GoogleIamV1TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsManagedZonesRequest extends GoogleIamV1TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1271,6 +1365,8 @@ export interface GoogleIamV1TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface UpdateManagedZonesRequest extends ManagedZone {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
@@ -1279,6 +1375,8 @@ export interface UpdateManagedZonesRequest extends ManagedZone {
   managedZone: string;
 }
 export interface UpdatePoliciesRequest extends Policy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User given friendly name of the policy addressed by this request. */
   policy: string;
   /** Identifies the project addressed by this request. */
@@ -1290,6 +1388,8 @@ export interface PoliciesUpdateResponse {
   policy?: Policy | undefined;
 }
 export interface UpdateResponsePoliciesRequest extends ResponsePolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User assigned name of the Response Policy addressed by this request. */
   responsePolicy: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
@@ -1301,6 +1401,8 @@ export interface ResponsePoliciesUpdateResponse {
   responsePolicy?: ResponsePolicy | undefined;
 }
 export interface UpdateResponsePolicyRulesRequest extends ResponsePolicyRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** User assigned name of the Response Policy containing the Response Policy Rule. */
@@ -2321,6 +2423,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(20, __c1, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
           }),
@@ -2375,6 +2478,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(49, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             responsePolicy: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
@@ -2414,6 +2518,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -2432,6 +2537,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2448,6 +2554,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -2466,6 +2573,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           policy: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -2484,6 +2592,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           type: S.String.pipe(T.Label()),
@@ -2504,6 +2613,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           responsePolicy: S.String.pipe(T.Label()),
@@ -2522,6 +2632,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           responsePolicy: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           responsePolicyRule: S.String.pipe(T.Label()),
@@ -2541,6 +2652,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
           changeId: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -2560,6 +2672,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           digestType: S.optional(S.String.pipe(T.Query())),
@@ -2623,6 +2736,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(225, __c14, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2690,6 +2804,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2720,6 +2835,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
@@ -2770,6 +2886,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           managedZone: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
@@ -2788,6 +2905,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2804,6 +2922,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2821,6 +2940,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           policy: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
@@ -2839,6 +2959,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2897,6 +3018,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           managedZone: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
@@ -2917,6 +3039,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           responsePolicy: S.String.pipe(T.Label()),
@@ -2935,6 +3058,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           responsePolicy: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -2954,6 +3078,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           sortBy: S.optional(S.String.pipe(T.Query())),
@@ -2985,6 +3110,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           digestType: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
@@ -3015,6 +3141,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(864, __c54, 0).pipe(T.Query())),
@@ -3044,6 +3171,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           sortBy: S.optional(S.String.pipe(T.Query())),
@@ -3074,6 +3202,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           dnsName: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -3103,6 +3232,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3133,6 +3263,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
@@ -3162,6 +3293,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3190,6 +3322,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3212,6 +3345,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -3242,6 +3376,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -3269,6 +3404,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           responsePolicy: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3299,6 +3435,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1023, __c63, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             managedZone: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
@@ -3320,6 +3457,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(1104, __c69, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -3342,6 +3480,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(1143, __c71, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             policy: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
@@ -3373,6 +3512,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(891, __c55, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
             managedZone: S.String.pipe(T.Label()),
@@ -3396,6 +3536,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(20, __c1, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             responsePolicy: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -3427,6 +3568,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(49, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             responsePolicy: S.String.pipe(T.Label()),
             responsePolicyRule: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
@@ -3466,6 +3608,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(800, __c50, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3485,6 +3628,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(848, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             managedZone: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
@@ -3638,6 +3782,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(896, __c56, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3657,6 +3802,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(1023, __c63, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             managedZone: S.String.pipe(T.Label()),
@@ -3678,6 +3824,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(1143, __c71, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             policy: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
@@ -3699,6 +3846,7 @@ function __c59(j: number): any {
         S.Extend(
           __S(20, __c1, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             responsePolicy: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -3720,6 +3868,7 @@ function __c60(j: number): any {
         S.Extend(
           __S(49, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             responsePolicy: S.String.pipe(T.Label()),
             responsePolicyRule: S.String.pipe(T.Label()),
@@ -3742,6 +3891,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(1023, __c63, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
           }),
@@ -3920,6 +4070,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(1104, __c69, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             outboundEndpointId: S.optional(S.String.pipe(T.Query())),
@@ -3991,6 +4142,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(1143, __c71, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4071,6 +4223,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(891, __c55, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             managedZone: S.String.pipe(T.Label()),

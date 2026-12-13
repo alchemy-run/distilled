@@ -339,6 +339,8 @@ export interface Review {
   progressPercent?: number | undefined;
 }
 export interface CreateDocumentsReviewsRequest extends Review {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent Document resource name where this review will be created. */
   parent: string;
   /** Optional. The ID to use for the review, which will become the final component of the review's resource name. If not provided, a unique server-generated UUID will be assigned. */
@@ -360,6 +362,8 @@ export interface Operation {
   metadata?: DocumentMap | undefined;
 }
 export interface DeleteDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to `true`, any child resources (e.g. review resources) are also deleted. If `false` and the document has existing reviews, the request fails with `FAILED_PRECONDITION`. */
   force?: boolean | undefined;
   /** Optional. If set to `true`, and the document is not found, the request succeeds. */
@@ -370,6 +374,8 @@ export interface DeleteDocumentsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DownloadMediaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the document to download. */
   name: string;
 }
@@ -381,6 +387,8 @@ export interface EstimateReviewCostRequest {
   review?: Review | undefined;
 }
 export interface EstimateReviewCostDocumentsRequest extends EstimateReviewCostRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The document to review. */
   document: string;
 }
@@ -422,6 +430,8 @@ export interface EstimateReviewCostResponse {
   paidTier1EstimatedDuration?: DurationRange | undefined;
 }
 export interface GetDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the document to retrieve. */
   name: string;
 }
@@ -465,14 +475,20 @@ export interface Document {
   createTime?: string | undefined;
 }
 export interface GetDocumentsReviewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the review to retrieve. */
   name: string;
 }
 export interface GetOperationsDocumentsReviewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetUserQuotaV1Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the singleton user quota to retrieve. */
   name: string;
 }
@@ -494,6 +510,8 @@ export interface UserQuota {
   usedReviewCount?: number | undefined;
 }
 export interface ListDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Custom order_by expressions are not currently supported; non-empty values return INVALID_ARGUMENT. */
   orderBy?: string | undefined;
   /** Optional. The maximum number of documents to return in a single page. The server may return fewer than this value. If unspecified, at most 50 documents will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
@@ -512,6 +530,8 @@ export interface ListDocumentsResponse {
   documents?: DocumentList | undefined;
 }
 export interface ListDocumentsReviewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Custom order_by expressions are not currently supported; non-empty values return INVALID_ARGUMENT. */
   orderBy?: string | undefined;
   /** Optional. The maximum number of reviews to return in a single page. The server may return fewer than this value. If unspecified, at most 50 reviews will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
@@ -532,6 +552,8 @@ export interface ListReviewsResponse {
   reviews?: ReviewList | undefined;
 }
 export interface UploadMediaRequest extends Document {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Idempotency identifier for network retry safety (AIP-155). Must be a valid UUID4 string. */
   requestId?: string | undefined;
   /** Optional. The ID to use for the document, which will become the final component of the document's resource name. If not provided, a unique server-generated UUID will be assigned. */
@@ -754,6 +776,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -770,6 +793,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -798,6 +822,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -826,6 +851,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -857,6 +883,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(450, __c14, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             documentId: S.optional(S.String.pipe(T.Query())),
             media: S.optional(RawBody.pipe(T.Media())),
@@ -884,6 +911,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(276, __c8, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             reviewId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -1099,6 +1127,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1123,6 +1152,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1147,6 +1177,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             document: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1193,6 +1224,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1240,6 +1272,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

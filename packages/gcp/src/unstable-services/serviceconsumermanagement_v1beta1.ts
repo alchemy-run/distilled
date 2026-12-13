@@ -107,6 +107,8 @@ export interface V1Beta1QuotaOverride {
   unit?: string | undefined;
 }
 export interface CreateServicesConsumerQuotaMetricsLimitsProducerOverridesRequest extends V1Beta1QuotaOverride {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to force the creation of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. */
   force?: boolean | undefined;
   /** The resource name of the parent quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
@@ -158,6 +160,8 @@ export interface V1Beta1ProducerQuotaPolicy {
   unit?: string | undefined;
 }
 export interface CreateServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesRequest extends V1Beta1ProducerQuotaPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, validate the request, but do not actually update. */
   validateOnly?: boolean | undefined;
   /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
@@ -175,6 +179,8 @@ export type DeleteServicesConsumerQuotaMetricsLimitsProducerOverridesForceOnlyEn
   DeleteServicesConsumerQuotaMetricsLimitsProducerOverridesForceOnlyEnum | (string & {})
 >;
 export interface DeleteServicesConsumerQuotaMetricsLimitsProducerOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to force the deletion of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. */
   force?: boolean | undefined;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. */
@@ -187,6 +193,8 @@ export interface DeleteServicesConsumerQuotaMetricsLimitsProducerOverridesReques
   forceJustification?: string | undefined;
 }
 export interface DeleteServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, validate the request, but do not actually update. */
   validateOnly?: boolean | undefined;
   /** Required. The resource name of the policy to delete. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerQuotaPolicies/4a3f2c1d` */
@@ -197,11 +205,15 @@ export interface DeleteServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesRe
   forceJustification?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export type GetServicesConsumerQuotaMetricsViewEnum = "QUOTA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface GetServicesConsumerQuotaMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies the level of detail for quota information in the response. */
   view?: GetServicesConsumerQuotaMetricsViewEnum | (string & {}) | undefined;
   /** The resource name of the quota metric, returned by a ListConsumerQuotaMetrics call. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus` */
@@ -269,6 +281,8 @@ export type GetServicesConsumerQuotaMetricsLimitsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetServicesConsumerQuotaMetricsLimitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
   name: string;
   /** Specifies the level of detail for quota information in the response. */
@@ -299,6 +313,8 @@ export interface V1Beta1ImportProducerOverridesRequest {
   force?: boolean | undefined;
 }
 export interface ImportProducerOverridesServicesConsumerQuotaMetricsRequest extends V1Beta1ImportProducerOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the consumer. An example name would be: `services/compute.googleapis.com/projects/123` */
   parent: string;
 }
@@ -322,11 +338,15 @@ export interface V1Beta1ImportProducerQuotaPoliciesRequest {
   forceSkipQuotaUsageCheck?: boolean | undefined;
 }
 export interface ImportProducerQuotaPoliciesServicesConsumerQuotaMetricsRequest extends V1Beta1ImportProducerQuotaPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the consumer. An example name would be: `services/compute.googleapis.com/organizations/123` */
   parent: string;
 }
 export type ListServicesConsumerQuotaMetricsViewEnum = "QUOTA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListServicesConsumerQuotaMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token identifying which result to start with; returned by a previous list call. */
   pageToken?: string | undefined;
   /** Specifies the level of detail for quota information in the response. */
@@ -345,6 +365,8 @@ export interface V1Beta1ListConsumerQuotaMetricsResponse {
   metrics?: V1Beta1ConsumerQuotaMetricList | undefined;
 }
 export interface ListServicesConsumerQuotaMetricsLimitsProducerOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the parent quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
   parent: string;
   /** Token identifying which result to start with; returned by a previous list call. */
@@ -360,6 +382,8 @@ export interface V1Beta1ListProducerOverridesResponse {
   overrides?: V1Beta1QuotaOverrideList | undefined;
 }
 export interface ListServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the parent quota limit. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
   parent: string;
   /** Requested size of the next page of data. */
@@ -385,6 +409,8 @@ export interface PatchServicesConsumerQuotaMetricsLimitsProducerOverridesRequest
   V1Beta1QuotaOverride,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
   forceJustification?: string | undefined;
   /** Whether to force the update of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. */
@@ -400,6 +426,8 @@ export interface PatchServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesReq
   V1Beta1ProducerQuotaPolicy,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Update only the specified fields. If unset, all modifiable fields will be updated. */
   updateMask?: string | undefined;
   /** Whether to force the update of the quota policy. If the policy update would decrease the default limit of any consumer tier by more than 10 percent, the call is rejected, as a safety measure to avoid accidentally decreasing quota too quickly. Setting the force parameter to true ignores this restriction. */
@@ -761,6 +789,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -795,6 +824,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(9, __c1, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -836,6 +866,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(25, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -859,6 +890,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -887,6 +919,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -912,6 +945,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -941,6 +975,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(112, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             forceJustification: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
             forceOnly: S.optional(__S(104, __c13, 0).pipe(T.Query())),
@@ -964,6 +999,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(128, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -989,6 +1025,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(112, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             forceOnly: S.optional(__S(104, __c13, 0).pipe(T.Query())),
@@ -1066,6 +1103,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(128, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             forceJustification: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
@@ -1103,6 +1141,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           forceOnly: S.optional(__S(104, __c13, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1124,6 +1163,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
@@ -1145,6 +1185,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1161,6 +1202,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(

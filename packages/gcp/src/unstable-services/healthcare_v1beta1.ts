@@ -93,6 +93,8 @@ export interface ActivateConsentRequest {
   expireTime?: string | undefined;
 }
 export interface ActivateProjectsLocationsDatasetsConsentStoresConsentsRequest extends ActivateConsentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Consent to activate, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. An INVALID_ARGUMENT error occurs if `revision_id` is specified in the name. */
   name: string;
 }
@@ -179,6 +181,8 @@ export interface AnalyzeEntitiesRequest {
   documentContent?: string | undefined;
 }
 export interface AnalyzeEntitiesProjectsLocationsServicesNlpRequest extends AnalyzeEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the service of the form: "projects/{project_id}/locations/{location_id}/services/nlp". */
   nlpService: string;
 }
@@ -269,6 +273,8 @@ export interface ApplyAdminConsentsRequest {
   newConsentsList?: AdminConsents | undefined;
 }
 export interface ApplyAdminConsentsProjectsLocationsDatasetsFhirStoresRequest extends ApplyAdminConsentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to enforce, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
@@ -318,12 +324,16 @@ export interface ApplyConsentsRequest {
   timeRange?: TimeRange | undefined;
 }
 export interface ApplyConsentsProjectsLocationsDatasetsFhirStoresRequest extends ApplyConsentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to enforce, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
 /** Archives the specified User data mapping. */
 export interface ArchiveUserDataMappingRequest {}
 export interface ArchiveProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the User data mapping to archive. */
   name: string;
   /** Request body */
@@ -339,6 +349,8 @@ export type BatchGetProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum =
   | "SCHEMATIZED_ONLY"
   | "BASIC";
 export interface BatchGetProjectsLocationsDatasetsHl7V2StoresMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies the parts of the Messages resource to return in the response. When unspecified, equivalent to BASIC. */
   view?: BatchGetProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum | (string & {}) | undefined;
   /** Required. Name of the HL7v2 store to retrieve messages from, in the format: `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/hl7v2Stores/{hl7v2_store_id}`. */
@@ -405,6 +417,8 @@ export interface BatchGetMessagesResponse {
   messages?: MessageList | undefined;
 }
 export interface Binary_vreadProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Binary resource version to retrieve. */
   name: string;
 }
@@ -448,10 +462,14 @@ export interface BulkDeleteResourcesRequest {
   versionConfig?: BulkDeleteResourcesRequestVersionConfigEnum | (string & {}) | undefined;
 }
 export interface BulkDeleteProjectsLocationsDatasetsFhirStoresRequest extends BulkDeleteResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to bulk delete resources from, in the format of `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
 export interface BulkExportGroupPostProjectsLocationsDatasetsFhirStoresRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Output format of the export. This field is optional and only `application/fhir+ndjson` is supported. */
   outputFormat?: string | undefined;
   /** Required. Name of the `Group` resource that is exported, in format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Group/{group_id}`. */
@@ -464,6 +482,8 @@ export interface BulkExportGroupPostProjectsLocationsDatasetsFhirStoresRequest e
   organizeOutputBy?: string | undefined;
 }
 export interface BulkExportGroupProjectsLocationsDatasetsFhirStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are exported. */
   _type?: string | undefined;
   /** Required. The FHIR resource type used to organize exported resources. Only supports "Patient". When organized by Patient resource, output files are grouped as follows: * Patient file(s) containing the Patient resources. Each Patient is sequentially followed by all resources the Patient references, and all resources that reference the Patient (equivalent to a GetPatientEverything request). * Individual files grouped by resource type for resources in the Group's member field and the Group resource itself. Resources may be duplicated across multiple Patients. For example, if two Patient resources reference the same Organization resource, it will appear twice, once after each Patient. The Group resource from the request does not appear in the Patient files. */
@@ -476,6 +496,8 @@ export interface BulkExportGroupProjectsLocationsDatasetsFhirStoresRequest {
   outputFormat?: string | undefined;
 }
 export interface BulkExportProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to export resources from, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
   /** Optional. Output format of the export. This field is optional and only `application/fhir+ndjson` is supported. */
@@ -488,6 +510,8 @@ export interface BulkExportProjectsLocationsDatasetsFhirStoresFhirRequest {
 /** The request message for Operations.CancelOperation. */
 export type CancelOperationRequest = ArchiveUserDataMappingRequest;
 export interface CancelProjectsLocationsDatasetsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -496,6 +520,8 @@ export interface CancelProjectsLocationsDatasetsOperationsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface CapabilitiesProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the FHIR store to retrieve the capabilities for. */
   name: string;
 }
@@ -517,6 +543,8 @@ export interface CheckDataAccessRequest {
   responseView?: CheckDataAccessRequestResponseViewEnum | (string & {}) | undefined;
 }
 export interface CheckDataAccessProjectsLocationsDatasetsConsentStoresRequest extends CheckDataAccessRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the consent store where the requested data_id is stored, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}`. */
   consentStore: string;
 }
@@ -540,6 +568,8 @@ export interface CheckDataAccessResponse {
   consented?: boolean | undefined;
 }
 export interface ConceptMap_translateProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The system for the code to be translated. */
   system?: string | undefined;
   /** Required. The code to translate. */
@@ -550,18 +580,24 @@ export interface ConceptMap_translateProjectsLocationsDatasetsFhirStoresFhirRequ
   name: string;
 }
 export interface ConditionalDeleteProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store this resource belongs to. */
   parent: string;
   /** Required. The FHIR resource type to delete, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). */
   type: string;
 }
 export interface ConditionalPatchProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store this resource belongs to. */
   parent: string;
   /** Required. The FHIR resource type to update, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). */
   type: string;
 }
 export interface ConditionalUpdateProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store this resource belongs to. */
   parent: string;
   /** Required. The FHIR resource type to update, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). Must match the resource type in the provided content. */
@@ -575,14 +611,20 @@ export interface ConfigureSearchRequest {
   validateOnly?: boolean | undefined;
 }
 export interface ConfigureSearchProjectsLocationsDatasetsFhirStoresRequest extends ConfigureSearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to configure, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
 export interface Consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the consent resource to find enforcement status, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Consent/{consent_id}` */
   name: string;
 }
 export interface CreateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store this resource belongs to. */
   parent: string;
 }
@@ -605,6 +647,8 @@ export interface Dataset {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsDatasetsRequest extends Dataset {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the dataset that is being created. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`. */
   datasetId?: string | undefined;
   /** Required. The name of the project where the server creates the dataset. For example, `projects/{project_id}/locations/{location_id}`. */
@@ -622,6 +666,8 @@ export interface ConsentStore {
   defaultConsentTtl?: string | undefined;
 }
 export interface CreateProjectsLocationsDatasetsConsentStoresRequest extends ConsentStore {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the dataset this consent store belongs to. */
   parent: string;
   /** Required. The ID of the consent store to create. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`. Cannot be changed after creation. */
@@ -644,6 +690,8 @@ export interface AttributeDefinition {
   consentDefaultValues?: StringList | undefined;
 }
 export interface CreateProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest extends AttributeDefinition {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Attribute definition to create. The string must match the following regex: `_a-zA-Z{0,255}` and must not be a reserved keyword within the Common Expression Language as listed on https://github.com/google/cel-spec/blob/master/doc/langdef.md. */
   attributeDefinitionId?: string | undefined;
   /** Required. The name of the consent store that this Attribute definition belongs to. */
@@ -688,10 +736,14 @@ export interface ConsentArtifact {
   guardianSignature?: Signature | undefined;
 }
 export interface CreateProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest extends ConsentArtifact {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the consent store this Consent artifact belongs to. */
   parent: string;
 }
 export interface CreateProjectsLocationsDatasetsConsentStoresConsentsRequest extends Consent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the consent store. */
   parent: string;
 }
@@ -711,6 +763,8 @@ export interface UserDataMapping {
   archiveTime?: string | undefined;
 }
 export interface CreateProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest extends UserDataMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the consent store. */
   parent: string;
 }
@@ -780,6 +834,8 @@ export interface DicomStore {
   notificationConfig?: NotificationConfig | undefined;
 }
 export interface CreateProjectsLocationsDatasetsDicomStoresRequest extends DicomStore {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the dataset this DICOM store belongs to. */
   parent: string;
   /** Required. The ID of the DICOM store that is being created. Any string value up to 256 characters in length. */
@@ -1262,12 +1318,16 @@ export interface FhirStore {
   streamConfigs?: StreamConfigList | undefined;
 }
 export interface CreateProjectsLocationsDatasetsFhirStoresRequest extends FhirStore {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the FHIR store that is being created. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`. */
   fhirStoreId?: string | undefined;
   /** Required. The name of the dataset this FHIR store belongs to. */
   parent: string;
 }
 export interface CreateProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store this resource belongs to. */
   parent: string;
   /** Required. The FHIR resource type to create, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). Must match the resource type in the provided content. */
@@ -1412,6 +1472,8 @@ export interface Hl7V2Store {
   rejectDuplicateMessage?: boolean | undefined;
 }
 export interface CreateProjectsLocationsDatasetsHl7V2StoresRequest extends Hl7V2Store {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the HL7v2 store that is being created. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`. */
   hl7V2StoreId?: string | undefined;
   /** Required. The name of the dataset this HL7v2 store belongs to. */
@@ -1423,6 +1485,8 @@ export interface CreateMessageRequest {
   message?: Message | undefined;
 }
 export interface CreateProjectsLocationsDatasetsHl7V2StoresMessagesRequest extends CreateMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the HL7v2 store this message belongs to. */
   parent: string;
 }
@@ -1436,6 +1500,8 @@ export interface DeidentifyDatasetRequest {
   gcsConfigUri?: string | undefined;
 }
 export interface DeidentifyProjectsLocationsDatasetsRequest extends DeidentifyDatasetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Source dataset resource name. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}`. R5 FHIR stores are not supported and will be skipped. */
   sourceDataset: string;
 }
@@ -1456,6 +1522,8 @@ export interface DeidentifyDicomStoreRequest {
   filterConfig?: DicomFilterConfig | undefined;
 }
 export interface DeidentifyProjectsLocationsDatasetsDicomStoresRequest extends DeidentifyDicomStoreRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Source DICOM store resource name. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   sourceStore: string;
 }
@@ -1483,79 +1551,115 @@ export interface DeidentifyFhirStoreRequest {
   skipModifiedResources?: boolean | undefined;
 }
 export interface DeidentifyProjectsLocationsDatasetsFhirStoresRequest extends DeidentifyFhirStoreRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Source FHIR store resource name. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. R5 stores are not supported. */
   sourceStore: string;
 }
 export interface DeleteFhirOperationProjectsLocationsDatasetsFhirStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the operation to be deleted, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/operations/{operation_id}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the dataset to delete. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsConsentStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the consent store to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Attribute definition to delete. To preserve referential integrity, Attribute definitions referenced by a User data mapping or the latest revision of a Consent cannot be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Consent artifact to delete. To preserve referential integrity, Consent artifacts referenced by the latest revision of a Consent cannot be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsConsentStoresConsentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Consent to delete, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. An INVALID_ARGUMENT error occurs if `revision_id` is specified in the name. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the User data mapping to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsDicomStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the DICOM store to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsDicomStoresStudiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   /** Required. The path of the DeleteStudy request. For example, `studies/{study_uid}`. */
   dicomWebPath: string;
 }
 export interface DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the DeleteSeries request. For example, `studies/{study_uid}/series/{series_uid}`. */
   dicomWebPath: string;
 }
 export interface DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the DeleteInstance request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}`. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
 }
 export interface DeleteProjectsLocationsDatasetsFhirStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the FHIR store to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the resource to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsHl7V2StoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the HL7v2 store to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsHl7V2StoresMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the HL7v2 message to delete. */
   name: string;
 }
 export interface DeleteRevisionProjectsLocationsDatasetsConsentStoresConsentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Consent revision to delete, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}@{revision_id}`. An INVALID_ARGUMENT error occurs if `revision_id` is not specified in the name. */
   name: string;
 }
 export interface Encounter_everythingProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Used to retrieve the next or previous page of results when using pagination. Set `_page_token` to the value of _page_token set in next or previous page links' url. Next and previous page are returned in the response bundle's links field, where `link.relation` is "previous" or "next". Omit `_page_token` if no previous request has been made. */
   _page_token?: string | undefined;
   /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are returned. Specifying multiple `_type` parameters isn't supported. For example, the result of `_type=Observation&_type=Encounter` is undefined. Use `_type=Observation,Encounter` instead. */
@@ -1589,6 +1693,8 @@ export interface EvaluateUserConsentsRequest {
   resourceAttributes?: StringMap | undefined;
 }
 export interface EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresRequest extends EvaluateUserConsentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the consent store to retrieve User data mappings from. */
   consentStore: string;
 }
@@ -1609,6 +1715,8 @@ export interface EvaluateUserConsentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ExecuteBundleProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the FHIR store in which this bundle will be executed. */
   parent: string;
 }
@@ -1639,10 +1747,14 @@ export interface ExecuteCohortRequest {
   _at?: string | undefined;
 }
 export interface ExecuteCohortProjectsLocationsDatasetsFhirStoresRequest extends ExecuteCohortRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to query, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
 export interface ExplainDataAccessProjectsLocationsDatasetsFhirStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID (`{resourceType}/{id}`) of the resource to explain data access on. */
   resourceId?: string | undefined;
   /** Required. The name of the FHIR store to enforce, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
@@ -1721,6 +1833,8 @@ export interface ExportResourcesHistoryRequest {
   gcsDestination?: GoogleCloudHealthcareV1beta1FhirGcsDestination | undefined;
 }
 export interface ExportHistoryProjectsLocationsDatasetsFhirStoresRequest extends ExportResourcesHistoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to export resource from, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
@@ -1741,6 +1855,8 @@ export interface ExportDicomDataRequest {
   bigqueryDestination?: GoogleCloudHealthcareV1beta1DicomBigQueryDestination | undefined;
 }
 export interface ExportProjectsLocationsDatasetsDicomStoresRequest extends ExportDicomDataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The DICOM store resource name from which to export the data. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   name: string;
 }
@@ -1756,6 +1872,8 @@ export interface ExportResourcesRequest {
   bigqueryDestination?: GoogleCloudHealthcareV1beta1FhirBigQueryDestination | undefined;
 }
 export interface ExportProjectsLocationsDatasetsFhirStoresRequest extends ExportResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to export resource from, in the format of `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
@@ -1795,16 +1913,22 @@ export interface ExportMessagesRequest {
   startTime?: string | undefined;
 }
 export interface ExportProjectsLocationsDatasetsHl7V2StoresRequest extends ExportMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the source HL7v2 store, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/hl7v2Stores/{hl7v2_store_id}` */
   name: string;
 }
 export interface GetBulkdataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesBulkdataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path for the `RetrieveBulkdata` DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}/bukdata/{bulkdata_uri}`. */
   dicomWebPath: string;
 }
 export interface GetDICOMStoreMetricsProjectsLocationsDatasetsDicomStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the DICOM store to get metrics for. */
   name: string;
 }
@@ -1824,10 +1948,14 @@ export interface DicomStoreMetrics {
   seriesCount?: string | undefined;
 }
 export interface GetFhirOperationStatusProjectsLocationsDatasetsFhirStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the operation to query, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/operations/{operation_id}`. */
   name: string;
 }
 export interface GetFHIRStoreMetricsProjectsLocationsDatasetsFhirStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the FHIR store to get metrics for. */
   name: string;
 }
@@ -1851,12 +1979,16 @@ export interface FhirStoreMetrics {
   metrics?: FhirStoreMetricList | undefined;
 }
 export interface GetFramesProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFramesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the RetrieveFrames DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}/frames/{frame_list}`. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
 }
 export interface GetHL7v2StoreMetricsProjectsLocationsDatasetsHl7V2StoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the HL7v2 store to get metrics for, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/hl7V2Stores/{hl7v2_store_id}`. */
   name: string;
 }
@@ -1878,6 +2010,8 @@ export interface Hl7V2StoreMetrics {
   metrics?: Hl7V2StoreMetricList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -1926,60 +2060,80 @@ export interface Policy {
   etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDatasetsConsentStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDatasetsDataMapperWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetIamPolicyProjectsLocationsDatasetsDicomStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetIamPolicyProjectsLocationsDatasetsFhirStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetInstanceProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the RetrieveInstance DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}`. */
   dicomWebPath: string;
 }
 export interface GetMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the RetrieveStudyMetadata DICOMweb request. For example, `studies/{study_uid}/metadata`. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
 }
 export interface GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the RetrieveSeriesMetadata DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/metadata`. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
 }
 export interface GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the RetrieveInstanceMetadata DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}/metadata`. */
   dicomWebPath: string;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -1997,38 +2151,56 @@ export interface Location {
   labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the dataset to read. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}`. */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsConsentStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the consent store to get. */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Attribute definition to get. */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Consent artifact to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsConsentStoresConsentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Consent to retrieve, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. In order to retrieve a previous revision of the Consent, also provide the revision ID: `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}@{revision_id}` */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the User data mapping to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsDicomStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the DICOM store to get. */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsFhirStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the FHIR store to get. */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsHl7V2StoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the HL7v2 store to get. */
   name: string;
 }
@@ -2040,16 +2212,22 @@ export type GetProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum =
   | "SCHEMATIZED_ONLY"
   | "BASIC";
 export interface GetProjectsLocationsDatasetsHl7V2StoresMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the HL7v2 message to retrieve. */
   name: string;
   /** Specifies which parts of the Message resource to return in the response. When unspecified, equivalent to FULL. */
   view?: GetProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsDatasetsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the RetrieveRenderedInstance DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}/rendered`. */
@@ -2058,6 +2236,8 @@ export interface GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesIns
   viewport?: string | undefined;
 }
 export interface GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFramesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the RetrieveRenderedFrames DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}/frames/{frame_list}/rendered`. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
@@ -2066,6 +2246,8 @@ export interface GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesIns
   viewport?: string | undefined;
 }
 export interface GetSeriesMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The series resource path. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}/dicomWeb/studies/{study_uid}/series/{series_uid}`. */
   series: string;
 }
@@ -2081,12 +2263,16 @@ export interface SeriesMetrics {
   structuredStorageSizeBytes?: string | undefined;
 }
 export interface GetSeriesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the RetrieveSeries DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}`. */
   dicomWebPath: string;
 }
 export interface GetStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the instance to return storage info for, in the form: `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}/dicomWeb/studies/{studyUID}/series/{seriesUID}/instances/{instanceUID}` */
   resource: string;
 }
@@ -2120,6 +2306,8 @@ export interface StorageInfo {
   structuredStorageInfo?: StructuredStorageInfo | undefined;
 }
 export interface GetStudyMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The study resource path. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}/dicomWeb/studies/{study_uid}`. */
   study: string;
 }
@@ -2137,12 +2325,16 @@ export interface StudyMetrics {
   structuredStorageSizeBytes?: string | undefined;
 }
 export interface GetStudyProjectsLocationsDatasetsDicomStoresStudiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the RetrieveStudy DICOMweb request. For example, `studies/{study_uid}`. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
 }
 export interface HistoryProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Only include resource versions that were current at some point during the time period specified in the date time value. The date parameter format is yyyy-mm-ddThh:mm:ss[Z|(+|-)hh:mm] Clients may specify any of the following: * An entire year: `_at=2019` * An entire month: `_at=2019-01` * A specific day: `_at=2019-01-20` * A specific second: `_at=2018-12-31T23:59:58Z` */
   _at?: string | undefined;
   /** Only include resource versions that were created at or after the given instant in time. The instant in time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz (for example 2015-02-07T13:28:17.239+02:00 or 2017-01-01T00:00:00Z). The time must be specified to the second and include a time zone. */
@@ -2170,6 +2362,8 @@ export interface ImportResourcesHistoryRequest {
   maxErrorCount?: string | undefined;
 }
 export interface ImportHistoryProjectsLocationsDatasetsFhirStoresRequest extends ImportResourcesHistoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to import FHIR resources to, in the format of `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
@@ -2197,6 +2391,8 @@ export interface ImportDicomDataRequest {
   gcsSource?: GoogleCloudHealthcareV1beta1DicomGcsSource | undefined;
 }
 export interface ImportProjectsLocationsDatasetsDicomStoresRequest extends ImportDicomDataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store resource into which the data is imported. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   name: string;
 }
@@ -2214,6 +2410,8 @@ export interface ImportResourcesRequest {
   contentStructure?: ImportResourcesRequestContentStructureEnum | (string & {}) | undefined;
 }
 export interface ImportProjectsLocationsDatasetsFhirStoresRequest extends ImportResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to import FHIR resources to, in the format of `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
@@ -2228,6 +2426,8 @@ export interface ImportMessagesRequest {
   gcsSource?: GcsSource | undefined;
 }
 export interface ImportProjectsLocationsDatasetsHl7V2StoresRequest extends ImportMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the target HL7v2 store, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/hl7v2Stores/{hl7v2_store_id}` */
   name: string;
 }
@@ -2237,6 +2437,8 @@ export interface IngestMessageRequest {
   message?: Message | undefined;
 }
 export interface IngestProjectsLocationsDatasetsHl7V2StoresMessagesRequest extends IngestMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the HL7v2 store this message belongs to. */
   parent: string;
 }
@@ -2248,6 +2450,8 @@ export interface IngestMessageResponse {
   message?: Message | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
@@ -2268,6 +2472,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project whose datasets should be listed. For example, `projects/{project_id}/locations/{location_id}`. */
   parent: string;
   /** The next_page_token value returned from a previous List request, if any. */
@@ -2284,6 +2490,8 @@ export interface ListDatasetsResponse {
   datasets?: DatasetList | undefined;
 }
 export interface ListProjectsLocationsDatasetsConsentStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the dataset. */
   parent: string;
   /** Optional. Limit on the number of consent stores to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
@@ -2301,6 +2509,8 @@ export interface ListConsentStoresResponse {
   consentStores?: ConsentStoreList | undefined;
 }
 export interface ListProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the consent store to retrieve Attribute definitions from. */
   parent: string;
   /** Optional. Limit on the number of Attribute definitions to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
@@ -2318,6 +2528,8 @@ export interface ListAttributeDefinitionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Limit on the number of consent artifacts to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
   pageSize?: number | undefined;
   /** Required. Name of the consent store to retrieve consent artifacts from. */
@@ -2335,6 +2547,8 @@ export interface ListConsentArtifactsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsConsentStoresConsentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Limit on the number of Consents to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
   pageSize?: number | undefined;
   /** Optional. Restricts the consents returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. The fields available for filtering are: - user_id. For example, `filter='user_id="user123"'`. - consent_artifact - state - revision_create_time - metadata. For example, `filter=Metadata(\"testkey\")=\"value\"` or `filter=HasMetadata(\"testkey\")`. */
@@ -2352,6 +2566,8 @@ export interface ListConsentsResponse {
   consents?: ConsentList_ | undefined;
 }
 export interface ListProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Restricts the user data mappings returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. The fields available for filtering are: - data_id - user_id. For example, `filter=user_id=\"user123\"`. - archived - archive_time */
   filter?: string | undefined;
   /** Optional. Limit on the number of User data mappings to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
@@ -2369,6 +2585,8 @@ export interface ListUserDataMappingsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsDicomStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the dataset. */
   parent: string;
   /** The next_page_token value returned from the previous List request, if any. */
@@ -2387,6 +2605,8 @@ export interface ListDicomStoresResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsFhirStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Restricts stores returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Only filtering on labels is supported, for example `labels.key=value`. */
   filter?: string | undefined;
   /** The next_page_token value returned from the previous List request, if any. */
@@ -2405,6 +2625,8 @@ export interface ListFhirStoresResponse {
   fhirStores?: FhirStoreList | undefined;
 }
 export interface ListProjectsLocationsDatasetsHl7V2StoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Restricts stores returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Only filtering on labels is supported. For example, `labels.key=value`. */
   filter?: string | undefined;
   /** Limit on the number of HL7v2 stores to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
@@ -2430,6 +2652,8 @@ export type ListProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum =
   | "SCHEMATIZED_ONLY"
   | "BASIC";
 export interface ListProjectsLocationsDatasetsHl7V2StoresMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Limit on the number of messages to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
   pageSize?: number | undefined;
   /** Specifies the parts of the Message to return in the response. When unspecified, equivalent to BASIC. Setting this to anything other than BASIC with a `page_size` larger than the default can generate a large response, which impacts the performance of this method. */
@@ -2451,6 +2675,8 @@ export interface ListMessagesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -2473,6 +2699,8 @@ export interface ListOperationsResponse {
   operations?: OperationList | undefined;
 }
 export interface ListRevisionsProjectsLocationsDatasetsConsentStoresConsentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Restricts the revisions returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Fields/functions available for filtering are: - user_id. For example, `filter='user_id="user123"'`. - consent_artifact - state - revision_create_time - metadata. For example, `filter=Metadata(\"testkey\")=\"value\"` or `filter=HasMetadata(\"testkey\")`. */
   filter?: string | undefined;
   /** Required. The resource name of the Consent to retrieve revisions for. */
@@ -2489,10 +2717,14 @@ export interface ListConsentRevisionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface Observation_lastnProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the FHIR store to retrieve resources from. */
   parent: string;
 }
 export interface PatchProjectsLocationsDatasetsRequest extends Omit<Dataset, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name of the dataset, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}`. */
   name: string;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
@@ -2502,6 +2734,8 @@ export interface PatchProjectsLocationsDatasetsConsentStoresRequest extends Omit
   ConsentStore,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the consent store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}`. Cannot be changed after creation. */
   name: string;
   /** Required. The update mask that applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. Only the `labels`, `default_consent_ttl`, and `enable_consent_create_on_update` fields are allowed to be updated. */
@@ -2511,6 +2745,8 @@ export interface PatchProjectsLocationsDatasetsConsentStoresAttributeDefinitions
   AttributeDefinition,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name of the Attribute definition, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/attributeDefinitions/{attribute_definition_id}`. Cannot be changed after creation. */
   name: string;
   /** Required. The update mask that applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. Only the `description`, `allowed_values`, `consent_default_values` and `data_mapping_default_value` fields can be updated. The updated `allowed_values` must contain all values from the previous `allowed_values`. */
@@ -2520,6 +2756,8 @@ export interface PatchProjectsLocationsDatasetsConsentStoresConsentsRequest exte
   Consent,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The update mask to apply to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. Only the `user_id`, `policies`, `consent_artifact`, and `metadata` fields can be updated. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of the Consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. Cannot be changed after creation. */
@@ -2529,28 +2767,38 @@ export interface PatchProjectsLocationsDatasetsConsentStoresUserDataMappingsRequ
   UserDataMapping,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the User data mapping, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/userDataMappings/{user_data_mapping_id}`. */
   name: string;
   /** Required. The update mask that applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. Only the `data_id`, `user_id` and `resource_attributes` fields can be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsDatasetsDicomStoresRequest extends Omit<DicomStore, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
   /** Identifier. Resource name of the DICOM store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   name: string;
 }
 export interface PatchProjectsLocationsDatasetsFhirStoresRequest extends Omit<FhirStore, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
   /** Output only. Identifier. Resource name of the FHIR store, of the form `projects/{project_id}/locations/{location}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
 export interface PatchProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the resource to update. */
   name: string;
 }
 export interface PatchProjectsLocationsDatasetsHl7V2StoresRequest extends Omit<Hl7V2Store, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name of the HL7v2 store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/hl7V2Stores/{hl7v2_store_id}`. */
   name: string;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
@@ -2560,12 +2808,16 @@ export interface PatchProjectsLocationsDatasetsHl7V2StoresMessagesRequest extend
   Message,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
   /** Output only. Resource name of the Message, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/hl7V2Stores/{hl7_v2_store_id}/messages/{message_id}`. Assigned by the server. */
   name: string;
 }
 export interface Patient_consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Used to retrieve the first, previous, next, or last page of consent enforcement statuses when using pagination. Value should be set to the value of `_page_token` set in next or previous page links' URLs. Next and previous page are returned in the response bundle's links field, where `link.relation` is "previous" or "next". Omit `_page_token` if no previous request has been made. */
   _page_token?: string | undefined;
   /** Optional. The maximum number of results on a page. If not specified, 100 is used. May not be larger than 1000. */
@@ -2574,6 +2826,8 @@ export interface Patient_consent_enforcement_statusProjectsLocationsDatasetsFhir
   name: string;
 }
 export interface Patient_everythingProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of resources in a page. If not specified, 100 is used. May not be larger than 1000. */
   _count?: number | undefined;
   /** Required. Name of the `Patient` resource for which the information is required. */
@@ -2590,6 +2844,8 @@ export interface Patient_everythingProjectsLocationsDatasetsFhirStoresFhirReques
   end?: string | undefined;
 }
 export interface PurgeResourceProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the resource to purge. */
   name: string;
 }
@@ -2608,14 +2864,20 @@ export interface QueryAccessibleDataRequest {
   resourceAttributes?: StringMap | undefined;
 }
 export interface QueryAccessibleDataProjectsLocationsDatasetsConsentStoresRequest extends QueryAccessibleDataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the consent store to retrieve User data mappings from. */
   consentStore: string;
 }
 export interface ReadBinaryProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Binary resource to retrieve. */
   name: string;
 }
 export interface ReadProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the resource to retrieve. */
   name: string;
 }
@@ -2625,10 +2887,14 @@ export interface RejectConsentRequest {
   consentArtifact?: string | undefined;
 }
 export interface RejectProjectsLocationsDatasetsConsentStoresConsentsRequest extends RejectConsentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Consent to reject, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. An INVALID_ARGUMENT error occurs if `revision_id` is specified in the name. */
   name: string;
 }
 export interface Resource_incoming_referencesProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store that holds the target resource. */
   parent: string;
   /** Used to retrieve the next page of results when using pagination. Set `_page_token` to the value of _page_token set in next page links' url. Next page are returned in the response bundle's links field, where `link.relation` is "next". Omit `_page_token` if no previous request has been made. */
@@ -2648,6 +2914,8 @@ export interface RevokeConsentRequest {
   consentArtifact?: string | undefined;
 }
 export interface RevokeProjectsLocationsDatasetsConsentStoresConsentsRequest extends RevokeConsentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Consent to revoke, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. An INVALID_ARGUMENT error occurs if `revision_id` is specified in the name. */
   name: string;
 }
@@ -2684,6 +2952,8 @@ export interface RollbackFhirResourcesRequest {
   rollbackTime?: string | undefined;
 }
 export interface RollbackProjectsLocationsDatasetsFhirStoresRequest extends RollbackFhirResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the FHIR store to rollback, in the format of "projects/{project_id}/locations/{location_id}/datasets/{dataset_id} /fhirStores/{fhir_store_id}". */
   name: string;
 }
@@ -2716,10 +2986,14 @@ export interface RollbackHl7V2MessagesRequest {
   filteringFields?: RollbackHL7MessagesFilteringFields | undefined;
 }
 export interface RollbackProjectsLocationsDatasetsHl7V2StoresRequest extends RollbackHl7V2MessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the HL7v2 store to rollback, in the format of "projects/{project_id}/locations/{location_id}/datasets/{dataset_id} /hl7V2Stores/{hl7v2_store_id}". */
   name: string;
 }
 export interface SearchConceptMapTranslateProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The version of the concept map to use. If unset, the most current version is used. */
   conceptMapVersion?: string | undefined;
   /** Required. The name for the FHIR store containing the concept map(s) to use for the translation. */
@@ -2736,48 +3010,64 @@ export interface SearchConceptMapTranslateProjectsLocationsDatasetsFhirStoresFhi
   target?: string | undefined;
 }
 export interface SearchForInstancesProjectsLocationsDatasetsDicomStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the SearchForInstancesRequest DICOMweb request. For example, `instances`, `studies/{study_uid}/series/{series_uid}/instances`, or `studies/{study_uid}/instances`. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
 }
 export interface SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the SearchForInstancesRequest DICOMweb request. For example, `instances`, `studies/{study_uid}/series/{series_uid}/instances`, or `studies/{study_uid}/instances`. */
   dicomWebPath: string;
 }
 export interface SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the SearchForInstancesRequest DICOMweb request. For example, `instances`, `studies/{study_uid}/series/{series_uid}/instances`, or `studies/{study_uid}/instances`. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
 }
 export interface SearchForSeriesProjectsLocationsDatasetsDicomStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the SearchForSeries DICOMweb request. For example, `series` or `studies/{study_uid}/series`. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
 }
 export interface SearchForSeriesProjectsLocationsDatasetsDicomStoresStudiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the SearchForSeries DICOMweb request. For example, `series` or `studies/{study_uid}/series`. */
   dicomWebPath: string;
 }
 export interface SearchForStudiesProjectsLocationsDatasetsDicomStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the SearchForStudies DICOMweb request. For example, `studies`. */
   dicomWebPath: string;
 }
 export interface SearchProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the FHIR store to retrieve resources from. */
   parent: string;
   /** Optional. The FHIR resource type to search, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). */
   resourceType?: string | undefined;
 }
 export interface SearchTypeProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the FHIR store to retrieve resources from. */
   parent: string;
   /** Optional. The FHIR resource type to search, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). */
@@ -2791,10 +3081,14 @@ export interface SetBlobStorageSettingsRequest {
   filterConfig?: DicomFilterConfig | undefined;
 }
 export interface SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresRequest extends SetBlobStorageSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the resource to update the blob storage settings in the format of `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}/dicomWeb/studies/{studyUID}`, `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}/dicomWeb/studies/{studyUID}/series/{seriesUID}/`, or `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}/dicomWeb/studies/{studyUID}/series/{seriesUID}/instances/{instanceUID}`. If `filter_config` is specified, set the value of `resource` to the resource name of a DICOM store in the format `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}`. */
   resource: string;
 }
 export interface SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresDicomWebStudiesRequest extends SetBlobStorageSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the resource to update the blob storage settings in the format of `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}/dicomWeb/studies/{studyUID}`, `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}/dicomWeb/studies/{studyUID}/series/{seriesUID}/`, or `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}/dicomWeb/studies/{studyUID}/series/{seriesUID}/instances/{instanceUID}`. If `filter_config` is specified, set the value of `resource` to the resource name of a DICOM store in the format `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}`. */
   resource: string;
 }
@@ -2806,36 +3100,52 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsDatasetsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsDatasetsConsentStoresRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsDatasetsDataMapperWorkspacesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsDatasetsDicomStoresRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsDatasetsFhirStoresRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface StoreInstancesProjectsLocationsDatasetsDicomStoresRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the StoreInstances DICOMweb request. For example, `studies/[{study_uid}]`. Note that the `study_uid` is optional. */
   dicomWebPath: string;
 }
 export interface StoreInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the StoreInstances DICOMweb request. For example, `studies/[{study_uid}]`. Note that the `study_uid` is optional. */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
@@ -2847,6 +3157,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsDatasetsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2856,64 +3168,90 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsDatasetsConsentStoresRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsDatasetsDataMapperWorkspacesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsDatasetsDicomStoresRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsDatasetsFhirStoresRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsDatasetsHl7V2StoresRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface UpdateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the resource to update. */
   name: string;
 }
 export interface UpdateInstancesProjectsLocationsDatasetsDicomStoresRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the UpdateInstances DICOMweb request. For example, `studies/[{study_uid}]`. Note that the `study_uid` is optional. */
   dicomWebPath: string;
 }
 export interface UpdateInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the UpdateInstances DICOMweb request. For example, `studies/[{study_uid}]`. Note that the `study_uid` is optional. */
   dicomWebPath: string;
 }
 export interface UpdateMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the UpdateStudyMetadata request (for example, `studies/{study_uid}`). */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed (for example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`). */
   parent: string;
 }
 export interface UpdateMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed (for example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`). */
   parent: string;
   /** Required. The path of the UpdateSeriesMetadata request (for example, `studies/{study_uid}/series/{series_uid}`). */
   dicomWebPath: string;
 }
 export interface UpdateMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the UpdateInstanceMetadata request (for example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}`). */
   dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed (for example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`). */
   parent: string;
 }
 export interface UpdateProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the resource to update. */
   name: string;
 }
 export interface ValidateResourceProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The canonical URL of a profile that this resource should be validated against. For example, to validate a Patient resource against the US Core Patient profile this parameter would be `http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient`. A StructureDefinition with this canonical URL must exist in the FHIR store. */
   profile?: string | undefined;
   /** Required. The FHIR resource type of the resource being validated. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), or [R5](https://hl7.org/fhir/R5/resourcelist.html)). Must match the resource type in the provided content. */
@@ -2922,6 +3260,8 @@ export interface ValidateResourceProjectsLocationsDatasetsFhirStoresFhirRequest 
   parent: string;
 }
 export interface VreadProjectsLocationsDatasetsFhirStoresFhirRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the resource version to retrieve. */
   name: string;
 }
@@ -7189,6 +7529,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7227,6 +7568,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(64, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7253,6 +7595,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7289,6 +7632,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(160, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7314,6 +7658,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7333,6 +7678,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(3936, __c123, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7357,6 +7703,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7386,6 +7733,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7413,6 +7761,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7441,6 +7790,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7471,6 +7821,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7514,6 +7865,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7551,6 +7903,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7583,6 +7936,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7613,6 +7967,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7641,6 +7996,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7669,6 +8025,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7697,6 +8054,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -7725,6 +8083,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7755,6 +8114,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7783,6 +8143,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7801,6 +8162,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(3201, __c100, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7821,6 +8183,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             outputFormat: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             _since: S.optional(S.String.pipe(T.Query())),
@@ -7844,6 +8207,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(3264, __c102, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7864,6 +8228,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7886,6 +8251,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(4226, __c132, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7906,6 +8272,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(3488, __c109, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7928,6 +8295,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(3651, __c114, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7948,6 +8316,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(3788, __c118, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7968,6 +8337,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7987,6 +8357,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(3891, __c121, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8007,6 +8378,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(6342, __c198, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8025,6 +8397,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           _page_token: S.optional(S.String.pipe(T.Query())),
           _count: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -8046,6 +8419,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           _type: S.optional(S.String.pipe(T.Query())),
           organizeOutputBy: S.optional(S.String.pipe(T.Query())),
           _since: S.optional(S.String.pipe(T.Query())),
@@ -8066,6 +8440,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           _count: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           _since: S.optional(S.String.pipe(T.Query())),
@@ -8090,6 +8465,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8116,6 +8492,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1312, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             consentStore: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8135,6 +8512,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8151,6 +8529,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8169,6 +8548,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1440, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8196,6 +8576,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           _page_token: S.optional(S.String.pipe(T.Query())),
           target: S.optional(S.String.pipe(T.Query())),
@@ -8221,6 +8602,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(1440, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8260,6 +8642,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(1537, __c48, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8297,6 +8680,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1569, __c49, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8314,6 +8698,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           outputFormat: S.optional(S.String.pipe(T.Query())),
           _type: S.optional(S.String.pipe(T.Query())),
@@ -8333,6 +8718,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           conceptMapVersion: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
@@ -8357,6 +8743,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -8374,6 +8761,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -8393,6 +8781,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -8412,6 +8801,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -8429,6 +8819,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -8448,6 +8839,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -8467,6 +8859,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             resourceType: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8487,6 +8880,7 @@ function __c59(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             resourceType: S.String.pipe(T.Label()),
           }),
@@ -8507,6 +8901,7 @@ function __c60(j: number): any {
         S.Extend(
           __S(1952, __c61, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8537,6 +8932,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(5888, __c184, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8556,6 +8952,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(1952, __c61, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8578,6 +8975,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(2080, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8608,6 +9006,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(2080, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8627,6 +9026,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(2080, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8648,6 +9048,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(2080, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8667,6 +9068,7 @@ function __c69(j: number): any {
         S.Extend(
           __S(2080, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8686,6 +9088,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(2080, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8705,6 +9108,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dicomWebPath: S.String.pipe(T.Label()),
           }),
@@ -8725,6 +9129,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dicomWebPath: S.String.pipe(T.Label()),
             parent: S.String.pipe(T.Label()),
           }),
@@ -8747,6 +9152,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(2368, __c74, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8774,6 +9180,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8792,6 +9199,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2368, __c74, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8811,6 +9219,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(2368, __c74, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8832,6 +9241,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2368, __c74, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8851,6 +9261,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(2368, __c74, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8870,6 +9281,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(2368, __c74, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8889,6 +9301,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8908,6 +9321,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dicomWebPath: S.String.pipe(T.Label()),
           }),
@@ -8928,6 +9342,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dicomWebPath: S.String.pipe(T.Label()),
           }),
@@ -8950,6 +9365,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dicomWebPath: S.String.pipe(T.Label()),
             parent: S.String.pipe(T.Label()),
           }),
@@ -8972,6 +9388,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dicomWebPath: S.String.pipe(T.Label()),
           }),
@@ -9003,6 +9420,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(2752, __c86, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             consentStore: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9047,6 +9465,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dicomWebPath: S.String.pipe(T.Label()),
             parent: S.String.pipe(T.Label()),
           }),
@@ -9070,6 +9489,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9089,6 +9509,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profile: S.optional(S.String.pipe(T.Query())),
             type: S.String.pipe(T.Label()),
             parent: S.String.pipe(T.Label()),
@@ -9108,6 +9529,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9124,6 +9546,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           system: S.optional(S.String.pipe(T.Query())),
           code: S.optional(S.String.pipe(T.Query())),
           conceptMapVersion: S.optional(S.String.pipe(T.Query())),
@@ -9145,6 +9568,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           type: S.String.pipe(T.Label()),
         }).pipe(
@@ -9164,6 +9588,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             type: S.String.pipe(T.Label()),
           }),
@@ -9184,6 +9609,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             type: S.String.pipe(T.Label()),
           }),
@@ -9211,6 +9637,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3072, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9228,6 +9655,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9248,6 +9676,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9267,6 +9696,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(3201, __c100, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -9307,6 +9737,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(3264, __c102, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             consentStoreId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -9340,6 +9771,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             attributeDefinitionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -9377,6 +9809,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(3395, __c106, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9433,6 +9866,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(4226, __c132, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9452,6 +9886,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(3488, __c109, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9488,6 +9923,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3651, __c114, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dicomStoreId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -9569,6 +10005,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(3788, __c118, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fhirStoreId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -9917,6 +10354,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             type: S.String.pipe(T.Label()),
           }),
@@ -9937,6 +10375,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(3891, __c121, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             hl7V2StoreId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -10078,6 +10517,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(3936, __c123, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10115,6 +10555,7 @@ function __c124(j: number): any {
         S.Extend(
           __S(3968, __c124, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sourceDataset: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10143,6 +10584,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(4000, __c125, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sourceStore: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10194,6 +10636,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(4066, __c127, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sourceStore: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10211,6 +10654,7 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10239,6 +10683,7 @@ function __c129(j: number): any {
         S.Extend(
           __S(4128, __c129, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10322,6 +10767,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10338,6 +10784,7 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10354,6 +10801,7 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10372,6 +10820,7 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10390,6 +10839,7 @@ function __c139(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10406,6 +10856,7 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10424,6 +10875,7 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10440,6 +10892,7 @@ function __c142(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -10457,6 +10910,7 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -10474,6 +10928,7 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -10503,6 +10958,7 @@ function __c145(j: number): any {
         S.Extend(
           __S(4640, __c145, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             nlpService: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10595,6 +11051,7 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10611,6 +11068,7 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10627,6 +11085,7 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10643,6 +11102,7 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10659,6 +11119,7 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10677,6 +11138,7 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           _page_token: S.optional(S.String.pipe(T.Query())),
           _type: S.optional(S.String.pipe(T.Query())),
           _since: S.optional(S.String.pipe(T.Query())),
@@ -10713,6 +11175,7 @@ function __c153(j: number): any {
         S.Extend(
           __S(4896, __c153, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             consentStore: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10751,6 +11214,7 @@ function __c154(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10795,6 +11259,7 @@ function __c155(j: number): any {
         S.Extend(
           __S(4963, __c155, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10812,6 +11277,7 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -10886,6 +11352,7 @@ function __c157(j: number): any {
         S.Extend(
           __S(5025, __c157, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10948,6 +11415,7 @@ function __c161(j: number): any {
         S.Extend(
           __S(5152, __c161, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10982,6 +11450,7 @@ function __c162(j: number): any {
         S.Extend(
           __S(5185, __c162, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11010,6 +11479,7 @@ function __c163(j: number): any {
         S.Extend(
           __S(5216, __c163, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11047,6 +11517,7 @@ function __c164(j: number): any {
         S.Extend(
           __S(5249, __c164, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11064,6 +11535,7 @@ function __c165(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -11084,6 +11556,7 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11111,6 +11584,7 @@ function __c167(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11129,6 +11603,7 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11163,6 +11638,7 @@ function __c169(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -11183,6 +11659,7 @@ function __c170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11239,6 +11716,7 @@ function __c171(j: number): any {
         S.Extend(
           __S(5474, __c171, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11256,6 +11734,7 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -11314,6 +11793,7 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -11331,6 +11811,7 @@ function __c175(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -11350,6 +11831,7 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -11367,6 +11849,7 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -11384,6 +11867,7 @@ function __c178(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -11401,6 +11885,7 @@ function __c179(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -11420,6 +11905,7 @@ function __c180(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -11437,6 +11923,7 @@ function __c181(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -11456,6 +11943,7 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -11475,6 +11963,7 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(5888, __c184, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -11502,6 +11991,7 @@ function __c185(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11532,6 +12022,7 @@ function __c187(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11548,6 +12039,7 @@ function __c188(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11564,6 +12056,7 @@ function __c189(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11582,6 +12075,7 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11600,6 +12094,7 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11616,6 +12111,7 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11634,6 +12130,7 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11650,6 +12147,7 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11666,6 +12164,7 @@ function __c195(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11682,6 +12181,7 @@ function __c196(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           ids: S.optional(__S(4256, __c133, 0).pipe(T.Query())),
@@ -11763,6 +12263,7 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11780,6 +12281,7 @@ function __c200(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11796,6 +12298,7 @@ function __c201(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
           viewport: S.optional(S.String.pipe(T.Query())),
@@ -11816,6 +12319,7 @@ function __c202(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
           viewport: S.optional(S.String.pipe(T.Query())),
@@ -11837,6 +12341,7 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           series: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11865,6 +12370,7 @@ function __c204(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -11884,6 +12390,7 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11925,6 +12432,7 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           study: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11953,6 +12461,7 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -11970,6 +12479,7 @@ function __c208(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           _at: S.optional(S.String.pipe(T.Query())),
           _since: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),

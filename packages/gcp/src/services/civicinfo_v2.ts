@@ -57,6 +57,8 @@ export class NotFound
   ) {}
 
 export interface ElectionQueryElectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to include data that has not been allowlisted yet */
   productionDataOnly?: boolean | undefined;
 }
@@ -232,6 +234,8 @@ export interface CivicinfoApiprotosV2ElectionsQueryResponse {
   kind?: string | undefined;
 }
 export interface QueryDivisionByAddressDivisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   address?: string | undefined;
 }
 /** A simple representation of an address. */
@@ -1197,6 +1201,8 @@ export interface CivicinfoApiprotosV2DivisionByAddressResponse {
   divisions?: CivicinfoSchemaGeographicDivisionMap | undefined;
 }
 export interface SearchDivisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The search query. Queries can cover any parts of a OCD ID or a human readable division name. All words given in the query are treated as required patterns. In addition to that, most query operators of the Apache Lucene library are supported. See http://lucene.apache.org/core/2_9_4/queryparsersyntax.html */
   query?: string | undefined;
 }
@@ -1218,6 +1224,8 @@ export interface CivicinfoApiprotosV2DivisionSearchResponse {
   kind?: string | undefined;
 }
 export interface VoterInfoQueryElectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, only data from official state sources will be returned. */
   officialOnly?: boolean | undefined;
   /** The unique ID of the election to look up. A list of election IDs can be obtained at https://www.googleapis.com/civicinfo/{version}/elections. If no election ID is specified in the query and there is more than one election with data for the given voter, the additional elections are provided in the otherElections response field. */
@@ -1774,6 +1782,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productionDataOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1902,6 +1911,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           address: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2205,6 +2215,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2238,6 +2249,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           officialOnly: S.optional(S.Boolean.pipe(T.Query())),
           electionId: S.optional(S.String.pipe(T.Query())),
           productionDataOnly: S.optional(S.Boolean.pipe(T.Query())),

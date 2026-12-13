@@ -106,6 +106,8 @@ export interface DatabaseInstance {
   project?: string | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends DatabaseInstance {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The globally unique identifier of the database instance. */
   databaseId?: string | undefined;
   /** When set to true, the request will be validated but not submitted. */
@@ -114,22 +116,30 @@ export interface CreateProjectsLocationsInstancesRequest extends DatabaseInstanc
   parent: string;
 }
 export interface DeleteProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}` */
   name: string;
 }
 /** The request sent to the DisableDatabaseInstance method. */
 export interface DisableDatabaseInstanceRequest {}
 export interface DisableProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}` */
   name: string;
   /** Request body */
   body?: DisableDatabaseInstanceRequest | undefined;
 }
 export interface GetProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}`. `database-id` is a globally unique identifier across all parent collections. For convenience, this method allows you to supply `-` as a wildcard character in place of specific collections under `projects` and `locations`. The resulting wildcarding form of the method is: `projects/-/locations/-/instances/{database-id}`. */
   name: string;
 }
 export interface ListProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of database instances to return in the response. The server may return fewer than this at its discretion. If no value is specified (or too large a value is specified), then the server will impose its own limit. */
   pageSize?: number | undefined;
   /** Indicate that DatabaseInstances in the `DELETED` state should also be returned. */
@@ -150,6 +160,8 @@ export interface ListDatabaseInstancesResponse {
 /** The request sent to the ReenableDatabaseInstance method. */
 export type ReenableDatabaseInstanceRequest = DisableDatabaseInstanceRequest;
 export interface ReenableProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}` */
   name: string;
   /** Request body */
@@ -158,6 +170,8 @@ export interface ReenableProjectsLocationsInstancesRequest {
 /** The request sent to UndeleteDatabaseInstance method. */
 export type UndeleteDatabaseInstanceRequest = DisableDatabaseInstanceRequest;
 export interface UndeleteProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}` */
   name: string;
   /** Request body */
@@ -322,6 +336,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(20, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -341,6 +356,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(8, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             databaseId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -374,6 +390,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -390,6 +407,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(20, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -415,6 +433,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -431,6 +450,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -459,6 +479,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(20, __c5, 0).pipe(T.HttpBody())),
         }).pipe(

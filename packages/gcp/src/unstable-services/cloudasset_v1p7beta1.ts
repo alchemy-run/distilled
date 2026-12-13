@@ -144,6 +144,8 @@ export interface GoogleCloudAssetV1p7beta1ExportAssetsRequest {
   outputConfig?: GoogleCloudAssetV1p7beta1OutputConfig | undefined;
 }
 export interface ExportAssetsV1p7beta1Request extends GoogleCloudAssetV1p7beta1ExportAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative name of the root asset. This can only be an organization number (such as "organizations/123"), a project ID (such as "projects/my-project-id"), or a project number (such as "projects/12345"), or a folder number (such as "folders/123"). */
   parent: string;
 }
@@ -172,6 +174,8 @@ export interface Operation {
   done?: boolean | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -261,6 +265,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(5, __c0, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -304,6 +309,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

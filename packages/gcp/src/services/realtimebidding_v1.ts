@@ -100,6 +100,8 @@ export class NotFound
 /** A request to activate a pretargeting configuration. Sets the configuration's state to ACTIVE. */
 export interface ActivatePretargetingConfigRequest {}
 export interface ActivateBiddersPretargetingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the pretargeting configuration. Format: bidders/{bidderAccountId}/pretargetingConfig/{configId} */
   name: string;
   /** Request body */
@@ -240,6 +242,8 @@ export interface AddDealsRequest {
   dealIds?: StringList | undefined;
 }
 export interface AddDealsBuyersCreativesRequest extends AddDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the creative to add the deals to. See creative.name. */
   name: string;
 }
@@ -719,6 +723,8 @@ export interface AddTargetedAppsRequest {
   appIds?: StringList | undefined;
 }
 export interface AddTargetedAppsBiddersPretargetingConfigsRequest extends AddTargetedAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the pretargeting configuration. Format: bidders/{bidderAccountId}/pretargetingConfig/{configId} */
   pretargetingConfig: string;
 }
@@ -734,6 +740,8 @@ export interface AddTargetedPublishersRequest {
   publisherIds?: StringList | undefined;
 }
 export interface AddTargetedPublishersBiddersPretargetingConfigsRequest extends AddTargetedPublishersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the pretargeting configuration. Format: bidders/{bidderAccountId}/pretargetingConfig/{configId} */
   pretargetingConfig: string;
 }
@@ -749,6 +757,8 @@ export interface AddTargetedSitesRequest {
   sites?: StringList | undefined;
 }
 export interface AddTargetedSitesBiddersPretargetingConfigsRequest extends AddTargetedSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the pretargeting configuration. Format: bidders/{bidderAccountId}/pretargetingConfig/{configId} */
   pretargetingConfig: string;
 }
@@ -758,6 +768,8 @@ export interface BatchApprovePublisherConnectionsRequest {
   names?: StringList | undefined;
 }
 export interface BatchApproveBiddersPublisherConnectionsRequest extends BatchApprovePublisherConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The bidder for whom publisher connections will be approved. Format: `bidders/{bidder}` where `{bidder}` is the account ID of the bidder. */
   parent: string;
 }
@@ -795,6 +807,8 @@ export interface BatchRejectPublisherConnectionsRequest {
   names?: StringList | undefined;
 }
 export interface BatchRejectBiddersPublisherConnectionsRequest extends BatchRejectPublisherConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The bidder for whom publisher connections will be rejected. Format: `bidders/{bidder}` where `{bidder}` is the account ID of the bidder. */
   parent: string;
 }
@@ -806,6 +820,8 @@ export interface BatchRejectPublisherConnectionsResponse {
 /** A request to close a specified user list. */
 export type CloseUserListRequest = ActivatePretargetingConfigRequest;
 export interface CloseBuyersUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user list to close. See UserList.name */
   name: string;
   /** Request body */
@@ -858,24 +874,34 @@ export interface UserList {
   name?: string | undefined;
 }
 export interface CreateBiddersPretargetingConfigsRequest extends PretargetingConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the bidder to create the pretargeting configuration for. Format: bidders/{bidderAccountId} */
   parent: string;
 }
 export interface CreateBuyersCreativesRequest extends Creative {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent buyer that the new creative belongs to that must follow the pattern `buyers/{buyerAccountId}`, where `{buyerAccountId}` represents the account ID of the buyer who owns a creative. For a bidder accessing creatives on behalf of a child seat buyer, `{buyerAccountId}` should represent the account ID of the child seat buyer. */
   parent: string;
 }
 export interface CreateBuyersUserListsRequest extends UserList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent buyer of the user list to be retrieved, which must follow the pattern `buyers/{buyerAccountId}`, where `{buyerAccountId}` represents the account ID of the buyer who owns the user list. For a bidder accessing user lists on behalf of a child seat buyer, `{buyerAccountId}` should represent the account ID of the child seat buyer. */
   parent: string;
 }
 export interface DeleteBiddersPretargetingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the pretargeting configuration to delete. Format: bidders/{bidderAccountId}/pretargetingConfig/{configId} */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetBiddersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the bidder to get. Format: `bidders/{bidderAccountId}` */
   name: string;
 }
@@ -893,6 +919,8 @@ export interface Bidder {
   cookieMatchingUrl?: string | undefined;
 }
 export interface GetBiddersEndpointsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the bidder endpoint to get. Format: `bidders/{bidderAccountId}/endpoints/{endpointId}` */
   name: string;
 }
@@ -921,14 +949,20 @@ export interface Endpoint {
   bidProtocol?: EndpointBidProtocolEnum | (string & {}) | undefined;
 }
 export interface GetBiddersPretargetingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the pretargeting configuration to get. Format: bidders/{bidderAccountId}/pretargetingConfigs/{configId} */
   name: string;
 }
 export interface GetBiddersPublisherConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the publisher whose connection information is to be retrieved. In the pattern `bidders/{bidder}/publisherConnections/{publisher}` where `{bidder}` is the account ID of the bidder, and `{publisher}` is the ads.txt/app-ads.txt publisher ID. See publisherConnection.name. */
   name: string;
 }
 export interface GetBuyersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the buyer to get. Format: `buyers/{buyerId}` */
   name: string;
 }
@@ -957,6 +991,8 @@ export type GetBuyersCreativesAdCategoryTaxonomyOverrideEnum =
   | "IAB_CONTENT_1_0"
   | "IAB_CONTENT_2_2";
 export interface GetBuyersCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Controls the amount of information included in the response. By default only creativeServingDecision is included. To retrieve the entire creative resource (including the declared fields and the creative content) specify the view as "FULL". */
   view?: GetBuyersCreativesViewEnum | (string & {}) | undefined;
   /** Optional. The category taxonomy to use for the response. Overrides the default category taxonomy for the bidder. */
@@ -968,10 +1004,14 @@ export interface GetBuyersCreativesRequest {
   name: string;
 }
 export interface GetBuyersUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user list to be retrieved. See UserList.name. */
   name: string;
 }
 export interface GetRemarketingTagBuyersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. To fetch the remarketing tag for an account, the name must follow the pattern `buyers/{accountId}`, where `{accountId}` represents the ID of the buyer that owns the remarketing tag. For a bidder accessing the remarketing tag on behalf of a child seat buyer, `{accountId}` should represent the ID of the child seat buyer. To fetch the remarketing tag for a specific user list, the name must follow the pattern `buyers/{accountId}/userLists/{userListId}`. See UserList.name. */
   name: string;
 }
@@ -981,10 +1021,14 @@ export interface GetRemarketingTagResponse {
   snippet?: string | undefined;
 }
 export interface GetRemarketingTagBuyersUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. To fetch the remarketing tag for an account, the name must follow the pattern `buyers/{accountId}`, where `{accountId}` represents the ID of the buyer that owns the remarketing tag. For a bidder accessing the remarketing tag on behalf of a child seat buyer, `{accountId}` should represent the ID of the child seat buyer. To fetch the remarketing tag for a specific user list, the name must follow the pattern `buyers/{accountId}/userLists/{userListId}`. See UserList.name. */
   name: string;
 }
 export interface ListBiddersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. This value is received from a previous `ListBidders` call in ListBiddersResponse.nextPageToken. */
   pageToken?: string | undefined;
   /** The maximum number of bidders to return. If unspecified, at most 100 bidders will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
@@ -1008,6 +1052,8 @@ export type ListBiddersCreativesViewEnum =
   | "SERVING_DECISION_ONLY"
   | "FULL";
 export interface ListBiddersCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The category taxonomy to use for the response. Overrides the default category taxonomy for the bidder. */
   adCategoryTaxonomyOverride?:
     | ListBiddersCreativesAdCategoryTaxonomyOverrideEnum
@@ -1033,6 +1079,8 @@ export interface ListCreativesResponse {
   creatives?: CreativeList | undefined;
 }
 export interface ListBiddersEndpointsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of endpoints to return. If unspecified, at most 100 endpoints will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
   pageSize?: number | undefined;
   /** Required. Name of the bidder whose endpoints will be listed. Format: `bidders/{bidderAccountId}` */
@@ -1049,6 +1097,8 @@ export interface ListEndpointsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersPretargetingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of pretargeting configurations to return. If unspecified, at most 10 pretargeting configurations will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. This value is received from a previous `ListPretargetingConfigs` call in ListPretargetingConfigsResponse.nextPageToken. */
@@ -1065,6 +1115,8 @@ export interface ListPretargetingConfigsResponse {
   pretargetingConfigs?: PretargetingConfigList | undefined;
 }
 export interface ListBiddersPublisherConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListPublisherConnectionsResponse.nextPageToken returned from the previous call to the 'ListPublisherConnections' method. */
   pageToken?: string | undefined;
   /** Query string to filter publisher connections. Connections can be filtered by `displayName`, `publisherPlatform`, and `biddingState`. If no filter is specified, all publisher connections will be returned. Example: 'displayName="Great Publisher*" AND publisherPlatform=ADMOB AND biddingState != PENDING' See https://google.aip.dev/160 for more information about filtering syntax. */
@@ -1084,6 +1136,8 @@ export interface ListPublisherConnectionsResponse {
   publisherConnections?: PublisherConnectionList | undefined;
 }
 export interface ListBuyersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. This value is received from a previous `ListBuyers` call in ListBuyersResponse.nextPageToken. */
   pageToken?: string | undefined;
   /** The maximum number of buyers to return. If unspecified, at most 100 buyers will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
@@ -1107,6 +1161,8 @@ export type ListBuyersCreativesAdCategoryTaxonomyOverrideEnum =
   | "IAB_CONTENT_1_0"
   | "IAB_CONTENT_2_2";
 export interface ListBuyersCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the parent buyer that owns the creatives. The pattern for this resource is either `buyers/{buyerAccountId}` or `bidders/{bidderAccountId}`. For `buyers/{buyerAccountId}`, the `buyerAccountId` can be one of the following: 1. The ID of the buyer that is accessing their own creatives. 2. The ID of the child seat buyer under a bidder account. So for listing creatives pertaining to the child seat buyer (`456`) under bidder account (`123`), you would use the pattern: `buyers/456`. 3. The ID of the bidder itself. So for listing creatives pertaining to bidder (`123`), you would use `buyers/123`. If you want to access all creatives pertaining to both the bidder and all of its child seat accounts, you would use `bidders/{bidderAccountId}`, for example, for all creatives pertaining to bidder (`123`), use `bidders/123`. */
   parent: string;
   /** Requested page size. The server may return fewer creatives than requested (due to timeout constraint) even if more are available through another call. If unspecified, server will pick an appropriate default. Acceptable values are 1 to 1000, inclusive. */
@@ -1124,6 +1180,8 @@ export interface ListBuyersCreativesRequest {
   pageToken?: string | undefined;
 }
 export interface ListBuyersUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent buyer for the user lists to be returned that must follow the pattern `buyers/{buyerAccountId}`, where `{buyerAccountId}` represents the account ID of the buyer who owns user lists. For a bidder accessing user lists on behalf of a child seat buyer , `{buyerAccountId}` should represent the account ID of the child seat buyer. */
   parent: string;
   /** Continuation page token as received from a previous response. */
@@ -1142,24 +1200,32 @@ export interface ListUserListsResponse {
 /** A request to open a specified user list. */
 export type OpenUserListRequest = ActivatePretargetingConfigRequest;
 export interface OpenBuyersUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user list to open. See UserList.name */
   name: string;
   /** Request body */
   body?: ActivatePretargetingConfigRequest | undefined;
 }
 export interface PatchBiddersEndpointsRequest extends Omit<Endpoint, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field mask to use for partial in-place updates. */
   updateMask?: string | undefined;
   /** Output only. Name of the endpoint resource that must follow the pattern `bidders/{bidderAccountId}/endpoints/{endpointId}`, where {bidderAccountId} is the account ID of the bidder who operates this endpoint, and {endpointId} is a unique ID assigned by the server. */
   name: string;
 }
 export interface PatchBiddersPretargetingConfigsRequest extends Omit<PretargetingConfig, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Name of the pretargeting config that must follow the pattern `bidders/{bidder_account_id}/pretargetingConfigs/{config_id}` */
   name: string;
   /** Field mask to use for partial in-place updates. */
   updateMask?: string | undefined;
 }
 export interface PatchBuyersCreativesRequest extends Omit<Creative, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field mask to use for partial in-place updates. */
   updateMask?: string | undefined;
   /** Output only. Name of the creative. Follows the pattern `buyers/{buyer}/creatives/{creative}`, where `{buyer}` represents the account ID of the buyer who owns the creative, and `{creative}` is the buyer-specific creative ID that references this creative in the bid response. */
@@ -1171,6 +1237,8 @@ export interface RemoveTargetedAppsRequest {
   appIds?: StringList | undefined;
 }
 export interface RemoveTargetedAppsBiddersPretargetingConfigsRequest extends RemoveTargetedAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the pretargeting configuration. Format: bidders/{bidderAccountId}/pretargetingConfig/{configId} */
   pretargetingConfig: string;
 }
@@ -1180,6 +1248,8 @@ export interface RemoveTargetedPublishersRequest {
   publisherIds?: StringList | undefined;
 }
 export interface RemoveTargetedPublishersBiddersPretargetingConfigsRequest extends RemoveTargetedPublishersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the pretargeting configuration. Format: bidders/{bidderAccountId}/pretargetingConfig/{configId} */
   pretargetingConfig: string;
 }
@@ -1189,24 +1259,32 @@ export interface RemoveTargetedSitesRequest {
   sites?: StringList | undefined;
 }
 export interface RemoveTargetedSitesBiddersPretargetingConfigsRequest extends RemoveTargetedSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the pretargeting configuration. Format: bidders/{bidderAccountId}/pretargetingConfig/{configId} */
   pretargetingConfig: string;
 }
 /** A request to suspend a pretargeting configuration. Sets the configuration's state to SUSPENDED. */
 export type SuspendPretargetingConfigRequest = ActivatePretargetingConfigRequest;
 export interface SuspendBiddersPretargetingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the pretargeting configuration. Format: bidders/{bidderAccountId}/pretargetingConfig/{configId} */
   name: string;
   /** Request body */
   body?: ActivatePretargetingConfigRequest | undefined;
 }
 export interface UpdateBuyersUserListsRequest extends Omit<UserList, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Name of the user list that must follow the pattern `buyers/{buyer}/userLists/{user_list}`, where `{buyer}` represents the account ID of the buyer who owns the user list. For a bidder accessing user lists on behalf of a child seat buyer, `{buyer}` represents the account ID of the child seat buyer. `{user_list}` is an int64 identifier assigned by Google to uniquely identify a user list. */
   name: string;
 }
 /** A request to receive push notifications when any of the creatives belonging to the bidder changes status. */
 export type WatchCreativesRequest = ActivatePretargetingConfigRequest;
 export interface WatchBiddersCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. To watch all creatives pertaining to the bidder and all its child seat accounts, the bidder must follow the pattern `bidders/{bidderAccountId}`. */
   parent: string;
   /** Request body */
@@ -2108,6 +2186,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2163,6 +2242,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2180,6 +2260,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1408, __c44, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2231,6 +2312,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(1509, __c47, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2250,6 +2332,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(1596, __c49, 28),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2269,6 +2352,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(194, __c6, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2286,6 +2370,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2302,6 +2387,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2332,6 +2418,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2362,6 +2449,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2378,6 +2466,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2394,6 +2483,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2425,6 +2515,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           adCategoryTaxonomyOverride: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -2443,6 +2534,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2459,6 +2551,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2485,6 +2578,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2501,6 +2595,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -2527,6 +2622,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           adCategoryTaxonomyOverride: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2561,6 +2657,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2588,6 +2685,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2615,6 +2713,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2642,6 +2741,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -2668,6 +2768,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -2689,6 +2790,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2716,6 +2818,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1408, __c44, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2735,6 +2838,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(448, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2755,6 +2859,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1509, __c47, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2775,6 +2880,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1596, __c49, 28),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2801,6 +2907,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(1184, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             pretargetingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2826,6 +2933,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(1216, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             pretargetingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2851,6 +2959,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(1248, __c39, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             pretargetingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2868,6 +2977,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1408, __c44, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2887,6 +2997,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(194, __c6, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2904,6 +3015,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(1408, __c44, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2928,6 +3040,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1408, __c44, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3035,6 +3148,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(1536, __c48, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3300,6 +3414,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(1600, __c50, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             pretargetingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3326,6 +3441,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1632, __c51, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             pretargetingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3352,6 +3468,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1664, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             pretargetingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(

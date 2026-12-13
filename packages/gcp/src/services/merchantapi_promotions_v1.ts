@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface GetAccountsPromotionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the promotion to retrieve. Format: `accounts/{account}/promotions/{promotions}` */
   name: string;
 }
@@ -388,10 +390,14 @@ export interface InsertPromotionRequest {
   promotion?: Promotion | undefined;
 }
 export interface InsertAccountsPromotionsRequest extends InsertPromotionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account where the promotion will be inserted. Format: accounts/{account} */
   parent: string;
 }
 export interface ListAccountsPromotionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListPromotions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPromotions` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The account to list processed promotions for. Format: `accounts/{account}` */
@@ -474,6 +480,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -626,6 +633,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(32, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -643,6 +651,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),

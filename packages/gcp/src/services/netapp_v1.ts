@@ -87,6 +87,8 @@ export class NotFound
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -153,6 +155,8 @@ export interface ActiveDirectory {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsActiveDirectoriesRequest extends ActiveDirectory {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the active directory to create. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter , the last a letter or a number, and a 63 character maximum. */
   activeDirectoryId?: string | undefined;
   /** Required. Value for parent. */
@@ -213,6 +217,8 @@ export interface BackupPolicy {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupPoliciesRequest extends BackupPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location to create the backup policies of, in the format `projects/{project_id}/locations/{location}` */
   parent: string;
   /** Required. The ID to use for the backup policy. The ID must be unique within the specified location. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
@@ -280,6 +286,8 @@ export interface BackupVault {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupVaultsRequest extends BackupVault {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location to create the backup vaults, in the format `projects/{project_id}/locations/{location}` */
   parent: string;
   /** Required. The ID to use for the backupVault. The ID must be unique within the specified location. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
@@ -339,6 +347,8 @@ export interface Backup {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupVaultsBackupsRequest extends Backup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The NetApp backupVault to create the backups of, in the format `projects/*\/locations/*\/backupVaults/{backup_vault_id}` */
   parent: string;
   /** Required. The ID to use for the backup. The ID must be unique within the specified backupVault. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
@@ -373,6 +383,8 @@ export interface HostGroup {
   labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsHostGroupsRequest extends HostGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the host group to create. Must be unique within the parent resource. Must contain only letters, numbers, and hyphen, with the first character a letter or underscore, the last a letter or underscore or a number, and a 63 character maximum. */
   hostGroupId?: string | undefined;
   /** Required. Parent value for CreateHostGroupRequest */
@@ -413,6 +425,8 @@ export interface KmsConfig {
   instructions?: string | undefined;
 }
 export interface CreateProjectsLocationsKmsConfigsRequest extends KmsConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
   /** Required. Id of the requesting KmsConfig. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
@@ -516,6 +530,8 @@ export interface StoragePool {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsStoragePoolsRequest extends StoragePool {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
   /** Required. Id of the requesting storage pool. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
@@ -939,6 +955,8 @@ export interface Volume {
   serviceLevel?: VolumeServiceLevelEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsVolumesRequest extends Volume {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
   /** Required. Id of the requesting volume. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
@@ -979,6 +997,8 @@ export interface QuotaRule {
   description?: string | undefined;
 }
 export interface CreateProjectsLocationsVolumesQuotaRulesRequest extends QuotaRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent value for CreateQuotaRuleRequest */
   parent: string;
   /** Required. ID of the quota rule to create. Must be unique within the parent resource. Must contain only letters, numbers, underscore and hyphen, with the first character a letter or underscore, the last a letter or underscore or a number, and a 63 character maximum. */
@@ -1111,6 +1131,8 @@ export interface Replication {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsVolumesReplicationsRequest extends Replication {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the replication to create. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
   replicationId?: string | undefined;
   /** Required. The NetApp volume to create the replications of, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
@@ -1142,64 +1164,92 @@ export interface Snapshot {
   state?: SnapshotStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsVolumesSnapshotsRequest extends Snapshot {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the snapshot to create. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
   snapshotId?: string | undefined;
   /** Required. The NetApp volume to create the snapshots of, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
   parent: string;
 }
 export interface DeleteProjectsLocationsActiveDirectoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the active directory. */
   name: string;
 }
 export interface DeleteProjectsLocationsBackupPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The backup policy resource name, in the format `projects/{project_id}/locations/{location}/backupPolicies/{backup_policy_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsBackupVaultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The backupVault resource name, in the format `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsBackupVaultsBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The backup resource name, in the format `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsHostGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the host group. Format: `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsKmsConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the KmsConfig. */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsStoragePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the storage pool */
   name: string;
 }
 export interface DeleteProjectsLocationsVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the volume */
   name: string;
   /** If this field is set as true, CCFE will not block the volume resource deletion even if it has any snapshots resource. (Otherwise, the request will only work if the volume has no snapshots.) */
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsVolumesQuotaRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the quota rule. */
   name: string;
 }
 export interface DeleteProjectsLocationsVolumesReplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The replication resource name, in the format `projects/*\/locations/*\/volumes/*\/replications/{replication_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsVolumesSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The snapshot resource name, in the format `projects/*\/locations/*\/volumes/*\/snapshots/{snapshot_id}` */
   name: string;
 }
 /** EncryptVolumesRequest specifies the KMS config to encrypt existing volumes. */
 export type EncryptVolumesRequest = CancelOperationRequest;
 export interface EncryptProjectsLocationsKmsConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the KmsConfig. */
   name: string;
   /** Request body */
@@ -1217,6 +1267,8 @@ export interface EstablishVolumePeeringRequest {
   peerSvmName?: string | undefined;
 }
 export interface EstablishPeeringProjectsLocationsVolumesRequest extends EstablishVolumePeeringRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The volume resource name, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
   name: string;
 }
@@ -1232,10 +1284,14 @@ export interface EstablishPeeringRequest {
   peerIpAddresses?: StringList | undefined;
 }
 export interface EstablishPeeringProjectsLocationsVolumesReplicationsRequest extends EstablishPeeringRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the replication, in the format of projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}. */
   name: string;
 }
 export interface ExecuteOntapDeleteProjectsLocationsStoragePoolsOntapRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource path of the ONTAP resource. Format: `projects/{project_number}/locations/{location_id}/storagePools/{storage_pool_id}/ontap/{ontap_resource_path}`. For example: `projects/123456789/locations/us-central1/storagePools/my-storage-pool/ontap/api/storage/volumes`. */
   ontapPath: string;
 }
@@ -1245,6 +1301,8 @@ export interface ExecuteOntapDeleteResponse {
   body?: DocumentMap | undefined;
 }
 export interface ExecuteOntapGetProjectsLocationsStoragePoolsOntapRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource path of the ONTAP resource. Format: `projects/{project_number}/locations/{location_id}/storagePools/{storage_pool_id}/ontap/{ontap_resource_path}`. For example: `projects/123456789/locations/us-central1/storagePools/my-storage-pool/ontap/api/storage/volumes`. */
   ontapPath: string;
 }
@@ -1259,6 +1317,8 @@ export interface ExecuteOntapPatchRequest {
   body?: DocumentMap | undefined;
 }
 export interface ExecuteOntapPatchProjectsLocationsStoragePoolsOntapRequest extends ExecuteOntapPatchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource path of the ONTAP resource. Format: `projects/{project_number}/locations/{location_id}/storagePools/{storage_pool_id}/ontap/{ontap_resource_path}`. For example: `projects/123456789/locations/us-central1/storagePools/my-storage-pool/ontap/api/storage/volumes`. */
   ontapPath: string;
 }
@@ -1270,6 +1330,8 @@ export interface ExecuteOntapPatchResponse {
 /** Request message for `ExecuteOntapPost` API. */
 export type ExecuteOntapPostRequest = ExecuteOntapPatchRequest;
 export interface ExecuteOntapPostProjectsLocationsStoragePoolsOntapRequest extends ExecuteOntapPatchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The path of the ONTAP resource. Format: `projects/{project_number}/locations/{location_id}/storagePools/{storage_pool_id}/ontap/{ontap_resource_path}`. For example: `projects/123456789/locations/us-central1/storagePools/my-storage-pool/ontap/api/storage/volumes`. */
   ontapPath: string;
 }
@@ -1279,6 +1341,8 @@ export interface ExecuteOntapPostResponse {
   body?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -1296,54 +1360,80 @@ export interface Location {
   labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsActiveDirectoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the active directory. */
   name: string;
 }
 export interface GetProjectsLocationsBackupPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The backupPolicy resource name, in the format `projects/{project_id}/locations/{location}/backupPolicies/{backup_policy_id}` */
   name: string;
 }
 export interface GetProjectsLocationsBackupVaultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The backupVault resource name, in the format `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}` */
   name: string;
 }
 export interface GetProjectsLocationsBackupVaultsBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The backup resource name, in the format `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}` */
   name: string;
 }
 export interface GetProjectsLocationsHostGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the host group. Format: `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`. */
   name: string;
 }
 export interface GetProjectsLocationsKmsConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the KmsConfig */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsStoragePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the storage pool */
   name: string;
 }
 export interface GetProjectsLocationsVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the volume */
   name: string;
 }
 export interface GetProjectsLocationsVolumesQuotaRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the quota rule */
   name: string;
 }
 export interface GetProjectsLocationsVolumesReplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The replication resource name, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}` */
   name: string;
 }
 export interface GetProjectsLocationsVolumesSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The snapshot resource name, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}/snapshots/{snapshot_id}` */
   name: string;
 }
 export interface GetSplitStatusProjectsLocationsVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full name of the volume. Format: projects/{project_number}/locations/{location}/volumes/{volume_id} */
   name: string;
 }
@@ -1362,6 +1452,8 @@ export interface SplitStatus {
   stateDetails?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
@@ -1382,6 +1474,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsActiveDirectoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
@@ -1404,6 +1498,8 @@ export interface ListActiveDirectoriesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackupPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent value for ListBackupPoliciesRequest */
   parent: string;
   /** Filtering results */
@@ -1426,6 +1522,8 @@ export interface ListBackupPoliciesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackupVaultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location for which to retrieve backupVault information, in the format `projects/{project_id}/locations/{location}`. */
   parent: string;
   /** List filter. */
@@ -1448,6 +1546,8 @@ export interface ListBackupVaultsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackupVaultsBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
   /** The next_page_token value to use if there are additional results to retrieve for this list request. */
@@ -1470,6 +1570,8 @@ export interface ListBackupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsHostGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Hint for how to order the results */
@@ -1492,6 +1594,8 @@ export interface ListHostGroupsResponse {
   hostGroups?: HostGroupList | undefined;
 }
 export interface ListProjectsLocationsKmsConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
   /** Required. Parent value */
@@ -1514,6 +1618,8 @@ export interface ListKmsConfigsResponse {
   kmsConfigs?: KmsConfigList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
@@ -1536,6 +1642,8 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsStoragePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
   /** Required. Parent value */
@@ -1558,6 +1666,8 @@ export interface ListStoragePoolsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsStoragePoolsBackupConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Sort results. Supported values are "volume_id" or "" */
   orderBy?: string | undefined;
   /** Optional. The maximum number of items to return. The service may return fewer than this value. The maximum value is 1000; values above 1000 will be coerced to 1000. If unspecified or set to 0, a default of 50 will be used. */
@@ -1587,6 +1697,8 @@ export interface ListBackupConfigsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Hint for how to order the results */
   orderBy?: string | undefined;
   /** Required. Parent value for ListVolumesRequest */
@@ -1609,6 +1721,8 @@ export interface ListVolumesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsVolumesQuotaRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
@@ -1631,6 +1745,8 @@ export interface ListQuotaRulesResponse {
   quotaRules?: QuotaRuleList | undefined;
 }
 export interface ListProjectsLocationsVolumesReplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
   /** Required. The volume for which to retrieve replication information, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}`. */
@@ -1653,6 +1769,8 @@ export interface ListReplicationsResponse {
   replications?: ReplicationList | undefined;
 }
 export interface ListProjectsLocationsVolumesSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
   /** The maximum number of items to return. */
@@ -1678,54 +1796,72 @@ export interface PatchProjectsLocationsActiveDirectoriesRequest extends Omit<
   ActiveDirectory,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the Active Directory resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the active directory. Format: `projects/{project_number}/locations/{location_id}/activeDirectories/{active_directory_id}`. */
   name: string;
 }
 export interface PatchProjectsLocationsBackupPoliciesRequest extends Omit<BackupPolicy, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the Backup Policy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the backup policy. Format: `projects/{project_id}/locations/{location}/backupPolicies/{backup_policy_id}`. */
   name: string;
 }
 export interface PatchProjectsLocationsBackupVaultsRequest extends Omit<BackupVault, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the Backup resource to be updated. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the backup vault. Format: `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}`. */
   name: string;
 }
 export interface PatchProjectsLocationsBackupVaultsBackupsRequest extends Omit<Backup, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the backup. Format: `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}`. */
   name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the Backup resource to be updated. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsHostGroupsRequest extends Omit<HostGroup, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the host group. Format: `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`. */
   name: string;
 }
 export interface PatchProjectsLocationsKmsConfigsRequest extends Omit<KmsConfig, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the KmsConfig resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. Name of the `KmsConfig`. Format: `projects/{project}/locations/{location}/kmsConfigs/{kms_config}` */
   name: string;
 }
 export interface PatchProjectsLocationsStoragePoolsRequest extends Omit<StoragePool, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Name of the storage pool */
   name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the StoragePool resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsVolumesRequest extends Omit<Volume, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Name of the volume */
   name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the Volume resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsVolumesQuotaRulesRequest extends Omit<QuotaRule, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Quota Rule resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the quota rule. Format: `projects/{project_number}/locations/{location_id}/volumes/volumes/{volume_id}/quotaRules/{quota_rule_id}`. */
@@ -1735,12 +1871,16 @@ export interface PatchProjectsLocationsVolumesReplicationsRequest extends Omit<
   Replication,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Mask of fields to update. At least one path must be supplied in this field. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the Replication. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}`. */
   name: string;
 }
 export interface PatchProjectsLocationsVolumesSnapshotsRequest extends Omit<Snapshot, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Mask of fields to update. At least one path must be supplied in this field. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the snapshot. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}/snapshots/{snapshot_id}`. */
@@ -1756,6 +1896,8 @@ export interface RestoreBackupFilesRequest {
   fileList?: StringList | undefined;
 }
 export interface RestoreProjectsLocationsVolumesRequest extends RestoreBackupFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The volume resource name, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
   name: string;
 }
@@ -1781,12 +1923,16 @@ export interface RestoreVolumeRequest {
   ontapVolumeTarget?: OntapVolumeTarget | undefined;
 }
 export interface RestoreVolumeProjectsLocationsStoragePoolsRequest extends RestoreVolumeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ONTAP mode storage pool, in the format of `projects/{project}/locations/{location}/storagePools/{storage_pool}` */
   name: string;
 }
 /** ResumeReplicationRequest resumes a stopped replication. */
 export type ResumeReplicationRequest = CancelOperationRequest;
 export interface ResumeProjectsLocationsVolumesReplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the replication, in the format of projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}. */
   name: string;
   /** Request body */
@@ -1795,6 +1941,8 @@ export interface ResumeProjectsLocationsVolumesReplicationsRequest {
 /** ReverseReplicationDirectionRequest reverses direction of replication. Source becomes destination and destination becomes source. */
 export type ReverseReplicationDirectionRequest = CancelOperationRequest;
 export interface ReverseDirectionProjectsLocationsVolumesReplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the replication, in the format of projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}. */
   name: string;
   /** Request body */
@@ -1806,12 +1954,16 @@ export interface RevertVolumeRequest {
   snapshotId?: string | undefined;
 }
 export interface RevertProjectsLocationsVolumesRequest extends RevertVolumeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the volume, in the format of projects/{project_id}/locations/{location}/volumes/{volume_id}. */
   name: string;
 }
 /** Request message for splitting a volume. */
 export type StartSplitRequest = CancelOperationRequest;
 export interface StartSplitProjectsLocationsVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full name of the clone volume to be split from its source. Format: projects/{project_number}/locations/{location}/volumes/{volume_id} */
   name: string;
   /** Request body */
@@ -1823,12 +1975,16 @@ export interface StopReplicationRequest {
   force?: boolean | undefined;
 }
 export interface StopProjectsLocationsVolumesReplicationsRequest extends StopReplicationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the replication, in the format of projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}. */
   name: string;
 }
 /** SwitchActiveReplicaZoneRequest switch the active/replica zone for a regional storagePool. */
 export type SwitchActiveReplicaZoneRequest = CancelOperationRequest;
 export interface SwitchProjectsLocationsStoragePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the storage pool */
   name: string;
   /** Request body */
@@ -1837,6 +1993,8 @@ export interface SwitchProjectsLocationsStoragePoolsRequest {
 /** SyncReplicationRequest syncs the replication from source to destination. */
 export type SyncReplicationRequest = CancelOperationRequest;
 export interface SyncProjectsLocationsVolumesReplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the replication, in the format of projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}. */
   name: string;
   /** Request body */
@@ -1852,6 +2010,8 @@ export interface UpdateBackupConfigRequest {
   volumeUuid?: string | undefined;
 }
 export interface UpdateBackupConfigProjectsLocationsStoragePoolsRequest extends UpdateBackupConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the StoragePool, in the format: projects/{projectNumber}/locations/{locationId}/storagePools/{poolId} */
   name: string;
 }
@@ -1867,12 +2027,16 @@ export interface ValidateDirectoryServiceRequest {
     | undefined;
 }
 export interface ValidateDirectoryServiceProjectsLocationsStoragePoolsRequest extends ValidateDirectoryServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the storage pool */
   name: string;
 }
 /** VerifyKmsConfigRequest specifies the KMS config to be validated. */
 export type VerifyKmsConfigRequest = CancelOperationRequest;
 export interface VerifyProjectsLocationsKmsConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the KMS Config to be verified. */
   name: string;
   /** Request body */
@@ -3736,6 +3900,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             kmsConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3774,6 +3939,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             storagePoolId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3837,6 +4003,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(244, __c7, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             volumeId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4101,6 +4268,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             quotaRuleId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4139,6 +4307,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(356, __c11, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             replicationId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -4227,6 +4396,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             snapshotId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -4261,6 +4431,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4277,6 +4448,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4293,6 +4465,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4309,6 +4482,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4325,6 +4499,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4341,6 +4516,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4357,6 +4533,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4373,6 +4550,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4389,6 +4567,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -4406,6 +4585,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4422,6 +4602,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4438,6 +4619,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4454,6 +4636,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -4482,6 +4665,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(864, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4510,6 +4694,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4527,6 +4712,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           ontapPath: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4553,6 +4739,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           ontapPath: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4571,6 +4758,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             ontapPath: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4590,6 +4778,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             ontapPath: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4607,6 +4796,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4633,6 +4823,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4645,6 +4836,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4657,6 +4849,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4669,6 +4862,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4681,6 +4875,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -4704,6 +4899,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4716,6 +4912,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4728,6 +4925,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4740,6 +4938,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4752,6 +4951,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4764,6 +4964,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4776,6 +4977,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4788,6 +4990,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -4800,6 +5003,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4824,6 +5028,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -4855,6 +5060,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             activeDirectoryId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -4946,6 +5152,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -4976,6 +5183,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5006,6 +5214,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -5036,6 +5245,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5066,6 +5276,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5096,6 +5307,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5126,6 +5338,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5156,6 +5369,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5186,6 +5400,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5223,6 +5438,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5255,6 +5471,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(2208, __c69, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             backupPolicyId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5292,6 +5509,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5322,6 +5540,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5352,6 +5571,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5384,6 +5604,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5400,6 +5621,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(2208, __c69, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5416,6 +5638,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(2593, __c81, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5432,6 +5655,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2977, __c93, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5448,6 +5672,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(3232, __c101, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5464,6 +5689,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5480,6 +5706,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5496,6 +5723,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(2593, __c81, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             backupVaultId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5549,6 +5777,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(244, __c7, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5565,6 +5794,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5581,6 +5811,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(356, __c11, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5597,6 +5828,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5621,6 +5853,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(2752, __c86, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5661,6 +5894,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(2786, __c87, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5678,6 +5912,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5695,6 +5930,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5720,6 +5956,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5737,6 +5974,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5756,6 +5994,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(2977, __c93, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             backupId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5815,6 +6054,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(3008, __c94, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5832,6 +6072,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5849,6 +6090,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5876,6 +6118,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5901,6 +6144,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(3136, __c98, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5918,6 +6162,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5945,6 +6190,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(3232, __c101, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             hostGroupId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),

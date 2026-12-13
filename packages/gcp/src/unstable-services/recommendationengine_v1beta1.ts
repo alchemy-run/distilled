@@ -99,6 +99,8 @@ export class ServiceDisabled
   ) {}
 
 export interface CollectProjectsLocationsCatalogsEventStoresUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The url including cgi-parameters but excluding the hash fragment. The URL must be truncated to 1.5K bytes to conservatively be under the 2K bytes. This is often more useful than the referer url, because many browsers only send the domain for 3rd party requests. */
   uri?: string | undefined;
   /** Required. URL encoded UserEvent proto. */
@@ -229,6 +231,8 @@ export interface GoogleCloudRecommendationengineV1beta1CatalogItem {
   tags?: StringList | undefined;
 }
 export interface CreateProjectsLocationsCatalogsCatalogItemsRequest extends GoogleCloudRecommendationengineV1beta1CatalogItem {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent catalog resource name, such as `projects/*\/locations/global/catalogs/default_catalog`. */
   parent: string;
 }
@@ -245,24 +249,34 @@ export interface GoogleCloudRecommendationengineV1beta1CreatePredictionApiKeyReg
     | undefined;
 }
 export interface CreateProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrationsRequest extends GoogleCloudRecommendationengineV1beta1CreatePredictionApiKeyRegistrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource path. `projects/*\/locations/global/catalogs/default_catalog/eventStores/default_event_store`. */
   parent: string;
 }
 export interface DeleteProjectsLocationsCatalogsCatalogItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of catalog item, such as `projects/*\/locations/global/catalogs/default_catalog/catalogItems/some_catalog_item_id`. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface DeleteProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The API key to unregister including full resource path. `projects/*\/locations/global/catalogs/default_catalog/eventStores/default_event_store/predictionApiKeyRegistrations/` */
   name: string;
 }
 export interface GetProjectsLocationsCatalogsCatalogItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of catalog item, such as `projects/*\/locations/global/catalogs/default_catalog/catalogitems/some_catalog_item_id`. */
   name: string;
 }
 export interface GetProjectsLocationsCatalogsEventStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -289,6 +303,8 @@ export interface GoogleLongrunningOperation {
   metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsCatalogsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -465,6 +481,8 @@ export interface GoogleCloudRecommendationengineV1beta1ImportCatalogItemsRequest
   updateMask?: string | undefined;
 }
 export interface ImportProjectsLocationsCatalogsCatalogItemsRequest extends GoogleCloudRecommendationengineV1beta1ImportCatalogItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. `projects/1234/locations/global/catalogs/default_catalog` If no updateMask is specified, requires catalogItems.create permission. If updateMask is specified, requires catalogItems.update permission. */
   parent: string;
 }
@@ -478,10 +496,14 @@ export interface GoogleCloudRecommendationengineV1beta1ImportUserEventsRequest {
   inputConfig?: GoogleCloudRecommendationengineV1beta1InputConfig | undefined;
 }
 export interface ImportProjectsLocationsCatalogsEventStoresUserEventsRequest extends GoogleCloudRecommendationengineV1beta1ImportUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. `projects/1234/locations/global/catalogs/default_catalog/eventStores/default_event_store` */
   parent: string;
 }
 export interface ListProjectsLocationsCatalogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account resource name with an associated location. */
   parent: string;
   /** Optional. A page token, received from a previous `ListCatalogs` call. Provide this to retrieve the subsequent page. */
@@ -531,6 +553,8 @@ export interface GoogleCloudRecommendationengineV1beta1ListCatalogsResponse {
   catalogs?: GoogleCloudRecommendationengineV1beta1CatalogList | undefined;
 }
 export interface ListProjectsLocationsCatalogsCatalogItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The previous ListCatalogItemsResponse.next_page_token. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of results to return per page. If zero, the service will choose a reasonable default. */
@@ -548,6 +572,8 @@ export interface GoogleCloudRecommendationengineV1beta1ListCatalogItemsResponse 
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCatalogsEventStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
@@ -570,6 +596,8 @@ export interface GoogleLongrunningListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The previous `ListPredictionApiKeyRegistration.nextPageToken`. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of results to return per page. If unset, the service will choose a reasonable default. */
@@ -589,6 +617,8 @@ export interface GoogleCloudRecommendationengineV1beta1ListPredictionApiKeyRegis
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCatalogsEventStoresUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The previous ListUserEventsResponse.next_page_token. */
   pageToken?: string | undefined;
   /** Required. The parent eventStore resource name, such as `projects/*\/locations/*\/catalogs/default_catalog/eventStores/default_event_store`. */
@@ -606,6 +636,8 @@ export interface GoogleCloudRecommendationengineV1beta1ListUserEventsResponse {
   userEvents?: GoogleCloudRecommendationengineV1beta1UserEventList | undefined;
 }
 export interface ListProjectsLocationsCatalogsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
@@ -621,12 +653,16 @@ export interface PatchProjectsLocationsCatalogsRequest extends Omit<
   GoogleCloudRecommendationengineV1beta1Catalog,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The fully qualified resource name of the catalog. */
   name: string;
   /** Optional. Indicates which fields in the provided 'catalog' to update. If not set, will only update the catalog_item_level_config field. Currently only fields that can be updated are catalog_item_level_config. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsCatalogsCatalogItemsRequest extends GoogleCloudRecommendationengineV1beta1CatalogItem {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates which fields in the provided 'item' to update. If not set, will by default update all fields. */
   updateMask?: string | undefined;
   /** Required. Full resource name of catalog item, such as `projects/*\/locations/global/catalogs/default_catalog/catalogItems/some_catalog_item_id`. */
@@ -651,6 +687,8 @@ export interface GoogleCloudRecommendationengineV1beta1PredictRequest {
   pageSize?: number | undefined;
 }
 export interface PredictProjectsLocationsCatalogsEventStoresPlacementsRequest extends GoogleCloudRecommendationengineV1beta1PredictRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 /** PredictionResult represents the recommendation prediction results. */
@@ -685,6 +723,8 @@ export interface GoogleCloudRecommendationengineV1beta1PurgeUserEventsRequest {
   force?: boolean | undefined;
 }
 export interface PurgeProjectsLocationsCatalogsEventStoresUserEventsRequest extends GoogleCloudRecommendationengineV1beta1PurgeUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the event_store under which the events are created. The format is `projects/${projectId}/locations/global/catalogs/${catalogId}/eventStores/${eventStoreId}` */
   parent: string;
 }
@@ -701,10 +741,14 @@ export interface GoogleCloudRecommendationengineV1beta1RejoinUserEventsRequest {
     | undefined;
 }
 export interface RejoinProjectsLocationsCatalogsEventStoresUserEventsRequest extends GoogleCloudRecommendationengineV1beta1RejoinUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of user event, such as `projects/*\/locations/*\/catalogs/default_catalog/eventStores/default_event_store`. */
   parent: string;
 }
 export interface WriteProjectsLocationsCatalogsEventStoresUserEventsRequest extends GoogleCloudRecommendationengineV1beta1UserEvent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent eventStore resource name, such as "projects/1234/locations/global/catalogs/default_catalog/eventStores/default_event_store". */
   parent: string;
 }
@@ -1306,6 +1350,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1322,6 +1367,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1360,6 +1406,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1387,6 +1434,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(64, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1546,6 +1594,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(144, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1563,6 +1612,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1610,6 +1660,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1636,6 +1687,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1670,6 +1722,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1702,6 +1755,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1728,6 +1782,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1750,6 +1805,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(177, __c11, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1770,6 +1826,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(485, __c30, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1804,6 +1861,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(321, __c20, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1852,6 +1910,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(336, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1877,6 +1936,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(352, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1896,6 +1956,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(134, __c8, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1913,6 +1974,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           uri: S.optional(S.String.pipe(T.Query())),
           userEvent: S.optional(S.String.pipe(T.Query())),
           ets: S.optional(S.String.pipe(T.Query())),
@@ -1954,6 +2016,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(485, __c30, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2088,6 +2151,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(496, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2120,6 +2184,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2142,6 +2207,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

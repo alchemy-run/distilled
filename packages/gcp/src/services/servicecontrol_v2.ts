@@ -247,6 +247,8 @@ export interface CheckRequest {
   resources?: ResourceInfoList | undefined;
 }
 export interface CheckServicesRequest extends CheckRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The service name as specified in its service configuration. For example, `"pubsub.googleapis.com"`. See [google.api.Service](https://cloud.google.com/service-management/reference/rpc/google.api#google.api.Service) for the definition of a service name. */
   serviceName: string;
 }
@@ -277,6 +279,8 @@ export interface ReportRequest {
   serviceConfigId?: string | undefined;
 }
 export interface ReportServicesRequest extends ReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The service name as specified in its service configuration. For example, `"pubsub.googleapis.com"`. See [google.api.Service](https://cloud.google.com/service-management/reference/rpc/google.api#google.api.Service) for the definition of a service name. */
   serviceName: string;
 }
@@ -350,6 +354,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2, __c0, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -501,6 +506,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(33, __c2, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
           }),
         ).pipe(

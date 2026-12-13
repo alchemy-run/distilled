@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface GetGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The group's email address. */
   groupUniqueId: string;
 }
@@ -217,10 +219,14 @@ export interface Groups {
   name?: string | undefined;
 }
 export interface PatchGroupsRequest extends Groups {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The group's email address. */
   groupUniqueId: string;
 }
 export interface UpdateGroupsRequest extends Groups {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The group's email address. */
   groupUniqueId: string;
 }
@@ -284,6 +290,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupUniqueId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -374,6 +381,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(2, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             groupUniqueId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -393,6 +401,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(2, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             groupUniqueId: S.String.pipe(T.Label()),
           }),
         ).pipe(

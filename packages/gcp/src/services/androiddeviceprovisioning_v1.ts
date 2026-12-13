@@ -141,6 +141,8 @@ export interface CustomerApplyConfigurationRequest {
   configuration?: string | undefined;
 }
 export interface ApplyConfigurationCustomersDevicesRequest extends CustomerApplyConfigurationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer managing the device. An API resource name in the format `customers/[CUSTOMER_ID]`. */
   parent: string;
 }
@@ -182,6 +184,8 @@ export interface ClaimDevicesRequest {
   claims?: PartnerClaimList | undefined;
 }
 export interface ClaimAsyncPartnersDevicesRequest extends ClaimDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
   partnerId: string;
 }
@@ -233,6 +237,8 @@ export interface ClaimDeviceRequest {
   customerId?: string | undefined;
 }
 export interface ClaimPartnersDevicesRequest extends ClaimDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
   partnerId: string;
 }
@@ -269,6 +275,8 @@ export interface Configuration {
   name?: string | undefined;
 }
 export interface CreateCustomersConfigurationsRequest extends Configuration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer that manages the configuration. An API resource name in the format `customers/[CUSTOMER_ID]`. This field has custom validation in CreateConfigurationRequestValidator */
   parent: string;
 }
@@ -312,10 +320,14 @@ export interface CreateCustomerRequest {
   customer?: Company | undefined;
 }
 export interface CreatePartnersCustomersRequest extends CreateCustomerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource ID in the format `partners/[PARTNER_ID]` that identifies the reseller. */
   parent: string;
 }
 export interface DeleteCustomersConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The configuration to delete. An API resource name in the format `customers/[CUSTOMER_ID]/configurations/[CONFIGURATION_ID]`. If the configuration is applied to any devices, the API call fails. */
   name: string;
 }
@@ -329,6 +341,8 @@ export interface FindDevicesByDeviceIdentifierRequest {
   deviceIdentifier?: DeviceIdentifier | undefined;
 }
 export interface FindByIdentifierPartnersDevicesRequest extends FindDevicesByDeviceIdentifierRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
   partnerId: string;
 }
@@ -400,6 +414,8 @@ export interface FindDevicesByOwnerRequest {
   sectionType?: FindDevicesByOwnerRequestSectionTypeEnum | (string & {}) | undefined;
 }
 export interface FindByOwnerPartnersDevicesRequest extends FindDevicesByOwnerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
   partnerId: string;
 }
@@ -413,18 +429,26 @@ export interface FindDevicesByOwnerResponse {
   devices?: DeviceList | undefined;
 }
 export interface GetCustomersConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The configuration to get. An API resource name in the format `customers/[CUSTOMER_ID]/configurations/[CONFIGURATION_ID]`. */
   name: string;
 }
 export interface GetCustomersDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The device to get. An API resource name in the format `customers/[CUSTOMER_ID]/devices/[DEVICE_ID]`. */
   name: string;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetPartnersDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The device API resource name in the format `partners/[PARTNER_ID]/devices/[DEVICE_ID]`. */
   name: string;
 }
@@ -434,6 +458,8 @@ export interface GetDeviceSimLockStateRequest {
   deviceIdentifier?: DeviceIdentifier | undefined;
 }
 export interface GetSimLockStatePartnersDevicesRequest extends GetDeviceSimLockStateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the partner. */
   partnerId: string;
 }
@@ -447,6 +473,8 @@ export interface GetDeviceSimLockStateResponse {
   simLockState?: GetDeviceSimLockStateResponseSimLockStateEnum | undefined;
 }
 export interface ListCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token specifying which result page to return. This field has custom validations in ListCustomersRequestValidator */
   pageToken?: string | undefined;
   /** Required. The maximum number of customers to show in a page of results. A number between 1 and 100 (inclusive). */
@@ -461,6 +489,8 @@ export interface CustomerListCustomersResponse {
   customers?: CompanyList | undefined;
 }
 export interface ListCustomersConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer that manages the listed configurations. An API resource name in the format `customers/[CUSTOMER_ID]`. */
   parent: string;
 }
@@ -471,6 +501,8 @@ export interface CustomerListConfigurationsResponse {
   configurations?: ConfigurationList | undefined;
 }
 export interface ListCustomersDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer managing the devices. An API resource name in the format `customers/[CUSTOMER_ID]`. */
   parent: string;
   /** Optional. The maximum number of devices to show in a page of results. If unset or `0`, defaults to `5000`. If a value greater than `10000` is specified, it will be coerced to `10000`. */
@@ -486,6 +518,8 @@ export interface CustomerListDevicesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomersDpcsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer that can use the DPCs in configurations. An API resource name in the format `customers/[CUSTOMER_ID]`. */
   parent: string;
 }
@@ -505,6 +539,8 @@ export interface CustomerListDpcsResponse {
   dpcs?: DpcList | undefined;
 }
 export interface ListPartnersCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
   partnerId: string;
   /** A token identifying a page of results returned by the server. */
@@ -522,6 +558,8 @@ export interface ListCustomersResponse {
   customers?: CompanyList | undefined;
 }
 export interface ListPartnersVendorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name in the format `partners/[PARTNER_ID]`. */
   parent: string;
   /** The maximum number of results to be returned. */
@@ -539,6 +577,8 @@ export interface ListVendorsResponse {
   vendors?: CompanyList | undefined;
 }
 export interface ListPartnersVendorsCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name in the format `partners/[PARTNER_ID]/vendors/[VENDOR_ID]`. */
   parent: string;
   /** The maximum number of results to be returned. */
@@ -561,12 +601,16 @@ export interface UpdateDeviceMetadataRequest {
   deviceMetadata?: DeviceMetadata | undefined;
 }
 export interface MetadataPartnersDevicesRequest extends UpdateDeviceMetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The owner of the newly set metadata. Set this to the partner ID. */
   metadataOwnerId: string;
   /** Required. The ID of the device. */
   deviceId: string;
 }
 export interface PatchCustomersConfigurationsRequest extends Omit<Configuration, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The field mask applied to the target `Configuration` before updating the fields. To learn more about using field masks, read [FieldMask](/protocol-buffers/docs/reference/google.protobuf#fieldmask) in the Protocol Buffers documentation. */
   updateMask?: string | undefined;
   /** Output only. The API resource name in the format `customers/[CUSTOMER_ID]/configurations/[CONFIGURATION_ID]`. Assigned by the server. */
@@ -578,6 +622,8 @@ export interface CustomerRemoveConfigurationRequest {
   device?: DeviceReference | undefined;
 }
 export interface RemoveConfigurationCustomersDevicesRequest extends CustomerRemoveConfigurationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer managing the device in the format `customers/[CUSTOMER_ID]`. */
   parent: string;
 }
@@ -605,6 +651,8 @@ export interface UnclaimDevicesRequest {
   unclaims?: PartnerUnclaimList | undefined;
 }
 export interface UnclaimAsyncPartnersDevicesRequest extends UnclaimDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The reseller partner ID. */
   partnerId: string;
 }
@@ -614,6 +662,8 @@ export interface CustomerUnclaimDeviceRequest {
   device?: DeviceReference | undefined;
 }
 export interface UnclaimCustomersDevicesRequest extends CustomerUnclaimDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer managing the device. An API resource name in the format `customers/[CUSTOMER_ID]`. */
   parent: string;
 }
@@ -635,6 +685,8 @@ export interface UnclaimDeviceRequest {
   vacationModeExpireTime?: string | undefined;
 }
 export interface UnclaimPartnersDevicesRequest extends UnclaimDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
   partnerId: string;
 }
@@ -654,6 +706,8 @@ export interface UpdateDeviceMetadataInBatchRequest {
   updates?: UpdateMetadataArgumentsList | undefined;
 }
 export interface UpdateMetadataAsyncPartnersDevicesRequest extends UpdateDeviceMetadataInBatchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The reseller partner ID. */
   partnerId: string;
 }
@@ -1248,6 +1302,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1274,6 +1329,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(4, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1350,6 +1406,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(20, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1367,6 +1424,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1383,6 +1441,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1399,6 +1458,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1415,6 +1475,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1439,6 +1500,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(40, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1462,6 +1524,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1492,6 +1555,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1516,6 +1580,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1541,6 +1606,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1573,6 +1639,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1603,6 +1670,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1629,6 +1697,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1655,6 +1724,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(80, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             metadataOwnerId: S.String.pipe(T.Label()),
             deviceId: S.String.pipe(T.Label()),
           }),
@@ -1675,6 +1745,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(148, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1695,6 +1766,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(92, __c23, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1742,6 +1814,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(98, __c24, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1761,6 +1834,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(92, __c23, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1790,6 +1864,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(104, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1825,6 +1900,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(110, __c27, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1851,6 +1927,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(112, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1926,6 +2003,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(130, __c32, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1996,6 +2074,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(140, __c35, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2022,6 +2101,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(148, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2067,6 +2147,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(152, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

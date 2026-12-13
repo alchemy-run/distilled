@@ -99,6 +99,8 @@ export class NotFound
   ) {}
 
 export interface CheckReadinessProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 /** Response containing status of the connector for readiness prober. */
@@ -106,6 +108,8 @@ export interface CheckReadinessResponse {
   status?: string | undefined;
 }
 export interface CheckStatusProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
   name: string;
@@ -190,6 +194,8 @@ export type DeleteEntitiesWithConditionsProjectsLocationsConnectionsEntityTypesE
   >;
 export type StringList = Array<string>;
 export interface DeleteEntitiesWithConditionsProjectsLocationsConnectionsEntityTypesEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Conditions to be used when deleting entities. From a proto standpoint, There are no restrictions on what can be passed using this field. The connector documentation should have information about what format of filters/conditions are supported. Note: If this conditions field is left empty, an exception is thrown. We don't want to consider 'empty conditions' to be a match-all case. Connector developers can determine and document what a match-all case constraint would be. */
   conditions?: string | undefined;
   /** Optional. Data types for each entry in `condition_parameter_values`. Must be empty or the same length as `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`. */
@@ -206,6 +212,8 @@ export interface DeleteEntitiesWithConditionsProjectsLocationsConnectionsEntityT
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsLocationsConnectionsEntityTypesEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type}/entities/{id} */
   name: string;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
@@ -244,6 +252,8 @@ export interface ExchangeAuthCodeRequest {
   oauth2Config?: OAuth2Config | undefined;
 }
 export interface ExchangeAuthCodeProjectsLocationsConnectionsRequest extends ExchangeAuthCodeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 /** AccessCredentials includes the OAuth access token, and the other fields returned along with it. */
@@ -289,6 +299,8 @@ export interface ExecuteHttpRequestRequest {
   httpMethod?: ExecuteHttpRequestRequestHttpMethodEnum | (string & {}) | undefined;
 }
 export interface ExecuteHttpRequestProjectsLocationsConnectionsRequest extends ExecuteHttpRequestRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
   name: string;
 }
@@ -310,6 +322,8 @@ export interface ExecuteActionRequest {
   parameters?: DocumentMap | undefined;
 }
 export interface ExecuteProjectsLocationsConnectionsActionsRequest extends ExecuteActionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Action. Format: projects/{project}/locations/{location}/connections/{connection}/actions/{action} */
   name: string;
 }
@@ -331,6 +345,8 @@ export interface ExecuteToolRequest {
   parameters?: DocumentMap | undefined;
 }
 export interface ExecuteProjectsLocationsConnectionsToolsRequest extends ExecuteToolRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Tool. Format: projects/{project}/locations/{location}/connections/{connection}/tools/{tool} */
   name: string;
 }
@@ -412,6 +428,8 @@ export interface ExecuteSqlQueryRequest {
   query?: Query | undefined;
 }
 export interface ExecuteSqlQueryProjectsLocationsConnectionsRequest extends ExecuteSqlQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
   connection: string;
 }
@@ -441,6 +459,8 @@ export interface GenerateCustomToolspecRequest {
   toolNames?: ToolNameList | undefined;
 }
 export interface GenerateConnectionToolspecOverrideProjectsLocationsConnectionsRequest extends GenerateCustomToolspecRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
   name: string;
 }
@@ -459,6 +479,8 @@ export type GetProjectsLocationsConnectionsActionsViewEnum =
   | "ACTION_SCHEMA_VIEW_BASIC"
   | "ACTION_SCHEMA_VIEW_ENRICHED";
 export interface GetProjectsLocationsConnectionsActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
   /** Required. Resource name of the Action. Format: projects/{project}/locations/{location}/connections/{connection}/actions/{action} */
@@ -766,6 +788,8 @@ export type GetProjectsLocationsConnectionsEntityTypesViewEnum =
   | "ENTITY_TYPE_SCHEMA_VIEW_BASIC"
   | "ENTITY_TYPE_SCHEMA_VIEW_ENRICHED";
 export interface GetProjectsLocationsConnectionsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Context metadata for request could be used to fetch customization of entity type schema. */
   contextMetadata?: string | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
@@ -871,12 +895,16 @@ export interface EntityType {
   defaultSortBy?: string | undefined;
 }
 export interface GetProjectsLocationsConnectionsEntityTypesEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection}/entityTypes/{type}/entities/{id} */
   name: string;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
 }
 export interface GetProjectsLocationsConnectionsResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
   /** Required. Resource name of the Resource. Format: projects/{project}/locations/{location}/connections/{connection}/resources/{resource} */
@@ -900,10 +928,14 @@ export interface GetResourcePostRequest {
   toolSpec?: ToolSpec | undefined;
 }
 export interface GetResourcePostProjectsLocationsConnectionsResourcesRequest extends GetResourcePostRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Resource. Format: projects/{project}/locations/{location}/connections/{connection}/resources/{resource} */
   name: string;
 }
 export interface ListCustomToolNamesProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
   name: string;
 }
@@ -916,6 +948,8 @@ export type ListProjectsLocationsConnectionsActionsViewEnum =
   | "ACTION_VIEW_BASIC"
   | "ACTION_VIEW_FULL";
 export interface ListProjectsLocationsConnectionsActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page token, return from a previous ListActions call, that can be used retrieve the next page of content. If unspecified, the request returns the first page of actions. */
   pageToken?: string | undefined;
   /** Required. Parent resource name of the Action. Format: projects/{project}/locations/{location}/connections/{connection} */
@@ -944,6 +978,8 @@ export type ListProjectsLocationsConnectionsEntityTypesViewEnum =
   | "ENTITY_TYPE_VIEW_BASIC"
   | "ENTITY_TYPE_VIEW_FULL";
 export interface ListProjectsLocationsConnectionsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
   /** Required. Resource name of the Entity Type. Format: projects/{project}/locations/{location}/connections/{connection} */
@@ -1018,6 +1054,8 @@ export type ListProjectsLocationsConnectionsEntityTypesEntitiesConditionParamete
     ListProjectsLocationsConnectionsEntityTypesEntitiesConditionParameterTypesEnum | (string & {})
   >;
 export interface ListProjectsLocationsConnectionsEntityTypesEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** headers to be used for the request. For example: headers:'{"x-integration-connectors-managed-connection-id":"conn-id","x-integration-connectors-runtime-config":"runtime-cfg"}' */
   "executionConfig.headers"?: string | undefined;
   /** List of 'sort_order' columns to use when returning the results. */
@@ -1050,6 +1088,8 @@ export interface ListEntitiesResponse {
   metadata?: DocumentMapMap | undefined;
 }
 export interface ListProjectsLocationsConnectionsResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the connection. Format: projects/{project}/locations/{location}/connections/{connection} */
   parent: string;
   /** Optional. Page size for the request. */
@@ -1083,6 +1123,8 @@ export interface ListResourcesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConnectionsToolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page token. */
   pageToken?: string | undefined;
   /** List of tool names for selective tool fetching. */
@@ -1153,6 +1195,8 @@ export interface RefreshAccessTokenRequest {
   executionConfig?: ExecutionConfig | undefined;
 }
 export interface RefreshAccessTokenProjectsLocationsConnectionsRequest extends RefreshAccessTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 /** RefreshAccessTokenResponse includes the returned access token and its associated credentials. */
@@ -1175,6 +1219,8 @@ export interface ListToolsPostRequest {
   toolSpec?: ToolSpec | undefined;
 }
 export interface ToolsProjectsLocationsConnectionsRequest extends ListToolsPostRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
   parent: string;
 }
@@ -1881,6 +1927,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1, __c0, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1955,6 +2002,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(26, __c3, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1990,6 +2038,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(32, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2030,6 +2079,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(48, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2081,6 +2131,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(59, __c7, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             connection: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2106,6 +2157,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(82, __c10, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2162,6 +2214,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
@@ -2291,6 +2344,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           contextMetadata: S.optional(S.String.pipe(T.Query())),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -2348,6 +2402,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2365,6 +2420,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -2404,6 +2460,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(152, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2421,6 +2478,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2437,6 +2495,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
@@ -2468,6 +2527,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2499,6 +2559,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(__S(304, __c38, 0).pipe(T.Query())),
           conditionParameterValues: S.optional(__S(304, __c38, 0).pipe(T.Query())),
@@ -2533,6 +2594,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2573,6 +2635,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           toolNames: S.optional(__S(304, __c38, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2659,6 +2722,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(224, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2695,6 +2759,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(232, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2745,6 +2810,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2767,6 +2833,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -2836,6 +2903,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           conditions: S.optional(S.String.pipe(T.Query())),
           conditionParameterTypes: S.optional(__S(312, __c39, 0).pipe(T.Query())),
           entityType: S.String.pipe(T.Label()),
@@ -2877,6 +2945,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "executionConfig.headers": S.optional(S.String.pipe(T.Query())),
         }).pipe(

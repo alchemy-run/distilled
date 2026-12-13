@@ -100,6 +100,8 @@ export class PubSubLiteTurnedDown
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelAdminProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -120,6 +122,8 @@ export interface CommitCursorRequest {
   cursor?: Cursor | undefined;
 }
 export interface CommitCursorCursorProjectsLocationsSubscriptionsRequest extends CommitCursorRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The subscription for which to update the cursor. */
   subscription: string;
 }
@@ -131,6 +135,8 @@ export interface ComputeHeadCursorRequest {
   partition?: string | undefined;
 }
 export interface ComputeHeadCursorTopicStatsProjectsLocationsTopicsRequest extends ComputeHeadCursorRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The topic for which we should compute the head cursor. */
   topic: string;
 }
@@ -149,6 +155,8 @@ export interface ComputeMessageStatsRequest {
   startCursor?: Cursor | undefined;
 }
 export interface ComputeMessageStatsTopicStatsProjectsLocationsTopicsRequest extends ComputeMessageStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The topic for which we should compute message stats. */
   topic: string;
 }
@@ -178,6 +186,8 @@ export interface ComputeTimeCursorRequest {
   partition?: string | undefined;
 }
 export interface ComputeTimeCursorTopicStatsProjectsLocationsTopicsRequest extends ComputeTimeCursorRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The topic for which we should compute the cursor. */
   topic: string;
 }
@@ -194,6 +204,8 @@ export interface Reservation {
   name?: string | undefined;
 }
 export interface CreateAdminProjectsLocationsReservationsRequest extends Reservation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent location in which to create the reservation. Structured like `projects/{project_number}/locations/{location}`. */
   parent: string;
   /** Required. The ID to use for the reservation, which will become the final component of the reservation's name. This value is structured like: `my-reservation-name`. */
@@ -248,6 +260,8 @@ export interface Subscription {
   exportConfig?: ExportConfig | undefined;
 }
 export interface CreateAdminProjectsLocationsSubscriptionsRequest extends Subscription {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If true, the newly created subscription will only receive messages published after the subscription was created. Otherwise, the entire message backlog will be received on the subscription. Defaults to false. */
   skipBacklog?: boolean | undefined;
   /** Required. The parent location in which to create the subscription. Structured like `projects/{project_number}/locations/{location}`. */
@@ -295,28 +309,40 @@ export interface Topic {
   retentionConfig?: RetentionConfig | undefined;
 }
 export interface CreateAdminProjectsLocationsTopicsRequest extends Topic {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent location in which to create the topic. Structured like `projects/{project_number}/locations/{location}`. */
   parent: string;
   /** Required. The ID to use for the topic, which will become the final component of the topic's name. This value is structured like: `my-topic-name`. */
   topicId?: string | undefined;
 }
 export interface DeleteAdminProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteAdminProjectsLocationsReservationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the reservation to delete. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} */
   name: string;
 }
 export interface DeleteAdminProjectsLocationsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription to delete. */
   name: string;
 }
 export interface DeleteAdminProjectsLocationsTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the topic to delete. */
   name: string;
 }
 export interface GetAdminProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -345,18 +371,26 @@ export interface Operation {
   metadata?: DocumentMap | undefined;
 }
 export interface GetAdminProjectsLocationsReservationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the reservation whose configuration to return. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} */
   name: string;
 }
 export interface GetAdminProjectsLocationsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription whose configuration to return. */
   name: string;
 }
 export interface GetAdminProjectsLocationsTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the topic whose configuration to return. */
   name: string;
 }
 export interface GetPartitionsAdminProjectsLocationsTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The topic whose partition information to return. */
   name: string;
 }
@@ -366,6 +400,8 @@ export interface TopicPartitions {
   partitionCount?: string | undefined;
 }
 export interface ListAdminProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -389,6 +425,8 @@ export interface ListOperationsResponse {
   operations?: OperationList | undefined;
 }
 export interface ListAdminProjectsLocationsReservationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListReservations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReservations` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of reservations to return. The service may return fewer than this value. If unset or zero, all reservations for the parent will be returned. */
@@ -405,6 +443,8 @@ export interface ListReservationsResponse {
   reservations?: ReservationList | undefined;
 }
 export interface ListAdminProjectsLocationsReservationsTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListReservationTopics` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReservationTopics` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The name of the reservation whose topics to list. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} */
@@ -420,6 +460,8 @@ export interface ListReservationTopicsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAdminProjectsLocationsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscriptions` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of subscriptions to return. The service may return fewer than this value. If unset or zero, all subscriptions for the parent will be returned. */
@@ -436,6 +478,8 @@ export interface ListSubscriptionsResponse {
   subscriptions?: SubscriptionList | undefined;
 }
 export interface ListAdminProjectsLocationsTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of topics to return. The service may return fewer than this value. If unset or zero, all topics for the parent will be returned. */
   pageSize?: number | undefined;
   /** Required. The parent whose topics are to be listed. Structured like `projects/{project_number}/locations/{location}`. */
@@ -452,6 +496,8 @@ export interface ListTopicsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAdminProjectsLocationsTopicsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListTopicSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTopicSubscriptions` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The name of the topic whose subscriptions to list. */
@@ -467,6 +513,8 @@ export interface ListTopicSubscriptionsResponse {
   subscriptions?: StringList | undefined;
 }
 export interface ListCursorProjectsLocationsSubscriptionsCursorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of cursors to return. The service may return fewer than this value. If unset or zero, all cursors for the parent will be returned. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListPartitionCursors` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPartitionCursors` must match the call that provided the page token. */
@@ -490,6 +538,8 @@ export interface ListPartitionCursorsResponse {
   partitionCursors?: PartitionCursorList | undefined;
 }
 export interface PatchAdminProjectsLocationsReservationsRequest extends Omit<Reservation, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the reservation. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} */
   name: string;
   /** Required. A mask specifying the reservation fields to change. */
@@ -499,12 +549,16 @@ export interface PatchAdminProjectsLocationsSubscriptionsRequest extends Omit<
   Subscription,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A mask specifying the subscription fields to change. */
   updateMask?: string | undefined;
   /** The name of the subscription. Structured like: projects/{project_number}/locations/{location}/subscriptions/{subscription_id} */
   name: string;
 }
 export interface PatchAdminProjectsLocationsTopicsRequest extends Omit<Topic, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the topic. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id} */
   name: string;
   /** Required. A mask specifying the topic fields to change. */
@@ -519,6 +573,8 @@ export interface SeekSubscriptionRequest {
   namedTarget?: SeekSubscriptionRequestNamedTargetEnum | (string & {}) | undefined;
 }
 export interface SeekAdminProjectsLocationsSubscriptionsRequest extends SeekSubscriptionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription to seek. */
   name: string;
 }
@@ -1158,6 +1214,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(8, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             reservationId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1189,6 +1246,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(27, __c3, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             skipBacklog: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             subscriptionId: S.optional(S.String.pipe(T.Query())),
@@ -1244,6 +1302,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(44, __c5, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             topicId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1303,6 +1362,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1319,6 +1379,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1335,6 +1396,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1351,6 +1413,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1367,6 +1430,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1409,6 +1473,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1425,6 +1490,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1441,6 +1507,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1457,6 +1524,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1479,6 +1547,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1515,6 +1584,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1542,6 +1612,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1567,6 +1638,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1594,6 +1666,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1621,6 +1694,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1646,6 +1720,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1675,6 +1750,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(8, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1695,6 +1771,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(27, __c3, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1715,6 +1792,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(44, __c5, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1742,6 +1820,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(216, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1759,6 +1838,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(232, __c29, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1784,6 +1864,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(248, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscription: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1830,6 +1911,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(264, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             topic: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1863,6 +1945,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(272, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             topic: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1898,6 +1981,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(280, __c35, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             topic: S.String.pipe(T.Label()),
           }),
         ).pipe(

@@ -58,6 +58,8 @@ export class NotFound
   ) {}
 
 export interface GetBillingAccountsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the billing account service to retrieve. Format: billingAccounts/{billing_account}/services/{service} */
   name: string;
 }
@@ -71,6 +73,8 @@ export interface GoogleCloudBillingBillingaccountservicesV1betaBillingAccountSer
   name?: string | undefined;
 }
 export interface GetBillingAccountsSkuGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the BillingAccountSkuGroup to retrieve. Format: billingAccounts/{billing_account}/skuGroups/{sku_group} */
   name: string;
 }
@@ -82,6 +86,8 @@ export interface GoogleCloudBillingBillingaccountskugroupsV1betaBillingAccountSk
   displayName?: string | undefined;
 }
 export interface GetBillingAccountsSkuGroupsSkusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the billing account SKU group SKU to retrieve. Format: billingAccounts/{billing_account}/skuGroups/{sku_group}/skus/{sku} */
   name: string;
 }
@@ -154,6 +160,8 @@ export interface GoogleCloudBillingBillingaccountskugroupskusV1betaBillingAccoun
   displayName?: string | undefined;
 }
 export interface GetBillingAccountsSkusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the billing account SKU to retrieve. Format: billingAccounts/{billing_account}/skus/{sku} */
   name: string;
 }
@@ -219,6 +227,8 @@ export interface GoogleCloudBillingBillingaccountskusV1betaBillingAccountSku {
   displayName?: string | undefined;
 }
 export interface GetBillingAccountsSkusPriceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the billing account price to retrieve. Format: billingAccounts/{billing_account}/skus/{sku}/price */
   name: string;
   /** Optional. ISO-4217 currency code for the price. If not specified, the currency of the billing account is used. */
@@ -363,6 +373,8 @@ export interface GoogleCloudBillingBillingaccountpricesV1betaBillingAccountPrice
   currencyCode?: string | undefined;
 }
 export interface GetSkuGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SKU group to retrieve. Format: skuGroups/{sku_group} */
   name: string;
 }
@@ -374,6 +386,8 @@ export interface GoogleCloudBillingSkugroupsV1betaSkuGroup {
   name?: string | undefined;
 }
 export interface GetSkuGroupsSkusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SKU group SKU to retrieve. Format: skuGroups/{sku_group}/skus/{sku} */
   name: string;
 }
@@ -437,6 +451,8 @@ export interface GoogleCloudBillingSkugroupskusV1betaSkuGroupSku {
   geoTaxonomy?: GoogleCloudBillingSkugroupskusV1betaGeoTaxonomy | undefined;
 }
 export interface GetSkusPriceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the latest price to retrieve. Format: skus/{sku}/price */
   name: string;
   /** Optional. ISO-4217 currency code for the price. If not specified, USD will be used. */
@@ -496,6 +512,8 @@ export interface GoogleCloudBillingPricesV1betaPrice {
   currencyCode?: string | undefined;
 }
 export interface ListBillingAccountsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of billing account service to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
   pageSize?: number | undefined;
   /** Page token received from a previous ListBillingAccountServices call to retrieve the next page of results. If this field is empty, the first page is returned. */
@@ -515,6 +533,8 @@ export interface GoogleCloudBillingBillingaccountservicesV1betaListBillingAccoun
   nextPageToken?: string | undefined;
 }
 export interface ListBillingAccountsSkuGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The billing account to list billing account SKU groups from. Format: billingAccounts/{billing_account} */
   parent: string;
   /** Page token received from a previous ListBillingAccountSkuGroups call to retrieve the next page of results. If this field is empty, the first page is returned. */
@@ -534,6 +554,8 @@ export interface GoogleCloudBillingBillingaccountskugroupsV1betaListBillingAccou
     | undefined;
 }
 export interface ListBillingAccountsSkuGroupsSkusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of billing account SKU group SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
   pageSize?: number | undefined;
   /** Page token received from a previous ListBillingAccountSkuGroupSkus call to retrieve the next page of results. If this field is empty, the first page is returned. */
@@ -553,6 +575,8 @@ export interface GoogleCloudBillingBillingaccountskugroupskusV1betaListBillingAc
   nextPageToken?: string | undefined;
 }
 export interface ListBillingAccountsSkusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The billing account to list billing account SKU from. Format: billingAccounts/{billing_account} */
   parent: string;
   /** Maximum number of billing account SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
@@ -572,6 +596,8 @@ export interface GoogleCloudBillingBillingaccountskusV1betaListBillingAccountSku
   billingAccountSkus?: GoogleCloudBillingBillingaccountskusV1betaBillingAccountSkuList | undefined;
 }
 export interface ListBillingAccountsSkusPricesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of billing account price to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
   pageSize?: number | undefined;
   /** Required. To list all Billing Account SKUs, use `-` as the SKU ID. Format: `billingAccounts/{billing_account}/skus/-` Note: Specifying an actual SKU resource id will return a collection of one Billing Account Price. */
@@ -593,6 +619,8 @@ export interface GoogleCloudBillingBillingaccountpricesV1betaListBillingAccountP
     | undefined;
 }
 export interface ListSkuGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of SKU groups to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
   pageSize?: number | undefined;
   /** Page token received from a previous ListSkuGroups call to retrieve the next page of results. If this field is empty, the first page is returned. */
@@ -608,6 +636,8 @@ export interface GoogleCloudBillingSkugroupsV1betaListSkuGroupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSkuGroupsSkusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of SKU group SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
   pageSize?: number | undefined;
   /** Required. The SkuGroup to list SkuGroupSku from. Format: skuGroups/{sku_group} */
@@ -625,6 +655,8 @@ export interface GoogleCloudBillingSkugroupskusV1betaListSkuGroupSkusResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSkusPricesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of prices to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
   pageSize?: number | undefined;
   /** Required. To list the prices for all SKUs, use `-` as the SKU ID. Format: `skus/-` Specifying a specific SKU ID returns a collection with one Price object for the SKU. */
@@ -1000,6 +1032,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1030,6 +1063,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1060,6 +1094,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1090,6 +1125,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1120,6 +1156,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           currencyCode: S.optional(S.String.pipe(T.Query())),
@@ -1150,6 +1187,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1176,6 +1214,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1203,6 +1242,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1231,6 +1271,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1261,6 +1302,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1290,6 +1332,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1388,6 +1431,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1428,6 +1472,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           currencyCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1548,6 +1593,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1575,6 +1621,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1615,6 +1662,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           currencyCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(

@@ -87,6 +87,8 @@ export class NotFound
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelAccountsAppsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -151,7 +153,10 @@ export interface GoogleChecksAisafetyV1alphaClassifyContentRequest {
   /** Optional. Context about the input that will be used to help on the classification. */
   context?: GoogleChecksAisafetyV1alphaClassifyContentRequestContext | undefined;
 }
-export interface ClassifyContentAisafetyRequest extends GoogleChecksAisafetyV1alphaClassifyContentRequest {}
+export interface ClassifyContentAisafetyRequest extends GoogleChecksAisafetyV1alphaClassifyContentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResultPolicyTypeEnum =
   | "POLICY_TYPE_UNSPECIFIED"
   | "DANGEROUS_CONTENT"
@@ -188,6 +193,8 @@ export interface GoogleChecksAisafetyV1alphaClassifyContentResponse {
   policyResults?: GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResultList | undefined;
 }
 export interface DeleteAccountsAppsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
@@ -362,6 +369,8 @@ export interface GoogleChecksRepoScanV1alphaGenerateScanRequest {
   cliVersion?: string | undefined;
 }
 export interface GenerateAccountsReposScansRequest extends GoogleChecksRepoScanV1alphaGenerateScanRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the repo. Example: `accounts/123/repos/456` */
   parent: string;
 }
@@ -390,6 +399,8 @@ export interface Operation {
   metadata?: DocumentMap | undefined;
 }
 export interface GetAccountsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the app. Example: `accounts/123/apps/456` */
   name: string;
 }
@@ -401,10 +412,14 @@ export interface GoogleChecksAccountV1alphaApp {
   name?: string | undefined;
 }
 export interface GetAccountsAppsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetAccountsAppsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter checks within the report. Only checks that match the filter string are included in the response. Example: `state = FAILED` */
   checksFilter?: string | undefined;
   /** Required. Resource name of the report. Example: `accounts/123/apps/456/reports/789` */
@@ -992,10 +1007,14 @@ export interface GoogleChecksReportV1alphaReport {
   name?: string | undefined;
 }
 export interface GetAccountsReposOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetAccountsReposScansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the repo scan. Example: `accounts/123/repos/456/scans/789` */
   name: string;
 }
@@ -1015,6 +1034,8 @@ export interface GoogleChecksRepoScanV1alphaRepoScan {
   name?: string | undefined;
 }
 export interface ListAccountsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of results to return. The server may further constrain the maximum number of results returned in a single page. If unspecified, the server will decide the number of results to be returned. */
   pageSize?: number | undefined;
   /** Required. The parent account. Example: `accounts/123` */
@@ -1031,6 +1052,8 @@ export interface GoogleChecksAccountV1alphaListAppsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsAppsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list filter. */
@@ -1053,6 +1076,8 @@ export interface ListOperationsResponse {
   operations?: OperationList | undefined;
 }
 export interface ListAccountsAppsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token received from a previous `ListReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReports` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter reports. Example: `appBundle.releaseType = PRE_RELEASE` */
@@ -1073,6 +1098,8 @@ export interface GoogleChecksReportV1alphaListReportsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsReposScansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter repo scans. Example: `scmMetadata.branch = main` */
   filter?: string | undefined;
   /** Required. Resource name of the repo. Example: `accounts/123/repos/456` */
@@ -1106,6 +1133,8 @@ export interface GoogleChecksReportV1alphaAnalyzeUploadRequest {
   codeReferenceId?: string | undefined;
 }
 export interface UploadMediaRequest extends GoogleChecksReportV1alphaAnalyzeUploadRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the app. Example: `accounts/123/apps/456` */
   parent: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 10737418240 bytes. The other members of the input are its metadata. */
@@ -1119,6 +1148,8 @@ export interface WaitOperationRequest {
   timeout?: string | undefined;
 }
 export interface WaitAccountsAppsOperationsRequest extends WaitOperationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to wait on. */
   name: string;
 }
@@ -1431,6 +1462,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           checksFilter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1721,6 +1753,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1737,6 +1770,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1768,6 +1802,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1795,6 +1830,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1825,6 +1861,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           checksFilter: S.optional(S.String.pipe(T.Query())),
@@ -1854,6 +1891,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1891,6 +1929,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -1923,6 +1962,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1940,6 +1980,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(448, __c14, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1999,7 +2040,12 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GoogleChecksAisafetyV1alphaClassifyContentRequest" });
     case 6:
       return S.suspend(() =>
-        S.Extend(__S(485, __c15, 5), S.Struct({})).pipe(
+        S.Extend(
+          __S(485, __c15, 5),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha/aisafety:classifyContent",
@@ -2030,6 +2076,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2091,6 +2138,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(550, __c17, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2173,6 +2221,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2200,6 +2249,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

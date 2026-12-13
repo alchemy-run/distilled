@@ -126,6 +126,8 @@ export interface AdUnit {
   contentAdsSettings?: ContentAdsSettings | undefined;
 }
 export interface CreateAccountsAdclientsAdunitsRequest extends AdUnit {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Ad client to create an ad unit under. Format: accounts/{account}/adclients/{adclient} */
   parent: string;
 }
@@ -141,10 +143,14 @@ export interface CustomChannel {
   name?: string | undefined;
 }
 export interface CreateAccountsAdclientsCustomchannelsRequest extends CustomChannel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ad client to create a custom channel under. Format: accounts/{account}/adclients/{adclient} */
   parent: string;
 }
 export interface DeleteAccountsAdclientsCustomchannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the custom channel to delete. Format: accounts/{account}/adclients/{adclient}/customchannels/{customchannel} */
   name: string;
 }
@@ -267,6 +273,8 @@ export type GenerateAccountsReportsDateRangeEnum =
   | "LAST_7_DAYS"
   | "LAST_30_DAYS";
 export interface GenerateAccountsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "endDate.year"?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
@@ -372,6 +380,8 @@ export type GenerateAccountsReportsSavedDateRangeEnum =
   | "LAST_7_DAYS"
   | "LAST_30_DAYS";
 export interface GenerateAccountsReportsSavedRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "endDate.year"?: number | undefined;
   /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) to use when reporting on monetary metrics. Defaults to the account's currency if not set. */
@@ -511,6 +521,8 @@ export type GenerateCsvAccountsReportsReportingTimeZoneEnum =
   | "ACCOUNT_TIME_ZONE"
   | "GOOGLE_TIME_ZONE";
 export interface GenerateCsvAccountsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Reporting metrics. */
   metrics?: GenerateCsvAccountsReportsMetricsEnumList | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
@@ -569,6 +581,8 @@ export type GenerateCsvAccountsReportsSavedReportingTimeZoneEnum =
   | "ACCOUNT_TIME_ZONE"
   | "GOOGLE_TIME_ZONE";
 export interface GenerateCsvAccountsReportsSavedRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) to use when reporting on monetary metrics. Defaults to the account's currency if not set. */
   currencyCode?: string | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
@@ -596,6 +610,8 @@ export interface GenerateCsvAccountsReportsSavedRequest {
     | undefined;
 }
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account to get information about. Format: accounts/{account} */
   name: string;
 }
@@ -625,6 +641,8 @@ export interface Account {
   pendingTasks?: StringList | undefined;
 }
 export interface GetAccountsAdclientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ad client to retrieve. Format: accounts/{account}/adclients/{adclient} */
   name: string;
 }
@@ -641,14 +659,20 @@ export interface AdClient {
   productCode?: string | undefined;
 }
 export interface GetAccountsAdclientsAdunitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. AdUnit to get information about. Format: accounts/{account}/adclients/{adclient}/adunits/{adunit} */
   name: string;
 }
 export interface GetAccountsAdclientsCustomchannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the custom channel. Format: accounts/{account}/adclients/{adclient}/customchannels/{customchannel} */
   name: string;
 }
 export interface GetAccountsAdclientsUrlchannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the url channel to retrieve. Format: accounts/{account}/adclients/{adclient}/urlchannels/{urlchannel} */
   name: string;
 }
@@ -662,6 +686,8 @@ export interface UrlChannel {
   uriPattern?: string | undefined;
 }
 export interface GetAccountsPolicyIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the policy issue. Format: accounts/{account}/policyIssues/{policy_issue} */
   name: string;
 }
@@ -720,6 +746,8 @@ export interface PolicyIssue {
   lastDetectedDate?: Adsense_Date | undefined;
 }
 export interface GetAccountsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the site. Format: accounts/{account}/sites/{site} */
   name: string;
 }
@@ -743,6 +771,8 @@ export interface Site {
   name?: string | undefined;
 }
 export interface GetAdBlockingRecoveryTagAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account to get the tag for. Format: accounts/{account} */
   name: string;
 }
@@ -754,6 +784,8 @@ export interface AdBlockingRecoveryTag {
   tag?: string | undefined;
 }
 export interface GetAdcodeAccountsAdclientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the ad client for which to get the adcode. Format: accounts/{account}/adclients/{adclient} */
   name: string;
 }
@@ -767,6 +799,8 @@ export interface AdClientAdCode {
   ampHead?: string | undefined;
 }
 export interface GetAdcodeAccountsAdclientsAdunitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the adunit for which to get the adcode. Format: accounts/{account}/adclients/{adclient}/adunits/{adunit} */
   name: string;
 }
@@ -776,6 +810,8 @@ export interface AdUnitAdCode {
   adCode?: string | undefined;
 }
 export interface GetSavedAccountsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the saved report to retrieve. Format: accounts/{account}/reports/{report} */
   name: string;
 }
@@ -787,6 +823,8 @@ export interface SavedReport {
   name?: string | undefined;
 }
 export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of accounts to include in the response, used for paging. If unspecified, at most 10000 accounts will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListAccounts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccounts` must match the call that provided the page token. */
@@ -801,6 +839,8 @@ export interface ListAccountsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsAdclientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of ad clients to include in the response, used for paging. If unspecified, at most 10000 ad clients will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListAdClients` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAdClients` must match the call that provided the page token. */
@@ -817,6 +857,8 @@ export interface ListAdClientsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsAdclientsAdunitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ad client which owns the collection of ad units. Format: accounts/{account}/adclients/{adclient} */
   parent: string;
   /** The maximum number of ad units to include in the response, used for paging. If unspecified, at most 10000 ad units will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
@@ -833,6 +875,8 @@ export interface ListAdUnitsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsAdclientsCustomchannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of custom channels to include in the response, used for paging. If unspecified, at most 10000 custom channels will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
   /** Required. The ad client which owns the collection of custom channels. Format: accounts/{account}/adclients/{adclient} */
@@ -849,6 +893,8 @@ export interface ListCustomChannelsResponse {
   customChannels?: CustomChannelList | undefined;
 }
 export interface ListAccountsAdclientsUrlchannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListUrlChannels` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListUrlChannels` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The ad client which owns the collection of url channels. Format: accounts/{account}/adclients/{adclient} */
@@ -865,6 +911,8 @@ export interface ListUrlChannelsResponse {
   urlChannels?: UrlChannelList | undefined;
 }
 export interface ListAccountsAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The language to use for translating alert messages. If unspecified, this defaults to the user's display language. If the given language is not supported, alerts will be returned in English. The language is specified as an [IETF BCP-47 language code](https://en.wikipedia.org/wiki/IETF_language_tag). */
   languageCode?: string | undefined;
   /** Required. The account which owns the collection of alerts. Format: accounts/{account} */
@@ -889,6 +937,8 @@ export interface ListAlertsResponse {
   alerts?: AlertList | undefined;
 }
 export interface ListAccountsPaymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account which owns the collection of payments. Format: accounts/{account} */
   parent: string;
 }
@@ -908,6 +958,8 @@ export interface ListPaymentsResponse {
   payments?: PaymentList | undefined;
 }
 export interface ListAccountsPolicyIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account for which policy issues are being retrieved. Format: accounts/{account} */
   parent: string;
   /** The maximum number of policy issues to include in the response, used for paging. If unspecified, at most 10000 policy issues will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
@@ -924,6 +976,8 @@ export interface ListPolicyIssuesResponse {
   policyIssues?: PolicyIssueList | undefined;
 }
 export interface ListAccountsReportsSavedRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of reports to include in the response, used for paging. If unspecified, at most 10000 reports will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListSavedReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSavedReports` must match the call that provided the page token. */
@@ -940,6 +994,8 @@ export interface ListSavedReportsResponse {
   savedReports?: SavedReportList | undefined;
 }
 export interface ListAccountsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account which owns the collection of sites. Format: accounts/{account} */
   parent: string;
   /** The maximum number of sites to include in the response, used for paging. If unspecified, at most 10000 sites will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
@@ -956,6 +1012,8 @@ export interface ListSitesResponse {
   sites?: SiteList | undefined;
 }
 export interface ListChildAccountsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of accounts to include in the response, used for paging. If unspecified, at most 10000 accounts will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
   /** Required. The parent account, which owns the child accounts. Format: accounts/{account} */
@@ -971,6 +1029,8 @@ export interface ListChildAccountsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListLinkedAdUnitsAccountsAdclientsCustomchannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of ad units to include in the response, used for paging. If unspecified, at most 10000 ad units will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListLinkedAdUnits` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLinkedAdUnits` must match the call that provided the page token. */
@@ -986,6 +1046,8 @@ export interface ListLinkedAdUnitsResponse {
   adUnits?: AdUnitList | undefined;
 }
 export interface ListLinkedCustomChannelsAccountsAdclientsAdunitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of custom channels to include in the response, used for paging. If unspecified, at most 10000 custom channels will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
   /** Required. The ad unit which owns the collection of custom channels. Format: accounts/{account}/adclients/{adclient}/adunits/{adunit} */
@@ -1001,12 +1063,16 @@ export interface ListLinkedCustomChannelsResponse {
   customChannels?: CustomChannelList | undefined;
 }
 export interface PatchAccountsAdclientsAdunitsRequest extends Omit<AdUnit, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to update. If empty, a full update is performed. */
   updateMask?: string | undefined;
   /** Output only. Resource name of the ad unit. Format: accounts/{account}/adclients/{adclient}/adunits/{adunit} */
   name: string;
 }
 export interface PatchAccountsAdclientsCustomchannelsRequest extends Omit<CustomChannel, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to update. If empty, a full update is performed. */
   updateMask?: string | undefined;
   /** Output only. Resource name of the custom channel. Format: accounts/{account}/adclients/{adclient}/customchannels/{customchannel} */
@@ -1728,6 +1794,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           metrics: S.optional(__S(352, __c44, 0).pipe(T.Query())),
           "endDate.day": S.optional(S.Number.pipe(T.Query())),
           currencyCode: S.optional(S.String.pipe(T.Query())),
@@ -1775,6 +1842,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           currencyCode: S.optional(S.String.pipe(T.Query())),
           "endDate.day": S.optional(S.Number.pipe(T.Query())),
           "startDate.day": S.optional(S.Number.pipe(T.Query())),
@@ -1801,6 +1869,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://adsense.googleapis.com/" }),
@@ -1836,6 +1905,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://adsense.googleapis.com/" }),
@@ -1861,6 +1931,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://adsense.googleapis.com/" }),
@@ -1873,6 +1944,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://adsense.googleapis.com/" }),
@@ -1885,6 +1957,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://adsense.googleapis.com/" }),
@@ -1909,6 +1982,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://adsense.googleapis.com/" }),
@@ -1952,6 +2026,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://adsense.googleapis.com/" }),
@@ -1978,6 +2053,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2001,6 +2077,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2025,6 +2102,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2047,6 +2125,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2074,6 +2153,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2100,6 +2180,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2127,6 +2208,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2158,6 +2240,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2189,6 +2272,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2216,6 +2300,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -2250,6 +2335,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2282,6 +2368,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2309,6 +2396,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2336,6 +2424,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2363,6 +2452,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2381,6 +2471,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2406,6 +2497,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2426,6 +2518,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(313, __c39, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2446,6 +2539,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(328, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2466,6 +2560,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(313, __c39, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2506,6 +2601,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(328, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2536,6 +2632,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2554,6 +2651,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "endDate.year": S.optional(S.Number.pipe(T.Query())),
           "startDate.day": S.optional(S.Number.pipe(T.Query())),
           metrics: S.optional(__S(352, __c44, 0).pipe(T.Query())),
@@ -2652,6 +2750,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "endDate.year": S.optional(S.Number.pipe(T.Query())),
           currencyCode: S.optional(S.String.pipe(T.Query())),
           "startDate.day": S.optional(S.Number.pipe(T.Query())),

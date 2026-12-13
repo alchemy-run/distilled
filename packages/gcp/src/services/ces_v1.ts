@@ -105,6 +105,8 @@ export interface BatchDeleteConversationsRequest {
   conversations?: StringList | undefined;
 }
 export interface BatchDeleteProjectsLocationsAppsConversationsRequest extends BatchDeleteConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app to delete conversations from. Format: `projects/{project}/locations/{location}/apps/{app}` */
   parent: string;
 }
@@ -138,6 +140,8 @@ export interface CancelAssistantTurnRequest {
   turnId?: string | undefined;
 }
 export interface CancelAssistantTurnProjectsLocationsAppsAssistantSessionsRequest extends CancelAssistantTurnRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The assistant session whose in-flight turn to cancel. */
   name: string;
 }
@@ -149,6 +153,8 @@ export interface CancelAssistantTurnResponse {
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -730,6 +736,8 @@ export interface App {
   dataStoreSettings?: DataStoreSettings | undefined;
 }
 export interface CreateProjectsLocationsAppsRequest extends App {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the app, which will become the final component of the app's resource name. If not provided, a unique ID will be automatically assigned for the app. */
   appId?: string | undefined;
   /** Required. The resource name of the location to create an app in. */
@@ -983,6 +991,8 @@ export interface Agent {
   beforeToolCallbacks?: CallbackList | undefined;
 }
 export interface CreateProjectsLocationsAppsAgentsRequest extends Agent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app to create an agent in. */
   parent: string;
   /** Optional. The ID to use for the agent, which will become the final component of the agent's resource name. If not provided, a unique ID will be automatically assigned for the agent. */
@@ -1079,6 +1089,8 @@ export interface Deployment {
   modelSettings?: ModelSettings | undefined;
 }
 export interface CreateProjectsLocationsAppsDeploymentsRequest extends Deployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the deployment, which will become the final component of the deployment's resource name. If not provided, a unique ID will be automatically assigned for the deployment. */
   deploymentId?: string | undefined;
   /** Required. The parent app. Format: `projects/{project}/locations/{location}/apps/{app}` */
@@ -1208,6 +1220,8 @@ export interface Example {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsExamplesRequest extends Example {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the example, which will become the final component of the example's resource name. If not provided, a unique ID will be automatically assigned for the example. */
   exampleId?: string | undefined;
   /** Required. The resource name of the app to create an example in. */
@@ -1394,6 +1408,8 @@ export interface Guardrail {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsGuardrailsRequest extends Guardrail {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app to create a guardrail in. */
   parent: string;
   /** Optional. The ID to use for the guardrail, which will become the final component of the guardrail's resource name. If not provided, a unique ID will be automatically assigned for the guardrail. */
@@ -1915,6 +1931,8 @@ export interface Tool {
   dataStoreTool?: DataStoreTool | undefined;
 }
 export interface CreateProjectsLocationsAppsToolsRequest extends Tool {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the tool, which will become the final component of the tool's resource name. If not provided, a unique ID will be automatically assigned for the tool. */
   toolId?: string | undefined;
   /** Required. The resource name of the app to create a tool in. */
@@ -2013,6 +2031,8 @@ export interface Toolset {
   executionType?: ToolsetExecutionTypeEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsAppsToolsetsRequest extends Toolset {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the toolset, which will become the final component of the toolset's resource name. If not provided, a unique ID will be automatically assigned for the toolset. */
   toolsetId?: string | undefined;
   /** Required. The resource name of the app to create a toolset in. */
@@ -2058,18 +2078,24 @@ export interface AppVersion {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsVersionsRequest extends AppVersion {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app to create an app version in. */
   parent: string;
   /** Optional. The ID to use for the app version, which will become the final component of the app version's resource name. If not provided, a unique ID will be automatically assigned for the app version. */
   appVersionId?: string | undefined;
 }
 export interface DeleteProjectsLocationsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The current etag of the app. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the app, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** Required. The resource name of the app to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAppsAgentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The current etag of the agent. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the agent, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** Optional. Indicates whether to forcefully delete the agent, even if it is still referenced by other app/agents/examples. * If `force = false`, the deletion fails if other agents/examples reference it. * If `force = true`, delete the agent and remove it from all referencing apps/agents/examples. */
@@ -2084,24 +2110,32 @@ export type DeleteProjectsLocationsAppsConversationsSourceEnum =
   | "EVAL"
   | "AGENT_TOOL";
 export interface DeleteProjectsLocationsAppsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the conversation to delete. */
   name: string;
   /** Optional. Indicate the source of the conversation. If not set, Source.Live will be applied by default. */
   source?: DeleteProjectsLocationsAppsConversationsSourceEnum | (string & {}) | undefined;
 }
 export interface DeleteProjectsLocationsAppsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The etag of the deployment. If an etag is provided and does not match the current etag of the deployment, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** Required. The name of the deployment to delete. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}` */
   name: string;
 }
 export interface DeleteProjectsLocationsAppsExamplesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The current etag of the example. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the example, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** Required. The resource name of the example to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAppsGuardrailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates whether to forcefully delete the guardrail, even if it is still referenced by app/agents. * If `force = false`, the deletion fails if any apps/agents still reference the guardrail. * If `force = true`, all existing references from apps/agents will be removed and the guardrail will be deleted. */
   force?: boolean | undefined;
   /** Optional. The current etag of the guardrail. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the guardrail, deletion will be blocked and an ABORTED error will be returned. */
@@ -2110,6 +2144,8 @@ export interface DeleteProjectsLocationsAppsGuardrailsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsAppsToolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the tool to delete. */
   name: string;
   /** Optional. Indicates whether to forcefully delete the tool, even if it is still referenced by agents/examples. * If `force = false`, the deletion will fail if any agents still reference the tool. * If `force = true`, all existing references from agents will be removed and the tool will be deleted. */
@@ -2118,6 +2154,8 @@ export interface DeleteProjectsLocationsAppsToolsRequest {
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsAppsToolsetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The current etag of the toolset. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the toolset, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** Optional. Indicates whether to forcefully delete the toolset, even if it is still referenced by app/agents. * If `force = false`, the deletion fails if any agents still reference the toolset. * If `force = true`, all existing references from agents will be removed and the toolset will be deleted. */
@@ -2126,12 +2164,16 @@ export interface DeleteProjectsLocationsAppsToolsetsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsAppsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app version to delete. */
   name: string;
   /** Optional. The current etag of the app version. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the app version, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
@@ -2176,6 +2218,8 @@ export interface ExecuteToolRequest {
   mockConfig?: MockConfig | undefined;
 }
 export interface ExecuteToolProjectsLocationsAppsRequest extends ExecuteToolRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app which the tool/toolset belongs to. Format: `projects/{project}/locations/{location}/apps/{app}` */
   parent: string;
 }
@@ -2250,6 +2294,8 @@ export interface ExportAppRequest {
   exportFormat?: ExportAppRequestExportFormatEnum | (string & {}) | undefined;
 }
 export interface ExportAppProjectsLocationsAppsRequest extends ExportAppRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app to export. */
   name: string;
 }
@@ -2263,6 +2309,8 @@ export interface GenerateChatTokenRequest {
   recaptchaToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GenerateChatTokenProjectsLocationsAppsSessionsRequest extends GenerateChatTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session name to generate the chat token for. Format: projects/{project}/locations/{location}/apps/{app}/sessions/{session} */
   name: string;
 }
@@ -2279,6 +2327,8 @@ export interface GenerateOnboardingSuggestionsRequest {
   maxSuggestions?: number | undefined;
 }
 export interface GenerateOnboardingSuggestionsProjectsLocationsAppsRequest extends GenerateOnboardingSuggestionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The app whose zero state is being rendered. Format: `projects/{project}/locations/{location}/apps/{app}` */
   name: string;
 }
@@ -2333,6 +2383,8 @@ export interface GenerateOnboardingSuggestionsResponse {
   contextToken?: string | undefined;
 }
 export interface GetExtendedAgentCardProjectsLocationsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
@@ -2569,14 +2621,20 @@ export interface LfA2aV1AgentCard {
   name?: string | undefined;
 }
 export interface GetExtendedAgentCardProjectsLocationsAppsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
 export interface GetExtendedAgentCardProjectsLocationsAppsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -2594,14 +2652,20 @@ export interface Location {
   locationId?: string | undefined;
 }
 export interface GetProjectsLocationsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsAppsAgentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the agent to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsAppsChangelogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the changelog to retrieve. */
   name: string;
 }
@@ -2639,6 +2703,8 @@ export type GetProjectsLocationsAppsConversationsSourceEnum =
   | "EVAL"
   | "AGENT_TOOL";
 export interface GetProjectsLocationsAppsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the conversation to retrieve. */
   name: string;
   /** Optional. Indicate the source of the conversation. If not set, all source will be searched. */
@@ -2721,30 +2787,44 @@ export interface Conversation {
   messages?: MessageList | undefined;
 }
 export interface GetProjectsLocationsAppsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the deployment. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}` */
   name: string;
 }
 export interface GetProjectsLocationsAppsExamplesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the example to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsAppsGuardrailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the guardrail to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsAppsToolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the tool to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsAppsToolsetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the toolset to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsAppsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app version to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -2756,6 +2836,8 @@ export interface RetrieveToolSchemaRequest {
   tool?: string | undefined;
 }
 export interface GetToolSchemaProjectsLocationsAppsRequest extends RetrieveToolSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app which the tool/toolset belongs to. Format: `projects/{project}/locations/{location}/apps/{app}` */
   parent: string;
 }
@@ -2778,6 +2860,8 @@ export interface RetrieveToolsRequest {
   bypassPersistenceConfig?: boolean | undefined;
 }
 export interface GetToolsProjectsLocationsAppsToolsetsRequest extends RetrieveToolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the toolset to retrieve the tools for. Format: `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}` */
   toolset: string;
 }
@@ -2820,10 +2904,14 @@ export interface ImportAppRequest {
   importOptions?: ImportAppRequestImportOptions | undefined;
 }
 export interface ImportAppProjectsLocationsAppsRequest extends ImportAppRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name with the location of the app to import. */
   parent: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
@@ -2844,6 +2932,8 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListApps call. */
@@ -2866,6 +2956,8 @@ export interface ListAppsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsAgentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListAgents call. */
   pageToken?: string | undefined;
   /** Optional. Filter to be applied when listing the agents. See https://google.aip.dev/160 for more details. */
@@ -2886,6 +2978,8 @@ export interface ListAgentsResponse {
 }
 export type ListProjectsLocationsAppsChangelogsViewEnum = "VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListProjectsLocationsAppsChangelogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListChangelogs call. */
@@ -2923,6 +3017,8 @@ export type ListProjectsLocationsAppsConversationsSourceEnum =
   | "EVAL"
   | "AGENT_TOOL";
 export interface ListProjectsLocationsAppsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app to list conversations from. */
   parent: string;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
@@ -2945,6 +3041,8 @@ export interface ListConversationsResponse {
   conversations?: ConversationList | undefined;
 }
 export interface ListProjectsLocationsAppsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListDeployments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDeployments` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of deployments to return. The service may return fewer than this value. If unspecified, at most 50 deployments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -2963,6 +3061,8 @@ export interface ListDeploymentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsExamplesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListExamples call. */
   pageToken?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
@@ -2982,6 +3082,8 @@ export interface ListExamplesResponse {
   examples?: ExampleList | undefined;
 }
 export interface ListProjectsLocationsAppsGuardrailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListGuardrails call. */
@@ -3001,6 +3103,8 @@ export interface ListGuardrailsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsToolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListTools call. */
   pageToken?: string | undefined;
   /** Optional. Filter to be applied when listing the tools. Use "include_system_tools=true" to include system tools in the response. See https://google.aip.dev/160 for more details. */
@@ -3020,6 +3124,8 @@ export interface ListToolsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsToolsetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListToolsets call. */
   pageToken?: string | undefined;
   /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
@@ -3039,6 +3145,8 @@ export interface ListToolsetsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filter to be applied when listing the app versions. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
   /** Required. The resource name of the app to list app versions from. */
@@ -3059,6 +3167,8 @@ export interface ListAppVersionsResponse {
   appVersions?: AppVersionList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page size. */
@@ -3081,48 +3191,64 @@ export interface ListOperationsResponse {
   operations?: OperationList | undefined;
 }
 export interface PatchProjectsLocationsAppsRequest extends Omit<App, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
   updateMask?: string | undefined;
   /** Identifier. The unique identifier of the app. Format: `projects/{project}/locations/{location}/apps/{app}` */
   name: string;
 }
 export interface PatchProjectsLocationsAppsAgentsRequest extends Omit<Agent, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The unique identifier of the agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
   name: string;
   /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAppsDeploymentsRequest extends Omit<Deployment, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the deployment. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}` */
   name: string;
 }
 export interface PatchProjectsLocationsAppsExamplesRequest extends Omit<Example, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The unique identifier of the example. Format: `projects/{project}/locations/{location}/apps/{app}/examples/{example}` */
   name: string;
   /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAppsGuardrailsRequest extends Omit<Guardrail, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The unique identifier of the guardrail. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}` */
   name: string;
   /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAppsToolsRequest extends Omit<Tool, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the tool. Format: * `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` for standalone tools. * `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}/tools/{tool}` for tools retrieved from a toolset. These tools are dynamic and output-only; they cannot be referenced directly where a tool is expected. */
   name: string;
   /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAppsToolsetsRequest extends Omit<Toolset, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The unique identifier of the toolset. Format: `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}` */
   name: string;
   /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAppsVersionsRequest extends Omit<AppVersion, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. If empty, fields `display_name` and `description` will be updated. */
   updateMask?: string | undefined;
   /** Identifier. The unique identifier of the app version. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
@@ -3131,6 +3257,8 @@ export interface PatchProjectsLocationsAppsVersionsRequest extends Omit<AppVersi
 /** Request message for AgentService.RestoreAppVersion */
 export type RestoreAppVersionRequest = CancelOperationRequest;
 export interface RestoreProjectsLocationsAppsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the app version to restore. */
   name: string;
   /** Request body */
@@ -3247,6 +3375,8 @@ export interface RunSessionRequest {
   config?: SessionConfig | undefined;
 }
 export interface RunSessionProjectsLocationsAppsSessionsRequest extends RunSessionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/sessions/{session}` */
   session: string;
 }
@@ -3382,6 +3512,8 @@ export interface LfA2aV1SendMessageRequest {
   metadata?: DocumentMap | undefined;
 }
 export interface SendProjectsLocationsAppsDeploymentsMessageRequest extends LfA2aV1SendMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
@@ -3444,10 +3576,14 @@ export interface LfA2aV1SendMessageResponse {
   task?: LfA2aV1Task | undefined;
 }
 export interface SendProjectsLocationsAppsMessageRequest extends LfA2aV1SendMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
 export interface SendProjectsLocationsAppsVersionsMessageRequest extends LfA2aV1SendMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
@@ -3505,6 +3641,8 @@ export interface StreamChatAiAssistantRequest {
   contextToken?: string | undefined;
 }
 export interface StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsRequest extends StreamChatAiAssistantRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The assistant session to be used to run the assistant. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{assistant_session}` */
   name: string;
 }
@@ -3691,6 +3829,8 @@ export interface StreamChatAiAssistantResponse {
   toolCall?: ToolCall | undefined;
 }
 export interface StreamProjectsLocationsAppsDeploymentsMessageRequest extends LfA2aV1SendMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
@@ -3732,14 +3872,20 @@ export interface LfA2aV1StreamResponse {
   statusUpdate?: LfA2aV1TaskStatusUpdateEvent | undefined;
 }
 export interface StreamProjectsLocationsAppsMessageRequest extends LfA2aV1SendMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
 export interface StreamProjectsLocationsAppsVersionsMessageRequest extends LfA2aV1SendMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
 export interface StreamRunSessionProjectsLocationsAppsSessionsRequest extends RunSessionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/sessions/{session}` */
   session: string;
 }
@@ -5362,6 +5508,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(39, __c1, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             deploymentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -5451,6 +5598,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             exampleId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -5583,6 +5731,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(271, __c8, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             guardrailId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5728,6 +5877,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(387, __c12, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             toolId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -6130,6 +6280,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(455, __c14, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             toolsetId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -6222,6 +6373,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(673, __c21, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             appVersionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6298,6 +6450,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -6311,6 +6464,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -6325,6 +6479,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6338,6 +6493,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -6351,6 +6507,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -6364,6 +6521,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -6378,6 +6536,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
@@ -6392,6 +6551,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -6406,6 +6566,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6419,6 +6580,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -6463,6 +6625,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1027, __c32, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6551,6 +6714,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6578,6 +6742,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1120, __c35, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6610,6 +6775,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1152, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6657,6 +6823,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tenant: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6877,6 +7044,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tenant: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6893,6 +7061,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tenant: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6909,6 +7078,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -6935,6 +7105,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -6947,6 +7118,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -6959,6 +7131,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -6992,6 +7165,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7060,6 +7234,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -7072,6 +7247,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -7084,6 +7260,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -7096,6 +7273,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -7108,6 +7286,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -7120,6 +7299,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -7132,6 +7312,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ces.googleapis.com/" }),
@@ -7153,6 +7334,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(1856, __c58, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7188,6 +7370,7 @@ function __c59(j: number): any {
         S.Extend(
           __S(1888, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             toolset: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7233,6 +7416,7 @@ function __c60(j: number): any {
         S.Extend(
           __S(1921, __c60, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7250,6 +7434,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7279,6 +7464,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7317,6 +7503,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(2016, __c63, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7378,6 +7565,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -7405,6 +7593,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7435,6 +7624,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7465,6 +7655,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7493,6 +7684,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7520,6 +7712,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7547,6 +7740,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7574,6 +7768,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7601,6 +7796,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7630,6 +7826,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7668,6 +7865,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(2528, __c79, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7695,6 +7893,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(3458, __c108, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7711,6 +7910,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(3691, __c115, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7727,6 +7927,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(39, __c1, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7743,6 +7944,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7759,6 +7961,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(271, __c8, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7775,6 +7978,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(387, __c12, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7791,6 +7995,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(455, __c14, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7807,6 +8012,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(673, __c21, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7821,6 +8027,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2944, __c92, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7840,6 +8047,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(2889, __c90, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7986,6 +8194,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2944, __c92, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8011,6 +8220,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(3046, __c95, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tenant: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8141,6 +8351,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3046, __c95, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tenant: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8160,6 +8371,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(3046, __c95, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tenant: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8212,6 +8424,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(3138, __c98, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8367,6 +8580,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(3046, __c95, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tenant: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8419,6 +8633,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(3046, __c95, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tenant: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8438,6 +8653,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3046, __c95, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tenant: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8457,6 +8673,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(2889, __c90, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8476,6 +8693,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(3458, __c108, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -8913,6 +9131,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(3691, __c115, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             agentId: S.optional(S.String.pipe(T.Query())),
           }),

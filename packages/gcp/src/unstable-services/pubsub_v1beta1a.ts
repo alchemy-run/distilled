@@ -91,7 +91,10 @@ export interface AcknowledgeRequest {
   /** The subscription whose message is being acknowledged. */
   subscription?: string | undefined;
 }
-export interface AcknowledgeSubscriptionsRequest extends AcknowledgeRequest {}
+export interface AcknowledgeSubscriptionsRequest extends AcknowledgeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** An empty message that you can re-use to avoid defining duplicated empty messages in your project. A typical example is to use it as argument or the return value of a service API. For instance: service Foo { rpc Bar (proto2.Empty) returns (proto2.Empty) { }; }; BEGIN GOOGLE-INTERNAL The difference between this one and net/rpc/empty-message.proto is that 1) The generated message here is in proto2 C++ API. 2) The proto2.Empty has minimum dependencies (no message_set or net/rpc dependencies) END GOOGLE-INTERNAL */
 export interface Empty {}
 /** Configuration for a push delivery endpoint. */
@@ -110,30 +113,46 @@ export interface Subscription {
   /** If push delivery is used with this subscription, this field is used to configure it. */
   pushConfig?: PushConfig | undefined;
 }
-export interface CreateSubscriptionsRequest extends Subscription {}
+export interface CreateSubscriptionsRequest extends Subscription {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A topic resource. */
 export interface Topic {
   /** Name of the topic. */
   name?: string | undefined;
 }
-export interface CreateTopicsRequest extends Topic {}
+export interface CreateTopicsRequest extends Topic {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface DeleteSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The subscription to delete. */
   subscription: string;
 }
 export interface DeleteTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the topic to delete. */
   topic: string;
 }
 export interface GetSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the subscription to get. */
   subscription: string;
 }
 export interface GetTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the topic to get. */
   topic: string;
 }
 export interface ListSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of subscriptions to return. */
   maxResults?: number | undefined;
   /** A valid label query expression. */
@@ -150,6 +169,8 @@ export interface ListSubscriptionsResponse {
   subscription?: SubscriptionList | undefined;
 }
 export interface ListTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A valid label query expression. */
   query?: string | undefined;
   /** Maximum number of topics to return. */
@@ -176,7 +197,10 @@ export interface ModifyAckDeadlineRequest {
   /** Next Index: 5 The name of the subscription from which messages are being pulled. */
   subscription?: string | undefined;
 }
-export interface ModifyAckDeadlineSubscriptionsRequest extends ModifyAckDeadlineRequest {}
+export interface ModifyAckDeadlineSubscriptionsRequest extends ModifyAckDeadlineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Request for the ModifyPushConfig method. */
 export interface ModifyPushConfigRequest {
   /** An empty push_config indicates that the Pub/Sub system should pause pushing messages from the given subscription. */
@@ -184,7 +208,10 @@ export interface ModifyPushConfigRequest {
   /** The name of the subscription. */
   subscription?: string | undefined;
 }
-export interface ModifyPushConfigSubscriptionsRequest extends ModifyPushConfigRequest {}
+export interface ModifyPushConfigSubscriptionsRequest extends ModifyPushConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A key-value pair applied to a given object. */
 export interface Label {
   /** A string value. */
@@ -214,7 +241,10 @@ export interface PublishBatchRequest {
   /** The messages to publish. */
   messages?: PubsubMessageList | undefined;
 }
-export interface PublishBatchTopicsRequest extends PublishBatchRequest {}
+export interface PublishBatchTopicsRequest extends PublishBatchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response for the PublishBatch method. */
 export interface PublishBatchResponse {
   /** The server-assigned ID of each published message, in the same order as the messages in the request. IDs are guaranteed to be unique within the topic. */
@@ -227,7 +257,10 @@ export interface PublishRequest {
   /** The message to publish. */
   message?: PubsubMessage | undefined;
 }
-export interface PublishTopicsRequest extends PublishRequest {}
+export interface PublishTopicsRequest extends PublishRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Request for the PullBatch method. */
 export interface PullBatchRequest {
   /** The maximum number of PubsubEvents returned for this request. The Pub/Sub system may return fewer than the number of events specified. */
@@ -237,7 +270,10 @@ export interface PullBatchRequest {
   /** The subscription from which messages should be pulled. */
   subscription?: string | undefined;
 }
-export interface PullBatchSubscriptionsRequest extends PullBatchRequest {}
+export interface PullBatchSubscriptionsRequest extends PullBatchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** An event indicating a received message or truncation event. */
 export interface PubsubEvent {
   /** Indicates that this subscription has been deleted. (Note that pull subscribers will always receive NOT_FOUND in response in their pull request on the subscription, rather than seeing this boolean.) */
@@ -269,7 +305,10 @@ export interface PullRequest {
   /** If this is specified as true the system will respond immediately even if it is not able to return a message in the Pull response. Otherwise the system is allowed to wait until at least one message is available rather than returning FAILED_PRECONDITION. The client may cancel the request if it does not wish to wait any longer for the response. */
   returnImmediately?: boolean | undefined;
 }
-export interface PullSubscriptionsRequest extends PullRequest {}
+export interface PullSubscriptionsRequest extends PullRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type AcknowledgeSubscriptionsError =
   | NotFound
   | Forbidden
@@ -561,6 +600,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           topic: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -577,6 +617,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -604,6 +645,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -639,7 +681,12 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ModifyAckDeadlineRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(12, __c3, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(12, __c3, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1a/subscriptions/modifyAckDeadline",
@@ -660,7 +707,12 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ModifyPushConfigRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(16, __c4, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(16, __c4, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1a/subscriptions/modifyPushConfig",
@@ -683,7 +735,12 @@ function __c5(j: number): any {
       ).annotate({ identifier: "PublishBatchRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(21, __c5, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(21, __c5, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1a/topics/publishBatch",
@@ -733,7 +790,12 @@ function __c7(j: number): any {
       ).annotate({ identifier: "PublishRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(28, __c7, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(28, __c7, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1a/topics/publish",
@@ -755,7 +817,12 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PullBatchRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(32, __c8, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(32, __c8, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1a/subscriptions/pullBatch",
@@ -804,7 +871,12 @@ function __c10(j: number): any {
       ).annotate({ identifier: "PullRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(40, __c10, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(40, __c10, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1a/subscriptions/pull",
@@ -825,7 +897,12 @@ function __c11(j: number): any {
       ).annotate({ identifier: "AcknowledgeRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(44, __c11, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(44, __c11, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1a/subscriptions/acknowledge",
@@ -851,7 +928,12 @@ function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(60, __c15, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(60, __c15, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1a/subscriptions",
@@ -888,7 +970,12 @@ function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(72, __c18, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(72, __c18, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1a/topics",
@@ -913,6 +1000,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subscription: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -929,6 +1017,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           topic: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -945,6 +1034,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subscription: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

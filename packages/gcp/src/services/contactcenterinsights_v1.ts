@@ -114,6 +114,8 @@ export class QaScorecardPreconditionFailed
 /** The message to appeal an assessment. */
 export interface GoogleCloudContactcenterinsightsV1AppealAssessmentRequest {}
 export interface AppealProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment to appeal. */
   name: string;
   /** Request body */
@@ -182,6 +184,8 @@ export interface GoogleCloudContactcenterinsightsV1Assessment {
   agentInfo?: GoogleCloudContactcenterinsightsV1ConversationQualityMetadataAgentInfo | undefined;
 }
 export interface AppealProjectsLocationsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment to appeal. */
   name: string;
   /** Request body */
@@ -265,6 +269,8 @@ export interface BulkAnalyzeProjectsLocationsConversationsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource to create analyses in. */
   parent: string;
 }
@@ -296,6 +302,8 @@ export interface BulkAnalyzeProjectsLocationsConversationsSegmentsRequest extend
   GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource to create analyses in. */
   parent: string;
 }
@@ -310,6 +318,8 @@ export interface BulkDeleteFeedbackLabelsProjectsLocationsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1BulkDeleteFeedbackLabelsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource for new feedback labels. */
   parent: string;
 }
@@ -317,6 +327,8 @@ export interface BulkDeleteFeedbackLabelsProjectsLocationsDatasetsRequest extend
   GoogleCloudContactcenterinsightsV1BulkDeleteFeedbackLabelsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource for new feedback labels. */
   parent: string;
 }
@@ -335,6 +347,8 @@ export interface BulkDeleteProjectsLocationsConversationsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1BulkDeleteConversationsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource to delete conversations from. Format: projects/{project}/locations/{location} */
   parent: string;
 }
@@ -342,6 +356,8 @@ export interface BulkDeleteProjectsLocationsDatasetsConversationsRequest extends
   GoogleCloudContactcenterinsightsV1BulkDeleteConversationsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource to delete conversations from. Format: projects/{project}/locations/{location} */
   parent: string;
 }
@@ -407,6 +423,8 @@ export interface BulkDownloadFeedbackLabelsProjectsLocationsRequest extends Omit
   GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource for new feedback labels. */
   parent: string;
 }
@@ -414,6 +432,8 @@ export interface BulkDownloadFeedbackLabelsProjectsLocationsDatasetsRequest exte
   GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource for new feedback labels. */
   parent: string;
 }
@@ -450,14 +470,20 @@ export interface GoogleCloudContactcenterinsightsV1BulkUploadFeedbackLabelsReque
   validateOnly?: boolean | undefined;
 }
 export interface BulkUploadFeedbackLabelsProjectsLocationsRequest extends GoogleCloudContactcenterinsightsV1BulkUploadFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource for new feedback labels. */
   parent: string;
 }
 export interface BulkUploadFeedbackLabelsProjectsLocationsDatasetsRequest extends GoogleCloudContactcenterinsightsV1BulkUploadFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource for new feedback labels. */
   parent: string;
 }
 export interface CalculateIssueModelStatsProjectsLocationsIssueModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the issue model to query against. */
   issueModel: string;
 }
@@ -488,6 +514,8 @@ export interface GoogleCloudContactcenterinsightsV1CalculateIssueModelStatsRespo
   currentStats?: GoogleCloudContactcenterinsightsV1IssueModelLabelStats | undefined;
 }
 export interface CalculateStatsProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location of the conversations. */
   location: string;
   /** A filter to reduce results to a specific subset. This field is useful for getting statistics about conversations with specific properties. */
@@ -536,6 +564,8 @@ export interface GoogleCloudContactcenterinsightsV1CalculateStatsResponse {
   issueMatches?: IntegerMap | undefined;
 }
 export interface CalculateStatsProjectsLocationsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location of the conversations. */
   location: string;
   /** A filter to reduce results to a specific subset. This field is useful for getting statistics about conversations with specific properties. */
@@ -547,16 +577,22 @@ export interface GoogleCloudContactcenterinsightsV1CalculateStatsRequest {
   filter?: string | undefined;
 }
 export interface CalculateStatsProjectsLocationsDatasetsConversationsRequest extends GoogleCloudContactcenterinsightsV1CalculateStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location of the conversations. */
   location: string;
 }
 export interface CancelProjectsLocationsAuthorizedViewSetsAuthorizedViewsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -584,6 +620,8 @@ export interface GoogleCloudContactcenterinsightsV1AnalysisRule {
   satisfiesPzi?: boolean | undefined;
 }
 export interface CreateProjectsLocationsAnalysisRulesRequest extends GoogleCloudContactcenterinsightsV1AnalysisRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the analysis rule. Required. The location to create a analysis rule for. Format: `projects//locations/` or `projects//locations/` */
   parent: string;
 }
@@ -631,6 +669,8 @@ export interface GoogleCloudContactcenterinsightsV1AssessmentRule {
   scheduleInfo?: GoogleCloudContactcenterinsightsV1ScheduleInfo | undefined;
 }
 export interface CreateProjectsLocationsAssessmentRulesRequest extends GoogleCloudContactcenterinsightsV1AssessmentRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the assessment rule. Required. The location to create a assessment rule for. Format: `projects//locations/` or `projects//locations/` */
   parent: string;
   /** Optional. A unique ID for the new AssessmentRule. This ID will become the final component of the AssessmentRule's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
@@ -652,6 +692,8 @@ export interface GoogleCloudContactcenterinsightsV1AuthorizedViewSet {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsAuthorizedViewSetsRequest extends GoogleCloudContactcenterinsightsV1AuthorizedViewSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique ID for the new AuthorizedViewSet. This ID will become the final component of the AuthorizedViewSet's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. See https://google.aip.dev/122#resource-id-segments */
   authorizedViewSetId?: string | undefined;
   /** Required. The parent resource of the AuthorizedViewSet. */
@@ -675,12 +717,16 @@ export interface GoogleCloudContactcenterinsightsV1AuthorizedView {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest extends GoogleCloudContactcenterinsightsV1AuthorizedView {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the AuthorizedView. */
   parent: string;
   /** Optional. A unique ID for the new AuthorizedView. This ID will become the final component of the AuthorizedView's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. See https://google.aip.dev/122#resource-id-segments */
   authorizedViewId?: string | undefined;
 }
 export interface CreateProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsRequest extends GoogleCloudContactcenterinsightsV1Assessment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the assessment. */
   parent: string;
 }
@@ -722,6 +768,8 @@ export interface GoogleCloudContactcenterinsightsV1Note {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsNotesRequest extends GoogleCloudContactcenterinsightsV1Note {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the note. */
   parent: string;
 }
@@ -766,6 +814,8 @@ export interface GoogleCloudContactcenterinsightsV1FeedbackLabel {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsFeedbackLabelsRequest extends GoogleCloudContactcenterinsightsV1FeedbackLabel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the feedback label. */
   parent: string;
   /** Optional. The ID of the feedback label to create. If one is not specified it will be generated by the server. */
@@ -808,6 +858,8 @@ export interface GoogleCloudContactcenterinsightsV1AutoLabelingRule {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAutoLabelingRulesRequest extends GoogleCloudContactcenterinsightsV1AutoLabelingRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the auto labeling rule, which will become the final component of the auto labeling rule's resource name. */
   autoLabelingRuleId?: string | undefined;
   /** Required. The project and location to create the auto labeling rule in. Format: projects/{project}/locations/{location} */
@@ -1810,24 +1862,34 @@ export interface GoogleCloudContactcenterinsightsV1Conversation {
   dataSource?: GoogleCloudContactcenterinsightsV1ConversationDataSource | undefined;
 }
 export interface CreateProjectsLocationsConversationsRequest extends GoogleCloudContactcenterinsightsV1Conversation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the conversation. */
   parent: string;
   /** A unique ID for the new conversation. This ID will become the final component of the conversation's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z0-9-]{4,64}$`. Valid characters are `a-z-` */
   conversationId?: string | undefined;
 }
 export interface CreateProjectsLocationsConversationsAnalysesRequest extends GoogleCloudContactcenterinsightsV1Analysis {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the analysis. */
   parent: string;
 }
 export interface CreateProjectsLocationsConversationsAssessmentsRequest extends GoogleCloudContactcenterinsightsV1Assessment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the assessment. */
   parent: string;
 }
 export interface CreateProjectsLocationsConversationsAssessmentsNotesRequest extends GoogleCloudContactcenterinsightsV1Note {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the note. */
   parent: string;
 }
 export interface CreateProjectsLocationsConversationsFeedbackLabelsRequest extends GoogleCloudContactcenterinsightsV1FeedbackLabel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID of the feedback label to create. If one is not specified it will be generated by the server. */
   feedbackLabelId?: string | undefined;
   /** Required. The parent resource of the feedback label. */
@@ -2078,6 +2140,8 @@ export interface GoogleCloudContactcenterinsightsV1Dashboard {
   filter?: string | undefined;
 }
 export interface CreateProjectsLocationsDashboardsRequest extends GoogleCloudContactcenterinsightsV1Dashboard {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the dashboard. */
   parent: string;
   /** Optional. A unique ID for the new Dashboard. This ID will become the final component of the Dashboard's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
@@ -2109,12 +2173,16 @@ export interface GoogleCloudContactcenterinsightsV1Dataset {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsDatasetsRequest extends GoogleCloudContactcenterinsightsV1Dataset {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the dataset. */
   datasetId?: string | undefined;
   /** Required. The parent resource of the dataset. */
   parent: string;
 }
 export interface CreateProjectsLocationsDatasetsConversationsFeedbackLabelsRequest extends GoogleCloudContactcenterinsightsV1FeedbackLabel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID of the feedback label to create. If one is not specified it will be generated by the server. */
   feedbackLabelId?: string | undefined;
   /** Required. The parent resource of the feedback label. */
@@ -2171,6 +2239,8 @@ export interface GoogleCloudContactcenterinsightsV1IssueModel {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsIssueModelsRequest extends GoogleCloudContactcenterinsightsV1IssueModel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the issue model. */
   parent: string;
 }
@@ -2190,6 +2260,8 @@ export interface GoogleCloudContactcenterinsightsV1Issue {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsIssueModelsIssuesRequest extends GoogleCloudContactcenterinsightsV1Issue {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the issue. */
   parent: string;
 }
@@ -2271,6 +2343,8 @@ export interface GoogleCloudContactcenterinsightsV1PhraseMatcher {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsPhraseMatchersRequest extends GoogleCloudContactcenterinsightsV1PhraseMatcher {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the phrase matcher. Required. The location to create a phrase matcher for. Format: `projects//locations/` or `projects//locations/` */
   parent: string;
 }
@@ -2292,6 +2366,8 @@ export interface GoogleCloudContactcenterinsightsV1QaQuestionTag {
   satisfiesPzs?: boolean | undefined;
 }
 export interface CreateProjectsLocationsQaQuestionTagsRequest extends GoogleCloudContactcenterinsightsV1QaQuestionTag {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique ID for the new QaQuestionTag. This ID will become the final component of the QaQuestionTag's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z0-9-]{4,64}$`. Valid characters are `a-z-`. */
   qaQuestionTagId?: string | undefined;
   /** Required. The parent resource of the QaQuestionTag. */
@@ -2324,6 +2400,8 @@ export interface GoogleCloudContactcenterinsightsV1QaScorecard {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsQaScorecardsRequest extends GoogleCloudContactcenterinsightsV1QaScorecard {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique ID for the new QaScorecard. This ID will become the final component of the QaScorecard's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z0-9-]{4,64}$`. Valid characters are `a-z-`. */
   qaScorecardId?: string | undefined;
   /** Required. The parent resource of the QaScorecard. */
@@ -2358,6 +2436,8 @@ export interface GoogleCloudContactcenterinsightsV1QaScorecardRevision {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsQaScorecardsRevisionsRequest extends GoogleCloudContactcenterinsightsV1QaScorecardRevision {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique ID for the new QaScorecardRevision. This ID will become the final component of the QaScorecardRevision's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z0-9-]{4,64}$`. Valid characters are `a-z-`. */
   qaScorecardRevisionId?: string | undefined;
   /** Required. The parent resource of the QaScorecardRevision. */
@@ -2478,6 +2558,8 @@ export interface GoogleCloudContactcenterinsightsV1QaQuestion {
   questionBody?: string | undefined;
 }
 export interface CreateProjectsLocationsQaScorecardsRevisionsQaQuestionsRequest extends GoogleCloudContactcenterinsightsV1QaQuestion {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the QaQuestion. */
   parent: string;
   /** Optional. A unique ID for the new question. This ID will become the final component of the question's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z0-9-]{4,64}$`. Valid characters are `a-z-`. */
@@ -2497,126 +2579,180 @@ export interface GoogleCloudContactcenterinsightsV1View {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsViewsRequest extends GoogleCloudContactcenterinsightsV1View {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the view. Required. The location to create a view for. Format: `projects//locations/` or `projects//locations/` */
   parent: string;
 }
 export interface DeleteProjectsLocationsAnalysisRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the analysis rule to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAssessmentRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment rule to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAuthorizedViewSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, all of this AuthorizedViewSet's child resources will also be deleted. Otherwise, the request will only succeed if it has none. */
   force?: boolean | undefined;
   /** Required. The name of the AuthorizedViewSet to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the AuthorizedView to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, all of this conversation's analyses will also be deleted. Otherwise, the request will only succeed if the conversation has no analyses. */
   force?: boolean | undefined;
   /** Required. The name of the conversation to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, all of this assessment's notes will also be deleted. Otherwise, the request will only succeed if it has no notes. */
   force?: boolean | undefined;
   /** Required. The name of the assessment to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the note to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the feedback label to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAutoLabelingRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the auto labeling rule to delete. Format: projects/{project}/locations/{location}/autoLabelingRules/{auto_labeling_rule} */
   name: string;
 }
 export interface DeleteProjectsLocationsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, all of this conversation's analyses will also be deleted. Otherwise, the request will only succeed if the conversation has no analyses. */
   force?: boolean | undefined;
   /** Required. The name of the conversation to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsConversationsAnalysesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the analysis to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, all of this assessment's notes will also be deleted. Otherwise, the request will only succeed if it has no notes. */
   force?: boolean | undefined;
   /** Required. The name of the assessment to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsConversationsAssessmentsNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the note to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsConversationsFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the feedback label to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDashboardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the dashboard to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the dataset to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDatasetsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the conversation to delete. */
   name: string;
   /** If set to true, all of this conversation's analyses will also be deleted. Otherwise, the request will only succeed if the conversation has no analyses. */
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsDatasetsConversationsFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the feedback label to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsIssueModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the issue model to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsIssueModelsIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the issue to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsPhraseMatchersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the phrase matcher to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsQaQuestionTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaQuestionTag to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsQaScorecardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaScorecard to delete. */
   name: string;
   /** Optional. If set to true, all of this QaScorecard's child resources will also be deleted. Otherwise, the request will only succeed if it has none. */
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsQaScorecardsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaScorecardRevision to delete. */
   name: string;
   /** Optional. If set to true, all of this QaScorecardRevision's child resources will also be deleted. Otherwise, the request will only succeed if it has none. */
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsQaScorecardsRevisionsQaQuestionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaQuestion to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the view to delete. */
   name: string;
 }
@@ -2629,6 +2765,8 @@ export interface DeployProjectsLocationsIssueModelsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1DeployIssueModelRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The issue model to deploy. */
   name: string;
 }
@@ -2636,6 +2774,8 @@ export interface DeployProjectsLocationsIssueModelsRequest extends Omit<
 export type GoogleCloudContactcenterinsightsV1DeployQaScorecardRevisionRequest =
   GoogleCloudContactcenterinsightsV1AppealAssessmentRequest;
 export interface DeployProjectsLocationsQaScorecardsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaScorecardRevision to deploy. */
   name: string;
   /** Request body */
@@ -2703,6 +2843,8 @@ export interface ExportProjectsLocationsDatasetsInsightsdataRequest extends Omit
   GoogleCloudContactcenterinsightsV1ExportInsightsDataRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource to export data from. */
   parent: string;
 }
@@ -2710,6 +2852,8 @@ export interface ExportProjectsLocationsInsightsdataRequest extends Omit<
   GoogleCloudContactcenterinsightsV1ExportInsightsDataRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource to export data from. */
   parent: string;
 }
@@ -2731,6 +2875,8 @@ export interface ExportProjectsLocationsIssueModelsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1ExportIssueModelRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The issue model to export. */
   name: string;
 }
@@ -2738,18 +2884,24 @@ export interface ExportProjectsLocationsIssueModelsRequest extends Omit<
 export type GoogleCloudContactcenterinsightsV1FinalizeAssessmentRequest =
   GoogleCloudContactcenterinsightsV1AppealAssessmentRequest;
 export interface FinalizeProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment to finalize. */
   name: string;
   /** Request body */
   body?: GoogleCloudContactcenterinsightsV1AppealAssessmentRequest | undefined;
 }
 export interface FinalizeProjectsLocationsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment to finalize. */
   name: string;
   /** Request body */
   body?: GoogleCloudContactcenterinsightsV1AppealAssessmentRequest | undefined;
 }
 export interface GenerateSignedAudioProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the conversation to sign. */
   name: string;
 }
@@ -2772,10 +2924,14 @@ export interface GoogleCloudContactcenterinsightsV1GenerateConversationSignedAud
   signedAudioUris?: GoogleCloudContactcenterinsightsV1SignedAudioUris | undefined;
 }
 export interface GenerateSignedAudioProjectsLocationsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the conversation to sign. */
   name: string;
 }
 export interface GenerateSignedAudioProjectsLocationsDatasetsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the conversation to sign. */
   name: string;
 }
@@ -2803,14 +2959,20 @@ export interface GoogleCloudContactcenterinsightsV1GenerativeInsightsRequest {
   filter?: string | undefined;
 }
 export interface GenerativeInsightsProjectsLocationsRequest extends GoogleCloudContactcenterinsightsV1GenerativeInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location of the data. "projects/{project}/locations/{location}" */
   location: string;
 }
 export interface GenerativeInsightsProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest extends GoogleCloudContactcenterinsightsV1GenerativeInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location of the data. "projects/{project}/locations/{location}" */
   location: string;
 }
 export interface GetCorrelationConfigProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the correlation config resource to get. Format: projects/{project}/locations/{location}/correlationConfig */
   name: string;
 }
@@ -2844,6 +3006,8 @@ export interface GoogleCloudContactcenterinsightsV1CorrelationConfig {
   fullConversationConfig?: GoogleCloudContactcenterinsightsV1CorrelationTypeConfig | undefined;
 }
 export interface GetEncryptionSpecProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the encryption spec resource to get. */
   name: string;
 }
@@ -2859,6 +3023,8 @@ export interface GoogleCloudContactcenterinsightsV1EncryptionSpec {
   satisfiesPzs?: boolean | undefined;
 }
 export interface GetIamPolicyProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -2918,18 +3084,26 @@ export interface GoogleIamV1Policy {
   bindings?: GoogleIamV1BindingList | undefined;
 }
 export interface GetProjectsLocationsAnalysisRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the AnalysisRule to get. */
   name: string;
 }
 export interface GetProjectsLocationsAssessmentRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment rule to get. */
   name: string;
 }
 export interface GetProjectsLocationsAuthorizedViewSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the AuthorizedViewSet to get. */
   name: string;
 }
 export interface GetProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the AuthorizedView to get. */
   name: string;
 }
@@ -2939,6 +3113,8 @@ export type GetProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsVi
   | "BASIC"
   | "FULL_WITH_STRUCTURED_TRANSCRIPT";
 export interface GetProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The level of details of the conversation. Default is `FULL`. */
   view?:
     | GetProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsViewEnum
@@ -2948,18 +3124,26 @@ export interface GetProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversati
   name: string;
 }
 export interface GetProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment to get. */
   name: string;
 }
 export interface GetProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the feedback label to get. */
   name: string;
 }
 export interface GetProjectsLocationsAuthorizedViewSetsAuthorizedViewsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsAutoLabelingRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the auto labeling rule to get. Format: projects/{project}/locations/{location}/autoLabelingRules/{auto_labeling_rule} */
   name: string;
 }
@@ -2969,28 +3153,40 @@ export type GetProjectsLocationsConversationsViewEnum =
   | "BASIC"
   | "FULL_WITH_STRUCTURED_TRANSCRIPT";
 export interface GetProjectsLocationsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The level of details of the conversation. Default is `FULL`. */
   view?: GetProjectsLocationsConversationsViewEnum | (string & {}) | undefined;
   /** Required. The name of the conversation to get. */
   name: string;
 }
 export interface GetProjectsLocationsConversationsAnalysesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the analysis to get. */
   name: string;
 }
 export interface GetProjectsLocationsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment to get. */
   name: string;
 }
 export interface GetProjectsLocationsConversationsFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the feedback label to get. */
   name: string;
 }
 export interface GetProjectsLocationsDashboardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the dashboard to get. */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the dataset to get. */
   name: string;
 }
@@ -3000,52 +3196,76 @@ export type GetProjectsLocationsDatasetsConversationsViewEnum =
   | "BASIC"
   | "FULL_WITH_STRUCTURED_TRANSCRIPT";
 export interface GetProjectsLocationsDatasetsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The level of details of the conversation. Default is `FULL`. */
   view?: GetProjectsLocationsDatasetsConversationsViewEnum | (string & {}) | undefined;
   /** Required. The name of the conversation to get. */
   name: string;
 }
 export interface GetProjectsLocationsDatasetsConversationsFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the feedback label to get. */
   name: string;
 }
 export interface GetProjectsLocationsIssueModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the issue model to get. */
   name: string;
 }
 export interface GetProjectsLocationsIssueModelsIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the issue to get. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsPhraseMatchersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the phrase matcher to get. */
   name: string;
 }
 export interface GetProjectsLocationsQaQuestionTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaQuestionTag to get. */
   name: string;
 }
 export interface GetProjectsLocationsQaScorecardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaScorecard to get. */
   name: string;
 }
 export interface GetProjectsLocationsQaScorecardsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaScorecardRevision to get. */
   name: string;
 }
 export interface GetProjectsLocationsQaScorecardsRevisionsQaQuestionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaQuestion to get. */
   name: string;
 }
 export interface GetProjectsLocationsViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the view to get. */
   name: string;
 }
 export interface GetSettingsProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the settings resource to get. */
   name: string;
 }
@@ -3136,6 +3356,8 @@ export interface ImportProjectsLocationsIssueModelsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1ImportIssueModelRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the issue model. */
   parent: string;
 }
@@ -3207,6 +3429,8 @@ export interface IngestProjectsLocationsConversationsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1IngestConversationsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource for new conversations. */
   parent: string;
 }
@@ -3214,6 +3438,8 @@ export interface IngestProjectsLocationsDatasetsConversationsRequest extends Omi
   GoogleCloudContactcenterinsightsV1IngestConversationsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource for new conversations. */
   parent: string;
 }
@@ -3223,10 +3449,14 @@ export interface GoogleCloudContactcenterinsightsV1InitializeEncryptionSpecReque
   encryptionSpec?: GoogleCloudContactcenterinsightsV1EncryptionSpec | undefined;
 }
 export interface InitializeProjectsLocationsEncryptionSpecRequest extends GoogleCloudContactcenterinsightsV1InitializeEncryptionSpecRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. The resource name of the encryption key specification resource. Format: projects/{project}/locations/{location}/encryptionSpec */
   name: string;
 }
 export interface ListAllFeedbackLabelsProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of all feedback labels per project. */
   parent: string;
   /** Optional. A filter to reduce results to a specific subset in the entire project. Supports disjunctions (OR) and conjunctions (AND). Supported fields: * `issue_model_id` * `qa_question_id` * `min_create_time` * `max_create_time` * `min_update_time` * `max_update_time` * `feedback_label_type`: QUALITY_AI, TOPIC_MODELING */
@@ -3244,6 +3474,8 @@ export interface GoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse
   nextPageToken?: string | undefined;
 }
 export interface ListAllFeedbackLabelsProjectsLocationsDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of feedback labels to return in the response. A valid page size ranges from 0 to 100,000 inclusive. If the page size is zero or unspecified, a default page size of 100 will be chosen. Note that a call might return fewer results than the requested page size. */
   pageSize?: number | undefined;
   /** Optional. The value returned by the last `ListAllFeedbackLabelsResponse`. This value indicates that this is a continuation of a prior `ListAllFeedbackLabels` call and that the system should return the next page of data. */
@@ -3254,6 +3486,8 @@ export interface ListAllFeedbackLabelsProjectsLocationsDatasetsRequest {
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsAnalysisRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the analysis rules. */
   parent: string;
   /** Optional. The value returned by the last `ListAnalysisRulesResponse`; indicates that this is a continuation of a prior `ListAnalysisRules` call and the system should return the next page of data. */
@@ -3271,6 +3505,8 @@ export interface GoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse {
   analysisRules?: GoogleCloudContactcenterinsightsV1AnalysisRuleList | undefined;
 }
 export interface ListProjectsLocationsAssessmentRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of assessment rule to return in the response. If this value is zero, the service will select a default size. A call may return fewer objects than requested. A non-empty `next_page_token` in the response indicates that more data is available. */
   pageSize?: number | undefined;
   /** Optional. The value returned by the last `ListAssessmentRulesResponse`; indicates that this is a continuation of a prior `ListAssessmentRules` call and the system should return the next page of data. */
@@ -3288,6 +3524,8 @@ export interface GoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAuthorizedViewSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of view sets to return in the response. If the value is zero, the service will select a default size. A call might return fewer objects than requested. A non-empty `next_page_token` in the response indicates that more data is available. */
   pageSize?: number | undefined;
   /** Optional. The order by expression to order authorized view sets listed in the response. */
@@ -3309,6 +3547,8 @@ export interface GoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsRespons
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The value returned by the last `ListAuthorizedViewsResponse`. This value indicates that this is a continuation of a prior `ListAuthorizedViews` call and that the system should return the next page of data. */
   pageToken?: string | undefined;
   /** Optional. The order by expression to order authorized views listed in the response. */
@@ -3335,6 +3575,8 @@ export type ListProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsV
   | "BASIC"
   | "FULL_WITH_STRUCTURED_TRANSCRIPT";
 export interface ListProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The attribute by which to order conversations in the response. If empty, conversations will be ordered by descending creation time. Supported values are one of the following: * create_time * customer_satisfaction_rating * duration * latest_analysis * start_time * turn_count The default sort order is ascending. To specify order, append `asc` or `desc` (`create_time desc`). For more details, see [Google AIPs Ordering](https://google.aip.dev/132#ordering). */
   orderBy?: string | undefined;
   /** The level of details of the conversation. Default is `BASIC`. */
@@ -3361,6 +3603,8 @@ export interface GoogleCloudContactcenterinsightsV1ListConversationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The value returned by the last `ListAssessmentRulesResponse`; indicates that this is a continuation of a prior `ListAssessmentRules` call and the system should return the next page of data. */
   pageToken?: string | undefined;
   /** The maximum number of assessments to list. If zero, the service will select a default size. A call may return fewer objects than requested. A non-empty `next_page_token` in the response indicates that more data is available. */
@@ -3380,6 +3624,8 @@ export interface GoogleCloudContactcenterinsightsV1ListAssessmentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the notes. */
   parent: string;
   /** Optional. The value returned by the last `ListNotesResponse`. This value indicates that this is a continuation of a prior `ListNotes` call and that the system should return the next page of data. */
@@ -3397,6 +3643,8 @@ export interface GoogleCloudContactcenterinsightsV1ListNotesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of feedback labels to return in the response. A valid page size ranges from 0 to 100,000 inclusive. If the page size is zero or unspecified, a default page size of 100 will be chosen. Note that a call might return fewer results than the requested page size. */
   pageSize?: number | undefined;
   /** Optional. The value returned by the last `ListFeedbackLabelsResponse`. This value indicates that this is a continuation of a prior `ListFeedbackLabels` call and that the system should return the next page of data. */
@@ -3414,6 +3662,8 @@ export interface GoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAuthorizedViewSetsAuthorizedViewsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list filter. */
@@ -3436,6 +3686,8 @@ export interface GoogleLongrunningListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsAutoLabelingRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** Required. The project and location to list auto labeling rules from. Format: projects/{project}/locations/{location} */
@@ -3458,6 +3710,8 @@ export type ListProjectsLocationsConversationsViewEnum =
   | "BASIC"
   | "FULL_WITH_STRUCTURED_TRANSCRIPT";
 export interface ListProjectsLocationsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The value returned by the last `ListConversationsResponse`. This value indicates that this is a continuation of a prior `ListConversations` call and that the system should return the next page of data. */
   pageToken?: string | undefined;
   /** Optional. The attribute by which to order conversations in the response. If empty, conversations will be ordered by descending creation time. Supported values are one of the following: * create_time * customer_satisfaction_rating * duration * latest_analysis * start_time * turn_count The default sort order is ascending. To specify order, append `asc` or `desc` (`create_time desc`). For more details, see [Google AIPs Ordering](https://google.aip.dev/132#ordering). */
@@ -3472,6 +3726,8 @@ export interface ListProjectsLocationsConversationsRequest {
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsConversationsAnalysesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the analyses. */
   parent: string;
   /** A filter to reduce results to a specific subset. Useful for querying conversations with specific properties. */
@@ -3491,6 +3747,8 @@ export interface GoogleCloudContactcenterinsightsV1ListAnalysesResponse {
   analyses?: GoogleCloudContactcenterinsightsV1AnalysisList | undefined;
 }
 export interface ListProjectsLocationsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the assessments. To list all assessments in a location, substitute the conversation ID with a '-' character. */
   parent: string;
   /** Optional. A filter to reduce results to a specific subset. Supported filters include: * `state` - The state of the assessment * `agent_info.agent_id` - The ID of the agent the assessment is for */
@@ -3501,6 +3759,8 @@ export interface ListProjectsLocationsConversationsAssessmentsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConversationsAssessmentsNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of notes to return in the response. If zero the service will select a default size. A call might return fewer objects than requested. A non-empty `next_page_token` in the response indicates that more data is available. */
   pageSize?: number | undefined;
   /** Required. The parent resource of the notes. */
@@ -3509,6 +3769,8 @@ export interface ListProjectsLocationsConversationsAssessmentsNotesRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConversationsFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of feedback labels to return in the response. A valid page size ranges from 0 to 100,000 inclusive. If the page size is zero or unspecified, a default page size of 100 will be chosen. Note that a call might return fewer results than the requested page size. */
   pageSize?: number | undefined;
   /** Required. The parent resource of the feedback labels. */
@@ -3519,6 +3781,8 @@ export interface ListProjectsLocationsConversationsFeedbackLabelsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDashboardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of dashboards to return. The service may return fewer than this value. The default and maximum value is 100. */
   pageSize?: number | undefined;
   /** Required. The parent resource of the dashboards. */
@@ -3540,6 +3804,8 @@ export interface GoogleCloudContactcenterinsightsV1ListDashboardsResponse {
   dashboards?: GoogleCloudContactcenterinsightsV1DashboardList | undefined;
 }
 export interface ListProjectsLocationsDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the dataset. */
   parent: string;
   /** Optional. A filter to reduce results to a specific subset. Useful for querying datasets with specific properties. Supported fields include, for Q2 though we only support list by project: - `type` - `description` - `project_number` */
@@ -3564,6 +3830,8 @@ export type ListProjectsLocationsDatasetsConversationsViewEnum =
   | "BASIC"
   | "FULL_WITH_STRUCTURED_TRANSCRIPT";
 export interface ListProjectsLocationsDatasetsConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The attribute by which to order conversations in the response. If empty, conversations will be ordered by descending creation time. Supported values are one of the following: * create_time * customer_satisfaction_rating * duration * latest_analysis * start_time * turn_count The default sort order is ascending. To specify order, append `asc` or `desc` (`create_time desc`). For more details, see [Google AIPs Ordering](https://google.aip.dev/132#ordering). */
   orderBy?: string | undefined;
   /** Required. The parent resource of the conversation. */
@@ -3578,6 +3846,8 @@ export interface ListProjectsLocationsDatasetsConversationsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsConversationsFeedbackLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of feedback labels to return in the response. A valid page size ranges from 0 to 100,000 inclusive. If the page size is zero or unspecified, a default page size of 100 will be chosen. Note that a call might return fewer results than the requested page size. */
   pageSize?: number | undefined;
   /** Optional. The value returned by the last `ListFeedbackLabelsResponse`. This value indicates that this is a continuation of a prior `ListFeedbackLabels` call and that the system should return the next page of data. */
@@ -3588,6 +3858,8 @@ export interface ListProjectsLocationsDatasetsConversationsFeedbackLabelsRequest
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsIssueModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the issue model. */
   parent: string;
 }
@@ -3599,6 +3871,8 @@ export interface GoogleCloudContactcenterinsightsV1ListIssueModelsResponse {
   issueModels?: GoogleCloudContactcenterinsightsV1IssueModelList | undefined;
 }
 export interface ListProjectsLocationsIssueModelsIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the issue. */
   parent: string;
 }
@@ -3610,6 +3884,8 @@ export interface GoogleCloudContactcenterinsightsV1ListIssuesResponse {
   issues?: GoogleCloudContactcenterinsightsV1IssueList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page token. */
@@ -3622,6 +3898,8 @@ export interface ListProjectsLocationsOperationsRequest {
   pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsPhraseMatchersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of phrase matchers to return in the response. If this value is zero, the service will select a default size. A call might return fewer objects than requested. A non-empty `next_page_token` in the response indicates that more data is available. */
   pageSize?: number | undefined;
   /** The value returned by the last `ListPhraseMatchersResponse`. This value indicates that this is a continuation of a prior `ListPhraseMatchers` call and that the system should return the next page of data. */
@@ -3641,6 +3919,8 @@ export interface GoogleCloudContactcenterinsightsV1ListPhraseMatchersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsQaQuestionTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the QaQuestionTags. */
   parent: string;
   /** Optional. A filter to reduce results to a specific subset. Supports conjunctions (ie. AND operators). Supported fields include the following: * `project_id` - id of the project to list tags for * `qa_scorecard_id` - id of the scorecard to list tags for * `revision_id` - id of the scorecard revision to list tags for` * `qa_question_id - id of the question to list tags for` */
@@ -3664,6 +3944,8 @@ export type ListProjectsLocationsQaScorecardsQaScorecardSourcesEnumList = Array<
   ListProjectsLocationsQaScorecardsQaScorecardSourcesEnum | (string & {})
 >;
 export interface ListProjectsLocationsQaScorecardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the scorecards. */
   parent: string;
   /** Optional. The source of scorecards are based on how those Scorecards were created, e.g., a customer-defined scorecard, a predefined scorecard, etc. This field is used to retrieve Scorecards of one or more sources. */
@@ -3691,6 +3973,8 @@ export type ListProjectsLocationsQaScorecardsRevisionsQaScorecardSourcesEnumList
   ListProjectsLocationsQaScorecardsRevisionsQaScorecardSourcesEnum | (string & {})
 >;
 export interface ListProjectsLocationsQaScorecardsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the scorecard revisions. To list all revisions of all scorecards, substitute the QaScorecard ID with a '-' character. */
   parent: string;
   /** Optional. A filter to reduce results to a specific subset. Useful for querying scorecard revisions with specific properties. */
@@ -3714,6 +3998,8 @@ export interface GoogleCloudContactcenterinsightsV1ListQaScorecardRevisionsRespo
   qaScorecardRevisions?: GoogleCloudContactcenterinsightsV1QaScorecardRevisionList | undefined;
 }
 export interface ListProjectsLocationsQaScorecardsRevisionsQaQuestionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of questions to return in the response. If the value is zero, the service will select a default size. A call might return fewer objects than requested. A non-empty `next_page_token` in the response indicates that more data is available. */
   pageSize?: number | undefined;
   /** Required. The parent resource of the questions. */
@@ -3731,6 +4017,8 @@ export interface GoogleCloudContactcenterinsightsV1ListQaQuestionsResponse {
   qaQuestions?: GoogleCloudContactcenterinsightsV1QaQuestionList | undefined;
 }
 export interface ListProjectsLocationsViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of views to return in the response. If this value is zero, the service will select a default size. A call may return fewer objects than requested. A non-empty `next_page_token` in the response indicates that more data is available. */
   pageSize?: number | undefined;
   /** Required. The parent resource of the views. */
@@ -3751,6 +4039,8 @@ export interface PatchProjectsLocationsAnalysisRulesRequest extends Omit<
   GoogleCloudContactcenterinsightsV1AnalysisRule,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the analysis rule. Format: projects/{project}/locations/{location}/analysisRules/{analysis_rule} */
   name: string;
   /** Optional. The list of fields to be updated. If the update_mask is not provided, the update will be applied to all fields. */
@@ -3760,6 +4050,8 @@ export interface PatchProjectsLocationsAssessmentRulesRequest extends Omit<
   GoogleCloudContactcenterinsightsV1AssessmentRule,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to be updated. If the update_mask is not provided, the update will be applied to all fields. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the assessment rule. Format: projects/{project}/locations/{location}/assessmentRules/{assessment_rule} */
@@ -3769,6 +4061,8 @@ export interface PatchProjectsLocationsAuthorizedViewSetsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1AuthorizedViewSet,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: * `display_name` */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the AuthorizedViewSet. Format: projects/{project}/locations/{location}/authorizedViewSets/{authorized_view_set} */
@@ -3778,6 +4072,8 @@ export interface PatchProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest 
   GoogleCloudContactcenterinsightsV1AuthorizedView,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: * `conversation_filter` * `display_name` */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the AuthorizedView. Format: projects/{project}/locations/{location}/authorizedViewSets/{authorized_view_set}/authorizedViews/{authorized_view} */
@@ -3787,6 +4083,8 @@ export interface PatchProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversa
   GoogleCloudContactcenterinsightsV1Note,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the note. Format: projects/{project}/locations/{location}/conversations/{conversation}/assessments/{assessment}/notes/{note} */
   name: string;
   /** Optional. The list of fields to be updated. If the update_mask is empty, all updateable fields will be updated. Acceptable fields include: * `content` */
@@ -3796,6 +4094,8 @@ export interface PatchProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversa
   GoogleCloudContactcenterinsightsV1FeedbackLabel,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Resource name of the FeedbackLabel. Format: projects/{project}/locations/{location}/conversations/{conversation}/feedbackLabels/{feedback_label} */
   name: string;
   /** Required. The list of fields to be updated. */
@@ -3805,6 +4105,8 @@ export interface PatchProjectsLocationsAutoLabelingRulesRequest extends Omit<
   GoogleCloudContactcenterinsightsV1AutoLabelingRule,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to be updated. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the auto-labeling rule. Format: projects/{project}/locations/{location}/autoLabelingRules/{auto_labeling_rule} */
@@ -3814,6 +4116,8 @@ export interface PatchProjectsLocationsConversationsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1Conversation,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. The resource name of the conversation. Format: projects/{project}/locations/{location}/conversations/{conversation} */
   name: string;
   /** The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: * `agent_id` * `language_code` * `labels` * `metadata` * `quality_metadata` * `call_metadata` * `start_time` * `expire_time` or `ttl` * `data_source.gcs_source.audio_uri` or * `data_source.dialogflow_source.audio_uri` * `data_source.screen_recordings` */
@@ -3827,6 +4131,8 @@ export interface PatchProjectsLocationsConversationsAssessmentsNotesRequest exte
   GoogleCloudContactcenterinsightsV1Note,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the note. Format: projects/{project}/locations/{location}/conversations/{conversation}/assessments/{assessment}/notes/{note} */
   name: string;
   /** Optional. The list of fields to be updated. If the update_mask is empty, all updateable fields will be updated. Acceptable fields include: * `content` */
@@ -3836,6 +4142,8 @@ export interface PatchProjectsLocationsConversationsFeedbackLabelsRequest extend
   GoogleCloudContactcenterinsightsV1FeedbackLabel,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Resource name of the FeedbackLabel. Format: projects/{project}/locations/{location}/conversations/{conversation}/feedbackLabels/{feedback_label} */
   name: string;
   /** Required. The list of fields to be updated. */
@@ -3845,6 +4153,8 @@ export interface PatchProjectsLocationsDashboardsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1Dashboard,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. List of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: * `display_name` * `root_container` * `description` */
   updateMask?: string | undefined;
   /** Identifier. Dashboard resource name. Format: projects/{project}/locations/{location}/dashboards/{dashboard} */
@@ -3854,6 +4164,8 @@ export interface PatchProjectsLocationsDatasetsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1Dataset,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
   /** Immutable. Identifier. Resource name of the dataset. Format: projects/{project}/locations/{location}/datasets/{dataset} */
@@ -3863,6 +4175,8 @@ export interface PatchProjectsLocationsDatasetsConversationsFeedbackLabelsReques
   GoogleCloudContactcenterinsightsV1FeedbackLabel,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. */
   updateMask?: string | undefined;
   /** Immutable. Resource name of the FeedbackLabel. Format: projects/{project}/locations/{location}/conversations/{conversation}/feedbackLabels/{feedback_label} */
@@ -3872,6 +4186,8 @@ export interface PatchProjectsLocationsIssueModelsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1IssueModel,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. The resource name of the issue model. Format: projects/{project}/locations/{location}/issueModels/{issue_model} */
   name: string;
   /** The list of fields to be updated. */
@@ -3881,6 +4197,8 @@ export interface PatchProjectsLocationsIssueModelsIssuesRequest extends Omit<
   GoogleCloudContactcenterinsightsV1Issue,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to be updated. */
   updateMask?: string | undefined;
   /** Immutable. The resource name of the issue. Format: projects/{project}/locations/{location}/issueModels/{issue_model}/issues/{issue} */
@@ -3890,6 +4208,8 @@ export interface PatchProjectsLocationsPhraseMatchersRequest extends Omit<
   GoogleCloudContactcenterinsightsV1PhraseMatcher,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the phrase matcher. Format: projects/{project}/locations/{location}/phraseMatchers/{phrase_matcher} */
   name: string;
   /** The list of fields to be updated. */
@@ -3899,6 +4219,8 @@ export interface PatchProjectsLocationsQaQuestionTagsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1QaQuestionTag,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: * `qa_question_tag_name` - the name of the tag * `qa_question_ids` - the list of questions the tag applies to */
   updateMask?: string | undefined;
   /** Identifier. Resource name for the QaQuestionTag Format projects/{project}/locations/{location}/qaQuestionTags/{qa_question_tag} In the above format, the last segment, i.e., qa_question_tag, is a server-generated ID corresponding to the tag resource. */
@@ -3908,6 +4230,8 @@ export interface PatchProjectsLocationsQaScorecardsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1QaScorecard,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: * `description` * `display_name` */
   updateMask?: string | undefined;
   /** Identifier. The scorecard name. Format: projects/{project}/locations/{location}/qaScorecards/{qa_scorecard} */
@@ -3917,6 +4241,8 @@ export interface PatchProjectsLocationsQaScorecardsRevisionsQaQuestionsRequest e
   GoogleCloudContactcenterinsightsV1QaQuestion,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: * `abbreviation` * `answer_choices` * `answer_instructions` * `order` * `question_body` * `tags` */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the question. Format: projects/{project}/locations/{location}/qaScorecards/{qa_scorecard}/revisions/{revision}/qaQuestions/{qa_question} */
@@ -3926,6 +4252,8 @@ export interface PatchProjectsLocationsViewsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1View,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. The resource name of the view. Format: projects/{project}/locations/{location}/views/{view} */
   name: string;
   /** The list of fields to be updated. */
@@ -3935,12 +4263,16 @@ export interface PatchProjectsLocationsViewsRequest extends Omit<
 export type GoogleCloudContactcenterinsightsV1PublishAssessmentRequest =
   GoogleCloudContactcenterinsightsV1AppealAssessmentRequest;
 export interface PublishProjectsLocationsAuthorizedViewSetsAuthorizedViewsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment to publish. */
   name: string;
   /** Request body */
   body?: GoogleCloudContactcenterinsightsV1AppealAssessmentRequest | undefined;
 }
 export interface PublishProjectsLocationsConversationsAssessmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the assessment to publish. */
   name: string;
   /** Request body */
@@ -4133,10 +4465,14 @@ export interface GoogleCloudContactcenterinsightsV1QueryMetricsRequest {
   filter?: string | undefined;
 }
 export interface QueryMetricsProjectsLocationsRequest extends GoogleCloudContactcenterinsightsV1QueryMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location of the data. "projects/{project}/locations/{location}" */
   location: string;
 }
 export interface QueryMetricsProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest extends GoogleCloudContactcenterinsightsV1QueryMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location of the data. "projects/{project}/locations/{location}" */
   location: string;
 }
@@ -4159,10 +4495,14 @@ export interface GoogleCloudContactcenterinsightsV1QueryPerformanceOverviewReque
   queryInterval?: GoogleCloudContactcenterinsightsV1QueryInterval | undefined;
 }
 export interface QueryPerformanceOverviewProjectsLocationsRequest extends GoogleCloudContactcenterinsightsV1QueryPerformanceOverviewRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the conversations to derive performance stats from. "projects/{project}/locations/{location}" */
   parent: string;
 }
 export interface QueryPerformanceOverviewProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest extends GoogleCloudContactcenterinsightsV1QueryPerformanceOverviewRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the conversations to derive performance stats from. "projects/{project}/locations/{location}" */
   parent: string;
 }
@@ -4179,6 +4519,8 @@ export interface SampleProjectsLocationsConversationsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1SampleConversationsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the dataset. */
   parent: string;
 }
@@ -4186,10 +4528,14 @@ export interface SampleProjectsLocationsDatasetsConversationsRequest extends Omi
   GoogleCloudContactcenterinsightsV1SampleConversationsRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the dataset. */
   parent: string;
 }
 export interface SearchProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The value returned by the last `ListAuthorizedViewsResponse`. This value indicates that this is a continuation of a prior `ListAuthorizedViews` call and that the system should return the next page of data. */
   pageToken?: string | undefined;
   /** Optional. The order by expression to order authorized views listed in the response. */
@@ -4216,6 +4562,8 @@ export interface GoogleIamV1SetIamPolicyRequest {
   policy?: GoogleIamV1Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -4238,6 +4586,8 @@ export interface GoogleCloudContactcenterinsightsV1TestCorrelationConfigRequest 
   correlationConfig?: GoogleCloudContactcenterinsightsV1CorrelationConfig | undefined;
 }
 export interface TestCorrelationConfigProjectsLocationsRequest extends GoogleCloudContactcenterinsightsV1TestCorrelationConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location to test correlation config. Format: projects/{project}/locations/{location} */
   location: string;
 }
@@ -4247,6 +4597,8 @@ export interface GoogleIamV1TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsAuthorizedViewSetsAuthorizedViewsRequest extends GoogleIamV1TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -4263,6 +4615,8 @@ export interface GoogleCloudContactcenterinsightsV1TestAutoLabelingRuleRequest {
   autoLabelingRule?: GoogleCloudContactcenterinsightsV1AutoLabelingRule | undefined;
 }
 export interface TestProjectsLocationsAutoLabelingRulesRequest extends GoogleCloudContactcenterinsightsV1TestAutoLabelingRuleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project and location. Format: projects/{project}/locations/{location} */
   parent: string;
 }
@@ -4279,6 +4633,8 @@ export interface GoogleCloudContactcenterinsightsV1TuneQaScorecardRevisionReques
   filter?: string | undefined;
 }
 export interface TuneQaScorecardRevisionProjectsLocationsQaScorecardsRevisionsRequest extends GoogleCloudContactcenterinsightsV1TuneQaScorecardRevisionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource for new fine tuning job instance. */
   parent: string;
 }
@@ -4291,6 +4647,8 @@ export interface UndeployProjectsLocationsIssueModelsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1UndeployIssueModelRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The issue model to undeploy. */
   name: string;
 }
@@ -4298,6 +4656,8 @@ export interface UndeployProjectsLocationsIssueModelsRequest extends Omit<
 export type GoogleCloudContactcenterinsightsV1UndeployQaScorecardRevisionRequest =
   GoogleCloudContactcenterinsightsV1AppealAssessmentRequest;
 export interface UndeployProjectsLocationsQaScorecardsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the QaScorecardRevision to undeploy. */
   name: string;
   /** Request body */
@@ -4307,6 +4667,8 @@ export interface UpdateCorrelationConfigProjectsLocationsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1CorrelationConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Identifier. The resource name of the correlation config. Format: projects/{project}/locations/{location}/correlationConfig */
   name: string;
   /** Optional. The list of fields to be updated. */
@@ -4316,6 +4678,8 @@ export interface UpdateSettingsProjectsLocationsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1Settings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. The resource name of the settings resource. Format: projects/{project}/locations/{location}/settings */
   name: string;
   /** Required. The list of fields to be updated. */
@@ -4338,6 +4702,8 @@ export interface UploadProjectsLocationsConversationsRequest extends Omit<
   GoogleCloudContactcenterinsightsV1UploadConversationRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the conversation. */
   parent: string;
 }
@@ -8881,6 +9247,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8911,6 +9278,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8927,6 +9295,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8943,6 +9312,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8959,6 +9329,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8975,6 +9346,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -8992,6 +9364,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9008,6 +9381,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9024,6 +9398,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9040,6 +9415,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9056,6 +9432,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9074,6 +9451,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9091,6 +9469,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9107,6 +9486,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9123,6 +9503,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9139,6 +9520,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9155,6 +9537,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9171,6 +9554,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9263,6 +9647,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(672, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9282,6 +9667,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(739, __c23, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9350,6 +9736,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(739, __c23, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9377,6 +9764,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(800, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9396,6 +9784,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(864, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9428,6 +9817,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -9458,6 +9848,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -9477,6 +9868,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -9504,6 +9896,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -9531,6 +9924,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -9562,6 +9956,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -9595,6 +9990,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -9635,6 +10031,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -9670,6 +10067,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -9704,6 +10102,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -9728,6 +10127,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(864, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9745,6 +10145,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -9781,6 +10182,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -9808,6 +10210,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -9829,6 +10232,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -9857,6 +10261,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -9876,6 +10281,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -9894,6 +10300,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -9913,6 +10320,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -9942,6 +10350,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -9970,6 +10379,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -9993,6 +10403,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(1826, __c57, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10052,6 +10463,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -10071,6 +10483,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10095,6 +10508,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10119,6 +10533,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -10139,6 +10554,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -10167,6 +10583,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -10193,6 +10610,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           qaScorecardSources: S.optional(__S(4608, __c144, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -10221,6 +10639,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -10252,6 +10671,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -10279,6 +10699,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -10308,6 +10729,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(1826, __c57, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10327,6 +10749,7 @@ function __c69(j: number): any {
         S.Extend(
           __S(3968, __c124, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10347,6 +10770,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(4033, __c126, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10367,6 +10791,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(4128, __c129, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10387,6 +10812,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(4192, __c131, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10407,6 +10833,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(4291, __c134, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10430,6 +10857,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10453,6 +10881,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(4450, __c139, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10473,6 +10902,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(4764, __c148, 28),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             "conversationAutoLabelingUpdateConfig.allowAutoLabelingUpdate": S.optional(
@@ -10497,6 +10927,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(4291, __c134, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10517,6 +10948,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10537,6 +10969,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(2562, __c80, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10587,6 +11020,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(4946, __c154, 18),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10607,6 +11041,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(5024, __c157, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10627,6 +11062,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10649,6 +11085,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(5121, __c160, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10669,6 +11106,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(5184, __c162, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10689,6 +11127,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(5254, __c164, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10709,6 +11148,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(5312, __c166, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10729,6 +11169,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(5376, __c168, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10749,6 +11190,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(5511, __c172, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -10769,6 +11211,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(5568, __c174, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10789,6 +11232,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2562, __c80, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10806,6 +11250,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(6016, __c188, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -10826,6 +11271,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(6016, __c188, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -10845,6 +11291,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(3053, __c95, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11004,6 +11451,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3053, __c95, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11025,6 +11473,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(3137, __c98, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11067,6 +11516,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(3137, __c98, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11089,6 +11539,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(3232, __c101, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11120,6 +11571,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3232, __c101, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11137,6 +11589,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -11166,6 +11619,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11185,6 +11639,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           issueModel: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11256,6 +11711,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(3457, __c108, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11281,6 +11737,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(3488, __c109, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11309,6 +11766,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11343,6 +11801,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(3552, __c111, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11364,6 +11823,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(6656, __c208, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11381,6 +11841,7 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(6016, __c188, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -11400,6 +11861,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(7363, __c230, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -11420,6 +11882,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(644, __c20, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -11450,6 +11913,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11467,6 +11931,7 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11526,6 +11991,7 @@ function __c119(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11551,6 +12017,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(3840, __c120, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11568,6 +12035,7 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11586,6 +12054,7 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11604,6 +12073,7 @@ function __c123(j: number): any {
         S.Extend(
           __S(3968, __c124, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11642,6 +12112,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(4033, __c126, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             assessmentRuleId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -11702,6 +12173,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(4128, __c129, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             authorizedViewSetId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -11737,6 +12209,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(4192, __c131, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             authorizedViewId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -11773,6 +12246,7 @@ function __c132(j: number): any {
         S.Extend(
           __S(6080, __c190, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11795,6 +12269,7 @@ function __c133(j: number): any {
         S.Extend(
           __S(4291, __c134, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11852,6 +12327,7 @@ function __c135(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             feedbackLabelId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -11910,6 +12386,7 @@ function __c138(j: number): any {
         S.Extend(
           __S(4450, __c139, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             autoLabelingRuleId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -11959,6 +12436,7 @@ function __c140(j: number): any {
         S.Extend(
           __S(4764, __c148, 28),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             conversationId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -12769,6 +13247,7 @@ function __c149(j: number): any {
         S.Extend(
           __S(4575, __c142, 31),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12788,6 +13267,7 @@ function __c150(j: number): any {
         S.Extend(
           __S(6080, __c190, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12807,6 +13287,7 @@ function __c151(j: number): any {
         S.Extend(
           __S(4291, __c134, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12826,6 +13307,7 @@ function __c152(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             feedbackLabelId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -12846,6 +13328,7 @@ function __c153(j: number): any {
         S.Extend(
           __S(4946, __c154, 18),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dashboardId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -13047,6 +13530,7 @@ function __c156(j: number): any {
         S.Extend(
           __S(5024, __c157, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -13085,6 +13569,7 @@ function __c158(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             feedbackLabelId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -13107,6 +13592,7 @@ function __c159(j: number): any {
         S.Extend(
           __S(5121, __c160, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -13153,6 +13639,7 @@ function __c161(j: number): any {
         S.Extend(
           __S(5184, __c162, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -13187,6 +13674,7 @@ function __c163(j: number): any {
         S.Extend(
           __S(5254, __c164, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -13258,6 +13746,7 @@ function __c165(j: number): any {
         S.Extend(
           __S(5312, __c166, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             qaQuestionTagId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -13294,6 +13783,7 @@ function __c167(j: number): any {
         S.Extend(
           __S(5376, __c168, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             qaScorecardId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -13332,6 +13822,7 @@ function __c169(j: number): any {
         S.Extend(
           __S(5440, __c170, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             qaScorecardRevisionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -13368,6 +13859,7 @@ function __c171(j: number): any {
         S.Extend(
           __S(5511, __c172, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             qaQuestionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -13462,6 +13954,7 @@ function __c173(j: number): any {
         S.Extend(
           __S(5568, __c174, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -13493,6 +13986,7 @@ function __c175(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13509,6 +14003,7 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13525,6 +14020,7 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -13542,6 +14038,7 @@ function __c178(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13558,6 +14055,7 @@ function __c179(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -13577,6 +14075,7 @@ function __c180(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -13597,6 +14096,7 @@ function __c181(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13616,6 +14116,7 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13635,6 +14136,7 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13651,6 +14153,7 @@ function __c184(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -13668,6 +14171,7 @@ function __c185(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13684,6 +14188,7 @@ function __c186(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -13701,6 +14206,7 @@ function __c187(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(6016, __c188, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -13775,6 +14281,7 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13791,6 +14298,7 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13807,6 +14315,7 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13823,6 +14332,7 @@ function __c195(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13839,6 +14349,7 @@ function __c196(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -13856,6 +14367,7 @@ function __c197(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13874,6 +14386,7 @@ function __c198(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13890,6 +14403,7 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13906,6 +14420,7 @@ function __c200(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13922,6 +14437,7 @@ function __c201(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13938,6 +14454,7 @@ function __c202(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(6016, __c188, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -13955,6 +14472,7 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -13972,6 +14490,7 @@ function __c204(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -13989,6 +14508,7 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14005,6 +14525,7 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14023,6 +14544,7 @@ function __c207(j: number): any {
         S.Extend(
           __S(6656, __c208, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14050,6 +14572,7 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(6016, __c188, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -14069,6 +14592,7 @@ function __c210(j: number): any {
         S.Extend(
           __S(6753, __c211, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14114,6 +14638,7 @@ function __c212(j: number): any {
         S.Extend(
           __S(6753, __c211, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14140,6 +14665,7 @@ function __c213(j: number): any {
         S.Extend(
           __S(6816, __c213, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14169,6 +14695,7 @@ function __c215(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(6016, __c188, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -14191,6 +14718,7 @@ function __c216(j: number): any {
         S.Extend(
           __S(6944, __c217, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14301,6 +14829,7 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(6016, __c188, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -14318,6 +14847,7 @@ function __c222(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14358,6 +14888,7 @@ function __c224(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14374,6 +14905,7 @@ function __c225(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14394,6 +14926,7 @@ function __c226(j: number): any {
         S.Extend(
           __S(7264, __c227, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14432,6 +14965,7 @@ function __c228(j: number): any {
         S.Extend(
           __S(7264, __c227, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14451,6 +14985,7 @@ function __c229(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14497,6 +15032,7 @@ function __c231(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14526,6 +15062,7 @@ function __c233(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -14595,6 +15132,7 @@ function __c235(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14613,6 +15151,7 @@ function __c236(j: number): any {
         S.Extend(
           __S(6944, __c217, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14630,6 +15169,7 @@ function __c237(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14646,6 +15186,7 @@ function __c238(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14662,6 +15203,7 @@ function __c239(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14678,6 +15220,7 @@ function __c240(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -14697,6 +15240,7 @@ function __c241(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14716,6 +15260,7 @@ function __c242(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14735,6 +15280,7 @@ function __c243(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14753,6 +15299,7 @@ function __c244(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14769,6 +15316,7 @@ function __c245(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -14786,6 +15334,7 @@ function __c246(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

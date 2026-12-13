@@ -107,6 +107,8 @@ export interface GoogleChromePolicyVersionsV1BatchDeleteGroupPoliciesRequest {
   requests?: GoogleChromePolicyVersionsV1DeleteGroupPolicyRequestList | undefined;
 }
 export interface BatchDeleteCustomersPoliciesGroupsRequest extends GoogleChromePolicyVersionsV1BatchDeleteGroupPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. */
   customer: string;
 }
@@ -127,6 +129,8 @@ export interface GoogleChromePolicyVersionsV1BatchInheritOrgUnitPoliciesRequest 
   requests?: GoogleChromePolicyVersionsV1InheritOrgUnitPolicyRequestList | undefined;
 }
 export interface BatchInheritCustomersPoliciesOrgunitsRequest extends GoogleChromePolicyVersionsV1BatchInheritOrgUnitPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the G Suite account or literal "my_customer" for the customer associated to the request. */
   customer: string;
 }
@@ -155,6 +159,8 @@ export interface GoogleChromePolicyVersionsV1BatchModifyGroupPoliciesRequest {
   requests?: GoogleChromePolicyVersionsV1ModifyGroupPolicyRequestList | undefined;
 }
 export interface BatchModifyCustomersPoliciesGroupsRequest extends GoogleChromePolicyVersionsV1BatchModifyGroupPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. */
   customer: string;
 }
@@ -175,6 +181,8 @@ export interface GoogleChromePolicyVersionsV1BatchModifyOrgUnitPoliciesRequest {
   requests?: GoogleChromePolicyVersionsV1ModifyOrgUnitPolicyRequestList | undefined;
 }
 export interface BatchModifyCustomersPoliciesOrgunitsRequest extends GoogleChromePolicyVersionsV1BatchModifyOrgUnitPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the G Suite account or literal "my_customer" for the customer associated to the request. */
   customer: string;
 }
@@ -199,6 +207,8 @@ export interface GoogleChromePolicyVersionsV1DefineCertificateRequest {
   targetResource?: string | undefined;
 }
 export interface DefineCertificateCustomersPoliciesNetworksRequest extends GoogleChromePolicyVersionsV1DefineCertificateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer for which the certificate will apply. */
   customer: string;
 }
@@ -221,6 +231,8 @@ export interface GoogleChromePolicyVersionsV1DefineNetworkRequest {
   name?: string | undefined;
 }
 export interface DefineNetworkCustomersPoliciesNetworksRequest extends GoogleChromePolicyVersionsV1DefineNetworkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer who will own this new network. */
   customer: string;
 }
@@ -234,6 +246,8 @@ export interface GoogleChromePolicyVersionsV1DefineNetworkResponse {
   settings?: GoogleChromePolicyVersionsV1NetworkSettingList | undefined;
 }
 export interface GetCustomersPolicySchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The policy schema resource name to query. */
   name: string;
 }
@@ -532,6 +546,8 @@ export interface GoogleChromePolicyVersionsV1PolicySchema {
   policyDescription?: string | undefined;
 }
 export interface ListCustomersPolicySchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The page token used to retrieve a specific page of the listing request. */
   pageToken?: string | undefined;
   /** The schema filter used to find a particular schema based on fields like its resource name, description and `additionalTargetKeyNames`. */
@@ -560,6 +576,8 @@ export interface GoogleChromePolicyVersionsV1ListGroupPriorityOrderingRequest {
   policyTargetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
 }
 export interface ListGroupPriorityOrderingCustomersPoliciesGroupsRequest extends GoogleChromePolicyVersionsV1ListGroupPriorityOrderingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. */
   customer: string;
 }
@@ -582,6 +600,8 @@ export interface GoogleChromePolicyVersionsV1RemoveCertificateRequest {
   targetResource?: string | undefined;
 }
 export interface RemoveCertificateCustomersPoliciesNetworksRequest extends GoogleChromePolicyVersionsV1RemoveCertificateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer whose certificate will be removed. */
   customer: string;
 }
@@ -595,6 +615,8 @@ export interface GoogleChromePolicyVersionsV1RemoveNetworkRequest {
   targetResource?: string | undefined;
 }
 export interface RemoveNetworkCustomersPoliciesNetworksRequest extends GoogleChromePolicyVersionsV1RemoveNetworkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer whose network will be removed. */
   customer: string;
 }
@@ -612,6 +634,8 @@ export interface GoogleChromePolicyVersionsV1ResolveRequest {
   pageToken?: string | undefined;
 }
 export interface ResolveCustomersPoliciesRequest extends GoogleChromePolicyVersionsV1ResolveRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the G Suite account or literal "my_customer" for the customer associated to the request. */
   customer: string;
 }
@@ -647,6 +671,8 @@ export interface GoogleChromePolicyVersionsV1UpdateGroupPriorityOrderingRequest 
   policyTargetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
 }
 export interface UpdateGroupPriorityOrderingCustomersPoliciesGroupsRequest extends GoogleChromePolicyVersionsV1UpdateGroupPriorityOrderingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. */
   customer: string;
 }
@@ -656,6 +682,8 @@ export interface GoogleChromePolicyVersionsV1UploadPolicyFileRequest {
   policyField?: string | undefined;
 }
 export interface UploadMediaRequest extends GoogleChromePolicyVersionsV1UploadPolicyFileRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer for which the file upload will apply. */
   customer: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. The other members of the input are its metadata. */
@@ -1011,6 +1039,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1232,6 +1261,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1270,6 +1300,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(128, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1298,6 +1329,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1328,6 +1360,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1356,6 +1389,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(256, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1402,6 +1436,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1427,6 +1462,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(320, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -1474,6 +1510,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(354, __c11, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1527,6 +1564,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(450, __c14, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1562,6 +1600,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(482, __c15, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1614,6 +1653,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(578, __c18, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1642,6 +1682,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(608, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1690,6 +1731,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(672, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(

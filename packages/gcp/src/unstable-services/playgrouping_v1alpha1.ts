@@ -103,6 +103,8 @@ export interface CreateOrUpdateTagsRequest {
   tags?: TagList | undefined;
 }
 export interface CreateOrUpdateAppsTokensTagsRequest extends CreateOrUpdateTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Token for which the tags are being inserted or updated. Format: tokens/{token} */
   token: string;
   /** Required. App whose tags are being manipulated. Format: apps/{package_name} */
@@ -119,6 +121,8 @@ export interface VerifyTokenRequest {
   persona?: string | undefined;
 }
 export interface VerifyAppsTokensRequest extends VerifyTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. App the token belongs to. Format: apps/{package_name} */
   appPackage: string;
   /** Required. The token to be verified. Format: tokens/{token} */
@@ -193,6 +197,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2, __c0, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             token: S.String.pipe(T.Label()),
             appPackage: S.String.pipe(T.Label()),
           }),
@@ -219,6 +224,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(4, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appPackage: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
           }),

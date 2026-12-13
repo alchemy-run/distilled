@@ -93,6 +93,8 @@ export interface ExternalAccountKey {
   b64MacKey?: string | undefined;
 }
 export interface CreateProjectsLocationsExternalAccountKeysRequest extends ExternalAccountKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this external_account_key will be created. Format: projects/[project_id]/locations/[location]. At present only the "global" location is supported. */
   parent: string;
 }
@@ -135,6 +137,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

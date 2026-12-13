@@ -97,6 +97,8 @@ export interface SasPortalDeployment {
   displayName?: string | undefined;
 }
 export interface CreateCustomersDeploymentsRequest extends SasPortalDeployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name where the deployment is to be created. */
   parent: string;
 }
@@ -315,10 +317,14 @@ export interface SasPortalDevice {
   name?: string | undefined;
 }
 export interface CreateCustomersDeploymentsDevicesRequest extends SasPortalDevice {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateCustomersDevicesRequest extends SasPortalDevice {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
@@ -332,42 +338,62 @@ export interface SasPortalNode {
   sasUserIds?: StringList | undefined;
 }
 export interface CreateCustomersNodesRequest extends SasPortalNode {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name where the node is to be created. */
   parent: string;
 }
 export interface CreateCustomersNodesDeploymentsRequest extends SasPortalDeployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name where the deployment is to be created. */
   parent: string;
 }
 export interface CreateCustomersNodesDevicesRequest extends SasPortalDevice {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateCustomersNodesNodesRequest extends SasPortalNode {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name where the node is to be created. */
   parent: string;
 }
 export interface CreateNodesDeploymentsDevicesRequest extends SasPortalDevice {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateNodesDevicesRequest extends SasPortalDevice {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateNodesNodesRequest extends SasPortalNode {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name where the node is to be created. */
   parent: string;
 }
 export interface CreateNodesNodesDeploymentsRequest extends SasPortalDeployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name where the deployment is to be created. */
   parent: string;
 }
 export interface CreateNodesNodesDevicesRequest extends SasPortalDevice {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateNodesNodesNodesRequest extends SasPortalNode {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name where the node is to be created. */
   parent: string;
 }
@@ -379,62 +405,90 @@ export interface SasPortalCreateSignedDeviceRequest {
   encodedDevice?: string | undefined;
 }
 export interface CreateSignedCustomersDeploymentsDevicesRequest extends SasPortalCreateSignedDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateSignedCustomersDevicesRequest extends SasPortalCreateSignedDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateSignedCustomersNodesDevicesRequest extends SasPortalCreateSignedDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateSignedNodesDeploymentsDevicesRequest extends SasPortalCreateSignedDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateSignedNodesDevicesRequest extends SasPortalCreateSignedDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface CreateSignedNodesNodesDevicesRequest extends SasPortalCreateSignedDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
 export interface DeleteCustomersDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the deployment. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface SasPortalEmpty {}
 export interface DeleteCustomersDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device. */
   name: string;
 }
 export interface DeleteCustomersNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the node. */
   name: string;
 }
 export interface DeleteDeploymentsDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device. */
   name: string;
 }
 export interface DeleteNodesDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the deployment. */
   name: string;
 }
 export interface DeleteNodesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device. */
   name: string;
 }
 export interface DeleteNodesNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the node. */
   name: string;
 }
 /** Request for GenerateSecret. */
 export interface SasPortalGenerateSecretRequest {}
 export interface GenerateSecretInstallerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Request body */
   body?: SasPortalGenerateSecretRequest | undefined;
 }
@@ -444,6 +498,8 @@ export interface SasPortalGenerateSecretResponse {
   secret?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the customer. */
   name: string;
 }
@@ -457,38 +513,56 @@ export interface SasPortalCustomer {
   sasUserIds?: StringList | undefined;
 }
 export interface GetCustomersDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the deployment. */
   name: string;
 }
 export interface GetCustomersDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device. */
   name: string;
 }
 export interface GetCustomersNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the node. */
   name: string;
 }
 export interface GetDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the deployment. */
   name: string;
 }
 export interface GetDeploymentsDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device. */
   name: string;
 }
 export interface GetNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the node. */
   name: string;
 }
 export interface GetNodesDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the deployment. */
   name: string;
 }
 export interface GetNodesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device. */
   name: string;
 }
 export interface GetNodesNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the node. */
   name: string;
 }
@@ -497,7 +571,10 @@ export interface SasPortalGetPolicyRequest {
   /** Required. The resource for which the policy is being requested. */
   resource?: string | undefined;
 }
-export interface GetPoliciesRequest extends SasPortalGetPolicyRequest {}
+export interface GetPoliciesRequest extends SasPortalGetPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Associates `members` with a `role`. */
 export interface SasPortalAssignment {
   /** The identities the role is assigned to. It can have the following values: * `{user_email}`: An email address that represents a specific Google account. For example: `alice@gmail.com`. * `{group_email}`: An email address that represents a Google group. For example, `viewers@gmail.com`. */
@@ -514,6 +591,8 @@ export interface SasPortalPolicy {
   assignments?: SasPortalAssignmentList | undefined;
 }
 export interface ListCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of customers to return in the response. */
   pageSize?: number | undefined;
   /** A pagination token returned from a previous call to ListCustomers that indicates where this listing should continue from. */
@@ -528,6 +607,8 @@ export interface SasPortalListCustomersResponse {
   customers?: SasPortalCustomerList | undefined;
 }
 export interface ListCustomersDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A pagination token returned from a previous call to ListDeployments that indicates where this listing should continue from. */
   pageToken?: string | undefined;
   /** Required. The parent resource name, for example, "nodes/1", customer/1/nodes/2. */
@@ -546,6 +627,8 @@ export interface SasPortalListDeploymentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomersDeploymentsDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
   /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
@@ -564,6 +647,8 @@ export interface SasPortalListDevicesResponse {
   devices?: SasPortalDeviceList | undefined;
 }
 export interface ListCustomersDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
   pageToken?: string | undefined;
   /** Required. The name of the parent resource. */
@@ -574,6 +659,8 @@ export interface ListCustomersDevicesRequest {
   pageSize?: number | undefined;
 }
 export interface ListCustomersNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no nodes are filtered. */
   filter?: string | undefined;
   /** A pagination token returned from a previous call to ListNodes that indicates where this listing should continue from. */
@@ -592,6 +679,8 @@ export interface SasPortalListNodesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomersNodesDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A pagination token returned from a previous call to ListDeployments that indicates where this listing should continue from. */
   pageToken?: string | undefined;
   /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no deployments are filtered. */
@@ -602,6 +691,8 @@ export interface ListCustomersNodesDeploymentsRequest {
   pageSize?: number | undefined;
 }
 export interface ListCustomersNodesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
   pageSize?: number | undefined;
   /** Required. The name of the parent resource. */
@@ -612,6 +703,8 @@ export interface ListCustomersNodesDevicesRequest {
   filter?: string | undefined;
 }
 export interface ListCustomersNodesNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, for example, "nodes/1". */
   parent: string;
   /** A pagination token returned from a previous call to ListNodes that indicates where this listing should continue from. */
@@ -621,7 +714,10 @@ export interface ListCustomersNodesNodesRequest {
   /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no nodes are filtered. */
   filter?: string | undefined;
 }
-export interface ListGcpProjectDeploymentsCustomersRequest {}
+export interface ListGcpProjectDeploymentsCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Deployment associated with the GCP project. Includes whether SAS analytics has been enabled or not. */
 export interface SasPortalGcpProjectDeployment {
   /** Deployment associated with the GCP project. */
@@ -635,7 +731,10 @@ export interface SasPortalListGcpProjectDeploymentsResponse {
   /** Optional. Deployments associated with the GCP project */
   deployments?: SasPortalGcpProjectDeploymentList | undefined;
 }
-export interface ListLegacyOrganizationsCustomersRequest {}
+export interface ListLegacyOrganizationsCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Organization details. */
 export interface SasPortalOrganization {
   /** Id of organization */
@@ -650,6 +749,8 @@ export interface SasPortalListLegacyOrganizationsResponse {
   organizations?: SasPortalOrganizationList | undefined;
 }
 export interface ListNodesDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of deployments to return in the response. */
   pageSize?: number | undefined;
   /** A pagination token returned from a previous call to ListDeployments that indicates where this listing should continue from. */
@@ -660,6 +761,8 @@ export interface ListNodesDeploymentsRequest {
   filter?: string | undefined;
 }
 export interface ListNodesDeploymentsDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
   pageSize?: number | undefined;
   /** Required. The name of the parent resource. */
@@ -670,6 +773,8 @@ export interface ListNodesDeploymentsDevicesRequest {
   pageToken?: string | undefined;
 }
 export interface ListNodesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
   pageToken?: string | undefined;
   /** The filter expression. The filter should have one of the following formats: "sn=123454" or "display_name=MyDevice". sn corresponds to serial number of the device. The filter is case insensitive. */
@@ -680,6 +785,8 @@ export interface ListNodesDevicesRequest {
   parent: string;
 }
 export interface ListNodesNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of nodes to return in the response. */
   pageSize?: number | undefined;
   /** Required. The parent resource name, for example, "nodes/1". */
@@ -690,6 +797,8 @@ export interface ListNodesNodesRequest {
   pageToken?: string | undefined;
 }
 export interface ListNodesNodesDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no deployments are filtered. */
   filter?: string | undefined;
   /** A pagination token returned from a previous call to ListDeployments that indicates where this listing should continue from. */
@@ -700,6 +809,8 @@ export interface ListNodesNodesDeploymentsRequest {
   parent: string;
 }
 export interface ListNodesNodesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
   pageSize?: number | undefined;
   /** Required. The name of the parent resource. */
@@ -710,6 +821,8 @@ export interface ListNodesNodesDevicesRequest {
   pageToken?: string | undefined;
 }
 export interface ListNodesNodesNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of nodes to return in the response. */
   pageSize?: number | undefined;
   /** Required. The parent resource name, for example, "nodes/1". */
@@ -724,7 +837,10 @@ export interface SasPortalMigrateOrganizationRequest {
   /** Required. Id of the SAS organization to be migrated. */
   organizationId?: string | undefined;
 }
-export interface MigrateOrganizationCustomersRequest extends SasPortalMigrateOrganizationRequest {}
+export interface MigrateOrganizationCustomersRequest extends SasPortalMigrateOrganizationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
@@ -755,6 +871,8 @@ export interface SasPortalMoveDeploymentRequest {
   destination?: string | undefined;
 }
 export interface MoveCustomersDeploymentsRequest extends SasPortalMoveDeploymentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the deployment to move. */
   name: string;
 }
@@ -764,6 +882,8 @@ export interface SasPortalMoveDeviceRequest {
   destination?: string | undefined;
 }
 export interface MoveCustomersDevicesRequest extends SasPortalMoveDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device to move. */
   name: string;
 }
@@ -773,68 +893,94 @@ export interface SasPortalMoveNodeRequest {
   destination?: string | undefined;
 }
 export interface MoveCustomersNodesRequest extends SasPortalMoveNodeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the node to move. */
   name: string;
 }
 export interface MoveDeploymentsDevicesRequest extends SasPortalMoveDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device to move. */
   name: string;
 }
 export interface MoveNodesDeploymentsRequest extends SasPortalMoveDeploymentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the deployment to move. */
   name: string;
 }
 export interface MoveNodesDevicesRequest extends SasPortalMoveDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device to move. */
   name: string;
 }
 export interface MoveNodesNodesRequest extends SasPortalMoveNodeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the node to move. */
   name: string;
 }
 export interface PatchCustomersRequest extends Omit<SasPortalCustomer, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Resource name of the customer. */
   name: string;
   /** Fields to be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchCustomersDeploymentsRequest extends Omit<SasPortalDeployment, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Fields to be updated. */
   updateMask?: string | undefined;
   /** Output only. Resource name. */
   name: string;
 }
 export interface PatchCustomersDevicesRequest extends Omit<SasPortalDevice, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource path name. */
   name: string;
   /** Fields to be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchCustomersNodesRequest extends Omit<SasPortalNode, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Fields to be updated. */
   updateMask?: string | undefined;
   /** Output only. Resource name. */
   name: string;
 }
 export interface PatchDeploymentsDevicesRequest extends Omit<SasPortalDevice, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource path name. */
   name: string;
   /** Fields to be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchNodesDeploymentsRequest extends Omit<SasPortalDeployment, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Fields to be updated. */
   updateMask?: string | undefined;
   /** Output only. Resource name. */
   name: string;
 }
 export interface PatchNodesDevicesRequest extends Omit<SasPortalDevice, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Fields to be updated. */
   updateMask?: string | undefined;
   /** Output only. The resource path name. */
   name: string;
 }
 export interface PatchNodesNodesRequest extends Omit<SasPortalNode, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Fields to be updated. */
   updateMask?: string | undefined;
   /** Output only. Resource name. */
@@ -849,7 +995,10 @@ export interface SasPortalProvisionDeploymentRequest {
   /** Optional. If this field is set, and a new SAS Portal Deployment needs to be created, its display name will be set to the value of this field. */
   newDeploymentDisplayName?: string | undefined;
 }
-export interface ProvisionDeploymentCustomersRequest extends SasPortalProvisionDeploymentRequest {}
+export interface ProvisionDeploymentCustomersRequest extends SasPortalProvisionDeploymentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response for [ProvisionDeployment]. [spectrum.sas.portal.v1alpha1.Provisioning.ProvisionDeployment]. */
 export interface SasPortalProvisionDeploymentResponse {
   /** Optional. Optional error message if the provisioning request is not successful. */
@@ -864,27 +1013,39 @@ export interface SasPortalSetPolicyRequest {
   /** Required. The policy to be applied to the `resource`. */
   policy?: SasPortalPolicy | undefined;
 }
-export interface SetPoliciesRequest extends SasPortalSetPolicyRequest {}
+export interface SetPoliciesRequest extends SasPortalSetPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Request for the SetupSasAnalytics rpc. */
 export interface SasPortalSetupSasAnalyticsRequest {
   /** Optional. User id to setup analytics for, if not provided the user id associated with the project is used. optional */
   userId?: string | undefined;
 }
-export interface SetupSasAnalyticsCustomersRequest extends SasPortalSetupSasAnalyticsRequest {}
+export interface SetupSasAnalyticsCustomersRequest extends SasPortalSetupSasAnalyticsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Request for SignDevice. */
 export interface SasPortalSignDeviceRequest {
   /** Required. The device to sign. The device fields name, fcc_id and serial_number must be set. The user_id field must be set. */
   device?: SasPortalDevice | undefined;
 }
 export interface SignDeviceCustomersDevicesRequest extends SasPortalSignDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource path name. */
   name: string;
 }
 export interface SignDeviceDeploymentsDevicesRequest extends SasPortalSignDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource path name. */
   name: string;
 }
 export interface SignDeviceNodesDevicesRequest extends SasPortalSignDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource path name. */
   name: string;
 }
@@ -895,7 +1056,10 @@ export interface SasPortalTestPermissionsRequest {
   /** The set of permissions to check for the `resource`. */
   permissions?: StringList | undefined;
 }
-export interface TestPoliciesRequest extends SasPortalTestPermissionsRequest {}
+export interface TestPoliciesRequest extends SasPortalTestPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response message for `TestPermissions` method. */
 export interface SasPortalTestPermissionsResponse {
   /** A set of permissions that the caller is allowed. */
@@ -909,14 +1073,20 @@ export interface SasPortalUpdateSignedDeviceRequest {
   encodedDevice?: string | undefined;
 }
 export interface UpdateSignedCustomersDevicesRequest extends SasPortalUpdateSignedDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device to update. */
   name: string;
 }
 export interface UpdateSignedDeploymentsDevicesRequest extends SasPortalUpdateSignedDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device to update. */
   name: string;
 }
 export interface UpdateSignedNodesDevicesRequest extends SasPortalUpdateSignedDeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the device to update. */
   name: string;
 }
@@ -929,7 +1099,10 @@ export interface SasPortalValidateInstallerRequest {
   /** Required. Secret returned by the GenerateSecret. */
   secret?: string | Redacted.Redacted<string> | undefined;
 }
-export interface ValidateInstallerRequest extends SasPortalValidateInstallerRequest {}
+export interface ValidateInstallerRequest extends SasPortalValidateInstallerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response for ValidateInstaller. */
 export interface SasPortalValidateInstallerResponse {}
 export type CreateCustomersDeploymentsError =
@@ -2586,6 +2759,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1216, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2605,6 +2779,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2624,6 +2799,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2643,6 +2819,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(1216, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2662,6 +2839,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(544, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2681,6 +2859,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2700,6 +2879,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(1216, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2719,6 +2899,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2749,6 +2930,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2768,6 +2950,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2787,6 +2970,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2806,6 +2990,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2825,6 +3010,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2842,6 +3028,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2864,6 +3051,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2880,6 +3068,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2896,6 +3085,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2912,6 +3102,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2928,6 +3119,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2944,6 +3136,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2960,6 +3153,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           body: S.optional(__S(240, __c15, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -2982,6 +3176,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2998,6 +3193,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3014,6 +3210,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3030,6 +3227,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3046,6 +3244,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3062,6 +3261,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3078,6 +3278,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3094,6 +3295,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3110,6 +3312,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3128,6 +3331,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(544, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3164,6 +3368,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3185,7 +3390,12 @@ function __c36(j: number): any {
       ).annotate({ identifier: "SasPortalGetPolicyRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(576, __c36, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(576, __c36, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha1/policies:get",
@@ -3220,6 +3430,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3250,6 +3461,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3282,6 +3494,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3314,6 +3527,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3333,6 +3547,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3363,6 +3578,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3382,6 +3598,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3401,6 +3618,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3422,6 +3640,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3574,7 +3793,9 @@ function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1alpha1/customers:listGcpProjectDeployments",
@@ -3603,7 +3824,9 @@ function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1alpha1/customers:listLegacyOrganizations",
@@ -3633,6 +3856,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3652,6 +3876,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3671,6 +3896,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3690,6 +3916,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3709,6 +3936,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3728,6 +3956,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3747,6 +3976,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3771,7 +4001,12 @@ function __c61(j: number): any {
       ).annotate({ identifier: "SasPortalMigrateOrganizationRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(976, __c61, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(976, __c61, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha1/customers:migrateOrganization",
@@ -3814,6 +4049,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3833,6 +4069,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(1040, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3862,6 +4099,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(1040, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3881,6 +4119,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(1040, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3900,6 +4139,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(1040, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3919,6 +4159,7 @@ function __c69(j: number): any {
         S.Extend(
           __S(1040, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3938,6 +4179,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(1040, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3957,6 +4199,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(1040, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3976,6 +4219,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(1216, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3996,6 +4240,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(544, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -4016,6 +4261,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4036,6 +4282,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(1216, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4067,6 +4314,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(1216, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -4087,6 +4335,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4107,6 +4356,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(544, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -4127,6 +4377,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -4147,6 +4398,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(1216, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -4172,7 +4424,12 @@ function __c82(j: number): any {
       ).annotate({ identifier: "SasPortalProvisionDeploymentRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1312, __c82, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1312, __c82, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha1/customers:provisionDeployment",
@@ -4200,7 +4457,12 @@ function __c83(j: number): any {
       ).annotate({ identifier: "SasPortalSetPolicyRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1328, __c83, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1328, __c83, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha1/policies:set",
@@ -4220,7 +4482,12 @@ function __c84(j: number): any {
       ).annotate({ identifier: "SasPortalSetupSasAnalyticsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1344, __c84, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1344, __c84, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha1/customers:setupSasAnalytics",
@@ -4237,6 +4504,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(1376, __c86, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4266,6 +4534,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(1376, __c86, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4285,6 +4554,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(544, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4304,6 +4574,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(1376, __c86, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4327,7 +4598,12 @@ function __c90(j: number): any {
       ).annotate({ identifier: "SasPortalTestPermissionsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1440, __c90, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1440, __c90, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha1/policies:test",
@@ -4350,6 +4626,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4369,6 +4646,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4388,6 +4666,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4412,7 +4691,12 @@ function __c94(j: number): any {
       ).annotate({ identifier: "SasPortalValidateInstallerRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1504, __c94, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1504, __c94, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha1/installer:validate",
@@ -4429,6 +4713,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

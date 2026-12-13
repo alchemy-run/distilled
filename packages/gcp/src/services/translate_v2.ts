@@ -94,6 +94,8 @@ export interface DetectDetectionsRequest extends DetectLanguageRequest {
   bearer_token?: string | Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
 }
 export interface DetectionsResourceItem {
   /** The language we detected. */
@@ -115,6 +117,8 @@ export interface ListDetectionsRequest {
   bearer_token?: string | Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The input text upon which to perform language detection. Repeat this parameter to perform language detection on multiple text inputs. */
   q: StringList;
 }
@@ -123,6 +127,8 @@ export interface ListLanguagesRequest {
   bearer_token?: string | Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The model type for which supported languages should be returned. */
   model?: string | undefined;
   /** The language to use to return localized, human readable names of supported languages. */
@@ -145,6 +151,8 @@ export interface ListTranslationsRequest {
   bearer_token?: string | Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The customization id for translate */
   cid?: StringList | undefined;
   /** The language of the source text, set to one of the language codes listed in Language Support. If the source language is not specified, the API will attempt to identify the source language automatically and return it within the response. */
@@ -190,6 +198,8 @@ export interface TranslateTranslationsRequest extends TranslateTextRequest {
   bearer_token?: string | Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
 }
 export type DetectDetectionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Detects the language of text within a request. */
@@ -297,6 +307,7 @@ function __c0(j: number): any {
           S.Struct({
             bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
             pp: S.optional(S.Boolean.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -343,6 +354,7 @@ function __c3(j: number): any {
         S.Struct({
           bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           pp: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           q: __S(8, __c2, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -361,6 +373,7 @@ function __c4(j: number): any {
         S.Struct({
           bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           pp: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           model: S.optional(S.String.pipe(T.Query())),
           target: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -395,6 +408,7 @@ function __c5(j: number): any {
         S.Struct({
           bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           pp: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           cid: S.optional(__S(8, __c2, 0).pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           target: S.String.pipe(T.Query()),
@@ -450,6 +464,7 @@ function __c7(j: number): any {
           S.Struct({
             bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
             pp: S.optional(S.Boolean.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({

@@ -61,6 +61,8 @@ export type GetProtectedResourcesSummaryProjectsLocationsKeyRingsCryptoKeysFallb
   | "FALLBACK_SCOPE_UNSPECIFIED"
   | "FALLBACK_SCOPE_PROJECT";
 export interface GetProtectedResourcesSummaryProjectsLocationsKeyRingsCryptoKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The scope to use if the kms organization service account is not configured. */
   fallbackScope?:
     | GetProtectedResourcesSummaryProjectsLocationsKeyRingsCryptoKeysFallbackScopeEnum
@@ -101,6 +103,8 @@ export interface GoogleCloudKmsInventoryV1ProtectedResourcesSummary {
   projectCount?: number | undefined;
 }
 export interface ListProjectsCryptoKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of keys to return. The service may return fewer than this value. If unspecified, at most 1000 keys will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Optional. Pass this into a subsequent request in order to receive the next page of results. */
@@ -382,6 +386,8 @@ export interface GoogleCloudKmsInventoryV1ListCryptoKeysResponse {
   cryptoKeys?: GoogleCloudKmsV1CryptoKeyList | undefined;
 }
 export interface SearchOrganizationsProtectedResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A list of resource types that this request searches for. If empty, it will search all the [trackable resource types](https://cloud.google.com/kms/docs/view-key-usage#tracked-resource-types). Regular expressions are also supported. For example: * `compute.googleapis.com.*` snapshots resources whose type starts with `compute.googleapis.com`. * `.*Image` snapshots resources whose type ends with `Image`. * `.*Image.*` snapshots resources whose type contains `Image`. See [RE2](https://github.com/google/re2/wiki/Syntax) for all supported regular expression syntax. If the regular expression does not match any supported resource type, an INVALID_ARGUMENT error will be returned. */
   resourceTypes?: StringList | undefined;
   /** A page token, received from a previous KeyTrackingService.SearchProtectedResources call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to KeyTrackingService.SearchProtectedResources must match the call that provided the page token. */
@@ -426,6 +432,8 @@ export interface GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse {
   protectedResources?: GoogleCloudKmsInventoryV1ProtectedResourceList | undefined;
 }
 export interface SearchProjectsProtectedResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous KeyTrackingService.SearchProtectedResources call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to KeyTrackingService.SearchProtectedResources must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The resource name of the CryptoKey. */
@@ -536,6 +544,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fallbackScope: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -582,6 +591,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -694,6 +704,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceTypes: S.optional(__S(48, __c3, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           scope: S.String.pipe(T.Label()),
@@ -742,6 +753,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           cryptoKey: S.optional(S.String.pipe(T.Query())),
           resourceTypes: S.optional(__S(48, __c3, 0).pipe(T.Query())),

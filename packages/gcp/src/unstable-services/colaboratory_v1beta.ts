@@ -116,6 +116,8 @@ export interface Runtime {
   connectionInfo?: ConnectionInfo | undefined;
 }
 export interface CreateRuntimesRequest extends Runtime {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique identifier for this request. This request is only idempotent if a `request_id` is provided. See [AIP-155](https://google.aip.dev/155) for more details. If provided, the request ID must be in UUID4 format per https://linter.aip.dev/155/request-id-format. */
   requestId?: string | undefined;
   /** Optional. A unique identifier for the runtime. If not supplied, a random ID will be generated. If a runtime with the given ID owned by the requesting user already exists, a completed Operation with an [`ALREADY_EXISTS` (code: 6)](https://github.com/googleapis/googleapis/blob/437254f595a380cd9323111700ce0fcf9d6d2c21/google/rpc/code.proto#L84) error will be returned. See [AIP-133](https://google.aip.dev/133#user-specified-ids) for more details. The ID must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034), specifically: - 1 to 63 characters - Lower-case letters, digits, and hyphens - Start with a letter - End with a letter or digit */
@@ -146,6 +148,8 @@ export interface Operation {
   response?: DocumentMap | undefined;
 }
 export interface DeleteRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the runtime to unassign. Format: `runtimes/{runtime_id}`. */
   name: string;
   /** Optional. If set to `true`, and the runtime is not found, the request will succeed but no action will be taken on the server. */
@@ -154,10 +158,14 @@ export interface DeleteRuntimesRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the runtime to retrieve. Format: `runtimes/{runtime_id}`. */
   name: string;
 }
 export interface GetSubscriptionV1betaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription to retrieve. The only valid value is "subscription". */
   name: string;
 }
@@ -173,14 +181,20 @@ export interface Subscription {
   /** Identifier. Name of the subscription. This will always be "subscription". */
   name?: string | undefined;
 }
-export interface ListRuntimesRequest {}
+export interface ListRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type RuntimeList = Array<Runtime>;
 /** Response message for `ListRuntimes`. */
 export interface ListRuntimesResponse {
   /** The list of runtimes assigned to the requesting user. */
   runtimes?: RuntimeList | undefined;
 }
-export interface ListRuntimespecsRequest {}
+export interface ListRuntimespecsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A specification of a runtime. */
 export interface RuntimeSpec {
   /** Output only. Whether the requesting user is eligible for the runtime spec. */
@@ -310,6 +324,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(9, __c1, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             runtimeId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -383,6 +398,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -402,6 +418,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -418,6 +435,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -440,7 +458,9 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1beta/runtimes",
@@ -462,7 +482,9 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1beta/runtimespecs",

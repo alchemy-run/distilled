@@ -311,6 +311,8 @@ export interface AddonsProjectsZonesClustersRequest extends Omit<
   SetAddonsConfigRequest,
   "zone" | "projectId" | "clusterId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
@@ -498,6 +500,8 @@ export interface AutoscalingProjectsZonesClustersNodePoolsRequest extends Omit<
   SetNodePoolAutoscalingRequest,
   "clusterId" | "nodePoolId" | "projectId" | "zone"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -522,6 +526,8 @@ export interface CancelProjectsLocationsOperationsRequest extends Omit<
   CancelOperationRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, operation id) of the operation to cancel. Specified in the format `projects/*\/locations/*\/operations/*`. */
   name: string;
 }
@@ -531,6 +537,8 @@ export interface CancelProjectsZonesOperationsRequest extends Omit<
   CancelOperationRequest,
   "zone" | "operationId" | "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
   /** Deprecated. The server-assigned `name` of the operation. This field has been deprecated and replaced by the name field. */
@@ -539,6 +547,8 @@ export interface CancelProjectsZonesOperationsRequest extends Omit<
   zone: string;
 }
 export interface CheckAutopilotCompatibilityProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to retrieve. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -577,10 +587,14 @@ export interface CompleteControlPlaneUpgradeRequest {
   version?: string | undefined;
 }
 export interface CompleteControlPlaneUpgradeProjectsLocationsClustersRequest extends CompleteControlPlaneUpgradeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to complete upgrade. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
 export interface CompleteControlPlaneUpgradeProjectsZonesClustersRequest extends CompleteControlPlaneUpgradeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to complete upgrade. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -599,6 +613,8 @@ export interface CompleteIpRotationProjectsLocationsClustersRequest extends Omit
   CompleteIPRotationRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster name) of the cluster to complete IP rotation. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -606,6 +622,8 @@ export interface CompleteIpRotationProjectsZonesClustersRequest extends Omit<
   CompleteIPRotationRequest,
   "zone" | "clusterId" | "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -616,6 +634,8 @@ export interface CompleteIpRotationProjectsZonesClustersRequest extends Omit<
 /** CompleteNodePoolUpgradeRequest sets the name of target node pool to complete upgrade. */
 export interface CompleteNodePoolUpgradeRequest {}
 export interface CompleteUpgradeProjectsLocationsClustersNodePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster, node pool id) of the node pool to complete upgrade. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name: string;
   /** Request body */
@@ -696,6 +716,8 @@ export interface AcceleratorNetworkProfile {
   autoConfig?: AcceleratorAutoConfig | undefined;
 }
 export interface CreateProjectsLocationsAcceleratorNetworkProfilesRequest extends AcceleratorNetworkProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource in which this profile will be created. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Required. The ID to use for the AcceleratorNetworkProfile, which will become the final component of the profile's resource name. This ID must be unique within the project and location across all clusters. */
@@ -3114,6 +3136,8 @@ export interface CreateProjectsLocationsClustersRequest extends Omit<
   CreateClusterRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent (project and location) where the cluster will be created. Specified in the format `projects/*\/locations/*`. */
   parent: string;
 }
@@ -3134,6 +3158,8 @@ export interface CreateProjectsLocationsClustersNodePoolsRequest extends Omit<
   CreateNodePoolRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent (project, location, cluster name) where the node pool will be created. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   parent: string;
 }
@@ -3141,6 +3167,8 @@ export interface CreateProjectsZonesClustersRequest extends Omit<
   CreateClusterRequest,
   "projectId" | "zone"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
   projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
@@ -3150,6 +3178,8 @@ export interface CreateProjectsZonesClustersNodePoolsRequest extends Omit<
   CreateNodePoolRequest,
   "zone" | "clusterId" | "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the parent field. */
   clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
@@ -3158,10 +3188,14 @@ export interface CreateProjectsZonesClustersNodePoolsRequest extends Omit<
   projectId: string;
 }
 export interface DeleteProjectsLocationsAcceleratorNetworkProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the AcceleratorNetworkProfile to delete. Format: projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile} */
   name: string;
 }
 export interface DeleteProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -3172,6 +3206,8 @@ export interface DeleteProjectsLocationsClustersRequest {
   clusterId?: string | undefined;
 }
 export interface DeleteProjectsLocationsClustersNodePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
@@ -3184,6 +3220,8 @@ export interface DeleteProjectsLocationsClustersNodePoolsRequest {
   name: string;
 }
 export interface DeleteProjectsZonesClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -3194,6 +3232,8 @@ export interface DeleteProjectsZonesClustersRequest {
   clusterId: string;
 }
 export interface DeleteProjectsZonesClustersNodePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
   /** Deprecated. The name of the node pool to delete. This field has been deprecated and replaced by the name field. */
@@ -3206,6 +3246,8 @@ export interface DeleteProjectsZonesClustersNodePoolsRequest {
   projectId: string;
 }
 export interface FetchClusterUpgradeInfoProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** API request version that initiates this operation. */
   version?: string | undefined;
   /** Required. The name (project, location, cluster) of the cluster to get. Specified in the format `projects/*\/locations/*\/clusters/*` or `projects/*\/zones/*\/clusters/*`. */
@@ -3282,12 +3324,16 @@ export interface ClusterUpgradeInfo {
   autoUpgradeStatus?: ClusterUpgradeInfoAutoUpgradeStatusItemEnumList | undefined;
 }
 export interface FetchClusterUpgradeInfoProjectsZonesClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** API request version that initiates this operation. */
   version?: string | undefined;
   /** Required. The name (project, location, cluster) of the cluster to get. Specified in the format `projects/*\/locations/*\/clusters/*` or `projects/*\/zones/*\/clusters/*`. */
   name: string;
 }
 export interface FetchNodePoolUpgradeInfoProjectsLocationsClustersNodePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** API request version that initiates this operation. */
   version?: string | undefined;
   /** Required. The name (project, location, cluster, node pool) of the node pool to get. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*` or `projects/*\/zones/*\/clusters/*\/nodePools/*`. */
@@ -3333,12 +3379,16 @@ export interface NodePoolUpgradeInfo {
   customImageInfo?: CustomImageInfo | undefined;
 }
 export interface FetchNodePoolUpgradeInfoProjectsZonesClustersNodePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name (project, location, cluster, node pool) of the node pool to get. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*` or `projects/*\/zones/*\/clusters/*\/nodePools/*`. */
   name: string;
   /** API request version that initiates this operation. */
   version?: string | undefined;
 }
 export interface GetJwksProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The cluster (project, location, cluster name) to get keys for. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   parent: string;
 }
@@ -3381,6 +3431,8 @@ export interface GetJSONWebKeysResponse {
   cacheHeader?: HttpCacheControlResponseHeader | undefined;
 }
 export interface GetOpenid_configurationProjectsLocationsClustersWell_knownRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The cluster (project, location, cluster name) to get the discovery document for. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   parent: string;
 }
@@ -3404,10 +3456,14 @@ export interface GetOpenIDConfigResponse {
   jwks_uri?: string | undefined;
 }
 export interface GetProjectsLocationsAcceleratorNetworkProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the AcceleratorNetworkProfile to retrieve. Format: projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile} */
   name: string;
 }
 export interface GetProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -3418,6 +3474,8 @@ export interface GetProjectsLocationsClustersRequest {
   clusterId?: string | undefined;
 }
 export interface GetProjectsLocationsClustersNodePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster, node pool id) of the node pool to get. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name: string;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
@@ -3430,6 +3488,8 @@ export interface GetProjectsLocationsClustersNodePoolsRequest {
   zone?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -3440,6 +3500,8 @@ export interface GetProjectsLocationsOperationsRequest {
   operationId?: string | undefined;
 }
 export interface GetProjectsZonesClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -3450,6 +3512,8 @@ export interface GetProjectsZonesClustersRequest {
   clusterId: string;
 }
 export interface GetProjectsZonesClustersNodePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the node pool. This field has been deprecated and replaced by the name field. */
   nodePoolId: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -3462,6 +3526,8 @@ export interface GetProjectsZonesClustersNodePoolsRequest {
   zone: string;
 }
 export interface GetProjectsZonesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, operation id) of the operation to get. Specified in the format `projects/*\/locations/*\/operations/*`. */
   name?: string | undefined;
   /** Deprecated. The server-assigned `name` of the operation. This field has been deprecated and replaced by the name field. */
@@ -3472,6 +3538,8 @@ export interface GetProjectsZonesOperationsRequest {
   projectId: string;
 }
 export interface GetServerConfigProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) to return operations for. This field has been deprecated and replaced by the name field. */
@@ -3545,6 +3613,8 @@ export interface ServerConfig {
   defaultClusterVersion?: string | undefined;
 }
 export interface GetServerconfigProjectsZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) to return operations for. This field has been deprecated and replaced by the name field. */
   zone: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -3569,6 +3639,8 @@ export interface LegacyAbacProjectsZonesClustersRequest extends Omit<
   SetLegacyAbacRequest,
   "zone" | "projectId" | "clusterId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -3577,6 +3649,8 @@ export interface LegacyAbacProjectsZonesClustersRequest extends Omit<
   clusterId: string;
 }
 export interface ListProjectsAggregatedUsableSubnetworksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project where subnetworks are usable. Specified in the format `projects/*`. */
   parent: string;
   /** Filtering currently only supports equality on the networkProjectId and must be in the form: "networkProjectId=[PROJECTID]", where `networkProjectId` is the project which owns the listed subnetworks. This defaults to the parent project ID. */
@@ -3624,6 +3698,8 @@ export interface ListUsableSubnetworksResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Contains the name of the resource requested. Specified in the format `projects/*`. */
   parent: string;
 }
@@ -3646,6 +3722,8 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAcceleratorNetworkProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListAcceleratorNetworkProfiles` call. */
   pageToken?: string | undefined;
   /** Required. The parent resource in which to list the profiles. Format: projects/{project}/locations/{location} */
@@ -3662,6 +3740,8 @@ export interface ListAcceleratorNetworkProfilesResponse {
   acceleratorNetworkProfiles?: AcceleratorNetworkProfileList | undefined;
 }
 export interface ListProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
   projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides, or "-" for all zones. This field has been deprecated and replaced by the parent field. */
@@ -3678,6 +3758,8 @@ export interface ListClustersResponse {
   clusters?: ClusterList | undefined;
 }
 export interface ListProjectsLocationsClustersNodePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
   zone?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
@@ -3693,6 +3775,8 @@ export interface ListNodePoolsResponse {
   nodePools?: NodePoolList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) to return operations for, or `-` for all zones. This field has been deprecated and replaced by the parent field. */
   zone?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
@@ -3709,6 +3793,8 @@ export interface ListOperationsResponse {
   missingZones?: StringList | undefined;
 }
 export interface ListProjectsZonesClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent (project and location) where the clusters will be listed. Specified in the format `projects/*\/locations/*`. Location "-" matches all zones and all regions. */
   parent?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides, or "-" for all zones. This field has been deprecated and replaced by the parent field. */
@@ -3717,6 +3803,8 @@ export interface ListProjectsZonesClustersRequest {
   projectId: string;
 }
 export interface ListProjectsZonesClustersNodePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent (project, location, cluster name) where the node pools will be listed. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   parent?: string | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the parent field. */
@@ -3727,6 +3815,8 @@ export interface ListProjectsZonesClustersNodePoolsRequest {
   zone: string;
 }
 export interface ListProjectsZonesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) to return operations for, or `-` for all zones. This field has been deprecated and replaced by the parent field. */
   zone: string;
   /** The parent (project and location) where the operations will be listed. Specified in the format `projects/*\/locations/*`. Location "-" matches all zones and all regions. */
@@ -3751,6 +3841,8 @@ export interface LocationsProjectsZonesClustersRequest extends Omit<
   SetLocationsRequest,
   "projectId" | "zone" | "clusterId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -3775,6 +3867,8 @@ export interface LoggingProjectsZonesClustersRequest extends Omit<
   SetLoggingServiceRequest,
   "zone" | "projectId" | "clusterId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -3799,6 +3893,8 @@ export interface MasterProjectsZonesClustersRequest extends Omit<
   UpdateMasterRequest,
   "zone" | "projectId" | "clusterId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -3823,6 +3919,8 @@ export interface MonitoringProjectsZonesClustersRequest extends Omit<
   SetMonitoringServiceRequest,
   "projectId" | "clusterId" | "zone"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -3849,6 +3947,8 @@ export interface ResourceLabelsProjectsZonesClustersRequest extends Omit<
   SetLabelsRequest,
   "clusterId" | "projectId" | "zone"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -3875,6 +3975,8 @@ export interface RollbackProjectsLocationsClustersNodePoolsRequest extends Omit<
   RollbackNodePoolUpgradeRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster, node pool id) of the node poll to rollback upgrade. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name: string;
 }
@@ -3882,6 +3984,8 @@ export interface RollbackProjectsZonesClustersNodePoolsRequest extends Omit<
   RollbackNodePoolUpgradeRequest,
   "nodePoolId" | "clusterId" | "zone" | "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster to rollback. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The name of the node pool to rollback. This field has been deprecated and replaced by the name field. */
@@ -3895,6 +3999,8 @@ export interface SetAddonsProjectsLocationsClustersRequest extends Omit<
   SetAddonsConfigRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to set addons. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -3902,6 +4008,8 @@ export interface SetAutoscalingProjectsLocationsClustersNodePoolsRequest extends
   SetNodePoolAutoscalingRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster, node pool) of the node pool to set autoscaler settings. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name: string;
 }
@@ -3909,6 +4017,8 @@ export interface SetLegacyAbacProjectsLocationsClustersRequest extends Omit<
   SetLegacyAbacRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster name) of the cluster to set legacy abac. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -3916,6 +4026,8 @@ export interface SetLocationsProjectsLocationsClustersRequest extends Omit<
   SetLocationsRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to set locations. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -3923,6 +4035,8 @@ export interface SetLoggingProjectsLocationsClustersRequest extends Omit<
   SetLoggingServiceRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to set logging. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -3943,6 +4057,8 @@ export interface SetMaintenancePolicyProjectsLocationsClustersRequest extends Om
   SetMaintenancePolicyRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster name) of the cluster to set maintenance policy. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -3950,6 +4066,8 @@ export interface SetMaintenancePolicyProjectsZonesClustersRequest extends Omit<
   SetMaintenancePolicyRequest,
   "zone" | "projectId" | "clusterId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. */
   zone: string;
   /** Required. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). */
@@ -3976,6 +4094,8 @@ export interface SetManagementProjectsLocationsClustersNodePoolsRequest extends 
   SetNodePoolManagementRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster, node pool id) of the node pool to set management properties. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name: string;
 }
@@ -3983,6 +4103,8 @@ export interface SetManagementProjectsZonesClustersNodePoolsRequest extends Omit
   SetNodePoolManagementRequest,
   "nodePoolId" | "zone" | "clusterId" | "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -4016,6 +4138,8 @@ export interface SetMasterAuthProjectsLocationsClustersRequest extends Omit<
   SetMasterAuthRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to set auth. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -4023,6 +4147,8 @@ export interface SetMasterAuthProjectsZonesClustersRequest extends Omit<
   SetMasterAuthRequest,
   "clusterId" | "projectId" | "zone"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -4034,6 +4160,8 @@ export interface SetMonitoringProjectsLocationsClustersRequest extends Omit<
   SetMonitoringServiceRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to set monitoring. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -4054,6 +4182,8 @@ export interface SetNetworkPolicyProjectsLocationsClustersRequest extends Omit<
   SetNetworkPolicyRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster name) of the cluster to set networking policy. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -4061,6 +4191,8 @@ export interface SetNetworkPolicyProjectsZonesClustersRequest extends Omit<
   SetNetworkPolicyRequest,
   "zone" | "clusterId" | "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
@@ -4072,6 +4204,8 @@ export interface SetResourceLabelsProjectsLocationsClustersRequest extends Omit<
   SetLabelsRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster name) of the cluster to set labels. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -4094,6 +4228,8 @@ export interface SetSizeProjectsLocationsClustersNodePoolsRequest extends Omit<
   SetNodePoolSizeRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster, node pool id) of the node pool to set size. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name: string;
 }
@@ -4101,6 +4237,8 @@ export interface SetSizeProjectsZonesClustersNodePoolsRequest extends Omit<
   SetNodePoolSizeRequest,
   "nodePoolId" | "projectId" | "clusterId" | "zone"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
@@ -4127,6 +4265,8 @@ export interface StartIpRotationProjectsLocationsClustersRequest extends Omit<
   StartIPRotationRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster name) of the cluster to start IP rotation. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -4134,6 +4274,8 @@ export interface StartIpRotationProjectsZonesClustersRequest extends Omit<
   StartIPRotationRequest,
   "clusterId" | "zone" | "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -4145,6 +4287,8 @@ export interface UpdateMasterProjectsLocationsClustersRequest extends Omit<
   UpdateMasterRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to update. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -4414,6 +4558,8 @@ export interface UpdateClusterRequest {
   name?: string | undefined;
 }
 export interface UpdateProjectsLocationsClustersRequest extends Omit<UpdateClusterRequest, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster) of the cluster to update. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
@@ -4525,6 +4671,8 @@ export interface UpdateProjectsLocationsClustersNodePoolsRequest extends Omit<
   UpdateNodePoolRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name (project, location, cluster, node pool) of the node pool to update. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name: string;
 }
@@ -4532,6 +4680,8 @@ export interface UpdateProjectsZonesClustersRequest extends Omit<
   UpdateClusterRequest,
   "zone" | "projectId" | "clusterId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -4543,6 +4693,8 @@ export interface UpdateProjectsZonesClustersNodePoolsRequest extends Omit<
   UpdateNodePoolRequest,
   "projectId" | "zone" | "clusterId" | "nodePoolId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. The name of the node pool to upgrade. This field has been deprecated and replaced by the name field. */
   nodePoolId: string;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
@@ -6315,6 +6467,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(4192, __c131, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6334,6 +6487,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(64, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6366,6 +6520,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(64, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
@@ -6385,6 +6540,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(3136, __c98, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6404,6 +6560,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(227, __c7, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             acceleratorNetworkProfileId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6477,6 +6634,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(512, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8136,6 +8294,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8169,6 +8328,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(512, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
           }),
@@ -8189,6 +8349,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -8208,6 +8369,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8224,6 +8386,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -8243,6 +8406,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
           clusterId: S.optional(S.String.pipe(T.Query())),
           nodePoolId: S.optional(S.String.pipe(T.Query())),
@@ -8263,6 +8427,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           zone: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
@@ -8282,6 +8447,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           zone: S.String.pipe(T.Label()),
           nodePoolId: S.String.pipe(T.Label()),
           clusterId: S.String.pipe(T.Label()),
@@ -8302,6 +8468,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -8363,6 +8530,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -8380,6 +8548,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -8422,6 +8591,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           version: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8439,6 +8609,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8490,6 +8661,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8521,6 +8693,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8537,6 +8710,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -8556,6 +8730,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           clusterId: S.optional(S.String.pipe(T.Query())),
           nodePoolId: S.optional(S.String.pipe(T.Query())),
@@ -8576,6 +8751,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -8595,6 +8771,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           zone: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
@@ -8614,6 +8791,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           nodePoolId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
@@ -8634,6 +8812,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           operationId: S.String.pipe(T.Label()),
           zone: S.String.pipe(T.Label()),
@@ -8653,6 +8832,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -8728,6 +8908,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           zone: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
@@ -8748,6 +8929,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(1824, __c57, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
@@ -8783,6 +8965,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(2016, __c63, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
@@ -8979,6 +9162,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -9027,6 +9211,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9060,6 +9245,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -9087,6 +9273,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -9118,6 +9305,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -9147,6 +9335,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -9178,6 +9367,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           zone: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -9196,6 +9386,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           clusterId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -9215,6 +9406,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           zone: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
@@ -9235,6 +9427,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2464, __c77, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -9270,6 +9463,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             nodePoolId: S.String.pipe(T.Label()),
@@ -9323,6 +9517,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(2624, __c82, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -9358,6 +9553,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             zone: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
@@ -9393,6 +9589,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(2752, __c86, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             zone: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
@@ -9428,6 +9625,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(2816, __c88, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
@@ -9464,6 +9662,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9498,6 +9697,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             nodePoolId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
@@ -9520,6 +9720,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(2016, __c63, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9539,6 +9740,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9558,6 +9760,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(1824, __c57, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9577,6 +9780,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(2464, __c77, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9596,6 +9800,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9634,6 +9839,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(2624, __c82, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9653,6 +9859,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(3232, __c101, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9686,6 +9893,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3232, __c101, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             zone: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
@@ -9707,6 +9915,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9741,6 +9950,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
@@ -9763,6 +9973,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(3424, __c107, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9797,6 +10008,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(3424, __c107, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -9818,6 +10030,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(2752, __c86, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9837,6 +10050,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3552, __c111, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9870,6 +10084,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(3552, __c111, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
@@ -9891,6 +10106,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             operationId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
@@ -9912,6 +10128,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(2816, __c88, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9931,6 +10148,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9965,6 +10183,7 @@ function __c117(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
@@ -9987,6 +10206,7 @@ function __c118(j: number): any {
         S.Extend(
           __S(3808, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10020,6 +10240,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(3808, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -10041,6 +10262,7 @@ function __c121(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10060,6 +10282,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(3939, __c123, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10208,6 +10431,7 @@ function __c124(j: number): any {
         S.Extend(
           __S(4002, __c125, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10291,6 +10515,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(3939, __c123, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -10312,6 +10537,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(4002, __c125, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             nodePoolId: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -10332,6 +10558,7 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10376,6 +10603,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(4192, __c131, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

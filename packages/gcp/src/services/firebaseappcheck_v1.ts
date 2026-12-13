@@ -100,6 +100,8 @@ export class ServiceDisabled
 
 export type StringList = Array<string>;
 export interface BatchGetProjectsAppsAppAttestConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project name shared by all AppAttestConfigs being retrieved, in the format ``` projects/{project_number} ``` The parent collection in the `name` field of any resource being retrieved must match this field, or the entire batch fails. */
   parent: string;
   /** Required. The relative resource names of the AppAttestConfigs to retrieve, in the format ``` projects/{project_number}/apps/{app_id}/appAttestConfig ``` A maximum of 100 objects can be retrieved in a batch. */
@@ -124,6 +126,8 @@ export interface GoogleFirebaseAppcheckV1BatchGetAppAttestConfigsResponse {
   configs?: GoogleFirebaseAppcheckV1AppAttestConfigList | undefined;
 }
 export interface BatchGetProjectsAppsDeviceCheckConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource names of the DeviceCheckConfigs to retrieve, in the format ``` projects/{project_number}/apps/{app_id}/deviceCheckConfig ``` A maximum of 100 objects can be retrieved in a batch. */
   names?: StringList | undefined;
   /** Required. The parent project name shared by all DeviceCheckConfigs being retrieved, in the format ``` projects/{project_number} ``` The parent collection in the `name` field of any resource being retrieved must match this field, or the entire batch fails. */
@@ -150,6 +154,8 @@ export interface GoogleFirebaseAppcheckV1BatchGetDeviceCheckConfigsResponse {
   configs?: GoogleFirebaseAppcheckV1DeviceCheckConfigList | undefined;
 }
 export interface BatchGetProjectsAppsPlayIntegrityConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project name shared by all PlayIntegrityConfigs being retrieved, in the format ``` projects/{project_number} ``` The parent collection in the `name` field of any resource being retrieved must match this field, or the entire batch fails. */
   parent: string;
   /** Required. The relative resource names of the PlayIntegrityConfigs to retrieve, in the format ``` projects/{project_number}/apps/{app_id}/playIntegrityConfig ``` A maximum of 100 objects can be retrieved in a batch. */
@@ -200,6 +206,8 @@ export interface GoogleFirebaseAppcheckV1BatchGetPlayIntegrityConfigsResponse {
   configs?: GoogleFirebaseAppcheckV1PlayIntegrityConfigList | undefined;
 }
 export interface BatchGetProjectsAppsRecaptchaEnterpriseConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource names of the RecaptchaEnterpriseConfigs to retrieve, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaEnterpriseConfig ``` A maximum of 100 objects can be retrieved in a batch. */
   names?: StringList | undefined;
   /** Required. The parent project name shared by all RecaptchaEnterpriseConfigs being retrieved, in the format ``` projects/{project_number} ``` The parent collection in the `name` field of any resource being retrieved must match this field, or the entire batch fails. */
@@ -229,6 +237,8 @@ export interface GoogleFirebaseAppcheckV1BatchGetRecaptchaEnterpriseConfigsRespo
   configs?: GoogleFirebaseAppcheckV1RecaptchaEnterpriseConfigList | undefined;
 }
 export interface BatchGetProjectsAppsRecaptchaV3ConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project name shared by all RecaptchaV3Configs being retrieved, in the format ``` projects/{project_number} ``` The parent collection in the `name` field of any resource being retrieved must match this field, or the entire batch fails. */
   parent: string;
   /** Required. The relative resource names of the RecaptchaV3Configs to retrieve, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaV3Config ``` A maximum of 100 objects can be retrieved in a batch. */
@@ -289,6 +299,8 @@ export interface GoogleFirebaseAppcheckV1BatchUpdateServicesRequest {
   updateMask?: string | undefined;
 }
 export interface BatchUpdateProjectsServicesRequest extends GoogleFirebaseAppcheckV1BatchUpdateServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project name shared by all Service configurations being updated, in the format ``` projects/{project_number} ``` The parent collection in the `name` field of any resource being updated must match this field, or the entire batch fails. */
   parent: string;
 }
@@ -335,6 +347,8 @@ export interface GoogleFirebaseAppcheckV1BatchUpdateResourcePoliciesRequest {
   requests?: GoogleFirebaseAppcheckV1UpdateResourcePolicyRequestList | undefined;
 }
 export interface BatchUpdateProjectsServicesResourcePoliciesRequest extends GoogleFirebaseAppcheckV1BatchUpdateResourcePoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent service name, in the format ``` projects/{project_number}/services/{service_id} ``` The parent collection in the `name` field of any resource being updated must match this field, or the entire batch fails. */
   parent: string;
 }
@@ -359,14 +373,20 @@ export interface GoogleFirebaseAppcheckV1DebugToken {
   name?: string | undefined;
 }
 export interface CreateProjectsAppsDebugTokensRequest extends GoogleFirebaseAppcheckV1DebugToken {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the parent app in which the specified DebugToken will be created, in the format: ``` projects/{project_number}/apps/{app_id} ``` */
   parent: string;
 }
 export interface CreateProjectsServicesResourcePoliciesRequest extends GoogleFirebaseAppcheckV1ResourcePolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the parent Service in which the specified ResourcePolicy will be created, in the format: ``` projects/{project_number}/services/{service_id} ``` Note that the `service_id` element must be a supported service ID. Consult the ResourcePolicy.name field for a list of supported service IDs. */
   parent: string;
 }
 export interface DeleteProjectsAppsDebugTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The checksum to be validated against the current DebugToken, to ensure the client has an up-to-date value before proceeding. This checksum is computed by the server based on the values of fields in the DebugToken object, and can be obtained from the DebugToken object received from the last CreateDebugToken, GetDebugToken, ListDebugTokens, or UpdateDebugToken call. This etag is strongly validated as defined by RFC 7232. */
   etag?: string | undefined;
   /** Required. The relative resource name of the DebugToken to delete, in the format: ``` projects/{project_number}/apps/{app_id}/debugTokens/{debug_token_id} ``` */
@@ -375,6 +395,8 @@ export interface DeleteProjectsAppsDebugTokensRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface DeleteProjectsServicesResourcePoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The checksum to be validated against the current ResourcePolicy, to ensure the client has an up-to-date value before proceeding. This checksum is computed by the server based on the values of fields in the ResourcePolicy object, and can be obtained from the ResourcePolicy object received from the last CreateResourcePolicy, GetResourcePolicy, ListResourcePolicies, UpdateResourcePolicy, or BatchUpdateResourcePolicies call. This etag is strongly validated as defined by RFC 7232. */
   etag?: string | undefined;
   /** Required. The relative resource name of the ResourcePolicy to delete, in the format: ``` projects/{project_number}/services/{service_id}/resourcePolicies/{resource_policy_id} ``` */
@@ -392,6 +414,8 @@ export interface GoogleFirebaseAppcheckV1ExchangeAppAttestAssertionRequest {
   assertion?: string | undefined;
 }
 export interface ExchangeAppAttestAssertionOauthClientsRequest extends GoogleFirebaseAppcheckV1ExchangeAppAttestAssertionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the iOS app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -403,6 +427,8 @@ export interface GoogleFirebaseAppcheckV1AppCheckToken {
   token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface ExchangeAppAttestAssertionProjectsAppsRequest extends GoogleFirebaseAppcheckV1ExchangeAppAttestAssertionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the iOS app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -418,6 +444,8 @@ export interface GoogleFirebaseAppcheckV1ExchangeAppAttestAttestationRequest {
   keyId?: string | undefined;
 }
 export interface ExchangeAppAttestAttestationOauthClientsRequest extends GoogleFirebaseAppcheckV1ExchangeAppAttestAttestationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the iOS app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -429,6 +457,8 @@ export interface GoogleFirebaseAppcheckV1ExchangeAppAttestAttestationResponse {
   appCheckToken?: GoogleFirebaseAppcheckV1AppCheckToken | undefined;
 }
 export interface ExchangeAppAttestAttestationProjectsAppsRequest extends GoogleFirebaseAppcheckV1ExchangeAppAttestAttestationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the iOS app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -442,6 +472,8 @@ export interface GoogleFirebaseAppcheckV1ExchangeCustomTokenRequest {
   limitedUse?: boolean | undefined;
 }
 export interface ExchangeCustomTokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1ExchangeCustomTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -453,10 +485,14 @@ export interface GoogleFirebaseAppcheckV1ExchangeDebugTokenRequest {
   limitedUse?: boolean | undefined;
 }
 export interface ExchangeDebugTokenOauthClientsRequest extends GoogleFirebaseAppcheckV1ExchangeDebugTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
 export interface ExchangeDebugTokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1ExchangeDebugTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -468,6 +504,8 @@ export interface GoogleFirebaseAppcheckV1ExchangeDeviceCheckTokenRequest {
   limitedUse?: boolean | undefined;
 }
 export interface ExchangeDeviceCheckTokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1ExchangeDeviceCheckTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the iOS app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -479,6 +517,8 @@ export interface GoogleFirebaseAppcheckV1ExchangePlayIntegrityTokenRequest {
   limitedUse?: boolean | undefined;
 }
 export interface ExchangePlayIntegrityTokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1ExchangePlayIntegrityTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the Android app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -490,6 +530,8 @@ export interface GoogleFirebaseAppcheckV1ExchangeRecaptchaEnterpriseTokenRequest
   limitedUse?: boolean | undefined;
 }
 export interface ExchangeRecaptchaEnterpriseTokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1ExchangeRecaptchaEnterpriseTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the web app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -501,12 +543,16 @@ export interface GoogleFirebaseAppcheckV1ExchangeRecaptchaV3TokenRequest {
   recaptchaV3Token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface ExchangeRecaptchaV3TokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1ExchangeRecaptchaV3TokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the web app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
 /** Request message for the GenerateAppAttestChallenge method. */
 export interface GoogleFirebaseAppcheckV1GenerateAppAttestChallengeRequest {}
 export interface GenerateAppAttestChallengeOauthClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the iOS app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
   /** Request body */
@@ -520,6 +566,8 @@ export interface GoogleFirebaseAppcheckV1GenerateAppAttestChallengeResponse {
   ttl?: string | undefined;
 }
 export interface GenerateAppAttestChallengeProjectsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the iOS app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
   /** Request body */
@@ -529,6 +577,8 @@ export interface GenerateAppAttestChallengeProjectsAppsRequest {
 export type GoogleFirebaseAppcheckV1GeneratePlayIntegrityChallengeRequest =
   GoogleFirebaseAppcheckV1GenerateAppAttestChallengeRequest;
 export interface GeneratePlayIntegrityChallengeProjectsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
   /** Request body */
@@ -542,6 +592,8 @@ export interface GoogleFirebaseAppcheckV1GeneratePlayIntegrityChallengeResponse 
   ttl?: string | undefined;
 }
 export interface GetJwksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name to the public JWK set. Must always be exactly the string `jwks`. */
   name: string;
 }
@@ -567,38 +619,56 @@ export interface GoogleFirebaseAppcheckV1PublicJwkSet {
   keys?: GoogleFirebaseAppcheckV1PublicJwkList | undefined;
 }
 export interface GetProjectsAppsAppAttestConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the AppAttestConfig, in the format: ``` projects/{project_number}/apps/{app_id}/appAttestConfig ``` */
   name: string;
 }
 export interface GetProjectsAppsDebugTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the debug token, in the format: ``` projects/{project_number}/apps/{app_id}/debugTokens/{debug_token_id} ``` */
   name: string;
 }
 export interface GetProjectsAppsDeviceCheckConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the DeviceCheckConfig, in the format: ``` projects/{project_number}/apps/{app_id}/deviceCheckConfig ``` */
   name: string;
 }
 export interface GetProjectsAppsPlayIntegrityConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the PlayIntegrityConfig, in the format: ``` projects/{project_number}/apps/{app_id}/playIntegrityConfig ``` */
   name: string;
 }
 export interface GetProjectsAppsRecaptchaEnterpriseConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the RecaptchaEnterpriseConfig, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaEnterpriseConfig ``` */
   name: string;
 }
 export interface GetProjectsAppsRecaptchaV3ConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the RecaptchaV3Config, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaV3Config ``` */
   name: string;
 }
 export interface GetProjectsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the Service to retrieve, in the format: ``` projects/{project_number}/services/{service_id} ``` Note that the `service_id` element must be a supported service ID. Consult the Service.name field for a list of supported service IDs. */
   name: string;
 }
 export interface GetProjectsServicesResourcePoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the ResourcePolicy to retrieve, in the format: ``` projects/{project_number}/services/{service_id}/resourcePolicies/{resource_policy_id} ``` Note that the `service_id` element must be a supported service ID. Consult the ResourcePolicy.name field for a list of supported service IDs. */
   name: string;
 }
 export interface ListProjectsAppsDebugTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the parent app for which to list each associated DebugToken, in the format: ``` projects/{project_number}/apps/{app_id} ``` */
   parent: string;
   /** The maximum number of DebugTokens to return in the response. Note that an app can have at most 20 debug tokens. The server may return fewer than this at its own discretion. If no value is specified (or too large a value is specified), the server will impose its own limit. */
@@ -615,6 +685,8 @@ export interface GoogleFirebaseAppcheckV1ListDebugTokensResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of Services to return in the response. Only explicitly configured services are returned. The server may return fewer than this at its own discretion. If no value is specified (or too large a value is specified), the server will impose its own limit. */
   pageSize?: number | undefined;
   /** Required. The relative resource name of the parent project for which to list each associated Service, in the format: ``` projects/{project_number} ``` */
@@ -630,6 +702,8 @@ export interface GoogleFirebaseAppcheckV1ListServicesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsServicesResourcePoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filters the results by the specified rule. For the exact syntax of this field, please consult the [AIP-160](https://google.aip.dev/160) standard. Currently, since the only fields in the ResourcePolicy resource are the scalar fields `enforcement_mode` and `target_resource`, this method does not support the traversal operator (`.`) or the has operator (`:`). Here are some examples of valid filters: * `enforcement_mode = ENFORCED` * `target_resource = "//oauth2.googleapis.com/projects/12345/oauthClients/"` * `enforcement_mode = ENFORCED AND target_resource = "//oauth2.googleapis.com/projects/12345/oauthClients/"` */
   filter?: string | undefined;
   /** Required. The relative resource name of the parent Service for which to list each associated ResourcePolicy, in the format: ``` projects/{project_number}/services/{service_id} ``` Note that the `service_id` element must be a supported service ID. Consult the ResourcePolicy.name field for a list of supported service IDs. */
@@ -659,6 +733,8 @@ export interface GoogleFirebaseAppcheckV1MintAppCheckTokenRequest {
   limitedUseConfig?: GoogleFirebaseAppcheckV1LimitedUseConfig | undefined;
 }
 export interface MintAppCheckTokenProjectsAppsRequest extends GoogleFirebaseAppcheckV1MintAppCheckTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the app, in the format: ``` projects/{project_number}/apps/{app_id} ``` If necessary, the `project_number` element can be replaced with the project ID of the Firebase project. Learn more about using project identifiers in Google's [AIP 2510](https://google.aip.dev/cloud/2510) standard. */
   app: string;
 }
@@ -673,6 +749,8 @@ export interface PatchProjectsAppsAppAttestConfigRequest extends Omit<
   GoogleFirebaseAppcheckV1AppAttestConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A comma-separated list of names of fields in the AppAttestConfig to update. Example: `token_ttl`. */
   updateMask?: string | undefined;
   /** Required. The relative resource name of the App Attest configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/appAttestConfig ``` */
@@ -682,6 +760,8 @@ export interface PatchProjectsAppsDebugTokensRequest extends Omit<
   GoogleFirebaseAppcheckV1DebugToken,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the debug token, in the format: ``` projects/{project_number}/apps/{app_id}/debugTokens/{debug_token_id} ``` */
   name: string;
   /** Required. A comma-separated list of names of fields in the DebugToken to update. Example: `display_name`. */
@@ -691,6 +771,8 @@ export interface PatchProjectsAppsDeviceCheckConfigRequest extends Omit<
   GoogleFirebaseAppcheckV1DeviceCheckConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A comma-separated list of names of fields in the DeviceCheckConfig to update. Example: `key_id,private_key`. */
   updateMask?: string | undefined;
   /** Required. The relative resource name of the DeviceCheck configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/deviceCheckConfig ``` */
@@ -700,6 +782,8 @@ export interface PatchProjectsAppsPlayIntegrityConfigRequest extends Omit<
   GoogleFirebaseAppcheckV1PlayIntegrityConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the Play Integrity configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/playIntegrityConfig ``` */
   name: string;
   /** Required. A comma-separated list of names of fields in the PlayIntegrityConfig to update. Example: `token_ttl`. */
@@ -709,6 +793,8 @@ export interface PatchProjectsAppsRecaptchaEnterpriseConfigRequest extends Omit<
   GoogleFirebaseAppcheckV1RecaptchaEnterpriseConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A comma-separated list of names of fields in the RecaptchaEnterpriseConfig to update. Example: `site_key`. */
   updateMask?: string | undefined;
   /** Required. The relative resource name of the reCAPTCHA Enterprise configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaEnterpriseConfig ``` */
@@ -718,6 +804,8 @@ export interface PatchProjectsAppsRecaptchaV3ConfigRequest extends Omit<
   GoogleFirebaseAppcheckV1RecaptchaV3Config,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative resource name of the reCAPTCHA v3 configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaV3Config ``` */
   name: string;
   /** Required. A comma-separated list of names of fields in the RecaptchaV3Config to update. Example: `site_secret`. */
@@ -727,6 +815,8 @@ export interface PatchProjectsServicesRequest extends Omit<
   GoogleFirebaseAppcheckV1Service,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A comma-separated list of names of fields in the Service to update. Example: `enforcement_mode`. */
   updateMask?: string | undefined;
   /** Required. The relative resource name of the service configuration object, in the format: ``` projects/{project_number}/services/{service_id} ``` Note that the `service_id` element must be a supported service ID. Currently, the following service IDs are supported. Firebase and Google Cloud services: * `identitytoolkit.googleapis.com` (Firebase Authentication) * `firebasedataconnect.googleapis.com` (Firebase SQL Connect) * `firestore.googleapis.com` (Cloud Firestore) * `firebasedatabase.googleapis.com` (Firebase Realtime Database) * `firebasestorage.googleapis.com` (Cloud Storage for Firebase) * `firebaseml.googleapis.com` (Firebase AI Logic) Google Maps Platform services: * `maps-backend.googleapis.com` (Maps JavaScript API) * `places.googleapis.com` (Places API (New)) Other supported Google services: * `oauth2.googleapis.com` (Google Identity for iOS) Note: While all the supported `service_id`s may appear to be subdomains of `googleapis.com`, the `service_id` has no semantic meaning beyond identifying the service to App Check. It is not intended to represent the actual domain to which your apps send traffic, nor is it necessarily the API that should be enabled to use the service. For information on using these Google services, consult their documentation. */
@@ -736,6 +826,8 @@ export interface PatchProjectsServicesResourcePoliciesRequest extends Omit<
   GoogleFirebaseAppcheckV1ResourcePolicy,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A comma-separated list of names of fields in the ResourcePolicy to update. Example: `enforcement_mode`. */
   updateMask?: string | undefined;
   /** Required. Identifier. The relative name of the resource policy object, in the format: ``` projects/{project_number}/services/{service_id}/resourcePolicies/{resource_policy_id} ``` Note that the `service_id` element must be a supported service ID. Currently, the following service IDs are supported: * `oauth2.googleapis.com` (Google Identity for iOS) `resource_policy_id` is a system-generated UID. */
@@ -1873,6 +1965,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2, __c0, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1934,6 +2027,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(26, __c3, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1979,6 +2073,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(56, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2012,6 +2107,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(32, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2029,6 +2125,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -2052,6 +2149,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -2071,6 +2169,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(104, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2114,6 +2213,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(104, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2133,6 +2233,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(136, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2172,6 +2273,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(136, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2199,6 +2301,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(152, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2218,6 +2321,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(168, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2248,6 +2352,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(168, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2274,6 +2379,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(184, __c23, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2300,6 +2406,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(192, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2326,6 +2433,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(200, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2352,6 +2460,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(208, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2369,6 +2478,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           app: S.String.pipe(T.Label()),
           body: S.optional(__S(80, __c10, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2397,6 +2507,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           app: S.String.pipe(T.Label()),
           body: S.optional(__S(80, __c10, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2414,6 +2525,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           app: S.String.pipe(T.Label()),
           body: S.optional(__S(80, __c10, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2431,6 +2543,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2466,6 +2579,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2482,6 +2596,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2498,6 +2613,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2514,6 +2630,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2530,6 +2647,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2546,6 +2664,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2562,6 +2681,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2578,6 +2698,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2594,6 +2715,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2621,6 +2743,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2646,6 +2769,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2687,6 +2811,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(345, __c43, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2706,6 +2831,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(416, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2726,6 +2852,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(56, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2746,6 +2873,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(448, __c56, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2766,6 +2894,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(467, __c58, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2786,6 +2915,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(481, __c60, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2806,6 +2936,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(496, __c62, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2826,6 +2957,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(8, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2844,6 +2976,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           names: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(
@@ -2890,6 +3023,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(32, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2908,6 +3042,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           names: S.optional(__S(424, __c53, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -2947,6 +3082,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           names: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(
@@ -3004,6 +3140,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           names: S.optional(__S(424, __c53, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -3050,6 +3187,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           names: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(

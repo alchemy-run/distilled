@@ -100,12 +100,16 @@ export interface GoogleAppsDriveLabelsV2BatchDeleteLabelPermissionsRequest {
   requests?: GoogleAppsDriveLabelsV2DeleteLabelPermissionRequestList | undefined;
 }
 export interface BatchDeleteLabelsPermissionsRequest extends GoogleAppsDriveLabelsV2BatchDeleteLabelPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent label resource name shared by all permissions being deleted. Format: `labels/{label}`. If this is set, the parent field in the `UpdateLabelPermissionRequest` messages must either be empty or match this field. */
   parent: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface BatchDeleteLabelsRevisionsPermissionsRequest extends GoogleAppsDriveLabelsV2BatchDeleteLabelPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent label resource name shared by all permissions being deleted. Format: `labels/{label}`. If this is set, the parent field in the `UpdateLabelPermissionRequest` messages must either be empty or match this field. */
   parent: string;
 }
@@ -149,6 +153,8 @@ export interface GoogleAppsDriveLabelsV2BatchUpdateLabelPermissionsRequest {
   useAdminAccess?: boolean | undefined;
 }
 export interface BatchUpdateLabelsPermissionsRequest extends GoogleAppsDriveLabelsV2BatchUpdateLabelPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent label resource name shared by all permissions being updated. Format: `labels/{label}`. If this is set, the parent field in the `UpdateLabelPermissionRequest` messages must either be empty or match this field. */
   parent: string;
 }
@@ -160,6 +166,8 @@ export interface GoogleAppsDriveLabelsV2BatchUpdateLabelPermissionsResponse {
   permissions?: GoogleAppsDriveLabelsV2LabelPermissionList | undefined;
 }
 export interface BatchUpdateLabelsRevisionsPermissionsRequest extends GoogleAppsDriveLabelsV2BatchUpdateLabelPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent label resource name shared by all permissions being updated. Format: `labels/{label}`. If this is set, the parent field in the `UpdateLabelPermissionRequest` messages must either be empty or match this field. */
   parent: string;
 }
@@ -574,18 +582,24 @@ export interface CreateLabelsRequest extends GoogleAppsDriveLabelsV2Label {
   useAdminAccess?: boolean | undefined;
 }
 export interface CreateLabelsPermissionsRequest extends GoogleAppsDriveLabelsV2LabelPermission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
   /** Required. The parent label resource name on the label permission is created. Format: `labels/{label}`. */
   parent: string;
 }
 export interface CreateLabelsRevisionsPermissionsRequest extends GoogleAppsDriveLabelsV2LabelPermission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
   /** Required. The parent label resource name on the label permission is created. Format: `labels/{label}`. */
   parent: string;
 }
 export interface DeleteLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Label resource name. */
   name: string;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
@@ -594,12 +608,16 @@ export interface DeleteLabelsRequest {
   "writeControl.requiredRevisionId"?: string | undefined;
 }
 export interface DeleteLabelsPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Label permission resource name. */
   name: string;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
 }
 export interface DeleteLabelsRevisionsPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
   /** Required. Label permission resource name. */
@@ -772,6 +790,8 @@ export interface GoogleAppsDriveLabelsV2DeltaUpdateLabelRequest {
   useAdminAccess?: boolean | undefined;
 }
 export interface DeltaLabelsRequest extends GoogleAppsDriveLabelsV2DeltaUpdateLabelRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the label to update. */
   name: string;
 }
@@ -886,6 +906,8 @@ export interface GoogleAppsDriveLabelsV2DisableLabelRequest {
   updateMask?: string | undefined;
 }
 export interface DisableLabelsRequest extends GoogleAppsDriveLabelsV2DisableLabelRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Label resource name. */
   name: string;
 }
@@ -899,10 +921,14 @@ export interface GoogleAppsDriveLabelsV2EnableLabelRequest {
   languageCode?: string | undefined;
 }
 export interface EnableLabelsRequest extends GoogleAppsDriveLabelsV2EnableLabelRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Label resource name. */
   name: string;
 }
 export interface GetCapabilitiesUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the user. Only "users/me/capabilities" is supported. */
   name: string;
   /** The customer to scope this request to. For example: `customers/abcd1234`. If unset, it will return settings within the current customer. */
@@ -922,6 +948,8 @@ export interface GoogleAppsDriveLabelsV2UserCapabilities {
   name?: string | undefined;
 }
 export interface GetLabelLimitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Label revision resource name must be: "limits/label". */
   name?: string | undefined;
 }
@@ -1016,6 +1044,8 @@ export interface GoogleAppsDriveLabelsV2LabelLimits {
 }
 export type GetLabelsViewEnum = "LABEL_VIEW_BASIC" | "LABEL_VIEW_FULL";
 export interface GetLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Label resource name. May be any of: * `labels/{id}` (equivalent to labels/{id}@latest) * `labels/{id}@latest` * `labels/{id}@published` * `labels/{id}@{revision_id}` */
   name: string;
   /** When specified, only certain fields belonging to the indicated view are returned. */
@@ -1033,6 +1063,8 @@ export type ListLabelsMinimumRoleEnum =
   | "ORGANIZER"
   | "EDITOR";
 export interface ListLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The customer to scope this list request to. For example: `customers/abcd1234`. If unset, will return all labels within the current customer. */
   customer?: string | undefined;
   /** When specified, only certain fields belonging to the indicated view are returned. */
@@ -1059,6 +1091,8 @@ export interface GoogleAppsDriveLabelsV2ListLabelsResponse {
   labels?: GoogleAppsDriveLabelsV2LabelList | undefined;
 }
 export interface ListLabelsLocksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of locks to return per page. Default: 100. Max: 200. */
   pageSize?: number | undefined;
   /** Required. Label on which locks are applied. Format: `labels/{label}`. */
@@ -1100,6 +1134,8 @@ export interface GoogleAppsDriveLabelsV2ListLabelLocksResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListLabelsPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent label resource name on which label permissions are listed. Format: `labels/{label}`. */
   parent: string;
   /** Maximum number of permissions to return per page. Default: 50. Max: 200. */
@@ -1117,6 +1153,8 @@ export interface GoogleAppsDriveLabelsV2ListLabelPermissionsResponse {
   labelPermissions?: GoogleAppsDriveLabelsV2LabelPermissionList | undefined;
 }
 export interface ListLabelsRevisionsLocksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Label on which locks are applied. Format: `labels/{label}`. */
   parent: string;
   /** The token of the page to return. */
@@ -1125,6 +1163,8 @@ export interface ListLabelsRevisionsLocksRequest {
   pageSize?: number | undefined;
 }
 export interface ListLabelsRevisionsPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of permissions to return per page. Default: 50. Max: 200. */
   pageSize?: number | undefined;
   /** Required. The parent label resource name on which label permissions are listed. Format: `labels/{label}`. */
@@ -1144,6 +1184,8 @@ export interface GoogleAppsDriveLabelsV2PublishLabelRequest {
   useAdminAccess?: boolean | undefined;
 }
 export interface PublishLabelsRequest extends GoogleAppsDriveLabelsV2PublishLabelRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Label resource name. */
   name: string;
 }
@@ -1170,6 +1212,8 @@ export interface GoogleAppsDriveLabelsV2UpdateLabelCopyModeRequest {
   useAdminAccess?: boolean | undefined;
 }
 export interface UpdateLabelCopyModeLabelsRequest extends GoogleAppsDriveLabelsV2UpdateLabelCopyModeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the label to update. */
   name: string;
 }
@@ -1191,16 +1235,22 @@ export interface GoogleAppsDriveLabelsV2UpdateLabelEnabledAppSettingsRequest {
     | undefined;
 }
 export interface UpdateLabelEnabledAppSettingsLabelsRequest extends GoogleAppsDriveLabelsV2UpdateLabelEnabledAppSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the label to update. The resource name of the label to update. */
   name: string;
 }
 export interface UpdatePermissionsLabelsRequest extends GoogleAppsDriveLabelsV2LabelPermission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
   /** Required. The parent label resource name. */
   parent: string;
 }
 export interface UpdatePermissionsLabelsRevisionsRequest extends GoogleAppsDriveLabelsV2LabelPermission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
   /** Required. The parent label resource name. */
@@ -1768,6 +1818,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -1786,6 +1837,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           "writeControl.requiredRevisionId": S.optional(S.String.pipe(T.Query())),
@@ -1804,6 +1856,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -1821,6 +1874,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1969,6 +2023,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(140, __c4, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2051,6 +2106,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2078,6 +2134,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2095,6 +2152,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           customer: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2122,6 +2180,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2194,6 +2253,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -2213,6 +2273,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2245,6 +2306,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2295,6 +2357,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -2325,6 +2388,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2343,6 +2407,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2372,6 +2437,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(576, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2400,6 +2466,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(608, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2428,6 +2495,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(640, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2447,6 +2515,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2467,6 +2536,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2487,6 +2557,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(770, __c24, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2532,6 +2603,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(770, __c24, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2551,6 +2623,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(898, __c28, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2618,6 +2691,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(898, __c28, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2975,6 +3049,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),

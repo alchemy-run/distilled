@@ -212,6 +212,8 @@ export interface AllocateQuotaRequest {
   serviceConfigId?: string | undefined;
 }
 export interface AllocateQuotaServicesRequest extends AllocateQuotaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the service as specified in the service configuration. For example, `"pubsub.googleapis.com"`. See google.api.Service for the definition of a service name. */
   serviceName: string;
 }
@@ -476,6 +478,8 @@ export interface CheckRequest {
   skipActivationCheck?: boolean | undefined;
 }
 export interface CheckServicesRequest extends CheckRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The service name as specified in its service configuration. For example, `"pubsub.googleapis.com"`. See [google.api.Service](https://cloud.google.com/service-management/reference/rpc/google.api#google.api.Service) for the definition of a service name. */
   serviceName: string;
 }
@@ -595,6 +599,8 @@ export interface ReportRequest {
   operations?: OperationList | undefined;
 }
 export interface ReportServicesRequest extends ReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The service name as specified in its service configuration. For example, `"pubsub.googleapis.com"`. See [google.api.Service](https://cloud.google.com/service-management/reference/rpc/google.api#google.api.Service) for the definition of a service name. */
   serviceName: string;
 }
@@ -696,6 +702,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1, __c0, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -853,6 +860,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(64, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1068,6 +1076,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(129, __c4, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
           }),
         ).pipe(

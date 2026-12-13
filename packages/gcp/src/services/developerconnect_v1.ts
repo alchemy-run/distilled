@@ -105,6 +105,8 @@ export interface AddGitRepositoryLinkPullRequestCommentRequest {
   comment?: PullRequestComment | undefined;
 }
 export interface AddPullRequestCommentProjectsLocationsConnectionsGitRepositoryLinksRequest extends AddGitRepositoryLinkPullRequestCommentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
 }
@@ -142,12 +144,16 @@ export interface AddGitRepositoryLinkPullRequestReviewCommentRequest {
   commitId?: string | undefined;
 }
 export interface AddPullRequestReviewCommentProjectsLocationsConnectionsGitRepositoryLinksRequest extends AddGitRepositoryLinkPullRequestReviewCommentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
 }
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -243,6 +249,8 @@ export interface AccountConnector {
   customOauthConfig?: CustomOAuthConfig | undefined;
 }
 export interface CreateProjectsLocationsAccountConnectorsRequest extends AccountConnector {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Location resource name as the account_connector's parent. */
   parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -490,6 +498,8 @@ export interface Connection {
   etag?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRequest extends Connection {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the connection, which becomes the final component of the connection's resource name. */
   connectionId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -527,6 +537,8 @@ export interface GitRepositoryLink {
   annotations?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsConnectionsGitRepositoryLinksRequest extends GitRepositoryLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -640,6 +652,8 @@ export interface InsightsConfig {
   errors?: StatusList | undefined;
 }
 export interface CreateProjectsLocationsInsightsConfigsRequest extends InsightsConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
   /** Required. Value for parent. */
@@ -648,6 +662,8 @@ export interface CreateProjectsLocationsInsightsConfigsRequest extends InsightsC
   insightsConfigId?: string | undefined;
 }
 export interface DeleteProjectsLocationsAccountConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -660,6 +676,8 @@ export interface DeleteProjectsLocationsAccountConnectorsRequest {
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsAccountConnectorsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
   /** Required. Name of the resource */
@@ -670,6 +688,8 @@ export interface DeleteProjectsLocationsAccountConnectorsUsersRequest {
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The current etag of the Connection. If an etag is provided and does not match the current etag of the Connection, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** Required. Name of the resource */
@@ -680,6 +700,8 @@ export interface DeleteProjectsLocationsConnectionsRequest {
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
   /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
@@ -690,6 +712,8 @@ export interface DeleteProjectsLocationsConnectionsGitRepositoryLinksRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsInsightsConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Value for parent. */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -700,14 +724,20 @@ export interface DeleteProjectsLocationsInsightsConfigsRequest {
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteSelfProjectsLocationsAccountConnectorsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AccountConnector resource */
   name: string;
 }
 export interface DiffCommitProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Path patterns or exact paths to filter returned files. When `path_filters` is specified, `FileDiff.patch` is populated for all matching files (use `["**"]` to include patches for all changed files). When `path_filters` is omitted or empty, the full list of `FileDiff` is returned without patch diffs (`FileDiff.patch` is empty). */
   pathFilters?: StringList | undefined;
   /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
@@ -735,6 +765,8 @@ export interface DiffGitRepositoryLinkCommitResponse {
 /** Message for fetching an OAuth access token. */
 export type FetchAccessTokenRequest = CancelOperationRequest;
 export interface FetchAccessTokenProjectsLocationsAccountConnectorsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the AccountConnector in the format `projects/*\/locations/*\/accountConnectors/*`. */
   accountConnector: string;
   /** Request body */
@@ -763,6 +795,8 @@ export type FetchCommitListProjectsLocationsConnectionsGitRepositoryLinksViewEnu
   | "BASIC"
   | "FULL";
 export interface FetchCommitListProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
   /** Optional. A page token, received from a previous `FetchGitRepositoryLinkCommitList` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchGitRepositoryLinkCommitList` must match the call that provided the page token. */
@@ -805,6 +839,8 @@ export type FetchCommitProjectsLocationsConnectionsGitRepositoryLinksViewEnum =
   | "BASIC"
   | "FULL";
 export interface FetchCommitProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Path patterns or exact paths to filter returned files (only applicable in `FULL` view). When `path_filters` is specified, `FileDiff.patch` is populated for all matching files (use `["**"]` to include patches for all changed files). When `path_filters` is omitted or empty, the full list of `FileDiff` is returned without patch diffs (`FileDiff.patch` is empty). */
   pathFilters?: StringList | undefined;
   /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
@@ -825,6 +861,8 @@ export interface FetchGitRepositoryLinkCommitResponse {
   commit?: SCMCommit | undefined;
 }
 export interface FetchFileBlameProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
   /** Optional. The 1-indexed starting line number of the range to blame (inclusive). If not specified, blame begins at line 1. */
@@ -852,6 +890,8 @@ export interface FetchGitRepositoryLinkFileBlameResponse {
   ranges?: BlameRangeList | undefined;
 }
 export interface FetchGitHubInstallationsProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the connection in the format `projects/*\/locations/*\/connections/*`. */
   connection: string;
 }
@@ -875,6 +915,8 @@ export type FetchGitRefsProjectsLocationsConnectionsGitRepositoryLinksRefTypeEnu
   | "TAG"
   | "BRANCH";
 export interface FetchGitRefsProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   gitRepositoryLink: string;
   /** Optional. Page start. */
@@ -895,6 +937,8 @@ export interface FetchGitRefsResponse {
   refNames?: StringList | undefined;
 }
 export interface FetchLinkableGitRepositoriesProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Number of results to return in the list. Defaults to 20. */
   pageSize?: number | undefined;
   /** Optional. Page start. */
@@ -916,6 +960,8 @@ export interface FetchLinkableGitRepositoriesResponse {
   nextPageToken?: string | undefined;
 }
 export interface FetchPullRequestListProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `FetchGitRepositoryLinkPullRequestList` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. The GitRepositoryLink resource name in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
@@ -980,6 +1026,8 @@ export interface FetchGitRepositoryLinkPullRequestListResponse {
   pullRequests?: PullRequestList | undefined;
 }
 export interface FetchPullRequestProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
   /** Required. The ID of the Pull Request. */
@@ -988,6 +1036,8 @@ export interface FetchPullRequestProjectsLocationsConnectionsGitRepositoryLinksR
 /** Message for fetching SCM read token. */
 export type FetchReadTokenRequest = CancelOperationRequest;
 export interface FetchReadTokenProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the gitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   gitRepositoryLink: string;
   /** Request body */
@@ -1005,6 +1055,8 @@ export interface FetchReadTokenResponse {
 /** Message for fetching SCM read/write token. */
 export type FetchReadWriteTokenRequest = CancelOperationRequest;
 export interface FetchReadWriteTokenProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the gitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   gitRepositoryLink: string;
   /** Request body */
@@ -1020,6 +1072,8 @@ export interface FetchReadWriteTokenResponse {
   token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface FetchSelfProjectsLocationsAccountConnectorsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AccountConnector resource */
   name: string;
 }
@@ -1035,6 +1089,8 @@ export interface User {
   name?: string | undefined;
 }
 export interface FetchUserRepositoriesProjectsLocationsAccountConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Number of results to return in the list. Defaults to 20. */
   pageSize?: number | undefined;
   /** Optional. The name of the repository. When specified, only the UserRepository with this name will be returned if the repository is accessible under this Account Connector for the calling user. */
@@ -1062,6 +1118,8 @@ export interface FetchUserRepositoriesResponse {
   nextPageToken?: string | undefined;
 }
 export interface FinishOAuthFlowProjectsLocationsAccountConnectorsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The scopes returned by Google OAuth flow. */
   "googleOauthParams.scopes"?: StringList | undefined;
   /** Optional. The version info returned by Google OAuth flow. */
@@ -1081,6 +1139,8 @@ export interface FinishOAuthResponse {
   exchangeError?: ExchangeError | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -1098,22 +1158,32 @@ export interface Location {
   labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsAccountConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource */
   name: string;
 }
 export interface GetProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource */
   name: string;
 }
 export interface GetProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource */
   name: string;
 }
 export interface GetProjectsLocationsInsightsConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
 export interface GetProjectsLocationsInsightsConfigsDeploymentEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the deployment event to retrieve. Format: projects/{project}/locations/{location}/insightsConfigs/{insights_config}/deploymentEvents/{uuid} */
   name: string;
 }
@@ -1160,10 +1230,14 @@ export interface DeploymentEvent {
   undeployTime?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
@@ -1184,6 +1258,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAccountConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Hint for how to order the results. */
@@ -1206,6 +1282,8 @@ export interface ListAccountConnectorsResponse {
   accountConnectors?: AccountConnectorList | undefined;
 }
 export interface ListProjectsLocationsAccountConnectorsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Hint for how to order the results. */
@@ -1228,6 +1306,8 @@ export interface ListUsersResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Optional. Filtering results. */
@@ -1250,6 +1330,8 @@ export interface ListConnectionsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Filtering results. */
@@ -1272,6 +1354,8 @@ export interface ListGitRepositoryLinksResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsInsightsConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent value for ListInsightsConfigsRequest. */
   parent: string;
   /** Optional. Filtering results. See https://google.aip.dev/160 for more details. Filter string, adhering to the rules in https://google.aip.dev/160. List only InsightsConfigs matching the filter. If filter is empty, all InsightsConfigs are listed. */
@@ -1294,6 +1378,8 @@ export interface ListInsightsConfigsResponse {
   insightsConfigs?: InsightsConfigList | undefined;
 }
 export interface ListProjectsLocationsInsightsConfigsDeploymentEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field to use to order the list of DeploymentEvents. Expects AIP-132 format "field_name asc" or "field_name desc", e.g. "deploy_time desc" Supported fields for ordering are: deploy_time, update_time. Currently, only sorting by a single field is supported. If this field is not provided, the list will be sorted by "deploy_time desc". For more details on the ordering syntax, see https://google.aip.dev/132#ordering. */
   orderBy?: string | undefined;
   /** Required. The parent insights config that owns this collection of deployment events. Format: projects/{project}/locations/{location}/insightsConfigs/{insights_config} */
@@ -1314,6 +1400,8 @@ export interface ListDeploymentEventsResponse {
   deploymentEvents?: DeploymentEventList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
@@ -1353,6 +1441,8 @@ export interface ModifyGitRepositoryLinkPullRequestRequest {
   state?: ModifyGitRepositoryLinkPullRequestRequestStateEnum | (string & {}) | undefined;
 }
 export interface ModifyPullRequestProjectsLocationsConnectionsGitRepositoryLinksRequest extends ModifyGitRepositoryLinkPullRequestRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The GitRepositoryLink resource name in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
 }
@@ -1362,6 +1452,8 @@ export interface OpenGitRepositoryLinkPullRequestRequest {
   pullRequest?: PullRequest | undefined;
 }
 export interface OpenPullRequestProjectsLocationsConnectionsGitRepositoryLinksRequest extends OpenGitRepositoryLinkPullRequestRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The GitRepositoryLink resource name in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
 }
@@ -1369,6 +1461,8 @@ export interface PatchProjectsLocationsAccountConnectorsRequest extends Omit<
   AccountConnector,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, and the accountConnector is not found a new accountConnector will be created. In this situation `update_mask` is ignored. The creation will succeed only if the input accountConnector has all the necessary */
   allowMissing?: boolean | undefined;
   /** Optional. The list of fields to be updated. */
@@ -1381,6 +1475,8 @@ export interface PatchProjectsLocationsAccountConnectorsRequest extends Omit<
   name: string;
 }
 export interface PatchProjectsLocationsConnectionsRequest extends Omit<Connection, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
   /** Identifier. The resource name of the connection, in the format `projects/{project}/locations/{location}/connections/{connection_id}`. */
@@ -1393,6 +1489,8 @@ export interface PatchProjectsLocationsConnectionsRequest extends Omit<Connectio
   requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsInsightsConfigsRequest extends Omit<InsightsConfig, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -1417,34 +1515,46 @@ export interface ProcessBitbucketCloudWebhookRequest {
   body?: HttpBody | undefined;
 }
 export interface ProcessBitbucketCloudWebhookProjectsLocationsConnectionsGitRepositoryLinksRequest extends ProcessBitbucketCloudWebhookRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The GitRepositoryLink where the webhook will be received. Format: `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
 }
 /** RPC request object accepted by the ProcessBitbucketDataCenterWebhook RPC method. */
 export type ProcessBitbucketDataCenterWebhookRequest = ProcessBitbucketCloudWebhookRequest;
 export interface ProcessBitbucketDataCenterWebhookProjectsLocationsConnectionsGitRepositoryLinksRequest extends ProcessBitbucketCloudWebhookRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The GitRepositoryLink where the webhook will be received. Format: `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
 }
 /** RPC request object accepted by the ProcessGitHubEnterpriseWebhook RPC method. */
 export type ProcessGitHubEnterpriseWebhookRequest = ProcessBitbucketCloudWebhookRequest;
 export interface ProcessGitHubEnterpriseWebhookProjectsLocationsConnectionsRequest extends ProcessBitbucketCloudWebhookRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project and location where the webhook will be received. Format: `projects/*\/locations/*`. */
   parent: string;
 }
 /** RPC request object accepted by the ProcessGitLabEnterpriseWebhook RPC method. */
 export type ProcessGitLabEnterpriseWebhookRequest = ProcessBitbucketCloudWebhookRequest;
 export interface ProcessGitLabEnterpriseWebhookProjectsLocationsConnectionsGitRepositoryLinksRequest extends ProcessBitbucketCloudWebhookRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The GitRepositoryLink resource where the webhook will be received. Format: `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
 }
 /** RPC request object accepted by the ProcessGitLabWebhook RPC method. */
 export type ProcessGitLabWebhookRequest = ProcessBitbucketCloudWebhookRequest;
 export interface ProcessGitLabWebhookProjectsLocationsConnectionsGitRepositoryLinksRequest extends ProcessBitbucketCloudWebhookRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The GitRepositoryLink resource where the webhook will be received. Format: `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
 }
 export interface StartOAuthFlowProjectsLocationsAccountConnectorsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the AccountConnector in the format `projects/*\/locations/*\/accountConnectors/*`. */
   accountConnector: string;
 }
@@ -2814,6 +2924,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(39, __c2, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             insightsConfigId: S.optional(S.String.pipe(T.Query())),
@@ -2931,6 +3042,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
@@ -2951,6 +3063,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
@@ -2970,6 +3083,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -2989,6 +3103,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
@@ -3008,6 +3123,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -3027,6 +3143,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3043,6 +3160,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3059,6 +3177,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pathFilters: S.optional(__S(1024, __c64, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           baseSha: S.optional(S.String.pipe(T.Query())),
@@ -3098,6 +3217,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountConnector: S.String.pipe(T.Label()),
           body: S.optional(__S(992, __c62, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3135,6 +3255,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -3181,6 +3302,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pathFilters: S.optional(__S(1024, __c64, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
@@ -3209,6 +3331,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           firstLine: S.optional(S.Number.pipe(T.Query())),
           ref: S.optional(S.String.pipe(T.Query())),
@@ -3247,6 +3370,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           connection: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3279,6 +3403,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           gitRepositoryLink: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           refType: S.optional(S.String.pipe(T.Query())),
@@ -3307,6 +3432,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           connection: S.String.pipe(T.Label()),
@@ -3340,6 +3466,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3394,6 +3521,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pullRequestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3413,6 +3541,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           gitRepositoryLink: S.String.pipe(T.Label()),
           body: S.optional(__S(992, __c62, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3440,6 +3569,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           gitRepositoryLink: S.String.pipe(T.Label()),
           body: S.optional(__S(992, __c62, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3467,6 +3597,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3496,6 +3627,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           repository: S.optional(S.String.pipe(T.Query())),
           accountConnector: S.String.pipe(T.Label()),
@@ -3532,6 +3664,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "googleOauthParams.scopes": S.optional(__S(1024, __c64, 0).pipe(T.Query())),
           "googleOauthParams.versionInfo": S.optional(S.String.pipe(T.Query())),
           "oauthParams.ticket": S.optional(S.String.pipe(T.Query())),
@@ -3559,6 +3692,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3589,6 +3723,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3605,6 +3740,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3621,6 +3757,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3637,6 +3774,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3653,6 +3791,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3702,6 +3841,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3737,6 +3877,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(625, __c39, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3756,6 +3897,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3785,6 +3927,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3815,6 +3958,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3845,6 +3989,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3875,6 +4020,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3905,6 +4051,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3935,6 +4082,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3964,6 +4112,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -4006,6 +4155,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(768, __c48, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4033,6 +4183,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(784, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4077,6 +4228,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(801, __c50, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4099,6 +4251,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1043, __c65, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -4122,6 +4275,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1183, __c73, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -4145,6 +4299,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(39, __c2, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
@@ -4167,6 +4322,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(881, __c55, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4207,6 +4363,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(881, __c55, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4229,6 +4386,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(881, __c55, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4250,6 +4408,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(881, __c55, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4272,6 +4431,7 @@ function __c59(j: number): any {
         S.Extend(
           __S(881, __c55, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4291,6 +4451,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountConnector: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4319,6 +4480,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(992, __c62, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -4344,6 +4506,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(1043, __c65, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             accountConnectorId: S.optional(S.String.pipe(T.Query())),
@@ -4476,6 +4639,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(1183, __c73, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             connectionId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -4658,6 +4822,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(1200, __c75, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),

@@ -86,6 +86,8 @@ export class NotFound
 /** Request for the CancelExecution method. */
 export interface CancelExecutionRequest {}
 export interface CancelProjectsLocationsWorkflowsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the execution to be cancelled. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution} */
   name: string;
   /** Request body */
@@ -199,12 +201,16 @@ export interface Execution {
   workflowRevisionId?: string | undefined;
 }
 export interface CreateProjectsLocationsWorkflowsExecutionsRequest extends Execution {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the workflow for which an execution should be created. Format: projects/{project}/locations/{location}/workflows/{workflow} The latest revision of the workflow will be used. */
   parent: string;
 }
 /** Request for the DeleteExecutionHistory method. */
 export type DeleteExecutionHistoryRequest = CancelExecutionRequest;
 export interface DeleteExecutionHistoryProjectsLocationsWorkflowsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the execution for which step entries should be deleted. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution} */
   name: string;
   /** Request body */
@@ -213,6 +219,8 @@ export interface DeleteExecutionHistoryProjectsLocationsWorkflowsExecutionsReque
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface ExportDataProjectsLocationsWorkflowsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the execution for which data is to be exported. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution} */
   name: string;
 }
@@ -226,6 +234,8 @@ export type GetProjectsLocationsWorkflowsExecutionsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetProjectsLocationsWorkflowsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the execution to be retrieved. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution} */
   name: string;
   /** Optional. A view defining which fields should be filled in the returned execution. The API will default to the FULL view. */
@@ -236,6 +246,8 @@ export type GetProjectsLocationsWorkflowsExecutionsStepEntriesViewEnum =
   | "EXECUTION_ENTRY_VIEW_BASIC"
   | "EXECUTION_ENTRY_VIEW_DETAILED";
 export interface GetProjectsLocationsWorkflowsExecutionsStepEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the step entry to retrieve. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution}/stepEntries/{step_entry} */
   name: string;
   /** Deprecated field. */
@@ -341,6 +353,8 @@ export type ListProjectsLocationsWorkflowsExecutionsViewEnum =
   | "BASIC"
   | "FULL";
 export interface ListProjectsLocationsWorkflowsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListExecutions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListExecutions` must match the call that provided the page token. Note that pagination is applied to dynamic data. The list of executions returned can change between page requests. */
   pageToken?: string | undefined;
   /** Optional. Filters applied to the `[Executions.ListExecutions]` results. The following fields are supported for filtering: `executionId`, `state`, `createTime`, `startTime`, `endTime`, `duration`, `workflowRevisionId`, `stepName`, `label`, and `disableConcurrencyQuotaOverflowBuffering`. For details, see AIP-160. For more information, see Filter executions. For example, if you are using the Google APIs Explorer: `state="SUCCEEDED"` or `startTime>"2023-08-01" AND state="FAILED"` */
@@ -363,6 +377,8 @@ export interface ListExecutionsResponse {
   executions?: ExecutionList | undefined;
 }
 export interface ListProjectsLocationsWorkflowsExecutionsCallbacksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of callbacks to return per call. The default value is 100 and is also the maximum value. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListCallbacks` call. Provide this to retrieve the subsequent page. Note that pagination is applied to dynamic data. The list of callbacks returned can change between page requests if callbacks are created or deleted. */
@@ -394,6 +410,8 @@ export type ListProjectsLocationsWorkflowsExecutionsStepEntriesViewEnum =
   | "EXECUTION_ENTRY_VIEW_BASIC"
   | "EXECUTION_ENTRY_VIEW_DETAILED";
 export interface ListProjectsLocationsWorkflowsExecutionsStepEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The number of step entries to skip. It can be used with or without a pageToken. If used with a pageToken, then it indicates the number of step entries to skip starting from the requested page. */
   skip?: number | undefined;
   /** Required. Name of the workflow execution to list entries for. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution} */
@@ -444,6 +462,8 @@ export interface TriggerPubsubExecutionRequest {
   message?: PubsubMessage | undefined;
 }
 export interface TriggerPubsubExecutionProjectsLocationsWorkflowsRequest extends TriggerPubsubExecutionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the workflow for which an execution should be created. Format: projects/{project}/locations/{location}/workflows/{workflow} */
   workflow: string;
 }
@@ -692,6 +712,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -722,6 +743,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -758,6 +780,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           skip: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -811,6 +834,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(49, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             workflow: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -828,6 +852,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(96, __c6, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -934,6 +959,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(90, __c5, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -951,6 +977,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(96, __c6, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -970,6 +997,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -992,6 +1020,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1009,6 +1038,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(

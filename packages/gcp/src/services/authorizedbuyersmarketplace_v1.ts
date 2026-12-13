@@ -106,6 +106,8 @@ export interface AcceptProposalRequest {
   proposalRevision?: string | undefined;
 }
 export interface AcceptBuyersProposalsRequest extends AcceptProposalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the proposal. Format: `buyers/{accountId}/proposals/{proposalId}` */
   name: string;
 }
@@ -194,6 +196,8 @@ export interface Proposal {
 /** Request message for activating a client. */
 export interface ActivateClientRequest {}
 export interface ActivateBuyersClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{buyerAccountId}/clients/{clientAccountId}` */
   name: string;
   /** Request body */
@@ -223,6 +227,8 @@ export interface Client {
 /** Request message for activating a client user. */
 export type ActivateClientUserRequest = ActivateClientRequest;
 export interface ActivateBuyersClientsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{buyerAccountId}/clients/{clientAccountId}/clientUsers/{userId}` */
   name: string;
   /** Request body */
@@ -244,6 +250,8 @@ export interface AddCreativeRequest {
   creative?: string | undefined;
 }
 export interface AddCreativeBuyersFinalizedDealsRequest extends AddCreativeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the finalized deal in the format of: `buyers/{accountId}/finalizedDeals/{dealId}` */
   deal: string;
 }
@@ -693,6 +701,8 @@ export interface AddNoteRequest {
   note?: Note | undefined;
 }
 export interface AddNoteBuyersProposalsRequest extends AddNoteRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the proposal. Format: `buyers/{accountId}/proposals/{proposalId}` */
   proposal: string;
 }
@@ -710,6 +720,8 @@ export interface BatchUpdateDealsRequest {
   requests?: UpdateDealRequestList | undefined;
 }
 export interface BatchUpdateBuyersProposalsDealsRequest extends BatchUpdateDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the proposal containing the deals to batch update. Format: buyers/{accountId}/proposals/{proposalId} */
   parent: string;
 }
@@ -722,22 +734,30 @@ export interface BatchUpdateDealsResponse {
 /** Request to cancel an ongoing negotiation. */
 export type CancelNegotiationRequest = ActivateClientRequest;
 export interface CancelNegotiationBuyersProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the proposal. Format: `buyers/{accountId}/proposals/{proposalId}` */
   proposal: string;
   /** Request body */
   body?: ActivateClientRequest | undefined;
 }
 export interface CreateBuyersClientsRequest extends Client {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the buyer. Format: `buyers/{accountId}` */
   parent: string;
 }
 export interface CreateBuyersClientsUsersRequest extends ClientUser {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the client. Format: `buyers/{accountId}/clients/{clientAccountId}` */
   parent: string;
 }
 /** Request message for disabling a client. */
 export type DeactivateClientRequest = ActivateClientRequest;
 export interface DeactivateBuyersClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{buyerAccountId}/clients/{clientAccountId}` */
   name: string;
   /** Request body */
@@ -746,18 +766,24 @@ export interface DeactivateBuyersClientsRequest {
 /** Request message for deactivating a client user. */
 export type DeactivateClientUserRequest = ActivateClientRequest;
 export interface DeactivateBuyersClientsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{buyerAccountId}/clients/{clientAccountId}/clientUsers/{userId}` */
   name: string;
   /** Request body */
   body?: ActivateClientRequest | undefined;
 }
 export interface DeleteBuyersClientsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{buyerAccountId}/clients/{clientAccountId}/clientUsers/{userId}` */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetBuyersAuctionPackagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of auction package to get. Format: `buyers/{accountId}/auctionPackages/{auctionPackageId}` */
   name: string;
 }
@@ -790,26 +816,38 @@ export interface AuctionPackage {
   description?: string | undefined;
 }
 export interface GetBuyersClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{accountId}/clients/{clientAccountId}` */
   name: string;
 }
 export interface GetBuyersClientsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{buyerAccountId}/clients/{clientAccountId}/clientUsers/{userId}` */
   name: string;
 }
 export interface GetBuyersFinalizedDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{accountId}/finalizedDeals/{dealId}` */
   name: string;
 }
 export interface GetBuyersProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the proposal. Format: `buyers/{accountId}/proposals/{proposalId}` */
   name: string;
 }
 export interface GetBuyersProposalsDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: buyers/{accountId}/proposals/{proposalId}/deals/{dealId} */
   name: string;
 }
 export interface GetBuyersPublisherProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the publisher profile. Format: `buyers/{buyerId}/publisherProfiles/{publisherProfileId}` */
   name: string;
 }
@@ -872,6 +910,8 @@ export interface PublisherProfile {
   mobileApps?: PublisherProfileMobileApplicationList | undefined;
 }
 export interface ListBiddersAuctionPackagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. Max allowed page size is 500. */
   pageSize?: number | undefined;
   /** Optional. Optional query string using the [Cloud API list filtering syntax](/authorized-buyers/apis/guides/list-filters). Only supported when parent is bidder. Supported columns for filtering are: * displayName * createTime * updateTime * eligibleSeatIds */
@@ -892,6 +932,8 @@ export interface ListAuctionPackagesResponse {
   auctionPackages?: AuctionPackageList | undefined;
 }
 export interface ListBiddersFinalizedDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If requested more than 500, the server will return 500 results per page. If unspecified, the server will pick a default page size of 100. */
   pageSize?: number | undefined;
   /** The page token as returned from ListFinalizedDealsResponse. */
@@ -912,6 +954,8 @@ export interface ListFinalizedDealsResponse {
   finalizedDeals?: FinalizedDealList | undefined;
 }
 export interface ListBuyersAuctionPackagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the parent buyer that can access the auction package. Format: `buyers/{accountId}`. When used with a bidder account, the auction packages that the bidder, its media planners, its buyers and clients are subscribed to will be listed, in the format `bidders/{accountId}`. */
   parent: string;
   /** The page token as returned. ListAuctionPackagesResponse.nextPageToken */
@@ -924,6 +968,8 @@ export interface ListBuyersAuctionPackagesRequest {
   orderBy?: string | undefined;
 }
 export interface ListBuyersClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListClientsResponse.nextPageToken returned from the previous call to the list method. */
   pageToken?: string | undefined;
   /** Requested page size. If left blank, a default page size of 500 will be applied. */
@@ -942,6 +988,8 @@ export interface ListClientsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBuyersClientsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListClientUsersResponse.nextPageToken returned from the previous call to the list method. */
   pageToken?: string | undefined;
   /** Requested page size. If left blank, a default page size of 500 will be applied. */
@@ -958,6 +1006,8 @@ export interface ListClientUsersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBuyersFinalizedDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The buyer to list the finalized deals for, in the format: `buyers/{accountId}`. When used to list finalized deals for a bidder, its buyers and clients, in the format `bidders/{accountId}`. */
   parent: string;
   /** The page token as returned from ListFinalizedDealsResponse. */
@@ -970,6 +1020,8 @@ export interface ListBuyersFinalizedDealsRequest {
   pageSize?: number | undefined;
 }
 export interface ListBuyersProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional query string using the [Cloud API list filtering syntax](https://developers.google.com/authorized-buyers/apis/guides/list-filters) Supported columns for filtering are: * displayName * dealType * updateTime * state */
   filter?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will put a size of 500. */
@@ -988,6 +1040,8 @@ export interface ListProposalsResponse {
   proposals?: ProposalList | undefined;
 }
 export interface ListBuyersProposalsDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The page token as returned from ListDealsResponse. */
   pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If requested more than 500, the server will return 500 results per page. If unspecified, the server will pick a default page size of 100. */
@@ -1003,6 +1057,8 @@ export interface ListDealsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBuyersPublisherProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent that owns the collection of publisher profiles Format: `buyers/{buyerId}` */
   parent: string;
   /** Requested page size. The server may return fewer results than requested. If requested more than 500, the server will return 500 results per page. If unspecified, the server will pick a default page size of 100. */
@@ -1021,18 +1077,24 @@ export interface ListPublisherProfilesResponse {
   publisherProfiles?: PublisherProfileList | undefined;
 }
 export interface PatchBuyersClientsRequest extends Omit<Client, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource name of the client. Format: `buyers/{accountId}/clients/{clientAccountId}` */
   name: string;
   /** List of fields to be updated. If empty or unspecified, the service will update all fields populated in the update request excluding the output only fields and primitive fields with default value. Note that explicit field mask is required in order to reset a primitive field back to its default value, for example, false for boolean fields, 0 for integer fields. A special field mask consisting of a single path "*" can be used to indicate full replacement(the equivalent of PUT method), updatable fields unset or unspecified in the input will be cleared or set to default value. Output only fields will be ignored regardless of the value of updateMask. */
   updateMask?: string | undefined;
 }
 export interface PatchBuyersProposalsRequest extends Omit<Proposal, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** List of fields to be updated. If empty or unspecified, the service will update all fields populated in the update request excluding the output only fields and primitive fields with default value. Note that explicit field mask is required in order to reset a primitive field back to its default value, for example, false for boolean fields, 0 for integer fields. A special field mask consisting of a single path "*" can be used to indicate full replacement(the equivalent of PUT method), updatable fields unset or unspecified in the input will be cleared or set to default value. Output only fields will be ignored regardless of the value of updateMask. */
   updateMask?: string | undefined;
   /** Immutable. The name of the proposal serving as a unique identifier. Format: buyers/{accountId}/proposals/{proposalId} */
   name: string;
 }
 export interface PatchBuyersProposalsDealsRequest extends Omit<Deal, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. The unique identifier of the deal. Auto-generated by the server when a deal is created. Format: buyers/{accountId}/proposals/{proposalId}/deals/{dealId} */
   name: string;
   /** List of fields to be updated. If empty or unspecified, the service will update all fields populated in the update request excluding the output only fields and primitive fields with default value. Note that explicit field mask is required in order to reset a primitive field back to its default value, for example, false for boolean fields, 0 for integer fields. A special field mask consisting of a single path "*" can be used to indicate full replacement(the equivalent of PUT method), updatable fields unset or unspecified in the input will be cleared or set to default value. Output only fields will be ignored regardless of the value of updateMask. */
@@ -1044,12 +1106,16 @@ export interface PauseFinalizedDealRequest {
   reason?: string | undefined;
 }
 export interface PauseBuyersFinalizedDealsRequest extends PauseFinalizedDealRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{accountId}/finalizedDeals/{dealId}` */
   name: string;
 }
 /** Request message for resuming a finalized deal. */
 export type ResumeFinalizedDealRequest = ActivateClientRequest;
 export interface ResumeBuyersFinalizedDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{accountId}/finalizedDeals/{dealId}` */
   name: string;
   /** Request body */
@@ -1083,18 +1149,24 @@ export interface SendRfpRequest {
   flightStartTime?: string | undefined;
 }
 export interface SendRfpBuyersProposalsRequest extends SendRfpRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The current buyer who is sending the RFP in the format: `buyers/{accountId}`. */
   buyer: string;
 }
 /** Request message for setting ready to serve for a finalized deal. */
 export type SetReadyToServeRequest = ActivateClientRequest;
 export interface SetReadyToServeBiddersFinalizedDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{accountId}/finalizedDeals/{dealId}` or `bidders/{accountId}/finalizedDeals/{dealId}` */
   deal: string;
   /** Request body */
   body?: ActivateClientRequest | undefined;
 }
 export interface SetReadyToServeBuyersFinalizedDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `buyers/{accountId}/finalizedDeals/{dealId}` or `bidders/{accountId}/finalizedDeals/{dealId}` */
   deal: string;
   /** Request body */
@@ -1103,6 +1175,8 @@ export interface SetReadyToServeBuyersFinalizedDealsRequest {
 /** Request message for SubscribeAuctionPackage. */
 export type SubscribeAuctionPackageRequest = ActivateClientRequest;
 export interface SubscribeBuyersAuctionPackagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the auction package. Format: `buyers/{accountId}/auctionPackages/{auctionPackageId}` */
   name: string;
   /** Request body */
@@ -1114,12 +1188,16 @@ export interface SubscribeClientsRequest {
   clients?: StringList | undefined;
 }
 export interface SubscribeClientsBuyersAuctionPackagesRequest extends SubscribeClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the auction package. Format: `buyers/{accountId}/auctionPackages/{auctionPackageId}` */
   auctionPackage: string;
 }
 /** Request message for UnsubscribeAuctionPackage. */
 export type UnsubscribeAuctionPackageRequest = ActivateClientRequest;
 export interface UnsubscribeBuyersAuctionPackagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the auction package. Format: `buyers/{accountId}/auctionPackages/{auctionPackageId}` */
   name: string;
   /** Request body */
@@ -1131,6 +1209,8 @@ export interface UnsubscribeClientsRequest {
   clients?: StringList | undefined;
 }
 export interface UnsubscribeClientsBuyersAuctionPackagesRequest extends UnsubscribeClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the auction package. Format: `buyers/{accountId}/auctionPackages/{auctionPackageId}` */
   auctionPackage: string;
 }
@@ -2103,6 +2183,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2, __c0, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2132,6 +2213,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           proposal: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2151,6 +2233,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(1408, __c44, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2170,6 +2253,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(1504, __c47, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2187,6 +2271,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2204,6 +2289,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2221,6 +2307,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2237,6 +2324,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2276,6 +2364,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2292,6 +2381,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2308,6 +2398,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2324,6 +2415,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2340,6 +2432,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2356,6 +2449,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2406,6 +2500,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -2439,6 +2534,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2472,6 +2568,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2492,6 +2589,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2520,6 +2618,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2547,6 +2646,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -2567,6 +2667,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2595,6 +2696,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2620,6 +2722,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2650,6 +2753,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(1408, __c44, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2670,6 +2774,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(1349, __c42, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2690,6 +2795,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(1716, __c53, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2716,6 +2822,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(992, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2733,6 +2840,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2769,6 +2877,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(1056, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             buyer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2786,6 +2895,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deal: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2803,6 +2913,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deal: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2820,6 +2931,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2839,6 +2951,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(1216, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             auctionPackage: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2866,6 +2979,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2885,6 +2999,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1216, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             auctionPackage: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2910,6 +3025,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1312, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2980,6 +3096,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3018,6 +3135,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1440, __c45, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3055,6 +3173,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(1536, __c48, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             deal: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3373,6 +3492,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             proposal: S.String.pipe(T.Label()),
           }),
         ).pipe(

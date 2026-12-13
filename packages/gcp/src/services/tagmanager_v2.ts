@@ -745,6 +745,8 @@ export interface ProposedChange {
   changes?: EntityList | undefined;
 }
 export interface BulkUpdateAccountsContainersWorkspacesRequest extends ProposedChange {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   path: string;
 }
@@ -757,6 +759,8 @@ export type CombineAccountsContainersSettingSourceEnum =
   | "current"
   | "other";
 export interface CombineAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of container that will be merged into the current container. */
   containerId?: string | undefined;
   /** Specify the source of config setting after combine */
@@ -838,6 +842,8 @@ export interface Container {
   fingerprint?: string | undefined;
 }
 export interface CreateAccountsContainersRequest extends Container {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Account's API relative path. */
   parent: string;
 }
@@ -876,6 +882,8 @@ export interface Environment {
   workspaceId?: string | undefined;
 }
 export interface CreateAccountsContainersEnvironmentsRequest extends Environment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Container's API relative path. */
   parent: string;
 }
@@ -899,6 +907,8 @@ export interface Workspace {
   tagManagerUrl?: string | undefined;
 }
 export interface CreateAccountsContainersWorkspacesRequest extends Workspace {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM parent Container's API relative path. */
   parent: string;
 }
@@ -1024,6 +1034,8 @@ export type CreateAccountsContainersWorkspacesBuilt_in_variablesTypeEnumList = A
   CreateAccountsContainersWorkspacesBuilt_in_variablesTypeEnum | (string & {})
 >;
 export interface CreateAccountsContainersWorkspacesBuilt_in_variablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The types of built-in variables to enable. */
   type?: CreateAccountsContainersWorkspacesBuilt_in_variablesTypeEnumList | undefined;
   /** GTM Workspace's API relative path. */
@@ -1035,38 +1047,56 @@ export interface CreateBuiltInVariableResponse {
   builtInVariable?: BuiltInVariableList | undefined;
 }
 export interface CreateAccountsContainersWorkspacesClientsRequest extends Client {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
 }
 export interface CreateAccountsContainersWorkspacesFoldersRequest extends Folder {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
 }
 export interface CreateAccountsContainersWorkspacesGtag_configRequest extends GtagConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Workspace's API relative path. */
   parent: string;
 }
 export interface CreateAccountsContainersWorkspacesTagsRequest extends Tag {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
 }
 export interface CreateAccountsContainersWorkspacesTemplatesRequest extends CustomTemplate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
 }
 export interface CreateAccountsContainersWorkspacesTransformationsRequest extends Transformation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
 }
 export interface CreateAccountsContainersWorkspacesTriggersRequest extends Trigger {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
 }
 export interface CreateAccountsContainersWorkspacesVariablesRequest extends Variable {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
 }
 export interface CreateAccountsContainersWorkspacesZonesRequest extends Zone {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
 }
@@ -1109,6 +1139,8 @@ export interface UserPermission {
   accountId?: string | undefined;
 }
 export interface CreateAccountsUser_permissionsRequest extends UserPermission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Account's API relative path. */
   parent: string;
 }
@@ -1120,6 +1152,8 @@ export interface CreateContainerVersionRequestVersionOptions {
   name?: string | undefined;
 }
 export interface CreateVersionAccountsContainersWorkspacesRequest extends CreateContainerVersionRequestVersionOptions {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   path: string;
 }
@@ -1194,21 +1228,29 @@ export interface CreateContainerVersionResponse {
   newWorkspacePath?: string | undefined;
 }
 export interface DeleteAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Container's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersResponse {}
 export interface DeleteAccountsContainersEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Environment's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersEnvironmentsResponse {}
 export interface DeleteAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM ContainerVersion's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersVersionsResponse {}
 export interface DeleteAccountsContainersWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   path: string;
 }
@@ -1335,6 +1377,8 @@ export type DeleteAccountsContainersWorkspacesBuilt_in_variablesTypeEnumList = A
   DeleteAccountsContainersWorkspacesBuilt_in_variablesTypeEnum | (string & {})
 >;
 export interface DeleteAccountsContainersWorkspacesBuilt_in_variablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM BuiltInVariable's API relative path. */
   path: string;
   /** The types of built-in variables to delete. */
@@ -1342,56 +1386,78 @@ export interface DeleteAccountsContainersWorkspacesBuilt_in_variablesRequest {
 }
 export interface DeleteAccountsContainersWorkspacesBuilt_in_variablesResponse {}
 export interface DeleteAccountsContainersWorkspacesClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Client's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersWorkspacesClientsResponse {}
 export interface DeleteAccountsContainersWorkspacesFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Folder's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersWorkspacesFoldersResponse {}
 export interface DeleteAccountsContainersWorkspacesGtag_configRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Google tag config's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersWorkspacesGtag_configResponse {}
 export interface DeleteAccountsContainersWorkspacesTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Tag's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersWorkspacesTagsResponse {}
 export interface DeleteAccountsContainersWorkspacesTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Custom Template's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersWorkspacesTemplatesResponse {}
 export interface DeleteAccountsContainersWorkspacesTransformationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Transformation's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersWorkspacesTransformationsResponse {}
 export interface DeleteAccountsContainersWorkspacesTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Trigger's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersWorkspacesTriggersResponse {}
 export interface DeleteAccountsContainersWorkspacesVariablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Variable's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersWorkspacesVariablesResponse {}
 export interface DeleteAccountsContainersWorkspacesZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Zone's API relative path. */
   path: string;
 }
 export interface DeleteAccountsContainersWorkspacesZonesResponse {}
 export interface DeleteAccountsUser_permissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM UserPermission's API relative path. */
   path: string;
 }
 export interface DeleteAccountsUser_permissionsResponse {}
 export interface EntitiesAccountsContainersWorkspacesFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Folder's API relative path. */
   path: string;
   /** Continuation token for fetching the next page of results. */
@@ -1409,6 +1475,8 @@ export interface FolderEntities {
   variable?: VariableList | undefined;
 }
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Account's API relative path. */
   path: string;
 }
@@ -1436,10 +1504,14 @@ export interface Account {
   features?: AccountFeatures | undefined;
 }
 export interface GetAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Container's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersDestinationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Google Tag Destination's API relative path. */
   path: string;
 }
@@ -1463,60 +1535,88 @@ export interface Destination {
   destinationId?: string | undefined;
 }
 export interface GetAccountsContainersEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Environment's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM ContainerVersion's API relative path. */
   path: string;
   /** The GTM ContainerVersion ID. Specify published to retrieve the currently published version. */
   containerVersionId?: string | undefined;
 }
 export interface GetAccountsContainersWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersWorkspacesClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Client's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersWorkspacesFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Folder's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersWorkspacesGtag_configRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Google tag config's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersWorkspacesTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Tag's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersWorkspacesTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Custom Template's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersWorkspacesTransformationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Transformation's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersWorkspacesTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Trigger's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersWorkspacesVariablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Variable's API relative path. */
   path: string;
 }
 export interface GetAccountsContainersWorkspacesZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Zone's API relative path. */
   path: string;
 }
 export interface GetAccountsUser_permissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM UserPermission's API relative path. */
   path: string;
 }
 export interface GetStatusAccountsContainersWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   path: string;
 }
@@ -1536,6 +1636,8 @@ export interface GetWorkspaceStatusResponse {
   mergeConflict?: MergeConflictList | undefined;
 }
 export interface ImportFromGalleryAccountsContainersWorkspacesTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Repository of the Gallery template to import */
   galleryRepository?: string | undefined;
   /** Must be set to true to allow Gallery template to be imported into the workspace. If this bit is false, the import operation will fail. */
@@ -1548,6 +1650,8 @@ export interface ImportFromGalleryAccountsContainersWorkspacesTemplatesRequest {
   galleryOwner?: string | undefined;
 }
 export interface LatestAccountsContainersVersion_headersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Container's API relative path. */
   parent: string;
 }
@@ -1583,6 +1687,8 @@ export interface ContainerVersionHeader {
   numTriggers?: string | undefined;
 }
 export interface LinkAccountsContainersDestinationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Must be set to true to allow features.user_permissions to change from false to true. If this operation causes an update but this bit is false, the operation will fail. */
   allowUserPermissionFeatureUpdate?: boolean | undefined;
   /** GTM parent Container's API relative path. */
@@ -1591,6 +1697,8 @@ export interface LinkAccountsContainersDestinationsRequest {
   destinationId?: string | undefined;
 }
 export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** Also retrieve accounts associated with Google Tag when true. */
@@ -1605,6 +1713,8 @@ export interface ListAccountsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Account's API relative path. */
   parent: string;
   /** Continuation token for fetching the next page of results. */
@@ -1619,6 +1729,8 @@ export interface ListContainersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersDestinationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM parent Container's API relative path. */
   parent: string;
 }
@@ -1630,6 +1742,8 @@ export interface ListDestinationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Container's API relative path. */
   parent: string;
   /** Continuation token for fetching the next page of results. */
@@ -1644,6 +1758,8 @@ export interface ListEnvironmentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersVersion_headersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Container's API relative path. */
   parent: string;
   /** Continuation token for fetching the next page of results. */
@@ -1660,6 +1776,8 @@ export interface ListContainerVersionsResponse {
   containerVersionHeader?: ContainerVersionHeaderList | undefined;
 }
 export interface ListAccountsContainersWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** GTM parent Container's API relative path. */
@@ -1674,6 +1792,8 @@ export interface ListWorkspacesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersWorkspacesBuilt_in_variablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
@@ -1687,6 +1807,8 @@ export interface ListEnabledBuiltInVariablesResponse {
   builtInVariable?: BuiltInVariableList | undefined;
 }
 export interface ListAccountsContainersWorkspacesClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
@@ -1699,6 +1821,8 @@ export interface ListClientsResponse {
   client?: ClientList | undefined;
 }
 export interface ListAccountsContainersWorkspacesFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
@@ -1712,6 +1836,8 @@ export interface ListFoldersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersWorkspacesGtag_configRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** Workspace's API relative path. */
@@ -1724,6 +1850,8 @@ export interface ListGtagConfigResponse {
   gtagConfig?: GtagConfigList | undefined;
 }
 export interface ListAccountsContainersWorkspacesTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
@@ -1737,6 +1865,8 @@ export interface ListTagsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersWorkspacesTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
   /** Continuation token for fetching the next page of results. */
@@ -1749,6 +1879,8 @@ export interface ListTemplatesResponse {
   template?: CustomTemplateList | undefined;
 }
 export interface ListAccountsContainersWorkspacesTransformationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
@@ -1761,6 +1893,8 @@ export interface ListTransformationsResponse {
   transformation?: TransformationList | undefined;
 }
 export interface ListAccountsContainersWorkspacesTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
   /** Continuation token for fetching the next page of results. */
@@ -1774,6 +1908,8 @@ export interface ListTriggersResponse {
   trigger?: TriggerList | undefined;
 }
 export interface ListAccountsContainersWorkspacesVariablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
@@ -1787,6 +1923,8 @@ export interface ListVariablesResponse {
   variable?: VariableList | undefined;
 }
 export interface ListAccountsContainersWorkspacesZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
   /** Continuation token for fetching the next page of results. */
@@ -1799,6 +1937,8 @@ export interface ListZonesResponse {
   zone?: ZoneList | undefined;
 }
 export interface ListAccountsUser_permissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** GTM Account's API relative path. */
@@ -1813,10 +1953,14 @@ export interface ListUserPermissionsResponse {
   userPermission?: UserPermissionList | undefined;
 }
 export interface LiveAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Container's API relative path. */
   parent: string;
 }
 export interface LookupAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Tag ID for a GTM Container, e.g. GTM-123456789. Only one of destination_id or tag_id should be set. */
   tagId?: string | undefined;
   /** Destination ID linked to a GTM Container, e.g. AW-123456789. Only one of destination_id or tag_id should be set. */
@@ -1826,6 +1970,8 @@ export interface MoveEntitiesToFolderAccountsContainersWorkspacesFoldersRequest 
   Folder,
   "path"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The variables to be moved to the folder. */
   variableId?: StringList | undefined;
   /** The triggers to be moved to the folder. */
@@ -1837,6 +1983,8 @@ export interface MoveEntitiesToFolderAccountsContainersWorkspacesFoldersRequest 
 }
 export interface MoveEntitiesToFolderAccountsContainersWorkspacesFoldersResponse {}
 export interface MoveTagIdAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Must be set to true to accept all terms of service agreements copied from the current tag to the newly created tag. If this bit is false, the operation will fail. */
   copyTermsOfService?: boolean | undefined;
   /** Tag ID to be removed from the current Container. */
@@ -1853,6 +2001,8 @@ export interface MoveTagIdAccountsContainersRequest {
   copySettings?: boolean | undefined;
 }
 export interface PreviewQuickAccountsContainersWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   path: string;
 }
@@ -1866,6 +2016,8 @@ export interface QuickPreviewResponse {
   compilerError?: boolean | undefined;
 }
 export interface PublishAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the container version in storage. */
   fingerprint?: string | undefined;
   /** GTM ContainerVersion's API relative path. */
@@ -1882,10 +2034,14 @@ export interface ReauthorizeAccountsContainersEnvironmentsRequest extends Omit<
   Environment,
   "path"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Environment's API relative path. */
   path: string;
 }
 export interface Resolve_conflictAccountsContainersWorkspacesRequest extends Entity {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the entity_in_workspace in the merge conflict. */
   fingerprint?: string | undefined;
   /** GTM Workspace's API relative path. */
@@ -2011,6 +2167,8 @@ export type RevertAccountsContainersWorkspacesBuilt_in_variablesTypeEnum =
   | "analyticsSessionId"
   | "analyticsSessionNumber";
 export interface RevertAccountsContainersWorkspacesBuilt_in_variablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM BuiltInVariable's API relative path. */
   path: string;
   /** The type of built-in variable to revert. */
@@ -2022,6 +2180,8 @@ export interface RevertBuiltInVariableResponse {
   enabled?: boolean | undefined;
 }
 export interface RevertAccountsContainersWorkspacesClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the client in storage. */
   fingerprint?: string | undefined;
   /** GTM Client's API relative path. */
@@ -2033,6 +2193,8 @@ export interface RevertClientResponse {
   client?: Client | undefined;
 }
 export interface RevertAccountsContainersWorkspacesFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Folder's API relative path. */
   path: string;
   /** When provided, this fingerprint must match the fingerprint of the tag in storage. */
@@ -2044,6 +2206,8 @@ export interface RevertFolderResponse {
   folder?: Folder | undefined;
 }
 export interface RevertAccountsContainersWorkspacesTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Tag's API relative path. */
   path: string;
   /** When provided, this fingerprint must match the fingerprint of thetag in storage. */
@@ -2055,6 +2219,8 @@ export interface RevertTagResponse {
   tag?: Tag | undefined;
 }
 export interface RevertAccountsContainersWorkspacesTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the template in storage. */
   fingerprint?: string | undefined;
   /** GTM Custom Template's API relative path. */
@@ -2066,6 +2232,8 @@ export interface RevertTemplateResponse {
   template?: CustomTemplate | undefined;
 }
 export interface RevertAccountsContainersWorkspacesTransformationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the transformation in storage. */
   fingerprint?: string | undefined;
   /** GTM Transformation's API relative path. */
@@ -2077,6 +2245,8 @@ export interface RevertTransformationResponse {
   transformation?: Transformation | undefined;
 }
 export interface RevertAccountsContainersWorkspacesTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the trigger in storage. */
   fingerprint?: string | undefined;
   /** GTM Trigger's API relative path. */
@@ -2088,6 +2258,8 @@ export interface RevertTriggerResponse {
   trigger?: Trigger | undefined;
 }
 export interface RevertAccountsContainersWorkspacesVariablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the variable in storage. */
   fingerprint?: string | undefined;
   /** GTM Variable's API relative path. */
@@ -2099,6 +2271,8 @@ export interface RevertVariableResponse {
   variable?: Variable | undefined;
 }
 export interface RevertAccountsContainersWorkspacesZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the zone in storage. */
   fingerprint?: string | undefined;
   /** GTM Zone's API relative path. */
@@ -2110,10 +2284,14 @@ export interface RevertZoneResponse {
   zone?: Zone | undefined;
 }
 export interface Set_latestAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM ContainerVersion's API relative path. */
   path: string;
 }
 export interface SnippetAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Container snippet's API relative path. */
   path: string;
 }
@@ -2124,6 +2302,8 @@ export interface GetContainerSnippetResponse {
   snippet?: string | undefined;
 }
 export interface SyncAccountsContainersWorkspacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Workspace's API relative path. */
   path: string;
 }
@@ -2135,16 +2315,22 @@ export interface SyncWorkspaceResponse {
   syncStatus?: SyncStatus | undefined;
 }
 export interface UndeleteAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM ContainerVersion's API relative path. */
   path: string;
 }
 export interface UpdateAccountsRequest extends Omit<Account, "fingerprint" | "path"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the account in storage. */
   fingerprint?: string | undefined;
   /** GTM Account's API relative path. */
   path: string;
 }
 export interface UpdateAccountsContainersRequest extends Omit<Container, "path" | "fingerprint"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the container in storage. */
   fingerprint?: string | undefined;
   /** GTM Container's API relative path. */
@@ -2154,6 +2340,8 @@ export interface UpdateAccountsContainersEnvironmentsRequest extends Omit<
   Environment,
   "path" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the environment in storage. */
   fingerprint?: string | undefined;
   /** GTM Environment's API relative path. */
@@ -2163,6 +2351,8 @@ export interface UpdateAccountsContainersVersionsRequest extends Omit<
   ContainerVersion,
   "fingerprint" | "path"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the container version in storage. */
   fingerprint?: string | undefined;
   /** GTM ContainerVersion's API relative path. */
@@ -2172,6 +2362,8 @@ export interface UpdateAccountsContainersWorkspacesRequest extends Omit<
   Workspace,
   "path" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the workspace in storage. */
   fingerprint?: string | undefined;
   /** GTM Workspace's API relative path. */
@@ -2181,6 +2373,8 @@ export interface UpdateAccountsContainersWorkspacesClientsRequest extends Omit<
   Client,
   "path" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Client's API relative path. */
   path: string;
   /** When provided, this fingerprint must match the fingerprint of the client in storage. */
@@ -2190,6 +2384,8 @@ export interface UpdateAccountsContainersWorkspacesFoldersRequest extends Omit<
   Folder,
   "path" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Folder's API relative path. */
   path: string;
   /** When provided, this fingerprint must match the fingerprint of the folder in storage. */
@@ -2199,6 +2395,8 @@ export interface UpdateAccountsContainersWorkspacesGtag_configRequest extends Om
   GtagConfig,
   "fingerprint" | "path"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the config in storage. */
   fingerprint?: string | undefined;
   /** Google tag config's API relative path. */
@@ -2208,6 +2406,8 @@ export interface UpdateAccountsContainersWorkspacesTagsRequest extends Omit<
   Tag,
   "path" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the tag in storage. */
   fingerprint?: string | undefined;
   /** GTM Tag's API relative path. */
@@ -2217,6 +2417,8 @@ export interface UpdateAccountsContainersWorkspacesTemplatesRequest extends Omit
   CustomTemplate,
   "fingerprint" | "path"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Custom Template's API relative path. */
   path: string;
   /** When provided, this fingerprint must match the fingerprint of the templates in storage. */
@@ -2226,6 +2428,8 @@ export interface UpdateAccountsContainersWorkspacesTransformationsRequest extend
   Transformation,
   "fingerprint" | "path"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Transformation's API relative path. */
   path: string;
   /** When provided, this fingerprint must match the fingerprint of the transformation in storage. */
@@ -2235,6 +2439,8 @@ export interface UpdateAccountsContainersWorkspacesTriggersRequest extends Omit<
   Trigger,
   "path" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the trigger in storage. */
   fingerprint?: string | undefined;
   /** GTM Trigger's API relative path. */
@@ -2244,6 +2450,8 @@ export interface UpdateAccountsContainersWorkspacesVariablesRequest extends Omit
   Variable,
   "path" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM Variable's API relative path. */
   path: string;
   /** When provided, this fingerprint must match the fingerprint of the variable in storage. */
@@ -2253,12 +2461,16 @@ export interface UpdateAccountsContainersWorkspacesZonesRequest extends Omit<
   Zone,
   "path" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the zone in storage. */
   fingerprint?: string | undefined;
   /** GTM Zone's API relative path. */
   path: string;
 }
 export interface UpdateAccountsUser_permissionsRequest extends Omit<UserPermission, "path"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** GTM UserPermission's API relative path. */
   path: string;
 }
@@ -4842,6 +5054,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           type: S.optional(__S(768, __c96, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -4873,6 +5086,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(1056, __c132, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
@@ -4893,6 +5107,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(560, __c70, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4913,6 +5128,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(568, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4933,6 +5149,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(576, __c72, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
@@ -4953,6 +5170,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(589, __c73, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
@@ -4973,6 +5191,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(593, __c74, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4993,6 +5212,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(600, __c75, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5013,6 +5233,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(616, __c77, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
@@ -5033,6 +5254,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(625, __c78, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5053,6 +5275,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(636, __c79, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
@@ -5073,6 +5296,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(560, __c70, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5092,6 +5316,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(187, __c23, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5111,6 +5336,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(568, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5130,6 +5356,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(576, __c72, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5149,6 +5376,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(589, __c73, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5168,6 +5396,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(593, __c74, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5187,6 +5416,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(600, __c75, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5206,6 +5436,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(616, __c77, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5225,6 +5456,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(625, __c78, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5244,6 +5476,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(636, __c79, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5263,6 +5496,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(187, __c23, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5318,6 +5552,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(192, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5438,6 +5673,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5462,6 +5698,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5478,6 +5715,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5494,6 +5732,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5510,6 +5749,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
           type: S.optional(__S(768, __c96, 0).pipe(T.Query())),
         }).pipe(
@@ -5527,6 +5767,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5543,6 +5784,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5559,6 +5801,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5575,6 +5818,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5591,6 +5835,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5607,6 +5852,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5623,6 +5869,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5639,6 +5886,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5655,6 +5903,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5671,6 +5920,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5687,6 +5937,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5713,6 +5964,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5752,6 +6004,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5768,6 +6021,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5801,6 +6055,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5817,6 +6072,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
           containerVersionId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5834,6 +6090,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5850,6 +6107,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5866,6 +6124,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5882,6 +6141,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5898,6 +6158,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5914,6 +6175,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5930,6 +6192,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5954,6 +6217,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(536, __c67, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6341,6 +6605,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6357,6 +6622,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6373,6 +6639,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6389,6 +6656,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6405,6 +6673,7 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6441,6 +6710,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           galleryRepository: S.optional(S.String.pipe(T.Query())),
           acknowledgePermissions: S.optional(S.Boolean.pipe(T.Query())),
           gallerySha: S.optional(S.String.pipe(T.Query())),
@@ -6461,6 +6731,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6500,6 +6771,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           allowUserPermissionFeatureUpdate: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           destinationId: S.optional(S.String.pipe(T.Query())),
@@ -6518,6 +6790,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           includeGoogleTags: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -6544,6 +6817,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6570,6 +6844,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.optional(S.String.pipe(T.Query())),
           settingSource: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
@@ -6636,6 +6911,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6661,6 +6937,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6687,6 +6964,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           includeDeleted: S.optional(S.Boolean.pipe(T.Query())),
@@ -6714,6 +6992,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -6740,6 +7019,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -6764,6 +7044,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -6788,6 +7069,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -6812,6 +7094,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -6836,6 +7119,7 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -6860,6 +7144,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6886,6 +7171,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(777, __c97, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6903,6 +7189,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -6927,6 +7214,7 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6951,6 +7239,7 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -6975,6 +7264,7 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6999,6 +7289,7 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -7025,6 +7316,7 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7041,6 +7333,7 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tagId: S.optional(S.String.pipe(T.Query())),
           destinationId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7060,6 +7353,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(568, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             variableId: S.optional(__S(656, __c82, 0).pipe(T.Query())),
             triggerId: S.optional(__S(656, __c82, 0).pipe(T.Query())),
             tagId: S.optional(__S(656, __c82, 0).pipe(T.Query())),
@@ -7080,6 +7374,7 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           copyTermsOfService: S.optional(S.Boolean.pipe(T.Query())),
           tagId: S.optional(S.String.pipe(T.Query())),
           allowUserPermissionFeatureUpdate: S.optional(S.Boolean.pipe(T.Query())),
@@ -7102,6 +7397,7 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7128,6 +7424,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(960, __c120, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7169,6 +7466,7 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
@@ -7195,6 +7493,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(960, __c120, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7214,6 +7513,7 @@ function __c123(j: number): any {
         S.Extend(
           __S(648, __c81, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
@@ -7232,6 +7532,7 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7255,6 +7556,7 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
@@ -7278,6 +7580,7 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
           fingerprint: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7301,6 +7604,7 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
           fingerprint: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7324,6 +7628,7 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
@@ -7347,6 +7652,7 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
@@ -7370,6 +7676,7 @@ function __c130(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
@@ -7395,6 +7702,7 @@ function __c131(j: number): any {
         S.Extend(
           __S(1056, __c132, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7429,6 +7737,7 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
@@ -7452,6 +7761,7 @@ function __c134(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
@@ -7475,6 +7785,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7491,6 +7802,7 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7514,6 +7826,7 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7537,6 +7850,7 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7555,6 +7869,7 @@ function __c139(j: number): any {
         S.Extend(
           __S(433, __c54, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
@@ -7575,6 +7890,7 @@ function __c140(j: number): any {
         S.Extend(
           __S(777, __c97, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
@@ -7595,6 +7911,7 @@ function __c141(j: number): any {
         S.Extend(
           __S(960, __c120, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),
@@ -7615,6 +7932,7 @@ function __c142(j: number): any {
         S.Extend(
           __S(272, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
           }),

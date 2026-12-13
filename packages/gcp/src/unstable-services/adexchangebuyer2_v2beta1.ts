@@ -103,6 +103,8 @@ export interface AcceptProposalRequest {
   proposalRevision?: string | undefined;
 }
 export interface AcceptAccountsProposalsRequest extends AcceptProposalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the proposal to accept. */
   proposalId: string;
   /** Account ID of the buyer. */
@@ -672,6 +674,8 @@ export interface AddDealAssociationRequest {
   association?: CreativeDealAssociation | undefined;
 }
 export interface AddAccountsCreativesDealAssociationsRequest extends AddDealAssociationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The account the creative belongs to. */
   accountId: string;
   /** The ID of the creative associated with the deal. */
@@ -685,6 +689,8 @@ export interface AddNoteRequest {
   note?: Note | undefined;
 }
 export interface AddNoteAccountsProposalsRequest extends AddNoteRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
   /** The ID of the proposal to attach the note to. */
@@ -693,6 +699,8 @@ export interface AddNoteAccountsProposalsRequest extends AddNoteRequest {
 /** Request to cancel an ongoing negotiation. */
 export interface CancelNegotiationRequest {}
 export interface CancelNegotiationAccountsProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the proposal to cancel negotiation for. */
   proposalId: string;
   /** Account ID of the buyer. */
@@ -706,6 +714,8 @@ export interface CompleteSetupRequest {
   externalDealIds?: StringList | undefined;
 }
 export interface CompleteSetupAccountsProposalsRequest extends CompleteSetupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
   /** The ID of the proposal to mark as setup completed. */
@@ -745,6 +755,8 @@ export interface Client {
   visibleToSeller?: boolean | undefined;
 }
 export interface CreateAccountsClientsRequest extends Client {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unique numerical account ID for the buyer of which the client buyer is a customer; the sponsor buyer to create a client for. (required) */
   accountId: string;
 }
@@ -761,6 +773,8 @@ export interface CreateAccountsClientsInvitationsRequest extends Omit<
   ClientUserInvitation,
   "clientAccountId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Numerical account ID of the client's sponsor buyer. (required) */
   accountId: string;
   /** Numerical account ID of the client buyer that the user should be associated with. (required) */
@@ -1151,12 +1165,16 @@ export interface Creative {
   detectedDomains?: StringList | undefined;
 }
 export interface CreateAccountsCreativesRequest extends Omit<Creative, "accountId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates if multiple creatives can share an ID or not. Default is NO_DUPLICATES (one ID per creative). */
   duplicateIdMode?: CreateAccountsCreativesDuplicateIdModeEnum | (string & {}) | undefined;
   /** The account that this creative belongs to. Can be used to filter the response of the creatives.list method. */
   accountId: string;
 }
 export interface CreateAccountsProposalsRequest extends Proposal {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
 }
@@ -1246,42 +1264,58 @@ export interface FilterSet {
   realtimeTimeRange?: RealtimeTimeRange | undefined;
 }
 export interface CreateBiddersAccountsFilterSetsRequest extends FilterSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the owner (bidder or account) of the filter set to be created. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
   ownerName: string;
   /** Whether the filter set is transient, or should be persisted indefinitely. By default, filter sets are not transient. If transient, it will be available for at least 1 hour after creation. */
   isTransient?: boolean | undefined;
 }
 export interface CreateBiddersFilterSetsRequest extends FilterSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether the filter set is transient, or should be persisted indefinitely. By default, filter sets are not transient. If transient, it will be available for at least 1 hour after creation. */
   isTransient?: boolean | undefined;
   /** Name of the owner (bidder or account) of the filter set to be created. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
   ownerName: string;
 }
 export interface CreateBuyersFilterSetsRequest extends FilterSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the owner (bidder or account) of the filter set to be created. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
   ownerName: string;
   /** Whether the filter set is transient, or should be persisted indefinitely. By default, filter sets are not transient. If transient, it will be available for at least 1 hour after creation. */
   isTransient?: boolean | undefined;
 }
 export interface DeleteBiddersAccountsFilterSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Full name of the resource to delete. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   name: string;
 }
 export interface DeleteBiddersFilterSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Full name of the resource to delete. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   name: string;
 }
 export interface DeleteBuyersFilterSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Full name of the resource to delete. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   name: string;
 }
 export interface GetAccountsClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Numerical account ID of the client's sponsor buyer. (required) */
   accountId: string;
   /** Numerical account ID of the client buyer to retrieve. (required) */
   clientAccountId: string;
 }
 export interface GetAccountsClientsInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Numerical account ID of the client's sponsor buyer. (required) */
   accountId: string;
   /** Numerical identifier of the user invitation to retrieve. (required) */
@@ -1290,6 +1324,8 @@ export interface GetAccountsClientsInvitationsRequest {
   clientAccountId: string;
 }
 export interface GetAccountsClientsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Numerical identifier of the user to retrieve. (required) */
   userId: string;
   /** Numerical account ID of the client buyer that the user to be retrieved is associated with. (required) */
@@ -1310,12 +1346,16 @@ export interface ClientUser {
   email?: string | undefined;
 }
 export interface GetAccountsCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the creative to retrieve. */
   creativeId: string;
   /** The account the creative belongs to. */
   accountId: string;
 }
 export interface GetAccountsProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID for the product to get the head revision for. */
   productId: string;
   /** Account ID of the buyer. */
@@ -1361,12 +1401,16 @@ export interface Product {
   displayName?: string | undefined;
 }
 export interface GetAccountsProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
   /** The unique ID of the proposal */
   proposalId: string;
 }
 export interface GetAccountsPublisherProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
   /** The id for the publisher profile to get. */
@@ -1435,18 +1479,26 @@ export interface PublisherProfile {
   programmaticDealsContact?: string | undefined;
 }
 export interface GetBiddersAccountsFilterSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Full name of the resource being requested. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   name: string;
 }
 export interface GetBiddersFilterSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Full name of the resource being requested. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   name: string;
 }
 export interface GetBuyersFilterSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Full name of the resource being requested. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   name: string;
 }
 export interface ListAccountsClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer clients than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional unique identifier (from the standpoint of an Ad Exchange sponsor buyer partner) of the client to return. If specified, at most one client will be returned in the response. */
@@ -1464,6 +1516,8 @@ export interface ListClientsResponse {
   clients?: ClientList | undefined;
 }
 export interface ListAccountsClientsInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Numerical account ID of the client's sponsor buyer. (required) */
   accountId: string;
   /** Requested page size. Server may return fewer clients than requested. If unspecified, server will pick an appropriate default. */
@@ -1481,6 +1535,8 @@ export interface ListClientUserInvitationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsClientsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListClientUsersResponse.nextPageToken returned from the previous call to the accounts.clients.users.list method. */
   pageToken?: string | undefined;
   /** Requested page size. The server may return fewer clients than requested. If unspecified, the server will pick an appropriate default. */
@@ -1498,6 +1554,8 @@ export interface ListClientUsersResponse {
   users?: ClientUserList | undefined;
 }
 export interface ListAccountsCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativesResponse.next_page_token returned from the previous call to 'ListCreatives' method. */
   pageToken?: string | undefined;
   /** An optional query string to filter creatives. If no filter is specified, all active creatives will be returned. Supported queries are: - accountId=*account_id_string* - creativeId=*creative_id_string* - dealsStatus: {approved, conditionally_approved, disapproved, not_checked} - openAuctionStatus: {approved, conditionally_approved, disapproved, not_checked} - attribute: {a numeric attribute from the list of attributes} - disapprovalReason: {a reason from DisapprovalReason} Example: 'accountId=12345 AND (dealsStatus:disapproved AND disapprovalReason:unacceptable_content) OR attribute:47' */
@@ -1516,6 +1574,8 @@ export interface ListCreativesResponse {
   creatives?: CreativeList | undefined;
 }
 export interface ListAccountsCreativesDealAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListDealAssociationsResponse.next_page_token returned from the previous call to 'ListDealAssociations' method. */
   pageToken?: string | undefined;
   /** The account to list the associations from. Specify "-" to list all creatives the current user has access to. */
@@ -1540,6 +1600,8 @@ export type ListAccountsFinalizedProposalsFilterSyntaxEnum =
   | "PQL"
   | "LIST_FILTER";
 export interface ListAccountsFinalizedProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** An optional PQL filter query used to query for proposals. Nested repeated fields, such as proposal.deals.targetingCriterion, cannot be filtered. */
   filter?: string | undefined;
   /** The page token as returned from ListProposalsResponse. */
@@ -1560,6 +1622,8 @@ export interface ListProposalsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The page token as returned from ListProductsResponse. */
   pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -1582,6 +1646,8 @@ export type ListAccountsProposalsFilterSyntaxEnum =
   | "PQL"
   | "LIST_FILTER";
 export interface ListAccountsProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -1594,6 +1660,8 @@ export interface ListAccountsProposalsRequest {
   filter?: string | undefined;
 }
 export interface ListAccountsPublisherProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The page token as return from ListPublisherProfilesResponse. */
   pageToken?: string | undefined;
   /** Specify the number of results to include per page. */
@@ -1610,6 +1678,8 @@ export interface ListPublisherProfilesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Name of the owner (bidder or account) of the filter sets to be listed. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
@@ -1626,6 +1696,8 @@ export interface ListFilterSetsResponse {
   filterSets?: FilterSetList | undefined;
 }
 export interface ListBiddersAccountsFilterSetsBidMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidMetricsResponse.nextPageToken returned from the previous call to the bidMetrics.list method. */
@@ -1682,6 +1754,8 @@ export interface ListBidMetricsResponse {
   bidMetricsRows?: BidMetricsRowList | undefined;
 }
 export interface ListBiddersAccountsFilterSetsBidResponseErrorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidResponseErrorsResponse.nextPageToken returned from the previous call to the bidResponseErrors.list method. */
@@ -1707,6 +1781,8 @@ export interface ListBidResponseErrorsResponse {
   calloutStatusRows?: CalloutStatusRowList | undefined;
 }
 export interface ListBiddersAccountsFilterSetsBidResponsesWithoutBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -1737,6 +1813,8 @@ export interface ListBidResponsesWithoutBidsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsFilteredBidRequestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
@@ -1752,6 +1830,8 @@ export interface ListFilteredBidRequestsResponse {
   calloutStatusRows?: CalloutStatusRowList | undefined;
 }
 export interface ListBiddersAccountsFilterSetsFilteredBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidsResponse.nextPageToken returned from the previous call to the filteredBids.list method. */
   pageToken?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
@@ -1777,6 +1857,8 @@ export interface ListFilteredBidsResponse {
   creativeStatusRows?: CreativeStatusRowList | undefined;
 }
 export interface ListBiddersAccountsFilterSetsFilteredBidsCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** The ID of the creative status for which to retrieve a breakdown by creative. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). */
@@ -1804,6 +1886,8 @@ export interface ListCreativeStatusBreakdownByCreativeResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsFilteredBidsDetailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByDetailResponse.nextPageToken returned from the previous call to the filteredBids.details.list method. */
@@ -1846,6 +1930,8 @@ export interface ListCreativeStatusBreakdownByDetailResponse {
   detailType?: ListCreativeStatusBreakdownByDetailResponseDetailTypeEnum | undefined;
 }
 export interface ListBiddersAccountsFilterSetsImpressionMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -1877,6 +1963,8 @@ export interface ListImpressionMetricsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsLosingBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -1892,6 +1980,8 @@ export interface ListLosingBidsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsNonBillableWinningBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListNonBillableWinningBidsResponse.nextPageToken returned from the previous call to the nonBillableWinningBids.list method. */
@@ -1924,6 +2014,8 @@ export interface ListNonBillableWinningBidsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Name of the owner (bidder or account) of the filter sets to be listed. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
@@ -1932,6 +2024,8 @@ export interface ListBiddersFilterSetsRequest {
   pageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsBidMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidMetricsResponse.nextPageToken returned from the previous call to the bidMetrics.list method. */
@@ -1940,6 +2034,8 @@ export interface ListBiddersFilterSetsBidMetricsRequest {
   filterSetName: string;
 }
 export interface ListBiddersFilterSetsBidResponseErrorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -1948,6 +2044,8 @@ export interface ListBiddersFilterSetsBidResponseErrorsRequest {
   pageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsBidResponsesWithoutBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidResponsesWithoutBidsResponse.nextPageToken returned from the previous call to the bidResponsesWithoutBids.list method. */
@@ -1956,6 +2054,8 @@ export interface ListBiddersFilterSetsBidResponsesWithoutBidsRequest {
   pageSize?: number | undefined;
 }
 export interface ListBiddersFilterSetsFilteredBidRequestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
@@ -1964,6 +2064,8 @@ export interface ListBiddersFilterSetsFilteredBidRequestsRequest {
   pageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsFilteredBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidsResponse.nextPageToken returned from the previous call to the filteredBids.list method. */
   pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -1972,6 +2074,8 @@ export interface ListBiddersFilterSetsFilteredBidsRequest {
   filterSetName: string;
 }
 export interface ListBiddersFilterSetsFilteredBidsCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** The ID of the creative status for which to retrieve a breakdown by creative. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). */
@@ -1982,6 +2086,8 @@ export interface ListBiddersFilterSetsFilteredBidsCreativesRequest {
   pageSize?: number | undefined;
 }
 export interface ListBiddersFilterSetsFilteredBidsDetailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the creative status for which to retrieve a breakdown by detail. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). Details are only available for statuses 10, 14, 15, 17, 18, 19, 86, and 87. */
   creativeStatusId: number;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -1992,6 +2098,8 @@ export interface ListBiddersFilterSetsFilteredBidsDetailsRequest {
   pageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsImpressionMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListImpressionMetricsResponse.nextPageToken returned from the previous call to the impressionMetrics.list method. */
@@ -2000,6 +2108,8 @@ export interface ListBiddersFilterSetsImpressionMetricsRequest {
   filterSetName: string;
 }
 export interface ListBiddersFilterSetsLosingBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListLosingBidsResponse.nextPageToken returned from the previous call to the losingBids.list method. */
   pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -2008,6 +2118,8 @@ export interface ListBiddersFilterSetsLosingBidsRequest {
   filterSetName: string;
 }
 export interface ListBiddersFilterSetsNonBillableWinningBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListNonBillableWinningBidsResponse.nextPageToken returned from the previous call to the nonBillableWinningBids.list method. */
@@ -2016,6 +2128,8 @@ export interface ListBiddersFilterSetsNonBillableWinningBidsRequest {
   filterSetName: string;
 }
 export interface ListBuyersFilterSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Name of the owner (bidder or account) of the filter sets to be listed. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
@@ -2024,6 +2138,8 @@ export interface ListBuyersFilterSetsRequest {
   pageToken?: string | undefined;
 }
 export interface ListBuyersFilterSetsBidMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidMetricsResponse.nextPageToken returned from the previous call to the bidMetrics.list method. */
   pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -2032,6 +2148,8 @@ export interface ListBuyersFilterSetsBidMetricsRequest {
   filterSetName: string;
 }
 export interface ListBuyersFilterSetsBidResponseErrorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -2040,6 +2158,8 @@ export interface ListBuyersFilterSetsBidResponseErrorsRequest {
   pageToken?: string | undefined;
 }
 export interface ListBuyersFilterSetsBidResponsesWithoutBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
@@ -2048,6 +2168,8 @@ export interface ListBuyersFilterSetsBidResponsesWithoutBidsRequest {
   pageToken?: string | undefined;
 }
 export interface ListBuyersFilterSetsFilteredBidRequestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidRequestsResponse.nextPageToken returned from the previous call to the filteredBidRequests.list method. */
@@ -2056,6 +2178,8 @@ export interface ListBuyersFilterSetsFilteredBidRequestsRequest {
   filterSetName: string;
 }
 export interface ListBuyersFilterSetsFilteredBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidsResponse.nextPageToken returned from the previous call to the filteredBids.list method. */
@@ -2064,6 +2188,8 @@ export interface ListBuyersFilterSetsFilteredBidsRequest {
   filterSetName: string;
 }
 export interface ListBuyersFilterSetsFilteredBidsCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByCreativeResponse.nextPageToken returned from the previous call to the filteredBids.creatives.list method. */
@@ -2074,6 +2200,8 @@ export interface ListBuyersFilterSetsFilteredBidsCreativesRequest {
   pageSize?: number | undefined;
 }
 export interface ListBuyersFilterSetsFilteredBidsDetailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the creative status for which to retrieve a breakdown by detail. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). Details are only available for statuses 10, 14, 15, 17, 18, 19, 86, and 87. */
   creativeStatusId: number;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
@@ -2084,6 +2212,8 @@ export interface ListBuyersFilterSetsFilteredBidsDetailsRequest {
   pageSize?: number | undefined;
 }
 export interface ListBuyersFilterSetsImpressionMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListImpressionMetricsResponse.nextPageToken returned from the previous call to the impressionMetrics.list method. */
   pageToken?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
@@ -2092,6 +2222,8 @@ export interface ListBuyersFilterSetsImpressionMetricsRequest {
   pageSize?: number | undefined;
 }
 export interface ListBuyersFilterSetsLosingBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListLosingBidsResponse.nextPageToken returned from the previous call to the losingBids.list method. */
   pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
@@ -2100,6 +2232,8 @@ export interface ListBuyersFilterSetsLosingBidsRequest {
   filterSetName: string;
 }
 export interface ListBuyersFilterSetsNonBillableWinningBidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListNonBillableWinningBidsResponse.nextPageToken returned from the previous call to the nonBillableWinningBids.list method. */
@@ -2115,6 +2249,8 @@ export interface PauseProposalDealsRequest {
   reason?: string | undefined;
 }
 export interface PauseAccountsFinalizedProposalsRequest extends PauseProposalDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
   /** The proposal_id of the proposal containing the deals. */
@@ -2126,6 +2262,8 @@ export interface PauseProposalRequest {
   reason?: string | undefined;
 }
 export interface PauseAccountsProposalsRequest extends PauseProposalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
   /** The ID of the proposal to pause. */
@@ -2137,6 +2275,8 @@ export interface RemoveDealAssociationRequest {
   association?: CreativeDealAssociation | undefined;
 }
 export interface RemoveAccountsCreativesDealAssociationsRequest extends RemoveDealAssociationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the creative associated with the deal. */
   creativeId: string;
   /** The account the creative belongs to. */
@@ -2148,6 +2288,8 @@ export interface ResumeProposalDealsRequest {
   externalDealIds?: StringList | undefined;
 }
 export interface ResumeAccountsFinalizedProposalsRequest extends ResumeProposalDealsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The proposal_id of the proposal containing the deals. */
   proposalId: string;
   /** Account ID of the buyer. */
@@ -2156,6 +2298,8 @@ export interface ResumeAccountsFinalizedProposalsRequest extends ResumeProposalD
 /** Request message to resume (unpause) serving for an already-finalized proposal. */
 export type ResumeProposalRequest = CancelNegotiationRequest;
 export interface ResumeAccountsProposalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
   /** The ID of the proposal to resume. */
@@ -2166,6 +2310,8 @@ export interface ResumeAccountsProposalsRequest {
 /** A request for stopping notifications for changes to creative Status. */
 export type StopWatchingCreativeRequest = CancelNegotiationRequest;
 export interface StopWatchingAccountsCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The creative ID of the creative to stop notifications for. Specify "-" to specify stopping account level notifications. */
   creativeId: string;
   /** The account of the creative to stop notifications for. */
@@ -2174,6 +2320,8 @@ export interface StopWatchingAccountsCreativesRequest {
   body?: CancelNegotiationRequest | undefined;
 }
 export interface UpdateAccountsClientsRequest extends Omit<Client, "clientAccountId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unique numerical account ID of the client to update. (required) */
   clientAccountId: string;
   /** Unique numerical account ID for the buyer of which the client buyer is a customer; the sponsor buyer to update a client for. (required) */
@@ -2183,6 +2331,8 @@ export interface UpdateAccountsClientsUsersRequest extends Omit<
   ClientUser,
   "clientAccountId" | "userId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Numerical account ID of the client's sponsor buyer. (required) */
   accountId: string;
   /** Numerical account ID of the client buyer that the user to be retrieved is associated with. (required) */
@@ -2191,12 +2341,16 @@ export interface UpdateAccountsClientsUsersRequest extends Omit<
   userId: string;
 }
 export interface UpdateAccountsCreativesRequest extends Omit<Creative, "accountId" | "creativeId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The buyer-defined creative ID of this creative. Can be used to filter the response of the creatives.list method. */
   creativeId: string;
   /** The account that this creative belongs to. Can be used to filter the response of the creatives.list method. */
   accountId: string;
 }
 export interface UpdateAccountsProposalsRequest extends Omit<Proposal, "proposalId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID of the buyer. */
   accountId: string;
   /** The unique ID of the proposal. */
@@ -2208,6 +2362,8 @@ export interface WatchCreativeRequest {
   topic?: string | undefined;
 }
 export interface WatchAccountsCreativesRequest extends WatchCreativeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The creative ID to watch for status changes. Specify "-" to watch all creatives under the above account. If both creative-level and account-level notifications are sent, only a single notification will be sent to the creative-level notification topic. */
   creativeId: string;
   /** The account of the creative to watch. */
@@ -4049,6 +4205,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4086,6 +4243,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             clientAccountId: S.String.pipe(T.Label()),
           }),
@@ -4118,6 +4276,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(210, __c6, 18),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             duplicateIdMode: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -4300,6 +4459,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(2168, __c67, 24),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4319,6 +4479,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(292, __c9, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             ownerName: S.String.pipe(T.Label()),
             isTransient: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -4390,6 +4551,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(292, __c9, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             isTransient: S.optional(S.Boolean.pipe(T.Query())),
             ownerName: S.String.pipe(T.Label()),
           }),
@@ -4410,6 +4572,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(292, __c9, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             ownerName: S.String.pipe(T.Label()),
             isTransient: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -4428,6 +4591,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4444,6 +4608,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4460,6 +4625,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4476,6 +4642,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           clientAccountId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4493,6 +4660,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           invitationId: S.String.pipe(T.Label()),
           clientAccountId: S.String.pipe(T.Label()),
@@ -4511,6 +4679,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           clientAccountId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
@@ -4542,6 +4711,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           creativeId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4559,6 +4729,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4600,6 +4771,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           proposalId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4617,6 +4789,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           publisherProfileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4670,6 +4843,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4686,6 +4860,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4702,6 +4877,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4718,6 +4894,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           partnerClientId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4746,6 +4923,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4774,6 +4952,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           clientAccountId: S.String.pipe(T.Label()),
@@ -4802,6 +4981,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4830,6 +5010,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           creativeId: S.String.pipe(T.Label()),
@@ -4859,6 +5040,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSyntax: S.optional(S.String.pipe(T.Query())),
@@ -4892,6 +5074,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -4920,6 +5103,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4940,6 +5124,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
@@ -4967,6 +5152,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           ownerName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4998,6 +5184,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5067,6 +5254,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -5106,6 +5294,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5145,6 +5334,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5163,6 +5353,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5206,6 +5397,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           creativeStatusId: S.Number.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5246,6 +5438,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           creativeStatusId: S.Number.pipe(T.Label()),
@@ -5288,6 +5481,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5330,6 +5524,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5359,6 +5554,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -5406,6 +5602,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(1952, __c61, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             proposalId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -5812,6 +6009,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           ownerName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5830,6 +6028,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -5848,6 +6047,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5866,6 +6066,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5884,6 +6085,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5902,6 +6104,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -5920,6 +6123,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           creativeStatusId: S.Number.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5939,6 +6143,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           creativeStatusId: S.Number.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -5958,6 +6163,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -5976,6 +6182,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -5996,6 +6203,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             creativeId: S.String.pipe(T.Label()),
           }),
@@ -6042,6 +6250,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -6060,6 +6269,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           ownerName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6078,6 +6288,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -6096,6 +6307,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6114,6 +6326,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6132,6 +6345,7 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -6150,6 +6364,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -6168,6 +6383,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           creativeStatusId: S.Number.pipe(T.Label()),
@@ -6187,6 +6403,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           creativeStatusId: S.Number.pipe(T.Label()),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6206,6 +6423,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6232,6 +6450,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(2944, __c92, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             proposalId: S.String.pipe(T.Label()),
           }),
@@ -6250,6 +6469,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
@@ -6268,6 +6488,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6295,6 +6516,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(3040, __c95, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             proposalId: S.String.pipe(T.Label()),
           }),
@@ -6321,6 +6543,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3072, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             proposalId: S.String.pipe(T.Label()),
           }),
@@ -6341,6 +6564,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             creativeId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -6361,6 +6585,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(3456, __c108, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             proposalId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -6379,6 +6604,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           proposalId: S.String.pipe(T.Label()),
           body: S.optional(__S(2592, __c81, 0).pipe(T.HttpBody())),
@@ -6397,6 +6623,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           creativeId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           body: S.optional(__S(2592, __c81, 0).pipe(T.HttpBody())),
@@ -6417,6 +6644,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clientAccountId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -6437,6 +6665,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(576, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             clientAccountId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
@@ -6456,6 +6685,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           proposalId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           body: S.optional(__S(2592, __c81, 0).pipe(T.HttpBody())),
@@ -6476,6 +6706,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(210, __c6, 18),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             creativeId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -6496,6 +6727,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(2168, __c67, 24),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             proposalId: S.String.pipe(T.Label()),
           }),
@@ -6522,6 +6754,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(3392, __c106, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             creativeId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -6542,6 +6775,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(3456, __c108, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             proposalId: S.String.pipe(T.Label()),
           }),

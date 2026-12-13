@@ -86,6 +86,8 @@ export class NotFound
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -127,6 +129,8 @@ export interface Environment {
   containerImage?: ContainerImage | undefined;
 }
 export interface CreateProjectsLocationsEnvironmentsRequest extends Environment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}` */
   parent: string;
   /** Required. User-defined unique ID of this environment. The `environment_id` must be 1 to 63 characters long and contain only lowercase letters, numeric characters, and dashes. The first character must be a lowercase letter and the last character cannot be a dash. */
@@ -261,6 +265,8 @@ export interface Execution {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsExecutionsRequest extends Execution {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. User-defined unique ID of this execution. */
   executionId?: string | undefined;
   /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
@@ -506,6 +512,8 @@ export interface Instance {
   tags?: StringList | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends Instance {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
   parent: string;
   /** Required. User-defined unique ID of this instance. */
@@ -543,28 +551,40 @@ export interface Schedule {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsSchedulesRequest extends Schedule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. User-defined unique ID of this schedule. */
   scheduleId?: string | undefined;
   /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
   parent: string;
 }
 export interface DeleteProjectsLocationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/environments/{environment_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/executions/{execution_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsSchedulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/schedules/{schedule_id}` */
   name: string;
 }
@@ -589,10 +609,14 @@ export interface DiagnoseInstanceRequest {
   timeoutMinutes?: number | undefined;
 }
 export interface DiagnoseProjectsLocationsInstancesRequest extends DiagnoseInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
 export interface GetIamPolicyProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -629,6 +653,8 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetInstanceHealthProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -646,6 +672,8 @@ export interface GetInstanceHealthResponse {
   healthState?: GetInstanceHealthResponseHealthStateEnum | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -663,22 +691,32 @@ export interface Location {
   metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/environments/{environment_id}` */
   name: string;
 }
 export interface GetProjectsLocationsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/executions/{execution_id}` */
   name: string;
 }
 export interface GetProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsSchedulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/schedules/{schedule_id}` */
   name: string;
 }
@@ -689,6 +727,8 @@ export type IsUpgradeableProjectsLocationsInstancesTypeEnum =
   | "UPGRADE_CUDA"
   | "UPGRADE_ALL";
 export interface IsUpgradeableProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   notebookInstance: string;
   /** Optional. The optional UpgradeType. Setting this field will search for additional compute images to upgrade this instance. */
@@ -706,6 +746,8 @@ export interface IsInstanceUpgradeableResponse {
   upgradeVersion?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
@@ -726,6 +768,8 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}` */
   parent: string;
   /** Maximum return size of the list call. */
@@ -744,6 +788,8 @@ export interface ListEnvironmentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Filter applied to resulting executions. Currently only supports filtering executions by a specified `schedule_id`. Format: `schedule_id=` */
   filter?: string | undefined;
   /** A previous returned page token that can be used to continue listing from the last result. */
@@ -765,6 +811,8 @@ export interface ListExecutionsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
   /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
@@ -787,6 +835,8 @@ export interface ListInstancesResponse {
   instances?: InstanceList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
@@ -809,6 +859,8 @@ export interface ListOperationsResponse {
   operations?: OperationList | undefined;
 }
 export interface ListProjectsLocationsSchedulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A previous returned page token that can be used to continue listing from the last result. */
   pageToken?: string | undefined;
   /** Filter applied to resulting schedules. */
@@ -843,6 +895,8 @@ export interface MigrateInstanceRequest {
     | undefined;
 }
 export interface MigrateProjectsLocationsInstancesRequest extends MigrateInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -852,6 +906,8 @@ export interface RegisterInstanceRequest {
   instanceId?: string | undefined;
 }
 export interface RegisterProjectsLocationsInstancesRequest extends RegisterInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
   parent: string;
 }
@@ -878,6 +934,8 @@ export interface ReportInstanceEventRequest {
   vmId?: string | undefined;
 }
 export interface ReportEventProjectsLocationsInstancesRequest extends ReportInstanceEventRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -889,12 +947,16 @@ export interface ReportInstanceInfoRequest {
   vmId?: string | undefined;
 }
 export interface ReportProjectsLocationsInstancesRequest extends ReportInstanceInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
 /** Request for resetting a notebook instance */
 export type ResetInstanceRequest = CancelOperationRequest;
 export interface ResetProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
   /** Request body */
@@ -906,6 +968,8 @@ export interface RollbackInstanceRequest {
   targetSnapshot?: string | undefined;
 }
 export interface RollbackProjectsLocationsInstancesRequest extends RollbackInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -934,6 +998,8 @@ export interface SetInstanceAcceleratorRequest {
   coreCount?: string | undefined;
 }
 export interface SetAcceleratorProjectsLocationsInstancesRequest extends SetInstanceAcceleratorRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -943,6 +1009,8 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsInstancesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -952,6 +1020,8 @@ export interface SetInstanceLabelsRequest {
   labels?: StringMap | undefined;
 }
 export interface SetLabelsProjectsLocationsInstancesRequest extends SetInstanceLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -961,12 +1031,16 @@ export interface SetInstanceMachineTypeRequest {
   machineType?: string | undefined;
 }
 export interface SetMachineTypeProjectsLocationsInstancesRequest extends SetInstanceMachineTypeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
 /** Request for starting a notebook instance */
 export type StartInstanceRequest = CancelOperationRequest;
 export interface StartProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
   /** Request body */
@@ -975,6 +1049,8 @@ export interface StartProjectsLocationsInstancesRequest {
 /** Request for stopping a notebook instance */
 export type StopInstanceRequest = CancelOperationRequest;
 export interface StopProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
   /** Request body */
@@ -986,6 +1062,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsInstancesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -997,6 +1075,8 @@ export interface TestIamPermissionsResponse {
 /** Request for created scheduled notebooks */
 export type TriggerScheduleRequest = CancelOperationRequest;
 export interface TriggerProjectsLocationsSchedulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `parent=projects/{project_id}/locations/{location}/schedules/{schedule_id}` */
   name: string;
   /** Request body */
@@ -1015,6 +1095,8 @@ export interface UpdateInstanceConfigRequest {
   config?: InstanceConfig | undefined;
 }
 export interface UpdateConfigProjectsLocationsInstancesRequest extends UpdateInstanceConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -1024,6 +1106,8 @@ export interface UpdateInstanceMetadataItemsRequest {
   items?: StringMap | undefined;
 }
 export interface UpdateMetadataItemsProjectsLocationsInstancesRequest extends UpdateInstanceMetadataItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -1038,6 +1122,8 @@ export interface UpdateShieldedInstanceConfigRequest {
   shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
 }
 export interface UpdateShieldedInstanceConfigProjectsLocationsInstancesRequest extends UpdateShieldedInstanceConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -1055,6 +1141,8 @@ export interface UpgradeInstanceInternalRequest {
   type?: UpgradeInstanceInternalRequestTypeEnum | (string & {}) | undefined;
 }
 export interface UpgradeInternalProjectsLocationsInstancesRequest extends UpgradeInstanceInternalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -1070,6 +1158,8 @@ export interface UpgradeInstanceRequest {
   type?: UpgradeInstanceRequestTypeEnum | (string & {}) | undefined;
 }
 export interface UpgradeProjectsLocationsInstancesRequest extends UpgradeInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
@@ -2081,6 +2171,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2097,6 +2188,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2113,6 +2205,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2129,6 +2222,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2164,6 +2258,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(65, __c4, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2181,6 +2276,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -2229,6 +2325,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2252,6 +2349,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2282,6 +2380,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2298,6 +2397,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2314,6 +2414,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2330,6 +2431,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2346,6 +2448,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2362,6 +2465,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           notebookInstance: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2388,6 +2492,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(832, __c52, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2417,6 +2522,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2445,6 +2551,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -2473,6 +2580,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2503,6 +2611,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2533,6 +2642,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2571,6 +2681,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(352, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2596,6 +2707,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(368, __c23, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2630,6 +2742,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(385, __c24, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2656,6 +2769,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(400, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2673,6 +2787,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(528, __c33, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2698,6 +2813,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(432, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2717,6 +2833,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(864, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2742,6 +2859,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(464, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2767,6 +2885,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(480, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2792,6 +2911,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(496, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2809,6 +2929,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(528, __c33, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2832,6 +2953,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(528, __c33, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2849,6 +2971,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(528, __c33, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2874,6 +2997,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(576, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2891,6 +3015,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(528, __c33, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2923,6 +3048,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(609, __c38, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2948,6 +3074,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(624, __c39, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2973,6 +3100,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(640, __c40, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2999,6 +3127,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(656, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3024,6 +3153,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(672, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3043,6 +3173,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(704, __c44, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             environmentId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3128,6 +3259,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(804, __c50, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             executionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -3212,6 +3344,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(857, __c53, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             instanceId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3369,6 +3502,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(928, __c58, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             scheduleId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -3412,6 +3546,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

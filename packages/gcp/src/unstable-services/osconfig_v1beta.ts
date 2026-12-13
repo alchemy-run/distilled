@@ -86,6 +86,8 @@ export class NotFound
 /** Message for canceling a patch job. */
 export interface CancelPatchJobRequest {}
 export interface CancelProjectsPatchJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the patch in the form `projects/*\/patchJobs/*` */
   name: string;
   /** Request body */
@@ -584,6 +586,8 @@ export interface GuestPolicy {
   createTime?: string | undefined;
 }
 export interface CreateProjectsGuestPoliciesRequest extends GuestPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the parent using one of the following forms: `projects/{project_number}`. */
   parent: string;
   /** Required. The logical name of the guest policy in the project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the project. */
@@ -706,18 +710,24 @@ export interface PatchDeployment {
   instanceFilter?: PatchInstanceFilter | undefined;
 }
 export interface CreateProjectsPatchDeploymentsRequest extends PatchDeployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project to apply this patch deployment to in the form `projects/*`. */
   parent: string;
   /** Required. A name for the patch deployment in the project. When creating a name the following rules apply: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the project. */
   patchDeploymentId?: string | undefined;
 }
 export interface DeleteProjectsGuestPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the guest policy using one of the following forms: `projects/{project_number}/guestPolicies/{guest_policy_id}`. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsPatchDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the patch deployment in the form `projects/*\/patchDeployments/*`. */
   name: string;
 }
@@ -739,22 +749,32 @@ export interface ExecutePatchJobRequest {
   description?: string | undefined;
 }
 export interface ExecuteProjectsPatchJobsRequest extends ExecutePatchJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project in which to run this patch in the form `projects/*` */
   parent: string;
 }
 export interface GetProjectsGuestPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the guest policy using one of the following forms: `projects/{project_number}/guestPolicies/{guest_policy_id}`. */
   name: string;
 }
 export interface GetProjectsPatchDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the patch deployment in the form `projects/*\/patchDeployments/*`. */
   name: string;
 }
 export interface GetProjectsPatchJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the patch in the form `projects/*\/patchJobs/*` */
   name: string;
 }
 export interface ListProjectsGuestPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of guest policies to return. */
   pageSize?: number | undefined;
   /** A pagination token returned from a previous call to `ListGuestPolicies` that indicates where this listing should continue from. */
@@ -771,6 +791,8 @@ export interface ListGuestPoliciesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsPatchDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of patch deployments to return. Default is 100. */
   pageSize?: number | undefined;
   /** Required. The resource name of the parent in the form `projects/*`. */
@@ -787,6 +809,8 @@ export interface ListPatchDeploymentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsPatchJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If provided, this field specifies the criteria that must be met by patch jobs to be included in the response. Currently, filtering is only available on the patch_deployment field. */
   filter?: string | undefined;
   /** A pagination token returned from a previous call that indicates where this listing should continue from. */
@@ -805,6 +829,8 @@ export interface ListPatchJobsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsPatchJobsInstanceDetailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent for the instances are in the form of `projects/*\/patchJobs/*`. */
   parent: string;
   /** A pagination token returned from a previous call that indicates where this listing should continue from. */
@@ -863,6 +889,8 @@ export interface LookupEffectiveGuestPolicyRequest {
   osVersion?: string | undefined;
 }
 export interface LookupEffectiveGuestPolicyProjectsZonesInstancesRequest extends LookupEffectiveGuestPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The VM instance whose policies are being looked up. */
   instance: string;
 }
@@ -902,12 +930,16 @@ export interface EffectiveGuestPolicy {
   packages?: EffectiveGuestPolicySourcedPackageList | undefined;
 }
 export interface PatchProjectsGuestPoliciesRequest extends Omit<GuestPolicy, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field mask that controls which fields of the guest policy should be updated. */
   updateMask?: string | undefined;
   /** Required. Unique name of the resource in this project using one of the following forms: `projects/{project_number}/guestPolicies/{guest_policy_id}`. */
   name: string;
 }
 export interface PatchProjectsPatchDeploymentsRequest extends Omit<PatchDeployment, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unique name for the patch deployment resource in a project. The patch deployment name is in the form: `projects/{project_id}/patchDeployments/{patch_deployment_id}`. This field is ignored when you create a new patch deployment. */
   name: string;
   /** Optional. Field mask that controls which fields of the patch deployment should be updated. */
@@ -916,6 +948,8 @@ export interface PatchProjectsPatchDeploymentsRequest extends Omit<PatchDeployme
 /** A request message for pausing a patch deployment. */
 export type PausePatchDeploymentRequest = CancelPatchJobRequest;
 export interface PauseProjectsPatchDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the patch deployment in the form `projects/*\/patchDeployments/*`. */
   name: string;
   /** Request body */
@@ -924,6 +958,8 @@ export interface PauseProjectsPatchDeploymentsRequest {
 /** A request message for resuming a patch deployment. */
 export type ResumePatchDeploymentRequest = CancelPatchJobRequest;
 export interface ResumeProjectsPatchDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the patch deployment in the form `projects/*\/patchDeployments/*`. */
   name: string;
   /** Request body */
@@ -1326,6 +1362,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1342,6 +1379,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1358,6 +1396,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1374,6 +1413,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1401,6 +1441,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1428,6 +1469,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1456,6 +1498,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1504,6 +1547,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1558,6 +1602,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(646, __c20, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1578,6 +1623,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(711, __c22, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1596,6 +1642,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(480, __c15, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1613,6 +1660,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(480, __c15, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1630,6 +1678,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(480, __c15, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1827,6 +1876,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(646, __c20, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             guestPolicyId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2046,6 +2096,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(711, __c22, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             patchDeploymentId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2142,6 +2193,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2158,6 +2210,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2188,6 +2241,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(800, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

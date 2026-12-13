@@ -58,6 +58,8 @@ export class NotFound
   ) {}
 
 export interface GetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the site whose summary to get, e.g. `sites/http%3A%2F%2Fwww.google.com%2F`. Format: `sites/{site}` */
   name: string;
 }
@@ -91,7 +93,10 @@ export interface SiteSummaryResponse {
   /** The site's Ad Experience Report summary on desktop. */
   desktopSummary?: PlatformSummary | undefined;
 }
-export interface ListViolatingSitesRequest {}
+export interface ListViolatingSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type SiteSummaryResponseList = Array<SiteSummaryResponse>;
 /** Response message for ListViolatingSites. */
 export interface ViolatingSitesResponse {
@@ -140,6 +145,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -181,7 +187,9 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1/violatingSites",

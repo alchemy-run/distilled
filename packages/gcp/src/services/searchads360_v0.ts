@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface GetCustomersCustomColumnsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the custom column to fetch. */
   resourceName: string;
 }
@@ -129,6 +131,8 @@ export interface GoogleAdsSearchads360V0Resources__CustomColumn {
   renderType?: GoogleAdsSearchads360V0Resources__CustomColumnRenderTypeEnum | undefined;
 }
 export interface GetSearchAds360FieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the field to get. */
   resourceName: string;
 }
@@ -184,13 +188,18 @@ export interface GoogleAdsSearchads360V0Resources__SearchAds360Field {
   /** Output only. This field lists the names of all metrics that are selectable with the described artifact when it is used in the FROM clause. It is only set for artifacts whose category is RESOURCE. */
   metrics?: StringList | undefined;
 }
-export interface ListAccessibleCustomersCustomersRequest {}
+export interface ListAccessibleCustomersCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response message for CustomerService.ListAccessibleCustomers. */
 export interface GoogleAdsSearchads360V0Services__ListAccessibleCustomersResponse {
   /** Resource name of customers directly accessible by the user authenticating the call. */
   resourceNames?: StringList | undefined;
 }
 export interface ListCustomersCustomColumnsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer to apply the CustomColumn list operation to. */
   customerId: string;
 }
@@ -226,6 +235,8 @@ export interface GoogleAdsSearchads360V0Services__SearchSearchAds360Request {
   pageToken?: string | undefined;
 }
 export interface SearchCustomersSearchAds360Request extends GoogleAdsSearchads360V0Services__SearchSearchAds360Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being queried. */
   customerId: string;
 }
@@ -3950,7 +3961,10 @@ export interface GoogleAdsSearchads360V0Services__SearchSearchAds360FieldsReques
   /** Required. The query string. */
   query?: string | undefined;
 }
-export interface SearchSearchAds360FieldsRequest extends GoogleAdsSearchads360V0Services__SearchSearchAds360FieldsRequest {}
+export interface SearchSearchAds360FieldsRequest extends GoogleAdsSearchads360V0Services__SearchSearchAds360FieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleAdsSearchads360V0Resources__SearchAds360FieldList =
   Array<GoogleAdsSearchads360V0Resources__SearchAds360Field>;
 /** Response message for SearchAds360FieldService.SearchSearchAds360Fields. */
@@ -4102,6 +4116,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4143,6 +4158,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4181,7 +4197,9 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v0/customers:listAccessibleCustomers",
@@ -4204,6 +4222,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4241,6 +4260,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5921,7 +5941,12 @@ function __c12(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(384, __c12, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(384, __c12, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v0/searchAds360Fields:search",

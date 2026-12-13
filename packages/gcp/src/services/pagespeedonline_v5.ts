@@ -70,6 +70,8 @@ export type RunpagespeedPagespeedapiCategoryEnumList = Array<
 >;
 export type RunpagespeedPagespeedapiStrategyEnum = "STRATEGY_UNSPECIFIED" | "DESKTOP" | "MOBILE";
 export interface RunpagespeedPagespeedapiRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Campaign source for analytics. */
   utm_source?: string | undefined;
   /** The captcha token passed when filling out a captcha. */
@@ -490,6 +492,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           utm_source: S.optional(S.String.pipe(T.Query())),
           captchaToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           category: S.optional(__S(0, __c0, 0).pipe(T.Query())),

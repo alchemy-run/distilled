@@ -86,6 +86,8 @@ export class NotFound
 /** The request message for Operations.CancelOperation. */
 export interface GoogleLongrunningCancelOperationRequest {}
 export interface CancelProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -107,6 +109,8 @@ export type ComputeDiffThreatListsThreatTypeEnum =
   | "UNWANTED_SOFTWARE"
   | "SOCIAL_ENGINEERING_EXTENDED_COVERAGE";
 export interface ComputeDiffThreatListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Sets the maximum number of entries that the client is willing to have in the local database. This should be a power of 2 between 2**10 and 2**20. If zero, no database size limit is set. */
   "constraints.maxDatabaseEntries"?: number | undefined;
   /** The maximum size in number of entries. The diff will not contain more entries than this value. This should be a power of 2 between 2**10 and 2**20. If zero, no diff size limit is set. */
@@ -188,14 +192,20 @@ export interface GoogleCloudWebriskV1Submission {
   uri?: string | undefined;
 }
 export interface CreateProjectsSubmissionsRequest extends GoogleCloudWebriskV1Submission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project that is making the submission. This string is in the format "projects/{project_number}". */
   parent: string;
 }
 export interface DeleteProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface GetProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -224,6 +234,8 @@ export interface GoogleLongrunningOperation {
   error?: GoogleRpcStatus | undefined;
 }
 export interface ListProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
@@ -254,6 +266,8 @@ export type SearchHashesThreatTypesEnum =
   | "SOCIAL_ENGINEERING_EXTENDED_COVERAGE";
 export type SearchHashesThreatTypesEnumList = Array<SearchHashesThreatTypesEnum | (string & {})>;
 export interface SearchHashesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ThreatLists to search in. Multiple ThreatLists may be specified. */
   threatTypes?: SearchHashesThreatTypesEnumList | undefined;
   /** A hash prefix, consisting of the most significant 4-32 bytes of a SHA256 hash. For JSON requests, this field is base64-encoded. Note that if this parameter is provided by a URI, it must be encoded using the web safe base64 variant (RFC 4648). */
@@ -294,6 +308,8 @@ export type SearchUrisThreatTypesEnum =
   | "SOCIAL_ENGINEERING_EXTENDED_COVERAGE";
 export type SearchUrisThreatTypesEnumList = Array<SearchUrisThreatTypesEnum | (string & {})>;
 export interface SearchUrisRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ThreatLists to search in. Multiple ThreatLists may be specified. */
   threatTypes?: SearchUrisThreatTypesEnumList | undefined;
   /** Required. The URI to be checked for matches. */
@@ -486,6 +502,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           threatTypes: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           hashPrefix: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -520,6 +537,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           threatTypes: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           uri: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -550,6 +568,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(48, __c3, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -575,6 +594,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "constraints.maxDatabaseEntries": S.optional(S.Number.pipe(T.Query())),
           "constraints.maxDiffEntries": S.optional(S.Number.pipe(T.Query())),
           versionToken: S.optional(S.String.pipe(T.Query())),
@@ -666,6 +686,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(96, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -683,6 +704,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -699,6 +721,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://webrisk.googleapis.com/" }),
@@ -737,6 +760,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),

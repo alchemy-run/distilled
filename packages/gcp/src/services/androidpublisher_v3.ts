@@ -91,6 +91,8 @@ export interface ProductPurchasesAcknowledgeRequest {
   developerPayload?: string | undefined;
 }
 export interface AcknowledgePurchasesProductsRequest extends ProductPurchasesAcknowledgeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The inapp product SKU (for example, 'com.some.thing.inapp1'). */
   productId: string;
   /** The package name of the application the inapp product was sold in (for example, 'com.some.thing'). */
@@ -114,6 +116,8 @@ export interface SubscriptionPurchasesAcknowledgeRequest {
   externalAccountIds?: ExternalAccountIds | undefined;
 }
 export interface AcknowledgePurchasesSubscriptionsRequest extends SubscriptionPurchasesAcknowledgeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Note: Since May 21, 2025, subscription_id is not required, and not recommended for subscription with add-ons. The purchased subscription ID (for example, 'monthly001'). */
   subscriptionId: string;
   /** The package name of the application for which this subscription was purchased (for example, 'com.some.thing'). */
@@ -146,6 +150,8 @@ export interface ActivateMonetizationOnetimeproductsPurchaseOptionsOffersRequest
   ActivateOneTimeProductOfferRequest,
   "packageName" | "purchaseOptionId" | "offerId" | "productId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the offer to activate. */
   packageName: string;
   /** Required. The parent one-time product (ID) of the offer to activate. */
@@ -283,6 +289,8 @@ export interface ActivateMonetizationSubscriptionsBasePlansRequest extends Omit<
   ActivateBasePlanRequest,
   "productId" | "packageName" | "basePlanId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the base plan to activate. */
   packageName: string;
   /** Required. The unique base plan ID of the base plan to activate. */
@@ -525,6 +533,8 @@ export interface ActivateMonetizationSubscriptionsBasePlansOffersRequest extends
   ActivateSubscriptionOfferRequest,
   "offerId" | "productId" | "basePlanId" | "packageName"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent base plan (ID) of the offer to activate. */
   basePlanId: string;
   /** Required. The parent subscription (ID) of the offer to activate. */
@@ -682,6 +692,8 @@ export interface ActivateOfferTargetingRequest {
   offerId?: string | undefined;
 }
 export interface ActivateoffertargetingPurchasesSubscriptionsv2Request extends ActivateOfferTargetingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The package of the application for which this subscription was purchased. Required. */
   packageName: string;
   /** Required. The purchase token provided to the user's device when the subscription was purchased. Required. */
@@ -736,6 +748,8 @@ export interface ApksAddExternallyHostedRequest {
   externallyHostedApk?: ExternallyHostedApk | undefined;
 }
 export interface AddexternallyhostedEditsApksRequest extends ApksAddExternallyHostedRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -776,6 +790,8 @@ export interface AddTargetingRequest {
   targetingUpdate?: TargetingUpdate | undefined;
 }
 export interface AddTargetingApprecoveryRequest extends AddTargetingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID corresponding to the app recovery action. */
   appRecoveryId: string;
   /** Required. Package name of the app for which recovery action is to be updated. */
@@ -786,6 +802,8 @@ export interface AddTargetingResponse {}
 /** Deprecated: subscription archiving is not supported. */
 export type ArchiveSubscriptionRequest = OneTimeProductOfferNoPriceOverrideOptions;
 export interface ArchiveMonetizationSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the app of the subscription to delete. */
   packageName: string;
   /** Required. The unique product ID of the subscription to delete. */
@@ -813,6 +831,8 @@ export interface InappproductsBatchDeleteRequest {
   requests?: InappproductsDeleteRequestList | undefined;
 }
 export interface BatchDeleteInappproductsRequest extends InappproductsBatchDeleteRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
 }
@@ -837,6 +857,8 @@ export interface BatchDeleteOneTimeProductsRequest {
   requests?: DeleteOneTimeProductRequestList | undefined;
 }
 export interface BatchDeleteMonetizationOnetimeproductsRequest extends BatchDeleteOneTimeProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) for which the one-time products should be deleted. Must be equal to the package_name field on all the requests. */
   packageName: string;
 }
@@ -865,6 +887,8 @@ export interface BatchDeletePurchaseOptionsRequest {
   requests?: DeletePurchaseOptionRequestList | undefined;
 }
 export interface BatchDeleteMonetizationOnetimeproductsPurchaseOptionsRequest extends BatchDeletePurchaseOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the purchase options to delete. */
   packageName: string;
   /** Required. The product ID of the parent one-time product, if all purchase options to delete belong to the same one-time product. If this batch delete spans multiple one-time products, set this field to "-". */
@@ -898,6 +922,8 @@ export interface BatchDeleteOneTimeProductOffersRequest {
   requests?: DeleteOneTimeProductOfferRequestList | undefined;
 }
 export interface BatchDeleteMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends BatchDeleteOneTimeProductOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent purchase option (ID) for which the offers should be deleted. May be specified as '-' to delete offers from multiple purchase options. */
   purchaseOptionId: string;
   /** Required. The product ID of the parent one-time product, if all offers to delete belong to the same product. If this request spans multiple one-time products, set this field to "-". */
@@ -907,6 +933,8 @@ export interface BatchDeleteMonetizationOnetimeproductsPurchaseOptionsOffersRequ
 }
 export interface BatchDeleteMonetizationOnetimeproductsPurchaseOptionsOffersResponse {}
 export interface BatchGetInappproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unique identifier for the in-app products. */
   sku?: StringList | undefined;
   /** Package name of the app. */
@@ -991,6 +1019,8 @@ export interface InappproductsBatchGetResponse {
   inappproduct?: InAppProductList | undefined;
 }
 export interface BatchGetMonetizationOnetimeproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) for which the products should be retrieved. */
   packageName: string;
   /** Required. A list of up to 100 product IDs to retrieve. All IDs must be different. */
@@ -1177,6 +1207,8 @@ export interface BatchGetOneTimeProductOffersRequest {
   requests?: GetOneTimeProductOfferRequestList | undefined;
 }
 export interface BatchGetMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends BatchGetOneTimeProductOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The product ID of the parent one-time product, if all offers belong to the same product. If this request spans multiple one-time products, set this field to "-". */
   productId: string;
   /** Required. The parent app (package name) of the offers to retrieve. Must be equal to the package_name field on all the requests. */
@@ -1191,6 +1223,8 @@ export interface BatchGetOneTimeProductOffersResponse {
   oneTimeProductOffers?: OneTimeProductOfferList | undefined;
 }
 export interface BatchGetMonetizationSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) for which the subscriptions should be retrieved. Must be equal to the package_name field on all the requests. */
   packageName: string;
   /** Required. A list of up to 100 subscription product IDs to retrieve. All the IDs must be different. */
@@ -1220,6 +1254,8 @@ export interface BatchGetSubscriptionOffersRequest {
   requests?: GetSubscriptionOfferRequestList | undefined;
 }
 export interface BatchGetMonetizationSubscriptionsBasePlansOffersRequest extends BatchGetSubscriptionOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The product ID of the parent subscription, if all updated offers belong to the same subscription. If this request spans multiple subscriptions, set this field to "-". Must be set. */
   productId: string;
   /** Required. The parent base plan (ID) for which the offers should be read. May be specified as '-' to read offers from multiple base plans. */
@@ -1233,6 +1269,8 @@ export interface BatchGetSubscriptionOffersResponse {
   subscriptionOffers?: SubscriptionOfferList | undefined;
 }
 export interface BatchgetOrdersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of order IDs to retrieve order details for. There must be between 1 and 1000 (inclusive) order IDs per request. If any order ID is not found or does not match the provided package, the entire request will fail with an error. The order IDs must be distinct. */
   orderIds?: StringList | undefined;
   /** Required. The package name of the application for which this subscription or in-app item was purchased (for example, 'com.some.thing'). */
@@ -1495,6 +1533,8 @@ export interface BatchMigrateBasePlanPricesRequest {
   requests?: MigrateBasePlanPricesRequestList | undefined;
 }
 export interface BatchMigratePricesMonetizationSubscriptionsBasePlansRequest extends BatchMigrateBasePlanPricesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) for which the subscriptions should be created or updated. Must be equal to the package_name field on all the Subscription resources. */
   packageName: string;
   /** Required. The product ID of the parent subscription, if all updated offers belong to the same subscription. If this batch update spans multiple subscriptions, set this field to "-". Must be set. */
@@ -1534,6 +1574,8 @@ export interface InappproductsBatchUpdateRequest {
   requests?: InappproductsUpdateRequestList | undefined;
 }
 export interface BatchUpdateInappproductsRequest extends InappproductsBatchUpdateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
 }
@@ -1566,6 +1608,8 @@ export interface BatchUpdateOneTimeProductsRequest {
   requests?: UpdateOneTimeProductRequestList | undefined;
 }
 export interface BatchUpdateMonetizationOnetimeproductsRequest extends BatchUpdateOneTimeProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) for which the one-time products should be updated. Must be equal to the package_name field on all the OneTimeProduct resources. */
   packageName: string;
 }
@@ -1601,6 +1645,8 @@ export interface BatchUpdateOneTimeProductOffersRequest {
   requests?: UpdateOneTimeProductOfferRequestList | undefined;
 }
 export interface BatchUpdateMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends BatchUpdateOneTimeProductOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the updated offers. Must be equal to the package_name field on all the updated OneTimeProductOffer resources. */
   packageName: string;
   /** Required. The product ID of the parent one-time product, if all updated offers belong to the same product. If this request spans multiple one-time products, set this field to "-". */
@@ -1637,6 +1683,8 @@ export interface BatchUpdateSubscriptionsRequest {
   requests?: UpdateSubscriptionRequestList | undefined;
 }
 export interface BatchUpdateMonetizationSubscriptionsRequest extends BatchUpdateSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) for which the subscriptions should be updated. Must be equal to the package_name field on all the Subscription resources. */
   packageName: string;
 }
@@ -1669,6 +1717,8 @@ export interface BatchUpdateSubscriptionOffersRequest {
   requests?: UpdateSubscriptionOfferRequestList | undefined;
 }
 export interface BatchUpdateMonetizationSubscriptionsBasePlansOffersRequest extends BatchUpdateSubscriptionOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent base plan (ID) for which the offers should be updated. May be specified as '-' to update offers from multiple base plans. */
   basePlanId: string;
   /** Required. The parent app (package name) of the updated subscription offers. Must be equal to the package_name field on all the updated SubscriptionOffer resources. */
@@ -1728,6 +1778,8 @@ export interface BatchUpdatePurchaseOptionStatesRequest {
   requests?: UpdatePurchaseOptionStateRequestList | undefined;
 }
 export interface BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptionsRequest extends BatchUpdatePurchaseOptionStatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the updated purchase options. */
   packageName: string;
   /** Required. The product ID of the parent one-time product, if all updated purchase options belong to the same one-time product. If this batch update spans multiple one-time products, set this field to "-". */
@@ -1795,6 +1847,8 @@ export interface BatchUpdateOneTimeProductOfferStatesRequest {
   requests?: UpdateOneTimeProductOfferStateRequestList | undefined;
 }
 export interface BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptionsOffersRequest extends BatchUpdateOneTimeProductOfferStatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The purchase option ID of the parent purchase option, if all updated offers belong to the same purchase option. If this batch update spans multiple purchase options, set this field to "-". */
   purchaseOptionId: string;
   /** Required. The product ID of the parent one-time product, if all updated offers belong to the same one-time product. If this batch update spans multiple one-time products, set this field to "-". */
@@ -1836,6 +1890,8 @@ export interface BatchUpdateBasePlanStatesRequest {
   requests?: UpdateBasePlanStateRequestList | undefined;
 }
 export interface BatchUpdateStatesMonetizationSubscriptionsBasePlansRequest extends BatchUpdateBasePlanStatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The product ID of the parent subscription, if all updated base plans belong to the same subscription. If this batch update spans multiple subscriptions, set this field to "-". Must be set. */
   productId: string;
   /** Required. The parent app (package name) of the updated base plans. */
@@ -1880,6 +1936,8 @@ export interface BatchUpdateSubscriptionOfferStatesRequest {
   requests?: UpdateSubscriptionOfferStateRequestList | undefined;
 }
 export interface BatchUpdateStatesMonetizationSubscriptionsBasePlansOffersRequest extends BatchUpdateSubscriptionOfferStatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The product ID of the parent subscription, if all updated offers belong to the same subscription. If this request spans multiple subscriptions, set this field to "-". Must be set. */
   productId: string;
   /** Required. The parent base plan (ID) for which the offers should be updated. May be specified as '-' to update offers from multiple base plans. */
@@ -1895,6 +1953,8 @@ export interface BatchUpdateSubscriptionOfferStatesResponse {
 /** Request message for CancelAppRecovery. */
 export type CancelAppRecoveryRequest = OneTimeProductOfferNoPriceOverrideOptions;
 export interface CancelApprecoveryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the app for which recovery action cancellation is requested. */
   packageName: string;
   /** Required. ID corresponding to the app recovery action. */
@@ -1908,6 +1968,8 @@ export interface CancelMonetizationOnetimeproductsPurchaseOptionsOffersRequest e
   CancelOneTimeProductOfferRequest,
   "packageName" | "productId" | "offerId" | "purchaseOptionId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the offer to cancel. */
   packageName: string;
   /** Required. The parent purchase option (ID) of the offer to cancel. */
@@ -1925,6 +1987,8 @@ export interface CancelPlanTransitionRequest {
   etag?: string | undefined;
 }
 export interface CancelplantransitionPurchasesSubscriptionsv2Request extends CancelPlanTransitionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The token provided to the user's device when the subscription was purchased. */
   token: string;
   /** Required. The package of the application for which this subscription was purchased (for example, 'com.some.thing'). */
@@ -1933,6 +1997,8 @@ export interface CancelplantransitionPurchasesSubscriptionsv2Request extends Can
 /** Response for the purchases.subscriptionsv2.cancelplantransition API. */
 export interface CancelPlanTransitionResponse {}
 export interface CancelPurchasesSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token provided to the user's device when the subscription was purchased. */
   token: string;
   /** The package name of the application for which this subscription was purchased (for example, 'com.some.thing'). */
@@ -1958,6 +2024,8 @@ export interface CancelSubscriptionPurchaseRequest {
   cancellationContext?: CancellationContext | undefined;
 }
 export interface CancelPurchasesSubscriptionsv2Request extends CancelSubscriptionPurchaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The package of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
   /** Required. The token provided to the user's device when the subscription was purchased. */
@@ -1970,6 +2038,8 @@ export type CommitEditsChangesInReviewBehaviorEnum =
   | "CANCEL_IN_REVIEW_AND_SUBMIT"
   | "ERROR_IF_IN_REVIEW";
 export interface CommitEditsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -1987,6 +2057,8 @@ export interface AppEdit {
   id?: string | undefined;
 }
 export interface ConsumePurchasesProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The inapp product SKU (for example, 'com.some.thing.inapp1'). */
   productId: string;
   /** The token provided to the user's device when the inapp product was purchased. */
@@ -2003,6 +2075,8 @@ export interface ConvertRegionPricesRequest {
   price?: Money | undefined;
 }
 export interface ConvertRegionPricesMonetizationRequest extends ConvertRegionPricesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The app package name. */
   packageName: string;
 }
@@ -2118,6 +2192,8 @@ export interface DeviceTierConfig {
   deviceGroups?: DeviceGroupList | undefined;
 }
 export interface CreateApplicationsDeviceTierConfigsRequest extends DeviceTierConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether the service should accept device IDs that are unknown to Play's device catalog. */
   allowUnknownDevices?: boolean | undefined;
   /** Package name of the app. */
@@ -2161,6 +2237,8 @@ export interface CreateDraftAppRecoveryRequest {
   targeting?: Targeting | undefined;
 }
 export interface CreateApprecoveryRequest extends CreateDraftAppRecoveryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the app on which recovery action is performed. */
   packageName: string;
 }
@@ -2211,6 +2289,8 @@ export interface CreateAppStoreHostedAppRequest {
   packageName?: string | undefined;
 }
 export interface CreateappstorehostedappAppstoreappsreviewRequest extends CreateAppStoreHostedAppRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the third-party app store. */
   appStorePackageName: string;
 }
@@ -2232,6 +2312,8 @@ export interface TrackConfig {
   track?: string | undefined;
 }
 export interface CreateEditsTracksRequest extends TrackConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the app. */
   packageName: string;
   /** Required. Identifier of the edit. */
@@ -2410,6 +2492,8 @@ export interface CreateexternaltransactionExternaltransactionsRequest extends Om
   ExternalTransaction,
   "externalTransactionId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The id to use for the external transaction. Must be unique across all other transactions for the app. This value should be 1-63 characters and valid characters are /a-zA-Z0-9_-/. Do not use this field to store any Personally Identifiable Information (PII) such as emails. Attempting to store PII in this field may result in requests being blocked. */
   externalTransactionId?: string | undefined;
   /** Required. The parent resource where this external transaction will be created. Format: applications/{package_name} */
@@ -2444,6 +2528,8 @@ export interface Grant {
   packageName?: string | undefined;
 }
 export interface CreateGrantsRequest extends Grant {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The user which needs permission. Format: developers/{developer}/users/{user} */
   parent: string;
 }
@@ -2451,6 +2537,8 @@ export interface CreateMonetizationSubscriptionsRequest extends Omit<
   Subscription,
   "packageName" | "productId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) for which the subscription should be created. Must be equal to the package_name field on the Subscription resource. */
   packageName: string;
   /** Required. The ID to use for the subscription. For the requirements on this format, see the documentation of the product_id field on the Subscription resource. */
@@ -2462,6 +2550,8 @@ export interface CreateMonetizationSubscriptionsBasePlansOffersRequest extends O
   SubscriptionOffer,
   "packageName" | "productId" | "basePlanId" | "offerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the offer. For the requirements on this format, see the documentation of the offer_id field on the SubscriptionOffer resource. */
   offerId?: string | undefined;
   /** Required. The parent subscription (ID) for which the offer should be created. Must be equal to the product_id field on the SubscriptionOffer resource. */
@@ -2501,6 +2591,8 @@ export interface Variant {
   deviceSpec?: DeviceSpec | undefined;
 }
 export interface CreateSystemapksVariantsRequest extends Variant {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The version code of the App Bundle. */
   versionCode: string;
   /** Package name of the app. */
@@ -2556,6 +2648,8 @@ export interface User {
   name?: string | undefined;
 }
 export interface CreateUsersRequest extends User {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The developer account to add the user to. Format: developers/{developer} */
   parent: string;
 }
@@ -2565,6 +2659,8 @@ export interface SafetyLabelsUpdateRequest {
   safetyLabels?: string | undefined;
 }
 export interface DataSafetyApplicationsRequest extends SafetyLabelsUpdateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the app. */
   packageName: string;
 }
@@ -2574,6 +2670,8 @@ export interface DeactivateMonetizationOnetimeproductsPurchaseOptionsOffersReque
   DeactivateOneTimeProductOfferRequest,
   "packageName" | "offerId" | "productId" | "purchaseOptionId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent purchase option (ID) of the offer to deactivate. */
   purchaseOptionId: string;
   /** Required. The parent app (package name) of the offer to deactivate. */
@@ -2587,6 +2685,8 @@ export interface DeactivateMonetizationSubscriptionsBasePlansRequest extends Omi
   DeactivateBasePlanRequest,
   "packageName" | "productId" | "basePlanId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The unique base plan ID of the base plan to deactivate. */
   basePlanId: string;
   /** Required. The parent subscription (ID) of the base plan to deactivate. */
@@ -2598,6 +2698,8 @@ export interface DeactivateMonetizationSubscriptionsBasePlansOffersRequest exten
   DeactivateSubscriptionOfferRequest,
   "packageName" | "offerId" | "productId" | "basePlanId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the offer to deactivate. */
   packageName: string;
   /** Required. The parent base plan (ID) of the offer to deactivate. */
@@ -2610,6 +2712,8 @@ export interface DeactivateMonetizationSubscriptionsBasePlansOffersRequest exten
 /** Request to deactivate targeting for a specific offer. */
 export type DeactivateOfferTargetingRequest = ActivateOfferTargetingRequest;
 export interface DeactivateoffertargetingPurchasesSubscriptionsv2Request extends ActivateOfferTargetingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The purchase token provided to the user's device when the subscription was purchased. Required. */
   purchaseToken: string;
   /** Required. The package of the application for which this subscription was purchased. Required. */
@@ -2630,6 +2734,8 @@ export interface SubscriptionPurchasesDeferRequest {
   deferralInfo?: SubscriptionDeferralInfo | undefined;
 }
 export interface DeferPurchasesSubscriptionsRequest extends SubscriptionPurchasesDeferRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token provided to the user's device when the subscription was purchased. */
   token: string;
   /** The purchased subscription ID (for example, 'monthly001'). */
@@ -2657,6 +2763,8 @@ export interface DeferSubscriptionPurchaseRequest {
   deferralContext?: DeferralContext | undefined;
 }
 export interface DeferPurchasesSubscriptionsv2Request extends DeferSubscriptionPurchaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The package of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
   /** Required. The token provided to the user's device when the subscription was purchased. */
@@ -2686,6 +2794,8 @@ export type DeleteallEditsImagesImageTypeEnum =
   | "featureGraphic"
   | "tvBanner";
 export interface DeleteallEditsImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -2719,6 +2829,8 @@ export interface ImagesDeleteAllResponse {
   deleted?: ImageList | undefined;
 }
 export interface DeleteallEditsListingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Identifier of the edit. */
@@ -2726,6 +2838,8 @@ export interface DeleteallEditsListingsRequest {
 }
 export interface DeleteallEditsListingsResponse {}
 export interface DeleteEditsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -2743,6 +2857,8 @@ export type DeleteEditsImagesImageTypeEnum =
   | "featureGraphic"
   | "tvBanner";
 export interface DeleteEditsImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Unique identifier an image within the set of images attached to this edit. */
@@ -2756,6 +2872,8 @@ export interface DeleteEditsImagesRequest {
 }
 export interface DeleteEditsImagesResponse {}
 export interface DeleteEditsListingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
   language: string;
   /** Package name of the app. */
@@ -2765,6 +2883,8 @@ export interface DeleteEditsListingsRequest {
 }
 export interface DeleteEditsListingsResponse {}
 export interface DeleteGrantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the grant to delete. Format: developers/{developer}/users/{email}/grants/{package_name} */
   name: string;
 }
@@ -2774,6 +2894,8 @@ export type DeleteInappproductsLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_SENSITIVE"
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 export interface DeleteInappproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unique identifier for the in-app product. */
   sku: string;
   /** Package name of the app. */
@@ -2787,6 +2909,8 @@ export type DeleteMonetizationOnetimeproductsLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_SENSITIVE"
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 export interface DeleteMonetizationOnetimeproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The one-time product ID of the one-time product to delete. */
   productId: string;
   /** Required. The parent app (package name) of the one-time product to delete. */
@@ -2799,6 +2923,8 @@ export interface DeleteMonetizationOnetimeproductsRequest {
 }
 export interface DeleteMonetizationOnetimeproductsResponse {}
 export interface DeleteMonetizationSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the app of the subscription to delete. */
   packageName: string;
   /** Required. The unique product ID of the subscription to delete. */
@@ -2806,6 +2932,8 @@ export interface DeleteMonetizationSubscriptionsRequest {
 }
 export interface DeleteMonetizationSubscriptionsResponse {}
 export interface DeleteMonetizationSubscriptionsBasePlansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent app (package name) of the base plan to delete. */
   packageName: string;
   /** Required. The unique offer ID of the base plan to delete. */
@@ -2815,6 +2943,8 @@ export interface DeleteMonetizationSubscriptionsBasePlansRequest {
 }
 export interface DeleteMonetizationSubscriptionsBasePlansResponse {}
 export interface DeleteMonetizationSubscriptionsBasePlansOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The unique offer ID of the offer to delete. */
   offerId: string;
   /** Required. The parent base plan (ID) of the offer to delete. */
@@ -2826,6 +2956,8 @@ export interface DeleteMonetizationSubscriptionsBasePlansOffersRequest {
 }
 export interface DeleteMonetizationSubscriptionsBasePlansOffersResponse {}
 export interface DeleteUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user to delete. Format: developers/{developer}/users/{email} */
   name: string;
 }
@@ -2833,6 +2965,8 @@ export interface DeleteUsersResponse {}
 /** Request message for DeployAppRecovery. */
 export type DeployAppRecoveryRequest = OneTimeProductOfferNoPriceOverrideOptions;
 export interface DeployApprecoveryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the app for which recovery action is deployed. */
   packageName: string;
   /** Required. ID corresponding to the app recovery action to deploy. */
@@ -2843,6 +2977,8 @@ export interface DeployApprecoveryRequest {
 /** Response message for DeployAppRecovery. */
 export interface DeployAppRecoveryResponse {}
 export interface DownloadGeneratedapksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Download ID, which uniquely identifies the APK to download. Can be obtained from the response of `generatedapks.list` method. */
   downloadId: string;
   /** Package name of the app. */
@@ -2852,6 +2988,8 @@ export interface DownloadGeneratedapksRequest {
 }
 export interface DownloadGeneratedapksResponse {}
 export interface DownloadSystemapksVariantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of a previously created system APK variant. */
   variantId: number;
   /** Package name of the app. */
@@ -2892,6 +3030,8 @@ export interface EnrollAppRequest {
   enrollNewApp?: EnrollNewApp | undefined;
 }
 export interface EnrollAppAppsigningRequest extends EnrollAppRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Either package name or app ID of the app enrolling in Play Signing. */
   name: string;
 }
@@ -2912,12 +3052,16 @@ export interface EnrollAppResponse {
   uploadCertificate?: CertificateHashes | undefined;
 }
 export interface GetApplicationsDeviceTierConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Required. Id of an existing device tier config. */
   deviceTierConfigId: string;
 }
 export interface GetAppstorecatalogRecentappviewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The package name of the requested Play app. */
   playAppPackageName: string;
   /** Required. The package name of the app store on behalf of which the request is made. */
@@ -3207,12 +3351,16 @@ export interface RecentAppView {
   appView?: CatalogAppView | undefined;
 }
 export interface GetEditsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Identifier of the edit. */
   editId: string;
 }
 export interface GetEditsCountryavailabilityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The track to read from. */
   track: string;
   /** Package name of the app. */
@@ -3236,6 +3384,8 @@ export interface TrackCountryAvailability {
   syncWithProduction?: boolean | undefined;
 }
 export interface GetEditsDetailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Identifier of the edit. */
@@ -3257,6 +3407,8 @@ export type GetEditsExpansionfilesExpansionFileTypeEnum =
   | "main"
   | "patch";
 export interface GetEditsExpansionfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** The file type of the file configuration which is being read or modified. */
@@ -3274,6 +3426,8 @@ export interface ExpansionFile {
   fileSize?: string | undefined;
 }
 export interface GetEditsListingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
   language: string;
   /** Identifier of the edit. */
@@ -3295,6 +3449,8 @@ export interface Listing {
   fullDescription?: string | undefined;
 }
 export interface GetEditsTestersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** The track to read from. */
@@ -3308,6 +3464,8 @@ export interface Testers {
   googleGroups?: StringList | undefined;
 }
 export interface GetEditsTracksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the track. [More on track name](https://developers.google.com/android-publisher/tracks#ff-track-name) */
   track: string;
   /** Identifier of the edit. */
@@ -3316,28 +3474,38 @@ export interface GetEditsTracksRequest {
   packageName: string;
 }
 export interface GetexternaltransactionExternaltransactionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the external transaction to retrieve. Format: applications/{package_name}/externalTransactions/{external_transaction} */
   name: string;
 }
 export interface GetInappproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unique identifier for the in-app product. */
   sku: string;
   /** Package name of the app. */
   packageName: string;
 }
 export interface GetMonetizationOnetimeproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The product ID of the product to retrieve. */
   productId: string;
   /** Required. The parent app (package name) of the product to retrieve. */
   packageName: string;
 }
 export interface GetMonetizationSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The unique product ID of the subscription to get. */
   productId: string;
   /** Required. The parent app (package name) of the subscription to get. */
   packageName: string;
 }
 export interface GetMonetizationSubscriptionsBasePlansOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The unique offer ID of the offer to get. */
   offerId: string;
   /** Required. The parent base plan (ID) of the offer to get. */
@@ -3348,12 +3516,16 @@ export interface GetMonetizationSubscriptionsBasePlansOffersRequest {
   packageName: string;
 }
 export interface GetOrdersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The package name of the application for which this subscription or in-app item was purchased (for example, 'com.some.thing'). */
   packageName: string;
   /** Required. The order ID provided to the user when the subscription or in-app order was purchased. */
   orderId: string;
 }
 export interface Getproductpurchasev2PurchasesProductsv2Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token provided to the user's device when the inapp product was purchased. */
   token: string;
   /** The package name of the application the inapp product was sold in (for example, 'com.some.thing'). */
@@ -3443,6 +3615,8 @@ export interface ProductPurchaseV2 {
   purchaseStateContext?: PurchaseStateContext | undefined;
 }
 export interface GetPurchasesProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The inapp product SKU (for example, 'com.some.thing.inapp1'). */
   productId: string;
   /** The token provided to the user's device when the inapp product was purchased. */
@@ -3484,6 +3658,8 @@ export interface ProductPurchase {
   purchaseState?: number | undefined;
 }
 export interface GetPurchasesSubscriptionsv2Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The package of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
   /** Required. The token provided to the user's device when the subscription was purchased. */
@@ -3832,6 +4008,8 @@ export interface SubscriptionPurchaseV2 {
   startTime?: string | undefined;
 }
 export interface GetReviewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Language localization code. */
   translationLanguage?: string | undefined;
   /** Package name of the app. */
@@ -3923,6 +4101,8 @@ export interface Review {
   comments?: CommentList | undefined;
 }
 export interface GetSystemapksVariantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of a previously created system APK variant. */
   variantId: number;
   /** Package name of the app. */
@@ -3931,16 +4111,22 @@ export interface GetSystemapksVariantsRequest {
   versionCode: string;
 }
 export interface InsertEditsRequest extends AppEdit {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
 }
 export interface InsertInappproductsRequest extends Omit<InAppProduct, "packageName"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** If true the prices for all regions targeted by the parent app that don't have a price specified for this in-app product will be auto converted to the target currency based on the default price. Defaults to false. */
   autoConvertMissingPrices?: boolean | undefined;
 }
 export interface ListApplicationsDeviceTierConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** A page token, received from a previous `ListDeviceTierConfigs` call. Provide this to retrieve the subsequent page. */
@@ -3957,6 +4143,8 @@ export interface ListDeviceTierConfigsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListApplicationsTracksReleasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent track, which owns this collection of releases. Format: applications/{package_name}/tracks/{track} */
   parent: string;
 }
@@ -3992,6 +4180,8 @@ export interface ListReleaseSummariesResponse {
   releases?: ReleaseSummaryList | undefined;
 }
 export interface ListApprecoveryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Version code targeted by the list of recovery actions. */
   versionCode?: string | undefined;
   /** Required. Package name of the app for which list of recovery actions is requested. */
@@ -4004,6 +4194,8 @@ export interface ListAppRecoveriesResponse {
   recoveryActions?: AppRecoveryActionList | undefined;
 }
 export interface ListAppstorecatalogRecentupdateeventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The start time of the range (inclusive). */
   startTime?: string | undefined;
   /** Required. The package name of the app store on behalf of which the request is made. */
@@ -4037,6 +4229,8 @@ export interface ListRecentUpdateEventsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListEditsApksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Identifier of the edit. */
@@ -4065,6 +4259,8 @@ export interface ApksListResponse {
   apks?: ApkList | undefined;
 }
 export interface ListEditsBundlesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -4098,6 +4294,8 @@ export type ListEditsImagesImageTypeEnum =
   | "featureGraphic"
   | "tvBanner";
 export interface ListEditsImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Type of the Image. Providing an image type that refers to no images will return an empty response. */
@@ -4113,6 +4311,8 @@ export interface ImagesListResponse {
   images?: ImageList | undefined;
 }
 export interface ListEditsListingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -4127,6 +4327,8 @@ export interface ListingsListResponse {
   listings?: ListingList | undefined;
 }
 export interface ListEditsTracksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -4141,6 +4343,8 @@ export interface TracksListResponse {
   tracks?: TrackList | undefined;
 }
 export interface ListGeneratedapksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Version code of the app bundle. */
@@ -4485,6 +4689,8 @@ export interface GeneratedApksListResponse {
   generatedApks?: GeneratedApksPerSigningKeyList | undefined;
 }
 export interface ListInappproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated and ignored. The page size is determined by the server. */
   maxResults?: number | undefined;
   /** Package name of the app. */
@@ -4521,6 +4727,8 @@ export interface InappproductsListResponse {
   tokenPagination?: TokenPagination | undefined;
 }
 export interface ListMonetizationOnetimeproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of one-time product to return. The service may return fewer than this value. If unspecified, at most 50 one-time products will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Required. The parent app (package name) for which the one-time product should be read. */
@@ -4536,6 +4744,8 @@ export interface ListOneTimeProductsResponse {
   oneTimeProducts?: OneTimeProductList | undefined;
 }
 export interface ListMonetizationOnetimeproductsPurchaseOptionsOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent one-time product (ID) for which the offers should be read. May be specified as '-' to read all offers under an app. */
   productId: string;
   /** Optional. A page token, received from a previous `ListOneTimeProductOffers` call. Provide this to retrieve the subsequent page. When paginating, product_id, package_name and purchase_option_id provided to `ListOneTimeProductOffersRequest` must match the call that provided the page token. */
@@ -4555,6 +4765,8 @@ export interface ListOneTimeProductOffersResponse {
   oneTimeProductOffers?: OneTimeProductOfferList | undefined;
 }
 export interface ListMonetizationSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscriptions` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent app (package name) for which the subscriptions should be read. */
@@ -4572,6 +4784,8 @@ export interface ListSubscriptionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListMonetizationSubscriptionsBasePlansOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent subscription (ID) for which the offers should be read. May be specified as '-' to read all offers under an app. */
   productId: string;
   /** A page token, received from a previous `ListSubscriptionsOffers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscriptionOffers` must match the call that provided the page token. */
@@ -4591,6 +4805,8 @@ export interface ListSubscriptionOffersResponse {
   subscriptionOffers?: SubscriptionOfferList | undefined;
 }
 export interface ListPurchasesVoidedpurchasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Defines how many results the list operation should return. The default number depends on the resource collection. */
   maxResults?: number | undefined;
   /** Defines the index of the first element to return. This can only be used if indexed paging is enabled. */
@@ -4637,6 +4853,8 @@ export interface VoidedPurchasesListResponse {
   tokenPagination?: TokenPagination | undefined;
 }
 export interface ListReviewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** How many results the list operation should return. */
   maxResults?: number | undefined;
   /** The index of the first element to return. */
@@ -4659,6 +4877,8 @@ export interface ReviewsListResponse {
   reviews?: ReviewList | undefined;
 }
 export interface ListSystemapksVariantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** The version code of the App Bundle. */
@@ -4671,6 +4891,8 @@ export interface SystemApksListResponse {
   variants?: VariantList | undefined;
 }
 export interface ListUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token received from a previous call to this method, in order to retrieve further results. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. This must be set to -1 to disable pagination. */
@@ -4690,6 +4912,8 @@ export interface MigratePricesMonetizationSubscriptionsBasePlansRequest extends 
   MigrateBasePlanPricesRequest,
   "productId" | "packageName" | "basePlanId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the subscription to update. Must be equal to the product_id field on the Subscription resource. */
   productId: string;
   /** Required. Package name of the parent app. Must be equal to the package_name field on the Subscription resource. */
@@ -4698,6 +4922,8 @@ export interface MigratePricesMonetizationSubscriptionsBasePlansRequest extends 
   basePlanId: string;
 }
 export interface PatchEditsDetailsRequest extends AppDetails {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -4708,6 +4934,8 @@ export type PatchEditsExpansionfilesExpansionFileTypeEnum =
   | "main"
   | "patch";
 export interface PatchEditsExpansionfilesRequest extends ExpansionFile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -4718,6 +4946,8 @@ export interface PatchEditsExpansionfilesRequest extends ExpansionFile {
   expansionFileType: PatchEditsExpansionfilesExpansionFileTypeEnum | (string & {});
 }
 export interface PatchEditsListingsRequest extends Omit<Listing, "language"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Language localization code (a BCP-47 language tag; for example, "de-AT" for Austrian German). */
@@ -4726,6 +4956,8 @@ export interface PatchEditsListingsRequest extends Omit<Listing, "language"> {
   editId: string;
 }
 export interface PatchEditsTestersRequest extends Testers {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The track to update. */
   track: string;
   /** Package name of the app. */
@@ -4734,6 +4966,8 @@ export interface PatchEditsTestersRequest extends Testers {
   editId: string;
 }
 export interface PatchEditsTracksRequest extends Omit<Track, "track"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Identifier of the track. [More on track name](https://developers.google.com/android-publisher/tracks#ff-track-name) */
@@ -4742,6 +4976,8 @@ export interface PatchEditsTracksRequest extends Omit<Track, "track"> {
   editId: string;
 }
 export interface PatchGrantsRequest extends Omit<Grant, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to be updated. */
   updateMask?: string | undefined;
   /** Required. Resource name for this grant, following the pattern "developers/{developer}/users/{email}/grants/{package_name}". If this grant is for a draft app, the app ID will be used in this resource name instead of the package name. */
@@ -4752,6 +4988,8 @@ export type PatchInappproductsLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_SENSITIVE"
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 export interface PatchInappproductsRequest extends Omit<InAppProduct, "sku" | "packageName"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?: PatchInappproductsLatencyToleranceEnum | (string & {}) | undefined;
   /** If true the prices for all regions targeted by the parent app that don't have a price specified for this in-app product will be auto converted to the target currency based on the default price. Defaults to false. */
@@ -4769,6 +5007,8 @@ export interface PatchMonetizationOnetimeproductsRequest extends Omit<
   OneTimeProduct,
   "packageName" | "productId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Immutable. Package name of the parent app. */
   packageName: string;
   /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
@@ -4793,6 +5033,8 @@ export interface PatchMonetizationSubscriptionsRequest extends Omit<
   Subscription,
   "packageName" | "productId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Package name of the parent app. */
   packageName: string;
   /** Immutable. Unique product ID of the product. Unique within the parent app. Product IDs must be composed of lower-case letters (a-z), numbers (0-9), underscores (_) and dots (.). It must start with a lower-case letter or number, and be between 1 and 40 (inclusive) characters in length. */
@@ -4814,6 +5056,8 @@ export interface PatchMonetizationSubscriptionsBasePlansOffersRequest extends Om
   SubscriptionOffer,
   "packageName" | "productId" | "basePlanId" | "offerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A string representing the version of available regions being used for the specified resource. Regional prices and latest supported version for the resource have to be specified according to the information published in [this article](https://support.google.com/googleplay/android-developer/answer/10532353). Each time the supported locations substantially change, the version will be incremented. Using this field will ensure that creating and updating the resource with an older region's version and set of regional prices and currencies will succeed even though a new version is available. */
   "regionsVersion.version"?: string | undefined;
   /** Required. Immutable. The ID of the base plan to which this offer is an extension. */
@@ -4835,6 +5079,8 @@ export interface PatchMonetizationSubscriptionsBasePlansOffersRequest extends Om
   offerId: string;
 }
 export interface PatchUsersRequest extends Omit<User, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to be updated. */
   updateMask?: string | undefined;
   /** Required. Resource name for this user, following the pattern "developers/{developer}/users/{email}". */
@@ -4859,10 +5105,14 @@ export interface RefundExternalTransactionRequest {
   refundTime?: string | undefined;
 }
 export interface RefundexternaltransactionExternaltransactionsRequest extends RefundExternalTransactionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the external transaction that will be refunded. Format: applications/{package_name}/externalTransactions/{external_transaction} */
   name: string;
 }
 export interface RefundOrdersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The order ID provided to the user when the subscription or in-app order was purchased. */
   orderId: string;
   /** The package name of the application for which this subscription or in-app item was purchased (for example, 'com.some.thing'). */
@@ -4877,6 +5127,8 @@ export interface ReviewsReplyRequest {
   replyText?: string | undefined;
 }
 export interface ReplyReviewsRequest extends ReviewsReplyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unique identifier for a review. */
   reviewId: string;
   /** Package name of the app. */
@@ -4940,6 +5192,8 @@ export interface OrdersReviewRefundRequest {
   pendingRefundToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface ReviewrefundOrdersRequest extends OrdersReviewRefundRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The package name of the application for which this subscription or in-app item was purchased (for example, 'com.some.thing'). */
   packageName: string;
   /** Required. The order ID provided to the user when the subscription or in-app order was purchased. */
@@ -4972,6 +5226,8 @@ export interface RevokeSubscriptionPurchaseRequest {
   revocationContext?: RevocationContext | undefined;
 }
 export interface RevokePurchasesSubscriptionsv2Request extends RevokeSubscriptionPurchaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The package of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
   /** Required. The token provided to the user's device when the subscription was purchased. */
@@ -5001,6 +5257,8 @@ export interface RotateAppSigningKeyRequest {
   rotatedCloudKmsKey?: RotatedCloudKmsKey | undefined;
 }
 export interface RotateAppSigningKeyAppsigningRequest extends RotateAppSigningKeyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Either package name or app ID of the app rotating the signing key. */
   name: string;
 }
@@ -5027,6 +5285,8 @@ export interface SchedulePlanTransitionRequest {
   etag?: string | undefined;
 }
 export interface ScheduleplantransitionPurchasesSubscriptionsv2Request extends SchedulePlanTransitionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The package of the application for which this subscription was purchased (for example, 'com.some.thing'). */
   packageName: string;
   /** Required. The token provided to the user's device when the subscription was purchased. */
@@ -5192,6 +5452,8 @@ export interface UpdateAppStoreHostedAppRequest {
   activeLocalizedStoreListings?: AppStoreAppStoreListingList | undefined;
 }
 export interface UpdateappstorehostedappAppstoreappsreviewRequest extends UpdateAppStoreHostedAppRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the third-party app store. */
   appStorePackageName: string;
 }
@@ -5213,6 +5475,8 @@ export interface UpdateAppStoreHostedAppPublishStatusRequest {
     | undefined;
 }
 export interface UpdateappstorehostedapppublishstatusAppstoreappsreviewRequest extends UpdateAppStoreHostedAppPublishStatusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the app. */
   packageName: string;
   /** Required. Package name of the third-party app store. */
@@ -5221,6 +5485,8 @@ export interface UpdateappstorehostedapppublishstatusAppstoreappsreviewRequest e
 /** Response for updating the publish status of an app store hosted app. */
 export interface UpdateAppStoreHostedAppPublishStatusResponse {}
 export interface UpdateEditsDetailsRequest extends AppDetails {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Identifier of the edit. */
@@ -5231,6 +5497,8 @@ export type UpdateEditsExpansionfilesExpansionFileTypeEnum =
   | "main"
   | "patch";
 export interface UpdateEditsExpansionfilesRequest extends ExpansionFile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The file type of the file configuration which is being read or modified. */
   expansionFileType: UpdateEditsExpansionfilesExpansionFileTypeEnum | (string & {});
   /** Identifier of the edit. */
@@ -5241,6 +5509,8 @@ export interface UpdateEditsExpansionfilesRequest extends ExpansionFile {
   apkVersionCode: number;
 }
 export interface UpdateEditsListingsRequest extends Omit<Listing, "language"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Identifier of the edit. */
@@ -5249,6 +5519,8 @@ export interface UpdateEditsListingsRequest extends Omit<Listing, "language"> {
   language: string;
 }
 export interface UpdateEditsTestersRequest extends Testers {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The track to update. */
   track: string;
   /** Package name of the app. */
@@ -5257,6 +5529,8 @@ export interface UpdateEditsTestersRequest extends Testers {
   editId: string;
 }
 export interface UpdateEditsTracksRequest extends Omit<Track, "track"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -5269,6 +5543,8 @@ export type UpdateInappproductsLatencyToleranceEnum =
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_SENSITIVE"
   | "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT";
 export interface UpdateInappproductsRequest extends Omit<InAppProduct, "sku" | "packageName"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The latency tolerance for the propagation of this product update. Defaults to latency-sensitive. */
   latencyTolerance?: UpdateInappproductsLatencyToleranceEnum | (string & {}) | undefined;
   /** If set to true, and the in-app product with the given package_name and sku doesn't exist, the in-app product will be created. */
@@ -5283,6 +5559,8 @@ export interface UpdateInappproductsRequest extends Omit<InAppProduct, "sku" | "
 /** Request to upload an APK. */
 export type UploadApkRequest = OneTimeProductOfferNoPriceOverrideOptions;
 export interface UploadapkAppstoreappsreviewRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the app. */
   packageName: string;
   /** Required. Package name of the third-party app store. */
@@ -5300,6 +5578,8 @@ export interface UploadApkResponse {
   apkId?: string | undefined;
 }
 export interface UploadapkInternalappsharingartifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: application/octet-stream, application/vnd.android.package-archive. At most 1073741824 bytes. The other members of the input are its metadata. */
@@ -5325,6 +5605,8 @@ export interface UploadAppStoreAppPolicyDeclarationFileRequest {
   fileType?: UploadAppStoreAppPolicyDeclarationFileRequestFileTypeEnum | (string & {}) | undefined;
 }
 export interface UploadappstoreapppolicydeclarationfileAppstoreappsreviewRequest extends UploadAppStoreAppPolicyDeclarationFileRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the third-party app store. */
   appStorePackageName: string;
   /** Required. Package name of the app. */
@@ -5340,6 +5622,8 @@ export interface UploadAppStoreAppPolicyDeclarationFileResponse {
   fileId?: string | undefined;
 }
 export interface UploadbundleInternalappsharingartifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: application/octet-stream. At most 10737418240 bytes. The other members of the input are its metadata. */
@@ -5348,6 +5632,8 @@ export interface UploadbundleInternalappsharingartifactsRequest {
   mediaContentType?: string | undefined;
 }
 export interface UploadEditsApksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app. */
   packageName: string;
   /** Identifier of the edit. */
@@ -5358,6 +5644,8 @@ export interface UploadEditsApksRequest {
   mediaContentType?: string | undefined;
 }
 export interface UploadEditsBundlesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -5376,6 +5664,8 @@ export type UploadEditsDeobfuscationfilesDeobfuscationFileTypeEnum =
   | "proguard"
   | "nativeCode";
 export interface UploadEditsDeobfuscationfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The version code of the APK whose Deobfuscation File is being uploaded. */
   apkVersionCode: number;
   /** Unique identifier for this edit. */
@@ -5408,6 +5698,8 @@ export type UploadEditsExpansionfilesExpansionFileTypeEnum =
   | "main"
   | "patch";
 export interface UploadEditsExpansionfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -5441,6 +5733,8 @@ export type UploadEditsImagesImageTypeEnum =
   | "featureGraphic"
   | "tvBanner";
 export interface UploadEditsImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Optional. Whether the image was generated by AI. Attested by the developer. */
@@ -5464,6 +5758,8 @@ export interface ImagesUploadResponse {
 /** Request to upload an image. */
 export type UploadImageRequest = OneTimeProductOfferNoPriceOverrideOptions;
 export interface UploadimageAppstoreappsreviewRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the third-party app store. */
   appStorePackageName: string;
   /** Required. Package name of the app. */
@@ -5481,6 +5777,8 @@ export interface UploadImageResponse {
   imageId?: string | undefined;
 }
 export interface ValidateEditsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the edit. */
   editId: string;
   /** Package name of the app. */
@@ -8686,6 +8984,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(3, __c0, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             editId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
           }),
@@ -8704,6 +9003,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
         }).pipe(
@@ -8748,6 +9048,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -8786,6 +9087,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           imageType: S.String.pipe(T.Label()),
           language: S.String.pipe(T.Label()),
@@ -8811,6 +9113,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -8837,6 +9140,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -8863,6 +9167,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           versionCode: S.Number.pipe(T.Label()),
         }).pipe(
@@ -9159,6 +9464,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           startIndex: S.optional(S.Number.pipe(T.Query())),
@@ -9206,6 +9512,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -9231,6 +9538,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           purchaseOptionId: S.String.pipe(T.Label()),
@@ -9258,6 +9566,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           showArchived: S.optional(S.Boolean.pipe(T.Query())),
@@ -9300,6 +9609,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(481, __c15, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appRecoveryId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
           }),
@@ -9340,6 +9650,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
@@ -9367,6 +9678,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           startIndex: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
@@ -9413,6 +9725,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           startIndex: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
@@ -9443,6 +9756,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           versionCode: S.String.pipe(T.Label()),
         }).pipe(
@@ -9468,6 +9782,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -9497,6 +9812,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(2786, __c87, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             basePlanId: S.String.pipe(T.Label()),
@@ -9518,6 +9834,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(5600, __c175, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             editId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
           }),
@@ -9538,6 +9855,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(5664, __c177, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             editId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             apkVersionCode: S.Number.pipe(T.Label()),
@@ -9560,6 +9878,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(5856, __c183, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             language: S.String.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
@@ -9581,6 +9900,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(5920, __c185, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             track: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
@@ -9600,6 +9920,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
           body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
@@ -9620,6 +9941,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(3749, __c117, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             track: S.String.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
@@ -9641,6 +9963,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(3872, __c121, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -9661,6 +9984,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(2244, __c70, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             latencyTolerance: S.optional(S.String.pipe(T.Query())),
             autoConvertMissingPrices: S.optional(S.Boolean.pipe(T.Query())),
             sku: S.String.pipe(T.Label()),
@@ -9683,6 +10007,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(2381, __c74, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -9707,6 +10032,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(5195, __c162, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
@@ -9731,6 +10057,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(5773, __c180, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
             basePlanId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -9757,6 +10084,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(4129, __c129, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -9792,6 +10120,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1121, __c35, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9809,6 +10138,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           revoke: S.optional(S.Boolean.pipe(T.Query())),
@@ -9835,6 +10165,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(1184, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             reviewId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
           }),
@@ -9884,6 +10215,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(1218, __c38, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9935,6 +10267,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(1251, __c39, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             orderId: S.String.pipe(T.Label()),
           }),
@@ -9970,6 +10303,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1281, __c40, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
           }),
@@ -10004,6 +10338,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1313, __c41, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10039,6 +10374,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(1344, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
           }),
@@ -10206,6 +10542,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(1398, __c43, 22),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appStorePackageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10237,6 +10574,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1408, __c44, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             appStorePackageName: S.String.pipe(T.Label()),
           }),
@@ -10257,6 +10595,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(5600, __c175, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
           }),
@@ -10277,6 +10616,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(5664, __c177, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             expansionFileType: S.String.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
@@ -10299,6 +10639,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(5856, __c183, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
             language: S.String.pipe(T.Label()),
@@ -10320,6 +10661,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(5920, __c185, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             track: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
@@ -10357,6 +10699,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1570, __c49, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10376,6 +10719,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(3749, __c117, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             editId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             track: S.String.pipe(T.Label()),
@@ -10397,6 +10741,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(2244, __c70, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             latencyTolerance: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -10418,6 +10763,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           appStorePackageName: S.String.pipe(T.Label()),
           body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
@@ -10449,6 +10795,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -10492,6 +10839,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appStorePackageName: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
@@ -10523,6 +10871,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -10546,6 +10895,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
           media: S.optional(RawBody.pipe(T.Media())),
@@ -10570,6 +10920,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           deviceTierConfigId: S.optional(S.String.pipe(T.Query())),
@@ -10596,6 +10947,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           apkVersionCode: S.Number.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
@@ -10634,6 +10986,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           expansionFileType: S.String.pipe(T.Label()),
@@ -10686,6 +11039,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(1954, __c61, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
           }),
@@ -10704,6 +11058,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           aiGeneratedState: S.optional(S.String.pipe(T.Query())),
           imageType: S.String.pipe(T.Label()),
@@ -10737,6 +11092,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appStorePackageName: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
@@ -10768,6 +11124,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -10795,6 +11152,7 @@ function __c65(j: number): any {
         S.Extend(
           __S(2081, __c65, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             purchaseOptionId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
@@ -10830,6 +11188,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sku: S.optional(__S(5056, __c158, 0).pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -10914,6 +11273,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           productIds: S.optional(__S(5056, __c158, 0).pipe(T.Query())),
         }).pipe(
@@ -11068,6 +11428,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(2402, __c75, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             purchaseOptionId: S.String.pipe(T.Label()),
@@ -11103,6 +11464,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           productIds: S.optional(__S(5056, __c158, 0).pipe(T.Query())),
         }).pipe(
@@ -11155,6 +11517,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(2594, __c81, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
             basePlanId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
@@ -11190,6 +11553,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderIds: S.optional(__S(5056, __c158, 0).pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -11363,6 +11727,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(2753, __c86, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
           }),
@@ -11435,6 +11800,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(2818, __c88, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11478,6 +11844,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(2850, __c89, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11515,6 +11882,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2882, __c90, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             purchaseOptionId: S.String.pipe(T.Label()),
@@ -11556,6 +11924,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2914, __c91, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11593,6 +11962,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(2946, __c92, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             basePlanId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
@@ -11647,6 +12017,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(2980, __c93, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
           }),
@@ -11685,6 +12056,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(3010, __c94, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             purchaseOptionId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
@@ -11737,6 +12109,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3074, __c96, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
           }),
@@ -11785,6 +12158,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(3138, __c98, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
             basePlanId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
@@ -11820,6 +12194,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           appRecoveryId: S.String.pipe(T.Label()),
           body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
@@ -11840,6 +12215,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(2112, __c66, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             purchaseOptionId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
@@ -11869,6 +12245,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3264, __c102, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             token: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
           }),
@@ -11887,6 +12264,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           token: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           subscriptionId: S.String.pipe(T.Label()),
@@ -11920,6 +12298,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(3329, __c104, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
           }),
@@ -11938,6 +12317,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           changesNotSentForReview: S.optional(S.Boolean.pipe(T.Query())),
@@ -11968,6 +12348,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           token: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
@@ -11994,6 +12375,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(3456, __c108, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
@@ -12030,6 +12412,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12067,6 +12450,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(3600, __c112, 16),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             allowUnknownDevices: S.optional(S.Boolean.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
@@ -12192,6 +12576,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(3617, __c113, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12273,6 +12658,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(3680, __c115, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appStorePackageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12300,6 +12686,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             editId: S.String.pipe(T.Label()),
           }),
@@ -12361,6 +12748,7 @@ function __c118(j: number): any {
         S.Extend(
           __S(3814, __c119, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             externalTransactionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -12452,6 +12840,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(3872, __c121, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12489,6 +12878,7 @@ function __c123(j: number): any {
         S.Extend(
           __S(5195, __c162, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             productId: S.optional(S.String.pipe(T.Query())),
             "regionsVersion.version": S.optional(S.String.pipe(T.Query())),
@@ -12510,6 +12900,7 @@ function __c124(j: number): any {
         S.Extend(
           __S(5773, __c180, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             offerId: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
             basePlanId: S.String.pipe(T.Label()),
@@ -12533,6 +12924,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(4034, __c126, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             versionCode: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
           }),
@@ -12595,6 +12987,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(4065, __c127, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscriptionId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
@@ -12616,6 +13009,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(4129, __c129, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12659,6 +13053,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(4160, __c130, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12678,6 +13073,7 @@ function __c131(j: number): any {
         S.Extend(
           __S(3040, __c95, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             purchaseOptionId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
@@ -12702,6 +13098,7 @@ function __c132(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             basePlanId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
@@ -12723,6 +13120,7 @@ function __c133(j: number): any {
         S.Extend(
           __S(3168, __c99, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             basePlanId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
@@ -12745,6 +13143,7 @@ function __c134(j: number): any {
         S.Extend(
           __S(6240, __c195, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             purchaseToken: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
           }),
@@ -12778,6 +13177,7 @@ function __c135(j: number): any {
         S.Extend(
           __S(4321, __c135, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             token: S.String.pipe(T.Label()),
             subscriptionId: S.String.pipe(T.Label()),
             packageName: S.String.pipe(T.Label()),
@@ -12819,6 +13219,7 @@ function __c136(j: number): any {
         S.Extend(
           __S(4353, __c136, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
           }),
@@ -12852,6 +13253,7 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           language: S.String.pipe(T.Label()),
@@ -12897,6 +13299,7 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
         }).pipe(
@@ -12916,6 +13319,7 @@ function __c141(j: number): any {
         S.Extend(
           __S(4608, __c144, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             offerId: S.String.pipe(T.Label()),
@@ -13039,6 +13443,7 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -13056,6 +13461,7 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           imageId: S.String.pipe(T.Label()),
           imageType: S.String.pipe(T.Label()),
@@ -13076,6 +13482,7 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
@@ -13094,6 +13501,7 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13110,6 +13518,7 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sku: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           latencyTolerance: S.optional(S.String.pipe(T.Query())),
@@ -13128,6 +13537,7 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           latencyTolerance: S.optional(S.String.pipe(T.Query())),
@@ -13146,6 +13556,7 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
         }).pipe(
@@ -13163,6 +13574,7 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           basePlanId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
@@ -13181,6 +13593,7 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           offerId: S.String.pipe(T.Label()),
           basePlanId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
@@ -13200,6 +13613,7 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13218,6 +13632,7 @@ function __c157(j: number): any {
         S.Extend(
           __S(5216, __c163, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             basePlanId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
@@ -13402,6 +13817,7 @@ function __c164(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           appRecoveryId: S.String.pipe(T.Label()),
           body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
@@ -13420,6 +13836,7 @@ function __c165(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           downloadId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           versionCode: S.Number.pipe(T.Label()),
@@ -13438,6 +13855,7 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           variantId: S.Number.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           versionCode: S.String.pipe(T.Label()),
@@ -13478,6 +13896,7 @@ function __c167(j: number): any {
         S.Extend(
           __S(5346, __c167, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -13527,6 +13946,7 @@ function __c169(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           deviceTierConfigId: S.String.pipe(T.Label()),
         }).pipe(
@@ -13544,6 +13964,7 @@ function __c170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           playAppPackageName: S.String.pipe(T.Label()),
           appStorePackageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -13759,6 +14180,7 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
         }).pipe(
@@ -13776,6 +14198,7 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           track: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
@@ -13810,6 +14233,7 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
         }).pipe(
@@ -13840,6 +14264,7 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           editId: S.String.pipe(T.Label()),
           expansionFileType: S.String.pipe(T.Label()),
           apkVersionCode: S.Number.pipe(T.Label()),
@@ -13872,6 +14297,7 @@ function __c178(j: number): any {
         S.Extend(
           __S(5792, __c181, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             basePlanId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
             offerId: S.String.pipe(T.Label()),
@@ -14025,6 +14451,7 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
@@ -14057,6 +14484,7 @@ function __c184(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           track: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
@@ -14085,6 +14513,7 @@ function __c186(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           track: S.String.pipe(T.Label()),
           editId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
@@ -14103,6 +14532,7 @@ function __c187(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14119,6 +14549,7 @@ function __c188(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sku: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -14136,6 +14567,7 @@ function __c189(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -14153,6 +14585,7 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -14170,6 +14603,7 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           offerId: S.String.pipe(T.Label()),
           basePlanId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
@@ -14189,6 +14623,7 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           orderId: S.String.pipe(T.Label()),
         }).pipe(
@@ -14206,6 +14641,7 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           token: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -14281,6 +14717,7 @@ function __c194(j: number): any {
         S.Extend(
           __S(6240, __c195, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             purchaseToken: S.String.pipe(T.Label()),
           }),
@@ -14309,6 +14746,7 @@ function __c196(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           token: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
@@ -14347,6 +14785,7 @@ function __c197(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           token: S.String.pipe(T.Label()),
         }).pipe(
@@ -14598,6 +15037,7 @@ function __c200(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           translationLanguage: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           reviewId: S.String.pipe(T.Label()),
@@ -14688,6 +15128,7 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           variantId: S.Number.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           versionCode: S.String.pipe(T.Label()),
@@ -14708,6 +15149,7 @@ function __c204(j: number): any {
         S.Extend(
           __S(3392, __c106, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14727,6 +15169,7 @@ function __c205(j: number): any {
         S.Extend(
           __S(2244, __c70, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
             autoConvertMissingPrices: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -14745,6 +15188,7 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -14772,6 +15216,7 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14813,6 +15258,7 @@ function __c208(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           versionCode: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
@@ -14838,6 +15284,7 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           startTime: S.optional(S.String.pipe(T.Query())),
           appStorePackageName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),

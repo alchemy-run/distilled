@@ -129,7 +129,10 @@ export interface BulkCheckRequest {
   /** If specified, will be used in any given template statement that doesn't specify a relation. */
   defaultRelation?: string | undefined;
 }
-export interface BulkCheckAssetlinksRequest extends BulkCheckRequest {}
+export interface BulkCheckAssetlinksRequest extends BulkCheckRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 export type CheckResponseErrorCodeItemEnum =
@@ -179,6 +182,8 @@ export interface BulkCheckResponse {
   bulkErrorCode?: BulkCheckResponseBulkErrorCodeEnum | undefined;
 }
 export interface CheckAssetlinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to return relation_extensions payloads specified in the source Digital Asset Links statements linking the requested source and target assets by the requested relation type. If this is set to `false` (default), relation_extensions specified will not be returned, even if they are specified in the DAL statement file. If set to `true`, the API will propagate any and all relation_extensions, across statements, linking the source and target assets by the requested relation type, if specified in the DAL statement file. */
   returnRelationExtensions?: boolean | undefined;
   /** Android App assets are naturally identified by their Java package name. For example, the Google Maps app uses the package name `com.google.android.apps.maps`. REQUIRED */
@@ -197,6 +202,8 @@ export interface CheckAssetlinksRequest {
   relation?: string | undefined;
 }
 export interface ListStatementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to return any relation_extensions payloads specified in the source digital asset links statements. If this is set to `false` (default), relation_extensions specified will not be returned, even if they are specified in the DAL statement file. If set to `true`, the API will propagate relation_extensions associated with each statement's relation type, if specified in the DAL statement file. */
   returnRelationExtensions?: boolean | undefined;
   /** Android App assets are naturally identified by their Java package name. For example, the Google Maps app uses the package name `com.google.android.apps.maps`. REQUIRED */
@@ -323,7 +330,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "BulkCheckRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(2, __c0, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(2, __c0, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/assetlinks:bulkCheck",
@@ -401,6 +413,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnRelationExtensions: S.optional(S.Boolean.pipe(T.Query())),
           "source.androidApp.packageName": S.optional(S.String.pipe(T.Query())),
           "source.androidApp.certificate.sha256Fingerprint": S.optional(S.String.pipe(T.Query())),
@@ -424,6 +437,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnRelationExtensions: S.optional(S.Boolean.pipe(T.Query())),
           "source.androidApp.packageName": S.optional(S.String.pipe(T.Query())),
           relation: S.optional(S.String.pipe(T.Query())),

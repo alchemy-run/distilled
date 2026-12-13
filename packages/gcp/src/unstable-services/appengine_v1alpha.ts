@@ -130,6 +130,8 @@ export interface AuthorizedCertificate {
   certificateRawData?: CertificateRawData | undefined;
 }
 export interface CreateAppsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
 }
@@ -167,6 +169,8 @@ export interface DomainMapping {
   id?: string | undefined;
 }
 export interface CreateAppsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manaually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. */
   noManagedCertificate?: boolean | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
@@ -199,6 +203,8 @@ export interface Operation {
   done?: boolean | undefined;
 }
 export interface CreateProjectsLocationsApplicationsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   applicationsId: string;
   /** Part of `parent`. See documentation of `projectsId`. */
@@ -211,6 +217,8 @@ export type CreateProjectsLocationsApplicationsDomainMappingsOverrideStrategyEnu
   | "STRICT"
   | "OVERRIDE";
 export interface CreateProjectsLocationsApplicationsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manaually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. */
   noManagedCertificate?: boolean | undefined;
   /** Whether the domain creation should override any existing mappings for this domain. By default, overrides are rejected. */
@@ -226,6 +234,8 @@ export interface CreateProjectsLocationsApplicationsDomainMappingsRequest extend
   projectsId: string;
 }
 export interface DeleteAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   authorizedCertificatesId: string;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
@@ -234,12 +244,16 @@ export interface DeleteAppsAuthorizedCertificatesRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteAppsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/domainMappings/example.com. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   domainMappingsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   applicationsId: string;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
@@ -250,6 +264,8 @@ export interface DeleteProjectsLocationsApplicationsAuthorizedCertificatesReques
   authorizedCertificatesId: string;
 }
 export interface DeleteProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   domainMappingsId: string;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/domainMappings/example.com. */
@@ -261,6 +277,8 @@ export interface DeleteProjectsLocationsApplicationsDomainMappingsRequest {
 }
 export type GetAppsAuthorizedCertificatesViewEnum = "BASIC_CERTIFICATE" | "FULL_CERTIFICATE";
 export interface GetAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Controls the set of fields returned in the GET response. */
   view?: GetAppsAuthorizedCertificatesViewEnum | (string & {}) | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/authorizedCertificates/12345. */
@@ -269,12 +287,16 @@ export interface GetAppsAuthorizedCertificatesRequest {
   authorizedCertificatesId: string;
 }
 export interface GetAppsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/domainMappings/example.com. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   domainMappingsId: string;
 }
 export interface GetAppsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   locationsId: string;
   /** Part of `name`. Resource name for the location. */
@@ -295,12 +317,16 @@ export interface Location {
   labels?: StringMap | undefined;
 }
 export interface GetAppsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. The name of the operation resource. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   operationsId: string;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. Resource name for the location. */
@@ -310,6 +336,8 @@ export type GetProjectsLocationsApplicationsAuthorizedCertificatesViewEnum =
   | "BASIC_CERTIFICATE"
   | "FULL_CERTIFICATE";
 export interface GetProjectsLocationsApplicationsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/authorizedCertificates/12345. */
   projectsId: string;
   /** Controls the set of fields returned in the GET response. */
@@ -322,6 +350,8 @@ export interface GetProjectsLocationsApplicationsAuthorizedCertificatesRequest {
   applicationsId: string;
 }
 export interface GetProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   domainMappingsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -332,6 +362,8 @@ export interface GetProjectsLocationsApplicationsDomainMappingsRequest {
   projectsId: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -341,6 +373,8 @@ export interface GetProjectsLocationsOperationsRequest {
 }
 export type ListAppsAuthorizedCertificatesViewEnum = "BASIC_CERTIFICATE" | "FULL_CERTIFICATE";
 export interface ListAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
   /** Continuation token for fetching the next page of results. */
@@ -359,6 +393,8 @@ export interface ListAuthorizedCertificatesResponse {
   certificates?: AuthorizedCertificateList | undefined;
 }
 export interface ListAppsAuthorizedDomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
   /** Continuation token for fetching the next page of results. */
@@ -382,6 +418,8 @@ export interface ListAuthorizedDomainsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
   /** Continuation token for fetching the next page of results. */
@@ -398,6 +436,8 @@ export interface ListDomainMappingsResponse {
   domainMappings?: DomainMappingList | undefined;
 }
 export interface ListAppsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
@@ -418,6 +458,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** Part of `name`. The name of the operation's parent resource. */
@@ -440,6 +482,8 @@ export interface ListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token received from the next_page_token field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** Part of `name`. The resource that owns the locations collection, if applicable. */
@@ -455,6 +499,8 @@ export type ListProjectsLocationsApplicationsAuthorizedCertificatesViewEnum =
   | "BASIC_CERTIFICATE"
   | "FULL_CERTIFICATE";
 export interface ListProjectsLocationsApplicationsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
@@ -472,6 +518,8 @@ export interface ListProjectsLocationsApplicationsAuthorizedCertificatesRequest 
     | undefined;
 }
 export interface ListProjectsLocationsApplicationsAuthorizedDomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
@@ -484,6 +532,8 @@ export interface ListProjectsLocationsApplicationsAuthorizedDomainsRequest {
   locationsId: string;
 }
 export interface ListProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   projectsId: string;
   /** Part of `parent`. See documentation of `projectsId`. */
@@ -496,6 +546,8 @@ export interface ListProjectsLocationsApplicationsDomainMappingsRequest {
   applicationsId: string;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
@@ -510,6 +562,8 @@ export interface ListProjectsLocationsOperationsRequest {
   projectsId: string;
 }
 export interface PatchAppsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
   updateMask?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/authorizedCertificates/12345. */
@@ -518,6 +572,8 @@ export interface PatchAppsAuthorizedCertificatesRequest extends AuthorizedCertif
   authorizedCertificatesId: string;
 }
 export interface PatchAppsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   domainMappingsId: string;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/domainMappings/example.com. */
@@ -528,6 +584,8 @@ export interface PatchAppsDomainMappingsRequest extends DomainMapping {
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsApplicationsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
   updateMask?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -540,6 +598,8 @@ export interface PatchProjectsLocationsApplicationsAuthorizedCertificatesRequest
   applicationsId: string;
 }
 export interface PatchProjectsLocationsApplicationsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -1231,6 +1291,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
@@ -1252,6 +1313,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           domainMappingsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
@@ -1271,6 +1333,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           authorizedCertificatesId: S.String.pipe(T.Label()),
@@ -1289,6 +1352,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           domainMappingsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1306,6 +1370,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           appsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1339,6 +1404,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           operationsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1356,6 +1422,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1373,6 +1440,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
@@ -1393,6 +1461,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           domainMappingsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
           applicationsId: S.String.pipe(T.Label()),
@@ -1412,6 +1481,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           operationsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
@@ -1430,6 +1500,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1462,6 +1533,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
@@ -1500,6 +1572,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1531,6 +1604,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(124, __c31, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1564,6 +1638,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1598,6 +1673,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1618,6 +1694,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1639,6 +1716,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           applicationsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1659,6 +1737,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1679,6 +1758,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
@@ -1702,6 +1782,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(130, __c32, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
             authorizedCertificatesId: S.String.pipe(T.Label()),
@@ -1723,6 +1804,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(139, __c34, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             domainMappingsId: S.String.pipe(T.Label()),
             appsId: S.String.pipe(T.Label()),
             noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
@@ -1745,6 +1827,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(130, __c32, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             authorizedCertificatesId: S.String.pipe(T.Label()),
             projectsId: S.String.pipe(T.Label()),
@@ -1768,6 +1851,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(139, __c34, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             domainMappingsId: S.String.pipe(T.Label()),
             projectsId: S.String.pipe(T.Label()),
@@ -1792,6 +1876,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(130, __c32, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1849,6 +1934,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(139, __c34, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
             overrideStrategy: S.optional(S.String.pipe(T.Query())),
@@ -1930,6 +2016,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(130, __c32, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             applicationsId: S.String.pipe(T.Label()),
             locationsId: S.String.pipe(T.Label()),
             projectsId: S.String.pipe(T.Label()),
@@ -1953,6 +2040,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(139, __c34, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
             overrideStrategy: S.optional(S.String.pipe(T.Query())),
             applicationsId: S.String.pipe(T.Label()),
@@ -1974,6 +2062,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
           appsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1997,6 +2086,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           domainMappingsId: S.String.pipe(T.Label()),
         }).pipe(

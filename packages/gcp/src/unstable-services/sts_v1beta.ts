@@ -100,7 +100,10 @@ export interface GoogleIdentityStsV1betaExchangeTokenRequest {
   /** The full resource name of the identity provider. For example, `//iam.googleapis.com/projects//locations/global/workloadIdentityPools//providers/`. Required when exchanging an external credential for a Google access token. */
   audience?: string | undefined;
 }
-export interface TokenV1betaRequest extends GoogleIdentityStsV1betaExchangeTokenRequest {}
+export interface TokenV1betaRequest extends GoogleIdentityStsV1betaExchangeTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response message for ExchangeToken. */
 export interface GoogleIdentityStsV1betaExchangeTokenResponse {
   /** The token type. Always matches the value of `requested_token_type` from the request. */
@@ -147,7 +150,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GoogleIdentityStsV1betaExchangeTokenRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(0, __c0, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(0, __c0, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({ method: "POST", uri: "v1beta/token", baseUrl: "https://sts.googleapis.com/" }),
         ),
       ).annotate({ identifier: "TokenV1betaRequest" });

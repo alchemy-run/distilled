@@ -110,7 +110,10 @@ export interface ComputeDetailedFlightEmissionsRequest {
   /** Required. Direct flights to return emission estimates for. */
   flights?: FlightList | undefined;
 }
-export interface ComputeDetailedFlightEmissionsFlightsRequest extends ComputeDetailedFlightEmissionsRequest {}
+export interface ComputeDetailedFlightEmissionsFlightsRequest extends ComputeDetailedFlightEmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** Represents an error encountered while processing an individual flight or market in a request. When emission estimates cannot be computed for a requested item, the `errors` field contains one or more `Status` objects describing why: * `INVALID_ARGUMENT` (`code` `3`): Reports input errors on the requested item, such as missing or invalid airport codes, operating carrier codes, flight numbers, or departure dates. Multiple `Status` entries may be returned if multiple input fields are invalid. * `NOT_FOUND` (`code` `5`): Indicates that no emission estimates matched the requested flight or market inputs. */
@@ -382,7 +385,10 @@ export interface ComputeDetailedFlightEmissionsResponse {
 }
 /** Input definition for the ComputeFlightEmissions request. */
 export type ComputeFlightEmissionsRequest = ComputeDetailedFlightEmissionsRequest;
-export interface ComputeFlightEmissionsFlightsRequest extends ComputeDetailedFlightEmissionsRequest {}
+export interface ComputeFlightEmissionsFlightsRequest extends ComputeDetailedFlightEmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type FlightWithEmissionsSourceEnum = "SOURCE_UNSPECIFIED" | "TIM" | "EASA";
 export type FlightWithEmissionsContrailsImpactBucketEnum =
   | "CONTRAILS_IMPACT_UNSPECIFIED"
@@ -443,7 +449,10 @@ export interface ComputeScope3DetailedFlightEmissionsRequest {
   /** Required. Flights to return detailed emission estimates for. */
   flights?: Scope3FlightSegmentList | undefined;
 }
-export interface ComputeScope3DetailedFlightEmissionsFlightsRequest extends ComputeScope3DetailedFlightEmissionsRequest {}
+export interface ComputeScope3DetailedFlightEmissionsFlightsRequest extends ComputeScope3DetailedFlightEmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type Scope3FlightEmissionsSourceEnum =
   | "SCOPE3_DATA_TYPE_UNSPECIFIED"
   | "TIM_EMISSIONS"
@@ -493,7 +502,10 @@ export interface ComputeScope3FlightEmissionsRequest {
   /** Optional. The model version under which emission estimates for all flights in this request were computed. If not specified, the latest supported Scope 3 model version is used. Only the major version is used to match the Scope 3 model version (e.g. `{"major": 2}`); minor, patch, and dated fields are ignored. See [TIM versioning](https://github.com/google/travel-impact-model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning) for available Scope 3 model versions. */
   modelVersion?: ModelVersion | undefined;
 }
-export interface ComputeScope3FlightEmissionsFlightsRequest extends ComputeScope3FlightEmissionsRequest {}
+export interface ComputeScope3FlightEmissionsFlightsRequest extends ComputeScope3FlightEmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type Scope3FlightEmissionsList = Array<Scope3FlightEmissions>;
 /** A list of flights with Scope 3 emission estimates. */
 export interface ComputeScope3FlightEmissionsResponse {
@@ -515,7 +527,10 @@ export interface ComputeTypicalFlightEmissionsRequest {
   /** Required. Request the typical flight emissions estimates for this market pair. A maximum of 1000 markets can be requested. */
   markets?: MarketList | undefined;
 }
-export interface ComputeTypicalFlightEmissionsFlightsRequest extends ComputeTypicalFlightEmissionsRequest {}
+export interface ComputeTypicalFlightEmissionsFlightsRequest extends ComputeTypicalFlightEmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Typical flight emission estimates for a certain market */
 export interface TypicalFlightEmissions {
   /** Output only. Errors detailing why typical flight emission estimates could not be returned for the market. Empty when emission estimates are present. */
@@ -653,7 +668,12 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(18, __c1, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(18, __c1, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/flights:computeDetailedFlightEmissions",
@@ -865,7 +885,12 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(18, __c1, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(18, __c1, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/flights:computeFlightEmissions",
@@ -906,7 +931,12 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ComputeScope3DetailedFlightEmissionsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(112, __c7, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(112, __c7, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/flights:computeScope3DetailedFlightEmissions",
@@ -979,7 +1009,12 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ComputeScope3FlightEmissionsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(144, __c9, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(144, __c9, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/flights:computeScope3FlightEmissions",
@@ -1017,7 +1052,12 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ComputeTypicalFlightEmissionsRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(162, __c10, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(162, __c10, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/flights:computeTypicalFlightEmissions",

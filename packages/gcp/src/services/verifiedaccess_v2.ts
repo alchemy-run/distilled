@@ -85,6 +85,8 @@ export class NotFound
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GenerateChallengeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Request body */
   body?: Empty | undefined;
 }
@@ -100,7 +102,10 @@ export interface VerifyChallengeResponseRequest {
   /** Optional. Service can optionally provide identity information about the device or user associated with the key. For an EMK, this value is the enrolled domain. For an EUK, this value is the user's email address. If present, this value will be checked against contents of the response, and verification will fail if there is no match. */
   expectedIdentity?: string | undefined;
 }
-export interface VerifyChallengeRequest extends VerifyChallengeResponseRequest {}
+export interface VerifyChallengeRequest extends VerifyChallengeResponseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type AntivirusStateEnum = "STATE_UNSPECIFIED" | "MISSING" | "DISABLED" | "ENABLED";
 /** Antivirus information on a device. */
 export interface Antivirus {
@@ -321,6 +326,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           body: S.optional(__S(0, __c0, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -349,7 +355,12 @@ function __c1(j: number): any {
       ).annotate({ identifier: "VerifyChallengeResponseRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(8, __c1, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(8, __c1, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/challenge:verify",

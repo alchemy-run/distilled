@@ -132,6 +132,8 @@ export interface ManageLoyaltyCustomerMatchRequest {
   loyaltyCustomer?: LoyaltyCustomer | undefined;
 }
 export interface ManageAccountsLoyaltyCustomersRequest extends ManageLoyaltyCustomerMatchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent account where this loyalty customer will be handled. Format: `accounts/{account}` */
   parent: string;
 }
@@ -204,6 +206,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(3, __c0, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

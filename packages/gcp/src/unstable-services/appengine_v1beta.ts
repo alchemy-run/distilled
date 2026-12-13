@@ -102,6 +102,8 @@ export interface BatchUpdateIngressRulesRequest {
   ingressRules?: FirewallRuleList | undefined;
 }
 export interface BatchUpdateAppsFirewallIngressRulesRequest extends BatchUpdateIngressRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Name of the Firewall collection to set. Example: apps/myapp/firewall/ingressRules. */
   appsId: string;
 }
@@ -185,7 +187,10 @@ export interface Application {
   /** HTTP path dispatch rules for requests to the application that do not explicitly target a service or version. Rules are order-dependent. Up to 20 dispatch rules can be supported. */
   dispatchRules?: UrlDispatchRuleList | undefined;
 }
-export interface CreateAppsRequest extends Application {}
+export interface CreateAppsRequest extends Application {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMapList = Array<DocumentMap>;
 /** The Status type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each Status message contains three pieces of data: error code, error message, and error details.You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors). */
 export interface Status {
@@ -254,6 +259,8 @@ export interface AuthorizedCertificate {
   certificateRawData?: CertificateRawData | undefined;
 }
 export interface CreateAppsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
 }
@@ -294,12 +301,16 @@ export interface DomainMapping {
   sslSettings?: SslSettings | undefined;
 }
 export interface CreateAppsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether the domain creation should override any existing mappings for this domain. By default, overrides are rejected. */
   overrideStrategy?: CreateAppsDomainMappingsOverrideStrategyEnum | (string & {}) | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
 }
 export interface CreateAppsFirewallIngressRulesRequest extends FirewallRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Firewall collection in which to create a new rule. Example: apps/myapp/firewall/ingressRules. */
   appsId: string;
 }
@@ -844,12 +855,16 @@ export interface Version {
   buildEnvVariables?: StringMap | undefined;
 }
 export interface CreateAppsServicesVersionsRequest extends Version {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent resource to create this version under. Example: apps/myapp/services/default. */
   appsId: string;
   /** Part of `parent`. See documentation of `appsId`. */
   servicesId: string;
 }
 export interface CreateProjectsLocationsApplicationsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `parent`. See documentation of `projectsId`. */
@@ -862,6 +877,8 @@ export type CreateProjectsLocationsApplicationsDomainMappingsOverrideStrategyEnu
   | "STRICT"
   | "OVERRIDE";
 export interface CreateProjectsLocationsApplicationsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `parent`. See documentation of `projectsId`. */
@@ -880,6 +897,8 @@ export interface DebugInstanceRequest {
   sshKey?: string | undefined;
 }
 export interface DebugAppsServicesVersionsInstancesRequest extends DebugInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   instancesId: string;
   /** Part of `name`. See documentation of `appsId`. */
@@ -890,6 +909,8 @@ export interface DebugAppsServicesVersionsInstancesRequest extends DebugInstance
   servicesId: string;
 }
 export interface DebugProjectsLocationsApplicationsServicesVersionsInstancesRequest extends DebugInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   versionsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -904,6 +925,8 @@ export interface DebugProjectsLocationsApplicationsServicesVersionsInstancesRequ
   projectsId: string;
 }
 export interface DeleteAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   authorizedCertificatesId: string;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
@@ -912,24 +935,32 @@ export interface DeleteAppsAuthorizedCertificatesRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteAppsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/domainMappings/example.com. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   domainMappingsId: string;
 }
 export interface DeleteAppsFirewallIngressRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Name of the Firewall resource to delete. Example: apps/myapp/firewall/ingressRules/100. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   ingressRulesId: string;
 }
 export interface DeleteAppsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   servicesId: string;
 }
 export interface DeleteAppsServicesVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
@@ -938,6 +969,8 @@ export interface DeleteAppsServicesVersionsRequest {
   versionsId: string;
 }
 export interface DeleteAppsServicesVersionsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   versionsId: string;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
@@ -948,6 +981,8 @@ export interface DeleteAppsServicesVersionsInstancesRequest {
   instancesId: string;
 }
 export interface DeleteProjectsLocationsApplicationsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   authorizedCertificatesId: string;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
@@ -958,6 +993,8 @@ export interface DeleteProjectsLocationsApplicationsAuthorizedCertificatesReques
   locationsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -968,6 +1005,8 @@ export interface DeleteProjectsLocationsApplicationsDomainMappingsRequest {
   domainMappingsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   servicesId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -978,6 +1017,8 @@ export interface DeleteProjectsLocationsApplicationsServicesRequest {
   projectsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsServicesVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   versionsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -990,6 +1031,8 @@ export interface DeleteProjectsLocationsApplicationsServicesVersionsRequest {
   applicationsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsServicesVersionsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -1009,6 +1052,8 @@ export interface ExportAppImageRequest {
   destinationRepository?: string | undefined;
 }
 export interface ExportAppImageAppsServicesVersionsRequest extends ExportAppImageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   versionsId: string;
   /** Part of `name`. See documentation of `appsId`. */
@@ -1017,6 +1062,8 @@ export interface ExportAppImageAppsServicesVersionsRequest extends ExportAppImag
   appsId: string;
 }
 export interface ExportAppImageProjectsLocationsApplicationsServicesVersionsRequest extends ExportAppImageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   servicesId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -1033,6 +1080,8 @@ export type GetAppsIncludeExtraDataEnum =
   | "INCLUDE_EXTRA_DATA_NONE"
   | "INCLUDE_GOOGLE_GENERATED_METADATA";
 export interface GetAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the Application resource to get. Example: apps/myapp. */
   appsId: string;
   /** Optional. Options to include extra data */
@@ -1040,6 +1089,8 @@ export interface GetAppsRequest {
 }
 export type GetAppsAuthorizedCertificatesViewEnum = "BASIC_CERTIFICATE" | "FULL_CERTIFICATE";
 export interface GetAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   authorizedCertificatesId: string;
   /** Controls the set of fields returned in the GET response. */
@@ -1048,18 +1099,24 @@ export interface GetAppsAuthorizedCertificatesRequest {
   appsId: string;
 }
 export interface GetAppsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   domainMappingsId: string;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/domainMappings/example.com. */
   appsId: string;
 }
 export interface GetAppsFirewallIngressRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Name of the Firewall resource to retrieve. Example: apps/myapp/firewall/ingressRules/100. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   ingressRulesId: string;
 }
 export interface GetAppsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Resource name for the location. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
@@ -1079,6 +1136,8 @@ export interface Location {
   labels?: StringMap | undefined;
 }
 export interface GetAppsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   operationsId: string;
   /** Part of `name`. The name of the operation resource. */
@@ -1089,6 +1148,8 @@ export type GetAppsServicesIncludeExtraDataEnum =
   | "INCLUDE_EXTRA_DATA_NONE"
   | "INCLUDE_GOOGLE_GENERATED_METADATA";
 export interface GetAppsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default. */
   appsId: string;
   /** Optional. Options to include extra data */
@@ -1136,6 +1197,8 @@ export type GetAppsServicesVersionsIncludeExtraDataEnum =
   | "INCLUDE_EXTRA_DATA_NONE"
   | "INCLUDE_GOOGLE_GENERATED_METADATA";
 export interface GetAppsServicesVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1. */
   appsId: string;
   /** Controls the set of fields returned in the Get response. */
@@ -1148,6 +1211,8 @@ export interface GetAppsServicesVersionsRequest {
   servicesId: string;
 }
 export interface GetAppsServicesVersionsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
@@ -1203,6 +1268,8 @@ export interface Instance {
   vmIp?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. Resource name for the location. */
@@ -1212,6 +1279,8 @@ export type GetProjectsLocationsApplicationsAuthorizedCertificatesViewEnum =
   | "BASIC_CERTIFICATE"
   | "FULL_CERTIFICATE";
 export interface GetProjectsLocationsApplicationsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/authorizedCertificates/12345. */
   projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -1224,6 +1293,8 @@ export interface GetProjectsLocationsApplicationsAuthorizedCertificatesRequest {
   applicationsId: string;
 }
 export interface GetProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   domainMappingsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -1234,6 +1305,8 @@ export interface GetProjectsLocationsApplicationsDomainMappingsRequest {
   applicationsId: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. The name of the operation resource. */
@@ -1243,6 +1316,8 @@ export interface GetProjectsLocationsOperationsRequest {
 }
 export type ListAppsAuthorizedCertificatesViewEnum = "BASIC_CERTIFICATE" | "FULL_CERTIFICATE";
 export interface ListAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
   /** Continuation token for fetching the next page of results. */
@@ -1261,6 +1336,8 @@ export interface ListAuthorizedCertificatesResponse {
   certificates?: AuthorizedCertificateList | undefined;
 }
 export interface ListAppsAuthorizedDomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
   /** Continuation token for fetching the next page of results. */
@@ -1284,6 +1361,8 @@ export interface ListAuthorizedDomainsResponse {
   domains?: AuthorizedDomainList | undefined;
 }
 export interface ListAppsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
   /** Continuation token for fetching the next page of results. */
@@ -1300,6 +1379,8 @@ export interface ListDomainMappingsResponse {
   domainMappings?: DomainMappingList | undefined;
 }
 export interface ListAppsFirewallIngressRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Name of the Firewall collection to retrieve. Example: apps/myapp/firewall/ingressRules. */
   appsId: string;
   /** A valid IP Address. If set, only rules matching this address will be returned. The first returned rule will be the rule that fires on requests from this IP. */
@@ -1317,6 +1398,8 @@ export interface ListIngressRulesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. The resource that owns the locations collection, if applicable. */
   appsId: string;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like "displayName=tokyo", and is documented in more detail in AIP-160 (https://google.aip.dev/160). */
@@ -1337,6 +1420,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. The name of the operation's parent resource. */
   appsId: string;
   /** The standard list filter. */
@@ -1359,6 +1444,8 @@ export interface ListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
@@ -1376,6 +1463,8 @@ export interface ListServicesResponse {
 }
 export type ListAppsServicesVersionsViewEnum = "BASIC" | "FULL";
 export interface ListAppsServicesVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** Maximum results to return per page. */
@@ -1396,6 +1485,8 @@ export interface ListVersionsResponse {
   versions?: VersionList | undefined;
 }
 export interface ListAppsServicesVersionsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Version resource. Example: apps/myapp/services/default/versions/v1. */
   appsId: string;
   /** Continuation token for fetching the next page of results. */
@@ -1416,6 +1507,8 @@ export interface ListInstancesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. The resource that owns the locations collection, if applicable. */
   projectsId: string;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like "displayName=tokyo", and is documented in more detail in AIP-160 (https://google.aip.dev/160). */
@@ -1431,6 +1524,8 @@ export type ListProjectsLocationsApplicationsAuthorizedCertificatesViewEnum =
   | "BASIC_CERTIFICATE"
   | "FULL_CERTIFICATE";
 export interface ListProjectsLocationsApplicationsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** Maximum results to return per page. */
@@ -1448,6 +1543,8 @@ export interface ListProjectsLocationsApplicationsAuthorizedCertificatesRequest 
   locationsId: string;
 }
 export interface ListProjectsLocationsApplicationsAuthorizedDomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   locationsId: string;
   /** Maximum results to return per page. */
@@ -1460,6 +1557,8 @@ export interface ListProjectsLocationsApplicationsAuthorizedDomainsRequest {
   applicationsId: string;
 }
 export interface ListProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
@@ -1472,6 +1571,8 @@ export interface ListProjectsLocationsApplicationsDomainMappingsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
@@ -1487,6 +1588,8 @@ export interface ListProjectsLocationsOperationsRequest {
 }
 export type ListRuntimesAppsEnvironmentEnum = "ENVIRONMENT_UNSPECIFIED" | "STANDARD" | "FLEXIBLE";
 export interface ListRuntimesAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The environment of the Application. */
   environment?: ListRuntimesAppsEnvironmentEnum | (string & {}) | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
@@ -1541,12 +1644,16 @@ export interface ListRuntimesResponse {
   runtimes?: RuntimeList | undefined;
 }
 export interface PatchAppsRequest extends Application {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
   /** Part of `name`. Required. Name of the Application resource to update. Example: apps/myapp. */
   appsId: string;
 }
 export interface PatchAppsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
   updateMask?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/authorizedCertificates/12345. */
@@ -1555,6 +1662,8 @@ export interface PatchAppsAuthorizedCertificatesRequest extends AuthorizedCertif
   authorizedCertificatesId: string;
 }
 export interface PatchAppsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/domainMappings/example.com. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
@@ -1563,6 +1672,8 @@ export interface PatchAppsDomainMappingsRequest extends DomainMapping {
   updateMask?: string | undefined;
 }
 export interface PatchAppsFirewallIngressRulesRequest extends FirewallRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Name of the Firewall resource to update. Example: apps/myapp/firewall/ingressRules/100. */
   appsId: string;
   /** Standard field mask for the set of fields to be updated. */
@@ -1571,6 +1682,8 @@ export interface PatchAppsFirewallIngressRulesRequest extends FirewallRule {
   ingressRulesId: string;
 }
 export interface PatchAppsServicesRequest extends Service {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   servicesId: string;
   /** Set to true to gradually shift traffic to one or more versions that you specify. By default, traffic is shifted immediately. For gradual traffic migration, the target versions must be located within instances that are configured for both warmup requests (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1beta/apps.services.versions#InboundServiceType) and automatic scaling (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1beta/apps.services.versions#AutomaticScaling). You must specify the shardBy (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1beta/apps.services#ShardBy) field in the Service resource. Gradual traffic migration is not supported in the App Engine flexible environment. For examples, see Migrating and Splitting Traffic (https://cloud.google.com/appengine/docs/admin-api/migrating-splitting-traffic). */
@@ -1581,6 +1694,8 @@ export interface PatchAppsServicesRequest extends Service {
   appsId: string;
 }
 export interface PatchAppsServicesVersionsRequest extends Version {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/services/default/versions/1. */
@@ -1591,6 +1706,8 @@ export interface PatchAppsServicesVersionsRequest extends Version {
   servicesId: string;
 }
 export interface PatchProjectsLocationsApplicationsRequest extends Application {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Required. Standard field mask for the set of fields to be updated. */
@@ -1601,6 +1718,8 @@ export interface PatchProjectsLocationsApplicationsRequest extends Application {
   projectsId: string;
 }
 export interface PatchProjectsLocationsApplicationsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
   updateMask?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/authorizedCertificates/12345. */
@@ -1613,6 +1732,8 @@ export interface PatchProjectsLocationsApplicationsAuthorizedCertificatesRequest
   locationsId: string;
 }
 export interface PatchProjectsLocationsApplicationsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   applicationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -1625,6 +1746,8 @@ export interface PatchProjectsLocationsApplicationsDomainMappingsRequest extends
   projectsId: string;
 }
 export interface PatchProjectsLocationsApplicationsServicesRequest extends Service {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set to true to gradually shift traffic to one or more versions that you specify. By default, traffic is shifted immediately. For gradual traffic migration, the target versions must be located within instances that are configured for both warmup requests (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1beta/apps.services.versions#InboundServiceType) and automatic scaling (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1beta/apps.services.versions#AutomaticScaling). You must specify the shardBy (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1beta/apps.services#ShardBy) field in the Service resource. Gradual traffic migration is not supported in the App Engine flexible environment. For examples, see Migrating and Splitting Traffic (https://cloud.google.com/appengine/docs/admin-api/migrating-splitting-traffic). */
   migrateTraffic?: boolean | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -1639,6 +1762,8 @@ export interface PatchProjectsLocationsApplicationsServicesRequest extends Servi
   projectsId: string;
 }
 export interface PatchProjectsLocationsApplicationsServicesVersionsRequest extends Version {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   versionsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -1655,6 +1780,8 @@ export interface PatchProjectsLocationsApplicationsServicesVersionsRequest exten
 /** Request message for 'Applications.RepairApplication'. */
 export interface RepairApplicationRequest {}
 export interface RepairAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the application to repair. Example: apps/myapp */
   appsId: string;
   /** Request body */
@@ -3052,6 +3179,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2210, __c69, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             locationsId: S.String.pipe(T.Label()),
             applicationsId: S.String.pipe(T.Label()),
             projectsId: S.String.pipe(T.Label()),
@@ -3075,6 +3203,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(2531, __c79, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             locationsId: S.String.pipe(T.Label()),
             applicationsId: S.String.pipe(T.Label()),
             overrideStrategy: S.optional(S.String.pipe(T.Query())),
@@ -3097,6 +3226,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instancesId: S.String.pipe(T.Label()),
             versionsId: S.String.pipe(T.Label()),
             appsId: S.String.pipe(T.Label()),
@@ -3129,6 +3259,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             versionsId: S.String.pipe(T.Label()),
             applicationsId: S.String.pipe(T.Label()),
             locationsId: S.String.pipe(T.Label()),
@@ -3153,6 +3284,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
           appsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3176,6 +3308,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           domainMappingsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3193,6 +3326,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           ingressRulesId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3210,6 +3344,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           servicesId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3227,6 +3362,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           servicesId: S.String.pipe(T.Label()),
           versionsId: S.String.pipe(T.Label()),
@@ -3245,6 +3381,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           versionsId: S.String.pipe(T.Label()),
           appsId: S.String.pipe(T.Label()),
           servicesId: S.String.pipe(T.Label()),
@@ -3264,6 +3401,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
           applicationsId: S.String.pipe(T.Label()),
@@ -3285,6 +3423,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           applicationsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
@@ -3304,6 +3443,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           servicesId: S.String.pipe(T.Label()),
           applicationsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
@@ -3323,6 +3463,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           versionsId: S.String.pipe(T.Label()),
           servicesId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
@@ -3343,6 +3484,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           instancesId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
@@ -3368,6 +3510,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(576, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             versionsId: S.String.pipe(T.Label()),
             servicesId: S.String.pipe(T.Label()),
             appsId: S.String.pipe(T.Label()),
@@ -3399,6 +3542,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(576, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servicesId: S.String.pipe(T.Label()),
             applicationsId: S.String.pipe(T.Label()),
             versionsId: S.String.pipe(T.Label()),
@@ -3422,6 +3566,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           includeExtraData: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3439,6 +3584,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
@@ -3457,6 +3603,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           domainMappingsId: S.String.pipe(T.Label()),
           appsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3474,6 +3621,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           ingressRulesId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3491,6 +3639,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3522,6 +3671,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           operationsId: S.String.pipe(T.Label()),
           appsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3539,6 +3689,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           includeExtraData: S.optional(S.String.pipe(T.Query())),
           servicesId: S.String.pipe(T.Label()),
@@ -3587,6 +3738,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           versionsId: S.String.pipe(T.Label()),
@@ -3607,6 +3759,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           instancesId: S.String.pipe(T.Label()),
           servicesId: S.String.pipe(T.Label()),
@@ -3652,6 +3805,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3669,6 +3823,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
           authorizedCertificatesId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
@@ -3689,6 +3844,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           domainMappingsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
@@ -3708,6 +3864,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
           operationsId: S.String.pipe(T.Label()),
@@ -3734,6 +3891,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1152, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3770,6 +3928,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -3802,6 +3961,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
@@ -3840,6 +4000,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3871,6 +4032,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           matchingAddress: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3897,6 +4059,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3930,6 +4093,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3964,6 +4128,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3991,6 +4156,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -4020,6 +4186,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4049,6 +4216,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4068,7 +4236,12 @@ function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(1764, __c55, 4), S.Struct({})).pipe(
+        S.Extend(
+          __S(1764, __c55, 4),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta/apps",
@@ -4165,6 +4338,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           applicationsId: S.String.pipe(T.Label()),
@@ -4186,6 +4360,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
@@ -4206,6 +4381,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
           applicationsId: S.String.pipe(T.Label()),
@@ -4226,6 +4402,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
@@ -4247,6 +4424,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           environment: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4297,6 +4475,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(1764, __c55, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
@@ -4317,6 +4496,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(2210, __c69, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
             authorizedCertificatesId: S.String.pipe(T.Label()),
@@ -4338,6 +4518,7 @@ function __c65(j: number): any {
         S.Extend(
           __S(2531, __c79, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
             domainMappingsId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -4359,6 +4540,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(1216, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             ingressRulesId: S.String.pipe(T.Label()),
@@ -4380,6 +4562,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(899, __c28, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servicesId: S.String.pipe(T.Label()),
             migrateTraffic: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -4402,6 +4585,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(2210, __c69, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4459,6 +4643,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(2697, __c84, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
             versionsId: S.String.pipe(T.Label()),
@@ -4481,6 +4666,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(1764, __c55, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             locationsId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             applicationsId: S.String.pipe(T.Label()),
@@ -4503,6 +4689,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(2210, __c69, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             projectsId: S.String.pipe(T.Label()),
             authorizedCertificatesId: S.String.pipe(T.Label()),
@@ -4526,6 +4713,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(2531, __c79, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             applicationsId: S.String.pipe(T.Label()),
             domainMappingsId: S.String.pipe(T.Label()),
             locationsId: S.String.pipe(T.Label()),
@@ -4549,6 +4737,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(899, __c28, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             migrateTraffic: S.optional(S.Boolean.pipe(T.Query())),
             locationsId: S.String.pipe(T.Label()),
             servicesId: S.String.pipe(T.Label()),
@@ -4573,6 +4762,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2697, __c84, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             versionsId: S.String.pipe(T.Label()),
             servicesId: S.String.pipe(T.Label()),
             applicationsId: S.String.pipe(T.Label()),
@@ -4595,6 +4785,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           body: S.optional(__S(192, __c6, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -4614,6 +4805,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2531, __c79, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             overrideStrategy: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
@@ -4665,6 +4857,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(1216, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4684,6 +4877,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(2697, __c84, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
             servicesId: S.String.pipe(T.Label()),
           }),

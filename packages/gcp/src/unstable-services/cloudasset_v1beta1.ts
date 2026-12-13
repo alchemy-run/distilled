@@ -89,6 +89,8 @@ export type BatchGetAssetsHistoryOrganizationsContentTypeEnum =
   | "IAM_POLICY";
 export type StringList = Array<string>;
 export interface BatchGetAssetsHistoryOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Start time of the time window (exclusive). */
   "readTimeWindow.startTime"?: string | undefined;
   /** Required. The relative name of the root asset. It can only be an organization number (such as "organizations/123"), a project ID (such as "projects/my-project-id")", or a project number (such as "projects/12345"). */
@@ -587,6 +589,8 @@ export type BatchGetAssetsHistoryProjectsContentTypeEnum =
   | "RESOURCE"
   | "IAM_POLICY";
 export interface BatchGetAssetsHistoryProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Start time of the time window (exclusive). */
   "readTimeWindow.startTime"?: string | undefined;
   /** A list of the full names of the assets. For example: `//compute.googleapis.com/projects/my_project_123/zones/zone1/instances/instance1`. See [Resource Names](https://cloud.google.com/apis/design/resource_names#full_resource_name) for more info. The request becomes a no-op if the asset name list is empty, and the max size of the asset name list is 100 in one request. */
@@ -626,6 +630,8 @@ export interface ExportAssetsRequest {
   readTime?: string | undefined;
 }
 export interface ExportAssetsFoldersRequest extends ExportAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative name of the root asset. This can only be an organization number (such as "organizations/123"), a project ID (such as "projects/my-project-id"), a project number (such as "projects/12345"), or a folder number (such as "folders/123"). */
   parent: string;
 }
@@ -653,22 +659,32 @@ export interface Operation {
   metadata?: DocumentMap | undefined;
 }
 export interface ExportAssetsOrganizationsRequest extends ExportAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative name of the root asset. This can only be an organization number (such as "organizations/123"), a project ID (such as "projects/my-project-id"), a project number (such as "projects/12345"), or a folder number (such as "folders/123"). */
   parent: string;
 }
 export interface ExportAssetsProjectsRequest extends ExportAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The relative name of the root asset. This can only be an organization number (such as "organizations/123"), a project ID (such as "projects/my-project-id"), a project number (such as "projects/12345"), or a folder number (such as "folders/123"). */
   parent: string;
 }
 export interface GetFoldersOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetOrganizationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -827,6 +843,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -843,6 +860,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -859,6 +877,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "readTimeWindow.startTime": S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           contentType: S.optional(S.String.pipe(T.Query())),
@@ -1269,6 +1288,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "readTimeWindow.startTime": S.optional(S.String.pipe(T.Query())),
           assetNames: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1291,6 +1311,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(290, __c9, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1360,6 +1381,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(290, __c9, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1379,6 +1401,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(290, __c9, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1396,6 +1419,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

@@ -217,20 +217,28 @@ export interface GoogleCloudBillingBudgetsV1beta1CreateBudgetRequest {
   budget?: GoogleCloudBillingBudgetsV1beta1Budget | undefined;
 }
 export interface CreateBillingAccountsBudgetsRequest extends GoogleCloudBillingBudgetsV1beta1CreateBudgetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the billing account to create the budget in. Values are of the form `billingAccounts/{billingAccountId}`. */
   parent: string;
 }
 export interface DeleteBillingAccountsBudgetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the budget to delete. Values are of the form `billingAccounts/{billingAccountId}/budgets/{budgetId}`. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface GetBillingAccountsBudgetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of budget to get. Values are of the form `billingAccounts/{billingAccountId}/budgets/{budgetId}`. */
   name: string;
 }
 export interface ListBillingAccountsBudgetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of budgets to return per page. The default and maximum value are 100. */
   pageSize?: number | undefined;
   /** Required. Name of billing account to list budgets under. Values are of the form `billingAccounts/{billingAccountId}`. */
@@ -257,6 +265,8 @@ export interface GoogleCloudBillingBudgetsV1beta1UpdateBudgetRequest {
   budget?: GoogleCloudBillingBudgetsV1beta1Budget | undefined;
 }
 export interface PatchBillingAccountsBudgetsRequest extends GoogleCloudBillingBudgetsV1beta1UpdateBudgetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Resource name of the budget. The resource name implies the scope of a budget. Values are of the form `billingAccounts/{billingAccountId}/budgets/{budgetId}`. */
   name: string;
 }
@@ -382,6 +392,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -493,6 +504,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -509,6 +521,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -525,6 +538,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           scope: S.optional(S.String.pipe(T.Query())),
@@ -562,6 +576,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(96, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

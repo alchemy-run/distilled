@@ -85,6 +85,8 @@ export class NotFound
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface CreateChallengeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Request body */
   body?: Empty | undefined;
 }
@@ -109,7 +111,10 @@ export interface VerifyChallengeResponseRequest {
   /** The generated response to the challenge */
   challengeResponse?: SignedData | undefined;
 }
-export interface VerifyChallengeRequest extends VerifyChallengeResponseRequest {}
+export interface VerifyChallengeRequest extends VerifyChallengeResponseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Result message for VerifiedAccess.VerifyChallengeResponse. */
 export interface VerifyChallengeResponseResult {
   /** Device permanent id is returned in this field (for the machine response only). */
@@ -167,6 +172,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           body: S.optional(__S(0, __c0, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -207,7 +213,12 @@ function __c2(j: number): any {
       ).annotate({ identifier: "VerifyChallengeResponseRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(8, __c2, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(8, __c2, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/challenge:verify",

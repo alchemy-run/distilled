@@ -65,6 +65,8 @@ export type ListAssetsContentTypeEnum =
   | "ACCESS_POLICY";
 export type StringList = Array<string>;
 export interface ListAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Asset content type. If not specified, no content but the asset name will be returned. */
   contentType?: ListAssetsContentTypeEnum | (string & {}) | undefined;
   /** A list of asset types to take a snapshot for. For example: "compute.googleapis.com/Disk". Regular expression is also supported. For example: * "compute.googleapis.com.*" snapshots resources whose asset type starts with "compute.googleapis.com". * ".*Instance" snapshots resources whose asset type ends with "Instance". * ".*Instance.*" snapshots resources whose asset type contains "Instance". See [RE2](https://github.com/google/re2/wiki/Syntax) for all supported regular expression syntax. If the regular expression does not match any supported asset type, an INVALID_ARGUMENT error will be returned. If specified, only matching assets will be returned, otherwise, it will snapshot all asset types. See [Introduction to Cloud Asset Inventory](https://cloud.google.com/asset-inventory/docs/overview) for all supported asset types. */
@@ -578,6 +580,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           contentType: S.optional(S.String.pipe(T.Query())),
           assetTypes: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),

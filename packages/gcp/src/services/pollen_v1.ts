@@ -58,6 +58,8 @@ export class NotFound
   ) {}
 
 export interface LookupForecastRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
   "location.latitude"?: number | undefined;
   /** Optional. Contains general information about plants, including details on their seasonality, special shapes and colors, information about allergic cross-reactions, and plant photos. The default value is "true". */
@@ -202,6 +204,8 @@ export type LookupHeatmapTileMapTypesHeatmapTilesMapTypeEnum =
   | "GRASS_UPI"
   | "WEED_UPI";
 export interface LookupHeatmapTileMapTypesHeatmapTilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Defines the north-south point in the requested tile. */
   y: number;
   /** Required. The type of the pollen heatmap. Defines the combination of pollen type and index that the map will graphically represent. */
@@ -266,6 +270,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "location.latitude": S.optional(S.Number.pipe(T.Query())),
           plantsDescription: S.optional(S.Boolean.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
@@ -373,6 +378,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           y: S.Number.pipe(T.Label()),
           mapType: S.String.pipe(T.Label()),
           x: S.Number.pipe(T.Label()),

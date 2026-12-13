@@ -10647,6 +10647,8 @@ export interface GoogleAdsGoogleadsV26Services__AddBatchJobOperationsRequest {
   mutateOperations?: GoogleAdsGoogleadsV26Services__MutateOperationList | undefined;
 }
 export interface AddOperationsCustomersBatchJobsRequest extends GoogleAdsGoogleadsV26Services__AddBatchJobOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the batch job. */
   resourceName: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -10840,6 +10842,8 @@ export interface GoogleAdsGoogleadsV26Services__AddOfflineUserDataJobOperationsR
   validateOnly?: boolean | undefined;
 }
 export interface AddOperationsCustomersOfflineUserDataJobsRequest extends GoogleAdsGoogleadsV26Services__AddOfflineUserDataJobOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the OfflineUserDataJob. */
   resourceName: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -10880,6 +10884,8 @@ export interface GoogleAdsGoogleadsV26Services__AppendLeadConversationRequest {
   conversations?: GoogleAdsGoogleadsV26Services__ConversationList | undefined;
 }
 export interface AppendLeadConversationCustomersLocalServicesRequest extends GoogleAdsGoogleadsV26Services__AppendLeadConversationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Id of the customer which owns the leads onto which the conversations will be appended. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11260,6 +11266,8 @@ export interface GoogleAdsGoogleadsV26Services__ApplyRecommendationRequest {
   operations?: GoogleAdsGoogleadsV26Services__ApplyRecommendationOperationList | undefined;
 }
 export interface ApplyCustomersRecommendationsRequest extends GoogleAdsGoogleadsV26Services__ApplyRecommendationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer with the recommendation. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11287,6 +11295,8 @@ export interface GoogleAdsGoogleadsV26Services__ApplyIncentiveRequest {
   countryCode?: string | undefined;
 }
 export interface ApplyIncentiveCustomersIncentivesRequest extends GoogleAdsGoogleadsV26Services__ApplyIncentiveRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The incentive ID of this incentive. This is used to identify which incentive is selected by the user in the CYO flow. */
   selectedIncentiveId: string;
   /** Required. The customer ID of the account that the incentive is being applied to. */
@@ -11309,6 +11319,8 @@ export interface GoogleAdsGoogleadsV26Services__BookCampaignsRequest {
   operation?: GoogleAdsGoogleadsV26Actions__BookCampaignsOperation | undefined;
 }
 export interface BookCampaignsCustomersReservationsRequest extends GoogleAdsGoogleadsV26Services__BookCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer making the request. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11328,6 +11340,8 @@ export interface GoogleAdsGoogleadsV26Services__BookCampaignsResponse {
 export type GoogleLongrunning__CancelOperationRequest =
   GoogleAdsGoogleadsV26Common_PolicyTopicConstraint_ResellerConstraint;
 export interface CancelCustomersOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -11345,6 +11359,8 @@ export interface GoogleAdsGoogleadsV26Services__CheckLocalServicesEligibilityReq
   listingId?: string | undefined;
 }
 export interface CheckLocalServicesEligibilityCustomersRequest extends GoogleAdsGoogleadsV26Services__CheckLocalServicesEligibilityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose eligibility is being checked. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11421,6 +11437,8 @@ export interface GoogleAdsGoogleadsV26Services__CreateCustomerClientRequest {
   emailAddress?: string | undefined;
 }
 export interface CreateCustomerClientCustomersRequest extends GoogleAdsGoogleadsV26Services__CreateCustomerClientRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Manager under whom client customer is being created. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11486,6 +11504,8 @@ export interface GoogleAdsGoogleadsV26Services__CreateAccountLinkRequest {
   accountLink?: GoogleAdsGoogleadsV26Resources__AccountLink | undefined;
 }
 export interface CreateCustomersAccountLinksRequest extends GoogleAdsGoogleadsV26Services__CreateAccountLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for which the account link is created. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11543,6 +11563,8 @@ export interface GoogleAdsGoogleadsV26Services__CreateDataLinkRequest {
   dataLink?: GoogleAdsGoogleadsV26Resources__DataLink | undefined;
 }
 export interface CreateCustomersDataLinksRequest extends GoogleAdsGoogleadsV26Services__CreateDataLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for which the data link is created. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11666,6 +11688,8 @@ export interface GoogleAdsGoogleadsV26Services__CreateOfflineUserDataJobRequest 
   validateOnly?: boolean | undefined;
 }
 export interface CreateCustomersOfflineUserDataJobsRequest extends GoogleAdsGoogleadsV26Services__CreateOfflineUserDataJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for which to create an offline user data job. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11749,6 +11773,8 @@ export interface GoogleAdsGoogleadsV26Services__CreateProductLinkInvitationReque
   productLinkInvitation?: GoogleAdsGoogleadsV26Resources__ProductLinkInvitation | undefined;
 }
 export interface CreateCustomersProductLinkInvitationsRequest extends GoogleAdsGoogleadsV26Services__CreateProductLinkInvitationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11821,6 +11847,8 @@ export interface GoogleAdsGoogleadsV26Services__CreateProductLinkRequest {
   productLink?: GoogleAdsGoogleadsV26Resources__ProductLink | undefined;
 }
 export interface CreateCustomersProductLinksRequest extends GoogleAdsGoogleadsV26Services__CreateProductLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for which the product link is created. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11834,6 +11862,8 @@ export interface GoogleAdsGoogleadsV26Services__CreateProductLinkResponse {
   resourceName?: string | undefined;
 }
 export interface DeleteCustomersOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11858,6 +11888,8 @@ export interface GoogleAdsGoogleadsV26Services__DismissRecommendationRequest {
   partialFailure?: boolean | undefined;
 }
 export interface DismissCustomersRecommendationsRequest extends GoogleAdsGoogleadsV26Services__DismissRecommendationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer with the recommendation. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11915,6 +11947,8 @@ export interface GoogleAdsGoogleadsV26Services__EnablePMaxBrandGuidelinesRequest
   operations?: GoogleAdsGoogleadsV26Services__EnableOperationList | undefined;
 }
 export interface EnablePMaxBrandGuidelinesCustomersCampaignsRequest extends GoogleAdsGoogleadsV26Services__EnablePMaxBrandGuidelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaigns are being enabled. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11942,6 +11976,8 @@ export interface GoogleAdsGoogleadsV26Services__EndExperimentRequest {
   validateOnly?: boolean | undefined;
 }
 export interface EndExperimentCustomersExperimentsRequest extends GoogleAdsGoogleadsV26Services__EndExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the campaign experiment to end. */
   experiment: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -11951,6 +11987,8 @@ export interface EndExperimentCustomersExperimentsRequest extends GoogleAdsGoogl
 }
 export type FetchIncentiveIncentivesIncentiveTypeEnum = "UNSPECIFIED" | "UNKNOWN" | "ACQUISITION";
 export interface FetchIncentiveIncentivesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. User's country code. If not provided, the server will default to "US". Possible country codes: https://developers.google.com/google-ads/api/data/codes-formats#country_codes */
   countryCode?: string | undefined;
   /** Optional. User's language code. If not provided, the server will default to "en". Possible language codes: https://developers.google.com/google-ads/api/data/codes-formats#languages */
@@ -12036,6 +12074,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateAdGroupThemesRequest {
   keywords?: StringList | undefined;
 }
 export interface GenerateAdGroupThemesCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateAdGroupThemesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -12225,6 +12265,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateAudienceCompositionInsig
   dataMonth?: string | undefined;
 }
 export interface GenerateAudienceCompositionInsightsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateAudienceCompositionInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -12525,6 +12567,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateAudienceDefinitionReques
   customerInsightsGroup?: string | undefined;
 }
 export interface GenerateAudienceDefinitionCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateAudienceDefinitionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -12583,6 +12627,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateAudienceOverlapInsightsR
   insightsApplicationInfo?: GoogleAdsGoogleadsV26Common__AdditionalApplicationInfo | undefined;
 }
 export interface GenerateAudienceOverlapInsightsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateAudienceOverlapInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -12729,6 +12775,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateBenchmarksMetricsRequest
   productFilter?: GoogleAdsGoogleadsV26Services__ProductFilter | undefined;
 }
 export interface GenerateBenchmarksMetricsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateBenchmarksMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. Supply a client customer ID to generate metrics for the customer. A manager account customer ID will not return customer metrics since it does not have any associated direct ad campaigns. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -12938,6 +12986,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateConversionRatesRequest {
   customerId?: string | undefined;
 }
 export interface GenerateConversionRatesV26Request extends GoogleAdsGoogleadsV26Services__GenerateConversionRatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -13055,6 +13105,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateCreatorInsightsRequest {
     | undefined;
 }
 export interface GenerateCreatorInsightsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateCreatorInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -13434,6 +13486,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateRecommendationsRequest {
     | undefined;
 }
 export interface GenerateCustomersRecommendationsRequest extends GoogleAdsGoogleadsV26Services__GenerateRecommendationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer generating recommendations. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -14467,6 +14521,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateImagesRequest {
     | undefined;
 }
 export interface GenerateImagesCustomersAssetGenerationsRequest extends GoogleAdsGoogleadsV26Services__GenerateImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for whom the images are being generated. Required. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -14539,6 +14595,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateInsightsFinderReportRequ
   specificAudience?: GoogleAdsGoogleadsV26Services__InsightsAudience | undefined;
 }
 export interface GenerateInsightsFinderReportCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateInsightsFinderReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -14613,6 +14671,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateKeywordForecastMetricsRe
   currencyCode?: string | undefined;
 }
 export interface GenerateKeywordForecastMetricsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateKeywordForecastMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -14716,6 +14776,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateKeywordHistoricalMetrics
   includeAdultKeywords?: boolean | undefined;
 }
 export interface GenerateKeywordHistoricalMetricsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateKeywordHistoricalMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the customer with the recommendation. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -14887,6 +14949,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateKeywordIdeasRequest {
   keywordAndUrlSeed?: GoogleAdsGoogleadsV26Services__KeywordAndUrlSeed | undefined;
 }
 export interface GenerateKeywordIdeasCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateKeywordIdeasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the customer with the recommendation. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -14957,6 +15021,8 @@ export interface GoogleAdsGoogleadsV26Services__GeneratePMaxDraftCampaignRequest
   gbpEnabled?: boolean | undefined;
 }
 export interface GeneratePMaxDraftCampaignCustomersSmartCampaignSettingsRequest extends GoogleAdsGoogleadsV26Services__GeneratePMaxDraftCampaignRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Smart campaign setting to regenerate. */
   resourceName: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15147,6 +15213,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateReachForecastRequest {
   minEffectiveFrequency?: number | undefined;
 }
 export interface GenerateReachForecastCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateReachForecastRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15302,6 +15370,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateShareablePreviewsRequest
   operation?: GoogleAdsGoogleadsV26Actions__GenerateShareablePreviewsOperation | undefined;
 }
 export interface GenerateShareablePreviewsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateShareablePreviewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer creating the shareable previews request. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15367,6 +15437,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateSuggestedTargetingInsigh
   audienceDefinition?: GoogleAdsGoogleadsV26Services__InsightsAudienceDefinition | undefined;
 }
 export interface GenerateSuggestedTargetingInsightsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateSuggestedTargetingInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15421,6 +15493,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateTargetingSuggestionMetri
   insightsApplicationInfo?: GoogleAdsGoogleadsV26Common__AdditionalApplicationInfo | undefined;
 }
 export interface GenerateTargetingSuggestionMetricsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateTargetingSuggestionMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15520,6 +15594,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateTextRequest {
   finalUrl?: string | undefined;
 }
 export interface GenerateTextCustomersAssetGenerationsRequest extends GoogleAdsGoogleadsV26Services__GenerateTextRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer to generate assets for. Required. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15619,6 +15695,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateTrendingInsightsRequest 
     | undefined;
 }
 export interface GenerateTrendingInsightsCustomersRequest extends GoogleAdsGoogleadsV26Services__GenerateTrendingInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15727,6 +15805,8 @@ export interface GoogleAdsGoogleadsV26Services__GenerateTrendingInsightsResponse
   trendInsights?: GoogleAdsGoogleadsV26Services__TrendInsightList | undefined;
 }
 export interface GetCustomersOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15748,6 +15828,8 @@ export interface GoogleLongrunning__Operation {
   name?: string | undefined;
 }
 export interface GetGoogleAdsFieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the field to get. */
   resourceName: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15808,6 +15890,8 @@ export interface GoogleAdsGoogleadsV26Resources__GoogleAdsField {
   typeUrl?: string | undefined;
 }
 export interface GetIdentityVerificationCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for whom we are requesting verification information. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15865,6 +15949,8 @@ export interface GoogleAdsGoogleadsV26Services__GetIdentityVerificationResponse 
   identityVerification?: GoogleAdsGoogleadsV26Services__IdentityVerificationList | undefined;
 }
 export interface GetSmartCampaignStatusCustomersSmartCampaignSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Smart campaign setting belonging to the Smart campaign to fetch the status of. */
   resourceName: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15951,6 +16037,8 @@ export interface GoogleAdsGoogleadsV26Services__GraduateExperimentRequest {
   validateOnly?: boolean | undefined;
 }
 export interface GraduateExperimentCustomersExperimentsRequest extends GoogleAdsGoogleadsV26Services__GraduateExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The experiment to be graduated. */
   experiment: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -15959,6 +16047,8 @@ export interface GraduateExperimentCustomersExperimentsRequest extends GoogleAds
   linkedCustomerId?: string | undefined;
 }
 export interface ListAccessibleCustomersCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -15970,6 +16060,8 @@ export interface GoogleAdsGoogleadsV26Services__ListAccessibleCustomersResponse 
   resourceNames?: StringList | undefined;
 }
 export interface ListAsyncErrorsCustomersCampaignDraftsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the campaign draft from which to retrieve the async errors. */
   resourceName: string;
   /** Token of the page to retrieve. If not specified, the first page of results will be returned. Use the value obtained from `next_page_token` in the previous response in order to request the next page of results. */
@@ -15995,6 +16087,8 @@ export interface GoogleAdsGoogleadsV26Services__ListBenchmarksAvailableDatesRequ
   applicationInfo?: GoogleAdsGoogleadsV26Common__AdditionalApplicationInfo | undefined;
 }
 export interface ListBenchmarksAvailableDatesV26Request extends GoogleAdsGoogleadsV26Services__ListBenchmarksAvailableDatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -16011,6 +16105,8 @@ export interface GoogleAdsGoogleadsV26Services__ListBenchmarksAvailableDatesResp
 export type GoogleAdsGoogleadsV26Services__ListBenchmarksLocationsRequest =
   GoogleAdsGoogleadsV26Services__ListBenchmarksAvailableDatesRequest;
 export interface ListBenchmarksLocationsV26Request extends GoogleAdsGoogleadsV26Services__ListBenchmarksAvailableDatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -16036,6 +16132,8 @@ export interface GoogleAdsGoogleadsV26Services__ListBenchmarksLocationsResponse 
 export type GoogleAdsGoogleadsV26Services__ListBenchmarksProductsRequest =
   GoogleAdsGoogleadsV26Services__ListBenchmarksAvailableDatesRequest;
 export interface ListBenchmarksProductsV26Request extends GoogleAdsGoogleadsV26Services__ListBenchmarksAvailableDatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -16085,6 +16183,8 @@ export interface GoogleAdsGoogleadsV26Services__ListBenchmarksSourcesRequest {
   applicationInfo?: GoogleAdsGoogleadsV26Common__AdditionalApplicationInfo | undefined;
 }
 export interface ListBenchmarksSourcesV26Request extends GoogleAdsGoogleadsV26Services__ListBenchmarksSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -16147,6 +16247,8 @@ export type ListCustomersInvoicesIssueMonthEnum =
   | "NOVEMBER"
   | "DECEMBER";
 export interface ListCustomersInvoicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer to fetch invoices for. */
   customerId: string;
   /** Required. The issue year to retrieve invoices, in yyyy format. Only invoices issued in 2019 or later can be retrieved. */
@@ -16417,6 +16519,8 @@ export interface GoogleAdsGoogleadsV26Services__ListInvoicesResponse {
   invoices?: GoogleAdsGoogleadsV26Resources__InvoiceList | undefined;
 }
 export interface ListCustomersOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -16443,6 +16547,8 @@ export interface GoogleLongrunning__ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListCustomersPaymentsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer to apply the PaymentsAccount list operation to. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -16475,6 +16581,8 @@ export interface GoogleAdsGoogleadsV26Services__ListPaymentsAccountsResponse {
   paymentsAccounts?: GoogleAdsGoogleadsV26Resources__PaymentsAccountList | undefined;
 }
 export interface ListExperimentAsyncErrorsCustomersExperimentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token of the page to retrieve. If not specified, the first page of results will be returned. Use the value obtained from `next_page_token` in the previous response in order to request the next page of results. */
   pageToken?: string | undefined;
   /** Required. The name of the experiment from which to retrieve the async errors. */
@@ -16499,6 +16607,8 @@ export interface GoogleAdsGoogleadsV26Services__ListInsightsEligibleDatesRequest
   insightsApplicationInfo?: GoogleAdsGoogleadsV26Common__AdditionalApplicationInfo | undefined;
 }
 export interface ListInsightsEligibleDatesAudienceInsightsRequest extends GoogleAdsGoogleadsV26Services__ListInsightsEligibleDatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -16517,6 +16627,8 @@ export interface GoogleAdsGoogleadsV26Services__ListPlannableLocationsRequest {
   reachApplicationInfo?: GoogleAdsGoogleadsV26Common__AdditionalApplicationInfo | undefined;
 }
 export interface ListPlannableLocationsV26Request extends GoogleAdsGoogleadsV26Services__ListPlannableLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -16550,6 +16662,8 @@ export interface GoogleAdsGoogleadsV26Services__ListPlannableProductsRequest {
   plannableLocationId?: string | undefined;
 }
 export interface ListPlannableProductsV26Request extends GoogleAdsGoogleadsV26Services__ListPlannableProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -16721,6 +16835,8 @@ export interface GoogleAdsGoogleadsV26Services__ListPlannableUserInterestsReques
   customerId?: string | undefined;
 }
 export interface ListPlannableUserInterestsV26Request extends GoogleAdsGoogleadsV26Services__ListPlannableUserInterestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -16764,6 +16880,8 @@ export interface GoogleAdsGoogleadsV26Services__ListPlannableUserListsRequest {
   customerId?: string | undefined;
 }
 export interface ListPlannableUserListsV26Request extends GoogleAdsGoogleadsV26Services__ListPlannableUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -16823,6 +16941,8 @@ export type ListResultsCustomersBatchJobsResponseContentTypeEnum =
   | "RESOURCE_NAME_ONLY"
   | "MUTABLE_RESOURCE";
 export interface ListResultsCustomersBatchJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token of the page to retrieve. If not specified, the first page of results will be returned. Use the value obtained from `next_page_token` in the previous response in order to request the next page of results. */
   pageToken?: string | undefined;
   /** Number of elements to retrieve in a single page. The default and the page_size limit is 1000. A value of 0 or an unset page size will be defaulted to 1000. A page size less than 0 or greater than 1000 will result in an INVALID_PAGE_SIZE error. */
@@ -17467,6 +17587,8 @@ export interface GoogleAdsGoogleadsV26Services__MoveManagerLinkRequest {
   previousCustomerManagerLink?: string | undefined;
 }
 export interface MoveManagerLinkCustomersCustomerManagerLinksRequest extends GoogleAdsGoogleadsV26Services__MoveManagerLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the client customer that is being moved. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17496,6 +17618,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerRequest {
     | undefined;
 }
 export interface MutateCustomersRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17631,6 +17755,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAccountBudgetProposalReque
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAccountBudgetProposalsRequest extends GoogleAdsGoogleadsV26Services__MutateAccountBudgetProposalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17665,6 +17791,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAccountLinkRequest {
   operation?: GoogleAdsGoogleadsV26Services__AccountLinkOperation | undefined;
 }
 export interface MutateCustomersAccountLinksRequest extends GoogleAdsGoogleadsV26Services__MutateAccountLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17694,6 +17822,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupAdLabelsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupAdLabelsRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupAdLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose ad group ad labels are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17731,6 +17861,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupAdsRequest {
     | undefined;
 }
 export interface MutateCustomersAdGroupAdsRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ads are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17768,6 +17900,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupAssetsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupAssetsRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad group assets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17828,6 +17962,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupAssetSetsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupAssetSetsRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupAssetSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad group asset sets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17872,6 +18008,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupBidModifiersRequest
     | undefined;
 }
 export interface MutateCustomersAdGroupBidModifiersRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupBidModifiersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose ad group bid modifiers are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17909,6 +18047,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupCriteriaRequest {
     | undefined;
 }
 export interface MutateCustomersAdGroupCriteriaRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupCriteriaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose criteria are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17946,6 +18086,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupCriterionCustomizer
   operations?: GoogleAdsGoogleadsV26Services__AdGroupCriterionCustomizerOperationList | undefined;
 }
 export interface MutateCustomersAdGroupCriterionCustomizersRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupCriterionCustomizersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad group criterion customizers are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -17974,6 +18116,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupCriterionLabelsRequ
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupCriterionLabelsRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupCriterionLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose ad group criterion labels are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18011,6 +18155,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupCustomizersRequest 
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupCustomizersRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupCustomizersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad group customizers are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18039,6 +18185,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupLabelsRequest {
   operations?: GoogleAdsGoogleadsV26Services__AdGroupLabelOperationList | undefined;
 }
 export interface MutateCustomersAdGroupLabelsRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose ad group labels are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18076,6 +18224,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdGroupsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupsRequest extends GoogleAdsGoogleadsV26Services__MutateAdGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad groups are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18113,6 +18263,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdParametersRequest {
     | undefined;
 }
 export interface MutateCustomersAdParametersRequest extends GoogleAdsGoogleadsV26Services__MutateAdParametersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad parameters are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18150,6 +18302,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAdsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdsRequest extends GoogleAdsGoogleadsV26Services__MutateAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ads are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18178,6 +18332,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAssetGroupAssetsRequest {
   operations?: GoogleAdsGoogleadsV26Services__AssetGroupAssetOperationList | undefined;
 }
 export interface MutateCustomersAssetGroupAssetsRequest extends GoogleAdsGoogleadsV26Services__MutateAssetGroupAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset group assets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18213,6 +18369,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAssetGroupListingGroupFilt
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAssetGroupListingGroupFiltersRequest extends GoogleAdsGoogleadsV26Services__MutateAssetGroupListingGroupFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset group listing group filters are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18237,6 +18395,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAssetGroupsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAssetGroupsRequest extends GoogleAdsGoogleadsV26Services__MutateAssetGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset groups are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18274,6 +18434,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAssetGroupSignalsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAssetGroupSignalsRequest extends GoogleAdsGoogleadsV26Services__MutateAssetGroupSignalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset group signals are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18311,6 +18473,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAssetsRequest {
     | undefined;
 }
 export interface MutateCustomersAssetsRequest extends GoogleAdsGoogleadsV26Services__MutateAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose assets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18348,6 +18512,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAssetSetAssetsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAssetSetAssetsRequest extends GoogleAdsGoogleadsV26Services__MutateAssetSetAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset set assets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18385,6 +18551,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAssetSetsRequest {
     | undefined;
 }
 export interface MutateCustomersAssetSetsRequest extends GoogleAdsGoogleadsV26Services__MutateAssetSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset sets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18422,6 +18590,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateAudiencesRequest {
   operations?: GoogleAdsGoogleadsV26Services__AudienceOperationList | undefined;
 }
 export interface MutateCustomersAudiencesRequest extends GoogleAdsGoogleadsV26Services__MutateAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose audiences are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18489,6 +18659,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateBatchJobRequest {
   operation?: GoogleAdsGoogleadsV26Services__BatchJobOperation | undefined;
 }
 export interface MutateCustomersBatchJobsRequest extends GoogleAdsGoogleadsV26Services__MutateBatchJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for which to create a batch job. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18527,6 +18699,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateBiddingDataExclusionsReque
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersBiddingDataExclusionsRequest extends GoogleAdsGoogleadsV26Services__MutateBiddingDataExclusionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose data exclusions are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18564,6 +18738,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateBiddingSeasonalityAdjustme
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersBiddingSeasonalityAdjustmentsRequest extends GoogleAdsGoogleadsV26Services__MutateBiddingSeasonalityAdjustmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose seasonality adjustments are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18603,6 +18779,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateBiddingStrategiesRequest {
     | undefined;
 }
 export interface MutateCustomersBiddingStrategiesRequest extends GoogleAdsGoogleadsV26Services__MutateBiddingStrategiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose bidding strategies are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18689,6 +18867,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateBillingSetupRequest {
   operation?: GoogleAdsGoogleadsV26Services__BillingSetupOperation | undefined;
 }
 export interface MutateCustomersBillingSetupsRequest extends GoogleAdsGoogleadsV26Services__MutateBillingSetupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Id of the customer to apply the billing setup mutate operation to. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18725,6 +18905,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignAssetsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersCampaignAssetsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign assets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18762,6 +18944,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignAssetSetsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCampaignAssetSetsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignAssetSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign asset sets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18799,6 +18983,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignBidModifiersReques
   operations?: GoogleAdsGoogleadsV26Services__CampaignBidModifierOperationList | undefined;
 }
 export interface MutateCustomersCampaignBidModifiersRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignBidModifiersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose campaign bid modifiers are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18836,6 +19022,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignBudgetsRequest {
     | undefined;
 }
 export interface MutateCustomersCampaignBudgetsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignBudgetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign budgets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18862,6 +19050,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignConversionGoalsReq
   operations?: GoogleAdsGoogleadsV26Services__CampaignConversionGoalOperationList | undefined;
 }
 export interface MutateCustomersCampaignConversionGoalsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignConversionGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign conversion goals are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18897,6 +19087,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignCriteriaRequest {
     | undefined;
 }
 export interface MutateCustomersCampaignCriteriaRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignCriteriaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose criteria are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18934,6 +19126,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignCustomizersRequest
     | undefined;
 }
 export interface MutateCustomersCampaignCustomizersRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignCustomizersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign customizers are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -18971,6 +19165,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignDraftsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersCampaignDraftsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignDraftsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign drafts are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19098,6 +19294,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignGoalConfigsRequest
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersCampaignGoalConfigsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignGoalConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign goal configs are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19138,6 +19336,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignGroupsRequest {
     | undefined;
 }
 export interface MutateCustomersCampaignGroupsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign groups are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19166,6 +19366,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignLabelsRequest {
   operations?: GoogleAdsGoogleadsV26Services__CampaignLabelOperationList | undefined;
 }
 export interface MutateCustomersCampaignLabelsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose campaign-label relationships are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19203,6 +19405,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignsRequest {
   operations?: GoogleAdsGoogleadsV26Services__CampaignOperationList | undefined;
 }
 export interface MutateCustomersCampaignsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaigns are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19240,6 +19444,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCampaignSharedSetsRequest 
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersCampaignSharedSetsRequest extends GoogleAdsGoogleadsV26Services__MutateCampaignSharedSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign shared sets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19277,6 +19483,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateConversionActionsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersConversionActionsRequest extends GoogleAdsGoogleadsV26Services__MutateConversionActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose conversion actions are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19314,6 +19522,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateConversionCustomVariablesR
     | undefined;
 }
 export interface MutateCustomersConversionCustomVariablesRequest extends GoogleAdsGoogleadsV26Services__MutateConversionCustomVariablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose conversion custom variables are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19349,6 +19559,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateConversionGoalCampaignConf
     | undefined;
 }
 export interface MutateCustomersConversionGoalCampaignConfigsRequest extends GoogleAdsGoogleadsV26Services__MutateConversionGoalCampaignConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose custom conversion goals are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19384,6 +19596,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateConversionValueRulesReques
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersConversionValueRulesRequest extends GoogleAdsGoogleadsV26Services__MutateConversionValueRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose conversion value rules are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19421,6 +19635,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateConversionValueRuleSetsReq
     | undefined;
 }
 export interface MutateCustomersConversionValueRuleSetsRequest extends GoogleAdsGoogleadsV26Services__MutateConversionValueRuleSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose conversion value rule sets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19512,6 +19728,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomAudiencesRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCustomAudiencesRequest extends GoogleAdsGoogleadsV26Services__MutateCustomAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose custom audiences are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19548,6 +19766,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomConversionGoalsReque
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCustomConversionGoalsRequest extends GoogleAdsGoogleadsV26Services__MutateCustomConversionGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose custom conversion goals are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19583,6 +19803,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerAssetsRequest {
   operations?: GoogleAdsGoogleadsV26Services__CustomerAssetOperationList | undefined;
 }
 export interface MutateCustomersCustomerAssetsRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer assets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19643,6 +19865,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerAssetSetsRequest {
   operations?: GoogleAdsGoogleadsV26Services__CustomerAssetSetOperationList | undefined;
 }
 export interface MutateCustomersCustomerAssetSetsRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerAssetSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer asset sets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19683,6 +19907,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerBudgetNetworkSetti
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCustomerBudgetNetworkSettingsRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerBudgetNetworkSettingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer budget network setting is being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19733,6 +19959,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerClientLinkRequest 
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCustomerClientLinksRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerClientLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer link are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19758,6 +19986,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerConversionGoalsReq
   operations?: GoogleAdsGoogleadsV26Services__CustomerConversionGoalOperationList | undefined;
 }
 export interface MutateCustomersCustomerConversionGoalsRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerConversionGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer conversion goals are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19793,6 +20023,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerCustomizersRequest
     | undefined;
 }
 export interface MutateCustomersCustomerCustomizersRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerCustomizersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer customizers are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19821,6 +20053,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerLabelsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCustomerLabelsRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose customer-label relationships are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19876,6 +20110,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerManagerLinkRequest
   operations?: GoogleAdsGoogleadsV26Services__CustomerManagerLinkOperationList | undefined;
 }
 export interface MutateCustomersCustomerManagerLinksRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerManagerLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer manager links are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -19914,6 +20150,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerNegativeCriteriaRe
     | undefined;
 }
 export interface MutateCustomersCustomerNegativeCriteriaRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerNegativeCriteriaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose criteria are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20071,6 +20309,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerSkAdNetworkConvers
     | undefined;
 }
 export interface MutateCustomersCustomerSkAdNetworkConversionValueSchemasRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerSkAdNetworkConversionValueSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the customer whose shared sets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20138,6 +20378,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerUserAccessRequest 
   operation?: GoogleAdsGoogleadsV26Services__CustomerUserAccessOperation | undefined;
 }
 export interface MutateCustomersCustomerUserAccessesRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerUserAccessRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20204,6 +20446,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomerUserAccessInvitati
   operation?: GoogleAdsGoogleadsV26Services__CustomerUserAccessInvitationOperation | undefined;
 }
 export interface MutateCustomersCustomerUserAccessInvitationsRequest extends GoogleAdsGoogleadsV26Services__MutateCustomerUserAccessInvitationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose access invitation is being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20286,6 +20530,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomInterestsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCustomInterestsRequest extends GoogleAdsGoogleadsV26Services__MutateCustomInterestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose custom interests are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20324,6 +20570,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateCustomizerAttributesReques
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersCustomizerAttributesRequest extends GoogleAdsGoogleadsV26Services__MutateCustomizerAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customizer attributes are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20361,6 +20609,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateExperimentArmsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersExperimentArmsRequest extends GoogleAdsGoogleadsV26Services__MutateExperimentArmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose experiments are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20389,6 +20639,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateExperimentsRequest {
   operations?: GoogleAdsGoogleadsV26Services__ExperimentOperationList | undefined;
 }
 export interface MutateCustomersExperimentsRequest extends GoogleAdsGoogleadsV26Services__MutateExperimentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose experiments are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20484,6 +20736,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateGoalsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersGoalsRequest extends GoogleAdsGoogleadsV26Services__MutateGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose goals are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20522,6 +20776,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateGoogleAdsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersGoogleAdsRequest extends GoogleAdsGoogleadsV26Services__MutateGoogleAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose resources are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20550,6 +20806,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateKeywordPlanAdGroupKeywords
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersKeywordPlanAdGroupKeywordsRequest extends GoogleAdsGoogleadsV26Services__MutateKeywordPlanAdGroupKeywordsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose Keyword Plan ad group keywords are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20578,6 +20836,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateKeywordPlanAdGroupsRequest
   operations?: GoogleAdsGoogleadsV26Services__KeywordPlanAdGroupOperationList | undefined;
 }
 export interface MutateCustomersKeywordPlanAdGroupsRequest extends GoogleAdsGoogleadsV26Services__MutateKeywordPlanAdGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose Keyword Plan ad groups are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20606,6 +20866,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateKeywordPlanCampaignKeyword
   operations?: GoogleAdsGoogleadsV26Services__KeywordPlanCampaignKeywordOperationList | undefined;
 }
 export interface MutateCustomersKeywordPlanCampaignKeywordsRequest extends GoogleAdsGoogleadsV26Services__MutateKeywordPlanCampaignKeywordsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign keywords are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20634,6 +20896,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateKeywordPlanCampaignsReques
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersKeywordPlanCampaignsRequest extends GoogleAdsGoogleadsV26Services__MutateKeywordPlanCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose Keyword Plan campaigns are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20662,6 +20926,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateKeywordPlansRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersKeywordPlansRequest extends GoogleAdsGoogleadsV26Services__MutateKeywordPlansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose keyword plans are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20699,6 +20965,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateLabelsRequest {
     | undefined;
 }
 export interface MutateCustomersLabelsRequest extends GoogleAdsGoogleadsV26Services__MutateLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose labels are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20727,6 +20995,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateRemarketingActionsRequest 
   operations?: GoogleAdsGoogleadsV26Services__RemarketingActionOperationList | undefined;
 }
 export interface MutateCustomersRemarketingActionsRequest extends GoogleAdsGoogleadsV26Services__MutateRemarketingActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose remarketing actions are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20764,6 +21034,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateSharedCriteriaRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersSharedCriteriaRequest extends GoogleAdsGoogleadsV26Services__MutateSharedCriteriaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose shared criteria are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20801,6 +21073,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateSharedSetsRequest {
     | undefined;
 }
 export interface MutateCustomersSharedSetsRequest extends GoogleAdsGoogleadsV26Services__MutateSharedSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose shared sets are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20838,6 +21112,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateSmartCampaignSettingsReque
     | undefined;
 }
 export interface MutateCustomersSmartCampaignSettingsRequest extends GoogleAdsGoogleadsV26Services__MutateSmartCampaignSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose Smart campaign settings are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20903,6 +21179,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateUserListCustomerTypesReque
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersUserListCustomerTypesRequest extends GoogleAdsGoogleadsV26Services__MutateUserListCustomerTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose user list customer types are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20934,6 +21212,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateUserListsRequest {
   operations?: GoogleAdsGoogleadsV26Services__UserListOperationList | undefined;
 }
 export interface MutateCustomersUserListsRequest extends GoogleAdsGoogleadsV26Services__MutateUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose user lists are being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20971,6 +21251,8 @@ export interface GoogleAdsGoogleadsV26Services__MutateRecommendationSubscription
   validateOnly?: boolean | undefined;
 }
 export interface MutateRecommendationSubscriptionCustomersRecommendationSubscriptionsRequest extends GoogleAdsGoogleadsV26Services__MutateRecommendationSubscriptionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the subscribing customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -20993,6 +21275,8 @@ export interface GoogleAdsGoogleadsV26Services__PromoteCampaignDraftRequest {
   validateOnly?: boolean | undefined;
 }
 export interface PromoteCustomersCampaignDraftsRequest extends GoogleAdsGoogleadsV26Services__PromoteCampaignDraftRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the campaign draft to promote. */
   campaignDraft: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21004,6 +21288,8 @@ export interface PromoteCustomersCampaignDraftsRequest extends GoogleAdsGooglead
 export type GoogleAdsGoogleadsV26Services__PromoteExperimentRequest =
   GoogleAdsGoogleadsV26Services__EndExperimentRequest;
 export interface PromoteExperimentCustomersExperimentsRequest extends GoogleAdsGoogleadsV26Services__EndExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the experiment to promote. */
   resourceName: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21070,6 +21356,8 @@ export interface GoogleAdsGoogleadsV26Services__ProvideLeadFeedbackRequest {
   surveySatisfied?: GoogleAdsGoogleadsV26Services__SurveySatisfied | undefined;
 }
 export interface ProvideLeadFeedbackCustomersLocalServicesLeadsRequest extends GoogleAdsGoogleadsV26Services__ProvideLeadFeedbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the local services lead that for which the feedback is being provided. */
   resourceName: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21097,6 +21385,8 @@ export interface GoogleAdsGoogleadsV26Services__QuoteCampaignsRequest {
   operation?: GoogleAdsGoogleadsV26Actions__QuoteCampaignsOperation | undefined;
 }
 export interface QuoteCampaignsCustomersReservationsRequest extends GoogleAdsGoogleadsV26Services__QuoteCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer making the request. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21113,6 +21403,8 @@ export interface GoogleAdsGoogleadsV26Services__QuoteCampaignsResponse {
 export type GoogleAdsGoogleadsV26Services__RegenerateShareableLinkIdRequest =
   GoogleAdsGoogleadsV26Common_PolicyTopicConstraint_ResellerConstraint;
 export interface RegenerateShareableLinkIdCustomersThirdPartyAppAnalyticsLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the third party app analytics link. */
   resourceName: string;
   /** Request body */
@@ -21181,6 +21473,8 @@ export interface GoogleAdsGoogleadsV26Services__RemoveAutomaticallyCreatedAssets
   assetsWithFieldType?: GoogleAdsGoogleadsV26Services__AssetsWithFieldTypeList | undefined;
 }
 export interface RemoveAutomaticallyCreatedAssetsCustomersAdGroupAdsRequest extends GoogleAdsGoogleadsV26Services__RemoveAutomaticallyCreatedAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the AdGroupAd from which to remove automatically created assets. */
   adGroupAd: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21251,6 +21545,8 @@ export interface GoogleAdsGoogleadsV26Services__RemoveCampaignAutomaticallyCreat
   partialFailure?: boolean | undefined;
 }
 export interface RemoveCampaignAutomaticallyCreatedAssetCustomersRequest extends GoogleAdsGoogleadsV26Services__RemoveCampaignAutomaticallyCreatedAssetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose assets are being removed. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21269,6 +21565,8 @@ export interface GoogleAdsGoogleadsV26Services__RemoveDataLinkRequest {
   resourceName?: string | undefined;
 }
 export interface RemoveCustomersDataLinksRequest extends GoogleAdsGoogleadsV26Services__RemoveDataLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for which the data link is updated. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21287,6 +21585,8 @@ export interface GoogleAdsGoogleadsV26Services__RemoveProductLinkInvitationReque
   resourceName?: string | undefined;
 }
 export interface RemoveCustomersProductLinkInvitationsRequest extends GoogleAdsGoogleadsV26Services__RemoveProductLinkInvitationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the product link invitation being removed. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21307,6 +21607,8 @@ export interface GoogleAdsGoogleadsV26Services__RemoveProductLinkRequest {
   resourceName?: string | undefined;
 }
 export interface RemoveCustomersProductLinksRequest extends GoogleAdsGoogleadsV26Services__RemoveProductLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21325,6 +21627,8 @@ export interface GoogleAdsGoogleadsV26Services__RemoveYouTubeVideoUploadRequest 
   resourceNames?: StringList | undefined;
 }
 export interface RemoveCustomersYouTubeVideoUploadsRequest extends GoogleAdsGoogleadsV26Services__RemoveYouTubeVideoUploadRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer ID requesting the YouTube video upload deletion. Required. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21363,6 +21667,8 @@ export interface GoogleAdsGoogleadsV26Services__ResolveMultiPartyAuthReviewReque
   operations?: GoogleAdsGoogleadsV26Services__ResolveMultiPartyAuthReviewOperationList | undefined;
 }
 export interface ResolveCustomersMultiPartyAuthReviewRequest extends GoogleAdsGoogleadsV26Services__ResolveMultiPartyAuthReviewRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21399,6 +21705,8 @@ export interface GoogleAdsGoogleadsV26Services__ResolveMultiPartyAuthReviewRespo
 export type GoogleAdsGoogleadsV26Services__RunBatchJobRequest =
   GoogleAdsGoogleadsV26Common_PolicyTopicConstraint_ResellerConstraint;
 export interface RunCustomersBatchJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the BatchJob to run. */
   resourceName: string;
   /** Request body */
@@ -21412,6 +21720,8 @@ export interface RunCustomersBatchJobsRequest {
 export type GoogleAdsGoogleadsV26Services__RunOfflineUserDataJobRequest =
   GoogleAdsGoogleadsV26Services__EndExperimentRequest;
 export interface RunCustomersOfflineUserDataJobsRequest extends GoogleAdsGoogleadsV26Services__EndExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the OfflineUserDataJob to run. */
   resourceName: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21423,6 +21733,8 @@ export interface RunCustomersOfflineUserDataJobsRequest extends GoogleAdsGooglea
 export type GoogleAdsGoogleadsV26Services__ScheduleExperimentRequest =
   GoogleAdsGoogleadsV26Services__EndExperimentRequest;
 export interface ScheduleExperimentCustomersExperimentsRequest extends GoogleAdsGoogleadsV26Services__EndExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The scheduled experiment. */
   resourceName: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21504,6 +21816,8 @@ export interface GoogleAdsGoogleadsV26Services__ListAudienceInsightsAttributesRe
   insightsApplicationInfo?: GoogleAdsGoogleadsV26Common__AdditionalApplicationInfo | undefined;
 }
 export interface SearchAudienceInsightsAttributesCustomersRequest extends GoogleAdsGoogleadsV26Services__ListAudienceInsightsAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -21539,6 +21853,8 @@ export interface GoogleAdsGoogleadsV26Services__SearchGoogleAdsRequest {
   pageSize?: number | undefined;
 }
 export interface SearchCustomersGoogleAdsRequest extends GoogleAdsGoogleadsV26Services__SearchGoogleAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being queried. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28002,6 +28318,8 @@ export interface GoogleAdsGoogleadsV26Services__SearchGoogleAdsFieldsRequest {
   query?: string | undefined;
 }
 export interface SearchGoogleAdsFieldsRequest extends GoogleAdsGoogleadsV26Services__SearchGoogleAdsFieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -28035,6 +28353,8 @@ export interface GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamRequest {
     | undefined;
 }
 export interface SearchStreamCustomersGoogleAdsRequest extends GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being queried. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28070,6 +28390,8 @@ export interface GoogleAdsGoogleadsV26Services__StartIdentityVerificationRequest
     | undefined;
 }
 export interface StartIdentityVerificationCustomersRequest extends GoogleAdsGoogleadsV26Services__StartIdentityVerificationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Id of the customer for whom we are creating this verification. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28085,6 +28407,8 @@ export interface GoogleAdsGoogleadsV26Services__SuggestBrandsRequest {
   selectedBrands?: StringList | undefined;
 }
 export interface SuggestBrandsCustomersRequest extends GoogleAdsGoogleadsV26Services__SuggestBrandsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer onto which to apply the brand suggestion operation. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28145,6 +28469,8 @@ export interface GoogleAdsGoogleadsV26Services__SuggestGeoTargetConstantsRequest
     | undefined;
 }
 export interface SuggestGeoTargetConstantsRequest extends GoogleAdsGoogleadsV26Services__SuggestGeoTargetConstantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -28184,6 +28510,8 @@ export interface GoogleAdsGoogleadsV26Services__SuggestKeywordThemeConstantsRequ
   languageCode?: string | undefined;
 }
 export interface SuggestKeywordThemeConstantsRequest extends GoogleAdsGoogleadsV26Services__SuggestKeywordThemeConstantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
   loginCustomerId?: string | undefined;
   /** Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID. */
@@ -28235,6 +28563,8 @@ export interface GoogleAdsGoogleadsV26Services__SuggestKeywordThemesRequest {
   suggestionInfo?: GoogleAdsGoogleadsV26Services__SmartCampaignSuggestionInfo | undefined;
 }
 export interface SuggestKeywordThemesCustomersRequest extends GoogleAdsGoogleadsV26Services__SuggestKeywordThemesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28264,6 +28594,8 @@ export interface GoogleAdsGoogleadsV26Services__SuggestSmartCampaignAdRequest {
   suggestionInfo?: GoogleAdsGoogleadsV26Services__SmartCampaignSuggestionInfo | undefined;
 }
 export interface SuggestSmartCampaignAdCustomersRequest extends GoogleAdsGoogleadsV26Services__SuggestSmartCampaignAdRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28284,6 +28616,8 @@ export interface GoogleAdsGoogleadsV26Services__SuggestSmartCampaignBudgetOption
   campaign?: string | undefined;
 }
 export interface SuggestSmartCampaignBudgetOptionsCustomersRequest extends GoogleAdsGoogleadsV26Services__SuggestSmartCampaignBudgetOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose budget options are to be suggested. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28330,6 +28664,8 @@ export interface GoogleAdsGoogleadsV26Services__SuggestTravelAssetsRequest {
   languageOption?: string | undefined;
 }
 export interface SuggestTravelAssetsCustomersRequest extends GoogleAdsGoogleadsV26Services__SuggestTravelAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28503,6 +28839,8 @@ export interface GoogleAdsGoogleadsV26Services__UpdateDataLinkRequest {
     | undefined;
 }
 export interface UpdateCustomersDataLinksRequest extends GoogleAdsGoogleadsV26Services__UpdateDataLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for which the data link is created. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28535,6 +28873,8 @@ export interface GoogleAdsGoogleadsV26Services__UpdateProductLinkInvitationReque
     | undefined;
 }
 export interface UpdateCustomersProductLinkInvitationsRequest extends GoogleAdsGoogleadsV26Services__UpdateProductLinkInvitationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being modified. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28555,6 +28895,8 @@ export interface GoogleAdsGoogleadsV26Services__UpdateYouTubeVideoUploadRequest 
   youTubeVideoUpload?: GoogleAdsGoogleadsV26Resources__YouTubeVideoUpload | undefined;
 }
 export interface UpdateCustomersYouTubeVideoUploadsRequest extends GoogleAdsGoogleadsV26Services__UpdateYouTubeVideoUploadRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer ID requesting the YouTube video upload update. Required. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28607,6 +28949,8 @@ export interface GoogleAdsGoogleadsV26Services__UploadCallConversionsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface UploadCallConversionsCustomersRequest extends GoogleAdsGoogleadsV26Services__UploadCallConversionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer performing the upload. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28750,6 +29094,8 @@ export interface GoogleAdsGoogleadsV26Services__UploadClickConversionsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface UploadClickConversionsCustomersRequest extends GoogleAdsGoogleadsV26Services__UploadClickConversionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer performing the upload. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28839,6 +29185,8 @@ export interface GoogleAdsGoogleadsV26Services__UploadConversionAdjustmentsReque
   jobId?: number | undefined;
 }
 export interface UploadConversionAdjustmentsCustomersRequest extends GoogleAdsGoogleadsV26Services__UploadConversionAdjustmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer performing the upload. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28884,6 +29232,8 @@ export interface GoogleAdsGoogleadsV26Services__CreateYouTubeVideoUploadRequest 
   youTubeVideoUpload?: GoogleAdsGoogleadsV26Resources__YouTubeVideoUpload | undefined;
 }
 export interface UploadMediaRequest extends GoogleAdsGoogleadsV26Services__CreateYouTubeVideoUploadRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The customer ID requesting the upload. Required. */
   customerId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 5368709120 bytes. The other members of the input are its metadata. */
@@ -28919,6 +29269,8 @@ export interface GoogleAdsGoogleadsV26Services__UploadUserDataRequest {
   operations?: GoogleAdsGoogleadsV26Services__UserDataOperationList | undefined;
 }
 export interface UploadUserDataCustomersRequest extends GoogleAdsGoogleadsV26Services__UploadUserDataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for which to update the user data. */
   customerId: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -28939,6 +29291,8 @@ export interface GoogleLongrunning__WaitOperationRequest {
   timeout?: string | undefined;
 }
 export interface WaitCustomersOperationsRequest extends GoogleLongrunning__WaitOperationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to wait on. */
   name: string;
   /** Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts. */
@@ -33653,6 +34007,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(9568, __c299, 0).pipe(T.HttpBody())),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
@@ -33685,6 +34040,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(33, __c1, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -33728,6 +34084,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(65, __c2, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -33777,6 +34134,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(98, __c3, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -33871,6 +34229,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(193, __c6, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -33911,6 +34270,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(225, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -33943,6 +34303,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(257, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -33984,6 +34345,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(289, __c9, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34025,6 +34387,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(321, __c10, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34068,6 +34431,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(353, __c11, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34112,6 +34476,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(385, __c12, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34151,6 +34516,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34224,6 +34590,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(449, __c14, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34269,6 +34636,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(481, __c15, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34319,6 +34687,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(514, __c16, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34380,6 +34749,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(577, __c18, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34422,6 +34792,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(609, __c19, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34470,6 +34841,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(642, __c20, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34530,6 +34902,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34574,6 +34947,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(737, __c23, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34620,6 +34994,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(801, __c25, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34652,6 +35027,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(833, __c26, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34693,6 +35069,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(864, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34731,6 +35108,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(897, __c28, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34768,6 +35146,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(930, __c29, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34815,6 +35194,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(993, __c31, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -34973,6 +35353,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1037, __c32, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35028,6 +35409,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(1057, __c33, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35096,6 +35478,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1121, __c35, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35166,6 +35549,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(1186, __c37, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35225,6 +35609,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(1249, __c39, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35268,6 +35653,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1281, __c40, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35308,6 +35694,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1313, __c41, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35335,6 +35722,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(1344, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35398,6 +35786,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1410, __c44, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35451,6 +35840,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(1472, __c46, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35493,6 +35883,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(1505, __c47, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35524,6 +35915,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(1537, __c48, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35557,6 +35949,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1569, __c49, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35590,6 +35983,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(1601, __c50, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35621,6 +36015,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1633, __c51, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35653,6 +36048,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1665, __c52, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35693,6 +36089,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(1697, __c53, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35725,6 +36122,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(1729, __c54, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35761,6 +36159,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35822,6 +36221,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(1825, __c57, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35865,6 +36265,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(1857, __c58, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35916,6 +36317,7 @@ function __c59(j: number): any {
         S.Extend(
           __S(1890, __c59, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35959,6 +36361,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(1953, __c61, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -35993,6 +36396,7 @@ function __c62(j: number): any {
         S.Extend(
           __S(1985, __c62, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36027,6 +36431,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(3936, __c123, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             campaignDraft: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36048,6 +36453,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(3936, __c123, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36091,6 +36497,7 @@ function __c65(j: number): any {
         S.Extend(
           __S(2082, __c65, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36124,6 +36531,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(2112, __c66, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36149,6 +36557,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           body: S.optional(__S(9568, __c299, 0).pipe(T.HttpBody())),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
@@ -36180,6 +36589,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(2176, __c68, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36273,6 +36683,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(2274, __c71, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             adGroupAd: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36316,6 +36727,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(2306, __c72, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36346,6 +36758,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(13600, __c425, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36367,6 +36780,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(13600, __c425, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36395,6 +36809,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(2400, __c75, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36416,6 +36831,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(11008, __c344, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36456,6 +36872,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(2466, __c77, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36504,6 +36921,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           body: S.optional(__S(9568, __c299, 0).pipe(T.HttpBody())),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
@@ -36525,6 +36943,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(3936, __c123, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36546,6 +36965,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(3936, __c123, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36575,6 +36995,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(2592, __c81, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36680,6 +37101,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(2690, __c84, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -36719,6 +37141,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(2721, __c85, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39237,6 +39660,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(3040, __c95, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -39274,6 +39698,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3072, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39312,6 +39737,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(3104, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39340,6 +39766,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(3136, __c98, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39403,6 +39830,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(3170, __c99, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -39455,6 +39883,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(3200, __c100, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -39485,6 +39914,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(3264, __c102, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39568,6 +39998,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(3264, __c102, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39601,6 +40032,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(3360, __c105, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39654,6 +40086,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(3424, __c107, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39712,6 +40145,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(3456, __c108, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39778,6 +40212,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(3488, __c109, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39808,6 +40243,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39836,6 +40272,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(3552, __c111, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -39880,6 +40317,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(3586, __c112, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40008,6 +40446,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(3657, __c114, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40090,6 +40529,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(3684, __c115, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40139,6 +40579,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -40183,6 +40624,7 @@ function __c117(j: number): any {
         S.Extend(
           __S(3746, __c117, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40209,6 +40651,7 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
           linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40235,6 +40678,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(3808, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40263,6 +40707,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(3840, __c120, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40312,6 +40757,7 @@ function __c121(j: number): any {
         S.Extend(
           __S(3875, __c121, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40350,6 +40796,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(3936, __c123, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             experiment: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40379,6 +40826,7 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           countryCode: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           email: S.optional(S.String.pipe(T.Query())),
@@ -40461,6 +40909,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(4000, __c125, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40523,6 +40972,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(4032, __c126, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40790,6 +41240,7 @@ function __c134(j: number): any {
         S.Extend(
           __S(4288, __c134, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40851,6 +41302,7 @@ function __c136(j: number): any {
         S.Extend(
           __S(4352, __c136, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -40954,6 +41406,7 @@ function __c137(j: number): any {
         S.Extend(
           __S(4390, __c137, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -41067,6 +41520,7 @@ function __c138(j: number): any {
         S.Extend(
           __S(4480, __c140, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -41160,6 +41614,7 @@ function __c141(j: number): any {
         S.Extend(
           __S(4515, __c141, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -41348,6 +41803,7 @@ function __c143(j: number): any {
         S.Extend(
           __S(4584, __c143, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -41973,6 +42429,7 @@ function __c147(j: number): any {
         S.Extend(
           __S(4709, __c147, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -42020,6 +42477,7 @@ function __c148(j: number): any {
         S.Extend(
           __S(4736, __c148, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -42102,6 +42560,7 @@ function __c149(j: number): any {
         S.Extend(
           __S(4774, __c149, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -42155,6 +42614,7 @@ function __c150(j: number): any {
         S.Extend(
           __S(4800, __c150, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -42302,6 +42762,7 @@ function __c152(j: number): any {
         S.Extend(
           __S(4867, __c152, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -42373,6 +42834,7 @@ function __c153(j: number): any {
         S.Extend(
           __S(4896, __c153, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -42494,6 +42956,7 @@ function __c154(j: number): any {
         S.Extend(
           __S(4939, __c154, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -42627,6 +43090,7 @@ function __c155(j: number): any {
         S.Extend(
           __S(4963, __c155, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -42706,6 +43170,7 @@ function __c156(j: number): any {
         S.Extend(
           __S(4993, __c156, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -42775,6 +43240,7 @@ function __c159(j: number): any {
         S.Extend(
           __S(5088, __c159, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48233,6 +48699,7 @@ function __c333(j: number): any {
         S.Extend(
           __S(10657, __c333, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48272,6 +48739,7 @@ function __c334(j: number): any {
         S.Extend(
           __S(10689, __c334, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48327,6 +48795,7 @@ function __c335(j: number): any {
         S.Extend(
           __S(10721, __c335, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48415,6 +48884,7 @@ function __c336(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
           linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48447,6 +48917,7 @@ function __c338(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
           linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48488,6 +48959,7 @@ function __c340(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
           linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48537,6 +49009,7 @@ function __c341(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
           linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48615,6 +49088,7 @@ function __c342(j: number): any {
         S.Extend(
           __S(10946, __c342, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             experiment: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48634,6 +49108,7 @@ function __c343(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
           linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
         }).pipe(
@@ -48661,6 +49136,7 @@ function __c345(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -48719,6 +49195,7 @@ function __c347(j: number): any {
         S.Extend(
           __S(11106, __c347, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -48886,6 +49363,7 @@ function __c352(j: number): any {
         S.Extend(
           __S(11296, __c353, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -48927,6 +49405,7 @@ function __c354(j: number): any {
         S.Extend(
           __S(11296, __c353, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -48963,6 +49442,7 @@ function __c355(j: number): any {
         S.Extend(
           __S(11296, __c353, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -49006,6 +49486,7 @@ function __c356(j: number): any {
         S.Extend(
           __S(11392, __c356, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -49056,6 +49537,7 @@ function __c357(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           issueYear: S.optional(S.String.pipe(T.Query())),
           issueMonth: S.optional(S.String.pipe(T.Query())),
@@ -49210,6 +49692,7 @@ function __c358(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -49242,6 +49725,7 @@ function __c359(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
           linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -49280,6 +49764,7 @@ function __c360(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -49317,6 +49802,7 @@ function __c361(j: number): any {
         S.Extend(
           __S(11552, __c361, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -49352,6 +49838,7 @@ function __c362(j: number): any {
         S.Extend(
           __S(11584, __c362, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -49405,6 +49892,7 @@ function __c363(j: number): any {
         S.Extend(
           __S(11618, __c363, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -49448,6 +49936,7 @@ function __c364(j: number): any {
         S.Extend(
           __S(11648, __c364, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -49543,6 +50032,7 @@ function __c365(j: number): any {
         S.Extend(
           __S(11680, __c365, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -49582,6 +50072,7 @@ function __c366(j: number): any {
         S.Extend(
           __S(4480, __c140, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
           }),
@@ -49624,6 +50115,7 @@ function __c367(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
@@ -50294,6 +50786,7 @@ function __c416(j: number): any {
         S.Extend(
           __S(13312, __c416, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -50323,6 +50816,7 @@ function __c417(j: number): any {
         S.Extend(
           __S(13344, __c417, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -50367,6 +50861,7 @@ function __c418(j: number): any {
         S.Extend(
           __S(13377, __c418, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -50447,6 +50942,7 @@ function __c421(j: number): any {
         S.Extend(
           __S(13473, __c421, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -50485,6 +50981,7 @@ function __c422(j: number): any {
         S.Extend(
           __S(13505, __c422, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -50517,6 +51014,7 @@ function __c423(j: number): any {
         S.Extend(
           __S(13537, __c423, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -50797,6 +51295,7 @@ function __c424(j: number): any {
         S.Extend(
           __S(13594, __c424, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -50870,6 +51369,7 @@ function __c429(j: number): any {
         S.Extend(
           __S(13729, __c429, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -50918,6 +51418,7 @@ function __c430(j: number): any {
         S.Extend(
           __S(13762, __c430, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -50979,6 +51480,7 @@ function __c432(j: number): any {
         S.Extend(
           __S(13825, __c432, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51022,6 +51524,7 @@ function __c433(j: number): any {
         S.Extend(
           __S(13857, __c433, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51065,6 +51568,7 @@ function __c434(j: number): any {
         S.Extend(
           __S(13889, __c434, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51109,6 +51613,7 @@ function __c435(j: number): any {
         S.Extend(
           __S(13921, __c435, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51154,6 +51659,7 @@ function __c437(j: number): any {
         S.Extend(
           __S(13985, __c437, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51194,6 +51700,7 @@ function __c438(j: number): any {
         S.Extend(
           __S(14017, __c438, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51226,6 +51733,7 @@ function __c439(j: number): any {
         S.Extend(
           __S(14049, __c439, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51267,6 +51775,7 @@ function __c440(j: number): any {
         S.Extend(
           __S(14081, __c440, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51303,6 +51812,7 @@ function __c441(j: number): any {
         S.Extend(
           __S(14112, __c441, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             selectedIncentiveId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
@@ -51343,6 +51853,7 @@ function __c442(j: number): any {
         S.Extend(
           __S(14145, __c442, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51383,6 +51894,7 @@ function __c443(j: number): any {
         S.Extend(
           __S(14177, __c443, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51416,6 +51928,7 @@ function __c444(j: number): any {
         S.Extend(
           __S(14209, __c444, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51456,6 +51969,7 @@ function __c445(j: number): any {
         S.Extend(
           __S(14241, __c445, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51488,6 +52002,7 @@ function __c446(j: number): any {
         S.Extend(
           __S(14273, __c446, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51529,6 +52044,7 @@ function __c447(j: number): any {
         S.Extend(
           __S(14305, __c447, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51570,6 +52086,7 @@ function __c448(j: number): any {
         S.Extend(
           __S(14337, __c448, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51611,6 +52128,7 @@ function __c449(j: number): any {
         S.Extend(
           __S(14369, __c449, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51652,6 +52170,7 @@ function __c450(j: number): any {
         S.Extend(
           __S(14401, __c450, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51695,6 +52214,7 @@ function __c451(j: number): any {
         S.Extend(
           __S(14433, __c451, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51749,6 +52269,7 @@ function __c453(j: number): any {
         S.Extend(
           __S(14496, __c453, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51789,6 +52310,7 @@ function __c454(j: number): any {
         S.Extend(
           __S(14529, __c454, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51834,6 +52356,7 @@ function __c455(j: number): any {
         S.Extend(
           __S(14561, __c455, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51877,6 +52400,7 @@ function __c456(j: number): any {
         S.Extend(
           __S(14593, __c456, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51920,6 +52444,7 @@ function __c457(j: number): any {
         S.Extend(
           __S(14625, __c457, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -51980,6 +52505,7 @@ function __c459(j: number): any {
         S.Extend(
           __S(14689, __c459, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -52021,6 +52547,7 @@ function __c460(j: number): any {
         S.Extend(
           __S(14721, __c460, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -52064,6 +52591,7 @@ function __c461(j: number): any {
         S.Extend(
           __S(14753, __c461, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -52107,6 +52635,7 @@ function __c462(j: number): any {
         S.Extend(
           __S(14785, __c462, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -52148,6 +52677,7 @@ function __c463(j: number): any {
         S.Extend(
           __S(14817, __c463, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),
@@ -52192,6 +52722,7 @@ function __c465(j: number): any {
         S.Extend(
           __S(14881, __c465, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             loginCustomerId: S.optional(S.String.pipe(T.Header("login-customer-id"))),
             linkedCustomerId: S.optional(S.String.pipe(T.Header("linked-customer-id"))),

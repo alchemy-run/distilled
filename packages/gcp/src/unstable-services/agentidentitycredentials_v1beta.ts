@@ -94,6 +94,8 @@ export interface GoogleCloudAgentidentitycredentialsV1beta_FinalizeCredentialsRe
   userId?: string | undefined;
 }
 export interface FinalizeProjectsLocationsAuthProvidersCredentialsRequest extends GoogleCloudAgentidentitycredentialsV1beta_FinalizeCredentialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the auth provider. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}` */
   authProvider: string;
 }
@@ -112,6 +114,8 @@ export interface GoogleCloudAgentidentitycredentialsV1beta_RetrieveCredentialsRe
   scopes?: StringList | undefined;
 }
 export interface GetProjectsLocationsAuthProvidersCredentialsRequest extends GoogleCloudAgentidentitycredentialsV1beta_RetrieveCredentialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the auth provider. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}` */
   authProvider: string;
 }
@@ -227,6 +231,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             authProvider: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -267,6 +272,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(17, __c2, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             authProvider: S.String.pipe(T.Label()),
           }),
         ).pipe(

@@ -108,7 +108,10 @@ export interface QueryDriveActivityRequest {
   /** Return activities for this Drive folder, plus all children and descendants. The format is `items/ITEM_ID`. */
   ancestorName?: string | undefined;
 }
-export interface QueryActivityRequest extends QueryDriveActivityRequest {}
+export interface QueryActivityRequest extends QueryDriveActivityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type RestoreTypeEnum = "TYPE_UNSPECIFIED" | "UNTRASH";
 /** A deleted object was restored. */
 export interface Restore {
@@ -695,7 +698,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "QueryDriveActivityRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(2, __c0, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(2, __c0, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/activity:query",

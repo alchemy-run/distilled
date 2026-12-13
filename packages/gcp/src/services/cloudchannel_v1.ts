@@ -90,6 +90,8 @@ export interface GoogleCloudChannelV1ActivateEntitlementRequest {
   requestId?: string | undefined;
 }
 export interface ActivateAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1ActivateEntitlementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement to activate. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   name: string;
 }
@@ -121,12 +123,16 @@ export interface GoogleLongrunningOperation {
 export type GoogleCloudChannelV1CancelEntitlementRequest =
   GoogleCloudChannelV1ActivateEntitlementRequest;
 export interface CancelAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1ActivateEntitlementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement to cancel. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   name: string;
 }
 /** The request message for Operations.CancelOperation. */
 export interface GoogleLongrunningCancelOperationRequest {}
 export interface CancelOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -173,6 +179,8 @@ export interface GoogleCloudChannelV1ChangeOfferRequest {
   purchaseOrderId?: string | undefined;
 }
 export interface ChangeOfferAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1ChangeOfferRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement to update. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   name: string;
 }
@@ -186,6 +194,8 @@ export interface GoogleCloudChannelV1ChangeParametersRequest {
   parameters?: GoogleCloudChannelV1ParameterList | undefined;
 }
 export interface ChangeParametersAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1ChangeParametersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the entitlement to update. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   name: string;
 }
@@ -227,6 +237,8 @@ export interface GoogleCloudChannelV1ChangeRenewalSettingsRequest {
   requestId?: string | undefined;
 }
 export interface ChangeRenewalSettingsAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1ChangeRenewalSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the entitlement to update. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   name: string;
 }
@@ -238,6 +250,8 @@ export interface GoogleCloudChannelV1CheckCloudIdentityAccountsExistRequest {
   domain?: string | undefined;
 }
 export interface CheckCloudIdentityAccountsExistAccountsRequest extends GoogleCloudChannelV1CheckCloudIdentityAccountsExistRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The reseller account's resource name. Parent uses the format: accounts/{account_id} */
   parent: string;
 }
@@ -338,6 +352,8 @@ export interface GoogleCloudChannelV1ChannelPartnerLink {
   updateTime?: string | undefined;
 }
 export interface CreateAccountsChannelPartnerLinksRequest extends GoogleCloudChannelV1ChannelPartnerLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Create a channel partner link for the provided reseller account's resource name. Parent uses the format: accounts/{account_id} */
   parent: string;
 }
@@ -433,6 +449,8 @@ export interface GoogleCloudChannelV1ChannelPartnerRepricingConfig {
   updateTime?: string | undefined;
 }
 export interface CreateAccountsChannelPartnerLinksChannelPartnerRepricingConfigsRequest extends GoogleCloudChannelV1ChannelPartnerRepricingConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ChannelPartner that will receive the repricing config. Parent uses the format: accounts/{account_id}/channelPartnerLinks/{channel_partner_id} */
   parent: string;
 }
@@ -516,10 +534,14 @@ export interface GoogleCloudChannelV1Customer {
   correlationId?: string | undefined;
 }
 export interface CreateAccountsChannelPartnerLinksCustomersRequest extends GoogleCloudChannelV1Customer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of reseller account in which to create the customer. Parent uses the format: accounts/{account_id} */
   parent: string;
 }
 export interface CreateAccountsCustomersRequest extends GoogleCloudChannelV1Customer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of reseller account in which to create the customer. Parent uses the format: accounts/{account_id} */
   parent: string;
 }
@@ -533,6 +555,8 @@ export interface GoogleCloudChannelV1CustomerRepricingConfig {
   name?: string | undefined;
 }
 export interface CreateAccountsCustomersCustomerRepricingConfigsRequest extends GoogleCloudChannelV1CustomerRepricingConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the customer that will receive this repricing config. Parent uses the format: accounts/{account_id}/customers/{customer_id} */
   parent: string;
 }
@@ -622,26 +646,38 @@ export interface GoogleCloudChannelV1CreateEntitlementRequest {
   requestId?: string | undefined;
 }
 export interface CreateAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1CreateEntitlementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reseller's customer account in which to create the entitlement. Parent uses the format: accounts/{account_id}/customers/{customer_id} */
   parent: string;
 }
 export interface DeleteAccountsChannelPartnerLinksChannelPartnerRepricingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the channel partner repricing config rule to delete. */
   name: string;
 }
 export interface DeleteAccountsChannelPartnerLinksCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the customer to delete. */
   name: string;
 }
 export interface DeleteAccountsCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the customer to delete. */
   name: string;
 }
 export interface DeleteAccountsCustomersCustomerRepricingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the customer repricing config rule to delete. Format: accounts/{account_id}/customers/{customer_id}/customerRepricingConfigs/{id}. */
   name: string;
 }
 export interface DeleteOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
@@ -655,6 +691,8 @@ export interface GoogleCloudChannelV1FetchReportResultsRequest {
   pageToken?: string | undefined;
 }
 export interface FetchReportResultsAccountsReportJobsRequest extends GoogleCloudChannelV1FetchReportResultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The report job created by CloudChannelReportsService.RunReportJob. Report_job uses the format: accounts/{account_id}/reportJobs/{report_job_id} */
   reportJob: string;
 }
@@ -781,32 +819,46 @@ export interface GoogleCloudChannelV1FetchReportResultsResponse {
 }
 export type GetAccountsChannelPartnerLinksViewEnum = "UNSPECIFIED" | "BASIC" | "FULL";
 export interface GetAccountsChannelPartnerLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The level of granularity the ChannelPartnerLink will display. */
   view?: GetAccountsChannelPartnerLinksViewEnum | (string & {}) | undefined;
   /** Required. The resource name of the channel partner link to retrieve. Name uses the format: accounts/{account_id}/channelPartnerLinks/{id} where {id} is the Cloud Identity ID of the partner. */
   name: string;
 }
 export interface GetAccountsChannelPartnerLinksChannelPartnerRepricingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ChannelPartnerRepricingConfig Format: accounts/{account_id}/channelPartnerLinks/{channel_partner_id}/channelPartnerRepricingConfigs/{id}. */
   name: string;
 }
 export interface GetAccountsChannelPartnerLinksCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the customer to retrieve. Name uses the format: accounts/{account_id}/customers/{customer_id} */
   name: string;
 }
 export interface GetAccountsCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the customer to retrieve. Name uses the format: accounts/{account_id}/customers/{customer_id} */
   name: string;
 }
 export interface GetAccountsCustomersCustomerRepricingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the CustomerRepricingConfig. Format: accounts/{account_id}/customers/{customer_id}/customerRepricingConfigs/{id}. */
   name: string;
 }
 export interface GetAccountsCustomersEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement to retrieve. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   name: string;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -828,15 +880,21 @@ export interface GoogleCloudChannelV1ImportCustomerRequest {
   authToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface ImportAccountsChannelPartnerLinksCustomersRequest extends GoogleCloudChannelV1ImportCustomerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reseller's account. Parent takes the format: accounts/{account_id} or accounts/{account_id}/channelPartnerLinks/{channel_partner_id} */
   parent: string;
 }
 export interface ImportAccountsCustomersRequest extends GoogleCloudChannelV1ImportCustomerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reseller's account. Parent takes the format: accounts/{account_id} or accounts/{account_id}/channelPartnerLinks/{channel_partner_id} */
   parent: string;
 }
 export type ListAccountsChannelPartnerLinksViewEnum = "UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListAccountsChannelPartnerLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token for a page of results other than the first page. Obtained using ListChannelPartnerLinksResponse.next_page_token of the previous CloudChannelService.ListChannelPartnerLinks call. */
   pageToken?: string | undefined;
   /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, server will pick a default size (25). The maximum value is 200; the server will coerce values above 200. */
@@ -856,6 +914,8 @@ export interface GoogleCloudChannelV1ListChannelPartnerLinksResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsChannelPartnerLinksChannelPartnerRepricingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A filter for [CloudChannelService.ListChannelPartnerRepricingConfigs] results (channel_partner_link only). You can use this filter when you support a BatchGet-like query. To use the filter, you must set `parent=accounts/{account_id}/channelPartnerLinks/-`. Example: `channel_partner_link = accounts/account_id/channelPartnerLinks/c1` OR `channel_partner_link = accounts/account_id/channelPartnerLinks/c2`. */
   filter?: string | undefined;
   /** Optional. The maximum number of repricing configs to return. The service may return fewer than this value. If unspecified, returns a maximum of 50 rules. The maximum value is 100; values above 100 will be coerced to 100. */
@@ -877,6 +937,8 @@ export interface GoogleCloudChannelV1ListChannelPartnerRepricingConfigsResponse 
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsChannelPartnerLinksCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token identifying a page of results other than the first page. Obtained through ListCustomersResponse.next_page_token of the previous CloudChannelService.ListCustomers call. */
   pageToken?: string | undefined;
   /** Optional. Filters applied to the [CloudChannelService.ListCustomers] results. See https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers for more information. */
@@ -895,6 +957,8 @@ export interface GoogleCloudChannelV1ListCustomersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token identifying a page of results other than the first page. Obtained through ListCustomersResponse.next_page_token of the previous CloudChannelService.ListCustomers call. */
   pageToken?: string | undefined;
   /** Optional. Filters applied to the [CloudChannelService.ListCustomers] results. See https://cloud.google.com/channel/docs/concepts/google-cloud/filter-customers for more information. */
@@ -905,6 +969,8 @@ export interface ListAccountsCustomersRequest {
   parent: string;
 }
 export interface ListAccountsCustomersCustomerRepricingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of repricing configs to return. The service may return fewer than this value. If unspecified, returns a maximum of 50 rules. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Optional. A filter for [CloudChannelService.ListCustomerRepricingConfigs] results (customer only). You can use this filter when you support a BatchGet-like query. To use the filter, you must set `parent=accounts/{account_id}/customers/-`. Example: customer = accounts/account_id/customers/c1 OR customer = accounts/account_id/customers/c2. */
@@ -924,6 +990,8 @@ export interface GoogleCloudChannelV1ListCustomerRepricingConfigsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsCustomersEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reseller's customer account to list entitlements for. Parent uses the format: accounts/{account_id}/customers/{customer_id} */
   parent: string;
   /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, return at most 50 entitlements. The maximum value is 100; the server will coerce values above 100. */
@@ -940,6 +1008,8 @@ export interface GoogleCloudChannelV1ListEntitlementsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
   languageCode?: string | undefined;
   /** Required. The resource name of the reseller account from which to list Offers. Parent uses the format: accounts/{account_id}. */
@@ -1181,6 +1251,8 @@ export interface GoogleCloudChannelV1ListOffersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token that specifies a page of results beyond the first page. Obtained through ListReportsResponse.next_page_token of the previous CloudChannelReportsService.ListReports call. */
   pageToken?: string | undefined;
   /** Optional. The BCP-47 language code, such as "en-US". If specified, the response is localized to the corresponding language code if the original data sources support it. Default is "en-US". */
@@ -1199,6 +1271,8 @@ export interface GoogleCloudChannelV1ListReportsResponse {
   reports?: GoogleCloudChannelV1ReportList | undefined;
 }
 export interface ListAccountsSkuGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account from which to list SKU groups. Parent uses the format: accounts/{account}. */
   parent: string;
   /** Optional. The maximum number of SKU groups to return. The service may return fewer than this value. If unspecified, returns a maximum of 1000 SKU groups. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -1222,6 +1296,8 @@ export interface GoogleCloudChannelV1ListSkuGroupsResponse {
   skuGroups?: GoogleCloudChannelV1SkuGroupList | undefined;
 }
 export interface ListAccountsSkuGroupsBillableSkusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token identifying a page of results beyond the first page. Obtained through ListSkuGroupBillableSkusResponse.next_page_token of the previous CloudChannelService.ListSkuGroupBillableSkus call. */
   pageToken?: string | undefined;
   /** Required. Resource name of the SKU group. Format: accounts/{account}/skuGroups/{sku_group}. */
@@ -1249,6 +1325,8 @@ export interface GoogleCloudChannelV1ListSkuGroupBillableSkusResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListEntitlementChangesAccountsCustomersEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement for which to list entitlement changes. The `-` wildcard may be used to match entitlements across a customer. Formats: * accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} * accounts/{account_id}/customers/{customer_id}/entitlements/- */
   parent: string;
   /** Optional. The maximum number of entitlement changes to return. The service may return fewer than this value. If unspecified, returns at most 10 entitlement changes. The maximum value is 50; the server will coerce values above 50. */
@@ -1335,6 +1413,8 @@ export interface GoogleCloudChannelV1ListEntitlementChangesResponse {
   entitlementChanges?: GoogleCloudChannelV1EntitlementChangeList | undefined;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
@@ -1357,6 +1437,8 @@ export interface GoogleLongrunningListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token for a page of results other than the first page. */
   pageToken?: string | undefined;
   /** Required. The resource name of the reseller account. Format: accounts/{account_id}. */
@@ -1375,6 +1457,8 @@ export interface GoogleCloudChannelV1ListProductsResponse {
   products?: GoogleCloudChannelV1ProductList | undefined;
 }
 export interface ListProductsSkusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Product to list SKUs for. Parent uses the format: products/{product_id}. Supports products/- to retrieve SKUs for all products. */
   parent: string;
   /** Optional. Requested page size. Server might return fewer results than requested. If unspecified, returns at most 100 SKUs. The maximum value is 1000; the server will coerce values above 1000. */
@@ -1395,6 +1479,8 @@ export interface GoogleCloudChannelV1ListSkusResponse {
   skus?: GoogleCloudChannelV1SkuList | undefined;
 }
 export interface ListPurchasableOffersAccountsCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Resource name of the new target Billing Account. Provide this Billing Account when setting up billing for a trial subscription. Format: accounts/{account_id}/billingAccounts/{billing_account_id}. This field is only relevant for multi-currency accounts. It should be left empty for single currency accounts. */
   "changeOfferPurchase.billingAccount"?: string | undefined;
   /** Optional. The BCP-47 language code. For example, "en-US". The response will localize in the corresponding language code, if specified. The default value is "en-US". */
@@ -1434,6 +1520,8 @@ export type ListPurchasableSkusAccountsCustomersChangeOfferPurchase_changeTypeEn
   | "UPGRADE"
   | "DOWNGRADE";
 export interface ListPurchasableSkusAccountsCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Change Type for the entitlement. */
   "changeOfferPurchase.changeType"?:
     | ListPurchasableSkusAccountsCustomersChangeOfferPurchase_changeTypeEnum
@@ -1466,6 +1554,8 @@ export interface GoogleCloudChannelV1ListPurchasableSkusResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSubscribersAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of service accounts to return. The service may return fewer than this value. If unspecified, returns at most 100 service accounts. The maximum value is 1000; the server will coerce values above 1000. */
   pageSize?: number | undefined;
   /** Optional. Resource name of the account. Required if integrator is not provided. Otherwise, leave this field empty/unset. */
@@ -1485,6 +1575,8 @@ export interface GoogleCloudChannelV1ListSubscribersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSubscribersIntegratorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of service accounts to return. The service may return fewer than this value. If unspecified, returns at most 100 service accounts. The maximum value is 1000; the server will coerce values above 1000. */
   pageSize?: number | undefined;
   /** Optional. Resource name of the account. Required if integrator is not provided. Otherwise, leave this field empty/unset. */
@@ -1512,6 +1604,8 @@ export interface GoogleCloudChannelV1ListTransferableOffersRequest {
   sku?: string | undefined;
 }
 export interface ListTransferableOffersAccountsRequest extends GoogleCloudChannelV1ListTransferableOffersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reseller's account. */
   parent: string;
 }
@@ -1547,6 +1641,8 @@ export interface GoogleCloudChannelV1ListTransferableSkusRequest {
   pageSize?: number | undefined;
 }
 export interface ListTransferableSkusAccountsRequest extends GoogleCloudChannelV1ListTransferableSkusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The reseller account's resource name. Parent uses the format: accounts/{account_id} */
   parent: string;
 }
@@ -1583,6 +1679,8 @@ export interface GoogleCloudChannelV1ListTransferableSkusResponse {
   transferableSkus?: GoogleCloudChannelV1TransferableSkuList | undefined;
 }
 export interface LookupOfferAccountsCustomersEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement to retrieve the Offer. Entitlement uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   entitlement: string;
 }
@@ -1594,6 +1692,8 @@ export interface GoogleCloudChannelV1UpdateChannelPartnerLinkRequest {
   updateMask?: string | undefined;
 }
 export interface PatchAccountsChannelPartnerLinksRequest extends GoogleCloudChannelV1UpdateChannelPartnerLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the channel partner link to cancel. Name uses the format: accounts/{account_id}/channelPartnerLinks/{id} where {id} is the Cloud Identity ID of the partner. */
   name: string;
 }
@@ -1601,6 +1701,8 @@ export interface PatchAccountsChannelPartnerLinksChannelPartnerRepricingConfigsR
   GoogleCloudChannelV1ChannelPartnerRepricingConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Resource name of the ChannelPartnerRepricingConfig. Format: accounts/{account_id}/channelPartnerLinks/{channel_partner_id}/channelPartnerRepricingConfigs/{id}. */
   name: string;
 }
@@ -1608,12 +1710,16 @@ export interface PatchAccountsChannelPartnerLinksCustomersRequest extends Omit<
   GoogleCloudChannelV1Customer,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask that applies to the resource. Optional. */
   updateMask?: string | undefined;
   /** Output only. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id} */
   name: string;
 }
 export interface PatchAccountsCustomersRequest extends Omit<GoogleCloudChannelV1Customer, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask that applies to the resource. Optional. */
   updateMask?: string | undefined;
   /** Output only. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id} */
@@ -1623,6 +1729,8 @@ export interface PatchAccountsCustomersCustomerRepricingConfigsRequest extends O
   GoogleCloudChannelV1CustomerRepricingConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Resource name of the CustomerRepricingConfig. Format: accounts/{account_id}/customers/{customer_id}/customerRepricingConfigs/{id}. */
   name: string;
 }
@@ -1645,10 +1753,14 @@ export interface GoogleCloudChannelV1ProvisionCloudIdentityRequest {
   validateOnly?: boolean | undefined;
 }
 export interface ProvisionCloudIdentityAccountsCustomersRequest extends GoogleCloudChannelV1ProvisionCloudIdentityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the customer. Format: accounts/{account_id}/customers/{customer_id} */
   customer: string;
 }
 export interface QueryEligibleBillingAccountsAccountsCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the customer to list eligible billing accounts for. Format: accounts/{account_id}/customers/{customer_id}. */
   customer: string;
   /** Required. List of SKUs to list eligible billing accounts for. At least one SKU is required. Format: products/{product_id}/skus/{sku_id}. */
@@ -1700,6 +1812,8 @@ export interface RegisterAccountsRequest extends Omit<
   GoogleCloudChannelV1RegisterSubscriberRequest,
   "account"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Resource name of the account. Required if integrator is not provided. Otherwise, leave this field empty/unset. */
   account: string;
 }
@@ -1712,6 +1826,8 @@ export interface RegisterSubscriberIntegratorsRequest extends Omit<
   GoogleCloudChannelV1RegisterSubscriberRequest,
   "integrator"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Resource name of the integrator. Required if account is not provided. Otherwise, leave this field empty/unset. */
   integrator: string;
 }
@@ -1725,6 +1841,8 @@ export interface GoogleCloudChannelV1RunReportJobRequest {
   languageCode?: string | undefined;
 }
 export interface RunAccountsReportsRequest extends GoogleCloudChannelV1RunReportJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The report's resource name. Specifies the account and report used to generate report data. The report_id identifier is a UID (for example, `613bf59q`). Name uses the format: accounts/{account_id}/reports/{report_id} */
   name: string;
 }
@@ -1732,6 +1850,8 @@ export interface RunAccountsReportsRequest extends GoogleCloudChannelV1RunReport
 export type GoogleCloudChannelV1StartPaidServiceRequest =
   GoogleCloudChannelV1ActivateEntitlementRequest;
 export interface StartPaidServiceAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1ActivateEntitlementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the entitlement to start a paid service for. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   name: string;
 }
@@ -1739,6 +1859,8 @@ export interface StartPaidServiceAccountsCustomersEntitlementsRequest extends Go
 export type GoogleCloudChannelV1SuspendEntitlementRequest =
   GoogleCloudChannelV1ActivateEntitlementRequest;
 export interface SuspendAccountsCustomersEntitlementsRequest extends GoogleCloudChannelV1ActivateEntitlementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement to suspend. Name uses the format: accounts/{account_id}/customers/{customer_id}/entitlements/{entitlement_id} */
   name: string;
 }
@@ -1752,6 +1874,8 @@ export interface GoogleCloudChannelV1TransferEntitlementsRequest {
   entitlements?: GoogleCloudChannelV1EntitlementList | undefined;
 }
 export interface TransferEntitlementsAccountsCustomersRequest extends GoogleCloudChannelV1TransferEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reseller's customer account that will receive transferred entitlements. Parent uses the format: accounts/{account_id}/customers/{customer_id} */
   parent: string;
 }
@@ -1763,6 +1887,8 @@ export interface GoogleCloudChannelV1TransferEntitlementsToGoogleRequest {
   requestId?: string | undefined;
 }
 export interface TransferEntitlementsToGoogleAccountsCustomersRequest extends GoogleCloudChannelV1TransferEntitlementsToGoogleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reseller's customer account where the entitlements transfer from. Parent uses the format: accounts/{account_id}/customers/{customer_id} */
   parent: string;
 }
@@ -1779,6 +1905,8 @@ export interface UnregisterAccountsRequest extends Omit<
   GoogleCloudChannelV1UnregisterSubscriberRequest,
   "account"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Resource name of the account. Required if integrator is not provided. Otherwise, leave this field empty/unset. */
   account: string;
 }
@@ -1791,6 +1919,8 @@ export interface UnregisterSubscriberIntegratorsRequest extends Omit<
   GoogleCloudChannelV1UnregisterSubscriberRequest,
   "integrator"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Resource name of the integrator. Required if account is not provided. Otherwise, leave this field empty/unset. */
   integrator: string;
 }
@@ -3283,6 +3413,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3321,6 +3452,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(48, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3382,6 +3514,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3492,6 +3625,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(178, __c11, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3567,6 +3701,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(178, __c11, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3586,6 +3721,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(224, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3624,6 +3760,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(240, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3703,6 +3840,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3721,6 +3859,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3737,6 +3876,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3753,6 +3893,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3769,6 +3910,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3795,6 +3937,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(384, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             reportJob: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3920,6 +4063,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -3937,6 +4081,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3955,6 +4100,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3971,6 +4117,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3987,6 +4134,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4003,6 +4151,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4019,6 +4168,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4037,6 +4187,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(576, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4072,6 +4223,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(576, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4089,6 +4241,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -4117,6 +4270,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4147,6 +4301,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4179,6 +4334,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4198,6 +4354,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4226,6 +4383,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4257,6 +4415,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           showFutureOffers: S.optional(S.Boolean.pipe(T.Query())),
@@ -4437,6 +4596,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -4467,6 +4627,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(832, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4524,6 +4685,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4558,6 +4720,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4594,6 +4757,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4639,6 +4803,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -4669,6 +4834,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           account: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
@@ -4697,6 +4863,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4726,6 +4893,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "changeOfferPurchase.billingAccount": S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
@@ -4770,6 +4938,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "changeOfferPurchase.changeType": S.optional(S.String.pipe(T.Query())),
           "createEntitlementPurchase.product": S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4807,6 +4976,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           account: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4838,6 +5008,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           account: S.optional(S.String.pipe(T.Query())),
           integrator: S.String.pipe(T.Label()),
@@ -4859,6 +5030,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(832, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4890,6 +5062,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(1088, __c68, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4927,6 +5100,7 @@ function __c69(j: number): any {
         S.Extend(
           __S(1104, __c69, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4969,6 +5143,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           entitlement: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4994,6 +5169,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(1136, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5013,6 +5189,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5034,6 +5211,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(178, __c11, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5054,6 +5232,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(178, __c11, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5074,6 +5253,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(224, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5109,6 +5289,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(1217, __c76, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5126,6 +5307,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           skus: S.optional(__S(160, __c10, 0).pipe(T.Query())),
         }).pipe(
@@ -5176,6 +5358,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1264, __c79, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5203,6 +5386,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(1296, __c81, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             account: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5240,6 +5424,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(1296, __c81, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             integrator: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5267,6 +5452,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(1328, __c83, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5286,6 +5472,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(832, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5305,6 +5492,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(832, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5332,6 +5520,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(1376, __c86, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5358,6 +5547,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(1392, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5377,6 +5567,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(1296, __c81, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             account: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5396,6 +5587,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(1296, __c81, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             integrator: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5426,6 +5618,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(1440, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5481,6 +5674,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(1488, __c93, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5507,6 +5701,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(1504, __c94, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

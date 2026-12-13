@@ -90,7 +90,10 @@ export interface CreateProjectRequest {
   /** The Drive ID of a parent file that the created script project is bound to. This is usually the ID of a Google Doc, Google Sheet, Google Form, or Google Slides file. If not set, a standalone script project is created. */
   parentId?: string | undefined;
 }
-export interface CreateProjectsRequest extends CreateProjectRequest {}
+export interface CreateProjectsRequest extends CreateProjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A simple user profile resource. */
 export interface GoogleAppsScriptTypeUser {
   /** The user's photo. */
@@ -131,6 +134,8 @@ export interface DeploymentConfig {
   manifestFileName?: string | undefined;
 }
 export interface CreateProjectsDeploymentsRequest extends Omit<DeploymentConfig, "scriptId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The script project's Drive ID. */
   scriptId: string;
 }
@@ -233,10 +238,14 @@ export interface Version {
   versionNumber?: number | undefined;
 }
 export interface CreateProjectsVersionsRequest extends Omit<Version, "scriptId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The script project's Drive ID. */
   scriptId: string;
 }
 export interface DeleteProjectsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The script project's Drive ID. */
   scriptId: string;
   /** The deployment ID to be undeployed. */
@@ -245,6 +254,8 @@ export interface DeleteProjectsDeploymentsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetContentProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The script project's Drive ID. */
   scriptId: string;
   /** The version number of the project to retrieve. If not provided, the project's HEAD version is returned. */
@@ -295,6 +306,8 @@ export type GetMetricsProjectsMetricsGranularityEnum =
   | "WEEKLY"
   | "DAILY";
 export interface GetMetricsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional field indicating a specific deployment to retrieve metrics from. */
   "metricsFilter.deploymentId"?: string | undefined;
   /** Required field indicating the script to get metrics for. */
@@ -322,16 +335,22 @@ export interface Metrics {
   failedExecutions?: MetricsValueList | undefined;
 }
 export interface GetProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The script project's Drive ID. */
   scriptId: string;
 }
 export interface GetProjectsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The deployment ID. */
   deploymentId: string;
   /** The script project's Drive ID. */
   scriptId: string;
 }
 export interface GetProjectsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The script project's Drive ID. */
   scriptId: string;
   /** The version number. */
@@ -375,6 +394,8 @@ export type ListProcessesUserProcessFilter_userAccessLevelsEnumList = Array<
   ListProcessesUserProcessFilter_userAccessLevelsEnum | (string & {})
 >;
 export interface ListProcessesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional field used to limit returned processes to those originating from projects with a specific deployment ID. */
   "userProcessFilter.deploymentId"?: string | undefined;
   /** Optional field used to limit returned processes to those that completed on or before the given timestamp. */
@@ -460,6 +481,8 @@ export interface ListUserProcessesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response. */
   pageToken?: string | undefined;
   /** The script project's Drive ID. */
@@ -476,6 +499,8 @@ export interface ListDeploymentsResponse {
   deployments?: DeploymentList | undefined;
 }
 export interface ListProjectsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The script project's Drive ID. */
   scriptId: string;
   /** The maximum number of versions on each returned page. Defaults to 50. */
@@ -529,6 +554,8 @@ export type ListScriptProcessesProcessesScriptProcessFilter_typesEnumList = Arra
   ListScriptProcessesProcessesScriptProcessFilter_typesEnum | (string & {})
 >;
 export interface ListScriptProcessesProcessesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional field used to limit returned processes to those having one of the specified user access levels. */
   "scriptProcessFilter.userAccessLevels"?:
     | ListScriptProcessesProcessesScriptProcessFilter_userAccessLevelsEnumList
@@ -576,6 +603,8 @@ export interface ExecutionRequest {
   parameters?: DocumentList | undefined;
 }
 export interface RunScriptsRequest extends ExecutionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The script ID of the script to be executed. Find the script ID on the **Project settings** page under "IDs." As multiple executable APIs can be deployed in new IDE for same script, this field should be populated with DeploymentID generated while deploying in new IDE instead of script ID. */
   scriptId: string;
 }
@@ -600,6 +629,8 @@ export interface Operation {
   response?: DocumentMap | undefined;
 }
 export interface UpdateContentProjectsRequest extends Omit<Content, "scriptId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The script project's Drive ID. */
   scriptId: string;
 }
@@ -609,6 +640,8 @@ export interface UpdateDeploymentRequest {
   deploymentConfig?: DeploymentConfig | undefined;
 }
 export interface UpdateProjectsDeploymentsRequest extends UpdateDeploymentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The deployment ID for this deployment. */
   deploymentId: string;
   /** The script project's Drive ID. */
@@ -930,6 +963,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           scriptId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -946,6 +980,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deploymentId: S.String.pipe(T.Label()),
           scriptId: S.String.pipe(T.Label()),
         }).pipe(
@@ -963,6 +998,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           scriptId: S.String.pipe(T.Label()),
           versionNumber: S.Number.pipe(T.Label()),
         }).pipe(
@@ -980,6 +1016,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "userProcessFilter.deploymentId": S.optional(S.String.pipe(T.Query())),
           "userProcessFilter.endTime": S.optional(S.String.pipe(T.Query())),
           "userProcessFilter.types": S.optional(__S(64, __c4, 0).pipe(T.Query())),
@@ -1030,6 +1067,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           scriptId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1057,6 +1095,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           scriptId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1084,6 +1123,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "scriptProcessFilter.userAccessLevels": S.optional(__S(64, __c4, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "scriptProcessFilter.statuses": S.optional(__S(64, __c4, 0).pipe(T.Query())),
@@ -1122,6 +1162,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(129, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             scriptId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1161,6 +1202,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(326, __c20, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             scriptId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1186,6 +1228,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(160, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             deploymentId: S.String.pipe(T.Label()),
             scriptId: S.String.pipe(T.Label()),
           }),
@@ -1210,7 +1253,12 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(176, __c11, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(176, __c11, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({ method: "POST", uri: "v1/projects", baseUrl: "https://script.googleapis.com/" }),
         ),
       ).annotate({ identifier: "CreateProjectsRequest" });
@@ -1252,6 +1300,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(240, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             scriptId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1341,6 +1390,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(272, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             scriptId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1371,6 +1421,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           scriptId: S.String.pipe(T.Label()),
           deploymentId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1390,6 +1441,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           scriptId: S.String.pipe(T.Label()),
           versionNumber: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1449,6 +1501,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "metricsFilter.deploymentId": S.optional(S.String.pipe(T.Query())),
           scriptId: S.String.pipe(T.Label()),
           metricsGranularity: S.optional(S.String.pipe(T.Query())),

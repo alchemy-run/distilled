@@ -91,6 +91,8 @@ export interface GoogleFirebaseAppdistroV1alphaBatchDeleteTestCasesRequest {
   names?: StringList | undefined;
 }
 export interface BatchDeleteProjectsAppsTestCasesRequest extends GoogleFirebaseAppdistroV1alphaBatchDeleteTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the test cases being deleted. Format: `projects/{project_number}/apps/{app}` */
   parent: string;
 }
@@ -144,6 +146,8 @@ export interface GoogleFirebaseAppdistroV1alphaBatchUpdateTestCasesRequest {
   requests?: GoogleFirebaseAppdistroV1alphaUpdateTestCaseRequestList | undefined;
 }
 export interface BatchUpdateProjectsAppsTestCasesRequest extends GoogleFirebaseAppdistroV1alphaBatchUpdateTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the test cases being updated. Format: `projects/{project_number}/apps/{app}` */
   parent: string;
 }
@@ -155,6 +159,8 @@ export interface GoogleFirebaseAppdistroV1alphaBatchUpdateTestCasesResponse {
   testCases?: GoogleFirebaseAppdistroV1alphaTestCaseList | undefined;
 }
 export interface CancelProjectsAppsReleasesTestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the release test resource. Format: `projects/{project_number}/apps/{app}/releases/{release}/tests/{test}` */
   name: string;
 }
@@ -179,6 +185,8 @@ export interface GoogleFirebaseAppdistroV1alphaClearTestCaseCacheRequest {
   testDevices?: GoogleFirebaseAppdistroV1alphaTestDeviceList | undefined;
 }
 export interface ClearTestCaseCacheProjectsAppsTestCasesRequest extends GoogleFirebaseAppdistroV1alphaClearTestCaseCacheRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the test case resource for which to clear the cache. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
   testCase: string;
 }
@@ -195,6 +203,8 @@ export interface GoogleFirebaseAppdistroV1alphaCreateReleaseNotesRequest {
   releaseNotes?: GoogleFirebaseAppdistroV1alphaReleaseNotes | undefined;
 }
 export interface CreateAppsReleasesNotesRequest extends GoogleFirebaseAppdistroV1alphaCreateReleaseNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Release identifier */
   releaseId: string;
   /** Required. Unique id for a Firebase app of the format: {version}:{project_number}:{platform}:{hash(bundle_id)} Example: 1:581234567376:android:aa0a3c7b135e90289 */
@@ -509,18 +519,24 @@ export interface GoogleFirebaseAppdistroV1alphaReleaseTest {
   displayName?: string | undefined;
 }
 export interface CreateProjectsAppsReleasesTestsRequest extends GoogleFirebaseAppdistroV1alphaReleaseTest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the release resource, which is the parent of the test Format: `projects/{project_number}/apps/{app}/releases/{release}` */
   parent: string;
   /** Optional. The ID to use for the test, which will become the final component of the test's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. If it is not provided one will be automatically generated. */
   releaseTestId?: string | undefined;
 }
 export interface CreateProjectsAppsTestCasesRequest extends GoogleFirebaseAppdistroV1alphaTestCase {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the test case, which will become the final component of the test case's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. */
   testCaseId?: string | undefined;
   /** Required. The parent resource where this test case will be created. Format: `projects/{project_number}/apps/{app}` */
   parent: string;
 }
 export interface DeleteProjectsAppsTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the test case resource to delete. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
   name: string;
 }
@@ -536,6 +552,8 @@ export interface GoogleFirebaseAppdistroV1alphaEnableAccessOnReleaseRequest {
   groupIds?: StringList | undefined;
 }
 export interface EnableAccessAppsReleasesRequest extends GoogleFirebaseAppdistroV1alphaEnableAccessOnReleaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Unique id for a Firebase app of the format: {version}:{project_number}:{platform}:{hash(bundle_id)} Example: 1:581234567376:android:aa0a3c7b135e90289 */
   mobilesdkAppId: string;
   /** Required. Release identifier */
@@ -545,6 +563,8 @@ export interface EnableAccessAppsReleasesRequest extends GoogleFirebaseAppdistro
 export interface GoogleFirebaseAppdistroV1alphaEnableAccessOnReleaseResponse {}
 export type GetAppsAppViewEnum = "APP_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface GetAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** App view. When unset or set to BASIC, returns an App with everything set except for aab_state. When set to FULL, returns an App with aab_state set. */
   appView?: GetAppsAppViewEnum | (string & {}) | undefined;
   /** Unique id for a Firebase app of the format: {version}:{project_number}:{platform}:{hash(bundle_id)} Example: 1:581234567376:android:aa0a3c7b135e90289 */
@@ -585,6 +605,8 @@ export interface GoogleFirebaseAppdistroV1alphaApp {
   aabCertificate?: GoogleFirebaseAppdistroV1alphaAabCertificate | undefined;
 }
 export interface GetAppsRelease_by_hashRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The hash for the upload */
   uploadHash: string;
   /** Required. Unique id for a Firebase app of the format: {version}:{project_number}:{platform}:{hash(bundle_id)} Example: 1:581234567376:android:aa0a3c7b135e90289 */
@@ -621,6 +643,8 @@ export interface GoogleFirebaseAppdistroV1alphaGetReleaseByUploadHashResponse {
   release?: GoogleFirebaseAppdistroV1alphaRelease | undefined;
 }
 export interface GetAppsUpload_statusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Unique id for a Firebase app of the format: {version}:{project_number}:{platform}:{hash(bundle_id)} Example: 1:581234567376:android:aa0a3c7b135e90289 */
   mobilesdkAppId: string;
   /** Required. The token for the upload */
@@ -671,6 +695,8 @@ export interface GoogleFirebaseAppdistroV1alphaGetUploadStatusResponse {
   errorCode?: GoogleFirebaseAppdistroV1alphaGetUploadStatusResponseErrorCodeEnum | undefined;
 }
 export interface GetJwtAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Unique id for a Firebase app of the format: {version}:{project_number}:{platform}:{hash(bundle_id)} Example: 1:581234567376:android:aa0a3c7b135e90289 */
   mobilesdkAppId: string;
 }
@@ -680,14 +706,20 @@ export interface GoogleFirebaseAppdistroV1alphaJwt {
   token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetProjectsAppsReleasesTestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the release test resource. Format: `projects/{project_number}/apps/{app}/releases/{release}/tests/{test}` */
   name: string;
 }
 export interface GetProjectsAppsTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the test case resource to retrieve. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
   name: string;
 }
 export interface GetTestConfigProjectsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `TestConfig` resource to retrieve. Format: `projects/{project_number}/apps/{app}/testConfig` */
   name: string;
 }
@@ -712,6 +744,8 @@ export interface GoogleFirebaseAppdistroV1alphaTestConfig {
   resultsBucket?: string | undefined;
 }
 export interface GetTesterUdidsAppsTestersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the project, which is the parent of testers Format: `projects/{project_number}` */
   project?: string | undefined;
   /** Unique id for a Firebase app of the format: {version}:{project_number}:{platform}:{hash(bundle_id)} Example: 1:581234567376:android:aa0a3c7b135e90289 */
@@ -734,6 +768,8 @@ export interface GoogleFirebaseAppdistroV1alphaGetTesterUdidsResponse {
   testerUdids?: GoogleFirebaseAppdistroV1alphaTesterUdidList | undefined;
 }
 export interface GetTestQuotaProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `TestQuota` resource to retrieve. Format: `projects/{project_number}/testQuota` */
   name: string;
 }
@@ -747,6 +783,8 @@ export interface GoogleFirebaseAppdistroV1alphaTestQuota {
   limit?: string | undefined;
 }
 export interface GetUdidsProjectsTestersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the project, which is the parent of testers Format: `projects/{project_number}` */
   project: string;
   /** Unique id for a Firebase app of the format: {version}:{project_number}:{platform}:{hash(bundle_id)} Example: 1:581234567376:android:aa0a3c7b135e90289 */
@@ -757,6 +795,8 @@ export type ListProjectsAppsReleasesTestsViewEnum =
   | "RELEASE_TEST_VIEW_BASIC"
   | "RELEASE_TEST_VIEW_FULL";
 export interface ListProjectsAppsReleasesTestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of tests to return. The service may return fewer than this value. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListReleaseTests` call. Provide this to retrieve the subsequent page. */
@@ -776,6 +816,8 @@ export interface GoogleFirebaseAppdistroV1alphaListReleaseTestsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsAppsTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListTestCases` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTestCases` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent resource from which to list test cases. Format: `projects/{project_number}/apps/{app}` */
@@ -794,6 +836,8 @@ export interface PatchProjectsAppsTestCasesRequest extends Omit<
   GoogleFirebaseAppdistroV1alphaTestCase,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, and the test case is not found, a new test case will be created. */
   allowMissing?: boolean | undefined;
   /** Identifier. The name of the test case resource. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
@@ -803,6 +847,8 @@ export interface UpdateTestConfigProjectsAppsRequest extends Omit<
   GoogleFirebaseAppdistroV1alphaTestConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
   /** Identifier. The name of the test configuration resource. Format: `projects/{project_number}/apps/{app}/testConfig` */
@@ -1328,6 +1374,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(768, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             testCaseId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -1346,6 +1393,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1373,6 +1421,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(64, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             mobilesdkAppId: S.String.pipe(T.Label()),
             releaseId: S.String.pipe(T.Label()),
           }),
@@ -1391,6 +1440,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appView: S.optional(S.String.pipe(T.Query())),
           mobilesdkAppId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1428,6 +1478,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           uploadHash: S.String.pipe(T.Label()),
           mobilesdkAppId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1471,6 +1522,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           mobilesdkAppId: S.String.pipe(T.Label()),
           uploadToken: S.String.pipe(T.Label()),
         }).pipe(
@@ -1497,6 +1549,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           mobilesdkAppId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1519,6 +1572,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1535,6 +1589,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1551,6 +1606,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1588,6 +1644,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.optional(S.String.pipe(T.Query())),
           mobilesdkAppId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1625,6 +1682,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1649,6 +1707,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           mobilesdkAppId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1666,6 +1725,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1694,6 +1754,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1721,6 +1782,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(768, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1741,6 +1803,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(353, __c11, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1767,6 +1830,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(640, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1813,6 +1877,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(738, __c23, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1879,6 +1944,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1903,6 +1969,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             testCase: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1953,6 +2020,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(993, __c31, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             releaseId: S.String.pipe(T.Label()),
             mobilesdkAppId: S.String.pipe(T.Label()),
           }),
@@ -1973,6 +2041,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1110, __c34, 22),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             releaseTestId: S.optional(S.String.pipe(T.Query())),
           }),

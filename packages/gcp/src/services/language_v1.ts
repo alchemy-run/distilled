@@ -102,7 +102,10 @@ export interface AnalyzeEntitiesRequest {
   /** The encoding type used by the API to calculate offsets. */
   encodingType?: AnalyzeEntitiesRequestEncodingTypeEnum | (string & {}) | undefined;
 }
-export interface AnalyzeEntitiesDocumentsRequest extends AnalyzeEntitiesRequest {}
+export interface AnalyzeEntitiesDocumentsRequest extends AnalyzeEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type EntityTypeEnum =
   | "UNKNOWN"
   | "PERSON"
@@ -174,7 +177,10 @@ export interface AnalyzeEntitySentimentRequest {
   /** The encoding type used by the API to calculate offsets. */
   encodingType?: AnalyzeEntitySentimentRequestEncodingTypeEnum | (string & {}) | undefined;
 }
-export interface AnalyzeEntitySentimentDocumentsRequest extends AnalyzeEntitySentimentRequest {}
+export interface AnalyzeEntitySentimentDocumentsRequest extends AnalyzeEntitySentimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** The entity-level sentiment analysis response message. */
 export interface AnalyzeEntitySentimentResponse {
   /** The recognized entities in the input document with associated sentiments. */
@@ -190,7 +196,10 @@ export interface AnalyzeSentimentRequest {
   /** The encoding type used by the API to calculate sentence offsets. */
   encodingType?: AnalyzeSentimentRequestEncodingTypeEnum | (string & {}) | undefined;
 }
-export interface AnalyzeSentimentDocumentsRequest extends AnalyzeSentimentRequest {}
+export interface AnalyzeSentimentDocumentsRequest extends AnalyzeSentimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Represents a sentence in the input document. */
 export interface Sentence {
   /** The sentence text. */
@@ -216,7 +225,10 @@ export interface AnalyzeSyntaxRequest {
   /** Required. Input document. */
   document?: Document | undefined;
 }
-export interface AnalyzeSyntaxDocumentsRequest extends AnalyzeSyntaxRequest {}
+export interface AnalyzeSyntaxDocumentsRequest extends AnalyzeSyntaxRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DependencyEdgeLabelEnum =
   | "UNKNOWN"
   | "ABBREV"
@@ -480,7 +492,10 @@ export interface AnnotateTextRequest {
   /** Required. The enabled features. */
   features?: AnnotateTextRequestFeatures | undefined;
 }
-export interface AnnotateTextDocumentsRequest extends AnnotateTextRequest {}
+export interface AnnotateTextDocumentsRequest extends AnnotateTextRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Represents a category returned from the text classifier. */
 export interface ClassificationCategory {
   /** The classifier's confidence of the category. Number represents how certain the classifier is that this category represents the given text. */
@@ -513,7 +528,10 @@ export interface ClassifyTextRequest {
   /** Optional. Model options to use for classification. Defaults to v1 options if not specified. */
   classificationModelOptions?: ClassificationModelOptions | undefined;
 }
-export interface ClassifyTextDocumentsRequest extends ClassifyTextRequest {}
+export interface ClassifyTextDocumentsRequest extends ClassifyTextRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** The document classification response message. */
 export interface ClassifyTextResponse {
   /** Categories representing the input document. */
@@ -524,7 +542,10 @@ export interface ModerateTextRequest {
   /** Required. Input document. */
   document?: Document | undefined;
 }
-export interface ModerateTextDocumentsRequest extends ModerateTextRequest {}
+export interface ModerateTextDocumentsRequest extends ModerateTextRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** The document moderation response message. */
 export interface ModerateTextResponse {
   /** Harmful and sensitive categories representing the input document. */
@@ -682,7 +703,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "ModerateTextRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(0, __c0, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(0, __c0, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/documents:moderateText",
@@ -702,7 +728,12 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(24, __c3, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(24, __c3, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/documents:analyzeEntities",
@@ -798,7 +829,12 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(24, __c3, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(24, __c3, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/documents:analyzeEntitySentiment",
@@ -812,7 +848,12 @@ function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(24, __c3, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(24, __c3, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/documents:analyzeSentiment",
@@ -854,7 +895,12 @@ function __c10(j: number): any {
       ).annotate({ identifier: "AnalyzeSyntaxRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(80, __c10, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(80, __c10, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/documents:analyzeSyntax",
@@ -935,7 +981,12 @@ function __c12(j: number): any {
       ).annotate({ identifier: "AnnotateTextRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(97, __c12, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(97, __c12, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/documents:annotateText",
@@ -1002,7 +1053,12 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ClassifyTextRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(120, __c15, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(120, __c15, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/documents:classifyText",

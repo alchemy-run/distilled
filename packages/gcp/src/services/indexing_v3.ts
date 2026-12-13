@@ -83,6 +83,8 @@ export class NotFound
   ) {}
 
 export interface GetMetadataUrlNotificationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** URL that is being queried. */
   url?: string | undefined;
 }
@@ -108,7 +110,10 @@ export interface UrlNotificationMetadata {
   /** URL to which this metadata refers. */
   url?: string | undefined;
 }
-export interface PublishUrlNotificationsRequest extends UrlNotification {}
+export interface PublishUrlNotificationsRequest extends UrlNotification {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Output for PublishUrlNotification */
 export interface PublishUrlNotificationResponse {
   /** Description of the notification events received for this URL. */
@@ -161,6 +166,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -196,7 +202,12 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(2, __c1, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(2, __c1, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v3/urlNotifications:publish",

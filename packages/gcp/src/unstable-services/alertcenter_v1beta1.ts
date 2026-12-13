@@ -91,7 +91,10 @@ export interface BatchDeleteAlertsRequest {
   /** Required. The list of alert IDs to delete. */
   alertId?: StringList | undefined;
 }
-export interface BatchDeleteAlertsRequest_ extends BatchDeleteAlertsRequest {}
+export interface BatchDeleteAlertsRequest_ extends BatchDeleteAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
@@ -118,7 +121,10 @@ export interface BatchUndeleteAlertsRequest {
   /** Required. The list of alert IDs to undelete. */
   alertId?: StringList | undefined;
 }
-export interface BatchUndeleteAlertsRequest_ extends BatchUndeleteAlertsRequest {}
+export interface BatchUndeleteAlertsRequest_ extends BatchUndeleteAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response to batch undelete operation on alerts. */
 export interface BatchUndeleteAlertsResponse {
   /** The status details for each failed `alert_id`. */
@@ -147,12 +153,16 @@ export interface AlertFeedback {
   createTime?: string | undefined;
 }
 export interface CreateAlertsFeedbackRequest extends Omit<AlertFeedback, "customerId" | "alertId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The unique identifier of the Google Workspace account of the customer the alert is associated with. The `customer_id` must have the initial "C" stripped (for example, `046psxkn`). Inferred from the caller identity if not provided. [Find your customer ID](https://support.google.com/cloudidentity/answer/10070793). */
   customerId?: string | undefined;
   /** Required. The identifier of the alert this feedback belongs to. */
   alertId: string;
 }
 export interface DeleteAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the alert to delete. */
   alertId: string;
   /** Optional. The unique identifier of the Google Workspace account of the customer the alert is associated with. The `customer_id` must have the initial "C" stripped (for example, `046psxkn`). Inferred from the caller identity if not provided. [Find your customer ID](https://support.google.com/cloudidentity/answer/10070793). */
@@ -161,6 +171,8 @@ export interface DeleteAlertsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the alert to retrieve. */
   alertId: string;
   /** Optional. The unique identifier of the Google Workspace account of the customer the alert is associated with. The `customer_id` must have the initial "C" stripped (for example, `046psxkn`). Inferred from the caller identity if not provided. [Find your customer ID](https://support.google.com/cloudidentity/answer/10070793). */
@@ -213,12 +225,16 @@ export interface Alert {
   updateTime?: string | undefined;
 }
 export interface GetMetadataAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the alert this metadata belongs to. */
   alertId: string;
   /** Optional. The unique identifier of the Google Workspace account of the customer the alert metadata is associated with. The `customer_id` must have the initial "C" stripped (for example, `046psxkn`). Inferred from the caller identity if not provided. [Find your customer ID](https://support.google.com/cloudidentity/answer/10070793). */
   customerId?: string | undefined;
 }
 export interface GetSettingsV1beta1Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The unique identifier of the Google Workspace account of the customer the alert settings are associated with. The `customer_id` must/ have the initial "C" stripped (for example, `046psxkn`). Inferred from the caller identity if not provided. [Find your customer ID](https://support.google.com/cloudidentity/answer/10070793). */
   customerId?: string | undefined;
 }
@@ -242,6 +258,8 @@ export interface Settings {
   notifications?: NotificationList | undefined;
 }
 export interface ListAlertsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The requested page size. Server may return fewer items than requested. If unspecified, server picks an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. The unique identifier of the Google Workspace account of the customer the alerts are associated with. The `customer_id` must have the initial "C" stripped (for example, `046psxkn`). Inferred from the caller identity if not provided. [Find your customer ID](https://support.google.com/cloudidentity/answer/10070793). */
@@ -262,6 +280,8 @@ export interface ListAlertsResponse {
   alerts?: AlertList | undefined;
 }
 export interface ListAlertsFeedbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The unique identifier of the Google Workspace account of the customer the alert is associated with. The `customer_id` must have the initial "C" stripped (for example, `046psxkn`). Inferred from the caller identity if not provided. [Find your customer ID](https://support.google.com/cloudidentity/answer/10070793). */
   customerId?: string | undefined;
   /** Optional. A query string for filtering alert feedback results. For more details, see [Query filters](https://developers.google.com/workspace/admin/alertcenter/guides/query-filters) and [Supported query filter fields](https://developers.google.com/workspace/admin/alertcenter/reference/filter-fields#alerts.feedback.list). */
@@ -281,10 +301,14 @@ export interface UndeleteAlertRequest {
   customerId?: string | undefined;
 }
 export interface UndeleteAlertsRequest extends UndeleteAlertRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the alert to undelete. */
   alertId: string;
 }
 export interface UpdateSettingsV1beta1Request extends Settings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The unique identifier of the Google Workspace account of the customer the alert settings are associated with. The `customer_id` must have the initial "C" stripped (for example, `046psxkn`). Inferred from the caller identity if not provided. [Find your customer ID](https://support.google.com/cloudidentity/answer/10070793). */
   customerId?: string | undefined;
 }
@@ -490,6 +514,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -531,6 +556,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           customerId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -560,6 +586,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           alertId: S.String.pipe(T.Label()),
@@ -594,6 +621,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(32, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             alertId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -613,6 +641,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(11, __c1, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -629,7 +658,12 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(57, __c7, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(57, __c7, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1/alerts:batchDelete",
@@ -681,7 +715,12 @@ function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(57, __c7, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(57, __c7, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1/alerts:batchUndelete",
@@ -698,6 +737,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(88, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.optional(S.String.pipe(T.Query())),
             alertId: S.String.pipe(T.Label()),
           }),
@@ -731,6 +771,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           alertId: S.String.pipe(T.Label()),
           customerId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -750,6 +791,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           alertId: S.String.pipe(T.Label()),
           customerId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -805,6 +847,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           alertId: S.String.pipe(T.Label()),
           customerId: S.optional(S.String.pipe(T.Query())),
         }).pipe(

@@ -104,6 +104,8 @@ export interface ApproveBuildRequest {
   approvalResult?: ApprovalResult | undefined;
 }
 export interface ApproveProjectsBuildsRequest extends ApproveBuildRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the target build. For example: "projects/{$project_id}/builds/{$build_id}" */
   name: string;
 }
@@ -132,6 +134,8 @@ export interface Operation {
   metadata?: DocumentMap | undefined;
 }
 export interface ApproveProjectsLocationsBuildsRequest extends ApproveBuildRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the target build. For example: "projects/{$project_id}/builds/{$build_id}" */
   name: string;
 }
@@ -168,12 +172,16 @@ export interface BatchCreateBitbucketServerConnectedRepositoriesRequest {
   requests?: CreateBitbucketServerConnectedRepositoryRequestList | undefined;
 }
 export interface BatchCreateProjectsLocationsBitbucketServerConfigsConnectedRepositoriesRequest extends BatchCreateBitbucketServerConnectedRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the `BitbucketServerConfig` that added connected repository. Format: `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}` */
   parent: string;
 }
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -191,6 +199,8 @@ export interface CancelBuildRequest {
   projectId?: string | undefined;
 }
 export interface CancelProjectsBuildsRequest extends Omit<CancelBuildRequest, "id" | "projectId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the project. */
   projectId: string;
   /** Required. ID of the build. */
@@ -908,16 +918,22 @@ export interface Build {
   buildTriggerId?: string | undefined;
 }
 export interface CancelProjectsLocationsBuildsRequest extends Omit<CancelBuildRequest, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the `Build` to cancel. Format: `projects/{project}/locations/{location}/builds/{build}` */
   name: string;
 }
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
 export interface CreateProjectsBuildsRequest extends Omit<Build, "projectId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource where this build will be created. Format: `projects/{project}/locations/{location}` */
   parent?: string | undefined;
   /** Required. ID of the project. */
@@ -964,6 +980,8 @@ export interface GitHubEnterpriseConfig {
   peeredNetwork?: string | undefined;
 }
 export interface CreateProjectsGithubEnterpriseConfigsRequest extends GitHubEnterpriseConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent project. For example: projects/{$project_number} or projects/{$project_id} */
   parent: string;
   /** Optional. The ID to use for the GithubEnterpriseConfig, which will become the final component of the GithubEnterpriseConfig's resource name. ghe_config_id must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character */
@@ -1007,18 +1025,24 @@ export interface BitbucketServerConfig {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsBitbucketServerConfigsRequest extends BitbucketServerConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the BitbucketServerConfig, which will become the final component of the BitbucketServerConfig's resource name. bitbucket_server_config_id must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character. */
   bitbucketServerConfigId?: string | undefined;
   /** Required. Name of the parent resource. */
   parent: string;
 }
 export interface CreateProjectsLocationsBuildsRequest extends Omit<Build, "projectId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource where this build will be created. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Required. ID of the project. */
   projectId?: string | undefined;
 }
 export interface CreateProjectsLocationsGithubEnterpriseConfigsRequest extends GitHubEnterpriseConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the GithubEnterpriseConfig, which will become the final component of the GithubEnterpriseConfig's resource name. ghe_config_id must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character */
   gheConfigId?: string | undefined;
   /** ID of the project. */
@@ -1256,6 +1280,8 @@ export interface BuildTrigger {
   approvalConfig?: ApprovalConfig | undefined;
 }
 export interface CreateProjectsLocationsTriggersRequest extends BuildTrigger {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource where this trigger will be created. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Required. ID of the project for which to configure automatic builds. */
@@ -1344,6 +1370,8 @@ export interface WorkerPool {
   deleteTime?: string | undefined;
 }
 export interface CreateProjectsLocationsWorkerPoolsRequest extends WorkerPool {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this worker pool will be created. Format: `projects/{project}/locations/{location}`. */
   parent: string;
   /** Required. Immutable. The ID to use for the `WorkerPool`, which will become the final component of the resource name. This value should be 1-63 characters, and valid characters are /a-z-/. */
@@ -1352,12 +1380,16 @@ export interface CreateProjectsLocationsWorkerPoolsRequest extends WorkerPool {
   validateOnly?: boolean | undefined;
 }
 export interface CreateProjectsTriggersRequest extends BuildTrigger {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the project for which to configure automatic builds. */
   projectId: string;
   /** The parent resource where this trigger will be created. Format: `projects/{project}/locations/{location}` */
   parent?: string | undefined;
 }
 export interface DeleteProjectsGithubEnterpriseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unique identifier of the `GitHubEnterpriseConfig` */
   configId?: string | undefined;
   /** ID of the project */
@@ -1366,10 +1398,14 @@ export interface DeleteProjectsGithubEnterpriseConfigsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsBitbucketServerConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The config resource name. */
   name: string;
 }
 export interface DeleteProjectsLocationsGithubEnterpriseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the project */
   projectId?: string | undefined;
   /** Unique identifier of the `GitHubEnterpriseConfig` */
@@ -1378,6 +1414,8 @@ export interface DeleteProjectsLocationsGithubEnterpriseConfigsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the `Trigger` to delete. Format: `projects/{project}/locations/{location}/triggers/{trigger}` */
   name: string;
   /** Required. ID of the project that owns the trigger. */
@@ -1386,6 +1424,8 @@ export interface DeleteProjectsLocationsTriggersRequest {
   triggerId?: string | undefined;
 }
 export interface DeleteProjectsLocationsWorkerPoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `WorkerPool` to delete. Format: `projects/{project}/locations/{location}/workerPools/{workerPool}`. */
   name: string;
   /** Optional. If provided, it must match the server's etag on the workerpool for the request to be processed. */
@@ -1396,6 +1436,8 @@ export interface DeleteProjectsLocationsWorkerPoolsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface DeleteProjectsTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the project that owns the trigger. */
   projectId: string;
   /** Required. ID of the `BuildTrigger` to delete. */
@@ -1404,6 +1446,8 @@ export interface DeleteProjectsTriggersRequest {
   name?: string | undefined;
 }
 export interface GetDefaultServiceAccountProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `DefaultServiceAccount` to retrieve. Format: `projects/{project}/locations/{location}/defaultServiceAccount` */
   name: string;
 }
@@ -1415,10 +1459,14 @@ export interface DefaultServiceAccount {
   serviceAccountEmail?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsBuildsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the `Build` to retrieve. Format: `projects/{project}/locations/{location}/builds/{build}` */
   name?: string | undefined;
   /** Required. ID of the project. */
@@ -1427,6 +1475,8 @@ export interface GetProjectsBuildsRequest {
   id: string;
 }
 export interface GetProjectsGithubEnterpriseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the project */
   projectId?: string | undefined;
   /** Unique identifier of the `GitHubEnterpriseConfig` */
@@ -1435,10 +1485,14 @@ export interface GetProjectsGithubEnterpriseConfigsRequest {
   name: string;
 }
 export interface GetProjectsLocationsBitbucketServerConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The config resource name. */
   name: string;
 }
 export interface GetProjectsLocationsBuildsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the project. */
   projectId?: string | undefined;
   /** The name of the `Build` to retrieve. Format: `projects/{project}/locations/{location}/builds/{build}` */
@@ -1447,6 +1501,8 @@ export interface GetProjectsLocationsBuildsRequest {
   id?: string | undefined;
 }
 export interface GetProjectsLocationsGithubEnterpriseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the project */
   projectId?: string | undefined;
   /** Unique identifier of the `GitHubEnterpriseConfig` */
@@ -1455,10 +1511,14 @@ export interface GetProjectsLocationsGithubEnterpriseConfigsRequest {
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the `Trigger` to retrieve. Format: `projects/{project}/locations/{location}/triggers/{trigger}` */
   name: string;
   /** Required. ID of the project that owns the trigger. */
@@ -1467,10 +1527,14 @@ export interface GetProjectsLocationsTriggersRequest {
   triggerId?: string | undefined;
 }
 export interface GetProjectsLocationsWorkerPoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `WorkerPool` to retrieve. Format: `projects/{project}/locations/{location}/workerPools/{workerPool}`. */
   name: string;
 }
 export interface GetProjectsTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the project that owns the trigger. */
   projectId: string;
   /** Required. Identifier (`id` or `name`) of the `BuildTrigger` to get. */
@@ -1479,6 +1543,8 @@ export interface GetProjectsTriggersRequest {
   name?: string | undefined;
 }
 export interface ListProjectsBuildsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent of the collection of `Builds`. Format: `projects/{project}/locations/{location}` */
   parent?: string | undefined;
   /** Required. ID of the project. */
@@ -1499,6 +1565,8 @@ export interface ListBuildsResponse {
   builds?: BuildList | undefined;
 }
 export interface ListProjectsGithubEnterpriseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent project. For example: projects/{$project_number} or projects/{$project_id} */
   parent: string;
   /** ID of the project */
@@ -1511,6 +1579,8 @@ export interface ListGithubEnterpriseConfigsResponse {
   configs?: GitHubEnterpriseConfigList | undefined;
 }
 export interface ListProjectsLocationsBitbucketServerConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListBitbucketServerConfigsRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListBitbucketServerConfigsRequest` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. Name of the parent resource. */
@@ -1527,6 +1597,8 @@ export interface ListBitbucketServerConfigsResponse {
   bitbucketServerConfigs?: BitbucketServerConfigList | undefined;
 }
 export interface ListProjectsLocationsBitbucketServerConfigsReposRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the parent resource. */
   parent: string;
   /** The maximum number of configs to return. The service may return fewer than this value. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -1556,6 +1628,8 @@ export interface ListBitbucketServerRepositoriesResponse {
   bitbucketServerRepositories?: BitbucketServerRepositoryList | undefined;
 }
 export interface ListProjectsLocationsBuildsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The page token for the next page of Builds. If unspecified, the first page of results is returned. If the token is rejected for any reason, INVALID_ARGUMENT will be thrown. In this case, the token should be discarded, and pagination should be restarted from the first page of results. See https://google.aip.dev/158 for more. */
   pageToken?: string | undefined;
   /** The parent of the collection of `Builds`. Format: `projects/{project}/locations/{location}` */
@@ -1568,12 +1642,16 @@ export interface ListProjectsLocationsBuildsRequest {
   projectId?: string | undefined;
 }
 export interface ListProjectsLocationsGithubEnterpriseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent project. For example: projects/{$project_number} or projects/{$project_id} */
   parent: string;
   /** ID of the project */
   projectId?: string | undefined;
 }
 export interface ListProjectsLocationsTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Number of results to return in the list. */
   pageSize?: number | undefined;
   /** Required. ID of the project for which to list BuildTriggers. */
@@ -1592,6 +1670,8 @@ export interface ListBuildTriggersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsWorkerPoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent of the collection of `WorkerPools`. Format: `projects/{project}/locations/{location}`. */
   parent: string;
   /** A page token, received from a previous `ListWorkerPools` call. Provide this to retrieve the subsequent page. */
@@ -1608,6 +1688,8 @@ export interface ListWorkerPoolsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token to provide to skip to a particular spot in the list. */
   pageToken?: string | undefined;
   /** Number of results to return in the list. */
@@ -1621,6 +1703,8 @@ export interface PatchProjectsGithubEnterpriseConfigsRequest extends Omit<
   GitHubEnterpriseConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The full resource name for the GitHubEnterpriseConfig For example: "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}" */
   name: string;
   /** Update mask for the resource. If this is set, the server will only update the fields specified in the field mask. Otherwise, a full update of the mutable resource fields will be performed. */
@@ -1630,6 +1714,8 @@ export interface PatchProjectsLocationsBitbucketServerConfigsRequest extends Omi
   BitbucketServerConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Update mask for the resource. If this is set, the server will only update the fields specified in the field mask. Otherwise, a full update of the mutable resource fields will be performed. */
   updateMask?: string | undefined;
   /** Identifier. The resource name for the config. */
@@ -1639,12 +1725,16 @@ export interface PatchProjectsLocationsGithubEnterpriseConfigsRequest extends Om
   GitHubEnterpriseConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The full resource name for the GitHubEnterpriseConfig For example: "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}" */
   name: string;
   /** Update mask for the resource. If this is set, the server will only update the fields specified in the field mask. Otherwise, a full update of the mutable resource fields will be performed. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsTriggersRequest extends Omit<BuildTrigger, "resourceName"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `Trigger` name with format: `projects/{project}/locations/{location}/triggers/{trigger}`, where {trigger} is a unique identifier generated by the service. */
   resourceName: string;
   /** Update mask for the resource. If this is set, the server will only update the fields specified in the field mask. Otherwise, a full update of the mutable resource fields will be performed. */
@@ -1655,6 +1745,8 @@ export interface PatchProjectsLocationsTriggersRequest extends Omit<BuildTrigger
   triggerId?: string | undefined;
 }
 export interface PatchProjectsLocationsWorkerPoolsRequest extends Omit<WorkerPool, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A mask specifying which fields in `worker_pool` to update. */
   updateMask?: string | undefined;
   /** If set, validate the request and preview the response, but do not actually post it. */
@@ -1663,6 +1755,8 @@ export interface PatchProjectsLocationsWorkerPoolsRequest extends Omit<WorkerPoo
   name: string;
 }
 export interface PatchProjectsTriggersRequest extends BuildTrigger {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the project that owns the trigger. */
   projectId: string;
   /** Required. ID of the `BuildTrigger` to update. */
@@ -1680,10 +1774,14 @@ export interface HttpBody {
   contentType?: string | undefined;
 }
 export interface ReceiveGithubDotComWebhookRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For GitHub Enterprise webhooks, this key is used to associate the webhook request with the GitHubEnterpriseConfig to use for validation. */
   webhookKey?: string | undefined;
 }
 export interface RegionalWebhookLocationsRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location where the webhook should be sent. */
   location: string;
   /** For GitHub Enterprise webhooks, this key is used to associate the webhook request with the GitHubEnterpriseConfig to use for validation. */
@@ -1695,6 +1793,8 @@ export interface RemoveBitbucketServerConnectedRepositoryRequest {
   connectedRepository?: BitbucketServerRepositoryId | undefined;
 }
 export interface RemoveBitbucketServerConnectedRepositoryProjectsLocationsBitbucketServerConfigsRequest extends RemoveBitbucketServerConnectedRepositoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `BitbucketServerConfig` to remove a connected repository. Format: `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}` */
   config: string;
 }
@@ -1708,12 +1808,16 @@ export interface RetryBuildRequest {
   id?: string | undefined;
 }
 export interface RetryProjectsBuildsRequest extends Omit<RetryBuildRequest, "projectId" | "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Build ID of the original build. */
   id: string;
   /** Required. ID of the project. */
   projectId: string;
 }
 export interface RetryProjectsLocationsBuildsRequest extends Omit<RetryBuildRequest, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the `Build` to retry. Format: `projects/{project}/locations/{location}/builds/{build}` */
   name: string;
 }
@@ -1727,10 +1831,14 @@ export interface RunBuildTriggerRequest {
   triggerId?: string | undefined;
 }
 export interface RunProjectsLocationsTriggersRequest extends RunBuildTriggerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the `Trigger` to run. Format: `projects/{project}/locations/{location}/triggers/{trigger}` */
   name: string;
 }
 export interface RunProjectsTriggersRequest extends Omit<RepoSource, "projectId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the `Trigger` to run. Format: `projects/{project}/locations/{location}/triggers/{trigger}` */
   name?: string | undefined;
   /** Required. ID of the project. */
@@ -1739,6 +1847,8 @@ export interface RunProjectsTriggersRequest extends Omit<RepoSource, "projectId"
   triggerId: string;
 }
 export interface WebhookProjectsLocationsTriggersRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the `ReceiveTriggerWebhook` to retrieve. Format: `projects/{project}/locations/{location}/triggers/{trigger}` */
   name: string;
   /** Project in which the specified trigger lives */
@@ -1751,6 +1861,8 @@ export interface WebhookProjectsLocationsTriggersRequest extends HttpBody {
 /** ReceiveTriggerWebhookResponse [Experimental] is the response object for the ReceiveTriggerWebhook method. */
 export interface ReceiveTriggerWebhookResponse {}
 export interface WebhookProjectsTriggersRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the trigger to run the payload against */
   trigger: string;
   /** Secret token used for authorization if an OAuth token isn't provided. */
@@ -1761,6 +1873,8 @@ export interface WebhookProjectsTriggersRequest extends HttpBody {
   name?: string | undefined;
 }
 export interface WebhookV1Request extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** For GitHub Enterprise webhooks, this key is used to associate the webhook request with the GitHubEnterpriseConfig to use for validation. */
   webhookKey?: string | undefined;
 }
@@ -2995,6 +3109,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3014,6 +3129,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(2438, __c76, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -3034,6 +3150,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(97, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             gheConfigId: S.optional(S.String.pipe(T.Query())),
             projectId: S.optional(S.String.pipe(T.Query())),
@@ -3086,6 +3203,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(162, __c5, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bitbucketServerConfigId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -3136,6 +3254,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(2438, __c76, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             projectId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3156,6 +3275,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(97, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             gheConfigId: S.optional(S.String.pipe(T.Query())),
             projectId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -3177,6 +3297,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(298, __c9, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             projectId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3328,6 +3449,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(356, __c11, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             workerPoolId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -3402,6 +3524,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(298, __c9, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             parent: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3420,6 +3543,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           configId: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3438,6 +3562,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3454,6 +3579,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           configId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3472,6 +3598,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           projectId: S.optional(S.String.pipe(T.Query())),
           triggerId: S.optional(S.String.pipe(T.Query())),
@@ -3490,6 +3617,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
@@ -3509,6 +3637,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           triggerId: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
@@ -3527,6 +3656,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3550,6 +3680,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3566,6 +3697,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
@@ -3584,6 +3716,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           configId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3602,6 +3735,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3618,6 +3752,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           id: S.optional(S.String.pipe(T.Query())),
@@ -3636,6 +3771,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           configId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3654,6 +3790,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3670,6 +3807,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           projectId: S.optional(S.String.pipe(T.Query())),
           triggerId: S.optional(S.String.pipe(T.Query())),
@@ -3688,6 +3826,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3704,6 +3843,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           triggerId: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
@@ -3722,6 +3862,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3755,6 +3896,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           projectId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3784,6 +3926,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3811,6 +3954,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3850,6 +3994,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1184, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3921,6 +4066,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3941,6 +4087,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           projectId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3958,6 +4105,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3990,6 +4138,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4017,6 +4166,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
@@ -4038,6 +4188,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(97, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4058,6 +4209,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(162, __c5, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -4078,6 +4230,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(97, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4098,6 +4251,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(298, __c9, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             projectId: S.optional(S.String.pipe(T.Query())),
@@ -4120,6 +4274,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(356, __c11, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -4141,6 +4296,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1184, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4160,6 +4316,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(298, __c9, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             triggerId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -4181,6 +4338,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             webhookKey: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -4212,6 +4370,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             webhookKey: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4238,6 +4397,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(1824, __c57, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             config: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4260,6 +4420,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(1888, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -4292,6 +4453,7 @@ function __c60(j: number): any {
         S.Extend(
           __S(1888, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4319,6 +4481,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(1952, __c61, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4338,6 +4501,7 @@ function __c62(j: number): any {
         S.Extend(
           __S(2464, __c77, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             triggerId: S.String.pipe(T.Label()),
@@ -4359,6 +4523,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             projectId: S.optional(S.String.pipe(T.Query())),
             trigger: S.optional(S.String.pipe(T.Query())),
@@ -4381,6 +4546,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             trigger: S.String.pipe(T.Label()),
             secret: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
             projectId: S.String.pipe(T.Label()),
@@ -4426,6 +4592,7 @@ function __c65(j: number): any {
         S.Extend(
           __S(2083, __c65, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4460,6 +4627,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             webhookKey: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -4477,6 +4645,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -4502,6 +4671,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(2272, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Label()),
           }),
@@ -5070,6 +5240,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2272, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

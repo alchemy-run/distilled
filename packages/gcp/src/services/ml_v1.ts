@@ -120,6 +120,8 @@ export interface GoogleCloudMlV1__AddTrialMeasurementRequest {
   measurement?: GoogleCloudMlV1__Measurement | undefined;
 }
 export interface AddMeasurementProjectsLocationsStudiesTrialsRequest extends GoogleCloudMlV1__AddTrialMeasurementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The trial name. */
   name: string;
 }
@@ -168,6 +170,8 @@ export interface GoogleCloudMlV1__Trial {
 /** Request message for the CancelJob method. */
 export interface GoogleCloudMlV1__CancelJobRequest {}
 export interface CancelProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the job to cancel. */
   name: string;
   /** Request body */
@@ -176,10 +180,14 @@ export interface CancelProjectsJobsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobuf__Empty {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 export interface CancelProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -187,6 +195,8 @@ export interface CancelProjectsOperationsRequest {
 export type GoogleCloudMlV1__CheckTrialEarlyStoppingStateRequest =
   GoogleCloudMlV1__CancelJobRequest;
 export interface CheckEarlyStoppingStateProjectsLocationsStudiesTrialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The trial name. */
   name: string;
   /** Request body */
@@ -226,6 +236,8 @@ export interface GoogleCloudMlV1__CompleteTrialRequest {
   finalMeasurement?: GoogleCloudMlV1__Measurement | undefined;
 }
 export interface CompleteProjectsLocationsStudiesTrialsRequest extends GoogleCloudMlV1__CompleteTrialRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The trial name.metat */
   name: string;
 }
@@ -575,6 +587,8 @@ export interface GoogleCloudMlV1__Job {
   errorMessage?: string | undefined;
 }
 export interface CreateProjectsJobsRequest extends GoogleCloudMlV1__Job {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project name. */
   parent: string;
 }
@@ -718,12 +732,16 @@ export interface GoogleCloudMlV1__Study {
   studyConfig?: GoogleCloudMlV1__StudyConfig | undefined;
 }
 export interface CreateProjectsLocationsStudiesRequest extends GoogleCloudMlV1__Study {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location that the study belongs to. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Required. The ID to use for the study, which will become the final component of the study's resource name. */
   studyId?: string | undefined;
 }
 export interface CreateProjectsLocationsStudiesTrialsRequest extends GoogleCloudMlV1__Trial {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the study that the trial belongs to. */
   parent: string;
 }
@@ -902,26 +920,38 @@ export interface GoogleCloudMlV1__Model {
   labels?: StringMap | undefined;
 }
 export interface CreateProjectsModelsRequest extends GoogleCloudMlV1__Model {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project name. */
   parent: string;
 }
 export interface CreateProjectsModelsVersionsRequest extends GoogleCloudMlV1__Version {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the model. */
   parent: string;
 }
 export interface DeleteProjectsLocationsStudiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The study name. */
   name: string;
 }
 export interface DeleteProjectsLocationsStudiesTrialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The trial name. */
   name: string;
 }
 export interface DeleteProjectsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the model. */
   name: string;
 }
 export interface DeleteProjectsModelsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the version. You can get the names of all the versions of a model by calling projects.models.versions.list. */
   name: string;
 }
@@ -940,10 +970,14 @@ export interface GoogleCloudMlV1__ExplainRequest {
   httpBody?: GoogleApi__HttpBody | undefined;
 }
 export interface ExplainProjectsRequest extends GoogleCloudMlV1__ExplainRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of a model or a version. Authorization: requires the `predict` permission on the specified resource. */
   name: string;
 }
 export interface GetConfigProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project name. */
   name: string;
 }
@@ -960,6 +994,8 @@ export interface GoogleCloudMlV1__GetConfigResponse {
   serviceAccount?: string | undefined;
 }
 export interface GetIamPolicyProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -1019,16 +1055,22 @@ export interface GoogleIamV1__Policy {
   bindings?: GoogleIamV1__BindingList | undefined;
 }
 export interface GetIamPolicyProjectsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the job to get the description of. */
   name: string;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the location. */
   name: string;
 }
@@ -1064,32 +1106,46 @@ export interface GoogleCloudMlV1__Location {
   capabilities?: GoogleCloudMlV1__CapabilityList | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsStudiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The study name. */
   name: string;
 }
 export interface GetProjectsLocationsStudiesTrialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The trial name. */
   name: string;
 }
 export interface GetProjectsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the model. */
   name: string;
 }
 export interface GetProjectsModelsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the version. */
   name: string;
 }
 export interface GetProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 /** The request message for the ListTrials service method. */
 export type GoogleCloudMlV1__ListOptimalTrialsRequest = GoogleCloudMlV1__CancelJobRequest;
 export interface ListOptimalTrialsProjectsLocationsStudiesTrialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the study that the pareto-optimal trial belongs to. */
   parent: string;
   /** Request body */
@@ -1102,6 +1158,8 @@ export interface GoogleCloudMlV1__ListOptimalTrialsResponse {
   trials?: GoogleCloudMlV1__TrialList | undefined;
 }
 export interface ListProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project for which to list jobs. */
   parent: string;
   /** Optional. A page token to request the next page of results. You get the token from the `next_page_token` field of the response from the previous call. */
@@ -1120,6 +1178,8 @@ export interface GoogleCloudMlV1__ListJobsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project for which available locations are to be listed (since some locations might be whitelisted for specific projects). */
   parent: string;
   /** Optional. A page token to request the next page of results. You get the token from the `next_page_token` field of the response from the previous call. */
@@ -1135,6 +1195,8 @@ export interface GoogleCloudMlV1__ListLocationsResponse {
   locations?: GoogleCloudMlV1__LocationList | undefined;
 }
 export interface ListProjectsLocationsStudiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location that the study belongs to. Format: projects/{project}/locations/{location} */
   parent: string;
 }
@@ -1144,6 +1206,8 @@ export interface GoogleCloudMlV1__ListStudiesResponse {
   studies?: GoogleCloudMlV1__StudyList | undefined;
 }
 export interface ListProjectsLocationsStudiesTrialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the study that the trial belongs to. */
   parent: string;
 }
@@ -1153,6 +1217,8 @@ export interface GoogleCloudMlV1__ListTrialsResponse {
   trials?: GoogleCloudMlV1__TrialList | undefined;
 }
 export interface ListProjectsModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The number of models to retrieve per "page" of results. If there are more remaining results than this number, the response message will contain a valid value in the `next_page_token` field. The default value is 20, and the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Optional. Specifies the subset of models to retrieve. */
@@ -1171,6 +1237,8 @@ export interface GoogleCloudMlV1__ListModelsResponse {
   models?: GoogleCloudMlV1__ModelList | undefined;
 }
 export interface ListProjectsModelsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the subset of versions to retrieve. */
   filter?: string | undefined;
   /** Optional. The number of versions to retrieve per "page" of results. If there are more remaining results than this number, the response message will contain a valid value in the `next_page_token` field. The default value is 20, and the maximum page size is 100. */
@@ -1189,6 +1257,8 @@ export interface GoogleCloudMlV1__ListVersionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page token. */
@@ -1211,18 +1281,24 @@ export interface GoogleLongrunning__ListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface PatchProjectsJobsRequest extends GoogleCloudMlV1__Job {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The job name. */
   name: string;
   /** Required. Specifies the path, relative to `Job`, of the field to update. To adopt etag mechanism, include `etag` field in the mask, and include the `etag` value in your job resource. For example, to change the labels of a job, the `update_mask` parameter would be specified as `labels`, `etag`, and the `PATCH` request body would specify the new value, as follows: { "labels": { "owner": "Google", "color": "Blue" } "etag": "33a64df551425fcc55e4d42a148795d9f25f89d4" } If `etag` matches the one on the server, the labels of the job will be replaced with the given ones, and the server end `etag` will be recalculated. Currently the only supported update masks are `labels` and `etag`. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsModelsRequest extends Omit<GoogleCloudMlV1__Model, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project name. */
   name: string;
   /** Required. Specifies the path, relative to `Model`, of the field to update. For example, to change the description of a model to "foo" and set its default version to "version_1", the `update_mask` parameter would be specified as `description`, `default_version.name`, and the `PATCH` request body would specify the new value, as follows: { "description": "foo", "defaultVersion": { "name":"version_1" } } Currently the supported update masks are `description` and `default_version.name`. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsModelsVersionsRequest extends Omit<GoogleCloudMlV1__Version, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the model. */
   name: string;
   /** Required. Specifies the path, relative to `Version`, of the field to update. Must be present and non-empty. For example, to change the description of a version to "foo", the `update_mask` parameter would be specified as `description`, and the `PATCH` request body would specify the new value, as follows: ``` { "description": "foo" } ``` Currently the only supported update mask fields are `description`, `requestLoggingConfig`, `autoScaling.minNodes`, and `manualScaling.nodes`. However, you can only update `manualScaling.nodes` if the version uses a [Compute Engine (N1) machine type](/ml-engine/docs/machine-types-online-prediction). */
@@ -1234,12 +1310,16 @@ export interface GoogleCloudMlV1__PredictRequest {
   httpBody?: GoogleApi__HttpBody | undefined;
 }
 export interface PredictProjectsRequest extends GoogleCloudMlV1__PredictRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of a model or a version. Authorization: requires the `predict` permission on the specified resource. */
   name: string;
 }
 /** Request message for the SetDefaultVersion request. */
 export type GoogleCloudMlV1__SetDefaultVersionRequest = GoogleCloudMlV1__CancelJobRequest;
 export interface SetDefaultProjectsModelsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the version to make the default for the model. You can get the names of all the versions of a model by calling projects.models.versions.list. */
   name: string;
   /** Request body */
@@ -1253,15 +1333,21 @@ export interface GoogleIamV1__SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsJobsRequest extends GoogleIamV1__SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsModelsRequest extends GoogleIamV1__SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export type GoogleCloudMlV1__StopTrialRequest = GoogleCloudMlV1__CancelJobRequest;
 export interface StopProjectsLocationsStudiesTrialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The trial name. */
   name: string;
   /** Request body */
@@ -1275,6 +1361,8 @@ export interface GoogleCloudMlV1__SuggestTrialsRequest {
   clientId?: string | undefined;
 }
 export interface SuggestProjectsLocationsStudiesTrialsRequest extends GoogleCloudMlV1__SuggestTrialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the study that the trial belongs to. */
   parent: string;
 }
@@ -1284,6 +1372,8 @@ export interface GoogleIamV1__TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsJobsRequest extends GoogleIamV1__TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1293,6 +1383,8 @@ export interface GoogleIamV1__TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsModelsRequest extends GoogleIamV1__TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2269,6 +2361,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2288,6 +2381,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(176, __c5, 16),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2519,6 +2613,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(235, __c7, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             studyId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2632,6 +2727,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(1734, __c54, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2651,6 +2747,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2806,6 +2903,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(334, __c10, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2823,6 +2921,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -2835,6 +2934,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -2847,6 +2947,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -2859,6 +2960,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -2873,6 +2975,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(577, __c18, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2908,6 +3011,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2938,6 +3042,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -3005,6 +3110,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -3022,6 +3128,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -3034,6 +3141,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -3068,6 +3176,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -3080,6 +3189,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -3092,6 +3202,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -3104,6 +3215,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -3116,6 +3228,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -3128,6 +3241,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://ml.googleapis.com/" }),
@@ -3140,6 +3254,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(1824, __c57, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3169,6 +3284,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3197,6 +3313,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3224,6 +3341,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3248,6 +3366,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3264,6 +3383,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3292,6 +3412,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3320,6 +3441,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3352,6 +3474,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(176, __c5, 16),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3368,6 +3491,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3384,6 +3508,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(334, __c10, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3400,6 +3525,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(577, __c18, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3417,6 +3543,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1824, __c57, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3436,6 +3563,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(1504, __c47, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3466,6 +3594,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(1504, __c47, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3483,6 +3612,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1824, __c57, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3505,6 +3635,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(1600, __c50, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3524,6 +3655,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1664, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3559,6 +3691,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3627,6 +3760,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1664, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3644,6 +3778,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1824, __c57, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3669,6 +3804,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3685,6 +3821,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3701,6 +3838,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1824, __c57, 0).pipe(T.HttpBody())),
         }).pipe(

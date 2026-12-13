@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface DeleteAgentUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Request ID used for debugging. */
   requestId?: string | undefined;
   /** Required. Third-party user ID. */
@@ -127,7 +129,10 @@ export interface QueryRequest {
   /** Optional. Specifies the type of device data to be returned in the response. This allows callers to request traditional Smart Home traits, Unified Device Data Model (UDDM) traits, or both. If unspecified, defaults to `SMART_HOME_TRAIT_ONLY`. */
   deviceView?: QueryRequestDeviceViewEnum | (string & {}) | undefined;
 }
-export interface QueryDevicesRequest extends QueryRequest {}
+export interface QueryDevicesRequest extends QueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type StringMap = { [key: string]: string | undefined };
 /** Metadata for traits of a single device. */
 export interface DeviceMetadata {
@@ -271,7 +276,10 @@ export interface ReportStateAndNotificationRequest {
   /** Unique identifier per event (for example, a doorbell press). */
   eventId?: string | undefined;
 }
-export interface ReportStateAndNotificationDevicesRequest extends ReportStateAndNotificationRequest {}
+export interface ReportStateAndNotificationDevicesRequest extends ReportStateAndNotificationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Result of reporting state and notifications for a single device. */
 export interface Result {
   /** The trait commit timestamp of the state update in Home Graph. */
@@ -292,7 +300,10 @@ export interface RequestSyncDevicesRequest {
   /** Required. Third-party user ID. */
   agentUserId?: string | undefined;
 }
-export interface RequestSyncDevicesRequest_ extends RequestSyncDevicesRequest {}
+export interface RequestSyncDevicesRequest_ extends RequestSyncDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response type for the [`RequestSyncDevices`](#google.home.graph.v1.HomeGraphApiService.RequestSyncDevices) call. Intentionally empty upon success. An HTTP response code is returned with more details upon failure. */
 export interface RequestSyncDevicesResponse {}
 /** Request type for the [`Sync`](#google.home.graph.v1.HomeGraphApiService.Sync) call. */
@@ -302,7 +313,10 @@ export interface SyncRequest {
   /** Required. Third-party user ID. */
   agentUserId?: string | undefined;
 }
-export interface SyncDevicesRequest extends SyncRequest {}
+export interface SyncDevicesRequest extends SyncRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Identifiers used to describe the device. */
 export interface DeviceNames {
   /** Additional names provided by the user for the device. */
@@ -476,6 +490,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           agentUserId: S.String.pipe(T.Label()),
         }).pipe(
@@ -530,7 +545,12 @@ function __c2(j: number): any {
       ).annotate({ identifier: "QueryRequest" });
     case 6:
       return S.suspend(() =>
-        S.Extend(__S(69, __c2, 5), S.Struct({})).pipe(
+        S.Extend(
+          __S(69, __c2, 5),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/devices:query",
@@ -696,7 +716,12 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ReportStateAndNotificationRequest" });
     case 13:
       return S.suspend(() =>
-        S.Extend(__S(204, __c6, 12), S.Struct({})).pipe(
+        S.Extend(
+          __S(204, __c6, 12),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/devices:reportStateAndNotification",
@@ -732,7 +757,12 @@ function __c7(j: number): any {
       ).annotate({ identifier: "RequestSyncDevicesRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(224, __c7, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(224, __c7, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/devices:requestSync",
@@ -753,7 +783,12 @@ function __c8(j: number): any {
       ).annotate({ identifier: "SyncRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(256, __c8, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(256, __c8, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/devices:sync",

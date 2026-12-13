@@ -87,6 +87,8 @@ export class NotFound
 
 export type StringList = Array<string>;
 export interface BatchGetStatsVideosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies a comma-separated list (or repeated query parameters) of YouTube video IDs. The number of IDs specified can't exceed 50. Invalid or inaccessible video IDs are omitted from `items`. */
   id?: StringList | undefined;
   /** Required. Specifies a comma-separated list of one or more `videoStat` resource properties that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `statistics`. */
@@ -139,6 +141,8 @@ export interface BatchGetStatsResponse {
   etag?: string | undefined;
 }
 export interface BindLiveBroadcastsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Unique ID of the YouTube live broadcast to bind or unbind. */
   id: string;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
@@ -394,6 +398,8 @@ export interface LiveBroadcast {
   kind?: string | undefined;
 }
 export interface DeleteCaptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an authorized request. Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. */
   onBehalfOfContentOwner?: string | undefined;
   /** ID of the Google+ Page for the channel that the request is be on behalf of */
@@ -403,6 +409,8 @@ export interface DeleteCaptionsRequest {
 }
 export interface DeleteCaptionsResponse {}
 export interface DeleteChannelSectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the ID that uniquely identifies the channel section to delete. In a `channelSection` resource, the `id` property specifies the section's ID. */
   id: string;
   /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
@@ -410,11 +418,15 @@ export interface DeleteChannelSectionsRequest {
 }
 export interface DeleteChannelSectionsResponse {}
 export interface DeleteCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `id` parameter specifies the comment ID for the resource being deleted. */
   id: string;
 }
 export interface DeleteCommentsResponse {}
 export interface DeleteLiveBroadcastsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
@@ -424,21 +436,29 @@ export interface DeleteLiveBroadcastsRequest {
 }
 export interface DeleteLiveBroadcastsResponse {}
 export interface DeleteLiveChatBansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the permanent chat ban to remove. The value uniquely identifies both the ban and the chat (use the `id` returned by `liveChatBans.insert` for a permanent ban). */
   id: string;
 }
 export interface DeleteLiveChatBansResponse {}
 export interface DeleteLiveChatMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the YouTube live chat message ID of the resource to delete. */
   id: string;
 }
 export interface DeleteLiveChatMessagesResponse {}
 export interface DeleteLiveChatModeratorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the chat moderator to remove. The value uniquely identifies both the moderator and the live chat, as returned by `liveChatModerators.list` or `liveChatModerators.insert`. */
   id: string;
 }
 export interface DeleteLiveChatModeratorsResponse {}
 export interface DeleteLiveStreamsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This parameter is intended exclusively for YouTube content partners. Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. To target a channel managed by the content owner, also specify `onBehalfOfContentOwnerChannel`; without it, the request targets the authenticated user's own channel. */
   onBehalfOfContentOwner?: string | undefined;
   /** Required. Specifies the YouTube live stream ID for the resource to delete. */
@@ -448,6 +468,8 @@ export interface DeleteLiveStreamsRequest {
 }
 export interface DeleteLiveStreamsResponse {}
 export interface DeletePlaylistImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the playlist image to delete, using the `id` property returned by `playlistImages.list` or `playlistImages.insert`. */
   id?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. */
@@ -455,6 +477,8 @@ export interface DeletePlaylistImagesRequest {
 }
 export interface DeletePlaylistImagesResponse {}
 export interface DeletePlaylistItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the playlist item to delete, using the `id` property from a `playlistItem` resource. */
   id: string;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The authenticating CMS account must be [linked to the specified content owner](https://support.google.com/youtube/answer/4524878). */
@@ -462,6 +486,8 @@ export interface DeletePlaylistItemsRequest {
 }
 export interface DeletePlaylistItemsResponse {}
 export interface DeletePlaylistsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the YouTube playlist ID of the playlist to delete, using the `id` property from a `playlist` resource. */
   id: string;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and manage playlists for linked channels. */
@@ -469,6 +495,8 @@ export interface DeletePlaylistsRequest {
 }
 export interface DeletePlaylistsResponse {}
 export interface DeleteSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the YouTube subscription to delete, using the `id` property from a `subscription` resource. The authenticated user must own the subscription. */
   id: string;
 }
@@ -478,6 +506,8 @@ export type DeleteThirdPartyLinksTypeEnum =
   | "channelToStoreLink"
   | "channelToAffiliateProgramLink";
 export interface DeleteThirdPartyLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Delete the partner links with the given linking token. */
   linkingToken: string | Redacted.Redacted<string>;
   /** Type of the link to be deleted. */
@@ -489,6 +519,8 @@ export interface DeleteThirdPartyLinksRequest {
 }
 export interface DeleteThirdPartyLinksResponse {}
 export interface DeleteVideosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the YouTube video ID for the resource that is being deleted. */
   id: string;
   /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter can only be used in a properly authorized request and is intended exclusively for YouTube content partners. It allows content owners that own and manage multiple YouTube channels to authenticate once and access their video and channel data without providing separate authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
@@ -496,6 +528,8 @@ export interface DeleteVideosRequest {
 }
 export interface DeleteVideosResponse {}
 export interface DownloadCaptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the caption track to download, using the `id` property from a `caption` resource. */
   id: string;
   /** Converts the caption track into a specific format. If omitted, the track is returned in its original format (`sbv` for `ASR` tracks). Supported values (case-insensitive) are `sbv` (SubViewer), `scc` (Scenarist Closed Caption), `srt` (SubRip), `ttml` (Timed Text Markup Language), and `vtt` (WebVTT). */
@@ -509,6 +543,8 @@ export interface DownloadCaptionsRequest {
 }
 export interface DownloadCaptionsResponse {}
 export interface GetRatingVideosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies a comma-separated list (or repeated query parameters) of up to 50 YouTube video IDs for which you are retrieving rating data. Invalid video IDs are silently omitted from `items`. */
   id: StringList;
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
@@ -536,6 +572,8 @@ export interface VideoGetRatingResponse {
   etag?: string | undefined;
 }
 export interface GetVideoTrainabilityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the video to retrieve. You must provide a video ID. */
   id?: string | undefined;
 }
@@ -570,6 +608,8 @@ export interface AbuseReport {
   description?: string | undefined;
 }
 export interface InsertAbuseReportsRequest extends AbuseReport {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. */
   part: StringList;
 }
@@ -621,6 +661,8 @@ export interface Caption {
   etag?: string | undefined;
 }
 export interface InsertCaptionsRequest extends Caption {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the Google+ Page for the channel that the request is be on behalf of */
   onBehalfOf?: string | undefined;
   /** Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files must include timing information. */
@@ -644,6 +686,8 @@ export interface ChannelBannerResource {
   etag?: string | undefined;
 }
 export interface InsertChannelBannersRequest extends ChannelBannerResource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the YouTube channel that receives the uploaded banner image. Use this parameter when the authenticated user acts as an authorized delegate for another channel. The caller must have write permission on the specified channel, or the API returns an HTTP 403 `accountDelegationForbidden` error. When omitted, the API targets the channel specified by `onBehalfOfContentOwnerChannel` (if set) or the authenticated user's channel. */
   channelId?: string | undefined;
   /** This parameter is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. To upload a banner for a channel managed by the content owner, also specify the `onBehalfOfContentOwnerChannel` parameter. */
@@ -736,6 +780,8 @@ export interface ChannelSection {
   id?: string | undefined;
 }
 export interface InsertChannelSectionsRequest extends ChannelSection {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. The `onBehalfOfContentOwnerChannel` parameter specifies the YouTube channel ID of the channel to which the channel section is being added. Specify this parameter together with `onBehalfOfContentOwner` to target a channel managed by the content owner; without it, the request targets the authenticated user's own channel. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and the specified channel must be linked to that content owner. This parameter allows content owners to authenticate once and perform actions on behalf of the specified channel without providing authentication credentials for each separate channel. */
   onBehalfOfContentOwnerChannel?: string | undefined;
   /** Required. Serves two purposes in this operation: identifies the properties that the write operation sets and the properties that the API response includes. Valid values are `contentDetails`, `id`, and `snippet`. You must include `snippet`, and you must also include `contentDetails` when `snippet.type` is `singlePlaylist`, `multiplePlaylists`, or `multipleChannels`. */
@@ -801,6 +847,8 @@ export interface Comment {
   etag?: string | undefined;
 }
 export interface InsertCommentsRequest extends Comment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `part` parameter identifies the properties that the API response includes. Set the parameter value to `snippet`. */
   part: StringList;
 }
@@ -839,6 +887,8 @@ export interface CommentThread {
   kind?: string | undefined;
 }
 export interface InsertCommentThreadsRequest extends CommentThread {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the `commentThread` resource properties that the API response includes. Valid values are `id`, `replies`, and `snippet`. The value must include `snippet` (for example, `part=snippet`). */
   part: StringList;
 }
@@ -859,6 +909,8 @@ export interface Cuepoint {
   insertionOffsetTimeMs?: string | undefined;
 }
 export interface InsertCuepointLiveBroadcastsRequest extends Omit<Cuepoint, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Unique ID of the broadcast into which the cuepoint is inserted. */
   id?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
@@ -869,6 +921,8 @@ export interface InsertCuepointLiveBroadcastsRequest extends Omit<Cuepoint, "id"
   onBehalfOfContentOwnerChannel?: string | undefined;
 }
 export interface InsertLiveBroadcastsRequest extends LiveBroadcast {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
@@ -909,6 +963,8 @@ export interface LiveChatBan {
   kind?: string | undefined;
 }
 export interface InsertLiveChatBansRequest extends LiveChatBan {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Serves two purposes in this operation: identifies the properties that the write operation sets and the properties that the API response returns. Set the parameter value to `snippet`. */
   part: StringList;
 }
@@ -1130,6 +1186,8 @@ export interface LiveChatMessage {
   kind?: string | undefined;
 }
 export interface InsertLiveChatMessagesRequest extends LiveChatMessage {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the properties that the write operation sets and the resource parts that the API response includes. This parameter must include `snippet`, and can also include `id` and `authorDetails`. */
   part: StringList;
 }
@@ -1151,6 +1209,8 @@ export interface LiveChatModerator {
   kind?: string | undefined;
 }
 export interface InsertLiveChatModeratorsRequest extends LiveChatModerator {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response returns. Set the parameter value to snippet . */
   part: StringList;
 }
@@ -1297,6 +1357,8 @@ export interface LiveStream {
   etag?: string | undefined;
 }
 export interface InsertLiveStreamsRequest extends LiveStream {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Serves two purposes in this operation: it identifies the properties that the write operation sets as well as the properties that the API response includes. Valid `part` values are `cdn`, `contentDetails`, `id`, `snippet`, and `status`. */
   part: StringList;
   /** This parameter is intended exclusively for YouTube content partners. Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. To target a channel managed by the content owner, also specify `onBehalfOfContentOwnerChannel`; without it, the request targets the authenticated user's own channel. */
@@ -1326,6 +1388,8 @@ export interface PlaylistImage {
   id?: string | undefined;
 }
 export interface InsertPlaylistImagesRequest extends PlaylistImage {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of a channel managed by the content owner in `onBehalfOfContentOwner`. This parameter is optional when `onBehalfOfContentOwner` is set, and can only be used together with `onBehalfOfContentOwner`. The authenticating CMS account and the specified channel must both be linked to that content owner. */
   onBehalfOfContentOwnerChannel?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. */
@@ -1407,6 +1471,8 @@ export interface PlaylistItem {
   id?: string | undefined;
 }
 export interface InsertPlaylistItemsRequest extends PlaylistItem {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies both the properties that the write operation sets and the properties that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`. The value must include `snippet`, and any part populated in the request body (other than `id`) must also be listed in `part`. */
   part: StringList;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The authenticating CMS account must be [linked to the specified content owner](https://support.google.com/youtube/answer/4524878). */
@@ -1479,6 +1545,8 @@ export interface Playlist {
   etag?: string | undefined;
 }
 export interface InsertPlaylistsRequest extends Playlist {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the `playlist` resource properties that the write operation sets as well as the properties that the API response includes. Valid values are `contentDetails`, `id`, `localizations`, `player`, `snippet`, and `status`. You must include `snippet` and any other writable part (`status` or `localizations`) provided in the request body. */
   part: StringList;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel for which the playlist is being created. This parameter is required when `onBehalfOfContentOwner` is specified, and can only be used together with it. Both the authenticating CMS account and the specified channel must be linked to the content owner identified by `onBehalfOfContentOwner`. */
@@ -1541,6 +1609,8 @@ export interface Subscription {
   contentDetails?: SubscriptionContentDetails | undefined;
 }
 export interface InsertSubscriptionsRequest extends Subscription {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `part` parameter serves two purposes in this operation. It identifies the properties that the write operation sets as well as the properties that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `subscriberSnippet`. Set `part` to include `snippet`, because the request body must contain the `snippet` object. */
   part: StringList;
 }
@@ -1554,6 +1624,8 @@ export interface TestItem {
   featuredPart?: boolean | undefined;
 }
 export interface InsertTestsRequest extends TestItem {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   onBehalfOfContentOwnerChannel?: string | undefined;
   externalChannelId?: string | undefined;
   part: StringList;
@@ -1646,6 +1718,8 @@ export interface ThirdPartyLink {
   etag?: string | undefined;
 }
 export interface InsertThirdPartyLinksRequest extends ThirdPartyLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Channel ID to which changes should be applied, for delegation. */
   externalChannelId?: string | undefined;
   /** The *part* parameter specifies the thirdPartyLink resource parts that the API request and response will include. Supported values are linkingToken, status, and snippet. */
@@ -2893,6 +2967,8 @@ export interface Video {
   localizations?: VideoLocalizationMap | undefined;
 }
 export interface InsertVideosRequest extends Video {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter can only be used in a properly authorized request and is intended exclusively for YouTube content partners. You must also specify `onBehalfOfContentOwnerChannel` when using this parameter with `videos.insert`. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
   /** Specifies the YouTube channel ID of the channel to which a video is being added. This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication) and is intended exclusively for YouTube content partners. This parameter is required when `onBehalfOfContentOwner` is set, and can only be used in conjunction with that parameter. The request must be authorized using a CMS account linked to the content owner specified by `onBehalfOfContentOwner`, and the channel specified by `onBehalfOfContentOwnerChannel` must also be linked to that content owner. */
@@ -2911,6 +2987,8 @@ export interface InsertVideosRequest extends Video {
   mediaContentType?: string | undefined;
 }
 export interface ListActivitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   regionCode?: string | undefined;
   /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. */
   maxResults?: number | undefined;
@@ -3111,6 +3189,8 @@ export interface ActivityListResponse {
   eventId?: string | undefined;
 }
 export interface ListCaptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the Google+ Page for the channel that the request is on behalf of. */
   onBehalfOf?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an authorized request. Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. */
@@ -3136,6 +3216,8 @@ export interface CaptionListResponse {
   kind?: string | undefined;
 }
 export interface ListChannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended exclusively for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and access all their video and channel data, without having to provide authentication credentials for each individual channel. You must use OAuth 2.0 authorization when setting this parameter, and the CMS account that the user authenticates with must be linked to the specified YouTube content owner. This parameter can't be combined with the `mine` filter, and is intended for use with the `id` and `managedByMe` filters. */
   onBehalfOfContentOwner?: string | undefined;
   /** Indicates whether to return only channels owned by the authenticated user. Set this parameter to `true` to instruct the API to only return channels owned by the authenticated user. */
@@ -3444,6 +3526,8 @@ export interface ChannelListResponse {
   items: ChannelList;
 }
 export interface ListChannelSectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies a YouTube channel ID to retrieve only that channel's sections. Specify exactly one filter parameter (`channelId`, `id`, or `mine`). Requests that specify `channelId` don't require OAuth 2.0 authorization for public channels. */
   channelId?: string | undefined;
   /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. This parameter can't be combined with `mine=true`. */
@@ -3472,6 +3556,8 @@ export interface ChannelSectionListResponse {
 }
 export type ListCommentsTextFormatEnum = "textFormatUnspecified" | "html" | "plainText";
 export interface ListCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requested text format for the returned comments. Defaults to `html`. */
   textFormat?: ListCommentsTextFormatEnum | (string & {}) | undefined;
   /** Required. The `part` parameter specifies a comma-separated list of `comment` resource properties that the API response includes. Valid values are `id` and `snippet`. */
@@ -3508,6 +3594,8 @@ export type ListCommentThreadsModerationStatusEnum =
   | "rejected";
 export type ListCommentThreadsOrderEnum = "orderUnspecified" | "time" | "relevance";
 export interface ListCommentThreadsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Returns comment threads associated with the specified video ID. Specify exactly one filter parameter (`allThreadsRelatedToChannelId`, `id`, `postId`, or `videoId`). */
   videoId?: string | undefined;
   /** Returns the comment threads for all the channel comments (ie does not include comments left on videos). */
@@ -3550,6 +3638,8 @@ export interface CommentThreadListResponse {
   kind?: string | undefined;
 }
 export interface ListI18nLanguagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies the language used for text values in the API response. The default value is `en_US`. */
   hl?: string | undefined;
   /** Required. Specifies the `i18nLanguage` resource properties that the API response includes. Set the parameter value to `snippet` (or `id` to omit the `snippet` object). */
@@ -3587,6 +3677,8 @@ export interface I18nLanguageListResponse {
   items?: I18nLanguageList | undefined;
 }
 export interface ListI18nRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies the language used for text values in the API response. The default value is `en_US`. */
   hl?: string | undefined;
   /** Required. Specifies the `i18nRegion` resource properties that the API response includes. Set the parameter value to `snippet` (or `id` to return only region IDs). */
@@ -3634,6 +3726,8 @@ export type ListLiveBroadcastsBroadcastTypeEnum =
   | "event"
   | "persistent";
 export interface ListLiveBroadcastsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Filters results to broadcasts with the specified status. You must specify exactly one filter parameter per request (`broadcastStatus`, `id`, or `mine`). Valid values are `active` (live broadcasts), `all` (all broadcasts), `completed` (ended broadcasts), and `upcoming` (broadcasts that haven't started). */
   broadcastStatus?: ListLiveBroadcastsBroadcastStatusEnum | (string & {}) | undefined;
   /** Set to `true` to retrieve only broadcasts owned by the authenticated user. You must specify exactly one filter parameter per request (`broadcastStatus`, `id`, or `mine`). */
@@ -3674,6 +3768,8 @@ export interface LiveBroadcastListResponse {
   etag?: string | undefined;
 }
 export interface ListLiveChatMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the live chat for which messages should be returned. The live chat ID associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property or the [video](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_streaming_details) resource's `liveStreamingDetails.activeLiveChatId` property. */
   liveChatId: string;
   /** Specifies the localization language in which system messages, Super Sticker and gift text, and currency display strings are returned. For example, English (`en-US`, the default) formats currency as `$1.50`, whereas French (`fr`) formats it as `1,50 $`. The value must be a language code returned by [i18nLanguages.list](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list). */
@@ -3712,6 +3808,8 @@ export interface LiveChatMessageListResponse {
   visitorId?: string | undefined;
 }
 export interface ListLiveChatModeratorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the YouTube live chat for which the API returns moderators. The live chat ID associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property. */
   liveChatId: string;
   /** Required. The *part* parameter specifies the liveChatModerator resource parts that the API response will include. Supported values are id and snippet. */
@@ -3742,6 +3840,8 @@ export interface LiveChatModeratorListResponse {
   eventId?: string | undefined;
 }
 export interface ListLiveStreamsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and the specified channel must be linked to that content owner. This parameter allows content owners to authenticate once and perform actions on behalf of the specified channel without providing authentication credentials for each separate channel. */
   onBehalfOfContentOwnerChannel?: string | undefined;
   /** Required. Specifies a comma-separated list of one or more `liveStream` resource properties that the API response includes. Valid `part` names are `cdn`, `contentDetails`, `id`, `snippet`, and `status`. */
@@ -3779,6 +3879,8 @@ export interface LiveStreamListResponse {
 }
 export type ListMembersModeEnum = "listMembersModeUnknown" | "updates" | "all_current";
 export interface ListMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies which channel members to return. The default value is `all_current`. * `all_current` (default): Returns current members from newest to oldest. The end of the list is reached when the response doesn't contain a `nextPageToken`. * `updates`: Returns only members that joined, rejoined, or upgraded since the previous API call, ordered from oldest update to newest. The first call without a `pageToken` starts a new update stream and returns no members; poll with the returned `nextPageToken` before it expires to retrieve subsequent updates. Every `updates` response includes a `nextPageToken`. */
   mode?: ListMembersModeEnum | (string & {}) | undefined;
   /** Specifies a comma-separated list of YouTube channel IDs (for example, `UC_1,UC_2,UC_3`) to check the membership status of specific users. Only members in this list are included in the response, and unrecognized channel IDs are ignored. Up to 100 channel IDs can be specified per call. */
@@ -3855,6 +3957,8 @@ export interface MemberListResponse {
   etag?: string | undefined;
 }
 export interface ListMembershipsLevelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies a comma-separated list of one or more `membershipsLevel` resource parts that the API response includes. Valid values are `id` and `snippet`. The `id` property is always included in each returned resource, even if you only request `snippet`. */
   part: StringList;
 }
@@ -3893,6 +3997,8 @@ export interface MembershipsLevelListResponse {
   etag?: string | undefined;
 }
 export interface ListPlaylistImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `pageToken` parameter identifies a specific page in the result set that should be returned. In an API response, the `nextPageToken` and `prevPageToken` properties identify other pages that could be retrieved. */
   pageToken?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of a channel managed by the content owner in `onBehalfOfContentOwner`. This parameter is optional when `onBehalfOfContentOwner` is set, and can only be used together with `onBehalfOfContentOwner`. The authenticating CMS account and the specified channel must both be linked to that content owner. */
@@ -3920,6 +4026,8 @@ export interface PlaylistImageListResponse {
   pageInfo?: PageInfo | undefined;
 }
 export interface ListPlaylistItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies a specific page in the result set to return. In an API response, the `nextPageToken` and `prevPageToken` properties identify other pages that can be retrieved. Applies only when `playlistId` is specified; ignored when `id` is specified. */
   pageToken?: string | undefined;
   /** Specifies that the request returns only playlist items that contain the specified video. Applies only when `playlistId` is specified; ignored when `id` is specified. */
@@ -3956,6 +4064,8 @@ export interface PlaylistItemListResponse {
   prevPageToken?: string | undefined;
 }
 export interface ListPlaylistsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the managed channel whose playlists are being retrieved. This parameter can only be used together with `onBehalfOfContentOwner`, and is required when using `onBehalfOfContentOwner` with `mine=true`. Both the authenticating CMS account and the specified channel must be linked to the content owner identified by `onBehalfOfContentOwner`. */
   onBehalfOfContentOwnerChannel?: string | undefined;
   /** Set this parameter's value to `true` to return only playlists owned by the authenticated user. Requires OAuth 2.0 authorization, and setting `false` returns an error. Specify exactly one filter parameter (`channelId`, `id`, or `mine`). */
@@ -4032,6 +4142,8 @@ export type ListSearchVideoDurationEnum =
 export type ListSearchVideoTypeEnum = "videoTypeUnspecified" | "any" | "movie" | "episode";
 export type ListSearchVideoSyndicatedEnum = "videoSyndicatedUnspecified" | "any" | "true";
 export interface ListSearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Filter on the definition of the videos. */
   videoDefinition?: ListSearchVideoDefinitionEnum | (string & {}) | undefined;
   /** Filter on resources belonging to this channelId. */
@@ -4154,6 +4266,8 @@ export type ListSubscriptionsOrderEnum =
   | "unread"
   | "alphabetical";
 export interface ListSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. */
   maxResults?: number | undefined;
   /** Set to `true` to retrieve subscribers of the authenticated user who have made their subscriptions public, sorted in reverse chronological order (newest first), up to 1,000 results. Only `true` is supported. Requires OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId`, `id`, `mine`, `myRecentSubscribers`, or `mySubscribers`). */
@@ -4200,6 +4314,8 @@ export interface SubscriptionListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSuperChatEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the `superChatEvent` resource parts that the API response includes. Supported values are `id` and `snippet`. Both `id` and `snippet` are always returned in the response regardless of which supported value is requested. Other values return an `unknownPart` error. */
   part: StringList;
   /** Specifies the maximum number of items returned in the result set. Acceptable values are `1` to `50`, inclusive. The default value is `5`. */
@@ -4263,6 +4379,8 @@ export type ListThirdPartyLinksTypeEnum =
   | "channelToStoreLink"
   | "channelToAffiliateProgramLink";
 export interface ListThirdPartyLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Channel ID to which changes should be applied, for delegation. */
   externalChannelId?: string | undefined;
   /** Get a third party link with the given linking token. */
@@ -4281,6 +4399,8 @@ export interface ThirdPartyLinkListResponse {
   kind?: string | undefined;
 }
 export interface ListVideoAbuseReportReasonsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the `videoAbuseReportReason` resource parts that the API response includes. Supported values are `id` and `snippet`. Setting `part=snippet` also includes the `id` property in each returned resource. To request multiple parts, pass repeated `part` query parameters (for example, `part=id&part=snippet`) rather than a comma-separated list. */
   part: StringList;
   /** Specifies the language used for text values in the API response. The default value is `en-US`. Specify a hyphenated language code supported by YouTube, such as `en-US`, `es`, or `fr` (available from the [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list) method). Unsupported language codes return an HTTP 400 error; underscore locale identifiers such as `fr_FR` fall back to English (`en-US`). */
@@ -4325,6 +4445,8 @@ export interface VideoAbuseReportReasonListResponse {
   items?: VideoAbuseReportReasonList | undefined;
 }
 export interface ListVideoCategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the `videoCategory` resource properties that the API response includes. Valid values are `id` and `snippet` (the response includes `snippet` even when only `id` is specified). */
   part: StringList;
   /** Specifies a comma-separated list of video category IDs for the resources to retrieve (without spaces around commas), or specify `id` multiple times (up to 50 IDs by default). Specify exactly one filter parameter (`id` or `regionCode`). Unrecognized category IDs are omitted from the response. */
@@ -4377,6 +4499,8 @@ export interface VideoCategoryListResponse {
 export type ListVideosMyRatingEnum = "none" | "like" | "dislike";
 export type ListVideosChartEnum = "chartUnspecified" | "mostPopular";
 export interface ListVideosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies the localization language for metadata in `snippet.localized`. The value must be a language code from [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list) (for example, `en-GB` or `es-419`; see [`i18nLanguages`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages)). Falls back to default-language metadata if no localization exists. */
   hl?: string | undefined;
   /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter can only be used in a properly authorized request and is intended exclusively for YouTube content partners. It allows content owners that own and manage multiple YouTube channels to authenticate once and access their video and channel data without providing separate authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
@@ -4424,12 +4548,16 @@ export interface VideoListResponse {
   items: VideoList;
 }
 export interface MarkAsSpamCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Flags the comments with the given IDs as spam in the caller's opinion. */
   id: StringList;
 }
 export interface MarkAsSpamCommentsResponse {}
 export type RateVideosRatingEnum = "none" | "like" | "dislike";
 export interface RateVideosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the rating to record: `like` or `dislike` to set a rating, or `none` to remove any rating the authenticated user previously set for the video. */
   rating: RateVideosRatingEnum | (string & {});
   /** Required. Specifies the YouTube video ID of the video that is being rated or having its rating removed. */
@@ -4449,6 +4577,8 @@ export interface VideoAbuseReport {
   secondaryReasonId?: string | undefined;
 }
 export interface ReportAbuseVideosRequest extends VideoAbuseReport {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
 }
@@ -4459,6 +4589,8 @@ export type SetModerationStatusCommentsModerationStatusEnum =
   | "likelySpam"
   | "rejected";
 export interface SetModerationStatusCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `id` parameter specifies a comma-separated list of IDs that identify the comments whose moderation status is being updated. Specify at most 50 comment IDs per request. */
   id: StringList;
   /** Required. Specifies the requested moderation status. Valid values are `heldForReview`, `published`, and `rejected`. Setting a top-level comment's moderation status to `rejected` also hides all of its replies. Comments can have statuses, such as `likelySpam`, that you can't set through this method. After a comment's moderation status is set to `rejected`, it can't be changed to `published`. */
@@ -4468,6 +4600,8 @@ export interface SetModerationStatusCommentsRequest {
 }
 export interface SetModerationStatusCommentsResponse {}
 export interface SetThumbnailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `videoId` parameter specifies a YouTube video ID for which the custom video thumbnail is being provided. */
   videoId: string;
   /** This parameter is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
@@ -4527,6 +4661,8 @@ export interface InvideoBranding {
   timing?: InvideoTiming | undefined;
 }
 export interface SetWatermarksRequest extends InvideoBranding {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and manage linked channels without authenticating separately for each channel. The authenticating CMS account must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
   /** Required. Specifies the YouTube channel ID for which the watermark is being provided. The authenticated user must have write permission on the specified channel. */
@@ -4538,6 +4674,8 @@ export interface SetWatermarksRequest extends InvideoBranding {
 }
 export interface SetWatermarksResponse {}
 export interface StreamYoutubeV3LiveChatMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the live chat for which messages should be returned. The live chat ID associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property or the [video](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_streaming_details) resource's `liveStreamingDetails.activeLiveChatId` property. */
   liveChatId?: string | undefined;
   /** Specifies the square dimensions, in pixels, of user profile images returned in `authorDetails.profileImageUrl`. Acceptable values are `16` to `720`, inclusive. The default value is `88` (88px by 88px); out-of-range values on `liveChatMessages.streamList` fall back to `88`. */
@@ -4557,6 +4695,8 @@ export type TransitionLiveBroadcastsBroadcastStatusEnum =
   | "live"
   | "complete";
 export interface TransitionLiveBroadcastsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
   onBehalfOfContentOwnerChannel?: string | undefined;
   /** Required. The status to assign to the broadcast. Valid values are `complete` (the broadcast is over and YouTube stops transmitting video), `live` (the broadcast is visible to its audience), and `testing` (start testing the broadcast; YouTube transmits video to the monitor stream, valid only when `contentDetails.monitorStream.enableMonitorStream` is `true`). Before changing status to `testing` or `live`, verify that the bound stream's `status.streamStatus` is `active`. */
@@ -4570,12 +4710,16 @@ export interface TransitionLiveBroadcastsRequest {
 }
 export type TransitionLiveChatMessagesStatusEnum = "statusUnspecified" | "closed";
 export interface TransitionLiveChatMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The target status for the chat message event. You can only transition to `closed` (ending the poll), and the poll's `snippet.pollDetails.status` must be `active`. */
   status?: TransitionLiveChatMessagesStatusEnum | (string & {}) | undefined;
   /** Required. The ID that uniquely identifies the chat message event to transition. */
   id?: string | undefined;
 }
 export interface UnsetWatermarksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the YouTube channel ID for which the watermark is being removed. The authenticated user must have write permission on the specified channel. */
   channelId: string;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and manage linked channels without authenticating separately for each channel. The authenticating CMS account must be linked to the specified YouTube content owner. */
@@ -4583,6 +4727,8 @@ export interface UnsetWatermarksRequest {
 }
 export interface UnsetWatermarksResponse {}
 export interface UpdateCaptionsRequest extends Caption {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files must include timing information. */
   sync?: boolean | undefined;
   /** Required. Identifies both the properties that the write operation sets and the properties that the API response includes. Set the value to `snippet` (or `id,snippet`) whenever the request body includes the `snippet` object, such as when updating `snippet.isDraft`; otherwise, the request fails with `400 unexpectedPart`. If the body omits `snippet`, set the value to `id`. Valid values are `id` and `snippet`. */
@@ -4597,22 +4743,30 @@ export interface UpdateCaptionsRequest extends Caption {
   mediaContentType?: string | undefined;
 }
 export interface UpdateChannelsRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates that the authenticated user is acting on behalf of the content owner specified in the parameter value. This parameter is intended exclusively for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and access all their video and channel data, without having to provide authentication credentials for each individual channel. You must use OAuth 2.0 authorization when setting this parameter, and the actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. If this parameter is omitted, a request authenticated with credentials for a CMS content owner user acting on a managed channel executes under the authenticated user's direct context and returns an HTTP 403 Forbidden error. */
   onBehalfOfContentOwner?: string | undefined;
   /** Required. Serves two purposes in this operation: it identifies the properties that the write operation sets as well as the properties that the API response includes. The API allows the parameter value to include `brandingSettings`, `localizations`, `status`, and `id`. You must update `brandingSettings` in a separate request; it can't be combined with other updatable parts in a single request. You can combine `localizations` and `status` in the same request. Each updatable part listed in this parameter must also be included in the request body, and every updatable part present in the request body must be listed in this parameter. This method overrides existing values for all mutable properties contained in the specified parts. */
   part: StringList;
 }
 export interface UpdateChannelSectionsRequest extends ChannelSection {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Serves two purposes in this operation: identifies the properties that the write operation sets and the properties that the API response includes. Valid values are `contentDetails`, `id`, and `snippet`. You must include `snippet`, and you must also include `contentDetails` when `snippet.type` is `singlePlaylist`, `multiplePlaylists`, or `multipleChannels`. */
   part: StringList;
   /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface UpdateCommentsRequest extends Comment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `part` parameter identifies the properties that the API response includes. You must include at least `snippet` in the parameter value, because that part contains all of the properties that the API request can update. Valid values are `id` and `snippet`. */
   part: StringList;
 }
 export interface UpdateLiveBroadcastsRequest extends LiveBroadcast {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the properties that the write operation sets as well as the properties that the API response includes. Settable parts are `contentDetails`, `monetizationDetails`, `snippet`, and `status`. Response parts are `contentDetails`, `id`, `monetizationDetails`, `snippet`, `statistics`, and `status`. Properties omitted from a specified writable part generally keep their existing values, except that omitting `snippet.scheduledStartTime` fails, omitting `contentDetails.monitorStream.enableMonitorStream` (or `broadcastStreamDelayMs` when the monitor stream is enabled) fails, and omitting closed-caption settings disables captions before testing. */
   part: StringList;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
@@ -4621,6 +4775,8 @@ export interface UpdateLiveBroadcastsRequest extends LiveBroadcast {
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface UpdateLiveStreamsRequest extends LiveStream {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and the specified channel must be linked to that content owner. This parameter allows content owners to authenticate once and perform actions on behalf of the specified channel without providing authentication credentials for each separate channel. */
   onBehalfOfContentOwnerChannel?: string | undefined;
   /** This parameter is intended exclusively for YouTube content partners. Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. To target a channel managed by the content owner, also specify `onBehalfOfContentOwnerChannel`; without it, the request targets the authenticated user's own channel. */
@@ -4629,6 +4785,8 @@ export interface UpdateLiveStreamsRequest extends LiveStream {
   part: StringList;
 }
 export interface UpdatePlaylistImagesRequest extends PlaylistImage {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Unsupported on `playlistImages.update`. Passing `part` fails with `400 unexpectedPart`. */
   part?: StringList | undefined;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. */
@@ -4639,24 +4797,32 @@ export interface UpdatePlaylistImagesRequest extends PlaylistImage {
   mediaContentType?: string | undefined;
 }
 export interface UpdatePlaylistItemsRequest extends PlaylistItem {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies both the properties that the write operation sets and the properties that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`. The value must include `snippet`, and any part populated in the request body (other than `id`) must also be listed in `part`. Updating a part overwrites mutable properties in that part. For example, if `part` includes `contentDetails`, `contentDetails.note` is updated to the value in the request body or cleared if omitted. On a manually sorted playlist, omitting `snippet.position` moves the item to position `0`. */
   part: StringList;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The authenticating CMS account must be [linked to the specified content owner](https://support.google.com/youtube/answer/4524878). */
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface UpdatePlaylistsRequest extends Playlist {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the `playlist` resource properties that the write operation sets as well as the properties that the API response includes. Valid values are `contentDetails`, `id`, `localizations`, `player`, `snippet`, and `status`. You must include `snippet` and any other writable part (`status` or `localizations`) provided in the request body. Omitted `snippet.description`, `snippet.defaultLanguage`, and `localizations` values are cleared, while omitted `status.privacyStatus` and `status.podcastStatus` values are preserved. */
   part: StringList;
   /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and manage playlists for linked channels. */
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface UpdateThirdPartyLinksRequest extends ThirdPartyLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Channel ID to which changes should be applied, for delegation. */
   externalChannelId?: string | undefined;
   /** The *part* parameter specifies the thirdPartyLink resource parts that the API request and response will include. Supported values are linkingToken, status, and snippet. */
   part: StringList;
 }
 export interface UpdateVideosRequest extends Video {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Serves two purposes in this operation: it identifies the properties that the write operation sets as well as the properties that the API response includes. Valid values are `brandPartner`, `contentDetails`, `fileDetails`, `id`, `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`, `player`, `processingDetails`, `recordingDetails`, `snippet`, `statistics`, `status`, `suggestions`, and `topicDetails`. When updating a writable part, omitted properties are cleared or reset to their defaults except for the preserved fields listed in the method description (including the `status.privacyStatus` requirement for forced-private and members-only videos). Parts that don't contain writable values (such as `statistics`) are still included in the API response when specified. */
   part: StringList;
   /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter can only be used in a properly authorized request and is intended exclusively for YouTube content partners. It allows content owners that own and manage multiple YouTube channels to authenticate once and access their video and channel data without providing separate authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
@@ -6226,6 +6392,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -6242,6 +6409,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -6258,6 +6426,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -6274,6 +6443,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
@@ -6292,6 +6462,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6309,6 +6480,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6326,6 +6498,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6343,6 +6516,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -6359,6 +6533,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           linkingToken: S.String.pipe(T.Query(), T.SensitiveValue({})),
           type: S.String.pipe(T.Query()),
           externalChannelId: S.optional(S.String.pipe(T.Query())),
@@ -6378,6 +6553,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6395,6 +6571,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           tfmt: S.optional(S.String.pipe(T.Query())),
           tlang: S.optional(S.String.pipe(T.Query())),
@@ -6415,6 +6592,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: __S(1536, __c48, 0).pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6451,6 +6629,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6511,6 +6690,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(421, __c13, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
@@ -6530,6 +6710,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(481, __c15, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOf: S.optional(S.String.pipe(T.Query())),
             sync: S.optional(S.Boolean.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
@@ -6598,6 +6779,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(512, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             channelId: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
@@ -6626,6 +6808,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(581, __c18, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
@@ -6698,6 +6881,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(673, __c21, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
@@ -6761,6 +6945,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(770, __c24, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
@@ -6828,6 +7013,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(800, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
@@ -6850,6 +7036,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(2093, __c65, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
@@ -6889,6 +7076,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(865, __c27, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
@@ -6921,6 +7109,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(1010, __c31, 18),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
@@ -7124,6 +7313,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1057, __c33, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
@@ -7163,6 +7353,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1128, __c35, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
@@ -7263,6 +7454,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1185, __c37, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
@@ -7312,6 +7504,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7392,6 +7585,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1380, __c43, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
@@ -7477,6 +7671,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1443, __c45, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
@@ -7549,6 +7744,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(1472, __c46, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             externalChannelId: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
@@ -7568,6 +7764,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
@@ -7635,6 +7832,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1606, __c50, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             externalChannelId: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
@@ -7714,6 +7912,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1693, __c52, 29),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             notifySubscribers: S.optional(S.Boolean.pipe(T.Query())),
@@ -8081,6 +8280,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           regionCode: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8222,6 +8422,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOf: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
@@ -8254,6 +8455,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           mine: S.optional(S.Boolean.pipe(T.Query())),
           categoryId: S.optional(S.String.pipe(T.Query())),
@@ -8495,6 +8697,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           channelId: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           mine: S.optional(S.Boolean.pipe(T.Query())),
@@ -8528,6 +8731,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           textFormat: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
@@ -8562,6 +8766,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           videoId: S.optional(S.String.pipe(T.Query())),
           channelId: S.optional(S.String.pipe(T.Query())),
           textFormat: S.optional(S.String.pipe(T.Query())),
@@ -8603,6 +8808,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           hl: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
         }).pipe(
@@ -8648,6 +8854,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           hl: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
         }).pipe(
@@ -8693,6 +8900,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           streamId: S.optional(S.String.pipe(T.Query())),
@@ -8872,6 +9080,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           broadcastStatus: S.optional(S.String.pipe(T.Query())),
           mine: S.optional(S.Boolean.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
@@ -8912,6 +9121,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           liveChatId: S.String.pipe(T.Query()),
           hl: S.optional(S.String.pipe(T.Query())),
           profileImageSize: S.optional(S.Number.pipe(T.Query())),
@@ -8955,6 +9165,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           liveChatId: S.String.pipe(T.Query()),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8990,6 +9201,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -9028,6 +9240,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
           filterByMemberChannelId: S.optional(S.String.pipe(T.Query())),
           hasAccessToLevel: S.optional(S.String.pipe(T.Query())),
@@ -9107,6 +9320,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -9157,6 +9371,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
@@ -9190,6 +9405,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           videoId: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
@@ -9228,6 +9444,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           mine: S.optional(S.Boolean.pipe(T.Query())),
           id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
@@ -9268,6 +9485,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           videoDefinition: S.optional(S.String.pipe(T.Query())),
           channelId: S.optional(S.String.pipe(T.Query())),
           topicId: S.optional(S.String.pipe(T.Query())),
@@ -9352,6 +9570,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           onBehalfOf: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
@@ -9376,6 +9595,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           myRecentSubscribers: S.optional(S.Boolean.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
@@ -9419,6 +9639,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -9477,6 +9698,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           externalChannelId: S.optional(S.String.pipe(T.Query())),
           linkingToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           part: __S(1536, __c48, 0).pipe(T.Query()),
@@ -9506,6 +9728,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           hl: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -9560,6 +9783,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           hl: S.optional(S.String.pipe(T.Query())),
@@ -9612,6 +9836,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           hl: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           maxHeight: S.optional(S.Number.pipe(T.Query())),
@@ -9656,6 +9881,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: __S(1536, __c48, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -9672,6 +9898,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           rating: S.String.pipe(T.Query()),
           id: S.String.pipe(T.Query()),
         }).pipe(
@@ -9701,6 +9928,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -9718,6 +9946,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: __S(1536, __c48, 0).pipe(T.Query()),
           moderationStatus: S.String.pipe(T.Query()),
           banAuthor: S.optional(S.Boolean.pipe(T.Query())),
@@ -9736,6 +9965,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -9753,6 +9983,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           videoId: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           media: S.optional(RawBody.pipe(T.Media())),
@@ -9816,6 +10047,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2914, __c91, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             channelId: S.String.pipe(T.Query()),
             media: S.optional(RawBody.pipe(T.Media())),
@@ -9841,6 +10073,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           liveChatId: S.optional(S.String.pipe(T.Query())),
           profileImageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -9862,6 +10095,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           broadcastStatus: S.String.pipe(T.Query()),
           part: __S(1536, __c48, 0).pipe(T.Query()),
@@ -9882,6 +10116,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -9899,6 +10134,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           channelId: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -9918,6 +10154,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(481, __c15, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sync: S.optional(S.Boolean.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOf: S.optional(S.String.pipe(T.Query())),
@@ -9947,6 +10184,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(1844, __c57, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
@@ -9967,6 +10205,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(581, __c18, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
@@ -9987,6 +10226,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(673, __c21, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
@@ -10004,6 +10244,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -10022,6 +10263,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(2093, __c65, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
@@ -10043,6 +10285,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(1128, __c35, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
@@ -10064,6 +10307,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(1185, __c37, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             media: S.optional(RawBody.pipe(T.Media())),
@@ -10091,6 +10335,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10111,6 +10356,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(1380, __c43, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10131,6 +10377,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(1606, __c50, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             externalChannelId: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
@@ -10151,6 +10398,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(1693, __c52, 29),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
@@ -10169,6 +10417,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),

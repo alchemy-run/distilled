@@ -102,6 +102,8 @@ export class NotFound
   ) {}
 
 export interface DeleteWebResourceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of a verified site or domain. */
   id: string;
 }
@@ -118,7 +120,10 @@ export interface SiteVerificationWebResourceGettokenRequest {
   /** The verification method that will be used to verify this site. For sites, 'FILE' or 'META' methods may be used. For domains, only 'DNS' may be used. */
   verificationMethod?: string | undefined;
 }
-export interface GetTokenWebResourceRequest extends SiteVerificationWebResourceGettokenRequest {}
+export interface GetTokenWebResourceRequest extends SiteVerificationWebResourceGettokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface SiteVerificationWebResourceGettokenResponse {
   /** The verification method to use in conjunction with this token. For FILE, the token should be placed in the top-level directory of the site, stored inside a file of the same name. For META, the token should be placed in the HEAD tag of the default page that is loaded for the site. For DNS, the token should be placed in a TXT record of the domain. */
   method?: string | undefined;
@@ -126,6 +131,8 @@ export interface SiteVerificationWebResourceGettokenResponse {
   token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetWebResourceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of a verified site or domain. */
   id: string;
 }
@@ -145,20 +152,29 @@ export interface SiteVerificationWebResourceResource {
   site?: SiteVerificationWebResourceResourceSite | undefined;
 }
 export interface InsertWebResourceRequest extends SiteVerificationWebResourceResource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The method to use for verifying a site or domain. */
   verificationMethod: string;
 }
-export interface ListWebResourceRequest {}
+export interface ListWebResourceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type SiteVerificationWebResourceResourceList = Array<SiteVerificationWebResourceResource>;
 export interface SiteVerificationWebResourceListResponse {
   /** The list of sites that are owned by the authenticated user. */
   items?: SiteVerificationWebResourceResourceList | undefined;
 }
 export interface PatchWebResourceRequest extends Omit<SiteVerificationWebResourceResource, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of a verified site or domain. */
   id: string;
 }
 export interface UpdateWebResourceRequest extends Omit<SiteVerificationWebResourceResource, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of a verified site or domain. */
   id: string;
 }
@@ -334,6 +350,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(25, __c6, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -353,6 +370,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(25, __c6, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -370,6 +388,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -394,7 +413,12 @@ function __c3(j: number): any {
       ).annotate({ identifier: "SiteVerificationWebResourceGettokenRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(12, __c3, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(12, __c3, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "token",
@@ -427,6 +451,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -459,6 +484,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(25, __c6, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             verificationMethod: S.String.pipe(T.Query()),
           }),
         ).pipe(
@@ -475,7 +501,9 @@ function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "webResource",

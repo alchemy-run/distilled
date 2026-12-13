@@ -120,6 +120,8 @@ export interface Profile {
   duration?: string | undefined;
 }
 export interface CreateOfflineProjectsProfilesRequest extends Profile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Parent project to create the profile in. */
   parent: string;
 }
@@ -143,10 +145,14 @@ export interface CreateProfileRequest {
   deployment?: Deployment | undefined;
 }
 export interface CreateProjectsProfilesRequest extends CreateProfileRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Parent project to create the profile in. */
   parent: string;
 }
 export interface ListProjectsProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of profiles. Format: projects/{user_project_id} */
   parent: string;
   /** Optional. The maximum number of items to return. Default page_size is 1000. Max limit is 1000. */
@@ -165,6 +171,8 @@ export interface ListProfilesResponse {
   skippedProfiles?: number | undefined;
 }
 export interface PatchProjectsProfilesRequest extends Omit<Profile, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field mask used to specify the fields to be overwritten. Currently only profile_bytes and labels fields are supported by UpdateProfile, so only those fields can be specified in the mask. When no mask is provided, all fields are overwritten. */
   updateMask?: string | undefined;
   /** Output only. Opaque, server-assigned, unique ID for this profile. */
@@ -260,6 +268,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(6, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -314,6 +323,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(9, __c2, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -331,6 +341,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -361,6 +372,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(6, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),

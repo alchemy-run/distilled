@@ -97,7 +97,10 @@ export interface QueryHistoryRequest {
   /** The url pattern "url" refers to a url pattern that is any arbitrary url. Examples: "https://example.com/", "https://cloud.google.com/why-google-cloud/" */
   url?: string | undefined;
 }
-export interface QueryHistoryRecordRecordsRequest extends QueryHistoryRequest {}
+export interface QueryHistoryRecordRecordsRequest extends QueryHistoryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Chromeuxreport_Date {
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
@@ -195,7 +198,10 @@ export interface QueryRequest {
   /** The url pattern "url" refers to a url pattern that is any arbitrary url. Examples: "https://example.com/", "https://cloud.google.com/why-google-cloud/" */
   url?: string | undefined;
 }
-export interface QueryRecordRecordsRequest extends QueryRequest {}
+export interface QueryRecordRecordsRequest extends QueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type KeyFormFactorEnum = "ALL_FORM_FACTORS" | "PHONE" | "DESKTOP" | "TABLET";
 /** Key defines all the dimensions that identify this record as unique. */
 export interface Key {
@@ -306,7 +312,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "QueryHistoryRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(0, __c0, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(0, __c0, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/records:queryHistoryRecord",
@@ -421,7 +432,12 @@ function __c2(j: number): any {
       ).annotate({ identifier: "QueryRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(32, __c2, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(32, __c2, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/records:queryRecord",

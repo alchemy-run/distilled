@@ -87,6 +87,8 @@ export class NotFound
 /** Request message for CancelSubmission. */
 export interface CancelSubmissionRequest {}
 export interface CancelSubmissionPublishersItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the item to cancel the submission of in the form `publishers/{publisherId}/items/{itemId}` */
   name: string;
   /** Request body */
@@ -95,6 +97,8 @@ export interface CancelSubmissionPublishersItemsRequest {
 /** Response message for `CancelSubmission`. */
 export interface CancelSubmissionResponse {}
 export interface FetchReviewsPublishersItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The item resource name whose reviews are being fetched. Format: publishers/{publisher_id}/items/{item_id} */
   name: string;
   /** Optional. A page token, received from a previous `FetchItemReviews` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchItemReviews` must match the call that provided the page token. */
@@ -135,6 +139,8 @@ export interface FetchItemReviewsResponse {
   nextPageToken?: string | undefined;
 }
 export interface FetchStatusPublishersItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the item to retrieve the status of in the form `publishers/{publisherId}/items/{itemId}` */
   name: string;
 }
@@ -187,6 +193,8 @@ export interface FetchItemStatusResponse {
   publishedItemRevisionStatus?: ItemRevisionStatus | undefined;
 }
 export interface GetRatingSummaryPublishersItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the rating summary to retrieve. Format: publishers/{publisher}/items/{item}/ratingSummary */
   name: string;
 }
@@ -233,6 +241,8 @@ export interface PublishItemRequest {
   blockOnWarnings?: boolean | undefined;
 }
 export interface PublishPublishersItemsRequest extends PublishItemRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the item in the form `publishers/{publisherId}/items/{itemId}` */
   name: string;
 }
@@ -270,6 +280,8 @@ export interface PublishItemResponse {
 }
 export type StringList = Array<string>;
 export interface QueryMetricsPublishersItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   "timeSpec.lastDate.month"?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
@@ -341,6 +353,8 @@ export interface RollbackItemRequest {
   rollbackReason?: string | undefined;
 }
 export interface RollbackPublishersItemsRequest extends RollbackItemRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the item to rollback in the form `publishers/{publisherId}/items/{itemId}` */
   name: string;
 }
@@ -352,6 +366,8 @@ export interface SetPublishedDeployPercentageRequest {
   deployPercentage?: number | undefined;
 }
 export interface SetPublishedDeployPercentagePublishersItemsRequest extends SetPublishedDeployPercentageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the item to update the published revision of in the form `publishers/{publisherId}/items/{itemId}` */
   name: string;
 }
@@ -360,6 +376,8 @@ export interface SetPublishedDeployPercentageResponse {}
 /** Request message for UploadItemPackage. */
 export type UploadItemPackageRequest = CancelSubmissionRequest;
 export interface UploadMediaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the item to upload the new package to in the form `publishers/{publisherId}/items/{itemId}` */
   name: string;
   /** Request body */
@@ -584,6 +602,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -603,6 +622,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(72, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -620,6 +640,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(32, __c4, 0).pipe(T.HttpBody())),
           media: S.optional(RawBody.pipe(T.Media())),
@@ -653,6 +674,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(32, __c4, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -676,6 +698,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -722,6 +745,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -767,6 +791,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -810,6 +835,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(65, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -863,6 +889,7 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "timeSpec.lastDate.month": S.optional(S.Number.pipe(T.Query())),
           "timeSpec.firstDate.month": S.optional(S.Number.pipe(T.Query())),
           metrics: S.optional(__S(80, __c10, 0).pipe(T.Query())),

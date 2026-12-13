@@ -102,6 +102,8 @@ export class NotFound
   ) {}
 
 export interface AcknowledgeNotificationSetEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The notification set ID as returned by Enterprises.PullNotificationSet. This must be provided. */
   notificationSetId?: string | undefined;
 }
@@ -121,6 +123,8 @@ export interface ProductsApproveRequest {
   approvalUrlInfo?: ApprovalUrlInfo | undefined;
 }
 export interface ApproveProductsRequest extends ProductsApproveRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the product. */
@@ -128,6 +132,8 @@ export interface ApproveProductsRequest extends ProductsApproveRequest {
 }
 export interface ApproveProductsResponse {}
 export interface CompleteSignupEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Enterprise token appended to the Callback URL. */
   enterpriseToken?: string | Redacted.Redacted<string> | undefined;
   /** The Completion token initially returned by GenerateSignupUrl. */
@@ -206,6 +212,8 @@ export interface EnrollmentToken {
   googleAuthenticationOptions?: EnrollmentTokenGoogleAuthenticationOptions | undefined;
 }
 export interface CreateEnrollmentTokensRequest extends EnrollmentToken {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the enterprise. */
   enterpriseId: string;
 }
@@ -259,6 +267,8 @@ export interface AdministratorWebTokenSpec {
   zeroTouch?: AdministratorWebTokenSpecZeroTouch | undefined;
 }
 export interface CreateWebTokenEnterprisesRequest extends AdministratorWebTokenSpec {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
@@ -268,6 +278,8 @@ export interface AdministratorWebToken {
   token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface DeleteEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the entitlement (a product ID), e.g. "app:com.google.android.gm". */
@@ -277,6 +289,8 @@ export interface DeleteEntitlementsRequest {
 }
 export interface DeleteEntitlementsResponse {}
 export interface DeleteInstallsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the enterprise. */
@@ -288,6 +302,8 @@ export interface DeleteInstallsRequest {
 }
 export interface DeleteInstallsResponse {}
 export interface DeleteManagedconfigurationsfordeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The Android ID of the device. */
@@ -299,6 +315,8 @@ export interface DeleteManagedconfigurationsfordeviceRequest {
 }
 export interface DeleteManagedconfigurationsfordeviceResponse {}
 export interface DeleteManagedconfigurationsforuserRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
@@ -308,6 +326,8 @@ export interface DeleteManagedconfigurationsforuserRequest {
 }
 export interface DeleteManagedconfigurationsforuserResponse {}
 export interface DeleteServiceaccountkeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the key. */
@@ -315,6 +335,8 @@ export interface DeleteServiceaccountkeysRequest {
 }
 export interface DeleteServiceaccountkeysResponse {}
 export interface DeleteStorelayoutclustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the page. */
@@ -324,6 +346,8 @@ export interface DeleteStorelayoutclustersRequest {
 }
 export interface DeleteStorelayoutclustersResponse {}
 export interface DeleteStorelayoutpagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the page. */
   pageId: string;
   /** The ID of the enterprise. */
@@ -331,6 +355,8 @@ export interface DeleteStorelayoutpagesRequest {
 }
 export interface DeleteStorelayoutpagesResponse {}
 export interface DeleteUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the user. */
@@ -338,6 +364,8 @@ export interface DeleteUsersRequest {
 }
 export interface DeleteUsersResponse {}
 export interface DeleteWebappsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the web app. */
   webAppId: string;
   /** The ID of the enterprise. */
@@ -345,10 +373,14 @@ export interface DeleteWebappsRequest {
 }
 export interface DeleteWebappsResponse {}
 export interface EnrollEnterprisesRequest extends Enterprise {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The token provided by the enterprise to register the EMM. */
   token: string | Redacted.Redacted<string>;
 }
 export interface ForceReportUploadDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the device. */
@@ -358,6 +390,8 @@ export interface ForceReportUploadDevicesRequest {
 }
 export interface ForceReportUploadDevicesResponse {}
 export interface GenerateApprovalUrlProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the product. */
   productId: string;
   /** The BCP 47 language code used for permission names and descriptions in the returned iframe, for instance "en-US". */
@@ -370,6 +404,8 @@ export interface ProductsGenerateApprovalUrlResponse {
   url?: string | undefined;
 }
 export interface GenerateAuthenticationTokenUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the enterprise. */
@@ -382,6 +418,8 @@ export interface AuthenticationToken {
 }
 export type StringList = Array<string>;
 export interface GenerateEnterpriseUpgradeUrlEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Email address used to prefill the admin field of the enterprise signup form as part of the upgrade process. This value is a hint only and can be altered by the user. Personal email addresses are not allowed. If `allowedDomains` is non-empty then this must belong to one of the `allowedDomains`. */
   adminEmail?: string | undefined;
   /** Required. The ID of the enterprise. */
@@ -395,6 +433,8 @@ export interface GenerateEnterpriseUpgradeUrlResponse {
   url?: string | undefined;
 }
 export interface GenerateSignupUrlEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The callback URL to which the Admin will be redirected after successfully creating an enterprise. Before redirecting there the system will add a single query parameter to this URL named "enterpriseToken" which will contain an opaque token to be used for the CompleteSignup request. Beware that this means that the URL will be parsed, the parameter added and then a new URL formatted, i.e. there may be some minor formatting changes and, more importantly, the URL must be well-formed so that it can be parsed. */
   callbackUrl?: string | undefined;
   /** Optional. A list of domains that are permitted for the admin email. The IT admin cannot enter an email address with a domain name that is not in this list. Subdomains of domains in this list are not allowed but can be allowed by adding a second entry which has `*.` prefixed to the domain name (e.g. *.example.com). If the field is not present or is an empty list then the IT admin is free to use any valid domain name. Personal email domains are always allowed, but will result in the creation of a managed Google Play Accounts enterprise. */
@@ -412,6 +452,8 @@ export interface SignupInfo {
   completionToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetAppRestrictionsSchemaProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The BCP47 tag for the user's preferred language (e.g. "en-US", "de"). */
@@ -478,6 +520,8 @@ export interface AppRestrictionsSchema {
   restrictions?: AppRestrictionsSchemaRestrictionList | undefined;
 }
 export interface GetAvailableProductSetUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the enterprise. */
@@ -516,6 +560,8 @@ export interface ProductSet {
   productId?: StringList | undefined;
 }
 export interface GetDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the enterprise. */
@@ -748,10 +794,14 @@ export interface Device {
   device?: string | undefined;
 }
 export interface GetEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
 export interface GetEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the entitlement (a product ID), e.g. "app:com.google.android.gm". */
@@ -768,6 +818,8 @@ export interface Entitlement {
   productId?: string | undefined;
 }
 export interface GetGrouplicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the product the group license is for, e.g. "app:com.google.android.gm". */
   groupLicenseId: string;
   /** The ID of the enterprise. */
@@ -795,6 +847,8 @@ export interface GroupLicense {
   acquisitionKind?: GroupLicenseAcquisitionKindEnum | undefined;
 }
 export interface GetInstallsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the product represented by the install, e.g. "app:com.google.android.gm". */
@@ -815,6 +869,8 @@ export interface Install {
   productId?: string | undefined;
 }
 export interface GetManagedconfigurationsfordeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
   managedConfigurationForDeviceId: string;
   /** The Android ID of the device. */
@@ -825,6 +881,8 @@ export interface GetManagedconfigurationsfordeviceRequest {
   enterpriseId: string;
 }
 export interface GetManagedconfigurationsforuserRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
   managedConfigurationForUserId: string;
   /** The ID of the enterprise. */
@@ -833,6 +891,8 @@ export interface GetManagedconfigurationsforuserRequest {
   userId: string;
 }
 export interface GetPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The BCP47 tag for the user's preferred language (e.g. "en-US", "de") */
   language?: string | undefined;
   /** The ID of the permission. */
@@ -848,6 +908,8 @@ export interface Permission {
   name?: string | undefined;
 }
 export interface GetPermissionsProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the product. */
   productId: string;
   /** The ID of the enterprise. */
@@ -870,6 +932,8 @@ export interface ProductPermissions {
   productId?: string | undefined;
 }
 export interface GetProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The BCP47 tag for the user's preferred language (e.g. "en-US", "de"). */
@@ -979,6 +1043,8 @@ export interface Product {
 }
 export type GetServiceAccountEnterprisesKeyTypeEnum = "googleCredentials" | "pkcs12";
 export interface GetServiceAccountEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The type of credential to return with the service account. Required. */
@@ -1004,6 +1070,8 @@ export interface ServiceAccount {
   key?: ServiceAccountKey | undefined;
 }
 export interface GetStateDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the enterprise. */
@@ -1018,6 +1086,8 @@ export interface DeviceState {
   accountState?: DeviceStateAccountStateEnum | (string & {}) | undefined;
 }
 export interface GetStorelayoutclustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the page. */
@@ -1045,6 +1115,8 @@ export interface StoreCluster {
   name?: LocalizedTextList | undefined;
 }
 export interface GetStoreLayoutEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
@@ -1057,6 +1129,8 @@ export interface StoreLayout {
   homepageId?: string | undefined;
 }
 export interface GetStorelayoutpagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the page. */
   pageId: string;
   /** The ID of the enterprise. */
@@ -1072,6 +1146,8 @@ export interface StorePage {
   id?: string | undefined;
 }
 export interface GetUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the enterprise. */
@@ -1095,6 +1171,8 @@ export interface User {
   primaryEmail?: string | undefined;
 }
 export interface GetWebappsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the web app. */
@@ -1129,28 +1207,40 @@ export interface WebApp {
   webAppId?: string | undefined;
 }
 export interface InsertServiceaccountkeysRequest extends ServiceAccountKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
 export interface InsertStorelayoutclustersRequest extends StoreCluster {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the page. */
   pageId: string;
 }
 export interface InsertStorelayoutpagesRequest extends StorePage {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
 export interface InsertUsersRequest extends User {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
 export interface InsertWebappsRequest extends WebApp {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
 export interface ListDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the user. */
@@ -1162,6 +1252,8 @@ export interface DevicesListResponse {
   device?: DeviceList | undefined;
 }
 export interface ListEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The exact primary domain name of the enterprise to look up. */
   domain: string;
 }
@@ -1171,6 +1263,8 @@ export interface EnterprisesListResponse {
   enterprise?: EnterpriseList | undefined;
 }
 export interface ListEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the enterprise. */
@@ -1182,6 +1276,8 @@ export interface EntitlementsListResponse {
   entitlement?: EntitlementList | undefined;
 }
 export interface ListGrouplicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
@@ -1191,6 +1287,8 @@ export interface GroupLicensesListResponse {
   groupLicense?: GroupLicenseList | undefined;
 }
 export interface ListGrouplicenseusersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the product the group license is for, e.g. "app:com.google.android.gm". */
@@ -1202,6 +1300,8 @@ export interface GroupLicenseUsersListResponse {
   user?: UserList | undefined;
 }
 export interface ListInstallsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Android ID of the device. */
   deviceId: string;
   /** The ID of the enterprise. */
@@ -1215,6 +1315,8 @@ export interface InstallsListResponse {
   install?: InstallList | undefined;
 }
 export interface ListManagedconfigurationsfordeviceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The Android ID of the device. */
@@ -1228,6 +1330,8 @@ export interface ManagedConfigurationsForDeviceListResponse {
   managedConfigurationForDevice?: ManagedConfigurationList | undefined;
 }
 export interface ListManagedconfigurationsforuserRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the user. */
@@ -1238,6 +1342,8 @@ export interface ManagedConfigurationsForUserListResponse {
   managedConfigurationForUser?: ManagedConfigurationList | undefined;
 }
 export interface ListManagedconfigurationssettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the product for which the managed configurations settings applies to. */
   productId: string;
   /** The ID of the enterprise. */
@@ -1258,6 +1364,8 @@ export interface ManagedConfigurationsSettingsListResponse {
   managedConfigurationsSettings?: ManagedConfigurationsSettingsList | undefined;
 }
 export interface ListProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The search query as typed in the Google Play store search box. If omitted, all approved apps will be returned (using the pagination parameters), including apps that are not available in the store (e.g. unpublished apps). */
   query?: string | undefined;
   /** Defines how many results the list operation should return. The default number depends on the resource collection. */
@@ -1296,6 +1404,8 @@ export interface ProductsListResponse {
   pageInfo?: PageInfo | undefined;
 }
 export interface ListServiceaccountkeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
@@ -1305,6 +1415,8 @@ export interface ServiceAccountKeysListResponse {
   serviceAccountKey?: ServiceAccountKeyList | undefined;
 }
 export interface ListStorelayoutclustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the page. */
   pageId: string;
   /** The ID of the enterprise. */
@@ -1316,6 +1428,8 @@ export interface StoreLayoutClustersListResponse {
   cluster?: StoreClusterList | undefined;
 }
 export interface ListStorelayoutpagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
@@ -1325,6 +1439,8 @@ export interface StoreLayoutPagesListResponse {
   page?: StorePageList | undefined;
 }
 export interface ListUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The exact primary email address of the user to look up. */
   email: string;
   /** The ID of the enterprise. */
@@ -1335,6 +1451,8 @@ export interface UsersListResponse {
   user?: UserList | undefined;
 }
 export interface ListWebappsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
@@ -1347,6 +1465,8 @@ export type PullNotificationSetEnterprisesRequestModeEnum =
   | "waitForNotifications"
   | "returnImmediately";
 export interface PullNotificationSetEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The request mode for pulling notifications. Specifying waitForNotifications will cause the request to block and wait until one or more notifications are present, or return an empty notification list if no notifications are present after some time. Specifying returnImmediately will cause the request to immediately return the pending notifications, or an empty list if no notifications are present. If omitted, defaults to waitForNotifications. */
   requestMode?: PullNotificationSetEnterprisesRequestModeEnum | (string & {}) | undefined;
 }
@@ -1480,6 +1600,8 @@ export interface NotificationSet {
   notification?: NotificationList | undefined;
 }
 export interface RevokeDeviceAccessUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the enterprise. */
@@ -1487,6 +1609,8 @@ export interface RevokeDeviceAccessUsersRequest {
 }
 export interface RevokeDeviceAccessUsersResponse {}
 export interface SendTestPushNotificationEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
@@ -1502,16 +1626,22 @@ export interface EnterpriseAccount {
   accountEmail?: string | undefined;
 }
 export interface SetAccountEnterprisesRequest extends EnterpriseAccount {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
 export interface SetAvailableProductSetUsersRequest extends ProductSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the user. */
   userId: string;
 }
 export interface SetStateDevicesRequest extends DeviceState {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the device. */
@@ -1520,10 +1650,14 @@ export interface SetStateDevicesRequest extends DeviceState {
   userId: string;
 }
 export interface SetStoreLayoutEnterprisesRequest extends StoreLayout {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
 export interface UnapproveProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the product. */
@@ -1531,11 +1665,15 @@ export interface UnapproveProductsRequest {
 }
 export interface UnapproveProductsResponse {}
 export interface UnenrollEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
 export interface UnenrollEnterprisesResponse {}
 export interface UpdateDevicesRequest extends Device {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Mask that identifies which fields to update. If not set, all modifiable fields will be modified. When set in a query parameter, this field should be specified as updateMask=<field1>,<field2>,... */
   updateMask?: string | undefined;
   /** The ID of the enterprise. */
@@ -1546,6 +1684,8 @@ export interface UpdateDevicesRequest extends Device {
   userId: string;
 }
 export interface UpdateEntitlementsRequest extends Entitlement {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** Set to true to also install the product on all the user's devices where possible. Failure to install on one or more devices will not prevent this operation from returning successfully, as long as the entitlement was successfully assigned to the user. */
@@ -1556,6 +1696,8 @@ export interface UpdateEntitlementsRequest extends Entitlement {
   entitlementId: string;
 }
 export interface UpdateInstallsRequest extends Install {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the product represented by the install, e.g. "app:com.google.android.gm". */
@@ -1566,6 +1708,8 @@ export interface UpdateInstallsRequest extends Install {
   deviceId: string;
 }
 export interface UpdateManagedconfigurationsfordeviceRequest extends ManagedConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Android ID of the device. */
   deviceId: string;
   /** The ID of the enterprise. */
@@ -1576,6 +1720,8 @@ export interface UpdateManagedconfigurationsfordeviceRequest extends ManagedConf
   userId: string;
 }
 export interface UpdateManagedconfigurationsforuserRequest extends ManagedConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
@@ -1584,6 +1730,8 @@ export interface UpdateManagedconfigurationsforuserRequest extends ManagedConfig
   enterpriseId: string;
 }
 export interface UpdateStorelayoutclustersRequest extends StoreCluster {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the cluster. */
@@ -1592,18 +1740,24 @@ export interface UpdateStorelayoutclustersRequest extends StoreCluster {
   pageId: string;
 }
 export interface UpdateStorelayoutpagesRequest extends StorePage {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the page. */
   pageId: string;
 }
 export interface UpdateUsersRequest extends User {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
 }
 export interface UpdateWebappsRequest extends Omit<WebApp, "webAppId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the web app. */
   webAppId: string;
   /** The ID of the enterprise. */
@@ -3170,6 +3324,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           entitlementId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -3188,6 +3343,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
@@ -3207,6 +3363,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
@@ -3226,6 +3383,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           managedConfigurationForUserId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -3244,6 +3402,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           keyId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3261,6 +3420,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           pageId: S.String.pipe(T.Label()),
           clusterId: S.String.pipe(T.Label()),
@@ -3279,6 +3439,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3296,6 +3457,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3313,6 +3475,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           webAppId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3332,6 +3495,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(1379, __c86, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             token: S.String.pipe(T.Query(), T.SensitiveValue({})),
           }),
         ).pipe(
@@ -3349,6 +3513,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
@@ -3367,6 +3532,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
@@ -3395,6 +3561,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3412,6 +3579,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           adminEmail: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           allowedDomains: S.optional(__S(240, __c15, 0).pipe(T.Query())),
@@ -3436,6 +3604,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           callbackUrl: S.optional(S.String.pipe(T.Query())),
           allowedDomains: S.optional(__S(240, __c15, 0).pipe(T.Query())),
           adminEmail: S.optional(S.String.pipe(T.Query())),
@@ -3462,6 +3631,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           language: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
@@ -3516,6 +3686,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3555,6 +3726,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
@@ -3735,6 +3907,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3751,6 +3924,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           entitlementId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -3780,6 +3954,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupLicenseId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3812,6 +3987,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           installId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
@@ -3843,6 +4019,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           managedConfigurationForDeviceId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -3862,6 +4039,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           managedConfigurationForUserId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -3880,6 +4058,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           permissionId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3905,6 +4084,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3942,6 +4122,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           language: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
@@ -4024,6 +4205,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           keyType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4061,6 +4243,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
@@ -4089,6 +4272,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           pageId: S.String.pipe(T.Label()),
           clusterId: S.String.pipe(T.Label()),
@@ -4133,6 +4317,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4160,6 +4345,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4189,6 +4375,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4221,6 +4408,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           webAppId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4264,6 +4452,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(640, __c40, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4283,6 +4472,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(720, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
             pageId: S.String.pipe(T.Label()),
           }),
@@ -4303,6 +4493,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(784, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4322,6 +4513,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(816, __c51, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4341,6 +4533,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(850, __c53, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4358,6 +4551,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4383,6 +4577,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           notificationSetId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4407,6 +4602,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           domain: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -4431,6 +4627,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4456,6 +4653,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4480,6 +4678,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           groupLicenseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4509,6 +4708,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deviceId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -4535,6 +4735,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
@@ -4565,6 +4766,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4588,6 +4790,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4621,6 +4824,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
@@ -4667,6 +4871,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4706,6 +4911,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(1185, __c74, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
           }),
@@ -4724,6 +4930,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4749,6 +4956,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4773,6 +4981,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           email: S.String.pipe(T.Query()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4790,6 +4999,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4814,6 +5024,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestMode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4917,6 +5128,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4934,6 +5146,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4965,6 +5178,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(1312, __c82, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4984,6 +5198,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(322, __c20, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -5004,6 +5219,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(672, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
             deviceId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
@@ -5023,6 +5239,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           completionToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
         }).pipe(
@@ -5072,6 +5289,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(752, __c47, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5089,6 +5307,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5106,6 +5325,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5124,6 +5344,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(393, __c24, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
             deviceId: S.String.pipe(T.Label()),
@@ -5146,6 +5367,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(432, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
             install: S.optional(S.Boolean.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
@@ -5168,6 +5390,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(496, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
             installId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
@@ -5190,6 +5413,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(359, __c22, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             deviceId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
             managedConfigurationForDeviceId: S.String.pipe(T.Label()),
@@ -5212,6 +5436,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(359, __c22, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             managedConfigurationForUserId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
@@ -5233,6 +5458,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(720, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
             pageId: S.String.pipe(T.Label()),
@@ -5254,6 +5480,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(784, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
             pageId: S.String.pipe(T.Label()),
           }),
@@ -5290,6 +5517,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(1553, __c97, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5309,6 +5537,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(816, __c51, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
           }),
@@ -5329,6 +5558,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(850, __c53, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             webAppId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
           }),
@@ -5375,6 +5605,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(1602, __c100, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             enterpriseId: S.String.pipe(T.Label()),
           }),
         ).pipe(

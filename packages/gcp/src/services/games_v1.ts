@@ -148,6 +148,8 @@ export interface BatchRecordEventsRequest {
   integrityVerdicts?: DeveloperIntegrityVerdictList | undefined;
 }
 export interface BatchRecordEventsGameStatsRequest extends BatchRecordEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The player ID of the player that performed the events. */
   playerId: string;
 }
@@ -169,6 +171,8 @@ export interface BatchRecordEventsResponse {
   failedRequests?: StatusMap | undefined;
 }
 export interface CheckRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The revision of the client SDK used by your application. Format: `[PLATFORM_TYPE]:[VERSION_NUMBER]`. Possible values of `PLATFORM_TYPE` are: * `ANDROID` - Client is running the Android SDK. * `IOS` - Client is running the iOS SDK. * `WEB_APP` - Client is running as a Web App. */
   clientRevision: string;
 }
@@ -184,6 +188,8 @@ export interface RevisionCheckResponse {
 }
 export type StringList = Array<string>;
 export interface GamesPlayerTokensRecallRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
   sessionId: string;
   /** Required. The application IDs from the Google Play developer console for the games to return scoped ids for. */
@@ -212,6 +218,8 @@ export interface RetrieveGamesPlayerTokensResponse {
   gamePlayerTokens?: GamePlayerTokenList | undefined;
 }
 export interface GeneratePlayGroupingApiTokenAccesstokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. App package name to generate the token for (e.g. com.example.mygame). */
   packageName?: string | undefined;
   /** Required. Persona to associate with the token. Persona is a developer-provided stable identifier of the user. Must be deterministically generated (e.g. as a one-way hash) from the user account ID and user profile ID (if the app has the concept), according to the developer's own user identity system. */
@@ -228,6 +236,8 @@ export interface GeneratePlayGroupingApiTokenResponse {
   token?: PlayGroupingApiToken | undefined;
 }
 export interface GenerateRecallPlayGroupingApiTokenAccesstokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. App package name to generate the token for (e.g. com.example.mygame). */
   packageName?: string | undefined;
   /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. See https://developer.android.com/games/pgs/recall/recall-setup on how to integrate with Recall and get session ID. */
@@ -242,6 +252,8 @@ export interface GenerateRecallPlayGroupingApiTokenResponse {
 }
 export type GetApplicationsPlatformTypeEnum = "ANDROID" | "IOS" | "WEB_APP";
 export interface GetApplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Restrict application details returned to the specific platform. */
   platformType?: GetApplicationsPlatformTypeEnum | (string & {}) | undefined;
   /** The preferred language to use for strings returned by this method. */
@@ -365,6 +377,8 @@ export interface Application {
 }
 export type GetEndPointApplicationsEndPointTypeEnum = "PROFILE_CREATION" | "PROFILE_SETTINGS";
 export interface GetEndPointApplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Type of endpoint being requested. */
   endPointType?: GetEndPointApplicationsEndPointTypeEnum | (string & {}) | undefined;
   /** The application ID from the Google Play developer console. */
@@ -376,6 +390,8 @@ export interface EndPoint {
   url?: string | undefined;
 }
 export interface GetLeaderboardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** The ID of the leaderboard. */
@@ -397,7 +413,10 @@ export interface Leaderboard {
   /** How scores are ordered. */
   order?: LeaderboardOrderEnum | undefined;
 }
-export interface GetMetagameConfigMetagameRequest {}
+export interface GetMetagameConfigMetagameRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** 1P/3P metadata about a user's level. */
 export interface PlayerLevel {
   /** The maximum experience points for this level. */
@@ -420,6 +439,8 @@ export interface MetagameConfig {
   kind?: string | undefined;
 }
 export interface GetMultipleApplicationPlayerIdsPlayersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The application IDs from the Google Play developer console for the games to return scoped ids for. */
   applicationIds?: StringList | undefined;
 }
@@ -437,6 +458,8 @@ export interface GetMultipleApplicationPlayerIdsResponse {
   playerIds?: ApplicationPlayerIdList | undefined;
 }
 export interface GetPlayersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Consistency token of the player id. The call returns a 'not found' result when the token is present and invalid. Empty value is ignored. See also GlobalPlayerIdConsistencyTokenProto */
   playerIdConsistencyToken?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
@@ -505,7 +528,10 @@ export interface Player {
   /** The player ID that was used for this player the first time they signed into the game in question. This is only populated for calls to player.get for the requesting player, only if the player ID has subsequently changed, and only to clients that support remapping player IDs. */
   originalPlayerId?: string | undefined;
 }
-export interface GetScopedPlayerIdsPlayersRequest {}
+export interface GetScopedPlayerIdsPlayersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Scoped player identifiers. */
 export interface ScopedPlayerIds {
   /** Identifier of the player across all games of the given developer. Every player has the same developer_player_key in all games of one developer. Developer player key changes for the game if the game is transferred to another developer. Note that game_player_id will stay unchanged. */
@@ -516,6 +542,8 @@ export interface ScopedPlayerIds {
 export type GetScoresIncludeRankTypeEnum = "ALL" | "PUBLIC" | "SOCIAL" | "FRIENDS";
 export type GetScoresTimeSpanEnum = "ALL" | "ALL_TIME" | "WEEKLY" | "DAILY";
 export interface GetScoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** The types of ranks to return. If the parameter is omitted, no ranks will be returned. */
@@ -581,6 +609,8 @@ export interface PlayerLeaderboardScoreListResponse {
   player?: Player | undefined;
 }
 export interface GetSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** The ID of the snapshot. */
@@ -625,7 +655,10 @@ export interface Snapshot {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#snapshot`. */
   kind?: string | undefined;
 }
-export interface GetStatsRequest {}
+export interface GetStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A third party stats resource. */
 export interface StatsResponse {
   /** Number of days since the player last played this game. E.g., 0, 1, 5, 10, ... . Not populated if there is not enough information. */
@@ -652,6 +685,8 @@ export interface StatsResponse {
   avg_session_length_minutes?: number | undefined;
 }
 export interface GetTokensRecallRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
   sessionId: string;
 }
@@ -662,6 +697,8 @@ export interface RetrievePlayerTokensResponse {
   tokens?: RecallTokenList | undefined;
 }
 export interface IncrementAchievementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A randomly generated numeric ID for each request specified by the caller. This number is used at the server to ensure that the request is handled correctly across retries. */
   requestId?: string | undefined;
   /** The ID of the achievement used by this method. */
@@ -679,6 +716,8 @@ export interface AchievementIncrementResponse {
   newlyUnlocked?: boolean | undefined;
 }
 export interface LastTokenFromAllDeveloperGamesRecallRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
   sessionId: string;
 }
@@ -711,7 +750,10 @@ export interface LinkPersonaRequest {
   /** Input only. Optional time-to-live. */
   ttl?: string | undefined;
 }
-export interface LinkPersonaRecallRequest extends LinkPersonaRequest {}
+export interface LinkPersonaRecallRequest extends LinkPersonaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type LinkPersonaResponseStateEnum = "LINK_CREATED" | "PERSONA_OR_PLAYER_ALREADY_LINKED";
 /** Outcome of a persona linking attempt. */
 export interface LinkPersonaResponse {
@@ -719,6 +761,8 @@ export interface LinkPersonaResponse {
   state?: LinkPersonaResponseStateEnum | undefined;
 }
 export interface ListAchievementDefinitionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** The maximum number of achievement resources to return in the response, used for paging. For any response, the actual number of achievement resources returned may be less than the specified `maxResults`. */
@@ -775,6 +819,8 @@ export interface AchievementDefinitionsListResponse {
 }
 export type ListAchievementsStateEnum = "ALL" | "HIDDEN" | "REVEALED" | "UNLOCKED";
 export interface ListAchievementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Tells the server to return only achievements with the specified state. If this parameter isn't specified, all achievements are returned. */
   state?: ListAchievementsStateEnum | (string & {}) | undefined;
   /** The token returned by the previous request. */
@@ -815,6 +861,8 @@ export interface PlayerAchievementListResponse {
   items: PlayerAchievementList;
 }
 export interface ListByPlayerEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** The token returned by the previous request. */
@@ -847,6 +895,8 @@ export interface PlayerEventListResponse {
 }
 export type ListCategoriesByPlayerMetagameCollectionEnum = "ALL";
 export interface ListCategoriesByPlayerMetagameRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The collection of categories for which data will be returned. */
   collection: ListCategoriesByPlayerMetagameCollectionEnum | (string & {});
   /** A player ID. A value of `me` may be used in place of the authenticated player's ID. */
@@ -878,6 +928,8 @@ export interface CategoryListResponse {
   kind?: string | undefined;
 }
 export interface ListDefinitionsEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** The maximum number of event definitions to return in the response, used for paging. For any response, the actual number of event definitions to return may be less than the specified `maxResults`. */
@@ -924,6 +976,8 @@ export interface EventDefinitionListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListLeaderboardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
   /** The maximum number of leaderboards to return in the response. For any response, the actual number of leaderboards returned may be less than the specified `maxResults`. */
@@ -943,6 +997,8 @@ export interface LeaderboardListResponse {
 }
 export type ListPlayersCollectionEnum = "CONNECTED" | "VISIBLE" | "FRIENDS_ALL";
 export interface ListPlayersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** Collection of players being retrieved */
@@ -965,6 +1021,8 @@ export interface PlayerListResponse {
 export type ListScoresTimeSpanEnum = "ALL_TIME" | "WEEKLY" | "DAILY";
 export type ListScoresCollectionEnum = "PUBLIC" | "SOCIAL" | "FRIENDS";
 export interface ListScoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of leaderboard scores to return in the response. For any response, the actual number of leaderboard scores returned may be less than the specified `maxResults`. */
   maxResults?: number | undefined;
   /** Required. The time span for the scores and ranks you're requesting. */
@@ -1017,6 +1075,8 @@ export interface LeaderboardScores {
   playerScore?: LeaderboardEntry | undefined;
 }
 export interface ListSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
   /** The maximum number of snapshot resources to return in the response, used for paging. For any response, the actual number of snapshot resources returned may be less than the specified `maxResults`. */
@@ -1039,6 +1099,8 @@ export interface SnapshotListResponse {
 export type ListWindowScoresTimeSpanEnum = "ALL_TIME" | "WEEKLY" | "DAILY";
 export type ListWindowScoresCollectionEnum = "PUBLIC" | "SOCIAL" | "FRIENDS";
 export interface ListWindowScoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** True if the top scores should be returned when the player is not in the leaderboard. Defaults to true. */
   returnTopIfAbsent?: boolean | undefined;
   /** The preferred number of scores to return above the player's score. More scores may be returned if the player is at the bottom of the leaderboard; fewer may be returned if the player is at the top. Must be less than or equal to maxResults. */
@@ -1056,7 +1118,10 @@ export interface ListWindowScoresRequest {
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
 }
-export interface PlayedApplicationsRequest {}
+export interface PlayedApplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface PlayedApplicationsResponse {}
 /** An event period time range. */
 export interface EventPeriodRange {
@@ -1099,6 +1164,8 @@ export interface EventRecordRequest {
   currentTimeMillis?: string | undefined;
 }
 export interface RecordEventsRequest extends EventRecordRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
 }
@@ -1146,13 +1213,18 @@ export interface ResetPersonaRequest {
   /** Value of the 'persona' field as it was provided by the client in LinkPersona RPC */
   persona?: string | undefined;
 }
-export interface ResetPersonaRecallRequest extends ResetPersonaRequest {}
+export interface ResetPersonaRecallRequest extends ResetPersonaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response for the ResetPersona RPC */
 export interface ResetPersonaResponse {
   /** Required. Whether any tokens were unlinked as a result of this request. */
   unlinked?: boolean | undefined;
 }
 export interface RevealAchievementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the achievement used by this method. */
   achievementId: string;
 }
@@ -1165,6 +1237,8 @@ export interface AchievementRevealResponse {
   kind?: string | undefined;
 }
 export interface SetStepsAtLeastAchievementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The minimum value to set the steps to. */
   steps: number;
   /** The ID of the achievement used by this method. */
@@ -1201,6 +1275,8 @@ export interface PlayerScoreSubmissionList {
   kind?: string | undefined;
 }
 export interface SubmitMultipleScoresRequest extends PlayerScoreSubmissionList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
 }
@@ -1246,6 +1322,8 @@ export interface PlayerScoreListResponse {
   kind?: string | undefined;
 }
 export interface SubmitScoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The score you're submitting. The submitted score is ignored if it is worse than a previously submitted score, where worse depends on the leaderboard sort order. The meaning of the score value depends on the leaderboard format type. For fixed-point, the score represents the raw value. For time, the score represents elapsed time in milliseconds. For currency, the score represents a value in micro units. */
   score: string;
   /** The ID of the leaderboard. */
@@ -1264,13 +1342,18 @@ export interface UnlinkPersonaRequest {
   /** Value of the 'persona' field as it was provided by the client in LinkPersona RPC */
   persona?: string | undefined;
 }
-export interface UnlinkPersonaRecallRequest extends UnlinkPersonaRequest {}
+export interface UnlinkPersonaRecallRequest extends UnlinkPersonaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response for the UnlinkPersona RPC */
 export interface UnlinkPersonaResponse {
   /** Required. Whether a Recall token specified by the request was deleted. Can be 'false' when there were no Recall tokens satisfied the criteria from the request. */
   unlinked?: boolean | undefined;
 }
 export interface UnlockAchievementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the achievement used by this method. */
   achievementId: string;
 }
@@ -1323,7 +1406,10 @@ export interface AchievementUpdateMultipleRequest {
   /** The individual achievement update requests. */
   updates?: AchievementUpdateRequestList | undefined;
 }
-export interface UpdateMultipleAchievementsRequest extends AchievementUpdateMultipleRequest {}
+export interface UpdateMultipleAchievementsRequest extends AchievementUpdateMultipleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type AchievementUpdateResponseCurrentStateEnum = "HIDDEN" | "REVEALED" | "UNLOCKED";
 /** An updated achievement. */
 export interface AchievementUpdateResponse {
@@ -1349,6 +1435,8 @@ export interface AchievementUpdateMultipleResponse {
   kind?: string | undefined;
 }
 export interface VerifyApplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The application ID from the Google Play developer console. */
   applicationId: string;
 }
@@ -2143,6 +2231,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           endPointType: S.optional(S.String.pipe(T.Query())),
           applicationId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2166,6 +2255,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           leaderboardId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2197,7 +2287,9 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "games/v1/metagameConfig",
@@ -2235,6 +2327,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationIds: S.optional(__S(720, __c45, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2266,6 +2359,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           playerIdConsistencyToken: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           playerId: S.String.pipe(T.Label()),
@@ -2330,7 +2424,9 @@ function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "games/v1/players/me/scopedIds",
@@ -2352,6 +2448,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           includeRankType: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -2410,6 +2507,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           snapshotId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2456,7 +2554,9 @@ function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "games/v1/stats",
@@ -2487,6 +2587,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sessionId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2511,6 +2612,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           achievementId: S.String.pipe(T.Label()),
           stepsToIncrement: S.Number.pipe(T.Query()),
@@ -2537,6 +2639,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sessionId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2570,7 +2673,12 @@ function __c16(j: number): any {
       ).annotate({ identifier: "LinkPersonaRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(256, __c16, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(256, __c16, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "games/v1/recall:linkPersona",
@@ -2591,6 +2699,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2638,6 +2747,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
@@ -2680,6 +2790,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -2722,6 +2833,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           collection: S.String.pipe(T.Label()),
           playerId: S.String.pipe(T.Label()),
           language: S.optional(S.String.pipe(T.Query())),
@@ -2760,6 +2872,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2810,6 +2923,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
@@ -2838,6 +2952,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           collection: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -2867,6 +2982,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           timeSpan: S.String.pipe(T.Query()),
           leaderboardId: S.String.pipe(T.Label()),
@@ -2919,6 +3035,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           playerId: S.String.pipe(T.Label()),
@@ -2948,6 +3065,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnTopIfAbsent: S.optional(S.Boolean.pipe(T.Query())),
           resultsAbove: S.optional(S.Number.pipe(T.Query())),
           timeSpan: S.String.pipe(T.Query()),
@@ -2970,7 +3088,9 @@ function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "POST",
             uri: "games/v1/applications/played",
@@ -3026,6 +3146,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(485, __c30, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             language: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -3077,7 +3198,12 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ResetPersonaRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(496, __c31, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(496, __c31, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "games/v1/recall:resetPersona",
@@ -3102,6 +3228,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           achievementId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3125,6 +3252,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           steps: S.Number.pipe(T.Query()),
           achievementId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3171,6 +3299,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(562, __c35, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             language: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -3224,6 +3353,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           score: S.String.pipe(T.Query()),
           leaderboardId: S.String.pipe(T.Label()),
           language: S.optional(S.String.pipe(T.Query())),
@@ -3289,6 +3419,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(614, __c38, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             playerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3333,7 +3464,12 @@ function __c39(j: number): any {
       ).annotate({ identifier: "UnlinkPersonaRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(624, __c39, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(624, __c39, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "games/v1/recall:unlinkPersona",
@@ -3348,6 +3484,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           achievementId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3404,7 +3541,12 @@ function __c41(j: number): any {
       ).annotate({ identifier: "AchievementUpdateMultipleRequest" });
     case 5:
       return S.suspend(() =>
-        S.Extend(__S(660, __c41, 4), S.Struct({})).pipe(
+        S.Extend(
+          __S(660, __c41, 4),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "games/v1/achievements/updateMultiple",
@@ -3439,6 +3581,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3463,6 +3606,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           clientRevision: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -3487,6 +3631,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sessionId: S.String.pipe(T.Label()),
           applicationIds: S.optional(__S(720, __c45, 0).pipe(T.Query())),
         }).pipe(
@@ -3541,6 +3686,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.optional(S.String.pipe(T.Query())),
           persona: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3574,6 +3720,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.optional(S.String.pipe(T.Query())),
           recallSessionId: S.optional(S.String.pipe(T.Query())),
           persona: S.optional(S.String.pipe(T.Query())),
@@ -3592,6 +3739,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           platformType: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           applicationId: S.String.pipe(T.Label()),

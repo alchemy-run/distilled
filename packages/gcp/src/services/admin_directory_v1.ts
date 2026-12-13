@@ -106,6 +106,8 @@ export interface ChromeOsDeviceAction {
   deprovisionReason?: string | undefined;
 }
 export interface ActionChromeosdevicesRequest extends ChromeOsDeviceAction {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID of the device. The `resourceId`s are returned in the response from the [chromeosdevices.list](https://developers.google.com/workspace/admin/directory/v1/reference/chromeosdevices/list) method. */
   resourceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
@@ -117,6 +119,8 @@ export interface MobileDeviceAction {
   action?: string | undefined;
 }
 export interface ActionMobiledevicesRequest extends MobileDeviceAction {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID the API service uses to identify the mobile device. */
   resourceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
@@ -157,6 +161,8 @@ export interface BatchChangeChromeOsDeviceStatusRequest {
     | undefined;
 }
 export interface BatchChangeStatusCustomerDevicesChromeosRequest extends BatchChangeChromeOsDeviceStatusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Immutable ID of the Google Workspace account. */
   customerId: string;
 }
@@ -240,6 +246,8 @@ export interface BatchCreatePrintersRequest {
   requests?: CreatePrinterRequestList | undefined;
 }
 export interface BatchCreatePrintersCustomersChromePrintersRequest extends BatchCreatePrintersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the customer. Format: customers/{customer_id} */
   parent: string;
 }
@@ -312,6 +320,8 @@ export interface BatchCreatePrintServersRequest {
   requests?: CreatePrintServerRequestList | undefined;
 }
 export interface BatchCreatePrintServersCustomersChromePrintServersRequest extends BatchCreatePrintServersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The [unique ID](https://developers.google.com/workspace/admin/directory/reference/rest/v1/customers) of the customer's Google Workspace account. Format: `customers/{id}` */
   parent: string;
 }
@@ -358,6 +368,8 @@ export interface BatchDeletePrintersRequest {
   printerIds?: StringList | undefined;
 }
 export interface BatchDeletePrintersCustomersChromePrintersRequest extends BatchDeletePrintersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the customer. Format: customers/{customer_id} */
   parent: string;
 }
@@ -374,6 +386,8 @@ export interface BatchDeletePrintServersRequest {
   printServerIds?: StringList | undefined;
 }
 export interface BatchDeletePrintServersCustomersChromePrintServersRequest extends BatchDeletePrintServersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The [unique ID](https://developers.google.com/workspace/admin/directory/reference/rest/v1/customers) of the customer's Google Workspace account. Format: `customers/{customer.id}` */
   parent: string;
 }
@@ -384,6 +398,8 @@ export interface BatchDeletePrintServersResponse {
   printServerIds?: StringList | undefined;
 }
 export interface CountChromeOsDevicesCustomerDevicesChromeosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The full path of the organizational unit (minus the leading `/`) or its unique ID. */
   orgUnitPath?: string | undefined;
   /** Optional. Search string in the format given at [List query operators](https://developers.google.com/workspace/admin/directory/v1/list-query-operators). */
@@ -399,10 +415,14 @@ export interface CountChromeOsDevicesResponse {
   count?: string | undefined;
 }
 export interface CreateCustomersChromePrintersRequest extends Printer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the customer. Format: customers/{customer_id} */
   parent: string;
 }
 export interface CreateCustomersChromePrintServersRequest extends PrintServer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The [unique ID](https://developers.google.com/workspace/admin/directory/reference/rest/v1/customers) of the customer's Google Workspace account. Format: `customers/{id}` */
   parent: string;
 }
@@ -413,7 +433,10 @@ export interface DirectoryUsersCreateGuestRequest {
   /** Optional. Immutable ID of the Google Workspace account. Only required when request is created by a service account. Defaults to the authenticated user's customer ID otherwise. */
   customer?: string | undefined;
 }
-export interface CreateGuestUsersRequest extends DirectoryUsersCreateGuestRequest {}
+export interface CreateGuestUsersRequest extends DirectoryUsersCreateGuestRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** JSON template for a set of custom properties (i.e. all fields in a particular schema) */
 export type UserCustomProperties = { [key: string]: unknown | undefined };
 export type UserCustomPropertiesMap = { [key: string]: UserCustomProperties | undefined };
@@ -535,6 +558,8 @@ export interface User {
   recoveryPhone?: string | undefined;
 }
 export interface DeleteAspsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
   /** The unique ID of the ASP to be deleted. */
@@ -542,16 +567,22 @@ export interface DeleteAspsRequest {
 }
 export interface DeleteAspsResponse {}
 export interface DeleteCustomersChromePrintersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the printer to be updated. Format: customers/{customer_id}/chrome/printers/{printer_id} */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteCustomersChromePrintServersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the print server to be deleted. Format: `customers/{customer.id}/chrome/printServers/{print_server.id}` */
   name: string;
 }
 export interface DeleteDomainAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of domain alias to be retrieved. */
   domainAliasName: string;
   /** Immutable ID of the Google Workspace account. */
@@ -559,6 +590,8 @@ export interface DeleteDomainAliasesRequest {
 }
 export interface DeleteDomainAliasesResponse {}
 export interface DeleteDomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of domain to be deleted */
   domainName: string;
   /** Immutable ID of the Google Workspace account. */
@@ -566,11 +599,15 @@ export interface DeleteDomainsRequest {
 }
 export interface DeleteDomainsResponse {}
 export interface DeleteGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
 }
 export interface DeleteGroupsResponse {}
 export interface DeleteGroupsAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
   /** The alias to be removed */
@@ -578,6 +615,8 @@ export interface DeleteGroupsAliasesRequest {
 }
 export interface DeleteGroupsAliasesResponse {}
 export interface DeleteMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
   /** Identifies the group member in the API request. A group member can be a user or another group. The value can be the member's (group or user) primary email address, alias, or unique ID. */
@@ -585,6 +624,8 @@ export interface DeleteMembersRequest {
 }
 export interface DeleteMembersResponse {}
 export interface DeleteMobiledevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
   /** The unique ID the API service uses to identify the mobile device. */
@@ -592,6 +633,8 @@ export interface DeleteMobiledevicesRequest {
 }
 export interface DeleteMobiledevicesResponse {}
 export interface DeleteOrgunitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
   /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
@@ -599,6 +642,8 @@ export interface DeleteOrgunitsRequest {
 }
 export interface DeleteOrgunitsResponse {}
 export interface DeleteResourcesBuildingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** The id of the building to delete. */
@@ -606,6 +651,8 @@ export interface DeleteResourcesBuildingsRequest {
 }
 export interface DeleteResourcesBuildingsResponse {}
 export interface DeleteResourcesCalendarsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** The unique ID of the calendar resource to delete. */
@@ -613,6 +660,8 @@ export interface DeleteResourcesCalendarsRequest {
 }
 export interface DeleteResourcesCalendarsResponse {}
 export interface DeleteResourcesFeaturesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID of the feature to delete. */
   featureKey: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
@@ -620,6 +669,8 @@ export interface DeleteResourcesFeaturesRequest {
 }
 export interface DeleteResourcesFeaturesResponse {}
 export interface DeleteRoleAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the role assignment. */
   roleAssignmentId: string;
   /** Immutable ID of the Google Workspace account. */
@@ -627,6 +678,8 @@ export interface DeleteRoleAssignmentsRequest {
 }
 export interface DeleteRoleAssignmentsResponse {}
 export interface DeleteRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the Google Workspace account. */
   customer: string;
   /** Immutable ID of the role. */
@@ -634,6 +687,8 @@ export interface DeleteRolesRequest {
 }
 export interface DeleteRolesResponse {}
 export interface DeleteSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the Google Workspace account. */
   customerId: string;
   /** Name or immutable ID of the schema. */
@@ -641,6 +696,8 @@ export interface DeleteSchemasRequest {
 }
 export interface DeleteSchemasResponse {}
 export interface DeleteTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Client ID of the application the token is issued to. */
   clientId: string;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
@@ -648,11 +705,15 @@ export interface DeleteTokensRequest {
 }
 export interface DeleteTokensResponse {}
 export interface DeleteUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
 export interface DeleteUsersResponse {}
 export interface DeleteUsersAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The alias to be removed. */
   alias: string;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
@@ -660,16 +721,22 @@ export interface DeleteUsersAliasesRequest {
 }
 export interface DeleteUsersAliasesResponse {}
 export interface DeleteUsersPhotosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
 export interface DeleteUsersPhotosResponse {}
 export interface GenerateVerificationCodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Email or immutable ID of the user */
   userKey: string;
 }
 export interface GenerateVerificationCodesResponse {}
 export interface GetAspsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
   /** The unique ID of the ASP. */
@@ -694,6 +761,8 @@ export interface Asp {
 }
 export type GetChromeosdevicesProjectionEnum = "BASIC" | "FULL";
 export interface GetChromeosdevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID of the device. The `deviceId`s are returned in the response from the [chromeosdevices.list](https://developers.google.com/workspace/admin/directory/v1/reference/chromeosdevices/list) method. */
   deviceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
@@ -1023,6 +1092,8 @@ export interface ChromeOsDevice {
   extendedSupportEnabled?: boolean | undefined;
 }
 export interface GetCustomerDevicesChromeosCommandsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. ID of the Google Workspace account. */
   customerId: string;
   /** Immutable. ID of Chrome OS Device. */
@@ -1083,6 +1154,8 @@ export interface DirectoryChromeosdevicesCommand {
   issueTime?: string | undefined;
 }
 export interface GetCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Id of the customer to be retrieved */
   customerKey: string;
 }
@@ -1127,14 +1200,20 @@ export interface Customer {
   alternateEmail?: string | undefined;
 }
 export interface GetCustomersChromePrintersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the printer to retrieve. Format: customers/{customer_id}/chrome/printers/{printer_id} */
   name: string;
 }
 export interface GetCustomersChromePrintServersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The [unique ID](https://developers.google.com/workspace/admin/directory/reference/rest/v1/customers) of the customer's Google Workspace account. Format: `customers/{id}` */
   name: string;
 }
 export interface GetDomainAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of domain alias to be retrieved. */
   domainAliasName: string;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
@@ -1155,6 +1234,8 @@ export interface DomainAlias {
   kind?: string | undefined;
 }
 export interface GetDomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of domain to be retrieved */
   domainName: string;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
@@ -1178,6 +1259,8 @@ export interface Domains {
   kind?: string | undefined;
 }
 export interface GetGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
 }
@@ -1215,6 +1298,8 @@ export interface Group {
   name?: string | undefined;
 }
 export interface GetMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
   /** Identifies the group member in the API request. A group member can be a user or another group. The value can be the member's (group or user) primary email address, alias, or unique ID. */
@@ -1241,6 +1326,8 @@ export interface Member {
 }
 export type GetMobiledevicesProjectionEnum = "BASIC" | "FULL";
 export interface GetMobiledevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
   /** Restrict information returned to a set of selected fields. */
@@ -1345,6 +1432,8 @@ export interface MobileDevice {
   otherAccountsInfo?: StringList | undefined;
 }
 export interface GetOrgunitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
   orgUnitPath: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
@@ -1372,6 +1461,8 @@ export interface OrgUnit {
   kind?: string | undefined;
 }
 export interface GetResourcesBuildingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID of the building to retrieve. */
   buildingId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
@@ -1421,6 +1512,8 @@ export interface Building {
   address?: BuildingAddress | undefined;
 }
 export interface GetResourcesCalendarsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID of the calendar resource to retrieve. */
   calendarResourceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
@@ -1460,6 +1553,8 @@ export interface CalendarResource {
   generatedResourceName?: string | undefined;
 }
 export interface GetResourcesFeaturesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID of the feature to retrieve. */
   featureKey: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
@@ -1475,6 +1570,8 @@ export interface Feature {
   etags?: string | undefined;
 }
 export interface GetRoleAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
   customer: string;
   /** Immutable ID of the role assignment. */
@@ -1510,6 +1607,8 @@ export interface RoleAssignment {
   assigneeType?: RoleAssignmentAssigneeTypeEnum | (string & {}) | undefined;
 }
 export interface GetRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the role. */
   roleId: string;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
@@ -1541,6 +1640,8 @@ export interface Role {
   isSystemRole?: boolean | undefined;
 }
 export interface GetSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
   customerId: string;
   /** Name or immutable ID of the schema. */
@@ -1592,6 +1693,8 @@ export interface Admin_Schema {
   schemaId?: string | undefined;
 }
 export interface GetTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
   /** The Client ID of the application the token is issued to. */
@@ -1619,6 +1722,8 @@ export interface Token {
 export type GetUsersProjectionEnum = "basic" | "custom" | "full";
 export type GetUsersViewTypeEnum = "admin_view" | "domain_public";
 export interface GetUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** What subset of fields to fetch for this user. */
   projection?: GetUsersProjectionEnum | (string & {}) | undefined;
   /** A comma-separated list of schema names. All fields from these schemas are fetched. This should only be set when `projection=custom`. */
@@ -1629,6 +1734,8 @@ export interface GetUsersRequest {
   userKey: string;
 }
 export interface GetUsersPhotosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
@@ -1651,6 +1758,8 @@ export interface UserPhoto {
   kind?: string | undefined;
 }
 export interface HasMemberMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user member in the API request. The value can be the user's primary email address, alias, or unique ID. */
   memberKey: string;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
@@ -1662,14 +1771,21 @@ export interface MembersHasMember {
   isMember?: boolean | undefined;
 }
 export interface InsertDomainAliasesRequest extends DomainAlias {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the Google Workspace account. */
   customer: string;
 }
 export interface InsertDomainsRequest extends Domains {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the Google Workspace account. */
   customer: string;
 }
-export interface InsertGroupsRequest extends Group {}
+export interface InsertGroupsRequest extends Group {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** JSON template for Alias object in Directory API. */
 export interface Alias {
   kind?: string | undefined;
@@ -1679,14 +1795,20 @@ export interface Alias {
   primaryEmail?: string | undefined;
 }
 export interface InsertGroupsAliasesRequest extends Alias {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
 }
 export interface InsertMembersRequest extends Member {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
 }
 export interface InsertOrgunitsRequest extends OrgUnit {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
 }
@@ -1695,24 +1817,34 @@ export type InsertResourcesBuildingsCoordinatesSourceEnum =
   | "RESOLVED_FROM_ADDRESS"
   | "SOURCE_UNSPECIFIED";
 export interface InsertResourcesBuildingsRequest extends Building {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** Source from which Building.coordinates are derived. */
   coordinatesSource?: InsertResourcesBuildingsCoordinatesSourceEnum | (string & {}) | undefined;
 }
 export interface InsertResourcesCalendarsRequest extends CalendarResource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
 }
 export interface InsertResourcesFeaturesRequest extends Feature {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
 }
 export interface InsertRoleAssignmentsRequest extends RoleAssignment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the Google Workspace account. */
   customer: string;
 }
 export interface InsertRolesRequest extends Role {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the Google Workspace account. */
   customer: string;
 }
@@ -1721,14 +1853,20 @@ export interface InsertSchemasRequest extends Admin_Schema {
   customerId: string;
 }
 export interface InsertUsersRequest extends User {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Applies the option selected for [Find and add unmanaged users](https://knowledge.workspace.google.com/admin/users/find-and-add-unmanaged-users) to resolve conflicting accounts when set to `true`. Default: `false` */
   resolveConflictAccount?: boolean | undefined;
 }
 export interface InsertUsersAliasesRequest extends Alias {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
 export interface InvalidateVerificationCodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Email or immutable ID of the user */
   userKey: string;
 }
@@ -1755,6 +1893,8 @@ export interface DirectoryChromeosdevicesIssueCommandRequest {
   payload?: string | undefined;
 }
 export interface IssueCommandCustomerDevicesChromeosRequest extends DirectoryChromeosdevicesIssueCommandRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. ID of Chrome OS Device. */
   deviceId: string;
   /** Immutable. ID of the Google Workspace account. */
@@ -1766,6 +1906,8 @@ export interface DirectoryChromeosdevicesIssueCommandResponse {
   commandId?: string | undefined;
 }
 export interface ListAspsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
@@ -1788,6 +1930,8 @@ export type ListChromeosdevicesOrderByEnum =
 export type ListChromeosdevicesProjectionEnum = "BASIC" | "FULL";
 export type ListChromeosdevicesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListChromeosdevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `pageToken` query parameter is used to request the next page of query results. The follow-on request's `pageToken` query parameter is the `nextPageToken` from your previous response. */
   pageToken?: string | undefined;
   /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
@@ -1819,6 +1963,8 @@ export interface ChromeOsDevices {
   kind?: string | undefined;
 }
 export interface ListCustomersChromePrintersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the customer who owns this collection of printers. Format: customers/{customer_id} */
   parent: string;
   /** Search query. Search syntax is shared between this api and Admin Console printers pages. */
@@ -1840,6 +1986,8 @@ export interface ListPrintersResponse {
   printers?: PrinterList | undefined;
 }
 export interface ListCustomersChromePrintServersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A generated token to paginate results (the `next_page_token` from a previous call). */
   pageToken?: string | undefined;
   /** Sort order for results. Supported values are `display_name`, `description`, or `create_time`. Default order is ascending, but descending order can be returned by appending "desc" to the `order_by` field. For instance, `orderBy=='description desc'` returns the print servers sorted by description in descending order. */
@@ -1860,6 +2008,8 @@ export interface ListPrintServersResponse {
   printServers?: PrintServerList | undefined;
 }
 export interface ListDomainAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
   customer: string;
   /** Name of the parent domain for which domain aliases are to be fetched. */
@@ -1874,6 +2024,8 @@ export interface DomainAliases {
   etag?: string | undefined;
 }
 export interface ListDomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
   customer: string;
 }
@@ -1889,6 +2041,8 @@ export interface Domains2 {
 export type ListGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListGroupsOrderByEnum = "email";
 export interface ListGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Email or immutable ID of the user if only those groups are to be listed, the given user is a member of. If it's an ID, it should match with the ID of the user object. Cannot be used with the `customer` parameter. */
   userKey?: string | undefined;
   /** The domain name. Use this field to get groups from only one domain. To return all domains for a customer account, use the `customer` query parameter instead. */
@@ -1918,6 +2072,8 @@ export interface Groups {
   kind?: string | undefined;
 }
 export interface ListGroupsAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
 }
@@ -1929,6 +2085,8 @@ export interface Aliases {
   etag?: string | undefined;
 }
 export interface ListMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `roles` query parameter allows you to retrieve group members by role. Allowed values are `OWNER`, `MANAGER`, and `MEMBER`. */
   roles?: string | undefined;
   /** Whether to list indirect memberships. Default: false. */
@@ -1963,6 +2121,8 @@ export type ListMobiledevicesOrderByEnum =
 export type ListMobiledevicesProjectionEnum = "BASIC" | "FULL";
 export type ListMobiledevicesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListMobiledevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Search string in the format given at https://developers.google.com/workspace/admin/directory/v1/search-operators */
   query?: string | undefined;
   /** Device property to use for sorting results. */
@@ -1991,6 +2151,8 @@ export interface MobileDevices {
 }
 export type ListOrgunitsTypeEnum = "all" | "children" | "allIncludingParent";
 export interface ListOrgunitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
   /** Whether to return all sub-organizations or just immediate children. */
@@ -2008,6 +2170,8 @@ export interface OrgUnits {
   kind?: string | undefined;
 }
 export interface ListPrinterModelsCustomersChromePrintersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous call. */
   pageToken?: string | undefined;
   /** The maximum number of objects to return. The service may return fewer than this value. */
@@ -2035,6 +2199,8 @@ export interface ListPrinterModelsResponse {
   printerModels?: PrinterModelList | undefined;
 }
 export interface ListPrivilegesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
   customer: string;
 }
@@ -2064,6 +2230,8 @@ export interface Privileges {
   kind?: string | undefined;
 }
 export interface ListResourcesBuildingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token to specify the next page in the list. */
   pageToken?: string | undefined;
   /** Maximum number of results to return. */
@@ -2084,6 +2252,8 @@ export interface Buildings {
   kind?: string | undefined;
 }
 export interface ListResourcesCalendarsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** Token to specify the next page in the list. */
@@ -2108,6 +2278,8 @@ export interface CalendarResources {
   nextPageToken?: string | undefined;
 }
 export interface ListResourcesFeaturesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** Token to specify the next page in the list. */
@@ -2128,6 +2300,8 @@ export interface Features {
   kind?: string | undefined;
 }
 export interface ListRoleAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of a role. If included in the request, returns only role assignments containing this role ID. */
   roleId?: string | undefined;
   /** Maximum number of results to return. */
@@ -2152,6 +2326,8 @@ export interface RoleAssignments {
   kind?: string | undefined;
 }
 export interface ListRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Token to specify the next page in the list. */
@@ -2170,6 +2346,8 @@ export interface Roles {
   items: RoleList;
 }
 export interface ListSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
   customerId: string;
 }
@@ -2184,6 +2362,8 @@ export interface Schemas {
   etag?: string | undefined;
 }
 export interface ListTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
@@ -2203,6 +2383,8 @@ export type ListUsersOrderByEnum = "email" | "familyName" | "givenName";
 export type ListUsersProjectionEnum = "basic" | "custom" | "full";
 export type ListUsersViewTypeEnum = "admin_view" | "domain_public";
 export interface ListUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to return results in ascending or descending order, ignoring case. */
   sortOrder?: ListUsersSortOrderEnum | (string & {}) | undefined;
   /** If set to `true`, retrieves the list of deleted users. (Default: `false`) */
@@ -2243,12 +2425,16 @@ export interface Users {
 }
 export type ListUsersAliasesEventEnum = "add" | "delete";
 export interface ListUsersAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
   /** Events to watch for. */
   event?: ListUsersAliasesEventEnum | (string & {}) | undefined;
 }
 export interface ListVerificationCodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
@@ -2278,6 +2464,8 @@ export interface UserMakeAdmin {
   status?: boolean | undefined;
 }
 export interface MakeAdminUsersRequest extends UserMakeAdmin {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
@@ -2287,6 +2475,8 @@ export interface ChromeOsMoveDevicesToOu {
   deviceIds?: StringList | undefined;
 }
 export interface MoveDevicesToOuChromeosdevicesRequest extends ChromeOsMoveDevicesToOu {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Full path of the target organizational unit or its ID */
   orgUnitPath: string;
   /** Immutable. ID of the Google Workspace account */
@@ -2295,6 +2485,8 @@ export interface MoveDevicesToOuChromeosdevicesRequest extends ChromeOsMoveDevic
 export interface MoveDevicesToOuChromeosdevicesResponse {}
 export type PatchChromeosdevicesProjectionEnum = "BASIC" | "FULL";
 export interface PatchChromeosdevicesRequest extends Omit<ChromeOsDevice, "deviceId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
   /** Determines whether the response contains the full list of properties or only a subset. */
@@ -2303,10 +2495,14 @@ export interface PatchChromeosdevicesRequest extends Omit<ChromeOsDevice, "devic
   deviceId: string;
 }
 export interface PatchCustomersRequest extends Customer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Id of the customer to be updated */
   customerKey: string;
 }
 export interface PatchCustomersChromePrintersRequest extends Omit<Printer, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to be cleared. Note, some of the fields are read only and cannot be updated. Values for not specified fields will be patched. */
   clearMask?: string | undefined;
   /** Identifier. The resource name of the Printer object, in the format customers/{customer-id}/printers/{printer-id} (During printer creation leave empty) */
@@ -2315,22 +2511,30 @@ export interface PatchCustomersChromePrintersRequest extends Omit<Printer, "name
   updateMask?: string | undefined;
 }
 export interface PatchCustomersChromePrintServersRequest extends Omit<PrintServer, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name of the print server. Leave empty when creating. Format: `customers/{customer.id}/printServers/{print_server.id}` */
   name: string;
   /** The list of fields to update. Some fields are read-only and cannot be updated. Values for unspecified fields are patched. */
   updateMask?: string | undefined;
 }
 export interface PatchGroupsRequest extends Group {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
 }
 export interface PatchMembersRequest extends Member {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group member in the API request. A group member can be a user or another group. The value can be the member's (group or user) primary email address, alias, or unique ID. */
   memberKey: string;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
 }
 export interface PatchOrgunitsRequest extends Omit<OrgUnit, "orgUnitPath"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
   /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
@@ -2341,6 +2545,8 @@ export type PatchResourcesBuildingsCoordinatesSourceEnum =
   | "RESOLVED_FROM_ADDRESS"
   | "SOURCE_UNSPECIFIED";
 export interface PatchResourcesBuildingsRequest extends Omit<Building, "buildingId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** The id of the building to update. */
@@ -2349,18 +2555,24 @@ export interface PatchResourcesBuildingsRequest extends Omit<Building, "building
   coordinatesSource?: PatchResourcesBuildingsCoordinatesSourceEnum | (string & {}) | undefined;
 }
 export interface PatchResourcesCalendarsRequest extends CalendarResource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** The unique ID of the calendar resource to update. */
   calendarResourceId: string;
 }
 export interface PatchResourcesFeaturesRequest extends Feature {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** The unique ID of the feature to update. */
   featureKey: string;
 }
 export interface PatchRolesRequest extends Omit<Role, "roleId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the role. */
   roleId: string;
   /** Immutable ID of the Google Workspace account. */
@@ -2373,10 +2585,14 @@ export interface PatchSchemasRequest extends Admin_Schema {
   customerId: string;
 }
 export interface PatchUsersRequest extends User {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
 export interface PatchUsersPhotosRequest extends UserPhoto {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
@@ -2385,6 +2601,8 @@ export interface FeatureRename {
   newName?: string | undefined;
 }
 export interface RenameResourcesFeaturesRequest extends FeatureRename {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** The unique ID of the feature to rename. */
@@ -2392,6 +2610,8 @@ export interface RenameResourcesFeaturesRequest extends FeatureRename {
 }
 export interface RenameResourcesFeaturesResponse {}
 export interface SignOutUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the target user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
@@ -2420,9 +2640,14 @@ export interface Channel {
   /** Identifies this as a notification channel used to watch for changes to a resource, which is `api#channel`. */
   kind?: string | undefined;
 }
-export interface StopChannelsRequest extends Channel {}
+export interface StopChannelsRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface StopChannelsResponse {}
 export interface TurnOffTwoStepVerificationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
@@ -2432,12 +2657,16 @@ export interface UserUndelete {
   orgUnitPath?: string | undefined;
 }
 export interface UndeleteUsersRequest extends UserUndelete {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The immutable id of the user */
   userKey: string;
 }
 export interface UndeleteUsersResponse {}
 export type UpdateChromeosdevicesProjectionEnum = "BASIC" | "FULL";
 export interface UpdateChromeosdevicesRequest extends Omit<ChromeOsDevice, "deviceId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID of the device. The `deviceId`s are returned in the response from the [chromeosdevices.list](https://developers.google.com/workspace/admin/v1/reference/chromeosdevices/list) method. */
   deviceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
@@ -2446,20 +2675,28 @@ export interface UpdateChromeosdevicesRequest extends Omit<ChromeOsDevice, "devi
   projection?: UpdateChromeosdevicesProjectionEnum | (string & {}) | undefined;
 }
 export interface UpdateCustomersRequest extends Customer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Id of the customer to be updated */
   customerKey: string;
 }
 export interface UpdateGroupsRequest extends Group {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
 }
 export interface UpdateMembersRequest extends Member {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the group member in the API request. A group member can be a user or another group. The value can be the member's (group or user) primary email address, alias, or unique ID. */
   memberKey: string;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
 }
 export interface UpdateOrgunitsRequest extends Omit<OrgUnit, "orgUnitPath"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
   orgUnitPath: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
@@ -2470,6 +2707,8 @@ export type UpdateResourcesBuildingsCoordinatesSourceEnum =
   | "RESOLVED_FROM_ADDRESS"
   | "SOURCE_UNSPECIFIED";
 export interface UpdateResourcesBuildingsRequest extends Omit<Building, "buildingId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of the building to update. */
   buildingId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
@@ -2478,18 +2717,24 @@ export interface UpdateResourcesBuildingsRequest extends Omit<Building, "buildin
   coordinatesSource?: UpdateResourcesBuildingsCoordinatesSourceEnum | (string & {}) | undefined;
 }
 export interface UpdateResourcesCalendarsRequest extends CalendarResource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** The unique ID of the calendar resource to update. */
   calendarResourceId: string;
 }
 export interface UpdateResourcesFeaturesRequest extends Feature {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** The unique ID of the feature to update. */
   featureKey: string;
 }
 export interface UpdateRolesRequest extends Omit<Role, "roleId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable ID of the role. */
   roleId: string;
   /** Immutable ID of the Google Workspace account. */
@@ -2502,10 +2747,14 @@ export interface UpdateSchemasRequest extends Admin_Schema {
   schemaKey: string;
 }
 export interface UpdateUsersRequest extends User {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
 export interface UpdateUsersPhotosRequest extends UserPhoto {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
@@ -2515,6 +2764,8 @@ export type WatchUsersViewTypeEnum = "admin_view" | "domain_public";
 export type WatchUsersOrderByEnum = "email" | "familyName" | "givenName";
 export type WatchUsersSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface WatchUsersRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token to specify next page in the list */
   pageToken?: string | undefined;
   /** If set to true, retrieves the list of deleted users. (Default: false) */
@@ -2542,6 +2793,8 @@ export interface WatchUsersRequest extends Channel {
 }
 export type WatchUsersAliasesEventEnum = "add" | "delete";
 export interface WatchUsersAliasesRequest extends Channel {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Email or immutable ID of the user */
   userKey: string;
   /** Events to watch for. */
@@ -5039,6 +5292,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5065,6 +5319,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(2116, __c66, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             projection: S.optional(S.String.pipe(T.Query())),
             deviceId: S.String.pipe(T.Label()),
@@ -5086,6 +5341,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(2209, __c69, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5105,6 +5361,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(4258, __c133, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clearMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -5126,6 +5383,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(4736, __c148, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5146,6 +5404,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(2498, __c78, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             groupKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5165,6 +5424,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             memberKey: S.String.pipe(T.Label()),
             groupKey: S.String.pipe(T.Label()),
           }),
@@ -5185,6 +5445,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             orgUnitPath: S.String.pipe(T.Label()),
           }),
@@ -5205,6 +5466,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(2754, __c86, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
             buildingId: S.String.pipe(T.Label()),
             coordinatesSource: S.optional(S.String.pipe(T.Query())),
@@ -5226,6 +5488,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
             calendarResourceId: S.String.pipe(T.Label()),
           }),
@@ -5246,6 +5509,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(2944, __c92, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
             featureKey: S.String.pipe(T.Label()),
           }),
@@ -5272,6 +5536,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5298,6 +5563,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(3074, __c96, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             roleId: S.String.pipe(T.Label()),
             customer: S.String.pipe(T.Label()),
           }),
@@ -5338,6 +5604,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5357,6 +5624,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(3296, __c103, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5382,6 +5650,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(512, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
             oldName: S.String.pipe(T.Label()),
           }),
@@ -5400,6 +5669,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5415,7 +5685,12 @@ function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(609, __c19, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(609, __c19, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "admin/directory_v1/channels/stop",
@@ -5451,6 +5726,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5475,6 +5751,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(672, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5494,6 +5771,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(2116, __c66, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             deviceId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
             projection: S.optional(S.String.pipe(T.Query())),
@@ -5513,6 +5791,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orgUnitPath: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           includeChildOrgunits: S.optional(S.Boolean.pipe(T.Query())),
@@ -5540,6 +5819,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(2209, __c69, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5559,6 +5839,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(2498, __c78, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             groupKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5578,6 +5859,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             memberKey: S.String.pipe(T.Label()),
             groupKey: S.String.pipe(T.Label()),
           }),
@@ -5598,6 +5880,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             orgUnitPath: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
           }),
@@ -5618,6 +5901,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(2754, __c86, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             buildingId: S.String.pipe(T.Label()),
             customer: S.String.pipe(T.Label()),
             coordinatesSource: S.optional(S.String.pipe(T.Query())),
@@ -5639,6 +5923,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
             calendarResourceId: S.String.pipe(T.Label()),
           }),
@@ -5659,6 +5944,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(2944, __c92, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
             featureKey: S.String.pipe(T.Label()),
           }),
@@ -5679,6 +5965,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(3074, __c96, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             roleId: S.String.pipe(T.Label()),
             customer: S.String.pipe(T.Label()),
           }),
@@ -5719,6 +6006,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5738,6 +6026,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(4258, __c133, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5757,6 +6046,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(3296, __c103, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5776,6 +6066,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(609, __c19, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             pageToken: S.optional(S.String.pipe(T.Query())),
             showDeleted: S.optional(S.String.pipe(T.Query())),
             customer: S.optional(S.String.pipe(T.Query())),
@@ -5806,6 +6097,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(609, __c19, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userKey: S.String.pipe(T.Label()),
             event: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5826,6 +6118,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(4736, __c148, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5849,7 +6142,12 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DirectoryUsersCreateGuestRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1248, __c39, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1248, __c39, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "admin/directory/v1/users:createGuest",
@@ -5940,6 +6238,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
           codeId: S.Number.pipe(T.Label()),
         }).pipe(
@@ -5957,6 +6256,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5973,6 +6273,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5989,6 +6290,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           domainAliasName: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -6006,6 +6308,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           domainName: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -6023,6 +6326,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6039,6 +6343,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupKey: S.String.pipe(T.Label()),
           alias: S.String.pipe(T.Label()),
         }).pipe(
@@ -6056,6 +6361,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupKey: S.String.pipe(T.Label()),
           memberKey: S.String.pipe(T.Label()),
         }).pipe(
@@ -6073,6 +6379,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
@@ -6090,6 +6397,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           orgUnitPath: S.String.pipe(T.Label()),
         }).pipe(
@@ -6107,6 +6415,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           buildingId: S.String.pipe(T.Label()),
         }).pipe(
@@ -6124,6 +6433,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           calendarResourceId: S.String.pipe(T.Label()),
         }).pipe(
@@ -6141,6 +6451,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           featureKey: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -6158,6 +6469,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           roleAssignmentId: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -6175,6 +6487,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           roleId: S.String.pipe(T.Label()),
         }).pipe(
@@ -6192,6 +6505,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           schemaKey: S.String.pipe(T.Label()),
         }).pipe(
@@ -6209,6 +6523,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           clientId: S.String.pipe(T.Label()),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
@@ -6226,6 +6541,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6242,6 +6558,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           alias: S.String.pipe(T.Label()),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
@@ -6259,6 +6576,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6275,6 +6593,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6291,6 +6610,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
           codeId: S.Number.pipe(T.Label()),
         }).pipe(
@@ -6324,6 +6644,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deviceId: S.String.pipe(T.Label()),
           customerId: S.String.pipe(T.Label()),
           projection: S.optional(S.String.pipe(T.Query())),
@@ -6593,6 +6914,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
           commandId: S.String.pipe(T.Label()),
@@ -6632,6 +6954,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6680,6 +7003,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6696,6 +7020,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6712,6 +7037,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           domainAliasName: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -6744,6 +7070,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           domainName: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -6783,6 +7110,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6828,6 +7156,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupKey: S.String.pipe(T.Label()),
           memberKey: S.String.pipe(T.Label()),
         }).pipe(
@@ -6862,6 +7191,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           projection: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
@@ -6941,6 +7271,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orgUnitPath: S.String.pipe(T.Label()),
           customerId: S.String.pipe(T.Label()),
         }).pipe(
@@ -6976,6 +7307,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           buildingId: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -7038,6 +7370,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
           }),
@@ -7064,6 +7397,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           calendarResourceId: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -7105,6 +7439,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           featureKey: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -7134,6 +7469,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           roleAssignmentId: S.String.pipe(T.Label()),
         }).pipe(
@@ -7176,6 +7512,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           roleId: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
         }).pipe(
@@ -7219,6 +7556,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           schemaKey: S.String.pipe(T.Label()),
         }).pipe(
@@ -7275,6 +7613,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
           clientId: S.String.pipe(T.Label()),
         }).pipe(
@@ -7309,6 +7648,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
           customFieldMask: S.optional(S.String.pipe(T.Query())),
           viewType: S.optional(S.String.pipe(T.Query())),
@@ -7328,6 +7668,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7361,6 +7702,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           memberKey: S.String.pipe(T.Label()),
           groupKey: S.String.pipe(T.Label()),
         }).pipe(
@@ -7386,6 +7728,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(2336, __c73, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7411,6 +7754,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(3392, __c106, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
           }),
@@ -7431,6 +7775,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(2432, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7447,7 +7792,12 @@ function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(2498, __c78, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(2498, __c78, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "admin/directory/v1/groups",
@@ -7464,6 +7814,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             groupKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7497,6 +7848,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             groupKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7516,6 +7868,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7535,6 +7888,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(2754, __c86, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
             coordinatesSource: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7555,6 +7909,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(2880, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7574,6 +7929,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(2944, __c92, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7593,6 +7949,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(3009, __c94, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7612,6 +7969,7 @@ function __c117(j: number): any {
         S.Extend(
           __S(3074, __c96, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7639,6 +7997,7 @@ function __c118(j: number): any {
         S.Extend(
           __S(3776, __c118, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7715,6 +8074,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resolveConflictAccount: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -7734,6 +8094,7 @@ function __c123(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7751,6 +8112,7 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7776,6 +8138,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(4000, __c125, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             deviceId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
           }),
@@ -7800,6 +8163,7 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7826,6 +8190,7 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orgUnitPath: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -7861,6 +8226,7 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7889,6 +8255,7 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7917,6 +8284,7 @@ function __c130(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           parentDomainName: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7959,6 +8327,7 @@ function __c131(j: number): any {
         S.Extend(
           __S(4194, __c131, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8033,6 +8402,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8059,6 +8429,7 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.optional(S.String.pipe(T.Query())),
           domain: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
@@ -8093,6 +8464,7 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8123,6 +8495,7 @@ function __c139(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           roles: S.optional(S.String.pipe(T.Query())),
           includeDerivedMembership: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8154,6 +8527,7 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
@@ -8187,6 +8561,7 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
           orgUnitPath: S.optional(S.String.pipe(T.Query())),
@@ -8215,6 +8590,7 @@ function __c142(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -8251,6 +8627,7 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8289,6 +8666,7 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
@@ -8318,6 +8696,7 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -8366,6 +8745,7 @@ function __c146(j: number): any {
         S.Extend(
           __S(4674, __c146, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8427,6 +8807,7 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -8456,6 +8837,7 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           roleId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8488,6 +8870,7 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
@@ -8517,6 +8900,7 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8543,6 +8927,7 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8569,6 +8954,7 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.String.pipe(T.Query())),
           event: S.optional(S.String.pipe(T.Query())),
@@ -8608,6 +8994,7 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
           event: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8625,6 +9012,7 @@ function __c157(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8668,6 +9056,7 @@ function __c158(j: number): any {
         S.Extend(
           __S(5056, __c158, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8693,6 +9082,7 @@ function __c159(j: number): any {
         S.Extend(
           __S(5088, __c159, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             orgUnitPath: S.String.pipe(T.Query()),
             customerId: S.String.pipe(T.Label()),
           }),

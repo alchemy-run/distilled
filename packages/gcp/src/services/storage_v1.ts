@@ -154,6 +154,8 @@ export interface AdvanceRelocateBucketOperationRequest {
   expireTime?: string | undefined;
 }
 export interface AdvanceRelocateBucketOperationsRequest extends AdvanceRelocateBucketOperationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket to advance the relocate for. */
   bucket: string;
   /** ID of the operation resource. */
@@ -179,6 +181,8 @@ export interface BulkRestoreObjectsRequest {
   createdBeforeTime?: string | undefined;
 }
 export interface BulkRestoreObjectsRequest_ extends BulkRestoreObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
 }
@@ -211,6 +215,8 @@ export interface GoogleLongrunningOperation {
   kind?: string | undefined;
 }
 export interface CancelOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent bucket of the operation resource. */
   bucket: string;
   /** The ID of the operation resource. */
@@ -407,6 +413,8 @@ export interface ComposeRequest {
   deleteSourceObjects?: boolean | undefined;
 }
 export interface ComposeObjectsRequest extends ComposeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket containing the source objects. The destination object is stored in this bucket. */
   destinationBucket: string;
   /** Name of the new object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
@@ -433,6 +441,8 @@ export type CopyObjectsDestinationPredefinedAclEnum =
   | "publicRead";
 export type CopyObjectsProjectionEnum = "full" | "noAcl";
 export interface CopyObjectsRequest extends Storage_Object {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which to store the new object. Overrides the provided object metadata's bucket value, if any.For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   destinationBucket: string;
   /** Resource name of the Cloud KMS key, of the form projects/my-project/locations/global/keyRings/my-kr/cryptoKeys/my-key, that will be used to encrypt the object. Overrides the object metadata's kms_key_name value, if any. */
@@ -469,6 +479,8 @@ export interface CopyObjectsRequest extends Storage_Object {
   userProject?: string | undefined;
 }
 export interface CreateProjectsHmacKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID owning the service account. */
   projectId: string;
   /** Email address of the service account. */
@@ -509,6 +521,8 @@ export interface HmacKey {
   secret?: string | Redacted.Redacted<string> | undefined;
 }
 export interface DeleteBucketAccessControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -518,6 +532,8 @@ export interface DeleteBucketAccessControlsRequest {
 }
 export interface DeleteBucketAccessControlsResponse {}
 export interface DeleteBucketsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** If set, only deletes the bucket if its metageneration matches this value. */
@@ -529,6 +545,8 @@ export interface DeleteBucketsRequest {
 }
 export interface DeleteBucketsResponse {}
 export interface DeleteDefaultObjectAccessControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -538,6 +556,8 @@ export interface DeleteDefaultObjectAccessControlsRequest {
 }
 export interface DeleteDefaultObjectAccessControlsResponse {}
 export interface DeleteFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the folder resides. */
   bucket: string;
   /** Name of a folder. */
@@ -549,6 +569,8 @@ export interface DeleteFoldersRequest {
 }
 export interface DeleteFoldersResponse {}
 export interface DeleteManagedFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket containing the managed folder. */
   bucket: string;
   /** The managed folder name/path. */
@@ -562,6 +584,8 @@ export interface DeleteManagedFoldersRequest {
 }
 export interface DeleteManagedFoldersResponse {}
 export interface DeleteNotificationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent bucket of the notification. */
   bucket: string;
   /** ID of the notification to delete. */
@@ -571,6 +595,8 @@ export interface DeleteNotificationsRequest {
 }
 export interface DeleteNotificationsResponse {}
 export interface DeleteObjectAccessControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -584,6 +610,8 @@ export interface DeleteObjectAccessControlsRequest {
 }
 export interface DeleteObjectAccessControlsResponse {}
 export interface DeleteObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, permanently deletes a specific revision of this object (as opposed to the latest version, the default). */
@@ -603,6 +631,8 @@ export interface DeleteObjectsRequest {
 }
 export interface DeleteObjectsResponse {}
 export interface DeleteProjectsHmacKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the HMAC key to be deleted. */
   accessId: string;
   /** Project ID owning the requested key */
@@ -612,6 +642,8 @@ export interface DeleteProjectsHmacKeysRequest {
 }
 export interface DeleteProjectsHmacKeysResponse {}
 export interface DeleteRecursiveFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the folder resides. */
   bucket: string;
   /** Name of a folder. */
@@ -622,6 +654,8 @@ export interface DeleteRecursiveFoldersRequest {
   ifMetagenerationNotMatch?: string | undefined;
 }
 export interface DisableAnywhereCachesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
   /** The ID of requested Anywhere Cache instance. */
@@ -657,18 +691,24 @@ export interface AnywhereCache {
   ingestOnWrite?: boolean | undefined;
 }
 export interface DisableRapidCachesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
   /** The ID of the requested Rapid Cache instance. */
   rapidCacheId: string;
 }
 export interface GetAnywhereCachesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
   /** The ID of requested Anywhere Cache instance. */
   anywhereCacheId: string;
 }
 export interface GetBucketAccessControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -704,6 +744,8 @@ export interface BucketAccessControl {
 }
 export type GetBucketsProjectionEnum = "full" | "noAcl";
 export interface GetBucketsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** If present, specifies the generation of the bucket. This is required if softDeleted is true. */
@@ -1023,6 +1065,8 @@ export interface Bucket {
   satisfiesPZI?: boolean | undefined;
 }
 export interface GetDefaultObjectAccessControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -1031,6 +1075,8 @@ export interface GetDefaultObjectAccessControlsRequest {
   userProject?: string | undefined;
 }
 export interface GetFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the folder resides. */
   bucket: string;
   /** Name of a folder. */
@@ -1066,6 +1112,8 @@ export interface Folder {
   pendingRenameInfo?: FolderPendingRenameInfo | undefined;
 }
 export interface GetIamPolicyBucketsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The IAM policy format version to be returned. If the optionsRequestedPolicyVersion is for an older version that doesn't support part of the requested IAM policy, the request fails. */
@@ -1107,6 +1155,8 @@ export interface Policy {
   version?: number | undefined;
 }
 export interface GetIamPolicyManagedFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket containing the managed folder. */
   bucket: string;
   /** The IAM policy format version to be returned. If the optionsRequestedPolicyVersion is for an older version that doesn't support part of the requested IAM policy, the request fails. */
@@ -1117,6 +1167,8 @@ export interface GetIamPolicyManagedFoldersRequest {
   userProject?: string | undefined;
 }
 export interface GetIamPolicyObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
@@ -1127,6 +1179,8 @@ export interface GetIamPolicyObjectsRequest {
   userProject?: string | undefined;
 }
 export interface GetManagedFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket containing the managed folder. */
   bucket: string;
   /** The managed folder name/path. */
@@ -1172,6 +1226,8 @@ export interface ManagedFolder {
   rapidCacheConfig?: RapidCacheConfig | undefined;
 }
 export interface GetNotificationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent bucket of the notification. */
   bucket: string;
   /** Notification ID */
@@ -1201,6 +1257,8 @@ export interface Notification {
   topic?: string | undefined;
 }
 export interface GetObjectAccessControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -1214,6 +1272,8 @@ export interface GetObjectAccessControlsRequest {
 }
 export type GetObjectsProjectionEnum = "full" | "noAcl";
 export interface GetObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
@@ -1238,12 +1298,16 @@ export interface GetObjectsRequest {
   restoreToken?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent bucket of the operation resource. */
   bucket: string;
   /** The ID of the operation resource. */
   operationId: string;
 }
 export interface GetProjectsHmacKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the HMAC key. */
   accessId: string;
   /** Project ID owning the service account of the requested key. */
@@ -1252,6 +1316,8 @@ export interface GetProjectsHmacKeysRequest {
   userProject?: string | undefined;
 }
 export interface GetProjectsServiceAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID */
   projectId: string;
   /** The project to be billed for this request. */
@@ -1265,6 +1331,8 @@ export interface ServiceAccount {
   kind?: string | undefined;
 }
 export interface GetRapidCachesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
   /** The ID of the requested Rapid Cache instance. */
@@ -1302,6 +1370,8 @@ export interface RapidCache {
   cacheType?: string | undefined;
 }
 export interface GetStorageLayoutBucketsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** An optional prefix used for permission check. It is useful when the caller only has storage.objects.list permission under a specific prefix. */
@@ -1331,10 +1401,14 @@ export interface BucketStorageLayout {
   rapidCacheInfo?: BucketStorageLayoutRapidCacheInfo | undefined;
 }
 export interface InsertAnywhereCachesRequest extends Omit<AnywhereCache, "bucket"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
 }
 export interface InsertBucketAccessControlsRequest extends Omit<BucketAccessControl, "bucket"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -1355,6 +1429,8 @@ export type InsertBucketsPredefinedDefaultObjectAclEnum =
   | "publicRead";
 export type InsertBucketsProjectionEnum = "full" | "noAcl";
 export interface InsertBucketsRequest extends Bucket {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Apply a predefined set of access controls to this bucket. */
   predefinedAcl?: InsertBucketsPredefinedAclEnum | (string & {}) | undefined;
   /** Apply a predefined set of default object access controls to this bucket. */
@@ -1375,22 +1451,30 @@ export interface InsertDefaultObjectAccessControlsRequest extends Omit<
   ObjectAccessControl,
   "bucket"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
   userProject?: string | undefined;
 }
 export interface InsertFoldersRequest extends Omit<Folder, "bucket"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the folder resides. */
   bucket: string;
   /** If true, any parent folder which doesn't exist will be created automatically. */
   recursive?: boolean | undefined;
 }
 export interface InsertManagedFoldersRequest extends Omit<ManagedFolder, "bucket"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket containing the managed folder. */
   bucket: string;
 }
 export interface InsertNotificationsRequest extends Notification {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent bucket of the notification. */
   bucket: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -1400,6 +1484,8 @@ export interface InsertObjectAccessControlsRequest extends Omit<
   ObjectAccessControl,
   "bucket" | "generation" | "object"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
@@ -1421,6 +1507,8 @@ export interface InsertObjectsRequest extends Omit<
   Storage_Object,
   "bucket" | "contentEncoding" | "kmsKeyName" | "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which to store the new object. Overrides the provided object metadata's bucket value, if any. */
   bucket: string;
   /** If set, sets the contentEncoding property of the final object to this value. Setting this parameter is equivalent to setting the contentEncoding metadata property. This can be useful when uploading an object with uploadType=media to indicate the encoding of the content being uploaded. */
@@ -1449,10 +1537,14 @@ export interface InsertObjectsRequest extends Omit<
   mediaContentType?: string | undefined;
 }
 export interface InsertRapidCachesRequest extends Omit<RapidCache, "bucket"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
 }
 export interface ListAnywhereCachesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
   /** Maximum number of items to return in a single page of responses. Maximum 1000. */
@@ -1471,6 +1563,8 @@ export interface AnywhereCaches {
   items: AnywhereCacheList;
 }
 export interface ListBucketAccessControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -1485,6 +1579,8 @@ export interface BucketAccessControls {
 }
 export type ListBucketsProjectionEnum = "full" | "noAcl";
 export interface ListBucketsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of buckets to return in a single response. The service will use this parameter or 1,000 items, whichever is smaller. */
   maxResults?: number | undefined;
   /** A previously-returned page token representing part of the larger set of results to view. */
@@ -1515,6 +1611,8 @@ export interface Buckets {
   unreachable?: StringList | undefined;
 }
 export interface ListDefaultObjectAccessControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** If present, only return default ACL listing if the bucket's current metageneration matches this value. */
@@ -1532,6 +1630,8 @@ export interface ObjectAccessControls {
   kind?: string | undefined;
 }
 export interface ListFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which to look for folders. */
   bucket: string;
   /** Returns results in a directory-like mode. The only supported value is '/'. If set, items will only contain folders that either exactly match the prefix, or are one level below the prefix. */
@@ -1558,6 +1658,8 @@ export interface Folders {
   nextPageToken?: string | undefined;
 }
 export interface ListManagedFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket containing the managed folder. */
   bucket: string;
   /** Maximum number of items to return in a single page of responses. */
@@ -1578,6 +1680,8 @@ export interface ManagedFolders {
   nextPageToken?: string | undefined;
 }
 export interface ListNotificationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a Google Cloud Storage bucket. */
   bucket: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -1592,6 +1696,8 @@ export interface Notifications {
   kind?: string | undefined;
 }
 export interface ListObjectAccessControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
@@ -1603,6 +1709,8 @@ export interface ListObjectAccessControlsRequest {
 }
 export type ListObjectsProjectionEnum = "full" | "noAcl";
 export interface ListObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which to look for objects. */
   bucket: string;
   /** Returns results in a directory-like mode. items will contain only objects whose names, aside from the prefix, do not contain delimiter. Objects whose names, aside from the prefix, contain delimiter will have their name, truncated after the delimiter, returned in prefixes. Duplicate prefixes are omitted. */
@@ -1647,6 +1755,8 @@ export interface Objects {
   prefixes?: StringList | undefined;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** Name of the bucket in which to look for operations. */
@@ -1667,6 +1777,8 @@ export interface GoogleLongrunningListOperationsResponse {
   kind?: string | undefined;
 }
 export interface ListProjectsHmacKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of items to return in a single page of responses. The service uses this parameter or 250 items, whichever is smaller. The max number of items per page will also be limited by the number of distinct service accounts in the response. If the number of service accounts in a single response is too high, the page will truncated and a next page token will be returned. */
   maxResults?: number | undefined;
   /** A previously-returned page token representing part of the larger set of results to view. */
@@ -1691,6 +1803,8 @@ export interface HmacKeysMetadata {
   nextPageToken?: string | undefined;
 }
 export interface ListRapidCachesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
   /** Maximum number of items to return in a single page of responses. */
@@ -1709,6 +1823,8 @@ export interface RapidCaches {
   items: RapidCacheList;
 }
 export interface LockRetentionPolicyBucketsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** Makes the operation conditional on whether bucket's current metageneration matches the given value. */
@@ -1718,6 +1834,8 @@ export interface LockRetentionPolicyBucketsRequest {
 }
 export type MoveObjectsProjectionEnum = "full" | "noAcl";
 export interface MoveObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** Name of the source object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
@@ -1749,6 +1867,8 @@ export interface PatchBucketAccessControlsRequest extends Omit<
   BucketAccessControl,
   "bucket" | "entity"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -1771,6 +1891,8 @@ export type PatchBucketsPredefinedDefaultObjectAclEnum =
   | "publicRead";
 export type PatchBucketsProjectionEnum = "full" | "noAcl";
 export interface PatchBucketsRequest extends Bucket {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** Makes the return of the bucket metadata conditional on whether the bucket's current metageneration matches the given value. */
@@ -1793,6 +1915,8 @@ export interface PatchDefaultObjectAccessControlsRequest extends Omit<
   ObjectAccessControl,
   "bucket" | "entity"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -1804,6 +1928,8 @@ export interface PatchObjectAccessControlsRequest extends Omit<
   ObjectAccessControl,
   "bucket" | "entity" | "generation" | "object"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -1824,6 +1950,8 @@ export type PatchObjectsPredefinedAclEnum =
   | "publicRead";
 export type PatchObjectsProjectionEnum = "full" | "noAcl";
 export interface PatchObjectsRequest extends Omit<Storage_Object, "bucket" | "generation"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
@@ -1860,10 +1988,14 @@ export interface RelocateBucketRequest {
   destinationKmsKeyName?: string | undefined;
 }
 export interface RelocateBucketsRequest extends RelocateBucketRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket to be moved. */
   bucket: string;
 }
 export interface RenameFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the folders are in. */
   bucket: string;
   /** Name of the destination folder. */
@@ -1877,6 +2009,8 @@ export interface RenameFoldersRequest {
 }
 export type RestoreBucketsProjectionEnum = "full" | "noAcl";
 export interface RestoreBucketsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** Generation of a bucket. */
@@ -1888,6 +2022,8 @@ export interface RestoreBucketsRequest {
 }
 export type RestoreObjectsProjectionEnum = "full" | "noAcl";
 export interface RestoreObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** Selects a specific revision of this object. */
@@ -1912,6 +2048,8 @@ export interface RestoreObjectsRequest {
   restoreToken?: string | undefined;
 }
 export interface ResumeAnywhereCachesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
   /** The ID of requested Anywhere Cache instance. */
@@ -1926,6 +2064,8 @@ export type RewriteObjectsDestinationPredefinedAclEnum =
   | "publicRead";
 export type RewriteObjectsProjectionEnum = "full" | "noAcl";
 export interface RewriteObjectsRequest extends Storage_Object {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which to store the new object. Overrides the provided object metadata's bucket value, if any. */
   destinationBucket: string;
   /** Resource name of the Cloud KMS key, of the form projects/my-project/locations/global/keyRings/my-kr/cryptoKeys/my-key, that will be used to encrypt the object. Overrides the object metadata's kms_key_name value, if any. */
@@ -1983,12 +2123,16 @@ export interface RewriteResponse {
   totalBytesRewritten?: string | undefined;
 }
 export interface SetIamPolicyBucketsRequest extends Policy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
   userProject?: string | undefined;
 }
 export interface SetIamPolicyManagedFoldersRequest extends Policy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket containing the managed folder. */
   bucket: string;
   /** The managed folder name/path. */
@@ -1997,6 +2141,8 @@ export interface SetIamPolicyManagedFoldersRequest extends Policy {
   userProject?: string | undefined;
 }
 export interface SetIamPolicyObjectsRequest extends Policy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
@@ -2007,6 +2153,8 @@ export interface SetIamPolicyObjectsRequest extends Policy {
   userProject?: string | undefined;
 }
 export interface TestIamPermissionsBucketsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** Permissions to test. */
@@ -2022,6 +2170,8 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsManagedFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket containing the managed folder. */
   bucket: string;
   /** The managed folder name/path. */
@@ -2032,6 +2182,8 @@ export interface TestIamPermissionsManagedFoldersRequest {
   userProject?: string | undefined;
 }
 export interface TestIamPermissionsObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
@@ -2047,6 +2199,8 @@ export interface UpdateAnywhereCachesRequest extends Omit<
   AnywhereCache,
   "bucket" | "anywhereCacheId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
   /** The ID of requested Anywhere Cache instance. */
@@ -2056,6 +2210,8 @@ export interface UpdateBucketAccessControlsRequest extends Omit<
   BucketAccessControl,
   "bucket" | "entity"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -2078,6 +2234,8 @@ export type UpdateBucketsPredefinedDefaultObjectAclEnum =
   | "publicRead";
 export type UpdateBucketsProjectionEnum = "full" | "noAcl";
 export interface UpdateBucketsRequest extends Bucket {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** Makes the return of the bucket metadata conditional on whether the bucket's current metageneration matches the given value. */
@@ -2100,6 +2258,8 @@ export interface UpdateDefaultObjectAccessControlsRequest extends Omit<
   ObjectAccessControl,
   "bucket" | "entity"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -2108,6 +2268,8 @@ export interface UpdateDefaultObjectAccessControlsRequest extends Omit<
   userProject?: string | undefined;
 }
 export interface UpdateManagedFoldersRequest extends Omit<ManagedFolder, "bucket"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the bucket containing the managed folder. */
   bucket: string;
   /** The name of the managed folder. */
@@ -2121,6 +2283,8 @@ export interface UpdateObjectAccessControlsRequest extends Omit<
   ObjectAccessControl,
   "bucket" | "entity" | "generation" | "object"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of a bucket. */
   bucket: string;
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
@@ -2141,6 +2305,8 @@ export type UpdateObjectsPredefinedAclEnum =
   | "publicRead";
 export type UpdateObjectsProjectionEnum = "full" | "noAcl";
 export interface UpdateObjectsRequest extends Omit<Storage_Object, "bucket" | "generation"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
@@ -2168,6 +2334,8 @@ export interface UpdateProjectsHmacKeysRequest extends Omit<
   HmacKeyMetadata,
   "accessId" | "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the HMAC key being updated. */
   accessId: string;
   /** Project ID owning the service account of the updated key. */
@@ -2176,12 +2344,16 @@ export interface UpdateProjectsHmacKeysRequest extends Omit<
   userProject?: string | undefined;
 }
 export interface UpdateRapidCachesRequest extends Omit<RapidCache, "bucket" | "rapidCacheId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the parent bucket. */
   bucket: string;
   /** The ID of the requested Rapid Cache instance. */
   rapidCacheId: string;
 }
 export interface ViewFullContextObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
@@ -3881,6 +4053,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           operationId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3925,6 +4098,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(35, __c1, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             destinationBucket: S.String.pipe(T.Label()),
             destinationObject: S.String.pipe(T.Label()),
             destinationPredefinedAcl: S.optional(S.String.pipe(T.Query())),
@@ -4092,6 +4266,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(230, __c7, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             destinationBucket: S.String.pipe(T.Label()),
             destinationKmsKeyName: S.optional(S.String.pipe(T.Query())),
             destinationObject: S.String.pipe(T.Label()),
@@ -4125,6 +4300,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           serviceAccountEmail: S.String.pipe(T.Query()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -4170,6 +4346,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           entity: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -4188,6 +4365,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
           ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
@@ -4207,6 +4385,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           entity: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -4225,6 +4404,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           folder: S.String.pipe(T.Label()),
           ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -4244,6 +4424,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           managedFolder: S.String.pipe(T.Label()),
           ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -4264,6 +4445,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           notification: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -4282,6 +4464,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           entity: S.String.pipe(T.Label()),
           generation: S.optional(S.String.pipe(T.Query())),
@@ -4302,6 +4485,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           generation: S.optional(S.String.pipe(T.Query())),
           ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -4325,6 +4509,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accessId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -4343,6 +4528,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           folder: S.String.pipe(T.Label()),
           ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -4362,6 +4548,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           anywhereCacheId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4401,6 +4588,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           rapidCacheId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4418,6 +4606,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           anywhereCacheId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4435,6 +4624,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           entity: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -4473,6 +4663,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           generation: S.optional(S.String.pipe(T.Query())),
           softDeleted: S.optional(S.Boolean.pipe(T.Query())),
@@ -4734,6 +4925,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           entity: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -4752,6 +4944,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           folder: S.String.pipe(T.Label()),
           ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -4795,6 +4988,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           optionsRequestedPolicyVersion: S.optional(S.Number.pipe(T.Query())),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -4846,6 +5040,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           optionsRequestedPolicyVersion: S.optional(S.Number.pipe(T.Query())),
           managedFolder: S.String.pipe(T.Label()),
@@ -4865,6 +5060,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           generation: S.optional(S.String.pipe(T.Query())),
           object: S.String.pipe(T.Label()),
@@ -4884,6 +5080,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           managedFolder: S.String.pipe(T.Label()),
           ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -4936,6 +5133,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           notification: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -4972,6 +5170,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           entity: S.String.pipe(T.Label()),
           generation: S.optional(S.String.pipe(T.Query())),
@@ -4992,6 +5191,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           generation: S.optional(S.String.pipe(T.Query())),
           ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -5018,6 +5218,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           operationId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5035,6 +5236,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accessId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -5053,6 +5255,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5077,6 +5280,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           rapidCacheId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5117,6 +5321,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           prefix: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5154,6 +5359,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5173,6 +5379,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(832, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5193,6 +5400,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(1015, __c31, 23),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             predefinedAcl: S.optional(S.String.pipe(T.Query())),
             predefinedDefaultObjectAcl: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Query()),
@@ -5217,6 +5425,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5237,6 +5446,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1089, __c34, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             recursive: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -5257,6 +5467,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5276,6 +5487,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(1344, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5296,6 +5508,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             generation: S.optional(S.String.pipe(T.Query())),
             object: S.String.pipe(T.Label()),
@@ -5318,6 +5531,7 @@ function __c59(j: number): any {
         S.Extend(
           __S(230, __c7, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             contentEncoding: S.optional(S.String.pipe(T.Query())),
             ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -5354,6 +5568,7 @@ function __c60(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5371,6 +5586,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5399,6 +5615,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5423,6 +5640,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           prefix: S.optional(S.String.pipe(T.Query())),
@@ -5457,6 +5675,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
           ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
@@ -5487,6 +5706,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           delimiter: S.optional(S.String.pipe(T.Query())),
           endOffset: S.optional(S.String.pipe(T.Query())),
@@ -5519,6 +5739,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5548,6 +5769,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5574,6 +5796,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           generation: S.optional(S.String.pipe(T.Query())),
           object: S.String.pipe(T.Label()),
@@ -5593,6 +5816,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           delimiter: S.optional(S.String.pipe(T.Query())),
           endOffset: S.optional(S.String.pipe(T.Query())),
@@ -5634,6 +5858,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5663,6 +5888,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
@@ -5694,6 +5920,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5722,6 +5949,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           ifMetagenerationMatch: S.String.pipe(T.Query()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -5740,6 +5968,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           sourceObject: S.String.pipe(T.Label()),
           destinationObject: S.String.pipe(T.Label()),
@@ -5770,6 +5999,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(832, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             entity: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
@@ -5791,6 +6021,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(1015, __c31, 23),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
             ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
@@ -5816,6 +6047,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             entity: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
@@ -5837,6 +6069,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             entity: S.String.pipe(T.Label()),
             generation: S.optional(S.String.pipe(T.Query())),
@@ -5860,6 +6093,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(230, __c7, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             generation: S.optional(S.String.pipe(T.Query())),
             ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -5898,6 +6132,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(2592, __c81, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5915,6 +6150,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           destinationFolder: S.String.pipe(T.Label()),
           ifSourceMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -5935,6 +6171,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           generation: S.String.pipe(T.Query()),
           projection: S.optional(S.String.pipe(T.Query())),
@@ -5954,6 +6191,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           generation: S.String.pipe(T.Query()),
           object: S.String.pipe(T.Label()),
@@ -5980,6 +6218,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           anywhereCacheId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5999,6 +6238,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(230, __c7, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             destinationBucket: S.String.pipe(T.Label()),
             destinationKmsKeyName: S.optional(S.String.pipe(T.Query())),
             destinationObject: S.String.pipe(T.Label()),
@@ -6048,6 +6288,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(1155, __c36, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6068,6 +6309,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(1155, __c36, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             managedFolder: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
@@ -6096,6 +6338,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(2848, __c89, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             operationId: S.String.pipe(T.Label()),
           }),
@@ -6124,6 +6367,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(1155, __c36, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             generation: S.optional(S.String.pipe(T.Query())),
             object: S.String.pipe(T.Label()),
@@ -6144,6 +6388,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           permissions: __S(3296, __c103, 0).pipe(T.Query()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -6173,6 +6418,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           managedFolder: S.String.pipe(T.Label()),
           permissions: __S(3296, __c103, 0).pipe(T.Query()),
@@ -6192,6 +6438,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           generation: S.optional(S.String.pipe(T.Query())),
           object: S.String.pipe(T.Label()),
@@ -6214,6 +6461,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             anywhereCacheId: S.String.pipe(T.Label()),
           }),
@@ -6234,6 +6482,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(832, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             entity: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
@@ -6255,6 +6504,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(1015, __c31, 23),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
             ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
@@ -6280,6 +6530,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             entity: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
@@ -6301,6 +6552,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             managedFolder: S.String.pipe(T.Label()),
             ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -6323,6 +6575,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             entity: S.String.pipe(T.Label()),
             generation: S.optional(S.String.pipe(T.Query())),
@@ -6358,6 +6611,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3264, __c102, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6415,6 +6669,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(230, __c7, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             generation: S.optional(S.String.pipe(T.Query())),
             ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
@@ -6444,6 +6699,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(320, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accessId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
@@ -6465,6 +6721,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             rapidCacheId: S.String.pipe(T.Label()),
           }),
@@ -6483,6 +6740,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           object: S.String.pipe(T.Label()),
           generation: S.optional(S.String.pipe(T.Query())),

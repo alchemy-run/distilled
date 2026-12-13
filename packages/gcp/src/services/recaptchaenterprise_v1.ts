@@ -131,6 +131,8 @@ export interface GoogleCloudRecaptchaenterpriseV1AddIpOverrideRequest {
   ipOverrideData?: GoogleCloudRecaptchaenterpriseV1IpOverrideData | undefined;
 }
 export interface AddIpOverrideProjectsKeysRequest extends GoogleCloudRecaptchaenterpriseV1AddIpOverrideRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the key to which the IP override is added, in the format `projects/{project}/keys/{key}`. */
   name: string;
 }
@@ -223,6 +225,8 @@ export interface GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequest {
   hashedAccountId?: string | undefined;
 }
 export interface AnnotateProjectsAssessmentsRequest extends GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Assessment, in the format `projects/{project}/assessments/{assessment}`. */
   name: string;
 }
@@ -817,10 +821,14 @@ export interface GoogleCloudRecaptchaenterpriseV1Assessment {
   accountDefenderAssessment?: GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessment | undefined;
 }
 export interface CreateProjectsAssessmentsRequest extends GoogleCloudRecaptchaenterpriseV1Assessment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project in which the assessment is created, in the format `projects/{project}`. */
   parent: string;
 }
 export interface CreateProjectsFirewallpoliciesRequest extends GoogleCloudRecaptchaenterpriseV1FirewallPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project this policy applies to, in the format `projects/{project}`. */
   parent: string;
 }
@@ -970,26 +978,37 @@ export interface GoogleCloudRecaptchaenterpriseV1Key {
   iosSettings?: GoogleCloudRecaptchaenterpriseV1IOSKeySettings | undefined;
 }
 export interface CreateProjectsKeysRequest extends GoogleCloudRecaptchaenterpriseV1Key {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project in which the key is created, in the format `projects/{project}`. */
   parent: string;
 }
 export interface DeleteProjectsFirewallpoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the policy to be deleted, in the format `projects/{project}/firewallpolicies/{firewallpolicy}`. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface DeleteProjectsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the key to be deleted, in the format `projects/{project}/keys/{key}`. */
   name: string;
 }
-export interface GetLegacySecretKeyProjectsKeysRequest {}
+export interface GetLegacySecretKeyProjectsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Secret key is used only in legacy reCAPTCHA. It must be used in a 3rd party integration with legacy reCAPTCHA. */
 export interface GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponse {
   /** The secret key (also known as shared secret) authorizes communication between your application backend and the reCAPTCHA Enterprise server to create an assessment. The secret key needs to be kept safe for security purposes. */
   legacySecretKey?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetMetricsProjectsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the requested metrics, in the format `projects/{project}/keys/{key}/metrics`. */
   name: string;
 }
@@ -1035,6 +1054,8 @@ export interface GoogleCloudRecaptchaenterpriseV1Metrics {
   scoreMetrics?: GoogleCloudRecaptchaenterpriseV1ScoreMetricsList | undefined;
 }
 export interface GetPolicyProjectsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the policy to get, in the format `projects/{project}/keys/{key}/policy`. */
   name: string;
 }
@@ -1107,14 +1128,20 @@ export interface GoogleCloudRecaptchaenterpriseV1Policy {
   name?: string | undefined;
 }
 export interface GetProjectsFirewallpoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the requested policy, in the format `projects/{project}/firewallpolicies/{firewallpolicy}`. */
   name: string;
 }
 export interface GetProjectsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the requested key, in the format `projects/{project}/keys/{key}`. */
   name: string;
 }
 export interface ListIpOverridesProjectsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of overrides to return. Default is 10. Max limit is 100. If the number of overrides is less than the page_size, all overrides are returned. If the page size is more than 100, it is coerced to 100. */
   pageSize?: number | undefined;
   /** Optional. The next_page_token value returned from a previous ListIpOverridesRequest, if any. */
@@ -1132,6 +1159,8 @@ export interface GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse {
   ipOverrides?: GoogleCloudRecaptchaenterpriseV1IpOverrideDataList | undefined;
 }
 export interface ListProjectsFirewallpoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The next_page_token value returned from a previous. ListFirewallPoliciesRequest, if any. */
   pageToken?: string | undefined;
   /** Required. The name of the project to list the policies for, in the format `projects/{project}`. */
@@ -1149,6 +1178,8 @@ export interface GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse {
   firewallPolicies?: GoogleCloudRecaptchaenterpriseV1FirewallPolicyList | undefined;
 }
 export interface ListProjectsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of keys to return. Default is 10. Max limit is 1000. */
   pageSize?: number | undefined;
   /** Required. The name of the project that contains the keys that is listed, in the format `projects/{project}`. */
@@ -1165,6 +1196,8 @@ export interface GoogleCloudRecaptchaenterpriseV1ListKeysResponse {
   keys?: GoogleCloudRecaptchaenterpriseV1KeyList | undefined;
 }
 export interface ListProjectsRelatedaccountgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of groups to return. The service might return fewer than this value. If unspecified, at most 50 groups are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListRelatedAccountGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRelatedAccountGroups` must match the call that provided the page token. */
@@ -1187,6 +1220,8 @@ export interface GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsRespons
   relatedAccountGroups?: GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupList | undefined;
 }
 export interface ListProjectsRelatedaccountgroupsMembershipsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of accounts to return. The service might return fewer than this value. If unspecified, at most 50 accounts are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListRelatedAccountGroupMemberships` call. When paginating, all other parameters provided to `ListRelatedAccountGroupMemberships` must match the call that provided the page token. */
@@ -1220,6 +1255,8 @@ export interface GoogleCloudRecaptchaenterpriseV1MigrateKeyRequest {
   skipBillingCheck?: boolean | undefined;
 }
 export interface MigrateProjectsKeysRequest extends GoogleCloudRecaptchaenterpriseV1MigrateKeyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the key to be migrated, in the format `projects/{project}/keys/{key}`. */
   name: string;
 }
@@ -1227,6 +1264,8 @@ export interface PatchProjectsFirewallpoliciesRequest extends Omit<
   GoogleCloudRecaptchaenterpriseV1FirewallPolicy,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name for the FirewallPolicy in the format `projects/{project}/firewallpolicies/{firewallpolicy}`. */
   name: string;
   /** Optional. The mask to control which fields of the policy get updated. If the mask is not present, all fields are updated. */
@@ -1236,6 +1275,8 @@ export interface PatchProjectsKeysRequest extends Omit<
   GoogleCloudRecaptchaenterpriseV1Key,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name for the Key in the format `projects/{project}/keys/{key}`. */
   name: string;
   /** Optional. The mask to control which fields of the key get updated. If the mask is not present, all fields are updated. */
@@ -1247,6 +1288,8 @@ export interface GoogleCloudRecaptchaenterpriseV1RemoveIpOverrideRequest {
   ipOverrideData?: GoogleCloudRecaptchaenterpriseV1IpOverrideData | undefined;
 }
 export interface RemoveIpOverrideProjectsKeysRequest extends GoogleCloudRecaptchaenterpriseV1RemoveIpOverrideRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the key from which the IP override is removed, in the format `projects/{project}/keys/{key}`. */
   name: string;
 }
@@ -1258,6 +1301,8 @@ export interface GoogleCloudRecaptchaenterpriseV1ReorderFirewallPoliciesRequest 
   names?: StringList | undefined;
 }
 export interface ReorderProjectsFirewallpoliciesRequest extends GoogleCloudRecaptchaenterpriseV1ReorderFirewallPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project to list the policies for, in the format `projects/{project}`. */
   parent: string;
 }
@@ -1275,6 +1320,8 @@ export interface GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMember
   pageToken?: string | undefined;
 }
 export interface SearchProjectsRelatedaccountgroupmembershipsRequest extends GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project to search related account group memberships from. Specify the project name in the following format: `projects/{project}`. */
   project: string;
 }
@@ -1291,6 +1338,8 @@ export interface UpdatePolicyProjectsKeysRequest extends Omit<
   GoogleCloudRecaptchaenterpriseV1Policy,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name for this policy. Format: "projects/{project}/keys/{key}/policy" for a policy under a key. */
   name: string;
   /** Optional. The mask to control which fields of the policy get updated. If the mask is not present, all fields are updated. */
@@ -1849,6 +1898,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(73, __c2, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1956,6 +2006,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1972,6 +2023,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1987,7 +2039,9 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1/{+key}:retrieveLegacySecretKey",
@@ -2008,6 +2062,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2061,6 +2116,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2137,6 +2193,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2153,6 +2210,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2169,6 +2227,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2196,6 +2255,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2223,6 +2283,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2250,6 +2311,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2285,6 +2347,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2334,6 +2397,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(544, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2353,6 +2417,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(1060, __c33, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2373,6 +2438,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(73, __c2, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2393,6 +2459,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(832, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2418,6 +2485,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(672, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2448,6 +2516,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2476,6 +2545,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(265, __c8, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2496,6 +2566,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(832, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2571,6 +2642,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(898, __c28, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2918,6 +2990,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(999, __c31, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2983,6 +3056,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1060, __c33, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

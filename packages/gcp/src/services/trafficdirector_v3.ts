@@ -300,7 +300,10 @@ export interface ClientStatusRequest {
   /** Management server can use these match criteria to identify clients. The match follows OR semantics. */
   nodeMatchers?: NodeMatcherList | undefined;
 }
-export interface Client_statusDiscoveryRequest extends ClientStatusRequest {}
+export interface Client_statusDiscoveryRequest extends ClientStatusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface UpdateFailureState {
   /** This is the version of the rejected resource. [#not-implemented-hide:] */
   versionInfo?: string | undefined;
@@ -822,7 +825,12 @@ function __c1(j: number): any {
       ).annotate({ identifier: "ClientStatusRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(33, __c1, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(33, __c1, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v3/discovery:client_status",

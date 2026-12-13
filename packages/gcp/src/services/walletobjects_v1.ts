@@ -145,6 +145,8 @@ export interface AddMessageRequest {
   message?: Message | undefined;
 }
 export interface AddmessageEventticketclassRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -617,6 +619,8 @@ export interface EventTicketClassAddMessageResponse {
   resource?: EventTicketClass | undefined;
 }
 export interface AddmessageEventticketobjectRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -885,6 +889,8 @@ export interface EventTicketObjectAddMessageResponse {
   resource?: EventTicketObject | undefined;
 }
 export interface AddmessageFlightclassRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -1089,6 +1095,8 @@ export interface FlightClassAddMessageResponse {
   resource?: FlightClass | undefined;
 }
 export interface AddmessageFlightobjectRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -1222,6 +1230,8 @@ export interface FlightObjectAddMessageResponse {
   resource?: FlightObject | undefined;
 }
 export interface AddmessageGenericclassRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -1279,6 +1289,8 @@ export interface GenericClassAddMessageResponse {
   resource?: GenericClass | undefined;
 }
 export interface AddmessageGenericobjectRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -1395,6 +1407,8 @@ export interface GenericObjectAddMessageResponse {
   resource?: GenericObject | undefined;
 }
 export interface AddmessageGiftcardclassRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -1515,6 +1529,8 @@ export interface GiftCardClassAddMessageResponse {
   resource?: GiftCardClass | undefined;
 }
 export interface AddmessageGiftcardobjectRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -1604,6 +1620,8 @@ export interface GiftCardObjectAddMessageResponse {
   resource?: GiftCardObject | undefined;
 }
 export interface AddmessageLoyaltyclassRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -1784,6 +1802,8 @@ export interface LoyaltyClassAddMessageResponse {
   resource?: LoyaltyClass | undefined;
 }
 export interface AddmessageLoyaltyobjectRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -1891,6 +1911,8 @@ export interface LoyaltyObjectAddMessageResponse {
   resource?: LoyaltyObject | undefined;
 }
 export interface AddmessageOfferclassRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -2027,6 +2049,8 @@ export interface OfferClassAddMessageResponse {
   resource?: OfferClass | undefined;
 }
 export interface AddmessageOfferobjectRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -2106,6 +2130,8 @@ export interface OfferObjectAddMessageResponse {
   resource?: OfferObject | undefined;
 }
 export interface AddmessageTransitclassRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -2275,6 +2301,8 @@ export interface TransitClassAddMessageResponse {
   resource?: TransitClass | undefined;
 }
 export interface AddmessageTransitobjectRequest extends AddMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -2509,6 +2537,8 @@ export interface TransitObjectAddMessageResponse {
   resource?: TransitObject | undefined;
 }
 export interface DownloadMediaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -2715,38 +2745,56 @@ export interface Media {
   diffDownloadResponse?: DiffDownloadResponse | undefined;
 }
 export interface GetEventticketclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetEventticketobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetFlightclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetFlightobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetGenericclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
   resourceId: string;
 }
 export interface GetGenericobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
   resourceId: string;
 }
 export interface GetGiftcardclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetGiftcardobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetIssuerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an issuer. */
   resourceId: string;
 }
@@ -2788,22 +2836,32 @@ export interface Issuer {
   callbackOptions?: CallbackOptions | undefined;
 }
 export interface GetLoyaltyclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetLoyaltyobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetOfferclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetOfferobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an issuer. This ID must be unique across all issuers. */
   resourceId: string;
 }
@@ -2829,28 +2887,62 @@ export interface Permissions {
   permissions?: PermissionList | undefined;
 }
 export interface GetTransitclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface GetTransitobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
-export interface InsertEventticketclassRequest extends EventTicketClass {}
-export interface InsertEventticketobjectRequest extends EventTicketObject {}
-export interface InsertFlightclassRequest extends FlightClass {}
-export interface InsertFlightobjectRequest extends FlightObject {}
-export interface InsertGenericclassRequest extends GenericClass {}
-export interface InsertGenericobjectRequest extends GenericObject {}
-export interface InsertGiftcardclassRequest extends GiftCardClass {}
-export interface InsertGiftcardobjectRequest extends GiftCardObject {}
-export interface InsertIssuerRequest extends Issuer {}
+export interface InsertEventticketclassRequest extends EventTicketClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertEventticketobjectRequest extends EventTicketObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertFlightclassRequest extends FlightClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertFlightobjectRequest extends FlightObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertGenericclassRequest extends GenericClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertGenericobjectRequest extends GenericObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertGiftcardclassRequest extends GiftCardClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertGiftcardobjectRequest extends GiftCardObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertIssuerRequest extends Issuer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A JWT representation of a pass. */
 export interface JwtResource {
   /** Required. A string representing a JWT of the format described at https://developers.google.com/wallet/reference/rest/v1/Jwt */
   jwt?: string | undefined;
 }
-export interface InsertJwtRequest extends JwtResource {}
+export interface InsertJwtRequest extends JwtResource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type FlightClassList = Array<FlightClass>;
 export type OfferClassList = Array<OfferClass>;
 export type GiftCardClassList = Array<GiftCardClass>;
@@ -2901,10 +2993,22 @@ export interface JwtInsertResponse {
   /** A URI that, when opened, will allow the end user to save the object(s) identified in the JWT to their Google account. */
   saveUri?: string | undefined;
 }
-export interface InsertLoyaltyclassRequest extends LoyaltyClass {}
-export interface InsertLoyaltyobjectRequest extends LoyaltyObject {}
-export interface InsertOfferclassRequest extends OfferClass {}
-export interface InsertOfferobjectRequest extends OfferObject {}
+export interface InsertLoyaltyclassRequest extends LoyaltyClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertLoyaltyobjectRequest extends LoyaltyObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertOfferclassRequest extends OfferClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertOfferobjectRequest extends OfferObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type IssuerToUserInfoActionEnum =
   | "ACTION_UNSPECIFIED"
   | "S2AP"
@@ -2934,10 +3038,21 @@ export interface SmartTap {
   /** The unique identifier for a smart tap. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is the Smart Tap id. The Smart Tap id is a Base64 encoded string which represents the id which was generated by the Google Pay app. */
   id?: string | undefined;
 }
-export interface InsertSmarttapRequest extends SmartTap {}
-export interface InsertTransitclassRequest extends TransitClass {}
-export interface InsertTransitobjectRequest extends TransitObject {}
+export interface InsertSmarttapRequest extends SmartTap {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertTransitclassRequest extends TransitClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertTransitobjectRequest extends TransitObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface ListEventticketclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
@@ -2960,6 +3075,8 @@ export interface EventTicketClassListResponse {
   resources?: EventTicketClassList | undefined;
 }
 export interface ListEventticketobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the class whose objects will be listed. */
   classId?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
@@ -2974,6 +3091,8 @@ export interface EventTicketObjectListResponse {
   resources?: EventTicketObjectList | undefined;
 }
 export interface ListFlightclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
   issuerId?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
@@ -2988,6 +3107,8 @@ export interface FlightClassListResponse {
   pagination?: Pagination | undefined;
 }
 export interface ListFlightobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
   /** The ID of the class whose objects will be listed. */
@@ -3002,6 +3123,8 @@ export interface FlightObjectListResponse {
   resources?: FlightObjectList | undefined;
 }
 export interface ListGenericclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
@@ -3017,6 +3140,8 @@ export interface GenericClassListResponse {
   pagination?: Pagination | undefined;
 }
 export interface ListGenericobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
   /** The ID of the class whose objects will be listed. */
@@ -3032,6 +3157,8 @@ export interface GenericObjectListResponse {
   resources?: GenericObjectList | undefined;
 }
 export interface ListGiftcardclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
@@ -3046,6 +3173,8 @@ export interface GiftCardClassListResponse {
   pagination?: Pagination | undefined;
 }
 export interface ListGiftcardobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
@@ -3059,13 +3188,18 @@ export interface GiftCardObjectListResponse {
   /** Resources corresponding to the list request. */
   resources?: GiftCardObjectList | undefined;
 }
-export interface ListIssuerRequest {}
+export interface ListIssuerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type IssuerList = Array<Issuer>;
 export interface IssuerListResponse {
   /** Resources corresponding to the list request. */
   resources?: IssuerList | undefined;
 }
 export interface ListLoyaltyclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
   /** The ID of the issuer authorized to list classes. */
@@ -3080,6 +3214,8 @@ export interface LoyaltyClassListResponse {
   resources?: LoyaltyClassList | undefined;
 }
 export interface ListLoyaltyobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the class whose objects will be listed. */
   classId?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
@@ -3094,6 +3230,8 @@ export interface LoyaltyObjectListResponse {
   resources?: LoyaltyObjectList | undefined;
 }
 export interface ListOfferclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
   issuerId?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
@@ -3108,6 +3246,8 @@ export interface OfferClassListResponse {
   pagination?: Pagination | undefined;
 }
 export interface ListOfferobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the class whose objects will be listed. */
   classId?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
@@ -3122,6 +3262,8 @@ export interface OfferObjectListResponse {
   pagination?: Pagination | undefined;
 }
 export interface ListTransitclassRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
   issuerId?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
@@ -3136,6 +3278,8 @@ export interface TransitClassListResponse {
   pagination?: Pagination | undefined;
 }
 export interface ListTransitobjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
   /** The ID of the class whose objects will be listed. */
@@ -3160,70 +3304,104 @@ export interface ModifyLinkedOfferObjectsRequest {
   linkedOfferObjectIds?: ModifyLinkedOfferObjects | undefined;
 }
 export interface ModifylinkedofferobjectsEventticketobjectRequest extends ModifyLinkedOfferObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface ModifylinkedofferobjectsLoyaltyobjectRequest extends ModifyLinkedOfferObjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchEventticketclassRequest extends EventTicketClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchEventticketobjectRequest extends EventTicketObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchFlightclassRequest extends FlightClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchFlightobjectRequest extends FlightObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchGenericclassRequest extends GenericClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
   resourceId: string;
 }
 export interface PatchGenericobjectRequest extends GenericObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
   resourceId: string;
 }
 export interface PatchGiftcardclassRequest extends GiftCardClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchGiftcardobjectRequest extends GiftCardObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchIssuerRequest extends Issuer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an issuer. */
   resourceId: string;
 }
 export interface PatchLoyaltyclassRequest extends LoyaltyClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchLoyaltyobjectRequest extends LoyaltyObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchOfferclassRequest extends OfferClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchOfferobjectRequest extends OfferObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchTransitclassRequest extends TransitClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface PatchTransitobjectRequest extends TransitObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -3236,70 +3414,105 @@ export interface SetPassUpdateNoticeRequest {
   /** Required. The issuer endpoint URI the pass holder needs to follow in order to receive an updated pass JWT. It can not contain any sensitive information. The endpoint needs to authenticate the user before giving the user the updated JWT. Example update URI https://someissuer.com/update/passId=someExternalPassId */
   updateUri?: string | undefined;
 }
-export interface SetPassUpdateNoticeWalletobjectsV1PrivateContentRequest extends SetPassUpdateNoticeRequest {}
+export interface SetPassUpdateNoticeWalletobjectsV1PrivateContentRequest extends SetPassUpdateNoticeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A response to a request to notify Google of an awaiting update to a private pass. */
 export interface SetPassUpdateNoticeResponse {}
 export interface UpdateEventticketclassRequest extends EventTicketClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateEventticketobjectRequest extends EventTicketObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateFlightclassRequest extends FlightClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateFlightobjectRequest extends FlightObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateGenericclassRequest extends GenericClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
   resourceId: string;
 }
 export interface UpdateGenericobjectRequest extends GenericObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
   resourceId: string;
 }
 export interface UpdateGiftcardclassRequest extends GiftCardClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateGiftcardobjectRequest extends GiftCardObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateIssuerRequest extends Issuer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an issuer. */
   resourceId: string;
 }
 export interface UpdateLoyaltyclassRequest extends LoyaltyClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateLoyaltyobjectRequest extends LoyaltyObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateOfferclassRequest extends OfferClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateOfferobjectRequest extends OfferObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdatePermissionsRequest extends Permissions {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an issuer. This ID must be unique across all issuers. */
   resourceId: string;
 }
 export interface UpdateTransitclassRequest extends TransitClass {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
 export interface UpdateTransitobjectRequest extends TransitObject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
@@ -3340,6 +3553,8 @@ export interface TransitObjectUploadRotatingBarcodeValuesRequest {
   blob?: Media | undefined;
 }
 export interface UploadMediaRequest extends TransitObjectUploadRotatingBarcodeValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. The other members of the input are its metadata. */
@@ -3361,7 +3576,10 @@ export interface JwtValidateRequest {
   /** Optional. A JSON representation of a pass to be validated. Either this or jwt_resource should be set. Requests setting both or neither will be rejected. */
   jsonResource?: JsonResource | undefined;
 }
-export interface ValidateJwtRequest extends JwtValidateRequest {}
+export interface ValidateJwtRequest extends JwtValidateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Empty if the resource in the request is valid. Returns exception if invalid. */
 export interface JwtValidateResponse {}
 export type AddmessageEventticketclassError =
@@ -5218,6 +5436,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5293,6 +5512,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(585, __c18, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5334,6 +5554,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(97, __c3, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -5370,7 +5591,12 @@ function __c4(j: number): any {
       ).annotate({ identifier: "JwtValidateRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(129, __c4, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(129, __c4, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/jwt/validate",
@@ -5387,6 +5613,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5454,6 +5681,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5556,6 +5784,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5640,6 +5869,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5718,6 +5948,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5780,6 +6011,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5877,6 +6109,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6024,6 +6257,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6175,6 +6409,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6191,6 +6426,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6207,6 +6443,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6223,6 +6460,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6239,6 +6477,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6255,6 +6494,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6271,6 +6511,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6287,6 +6528,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6303,6 +6545,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6359,6 +6602,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6375,6 +6619,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6391,6 +6636,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6407,6 +6653,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6423,6 +6670,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6459,6 +6707,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6475,6 +6724,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6490,7 +6740,12 @@ function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(1442, __c45, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(1442, __c45, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/eventTicketClass",
@@ -6504,7 +6759,12 @@ function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(2530, __c79, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(2530, __c79, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/eventTicketObject",
@@ -6518,7 +6778,12 @@ function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(3012, __c94, 4), S.Struct({})).pipe(
+        S.Extend(
+          __S(3012, __c94, 4),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/flightClass",
@@ -6532,7 +6797,12 @@ function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(3427, __c107, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(3427, __c107, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/flightObject",
@@ -6546,7 +6816,12 @@ function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(3808, __c119, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(3808, __c119, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/genericClass",
@@ -6563,6 +6838,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7009,7 +7285,12 @@ function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(4226, __c132, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(4226, __c132, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/genericObject",
@@ -7023,7 +7304,12 @@ function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(32, __c1, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(32, __c1, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/giftCardClass",
@@ -7037,7 +7323,12 @@ function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(192, __c6, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(192, __c6, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/giftCardObject",
@@ -7051,7 +7342,12 @@ function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(964, __c30, 4), S.Struct({})).pipe(
+        S.Extend(
+          __S(964, __c30, 4),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/issuer",
@@ -7065,7 +7361,12 @@ function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(1824, __c57, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1824, __c57, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/jwt",
@@ -7199,7 +7500,12 @@ function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(259, __c8, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(259, __c8, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/loyaltyClass",
@@ -7213,7 +7519,12 @@ function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(322, __c10, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(322, __c10, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/loyaltyObject",
@@ -7227,7 +7538,12 @@ function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(384, __c12, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(384, __c12, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/offerClass",
@@ -7241,7 +7557,12 @@ function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(448, __c14, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(448, __c14, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/offerObject",
@@ -7281,7 +7602,12 @@ function __c76(j: number): any {
       ).annotate({ identifier: "SmartTap" });
     case 4:
       return S.suspend(() =>
-        S.Extend(__S(2435, __c76, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(2435, __c76, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/smartTap",
@@ -7298,6 +7624,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7472,7 +7799,12 @@ function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(513, __c16, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(513, __c16, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/transitClass",
@@ -7486,7 +7818,12 @@ function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(585, __c18, 9), S.Struct({})).pipe(
+        S.Extend(
+          __S(585, __c18, 9),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/transitObject",
@@ -7501,6 +7838,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           issuerId: S.optional(S.String.pipe(T.Query())),
@@ -7538,6 +7876,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           classId: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -7563,6 +7902,7 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           issuerId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
@@ -7588,6 +7928,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           classId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -7613,6 +7954,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           issuerId: S.optional(S.String.pipe(T.Query())),
@@ -7638,6 +7980,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           classId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -7663,6 +8006,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           issuerId: S.optional(S.String.pipe(T.Query())),
@@ -7688,6 +8032,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           classId: S.optional(S.String.pipe(T.Query())),
@@ -7715,6 +8060,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7829,7 +8175,9 @@ function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "walletobjects/v1/issuer",
@@ -7852,6 +8200,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           issuerId: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
@@ -7877,6 +8226,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           classId: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -7902,6 +8252,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           issuerId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
@@ -7927,6 +8278,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           classId: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -7952,6 +8304,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           issuerId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
@@ -7977,6 +8330,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           classId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -8004,6 +8358,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3297, __c103, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8040,6 +8395,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(3297, __c103, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8059,6 +8415,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(1442, __c45, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8078,6 +8435,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8176,6 +8534,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(2530, __c79, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8195,6 +8554,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(3012, __c94, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8214,6 +8574,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3427, __c107, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8233,6 +8594,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(3808, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8252,6 +8614,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(4226, __c132, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8271,6 +8634,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8290,6 +8654,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8309,6 +8674,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(964, __c30, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8328,6 +8694,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(259, __c8, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8347,6 +8714,7 @@ function __c117(j: number): any {
         S.Extend(
           __S(322, __c10, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8366,6 +8734,7 @@ function __c118(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8415,6 +8784,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8434,6 +8804,7 @@ function __c121(j: number): any {
         S.Extend(
           __S(448, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8453,6 +8824,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(513, __c16, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8472,6 +8844,7 @@ function __c123(j: number): any {
         S.Extend(
           __S(585, __c18, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8496,7 +8869,12 @@ function __c124(j: number): any {
       ).annotate({ identifier: "SetPassUpdateNoticeRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(3968, __c124, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(3968, __c124, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "walletobjects/v1/privateContent/setPassUpdateNotice",
@@ -8519,6 +8897,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(1442, __c45, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8538,6 +8917,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(2530, __c79, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8557,6 +8937,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(3012, __c94, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8576,6 +8957,7 @@ function __c129(j: number): any {
         S.Extend(
           __S(3427, __c107, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8595,6 +8977,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(3808, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8614,6 +8997,7 @@ function __c131(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8689,6 +9073,7 @@ function __c133(j: number): any {
         S.Extend(
           __S(4226, __c132, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8708,6 +9093,7 @@ function __c134(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8727,6 +9113,7 @@ function __c135(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8746,6 +9133,7 @@ function __c136(j: number): any {
         S.Extend(
           __S(964, __c30, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8765,6 +9153,7 @@ function __c137(j: number): any {
         S.Extend(
           __S(259, __c8, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8784,6 +9173,7 @@ function __c138(j: number): any {
         S.Extend(
           __S(322, __c10, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8803,6 +9193,7 @@ function __c139(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8822,6 +9213,7 @@ function __c140(j: number): any {
         S.Extend(
           __S(448, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8841,6 +9233,7 @@ function __c141(j: number): any {
         S.Extend(
           __S(1154, __c36, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8860,6 +9253,7 @@ function __c142(j: number): any {
         S.Extend(
           __S(513, __c16, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(

@@ -96,7 +96,10 @@ export interface GoogleCloudPolicytroubleshooterV1TroubleshootIamPolicyRequest {
   /** The information to use for checking whether a principal has a permission for a resource. */
   accessTuple?: GoogleCloudPolicytroubleshooterV1AccessTuple | undefined;
 }
-export interface TroubleshootIamRequest extends GoogleCloudPolicytroubleshooterV1TroubleshootIamPolicyRequest {}
+export interface TroubleshootIamRequest extends GoogleCloudPolicytroubleshooterV1TroubleshootIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleCloudPolicytroubleshooterV1TroubleshootIamPolicyResponseAccessEnum =
   | "ACCESS_STATE_UNSPECIFIED"
   | "GRANTED"
@@ -313,7 +316,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GoogleCloudPolicytroubleshooterV1TroubleshootIamPolicyRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(1, __c0, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(1, __c0, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/iam:troubleshoot",
