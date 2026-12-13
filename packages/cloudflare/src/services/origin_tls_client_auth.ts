@@ -287,12 +287,11 @@ export class ZoneClientCertConflict
 export interface CreateHostnameCertificateRequest {
   /** Identifier. */
   zoneId: string;
-  /** The hostname certificate. */
   certificate: string;
-  /** The hostname certificate's private key. */
   privateKey: string | Redacted.Redacted<string>;
 }
-export type HostnameCertificatesCreateResponseStatus =
+/** Status of the certificate or the association. */
+export type TlsCertificatesAndHostnamesStatus9 =
   | "initializing"
   | "pending_deployment"
   | "pending_deletion"
@@ -300,67 +299,34 @@ export type HostnameCertificatesCreateResponseStatus =
   | "deleted"
   | "deployment_timed_out"
   | "deletion_timed_out";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateHostnameCertificateResponse {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The hostname certificate. */
   certificate?: string | null | undefined;
-  /** The date when the certificate expires. */
   expiresOn?: string | null | undefined;
-  /** The certificate authority that issued the certificate. */
+  id?: string | null | undefined;
   issuer?: string | null | undefined;
-  /** The serial number on the uploaded certificate. */
   serialNumber?: string | null | undefined;
-  /** The type of hash used for the certificate. */
   signature?: string | null | undefined;
-  /** Status of the certificate or the association. */
-  status?: HostnameCertificatesCreateResponseStatus | null | undefined;
-  /** The time when the certificate was uploaded. */
-  uploadedOn?: string | null | undefined;
-}
-export interface CreateOriginTlsClientAuthRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** The zone's leaf certificate. */
-  certificate: string;
-  /** The zone's private key. */
-  privateKey: string | Redacted.Redacted<string>;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateOriginTlsClientAuthResponse {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The zone's leaf certificate. */
-  certificate?: string | null | undefined;
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
-  enabled?: boolean | null | undefined;
-  /** The zone's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
-  expiresOn?: string | null | undefined;
-  issuer?: string | null | undefined;
-  signature?: string | null | undefined;
-  status?: string | null | undefined;
+  status?: TlsCertificatesAndHostnamesStatus9 | null | undefined;
   uploadedOn?: string | null | undefined;
 }
 export interface CreateZoneCertificateRequest {
   /** Identifier. */
   zoneId: string;
-  /** The zone's leaf certificate. */
   certificate: string;
-  /** The zone's private key. */
   privateKey: string | Redacted.Redacted<string>;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateZoneCertificateResponse {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The zone's leaf certificate. */
   certificate?: string | null | undefined;
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
+  expiresOn?: string | null | undefined;
+  id?: string | null | undefined;
+  issuer?: string | null | undefined;
+  signature?: string | null | undefined;
+  status?: string | null | undefined;
+  uploadedOn?: string | null | undefined;
   enabled?: boolean | null | undefined;
-  /** The zone's private key. */
   privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  expiresOn2?: string | null | undefined;
+  uploadedOn2?: string | null | undefined;
 }
 export interface DeleteHostnameCertificateRequest {
   /** Identifier. */
@@ -368,49 +334,15 @@ export interface DeleteHostnameCertificateRequest {
   /** Certificate identifier tag. */
   certificateId: string;
 }
-export type HostnameCertificatesDeleteResponseStatus =
-  | "initializing"
-  | "pending_deployment"
-  | "pending_deletion"
-  | "active"
-  | "deleted"
-  | "deployment_timed_out"
-  | "deletion_timed_out";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteHostnameCertificateResponse {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The hostname certificate. */
   certificate?: string | null | undefined;
-  /** The date when the certificate expires. */
   expiresOn?: string | null | undefined;
-  /** The certificate authority that issued the certificate. */
-  issuer?: string | null | undefined;
-  /** The serial number on the uploaded certificate. */
-  serialNumber?: string | null | undefined;
-  /** The type of hash used for the certificate. */
-  signature?: string | null | undefined;
-  /** Status of the certificate or the association. */
-  status?: HostnameCertificatesDeleteResponseStatus | null | undefined;
-  /** The time when the certificate was uploaded. */
-  uploadedOn?: string | null | undefined;
-}
-export interface DeleteOriginTlsClientAuthRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Certificate identifier tag. */
-  certificateId: string;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface DeleteOriginTlsClientAuthResponse {
-  /** Certificate identifier tag. */
   id?: string | null | undefined;
-  /** The zone's leaf certificate. */
-  certificate?: string | null | undefined;
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
-  enabled?: boolean | null | undefined;
-  /** The zone's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  issuer?: string | null | undefined;
+  serialNumber?: string | null | undefined;
+  signature?: string | null | undefined;
+  status?: TlsCertificatesAndHostnamesStatus9 | null | undefined;
+  uploadedOn?: string | null | undefined;
 }
 export interface DeleteZoneCertificateRequest {
   /** Identifier. */
@@ -418,15 +350,24 @@ export interface DeleteZoneCertificateRequest {
   /** Certificate identifier tag. */
   certificateId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Status of the certificate activation. */
+export type TlsCertificatesAndHostnamesStatus8 =
+  | "initializing"
+  | "pending_deployment"
+  | "pending_deletion"
+  | "active"
+  | "deleted"
+  | "deployment_timed_out"
+  | "deletion_timed_out";
 export interface DeleteZoneCertificateResponse {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The zone's leaf certificate. */
   certificate?: string | null | undefined;
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
+  expiresOn?: string | null | undefined;
+  id?: string | null | undefined;
+  issuer?: string | null | undefined;
+  signature?: string | null | undefined;
+  status?: TlsCertificatesAndHostnamesStatus8 | null | undefined;
+  uploadedOn?: string | null | undefined;
   enabled?: boolean | null | undefined;
-  /** The zone's private key. */
   privateKey?: string | Redacted.Redacted<string> | null | undefined;
 }
 export interface GetHostnameRequest {
@@ -435,51 +376,20 @@ export interface GetHostnameRequest {
   /** The hostname on the origin for which the client certificate uploaded will be used. */
   hostname: string;
 }
-export type HostnamesGetResponseCertStatus =
-  | "initializing"
-  | "pending_deployment"
-  | "pending_deletion"
-  | "active"
-  | "deleted"
-  | "deployment_timed_out"
-  | "deletion_timed_out";
-export type HostnamesGetResponseStatus =
-  | "initializing"
-  | "pending_deployment"
-  | "pending_deletion"
-  | "active"
-  | "deleted"
-  | "deployment_timed_out"
-  | "deletion_timed_out";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetHostnameResponse {
-  /** Certificate identifier tag. */
   certId?: string | null | undefined;
-  /** Status of the certificate or the association. */
-  certStatus?: HostnamesGetResponseCertStatus | null | undefined;
-  /** The time when the certificate was updated. */
+  certStatus?: TlsCertificatesAndHostnamesStatus9 | null | undefined;
   certUpdatedAt?: string | null | undefined;
-  /** The time when the certificate was uploaded. */
   certUploadedOn?: string | null | undefined;
-  /** The hostname certificate. */
   certificate?: string | null | undefined;
-  /** The time when the certificate was created. */
   createdAt?: string | null | undefined;
-  /** Indicates whether hostname-level authenticated origin pulls is enabled. A null value voids the association. */
   enabled?: boolean | null | undefined;
-  /** The date when the certificate expires. */
   expiresOn?: string | null | undefined;
-  /** The hostname on the origin for which the client certificate uploaded will be used. */
   hostname?: string | null | undefined;
-  /** The certificate authority that issued the certificate. */
   issuer?: string | null | undefined;
-  /** The serial number on the uploaded certificate. */
   serialNumber?: string | null | undefined;
-  /** The type of hash used for the certificate. */
   signature?: string | null | undefined;
-  /** Status of the certificate or the association. */
-  status?: HostnamesGetResponseStatus | null | undefined;
-  /** The time when the certificate was updated. */
+  status?: TlsCertificatesAndHostnamesStatus9 | null | undefined;
   updatedAt?: string | null | undefined;
 }
 export interface GetHostnameCertificateRequest {
@@ -488,62 +398,21 @@ export interface GetHostnameCertificateRequest {
   /** Certificate identifier tag. */
   certificateId: string;
 }
-export type HostnameCertificatesGetResponseStatus =
-  | "initializing"
-  | "pending_deployment"
-  | "pending_deletion"
-  | "active"
-  | "deleted"
-  | "deployment_timed_out"
-  | "deletion_timed_out";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetHostnameCertificateResponse {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The hostname certificate. */
   certificate?: string | null | undefined;
-  /** The date when the certificate expires. */
   expiresOn?: string | null | undefined;
-  /** The certificate authority that issued the certificate. */
+  id?: string | null | undefined;
   issuer?: string | null | undefined;
-  /** The serial number on the uploaded certificate. */
   serialNumber?: string | null | undefined;
-  /** The type of hash used for the certificate. */
   signature?: string | null | undefined;
-  /** Status of the certificate or the association. */
-  status?: HostnameCertificatesGetResponseStatus | null | undefined;
-  /** The time when the certificate was uploaded. */
-  uploadedOn?: string | null | undefined;
-}
-export interface GetOriginTlsClientAuthRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Certificate identifier tag. */
-  certificateId: string;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetOriginTlsClientAuthResponse {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The zone's leaf certificate. */
-  certificate?: string | null | undefined;
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
-  enabled?: boolean | null | undefined;
-  /** The zone's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
-  expiresOn?: string | null | undefined;
-  issuer?: string | null | undefined;
-  signature?: string | null | undefined;
-  status?: string | null | undefined;
+  status?: TlsCertificatesAndHostnamesStatus9 | null | undefined;
   uploadedOn?: string | null | undefined;
 }
 export interface GetSettingRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingResponse {
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
   enabled?: boolean | null | undefined;
 }
 export interface GetZoneCertificateRequest {
@@ -552,169 +421,155 @@ export interface GetZoneCertificateRequest {
   /** Certificate identifier tag. */
   certificateId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetZoneCertificateResponse {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The zone's leaf certificate. */
   certificate?: string | null | undefined;
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
-  enabled?: boolean | null | undefined;
-  /** The zone's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
-}
-export interface ListHostnameCertificatesRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Alias for per_page. Defaults to 50 when neither per_page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000. */
-  limit?: number | undefined;
-  /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
-  offset?: number | undefined;
-  /** Page number, starting at 1. Defaults to 1. Ignored when offset is provided. */
-  page?: number | undefined;
-  /** Number of results per page. Defaults to 50 when neither per_page nor limit is provided. Ignored when limit is provided. Values above 1000 are capped at 1000. */
-  perPage?: number | undefined;
-}
-export type HostnameCertificatesListResultItemStatus =
-  | "initializing"
-  | "pending_deployment"
-  | "pending_deletion"
-  | "active"
-  | "deleted"
-  | "deployment_timed_out"
-  | "deletion_timed_out";
-export interface HostnameCertificatesListResultItem {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The hostname certificate. */
-  certificate?: string | null | undefined;
-  /** The date when the certificate expires. */
   expiresOn?: string | null | undefined;
-  /** The certificate authority that issued the certificate. */
-  issuer?: string | null | undefined;
-  /** The serial number on the uploaded certificate. */
-  serialNumber?: string | null | undefined;
-  /** The type of hash used for the certificate. */
-  signature?: string | null | undefined;
-  /** Status of the certificate or the association. */
-  status?: HostnameCertificatesListResultItemStatus | null | undefined;
-  /** The time when the certificate was uploaded. */
-  uploadedOn?: string | null | undefined;
-}
-export type HostnameCertificatesListResultList = Array<HostnameCertificatesListResultItem>;
-export interface ListHostnameCertificatesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: HostnameCertificatesListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListOriginTlsClientAuthsRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Alias for per_page. Defaults to 50 when neither per_page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000. */
-  limit?: number | undefined;
-  /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
-  offset?: number | undefined;
-  /** Page number, starting at 1. Defaults to 1. Ignored when offset is provided. */
-  page?: number | undefined;
-  /** Number of results per page. Defaults to 50 when neither per_page nor limit is provided. Ignored when limit is provided. Values above 1000 are capped at 1000. */
-  perPage?: number | undefined;
-}
-export interface ListResultItem {
-  /** Certificate identifier tag. */
   id?: string | null | undefined;
-  /** The zone's leaf certificate. */
-  certificate?: string | null | undefined;
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
-  enabled?: boolean | null | undefined;
-  /** The zone's private key. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
-  expiresOn?: string | null | undefined;
   issuer?: string | null | undefined;
   signature?: string | null | undefined;
   status?: string | null | undefined;
   uploadedOn?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  expiresOn2?: string | null | undefined;
+  uploadedOn2?: string | null | undefined;
 }
-export type ListResultList = Array<ListResultItem>;
-export interface ListOriginTlsClientAuthsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+export interface ListHostnameCertificatesRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Page number, starting at 1. Defaults to 1. Ignored when offset is provided. */
+  page?: number | undefined;
+  /** Number of results per page. Defaults to 50 when neither per_page nor limit is provided. Ignored when limit is provided. Values above 1000 are capped at 1000. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Defaults to 50 when neither per_page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000. */
+  limit?: number | undefined;
+  /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
+  offset?: number | undefined;
+}
+export interface TlsCertificatesAndHostnamesCertificateObject2 {
+  certificate?: string | null | undefined;
+  expiresOn?: string | null | undefined;
+  id?: string | null | undefined;
+  issuer?: string | null | undefined;
+  serialNumber?: string | null | undefined;
+  signature?: string | null | undefined;
+  status?: TlsCertificatesAndHostnamesStatus9 | null | undefined;
+  uploadedOn?: string | null | undefined;
+}
+export type ListHostnameCertificatesResponseBodyList =
+  Array<TlsCertificatesAndHostnamesCertificateObject2>;
+export interface ListHostnameCertificatesResponse {
+  result: ListHostnameCertificatesResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+/** Filter associations by status. Use comma-separated values to filter by multiple statuses, or "all" to include every status. Defaults to "active" if not provided. */
+export type ListOriginTlsClientAuthHostnameAssociationsRequestStatus =
+  | "active"
+  | "pending_deployment"
+  | "pending_deletion"
+  | "deleted"
+  | "deployment_timed_out"
+  | "deletion_timed_out"
+  | "all";
+export interface ListOriginTlsClientAuthHostnameAssociationsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Number of associations per page. */
+  perPage?: number | undefined;
+  /** Filter associations by status. Use comma-separated values to filter by multiple statuses, or "all" to include every status. Defaults to "active" if not provided. */
+  status?: ListOriginTlsClientAuthHostnameAssociationsRequestStatus | (string & {}) | undefined;
+}
+export interface TlsCertificatesAndHostnamesHostnameAssocObject {
+  certId?: string | null | undefined;
+  createdAt?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+  hostname?: string | null | undefined;
+  status?: TlsCertificatesAndHostnamesStatus9 | null | undefined;
+  updatedAt?: string | null | undefined;
+}
+export type ListOriginTlsClientAuthHostnameAssociationsResponseBodyList =
+  Array<TlsCertificatesAndHostnamesHostnameAssocObject>;
+export interface ListOriginTlsClientAuthHostnameAssociationsResponse {
+  result: ListOriginTlsClientAuthHostnameAssociationsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListZoneCertificatesRequest {
   /** Identifier. */
   zoneId: string;
-  /** Alias for per_page. Defaults to 50 when neither per_page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000. */
-  limit?: number | undefined;
-  /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
-  offset?: number | undefined;
   /** Page number, starting at 1. Defaults to 1. Ignored when offset is provided. */
   page?: number | undefined;
   /** Number of results per page. Defaults to 50 when neither per_page nor limit is provided. Ignored when limit is provided. Values above 1000 are capped at 1000. */
   perPage?: number | undefined;
+  /** Alias for per_page. Defaults to 50 when neither per_page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000. */
+  limit?: number | undefined;
+  /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
+  offset?: number | undefined;
 }
-export interface ListZoneCertificatesResultItem {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** The zone's leaf certificate. */
+export interface TlsCertificatesAndHostnamesZoneAuthenticatedOriginPull {
   certificate?: string | null | undefined;
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
+  expiresOn?: string | null | undefined;
+  id?: string | null | undefined;
+  issuer?: string | null | undefined;
+  signature?: string | null | undefined;
+  status?: string | null | undefined;
+  uploadedOn?: string | null | undefined;
   enabled?: boolean | null | undefined;
-  /** The zone's private key. */
   privateKey?: string | Redacted.Redacted<string> | null | undefined;
 }
-export type ListZoneCertificatesResultList = Array<ListZoneCertificatesResultItem>;
+export type ListZoneCertificatesResponseBodyList =
+  Array<TlsCertificatesAndHostnamesZoneAuthenticatedOriginPull>;
 export interface ListZoneCertificatesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListZoneCertificatesResultList;
+  result: ListZoneCertificatesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface HostnamesUpdateRequestConfigItem {
-  /** Certificate identifier tag. */
+export interface TlsCertificatesAndHostnamesHostnameCertidInput {
   certId?: string | undefined;
-  /** Indicates whether hostname-level authenticated origin pulls is enabled. A null value voids the association. */
   enabled?: boolean | null | undefined;
-  /** The hostname on the origin for which the client certificate uploaded will be used. */
   hostname?: string | undefined;
 }
-export type HostnamesUpdateRequestConfigList = Array<HostnamesUpdateRequestConfigItem>;
+export type TlsCertificatesAndHostnamesConfig =
+  Array<TlsCertificatesAndHostnamesHostnameCertidInput>;
 export interface PutHostnameRequest {
   /** Identifier. */
   zoneId: string;
-  config: HostnamesUpdateRequestConfigList;
+  config: TlsCertificatesAndHostnamesConfig;
 }
-export interface HostnamesUpdateResultItem {
-  /** Certificate identifier tag. */
-  id?: string | null | undefined;
-  /** Certificate identifier tag. */
+export interface TlsCertificatesAndHostnamesHostnameAuthenticatedOriginPull {
   certId?: string | null | undefined;
-  /** The hostname certificate. */
+  certStatus?: TlsCertificatesAndHostnamesStatus9 | null | undefined;
+  certUpdatedAt?: string | null | undefined;
+  certUploadedOn?: string | null | undefined;
   certificate?: string | null | undefined;
-  /** Indicates whether hostname-level authenticated origin pulls is enabled. A null value voids the association. */
+  createdAt?: string | null | undefined;
   enabled?: boolean | null | undefined;
-  /** The hostname on the origin for which the client certificate uploaded will be used. */
+  expiresOn?: string | null | undefined;
   hostname?: string | null | undefined;
-  /** The hostname certificate's private key. */
+  issuer?: string | null | undefined;
+  serialNumber?: string | null | undefined;
+  signature?: string | null | undefined;
+  status?: TlsCertificatesAndHostnamesStatus9 | null | undefined;
+  updatedAt?: string | null | undefined;
+  id?: string | null | undefined;
   privateKey?: string | Redacted.Redacted<string> | null | undefined;
 }
-export type HostnamesUpdateResultList = Array<HostnamesUpdateResultItem>;
+export type PutHostnameResponseBodyList =
+  Array<TlsCertificatesAndHostnamesHostnameAuthenticatedOriginPull>;
 export interface PutHostnameResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: HostnamesUpdateResultList;
+  result: PutHostnameResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface PutSettingRequest {
   /** Identifier. */
   zoneId: string;
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
   enabled: boolean;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutSettingResponse {
-  /** Indicates whether zone-level authenticated origin pulls is enabled. */
   enabled?: boolean | null | undefined;
 }
 export type CreateHostnameCertificateError =
@@ -722,7 +577,7 @@ export type CreateHostnameCertificateError =
   | InvalidCertificate
   | Forbidden
   | CloudflareOpError;
-/** Upload a certificate to be used for client authentication on a hostname. 10 hostname certificates per zone are allowed. */
+/** Upload a Hostname Client Certificate Upload a certificate to be used for client authentication on a hostname. 10 hostname certificates per zone are allowed. */
 export const createHostnameCertificate: API.OperationMethod<
   CreateHostnameCertificateRequest,
   CreateHostnameCertificateResponse,
@@ -739,44 +594,21 @@ export const createHostnameCertificate: API.OperationMethod<
   span: "CreateHostnameCertificate",
 }));
 
-export type CreateOriginTlsClientAuthError =
-  | CertificateAlreadyExists
-  | InvalidCertificate
-  | ZoneClientCertConflict
-  | Forbidden
-  | CloudflareOpError;
-/** Upload your own certificate you want Cloudflare to use for edge-to-origin communication to override the shared certificate. Please note that it is important to keep only one certificate active. Also, make sure to enable zone-level authenticated origin pulls by making a PUT call to settings endpoint to see the uploaded certificate in use. */
-export const createOriginTlsClientAuth: API.OperationMethod<
-  CreateOriginTlsClientAuthRequest,
-  CreateOriginTlsClientAuthResponse,
-  CreateOriginTlsClientAuthError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateOriginTlsClientAuthRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<CreateOriginTlsClientAuthResponse>,
-  errors: [CertificateAlreadyExists, InvalidCertificate, ZoneClientCertConflict, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateOriginTlsClientAuth",
-}));
-
 export type CreateZoneCertificateError =
   | CertificateAlreadyExists
   | InvalidCertificate
   | ZoneClientCertConflict
   | Forbidden
   | CloudflareOpError;
-/** Upload your own certificate you want Cloudflare to use for edge-to-origin communication to override the shared certificate. Please note that it is important to keep only one certificate active. Also, make sure to enable zone-level authenticated origin pulls by making a PUT call to settings endpoint to see the uploaded certificate in use. */
+/** Upload Certificate Upload your own certificate you want Cloudflare to use for edge-to-origin communication to override the shared certificate. Please note that it is important to keep only one certificate active. Also, make sure to enable zone-level authenticated origin pulls by making a PUT call to settings endpoint to see the uploaded certificate in use. */
 export const createZoneCertificate: API.OperationMethod<
   CreateZoneCertificateRequest,
   CreateZoneCertificateResponse,
   CreateZoneCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CreateZoneCertificateRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<CreateZoneCertificateResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<CreateZoneCertificateRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<CreateZoneCertificateResponse>,
   errors: [CertificateAlreadyExists, InvalidCertificate, ZoneClientCertConflict, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -793,14 +625,14 @@ export type DeleteHostnameCertificateError =
   | InvalidCertificateId
   | Forbidden
   | CloudflareOpError;
-/** Removes a client certificate used for authenticated origin pulls on a specific hostname. Note: Before deleting the certificate, you must first invalidate the hostname for client authentication by sending a PUT request with `enabled` set to null. After invalidating the association, the certificate can be safely deleted. */
+/** Delete Hostname Client Certificate Removes a client certificate used for authenticated origin pulls on a specific hostname. Note: Before deleting the certificate, you must first invalidate the hostname for client authentication by sending a PUT request with `enabled` set to null. After invalidating the association, the certificate can be safely deleted. */
 export const deleteHostnameCertificate: API.OperationMethod<
   DeleteHostnameCertificateRequest,
   DeleteHostnameCertificateResponse,
   DeleteHostnameCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteHostnameCertificateRequest>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteHostnameCertificateRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DeleteHostnameCertificateResponse>,
   errors: [
     HostnameCertificateNotFound,
@@ -817,36 +649,6 @@ export const deleteHostnameCertificate: API.OperationMethod<
   span: "DeleteHostnameCertificate",
 }));
 
-export type DeleteOriginTlsClientAuthError =
-  | CertificateNotFound
-  | Forbidden
-  | CertificateAlreadyDeleted
-  | CertificatePendingDeployment
-  | ZoneClientCertConflict
-  | CloudflareOpError;
-/** Removes a client certificate used for zone-level authenticated origin pulls. */
-export const deleteOriginTlsClientAuth: API.OperationMethod<
-  DeleteOriginTlsClientAuthRequest,
-  DeleteOriginTlsClientAuthResponse,
-  DeleteOriginTlsClientAuthError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DeleteOriginTlsClientAuthRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<DeleteOriginTlsClientAuthResponse>,
-  errors: [
-    CertificateNotFound,
-    Forbidden,
-    CertificateAlreadyDeleted,
-    CertificatePendingDeployment,
-    ZoneClientCertConflict,
-  ],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteOriginTlsClientAuth",
-}));
-
 export type DeleteZoneCertificateError =
   | CertificateNotFound
   | Forbidden
@@ -854,15 +656,15 @@ export type DeleteZoneCertificateError =
   | CertificatePendingDeployment
   | ZoneClientCertConflict
   | CloudflareOpError;
-/** Removes a client certificate used for zone-level authenticated origin pulls. */
+/** Delete Certificate Removes a client certificate used for zone-level authenticated origin pulls. */
 export const deleteZoneCertificate: API.OperationMethod<
   DeleteZoneCertificateRequest,
   DeleteZoneCertificateResponse,
   DeleteZoneCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DeleteZoneCertificateRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<DeleteZoneCertificateResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteZoneCertificateRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<DeleteZoneCertificateResponse>,
   errors: [
     CertificateNotFound,
     Forbidden,
@@ -878,15 +680,15 @@ export const deleteZoneCertificate: API.OperationMethod<
 }));
 
 export type GetHostnameError = HostnameAssociationNotFound | Forbidden | CloudflareOpError;
-/** Retrieves the client certificate authentication status for a specific hostname, showing whether authenticated origin pulls are enabled. */
+/** Get the Hostname Status for Client Authentication Retrieves the client certificate authentication status for a specific hostname, showing whether authenticated origin pulls are enabled. */
 export const getHostname: API.OperationMethod<
   GetHostnameRequest,
   GetHostnameResponse,
   GetHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetHostnameRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<GetHostnameResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetHostnameRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<GetHostnameResponse>,
   errors: [HostnameAssociationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -899,14 +701,14 @@ export type GetHostnameCertificateError =
   | HostnameCertificateNotFound
   | Forbidden
   | CloudflareOpError;
-/** Get the certificate by ID to be used for client authentication on a hostname. */
+/** Get the Hostname Client Certificate Get the certificate by ID to be used for client authentication on a hostname. */
 export const getHostnameCertificate: API.OperationMethod<
   GetHostnameCertificateRequest,
   GetHostnameCertificateResponse,
   GetHostnameCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetHostnameCertificateRequest>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetHostnameCertificateRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<GetHostnameCertificateResponse>,
   errors: [HostnameCertificateNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -916,34 +718,16 @@ export const getHostnameCertificate: API.OperationMethod<
   span: "GetHostnameCertificate",
 }));
 
-export type GetOriginTlsClientAuthError = CertificateNotFound | Forbidden | CloudflareOpError;
-/** Retrieves details for a specific client certificate used in zone-level authenticated origin pulls. */
-export const getOriginTlsClientAuth: API.OperationMethod<
-  GetOriginTlsClientAuthRequest,
-  GetOriginTlsClientAuthResponse,
-  GetOriginTlsClientAuthError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetOriginTlsClientAuthRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<GetOriginTlsClientAuthResponse>,
-  errors: [CertificateNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetOriginTlsClientAuth",
-}));
-
 export type GetSettingError = Forbidden | CloudflareOpError;
-/** Get whether zone-level authenticated origin pulls is enabled or not. It is false by default. */
+/** Get Enablement Setting for Zone Get whether zone-level authenticated origin pulls is enabled or not. It is false by default. */
 export const getSetting: API.OperationMethod<
   GetSettingRequest,
   GetSettingResponse,
   GetSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetSettingRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<GetSettingResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetSettingRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<GetSettingResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -953,15 +737,15 @@ export const getSetting: API.OperationMethod<
 }));
 
 export type GetZoneCertificateError = CertificateNotFound | Forbidden | CloudflareOpError;
-/** Retrieves details for a specific client certificate used in zone-level authenticated origin pulls. */
+/** Get Certificate Details Retrieves details for a specific client certificate used in zone-level authenticated origin pulls. */
 export const getZoneCertificate: API.OperationMethod<
   GetZoneCertificateRequest,
   GetZoneCertificateResponse,
   GetZoneCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetZoneCertificateRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<GetZoneCertificateResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetZoneCertificateRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<GetZoneCertificateResponse>,
   errors: [CertificateNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -971,17 +755,17 @@ export const getZoneCertificate: API.OperationMethod<
 }));
 
 export type ListHostnameCertificatesError = Forbidden | CloudflareOpError;
-/** Lists all client certificates configured for per-hostname authenticated origin pulls on the zone. */
+/** List Certificates Lists all client certificates configured for per-hostname authenticated origin pulls on the zone. */
 export const listHostnameCertificates: API.PaginatedOperationMethod<
   ListHostnameCertificatesRequest,
   ListHostnameCertificatesResponse,
   ListHostnameCertificatesError,
   CloudflareOpContext,
-  HostnameCertificatesListResultItem
+  TlsCertificatesAndHostnamesCertificateObject2
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(120, __c15, 0) as any as S.Schema<ListHostnameCertificatesRequest>,
-    output: __S(123, __c15, 3) as any as S.Schema<ListHostnameCertificatesResponse>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListHostnameCertificatesRequest>,
+    output: __S(91, __c11, 3) as any as S.Schema<ListHostnameCertificatesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -993,41 +777,51 @@ export const listHostnameCertificates: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListOriginTlsClientAuthsError = Forbidden | CloudflareOpError;
-/** Lists all client certificates configured for zone-level authenticated origin pulls. */
-export const listOriginTlsClientAuths: API.PaginatedOperationMethod<
-  ListOriginTlsClientAuthsRequest,
-  ListOriginTlsClientAuthsResponse,
-  ListOriginTlsClientAuthsError,
+export type ListOriginTlsClientAuthHostnameAssociationsError = CloudflareOpError;
+/** List Hostname Associations List certificate ID - hostname associations for the given zone. Shows which hostnames are associated to which certificates for authenticated origin pulls. */
+export const listOriginTlsClientAuthHostnameAssociations: API.PaginatedOperationMethod<
+  ListOriginTlsClientAuthHostnameAssociationsRequest,
+  ListOriginTlsClientAuthHostnameAssociationsResponse,
+  ListOriginTlsClientAuthHostnameAssociationsError,
   CloudflareOpContext,
-  ListResultItem
+  TlsCertificatesAndHostnamesHostnameAssocObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c16, 0) as any as S.Schema<ListOriginTlsClientAuthsRequest>,
-    output: __S(131, __c16, 3) as any as S.Schema<ListOriginTlsClientAuthsResponse>,
-    errors: [Forbidden],
+    input: __S(96, __c12, 0) as any as S.Schema<ListOriginTlsClientAuthHostnameAssociationsRequest>,
+    output: __S(
+      99,
+      __c12,
+      3,
+    ) as any as S.Schema<ListOriginTlsClientAuthHostnameAssociationsResponse>,
+    errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListOriginTlsClientAuths",
-    pagination: { mode: "single", items: "result" } as const,
+    span: "ListOriginTlsClientAuthHostnameAssociations",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
 export type ListZoneCertificatesError = Forbidden | CloudflareOpError;
-/** Lists all client certificates configured for zone-level authenticated origin pulls. */
+/** List Certificates Lists all client certificates configured for zone-level authenticated origin pulls. */
 export const listZoneCertificates: API.PaginatedOperationMethod<
   ListZoneCertificatesRequest,
   ListZoneCertificatesResponse,
   ListZoneCertificatesError,
   CloudflareOpContext,
-  ListZoneCertificatesResultItem
+  TlsCertificatesAndHostnamesZoneAuthenticatedOriginPull
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(136, __c17, 0) as any as S.Schema<ListZoneCertificatesRequest>,
-    output: __S(139, __c17, 3) as any as S.Schema<ListZoneCertificatesResponse>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListZoneCertificatesRequest>,
+    output: __S(107, __c13, 3) as any as S.Schema<ListZoneCertificatesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1044,17 +838,17 @@ export type PutHostnameError =
   | InvalidHostnameConfig
   | Forbidden
   | CloudflareOpError;
-/** Associate a hostname to a certificate and enable, disable or invalidate the association. If disabled, client certificate will not be sent to the hostname even if activated at the zone level. 100 maximum associations on a single certificate are allowed. Note: Use a null value for parameter *enabled* to invalidate the association. */
+/** Enable or Disable a Hostname for Client Authentication Associate a hostname to a certificate and enable, disable or invalidate the association. If disabled, client certificate will not be sent to the hostname even if activated at the zone level. 100 maximum associations on a single certificate are allowed. Note: Use a null value for parameter *enabled* to invalidate the association. */
 export const putHostname: API.PaginatedOperationMethod<
   PutHostnameRequest,
   PutHostnameResponse,
   PutHostnameError,
   CloudflareOpContext,
-  HostnamesUpdateResultItem
+  TlsCertificatesAndHostnamesHostnameAuthenticatedOriginPull
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(146, __c18, 2) as any as S.Schema<PutHostnameRequest>,
-    output: __S(149, __c18, 5) as any as S.Schema<PutHostnameResponse>,
+    input: __S(114, __c14, 2) as any as S.Schema<PutHostnameRequest>,
+    output: __S(117, __c14, 5) as any as S.Schema<PutHostnameResponse>,
     errors: [HostnameCertificateIdRequired, InvalidHostnameConfig, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1067,15 +861,15 @@ export const putHostname: API.PaginatedOperationMethod<
 ) as any;
 
 export type PutSettingError = Forbidden | CloudflareOpError;
-/** Enable or disable zone-level authenticated origin pulls. 'enabled' should be set true either before/after the certificate is uploaded to see the certificate in use. */
+/** Set Enablement for Zone Enable or disable zone-level authenticated origin pulls. 'enabled' should be set true either before/after the certificate is uploaded to see the certificate in use. */
 export const putSetting: API.OperationMethod<
   PutSettingRequest,
   PutSettingResponse,
   PutSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<PutSettingRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<PutSettingResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<PutSettingRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<PutSettingResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1110,9 +904,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           certificate: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
           issuer: S.optional(S.NullOr(S.String)),
           serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
           signature: S.optional(S.NullOr(S.String)),
@@ -1135,7 +929,7 @@ function __c2(j: number): any {
             T.Http({ method: "POST", uri: "/zones/{zone_id}/origin_tls_client_auth", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateOriginTlsClientAuthRequest" });
+      ).annotate({ identifier: "CreateZoneCertificateRequest" });
   }
 }
 function __c3(j: number): any {
@@ -1143,53 +937,24 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           certificate: S.optional(S.NullOr(S.String)),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          privateKey: S.optional(
-            S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
-          ),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
           issuer: S.optional(S.NullOr(S.String)),
           signature: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
           uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateOriginTlsClientAuthResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          certificate: S.String,
-          privateKey: S.String.pipe(T.Body("private_key"), T.SensitiveValue({})),
-        })
-          .pipe(
-            T.Http({ method: "POST", uri: "/zones/{zone_id}/origin_tls_client_auth", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateZoneCertificateRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          certificate: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
           privateKey: S.optional(
             S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
           ),
+          expiresOn2: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          uploadedOn2: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateZoneCertificateResponse" });
   }
 }
-function __c6(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1208,26 +973,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteHostnameCertificateRequest" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          certificateId: S.String.pipe(T.Label("certificate_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/origin_tls_client_auth/{certificate_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteOriginTlsClientAuthRequest" });
-  }
-}
-function __c8(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1244,9 +990,25 @@ function __c8(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteZoneCertificateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          certificate: S.optional(S.NullOr(S.String)),
+          expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
+          issuer: S.optional(S.NullOr(S.String)),
+          signature: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          privateKey: S.optional(
+            S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteZoneCertificateResponse" });
   }
 }
-function __c9(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1284,7 +1046,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetHostnameResponse" });
   }
 }
-function __c10(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1303,26 +1065,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetHostnameCertificateRequest" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          certificateId: S.String.pipe(T.Label("certificate_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/origin_tls_client_auth/{certificate_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOriginTlsClientAuthRequest" });
-  }
-}
-function __c12(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1340,7 +1083,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetSettingRequest" });
   }
 }
-function __c13(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1350,7 +1093,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetSettingResponse" });
   }
 }
-function __c14(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1369,16 +1112,16 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetZoneCertificateRequest" });
   }
 }
-function __c15(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -1392,80 +1135,78 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           certificate: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
           issuer: S.optional(S.NullOr(S.String)),
           serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
           signature: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
           uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
         }),
-      ).annotate({ identifier: "HostnameCertificatesListResultItem" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesCertificateObject2" });
     case 2:
-      return S.Array(__S(121, __c15, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(122, __c15, 2).pipe(T.EnvelopePayload()),
+          result: __S(90, __c11, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListHostnameCertificatesResponse" });
   }
 }
-function __c16(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          status: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
-            T.Http({ method: "GET", uri: "/zones/{zone_id}/origin_tls_client_auth", code: 200 }),
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/origin_tls_client_auth/hostnames",
+              code: 200,
+            }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListOriginTlsClientAuthsRequest" });
+      ).annotate({ identifier: "ListOriginTlsClientAuthHostnameAssociationsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          certificate: S.optional(S.NullOr(S.String)),
+          certId: S.optional(S.NullOr(S.String).pipe(T.Body("cert_id"))),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          privateKey: S.optional(
-            S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
-          ),
-          expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
-          issuer: S.optional(S.NullOr(S.String)),
-          signature: S.optional(S.NullOr(S.String)),
+          hostname: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
-          uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesHostnameAssocObject" });
     case 2:
-      return S.Array(__S(129, __c16, 1));
+      return S.Array(__S(97, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(130, __c16, 2).pipe(T.EnvelopePayload()),
+          result: __S(98, __c12, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListOriginTlsClientAuthsResponse" });
+      ).annotate({ identifier: "ListOriginTlsClientAuthHostnameAssociationsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/zones/{zone_id}/origin_tls_client_auth", code: 200 }),
@@ -1475,26 +1216,31 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           certificate: S.optional(S.NullOr(S.String)),
+          expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
+          issuer: S.optional(S.NullOr(S.String)),
+          signature: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           privateKey: S.optional(
             S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
           ),
         }),
-      ).annotate({ identifier: "ListZoneCertificatesResultItem" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesZoneAuthenticatedOriginPull" });
     case 2:
-      return S.Array(__S(137, __c17, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(138, __c17, 2).pipe(T.EnvelopePayload()),
+          result: __S(106, __c13, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneCertificatesResponse" });
   }
 }
-function __c18(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1503,14 +1249,14 @@ function __c18(j: number): any {
           enabled: S.optional(S.NullOr(S.Boolean)),
           hostname: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HostnamesUpdateRequestConfigItem" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesHostnameCertidInput" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(112, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          config: __S(145, __c18, 1),
+          config: __S(113, __c14, 1),
         })
           .pipe(
             T.Http({
@@ -1524,28 +1270,38 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           certId: S.optional(S.NullOr(S.String).pipe(T.Body("cert_id"))),
+          certStatus: S.optional(S.NullOr(S.String).pipe(T.Body("cert_status"))),
+          certUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("cert_updated_at"))),
+          certUploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("cert_uploaded_on"))),
           certificate: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
+          expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           hostname: S.optional(S.NullOr(S.String)),
+          issuer: S.optional(S.NullOr(S.String)),
+          serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
+          signature: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          id: S.optional(S.NullOr(S.String)),
           privateKey: S.optional(
             S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
           ),
         }),
-      ).annotate({ identifier: "HostnamesUpdateResultItem" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesHostnameAuthenticatedOriginPull" });
     case 4:
-      return S.Array(__S(147, __c18, 3));
+      return S.Array(__S(115, __c14, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(148, __c18, 4).pipe(T.EnvelopePayload()),
+          result: __S(116, __c14, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutHostnameResponse" });
   }
 }
-function __c19(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

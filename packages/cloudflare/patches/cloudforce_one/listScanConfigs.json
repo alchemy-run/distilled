@@ -2,24 +2,9 @@
   "description": "Align cloudforce_one#ScansConfigList with distilled cloudflare/cloudforce-one listScanConfigs",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.cloudforce_one#ScansConfigList",
-      "path": "/shapes/com.cloudflare.cloudforce_one#ListScanConfigs"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.cloudforce_one#ScansConfigListRequest",
-      "path": "/shapes/com.cloudflare.cloudforce_one#ListScanConfigsRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.cloudforce_one#ListScanConfigs/input/target",
       "value": "com.cloudflare.cloudforce_one#ListScanConfigsRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.cloudforce_one#ScansConfigListResponse",
-      "path": "/shapes/com.cloudflare.cloudforce_one#ListScanConfigsResponse"
     },
     {
       "op": "replace",

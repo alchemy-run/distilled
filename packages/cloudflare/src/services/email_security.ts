@@ -267,14 +267,15 @@ export class TrustedDomainNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type InvestigateMoveBulkRequestDestination =
+/** The mailbox folder to move messages to. */
+export type EmailSecurityMailboxDestination =
   | "Inbox"
   | "JunkEmail"
   | "DeletedItems"
   | "RecoverableItemsDeletions"
   | "RecoverableItemsPurges";
-export type InvestigateMoveBulkRequestIdsList = Array<string>;
-export type InvestigateMoveBulkRequestExpectedDisposition =
+/** Nonfunctional field. End of life: December 1, 2026. */
+export type BulkInvestigateMoveRequestExpectedDisposition =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -285,29 +286,33 @@ export type InvestigateMoveBulkRequestExpectedDisposition =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export type InvestigateMoveBulkRequestPostfixIdsList = Array<string>;
+/** List of message IDs to move. */
+export type BulkInvestigateMoveRequestIdsList = Array<string>;
+/** Deprecated, use `ids` instead. End of life: November 1, 2026. */
+export type BulkInvestigateMoveRequestPostfixIdsList = Array<string>;
 export interface BulkInvestigateMoveRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** The mailbox folder to move messages to. */
-  destination: InvestigateMoveBulkRequestDestination | (string & {});
+  destination: EmailSecurityMailboxDestination | (string & {});
+  /** Nonfunctional field. End of life: December 1, 2026. */
+  expectedDisposition?:
+    | BulkInvestigateMoveRequestExpectedDisposition
+    | (string & {})
+    | null
+    | undefined;
   /** List of message IDs to move. */
-  ids: InvestigateMoveBulkRequestIdsList;
-  /** This field is nonfunctional. */
-  expectedDisposition?: InvestigateMoveBulkRequestExpectedDisposition | (string & {}) | undefined;
-  /** Use `ids` instead. */
-  postfixIds?: InvestigateMoveBulkRequestPostfixIdsList | undefined;
+  ids: BulkInvestigateMoveRequestIdsList;
+  /** Deprecated, use `ids` instead. End of life: November 1, 2026. */
+  postfixIds?: BulkInvestigateMoveRequestPostfixIdsList | undefined;
 }
-export interface InvestigateMoveBulkResultItem {
-  /** Whether the operation succeeded. */
-  success: boolean;
+export interface EmailSecurityMoveResponseItem {
   /** When the move operation completed (UTC). */
   completedAt?: string | null | undefined;
-  /** Use `completed_at` instead. */
+  /** Deprecated, use `completed_at` instead. End of life: November 1, 2026. */
   completedTimestamp?: string | null | undefined;
   /** Destination folder for the message. */
   destination?: string | null | undefined;
-  /** This field is deprecated. */
+  /** Number of items moved. End of life: November 1, 2026. */
   itemCount?: number | null | undefined;
   /** Message identifier. */
   messageId?: string | null | undefined;
@@ -317,42 +322,64 @@ export interface InvestigateMoveBulkResultItem {
   recipient?: string | null | undefined;
   /** Operation status. */
   status?: string | null | undefined;
+  /** Whether the operation succeeded. */
+  success: boolean;
 }
-export type InvestigateMoveBulkResultList = Array<InvestigateMoveBulkResultItem>;
+export type BulkInvestigateMoveResponseBodyList = Array<EmailSecurityMoveResponseItem>;
 export interface BulkInvestigateMoveResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InvestigateMoveBulkResultList;
+  result: BulkInvestigateMoveResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type InvestigateReleaseBulkRequestIdsList = Array<string>;
+/** Investigate IDs of the messages to release. */
+export type BulkInvestigateReleaseRequestIdsList = Array<string>;
 export interface BulkInvestigateReleaseRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Investigate IDs of the messages to release. */
-  ids: InvestigateReleaseBulkRequestIdsList;
+  ids: BulkInvestigateReleaseRequestIdsList;
 }
-export type InvestigateReleaseBulkResultItemDeliveredList = Array<string>;
-export type InvestigateReleaseBulkResultItemFailedList = Array<string>;
-export type InvestigateReleaseBulkResultItemUndeliveredList = Array<string>;
-export interface InvestigateReleaseBulkResultItem {
+export type EmailSecurityReleaseResponseDeliveredList = Array<string>;
+export type EmailSecurityReleaseResponseFailedList = Array<string>;
+export type EmailSecurityReleaseResponseUndeliveredList = Array<string>;
+export interface EmailSecurityReleaseResponse {
+  delivered?: EmailSecurityReleaseResponseDeliveredList | null | undefined;
+  failed?: EmailSecurityReleaseResponseFailedList | null | undefined;
   /** Unique identifier for a message retrieved from investigation. */
   id: string;
-  delivered?: InvestigateReleaseBulkResultItemDeliveredList | null | undefined;
-  failed?: InvestigateReleaseBulkResultItemFailedList | null | undefined;
-  /** Use `id` instead. */
+  /** Deprecated, use `id` instead. End of life: November 1, 2026. */
   postfixId?: string | null | undefined;
-  undelivered?: InvestigateReleaseBulkResultItemUndeliveredList | null | undefined;
+  undelivered?: EmailSecurityReleaseResponseUndeliveredList | null | undefined;
 }
-export type InvestigateReleaseBulkResultList = Array<InvestigateReleaseBulkResultItem>;
+export type BulkInvestigateReleaseResponseBodyList = Array<EmailSecurityReleaseResponse>;
 export interface BulkInvestigateReleaseResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InvestigateReleaseBulkResultList;
+  result: BulkInvestigateReleaseResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type InvestigateBulkCreateRequestAction = "MOVE" | "RELEASE";
-export type InvestigateBulkCreateRequestSearchParamsDeliveryStatus =
+/** The action the job performs on every message matching the search parameters. */
+export type CreateInvestigateBulkRequestAction = "MOVE" | "RELEASE";
+/** Required when action is 'MOVE'. */
+export type CreateInvestigateBulkRequestDestination =
+  | "Inbox"
+  | "JunkEmail"
+  | "DeletedItems"
+  | "RecoverableItemsDeletions"
+  | "RecoverableItemsPurges";
+/** Nonfunctional field. End of life: December 1, 2026. */
+export type CreateInvestigateBulkRequestExpectedDisposition =
+  | "MALICIOUS"
+  | "MALICIOUS-BEC"
+  | "SUSPICIOUS"
+  | "SPOOF"
+  | "SPAM"
+  | "BULK"
+  | "ENCRYPTED"
+  | "EXTERNAL"
+  | "UNKNOWN"
+  | "NONE";
+/** Delivery status to filter by. */
+export type EmailSecurityBulkSearchParamsDeliveryStatus =
   | "delivered"
   | "moved"
   | "quarantined"
@@ -361,7 +388,8 @@ export type InvestigateBulkCreateRequestSearchParamsDeliveryStatus =
   | "bounced"
   | "queued"
   | "move_failed";
-export type InvestigateBulkCreateRequestSearchParamsFinalDisposition =
+/** Dispositions to filter by. */
+export type EmailSecurityBulkSearchParamsFinalDisposition =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -372,130 +400,72 @@ export type InvestigateBulkCreateRequestSearchParamsFinalDisposition =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export type InvestigateBulkCreateRequestSearchParamsMessageAction =
+/** Message actions to filter by. */
+export type EmailSecurityBulkSearchParamsMessageAction =
   | "PREVIEW"
   | "QUARANTINE_RELEASED"
   | "MOVED";
-export interface InvestigateBulkCreateRequestSearchParams {
-  /** Use GET /investigate/{investigate_id}/action_log instead. */
-  actionLog?: boolean | undefined;
+export interface EmailSecurityBulkSearchParams {
+  /** Deprecated, use `GET /investigate/{investigate_id}/action_log` instead. End of life: November 1, 2026. */
+  actionLog?: boolean | null | undefined;
   /** Alert ID of the detection to filter by. */
-  alertId?: string | undefined;
+  alertId?: string | null | undefined;
   /** Delivery status to filter by. */
-  deliveryStatus?:
-    | InvestigateBulkCreateRequestSearchParamsDeliveryStatus
-    | (string & {})
-    | undefined;
+  deliveryStatus?: EmailSecurityBulkSearchParamsDeliveryStatus | (string & {}) | null | undefined;
   /** Whether to include only detections in search results. */
-  detectionsOnly?: boolean | undefined;
+  detectionsOnly?: boolean | null | undefined;
   /** Match messages that mention this domain -- sender domain, recipient domain, or a domain in a link. */
-  domain?: string | undefined;
+  domain?: string | null | undefined;
   /** End of search date range. */
-  end?: string | undefined;
+  end?: string | null | undefined;
   /** Match messages whose subject line equals this value exactly. */
-  exactSubject?: string | undefined;
+  exactSubject?: string | null | undefined;
   /** Dispositions to filter by. */
   finalDisposition?:
-    | InvestigateBulkCreateRequestSearchParamsFinalDisposition
+    | EmailSecurityBulkSearchParamsFinalDisposition
     | (string & {})
+    | null
     | undefined;
   /** Message actions to filter by. */
-  messageAction?: InvestigateBulkCreateRequestSearchParamsMessageAction | (string & {}) | undefined;
+  messageAction?: EmailSecurityBulkSearchParamsMessageAction | (string & {}) | null | undefined;
   /** Message-ID header value to filter by. */
-  messageId?: string | undefined;
+  messageId?: string | null | undefined;
   /** Metric name to filter the search by. */
-  metric?: string | undefined;
+  metric?: string | null | undefined;
   /** Space-delimited search term. Case-insensitive. */
-  query?: string | undefined;
+  query?: string | null | undefined;
   /** Match messages whose recipient is this email address or domain. */
-  recipient?: string | undefined;
+  recipient?: string | null | undefined;
   /** Match messages whose sender is this email address or domain. */
-  sender?: string | undefined;
+  sender?: string | null | undefined;
   /** Matches messages whose SMTP HELO server IP address equals this value. */
-  smtpHeloIp?: string | undefined;
+  smtpHeloIp?: string | null | undefined;
   /** Beginning of search date range. */
-  start?: string | undefined;
+  start?: string | null | undefined;
   /** Match messages whose subject contains these keywords, in any order. */
-  subject?: string | undefined;
+  subject?: string | null | undefined;
   /** Whether to search reclassification submissions instead of original messages. */
-  submissions?: boolean | undefined;
+  submissions?: boolean | null | undefined;
 }
-export type InvestigateBulkCreateRequestDestination =
-  | "Inbox"
-  | "JunkEmail"
-  | "DeletedItems"
-  | "RecoverableItemsDeletions"
-  | "RecoverableItemsPurges";
-export type InvestigateBulkCreateRequestExpectedDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
 export interface CreateInvestigateBulkRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** The action the job performs on every message matching the search parameters. */
-  action: InvestigateBulkCreateRequestAction | (string & {});
-  searchParams: InvestigateBulkCreateRequestSearchParams;
+  action: CreateInvestigateBulkRequestAction | (string & {});
   /** Optional note describing the job. */
-  comment?: string | undefined;
+  comment?: string | null | undefined;
   /** Required when action is 'MOVE'. */
-  destination?: InvestigateBulkCreateRequestDestination | (string & {}) | undefined;
-  /** This field is nonfunctional. */
-  expectedDisposition?: InvestigateBulkCreateRequestExpectedDisposition | (string & {}) | undefined;
-}
-export type InvestigateBulkCreateResponseActionParamsMoveDestination =
-  | "Inbox"
-  | "JunkEmail"
-  | "DeletedItems"
-  | "RecoverableItemsDeletions"
-  | "RecoverableItemsPurges";
-export type InvestigateBulkCreateResponseActionParamsMoveType = "MOVE";
-export type InvestigateBulkCreateResponseActionParamsMoveExpectedDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export interface InvestigateBulkCreateResponseActionParamsMove {
-  /** The mailbox folder to move messages to. */
-  destination: InvestigateBulkCreateResponseActionParamsMoveDestination;
-  type: InvestigateBulkCreateResponseActionParamsMoveType;
-  /** This field is nonfunctional. */
+  destination?: CreateInvestigateBulkRequestDestination | (string & {}) | undefined;
+  /** Nonfunctional field. End of life: December 1, 2026. */
   expectedDisposition?:
-    | InvestigateBulkCreateResponseActionParamsMoveExpectedDisposition
+    | CreateInvestigateBulkRequestExpectedDisposition
+    | (string & {})
     | null
     | undefined;
+  searchParams: EmailSecurityBulkSearchParams;
 }
-export type InvestigateBulkCreateResponseActionParamsReleaseType = "RELEASE";
-export interface InvestigateBulkCreateResponseActionParamsRelease {
-  type: InvestigateBulkCreateResponseActionParamsReleaseType;
-}
-export type InvestigateBulkCreateResponseActionParams =
-  | InvestigateBulkCreateResponseActionParamsMove
-  | InvestigateBulkCreateResponseActionParamsRelease;
-export type InvestigateBulkCreateResponseActionType = "MOVE" | "RELEASE";
-export type InvestigateBulkCreateResponseSearchParamsDeliveryStatus =
-  | "delivered"
-  | "moved"
-  | "quarantined"
-  | "rejected"
-  | "deferred"
-  | "bounced"
-  | "queued"
-  | "move_failed";
-export type InvestigateBulkCreateResponseSearchParamsFinalDisposition =
+/** Nonfunctional field. End of life: December 1, 2026. */
+export type EmailSecurityBulkJobActionParamsCase0ExpectedDisposition =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -506,59 +476,34 @@ export type InvestigateBulkCreateResponseSearchParamsFinalDisposition =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export type InvestigateBulkCreateResponseSearchParamsMessageAction =
-  | "PREVIEW"
-  | "QUARANTINE_RELEASED"
-  | "MOVED";
-export interface InvestigateBulkCreateResponseSearchParams {
-  /** Use GET /investigate/{investigate_id}/action_log instead. */
-  actionLog?: boolean | null | undefined;
-  /** Alert ID of the detection to filter by. */
-  alertId?: string | null | undefined;
-  /** Delivery status to filter by. */
-  deliveryStatus?: InvestigateBulkCreateResponseSearchParamsDeliveryStatus | null | undefined;
-  /** Whether to include only detections in search results. */
-  detectionsOnly?: boolean | null | undefined;
-  /** Match messages that mention this domain -- sender domain, recipient domain, or a domain in a link. */
-  domain?: string | null | undefined;
-  /** End of search date range. */
-  end?: string | null | undefined;
-  /** Match messages whose subject line equals this value exactly. */
-  exactSubject?: string | null | undefined;
-  /** Dispositions to filter by. */
-  finalDisposition?: InvestigateBulkCreateResponseSearchParamsFinalDisposition | null | undefined;
-  /** Message actions to filter by. */
-  messageAction?: InvestigateBulkCreateResponseSearchParamsMessageAction | null | undefined;
-  /** Message-ID header value to filter by. */
-  messageId?: string | null | undefined;
-  /** Metric name to filter the search by. */
-  metric?: string | null | undefined;
-  /** Space-delimited search term. Case-insensitive. */
-  query?: string | null | undefined;
-  /** Match messages whose recipient is this email address or domain. */
-  recipient?: string | null | undefined;
-  /** Match messages whose sender is this email address or domain. */
-  sender?: string | null | undefined;
-  /** Matches messages whose SMTP HELO server IP address equals this value. */
-  smtpHeloIp?: string | null | undefined;
-  /** Beginning of search date range. */
-  start?: string | null | undefined;
-  /** Match messages whose subject contains these keywords, in any order. */
-  subject?: string | null | undefined;
-  /** Whether to search reclassification submissions instead of original messages. */
-  submissions?: boolean | null | undefined;
+export type EmailSecurityBulkJobActionParamsCase0Type = "MOVE";
+export interface EmailSecurityBulkJobActionParamsCase0 {
+  destination: EmailSecurityMailboxDestination;
+  /** Nonfunctional field. End of life: December 1, 2026. */
+  expectedDisposition?: EmailSecurityBulkJobActionParamsCase0ExpectedDisposition | null | undefined;
+  type: EmailSecurityBulkJobActionParamsCase0Type;
 }
-export type InvestigateBulkCreateResponseStatus =
+export type EmailSecurityBulkJobActionParamsCase1Type = "RELEASE";
+export interface EmailSecurityBulkJobActionParamsCase1 {
+  type: EmailSecurityBulkJobActionParamsCase1Type;
+}
+export type EmailSecurityBulkJobActionParams =
+  | EmailSecurityBulkJobActionParamsCase0
+  | EmailSecurityBulkJobActionParamsCase1;
+export type CreateInvestigateBulkResponseActionType = "MOVE" | "RELEASE";
+/** Status of a bulk action job. */
+export type EmailSecurityBulkJobStatus =
   | "PENDING"
   | "DISCOVERING"
   | "PROCESSING"
   | "COMPLETED"
   | "FAILED"
   | "CANCELLED";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateInvestigateBulkResponse {
-  actionParams: InvestigateBulkCreateResponseActionParams;
-  actionType: InvestigateBulkCreateResponseActionType;
+  actionParams: EmailSecurityBulkJobActionParams;
+  actionType: CreateInvestigateBulkResponseActionType;
+  comment?: string | null | undefined;
+  completedAt?: string | null | undefined;
   createdAt: string;
   jobId: string;
   /** Messages that were cancelled: rows cancelled via the API before being claimed, and rows whose in-flight attempt ended when the job reached a terminal state. Together the counters satisfy total_messages_discovered = messages_pending + messages_successful + messages_failed + messages_skipped + messages_cancelled. */
@@ -568,133 +513,24 @@ export interface CreateInvestigateBulkResponse {
   /** Messages that discovery skipped (for example, phish submissions, which the job cannot action). */
   messagesSkipped: number;
   messagesSuccessful: number;
-  searchParams: InvestigateBulkCreateResponseSearchParams;
-  /** Status of a bulk action job. */
-  status: InvestigateBulkCreateResponseStatus;
-  totalMessagesDiscovered: number;
-  comment?: string | null | undefined;
-  completedAt?: string | null | undefined;
+  searchParams: EmailSecurityBulkSearchParams;
   startedAt?: string | null | undefined;
+  status: EmailSecurityBulkJobStatus;
   statusMessage?: string | null | undefined;
+  totalMessagesDiscovered: number;
 }
 export interface CreateInvestigateBulkCancelRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** Bulk action job identifier. */
+  /** Identifier of the bulk action job to cancel. */
   jobId: string;
 }
-export type InvestigateBulkCancelCreateResponseActionParamsMoveDestination =
-  | "Inbox"
-  | "JunkEmail"
-  | "DeletedItems"
-  | "RecoverableItemsDeletions"
-  | "RecoverableItemsPurges";
-export type InvestigateBulkCancelCreateResponseActionParamsMoveType = "MOVE";
-export type InvestigateBulkCancelCreateResponseActionParamsMoveExpectedDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export interface InvestigateBulkCancelCreateResponseActionParamsMove {
-  /** The mailbox folder to move messages to. */
-  destination: InvestigateBulkCancelCreateResponseActionParamsMoveDestination;
-  type: InvestigateBulkCancelCreateResponseActionParamsMoveType;
-  /** This field is nonfunctional. */
-  expectedDisposition?:
-    | InvestigateBulkCancelCreateResponseActionParamsMoveExpectedDisposition
-    | null
-    | undefined;
-}
-export type InvestigateBulkCancelCreateResponseActionParamsReleaseType = "RELEASE";
-export interface InvestigateBulkCancelCreateResponseActionParamsRelease {
-  type: InvestigateBulkCancelCreateResponseActionParamsReleaseType;
-}
-export type InvestigateBulkCancelCreateResponseActionParams =
-  | InvestigateBulkCancelCreateResponseActionParamsMove
-  | InvestigateBulkCancelCreateResponseActionParamsRelease;
-export type InvestigateBulkCancelCreateResponseActionType = "MOVE" | "RELEASE";
-export type InvestigateBulkCancelCreateResponseSearchParamsDeliveryStatus =
-  | "delivered"
-  | "moved"
-  | "quarantined"
-  | "rejected"
-  | "deferred"
-  | "bounced"
-  | "queued"
-  | "move_failed";
-export type InvestigateBulkCancelCreateResponseSearchParamsFinalDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type InvestigateBulkCancelCreateResponseSearchParamsMessageAction =
-  | "PREVIEW"
-  | "QUARANTINE_RELEASED"
-  | "MOVED";
-export interface InvestigateBulkCancelCreateResponseSearchParams {
-  /** Use GET /investigate/{investigate_id}/action_log instead. */
-  actionLog?: boolean | null | undefined;
-  /** Alert ID of the detection to filter by. */
-  alertId?: string | null | undefined;
-  /** Delivery status to filter by. */
-  deliveryStatus?: InvestigateBulkCancelCreateResponseSearchParamsDeliveryStatus | null | undefined;
-  /** Whether to include only detections in search results. */
-  detectionsOnly?: boolean | null | undefined;
-  /** Match messages that mention this domain -- sender domain, recipient domain, or a domain in a link. */
-  domain?: string | null | undefined;
-  /** End of search date range. */
-  end?: string | null | undefined;
-  /** Match messages whose subject line equals this value exactly. */
-  exactSubject?: string | null | undefined;
-  /** Dispositions to filter by. */
-  finalDisposition?:
-    | InvestigateBulkCancelCreateResponseSearchParamsFinalDisposition
-    | null
-    | undefined;
-  /** Message actions to filter by. */
-  messageAction?: InvestigateBulkCancelCreateResponseSearchParamsMessageAction | null | undefined;
-  /** Message-ID header value to filter by. */
-  messageId?: string | null | undefined;
-  /** Metric name to filter the search by. */
-  metric?: string | null | undefined;
-  /** Space-delimited search term. Case-insensitive. */
-  query?: string | null | undefined;
-  /** Match messages whose recipient is this email address or domain. */
-  recipient?: string | null | undefined;
-  /** Match messages whose sender is this email address or domain. */
-  sender?: string | null | undefined;
-  /** Matches messages whose SMTP HELO server IP address equals this value. */
-  smtpHeloIp?: string | null | undefined;
-  /** Beginning of search date range. */
-  start?: string | null | undefined;
-  /** Match messages whose subject contains these keywords, in any order. */
-  subject?: string | null | undefined;
-  /** Whether to search reclassification submissions instead of original messages. */
-  submissions?: boolean | null | undefined;
-}
-export type InvestigateBulkCancelCreateResponseStatus =
-  | "PENDING"
-  | "DISCOVERING"
-  | "PROCESSING"
-  | "COMPLETED"
-  | "FAILED"
-  | "CANCELLED";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type CreateInvestigateBulkCancelResponseActionType = "MOVE" | "RELEASE";
 export interface CreateInvestigateBulkCancelResponse {
-  actionParams: InvestigateBulkCancelCreateResponseActionParams;
-  actionType: InvestigateBulkCancelCreateResponseActionType;
+  actionParams: EmailSecurityBulkJobActionParams;
+  actionType: CreateInvestigateBulkCancelResponseActionType;
+  comment?: string | null | undefined;
+  completedAt?: string | null | undefined;
   createdAt: string;
   jobId: string;
   /** Messages that were cancelled: rows cancelled via the API before being claimed, and rows whose in-flight attempt ended when the job reached a terminal state. Together the counters satisfy total_messages_discovered = messages_pending + messages_successful + messages_failed + messages_skipped + messages_cancelled. */
@@ -704,22 +540,14 @@ export interface CreateInvestigateBulkCancelResponse {
   /** Messages that discovery skipped (for example, phish submissions, which the job cannot action). */
   messagesSkipped: number;
   messagesSuccessful: number;
-  searchParams: InvestigateBulkCancelCreateResponseSearchParams;
-  /** Status of a bulk action job. */
-  status: InvestigateBulkCancelCreateResponseStatus;
-  totalMessagesDiscovered: number;
-  comment?: string | null | undefined;
-  completedAt?: string | null | undefined;
+  searchParams: EmailSecurityBulkSearchParams;
   startedAt?: string | null | undefined;
+  status: EmailSecurityBulkJobStatus;
   statusMessage?: string | null | undefined;
+  totalMessagesDiscovered: number;
 }
-export type InvestigateMoveCreateRequestDestination =
-  | "Inbox"
-  | "JunkEmail"
-  | "DeletedItems"
-  | "RecoverableItemsDeletions"
-  | "RecoverableItemsPurges";
-export type InvestigateMoveCreateRequestExpectedDisposition =
+/** Nonfunctional field. End of life: December 1, 2026. */
+export type CreateInvestigateMoveRequestExpectedDisposition =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -731,35 +559,35 @@ export type InvestigateMoveCreateRequestExpectedDisposition =
   | "UNKNOWN"
   | "NONE";
 export interface CreateInvestigateMoveRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Unique identifier for a message retrieved from investigation. */
   investigateId: string;
-  /** The mailbox folder to move messages to. */
-  destination: InvestigateMoveCreateRequestDestination | (string & {});
-  /** This field is nonfunctional. */
-  expectedDisposition?: InvestigateMoveCreateRequestExpectedDisposition | (string & {}) | undefined;
+  destination: EmailSecurityMailboxDestination | (string & {});
+  /** Nonfunctional field. End of life: December 1, 2026. */
+  expectedDisposition?:
+    | CreateInvestigateMoveRequestExpectedDisposition
+    | (string & {})
+    | null
+    | undefined;
 }
-export type InvestigateMoveCreateResultItem = InvestigateMoveBulkResultItem;
-export type InvestigateMoveCreateResultList = Array<InvestigateMoveBulkResultItem>;
+export type CreateInvestigateMoveResponseBodyList = Array<EmailSecurityMoveResponseItem>;
 export interface CreateInvestigateMoveResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InvestigateMoveCreateResultList;
+  result: CreateInvestigateMoveResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface CreateInvestigatePreviewRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** Unique identifier for a message retrieved from investigation. */
   id: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateInvestigatePreviewResponse {
   /** A base64 encoded PNG image of the email. */
   screenshot: string;
 }
-export type InvestigateReclassifyCreateRequestExpectedDisposition =
+/** The disposition the message should have. */
+export type CreateInvestigateReclassifyRequestExpectedDisposition =
   | "NONE"
   | "BULK"
   | "MALICIOUS"
@@ -767,144 +595,139 @@ export type InvestigateReclassifyCreateRequestExpectedDisposition =
   | "SPOOF"
   | "SUSPICIOUS";
 export interface CreateInvestigateReclassifyRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Unique identifier for a message retrieved from investigation. */
   investigateId: string;
-  /** The disposition the message should have. */
-  expectedDisposition: InvestigateReclassifyCreateRequestExpectedDisposition | (string & {});
   /** Base64 encoded content of the EML file. */
   emlContent?: string | undefined;
   /** Submission ID of the original user submission, when reclassifying an escalated user report. */
   escalatedSubmissionId?: string | undefined;
+  /** The disposition the message should have. */
+  expectedDisposition: CreateInvestigateReclassifyRequestExpectedDisposition | (string & {});
 }
 export type CreateInvestigateReclassifyResponse = unknown;
-export type SettingsAllowPoliciesCreateRequestPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
+/** Type of pattern matching. - EMAIL: matches a full email address (e.g. `user@example.com`) - DOMAIN: matches a domain name (e.g. `example.com`) - IP: matches a plain IPv4 or IPv6 address (e.g. `1.2.3.4` or `2606:4700:4700::1111`) or CIDR block (e.g. `1.2.3.0/24` or `2606:4700:4700::/48`). The API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. - UNKNOWN: deprecated; you cannot use this when creating or updating policies, but it may appear on existing entries. */
+export type EmailSecurityPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
 export interface CreateSettingAllowPolicyRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
+  comments?: string | null | undefined;
+  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
+  expiresAt?: string | null | undefined;
   /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
   isAcceptableSender: boolean;
   /** Bypasses all detections for messages to this recipient. */
   isExemptRecipient: boolean;
+  /** Deprecated as of July 1, 2025. Use `is_exempt_recipient` instead. End of life: July 1, 2026. */
+  isRecipient?: boolean | undefined;
   isRegex: boolean;
+  /** Deprecated as of July 1, 2025. Use `is_trusted_sender` instead. End of life: July 1, 2026. */
+  isSender?: boolean | undefined;
+  /** Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026. */
+  isSpoof?: boolean | undefined;
   /** Bypasses all detections and link following for messages from this sender. */
   isTrustedSender: boolean;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
   pattern: string;
-  /** Type of pattern matching. */
-  patternType: SettingsAllowPoliciesCreateRequestPatternType | (string & {});
+  patternType: EmailSecurityPatternType | (string & {});
   /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
   verifySender: boolean;
-  comments?: string | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
-  /** Use `is_exempt_recipient` instead. */
-  isRecipient?: boolean | undefined;
-  /** Use `is_trusted_sender` instead. */
-  isSender?: boolean | undefined;
-  /** Use `is_acceptable_sender` instead. */
-  isSpoof?: boolean | undefined;
 }
-export type SettingsAllowPoliciesCreateResponsePatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSettingAllowPolicyResponse {
-  /** Allow policy identifier. */
-  id: string;
-  createdAt: string;
-  /** Use `modified_at` instead. */
-  lastModified: string;
   comments?: string | null | undefined;
+  createdAt: string;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Allow policy identifier. */
+  id: string;
   /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
   isAcceptableSender?: boolean | null | undefined;
   /** Bypasses all detections for messages to this recipient. */
   isExemptRecipient?: boolean | null | undefined;
-  /** Use `is_exempt_recipient` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_exempt_recipient` instead. End of life: July 1, 2026. */
   isRecipient?: boolean | null | undefined;
   isRegex?: boolean | null | undefined;
-  /** Use `is_trusted_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_trusted_sender` instead. End of life: July 1, 2026. */
   isSender?: boolean | null | undefined;
-  /** Use `is_acceptable_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026. */
   isSpoof?: boolean | null | undefined;
   /** Bypasses all detections and link following for messages from this sender. */
   isTrustedSender?: boolean | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
+  lastModified: string;
   modifiedAt?: string | null | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
   pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesCreateResponsePatternType | null | undefined;
+  patternType?: EmailSecurityPatternType | null | undefined;
   /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
   verifySender?: boolean | null | undefined;
 }
-export type SettingsBlockSendersCreateRequestPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
 export interface CreateSettingBlockSenderRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
+  comments?: string | null | undefined;
+  /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
+  expiresAt?: string | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal value. */
   isRegex: boolean;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
   pattern: string;
-  /** Type of pattern matching. */
-  patternType: SettingsBlockSendersCreateRequestPatternType | (string & {});
-  comments?: string | undefined;
-  /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
+  patternType: EmailSecurityPatternType | (string & {});
 }
-export type SettingsBlockSendersCreateResponsePatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSettingBlockSenderResponse {
-  /** Blocked sender pattern identifier. */
-  id?: string | null | undefined;
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Blocked sender pattern identifier. */
+  id?: string | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal value. */
   isRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
   pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsBlockSendersCreateResponsePatternType | null | undefined;
+  patternType?: EmailSecurityPatternType | null | undefined;
 }
-export type SettingsImpersonationRegistryCreateRequestProvenance =
+/** Source the entry was created from. */
+export type CreateSettingImpersonationRegistryRequestProvenance =
   | "A1S_INTERNAL"
   | "SNOOPY-CASB_OFFICE_365"
   | "SNOOPY-OFFICE_365"
   | "SNOOPY-GOOGLE_DIRECTORY";
 export interface CreateSettingImpersonationRegistryRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
+  /** Optional note describing the entry. */
+  comments?: string | null | undefined;
+  /** Identifier of the directory the entry was synced from, when directory-synced. */
+  directoryId?: number | null | undefined;
+  /** Identifier of the directory node the entry was synced from, when directory-synced. */
+  directoryNodeId?: number | null | undefined;
   /** Email address (or pattern) of the protected identity. */
   email: string;
+  /** Deprecated. External identifier of the directory node. */
+  externalDirectoryNodeId?: string | null | undefined;
   /** Whether `email` is a regular expression instead of a literal address. */
   isEmailRegex: boolean;
   /** Display name of the protected identity. */
   name: string;
-  /** Optional note describing the entry. */
-  comments?: string | undefined;
-  /** Identifier of the directory the entry was synced from, when directory-synced. */
-  directoryId?: number | undefined;
-  /** Identifier of the directory node the entry was synced from, when directory-synced. */
-  directoryNodeId?: number | undefined;
-  /** This field is deprecated. */
-  externalDirectoryNodeId?: string | undefined;
   /** Source the entry was created from. */
-  provenance?: SettingsImpersonationRegistryCreateRequestProvenance | (string & {}) | undefined;
+  provenance?:
+    | CreateSettingImpersonationRegistryRequestProvenance
+    | (string & {})
+    | null
+    | undefined;
 }
-export type SettingsImpersonationRegistryCreateResponseProvenance =
+/** Source the entry was created from. */
+export type CreateSettingImpersonationRegistryResponseProvenance =
   | "A1S_INTERNAL"
   | "SNOOPY-CASB_OFFICE_365"
   | "SNOOPY-OFFICE_365"
   | "SNOOPY-GOOGLE_DIRECTORY";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSettingImpersonationRegistryResponse {
-  /** Impersonation registry entry identifier. */
-  id?: string | null | undefined;
   /** Optional note describing the entry. */
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
@@ -914,50 +737,53 @@ export interface CreateSettingImpersonationRegistryResponse {
   directoryNodeId?: number | null | undefined;
   /** Email address (or pattern) of the protected identity. */
   email?: string | null | undefined;
-  /** This field is deprecated. */
+  /** Deprecated. External identifier of the directory node. */
   externalDirectoryNodeId?: string | null | undefined;
+  /** Impersonation registry entry identifier. */
+  id?: string | null | undefined;
   /** Whether `email` is a regular expression instead of a literal address. */
   isEmailRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** Display name of the protected identity. */
   name?: string | null | undefined;
   /** Source the entry was created from. */
-  provenance?: SettingsImpersonationRegistryCreateResponseProvenance | null | undefined;
+  provenance?: CreateSettingImpersonationRegistryResponseProvenance | null | undefined;
 }
-export type CreateSettingsContentPolicyRequestTargetsItem = "SUBJECT" | "BODY";
+/** The part of the email to match the pattern against. */
+export type EmailSecurityContentPolicyTarget = "SUBJECT" | "BODY";
+/** Parts of the email the pattern is matched against. */
 export type CreateSettingsContentPolicyRequestTargetsList = Array<
-  CreateSettingsContentPolicyRequestTargetsItem | (string & {})
+  EmailSecurityContentPolicyTarget | (string & {})
 >;
 export interface CreateSettingsContentPolicyRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Whether the policy is active. */
   enabled: boolean;
+  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
+  expiresAt?: string | null | undefined;
   /** Human-readable name of the policy. */
   name: string;
+  /** Optional note describing the purpose of the policy. */
+  notes?: string | null | undefined;
   /** Regular expression the policy matches against. */
   pattern: string;
   /** Parts of the email the pattern is matched against. */
   targets: CreateSettingsContentPolicyRequestTargetsList;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
-  /** Optional note describing the purpose of the policy. */
-  notes?: string | undefined;
 }
-export type CreateSettingsContentPolicyResponseTargetsItem = "SUBJECT" | "BODY";
+/** Parts of the email the pattern is matched against. */
 export type CreateSettingsContentPolicyResponseTargetsList =
-  Array<CreateSettingsContentPolicyResponseTargetsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+  Array<EmailSecurityContentPolicyTarget>;
 export interface CreateSettingsContentPolicyResponse {
-  /** Content policy identifier. */
-  id?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Whether the policy is active. */
   enabled?: boolean | null | undefined;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Content policy identifier. */
+  id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** Human-readable name of the policy. */
   name?: string | null | undefined;
@@ -968,16 +794,13 @@ export interface CreateSettingsContentPolicyResponse {
   /** Parts of the email the pattern is matched against. */
   targets?: CreateSettingsContentPolicyResponseTargetsList | null | undefined;
 }
-export type CreateSettingsDomainRequestAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
+export type EmailSecurityDeliveryMode = "DIRECT" | "BCC" | "JOURNAL" | "API" | "RETRO_SCAN";
+/** Delivery modes to onboard the domain through. */
 export type CreateSettingsDomainRequestAllowedDeliveryModesList = Array<
-  CreateSettingsDomainRequestAllowedDeliveryModesItem | (string & {})
+  EmailSecurityDeliveryMode | (string & {})
 >;
-export type CreateSettingsDomainRequestDropDispositionsItem =
+/** The verdict Email Security assigns to a message. */
+export type EmailSecurityDispositionLabel =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -988,17 +811,20 @@ export type CreateSettingsDomainRequestDropDispositionsItem =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
+/** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
 export type CreateSettingsDomainRequestDropDispositionsList = Array<
-  CreateSettingsDomainRequestDropDispositionsItem | (string & {})
+  EmailSecurityDispositionLabel | (string & {})
 >;
-export type CreateSettingsDomainRequestIpRestrictionsList = Array<string>;
-export type CreateSettingsDomainRequestRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type CreateSettingsDomainRequestRegionsList = Array<
-  CreateSettingsDomainRequestRegionsItem | (string & {})
->;
+/** The mailbox folder to scan, for API-scanning domains. */
 export type CreateSettingsDomainRequestFolder = "AllItems" | "Inbox";
+/** Source IP ranges mail is accepted from. Any other source is rejected. */
+export type CreateSettingsDomainRequestIpRestrictionsList = Array<string>;
+/** The region that processes messages for this domain. */
+export type EmailSecurityRegion = "GLOBAL" | "AU" | "DE" | "IN" | "US";
+/** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
+export type CreateSettingsDomainRequestRegionsList = Array<EmailSecurityRegion | (string & {})>;
 export interface CreateSettingsDomainRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Delivery modes to onboard the domain through. */
   allowedDeliveryModes: CreateSettingsDomainRequestAllowedDeliveryModesList;
@@ -1006,85 +832,58 @@ export interface CreateSettingsDomainRequest {
   domain: string;
   /** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
   dropDispositions: CreateSettingsDomainRequestDropDispositionsList;
+  /** The mailbox folder to scan, for API-scanning domains. */
+  folder?: CreateSettingsDomainRequestFolder | (string & {}) | null | undefined;
+  /** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. */
+  integrationId?: string | null | undefined;
   /** Source IP ranges mail is accepted from. Any other source is rejected. */
   ipRestrictions: CreateSettingsDomainRequestIpRestrictionsList;
+  /** Number of hops to trace back through received headers when reconstructing the original message (1-20). */
+  lookbackHops?: number | null | undefined;
   /** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
   regions: CreateSettingsDomainRequestRegionsList;
-  /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: CreateSettingsDomainRequestFolder | (string & {}) | undefined;
-  /** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. */
-  integrationId?: string | undefined;
-  /** Number of hops to trace back through received headers when reconstructing the original message (1-20). */
-  lookbackHops?: number | undefined;
   /** Require TLS on inbound connections. */
-  requireTlsInbound?: boolean | undefined;
+  requireTlsInbound?: boolean | null | undefined;
   /** Require TLS on outbound connections. */
-  requireTlsOutbound?: boolean | undefined;
+  requireTlsOutbound?: boolean | null | undefined;
   /** The mail transport hostname for MX/Inline delivery -- the MX record Cloudflare delivers email to (e.g. `mx.example.com`). */
-  transport?: string | undefined;
+  transport?: string | null | undefined;
 }
-export type CreateSettingsDomainResponseAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type CreateSettingsDomainResponseAllowedDeliveryModesList =
-  Array<CreateSettingsDomainResponseAllowedDeliveryModesItem>;
-export interface CreateSettingsDomainResponseAuthorization {
+export type CreateSettingsDomainResponseAllowedDeliveryModesList = Array<EmailSecurityDeliveryMode>;
+export interface EmailSecurityDomainAuthorization {
   authorized: boolean;
-  timestamp: string;
   statusMessage?: string | null | undefined;
+  timestamp: string;
 }
-export type CreateSettingsDomainResponseDmarcStatus = "none" | "good" | "invalid";
-export type CreateSettingsDomainResponseDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type CreateSettingsDomainResponseDropDispositionsList =
-  Array<CreateSettingsDomainResponseDropDispositionsItem>;
-export interface CreateSettingsDomainResponseEmailsProcessed {
+export type EmailSecurityDmarcStatus = "none" | "good" | "invalid";
+export type CreateSettingsDomainResponseDropDispositionsList = Array<EmailSecurityDispositionLabel>;
+export interface EmailSecurityEmailsProcessed {
   timestamp: string;
   totalEmailsProcessed: number;
   totalEmailsProcessedPrevious: number;
 }
+/** The mailbox folder to scan, for API-scanning domains. */
 export type CreateSettingsDomainResponseFolder = "AllItems" | "Inbox";
 export type CreateSettingsDomainResponseInboxProvider = "Microsoft" | "Google";
 export type CreateSettingsDomainResponseIpRestrictionsList = Array<string>;
-export type CreateSettingsDomainResponseRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type CreateSettingsDomainResponseRegionsList =
-  Array<CreateSettingsDomainResponseRegionsItem>;
-export type CreateSettingsDomainResponseSpfStatus =
-  | "none"
-  | "good"
-  | "neutral"
-  | "open"
-  | "invalid";
-export type CreateSettingsDomainResponseStatus = "PENDING" | "ACTIVE" | "FAILED" | "TIMEOUT";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type CreateSettingsDomainResponseRegionsList = Array<EmailSecurityRegion>;
+export type EmailSecuritySpfStatus = "none" | "good" | "neutral" | "open" | "invalid";
+export type EmailSecurityDomainStatus = "PENDING" | "ACTIVE" | "FAILED" | "TIMEOUT";
 export interface CreateSettingsDomainResponse {
-  /** Domain identifier. */
-  id?: string | null | undefined;
   allowedDeliveryModes?: CreateSettingsDomainResponseAllowedDeliveryModesList | null | undefined;
-  authorization?: CreateSettingsDomainResponseAuthorization | null | undefined;
+  authorization?: EmailSecurityDomainAuthorization | null | undefined;
   createdAt?: string | null | undefined;
-  dmarcStatus?: CreateSettingsDomainResponseDmarcStatus | null | undefined;
+  dmarcStatus?: EmailSecurityDmarcStatus | null | undefined;
   domain?: string | null | undefined;
   dropDispositions?: CreateSettingsDomainResponseDropDispositionsList | null | undefined;
-  emailsProcessed?: CreateSettingsDomainResponseEmailsProcessed | null | undefined;
+  emailsProcessed?: EmailSecurityEmailsProcessed | null | undefined;
   /** The mailbox folder to scan, for API-scanning domains. */
   folder?: CreateSettingsDomainResponseFolder | null | undefined;
+  id?: string | null | undefined;
   inboxProvider?: CreateSettingsDomainResponseInboxProvider | null | undefined;
   integrationId?: string | null | undefined;
   ipRestrictions?: CreateSettingsDomainResponseIpRestrictionsList | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   lookbackHops?: number | null | undefined;
   modifiedAt?: string | null | undefined;
@@ -1092,38 +891,40 @@ export interface CreateSettingsDomainResponse {
   regions?: CreateSettingsDomainResponseRegionsList | null | undefined;
   requireTlsInbound?: boolean | null | undefined;
   requireTlsOutbound?: boolean | null | undefined;
-  spfStatus?: CreateSettingsDomainResponseSpfStatus | null | undefined;
-  status?: CreateSettingsDomainResponseStatus | null | undefined;
+  spfStatus?: EmailSecuritySpfStatus | null | undefined;
+  status?: EmailSecurityDomainStatus | null | undefined;
   transport?: string | null | undefined;
 }
-export type SettingsSendingDomainRestrictionsCreateRequestExcludeList = Array<string>;
+/** Subdomains to exempt from TLS requirements. */
+export type CreateSettingSendingDomainRestrictionRequestExcludeList = Array<string>;
 export interface CreateSettingSendingDomainRestrictionRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
+  comments?: string | null | undefined;
   /** Domain that requires TLS enforcement. */
   domain: string;
   /** Subdomains to exempt from TLS requirements. */
-  exclude: SettingsSendingDomainRestrictionsCreateRequestExcludeList;
-  comments?: string | undefined;
+  exclude: CreateSettingSendingDomainRestrictionRequestExcludeList;
 }
-export type SettingsSendingDomainRestrictionsCreateResponseExcludeList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Subdomains to exempt from TLS requirements. */
+export type CreateSettingSendingDomainRestrictionResponseExcludeList = Array<string>;
 export interface CreateSettingSendingDomainRestrictionResponse {
-  /** Sending domain restriction identifier. */
-  id?: string | null | undefined;
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Domain that requires TLS enforcement. */
   domain?: string | null | undefined;
   /** Subdomains to exempt from TLS requirements. */
-  exclude?: SettingsSendingDomainRestrictionsCreateResponseExcludeList | null | undefined;
-  /** Use `modified_at` instead. */
+  exclude?: CreateSettingSendingDomainRestrictionResponseExcludeList | null | undefined;
+  /** Sending domain restriction identifier. */
+  id?: string | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
 }
 export interface CreateSettingTrustedDomainRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
+  comments?: string | null | undefined;
   /** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
   isRecent: boolean;
   /** Whether `pattern` is a regular expression instead of a literal domain. */
@@ -1132,244 +933,189 @@ export interface CreateSettingTrustedDomainRequest {
   isSimilarity: boolean;
   /** The domain pattern to trust, e.g. `example.com`. */
   pattern: string;
-  comments?: string | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSettingTrustedDomainResponse {
-  /** Trusted domain identifier. */
-  id?: string | null | undefined;
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Trusted domain identifier. */
+  id?: string | null | undefined;
   /** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
   isRecent?: boolean | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal domain. */
   isRegex?: boolean | null | undefined;
   /** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition. */
   isSimilarity?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** The domain pattern to trust, e.g. `example.com`. */
   pattern?: string | null | undefined;
 }
 export interface CreateSettingUrlIgnorePatternRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** Regular expression identifying URLs to exempt from rewriting. */
-  pattern: string;
-  /** Optional note describing the reason for the ignore pattern. */
-  comments?: string | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateSettingUrlIgnorePatternResponse {
-  /** URL ignore pattern identifier. */
-  id: string;
-  createdAt: string;
-  /** Regular expression identifying URLs to exempt from rewriting. */
-  pattern: string;
   /** Optional note describing the reason for the ignore pattern. */
   comments?: string | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Regular expression identifying URLs to exempt from rewriting. */
+  pattern: string;
+}
+export interface CreateSettingUrlIgnorePatternResponse {
+  /** Optional note describing the reason for the ignore pattern. */
+  comments?: string | null | undefined;
+  createdAt: string;
+  /** URL ignore pattern identifier. */
+  id: string;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** Regular expression identifying URLs to exempt from rewriting. */
+  pattern: string;
 }
-export type CreateSubmissionRequestMessagesReclassificationItemExpectedDisposition =
+/** The disposition a message is submitted to have. */
+export type EmailSecuritySubmissionDisposition =
   | "MALICIOUS"
   | "SUSPICIOUS"
   | "SPOOF"
   | "SPAM"
   | "BULK"
   | "NONE";
-export interface CreateSubmissionRequestMessagesReclassificationItem {
+export interface EmailSecurityReclassificationSubmission {
   /** Alert ID of the detection to reclassify. */
   alertId: string;
-  /** The disposition a message is submitted to have. */
-  expectedDisposition:
-    | CreateSubmissionRequestMessagesReclassificationItemExpectedDisposition
-    | (string & {});
   /** Submission ID of the original user submission, when reclassifying an escalated user report. */
   escalatedSubmissionId?: string | undefined;
+  expectedDisposition: EmailSecuritySubmissionDisposition | (string & {});
 }
-export type CreateSubmissionRequestMessagesReclassificationList =
-  Array<CreateSubmissionRequestMessagesReclassificationItem>;
-export type CreateSubmissionRequestMessagesMissedDetectionItemExpectedDisposition =
-  | "MALICIOUS"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "NONE";
-export type CreateSubmissionRequestMessagesMissedDetectionItemRecipientEmailsList = Array<string>;
-export interface CreateSubmissionRequestMessagesMissedDetectionItem {
-  /** The disposition a message is submitted to have. */
-  expectedDisposition:
-    | CreateSubmissionRequestMessagesMissedDetectionItemExpectedDisposition
-    | (string & {});
-  /** Message-ID header value of the reported message. */
-  messageId: string;
-  /** The identifier of the message. */
-  postfixId: string;
-  /** Recipient email addresses of the reported message. */
-  recipientEmails: CreateSubmissionRequestMessagesMissedDetectionItemRecipientEmailsList;
-  /** Base64 encoded content of the EML file. */
-  emlContent?: string | undefined;
-  /** Submission ID of the original user submission, when escalating an escalated user report. */
-  escalatedSubmissionId?: string | undefined;
-}
-export type CreateSubmissionRequestMessagesMissedDetectionList =
-  Array<CreateSubmissionRequestMessagesMissedDetectionItem>;
-export type CreateSubmissionRequestMessages =
-  | CreateSubmissionRequestMessagesReclassificationList
-  | CreateSubmissionRequestMessagesMissedDetectionList;
+export type CreateSubmissionRequestMessagesList = Array<EmailSecurityReclassificationSubmission>;
 export type CreateSubmissionRequestType = "reclassification" | "missed_detection";
 export interface CreateSubmissionRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  messages: CreateSubmissionRequestMessages;
-  type: CreateSubmissionRequestType | (string & {});
+  messages?: CreateSubmissionRequestMessagesList | undefined;
+  type?: CreateSubmissionRequestType | (string & {}) | undefined;
 }
-export interface CreateSubmissionResponseResultsItem {
-  id: string;
+export interface EmailSecuritySubmissionResult {
   accepted: boolean;
   error?: string | null | undefined;
+  id: string;
 }
-export type CreateSubmissionResponseResultsList = Array<CreateSubmissionResponseResultsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type CreateSubmissionResponseResultsList = Array<EmailSecuritySubmissionResult>;
 export interface CreateSubmissionResponse {
   results: CreateSubmissionResponseResultsList;
 }
 export interface DeleteInvestigateBulkRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** Bulk action job identifier. */
+  /** Identifier of the bulk action job. */
   jobId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteInvestigateBulkResponse {
   id: string;
 }
 export interface DeleteSettingAllowPolicyRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Allow policy identifier. */
   policyId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingAllowPolicyResponse {
-  /** Allow policy identifier. */
   id: string;
 }
 export interface DeleteSettingBlockSenderRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Blocked sender pattern identifier. */
   patternId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingBlockSenderResponse {
-  /** Blocked sender pattern identifier. */
   id: string;
 }
 export interface DeleteSettingDomainRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Domain identifier. */
   domainId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingDomainResponse {
-  /** Domain identifier. */
   id: string;
 }
 export interface DeleteSettingImpersonationRegistryRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Impersonation registry entry identifier. */
   impersonationRegistryId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingImpersonationRegistryResponse {
-  /** Impersonation registry entry identifier. */
   id: string;
 }
 export interface DeleteSettingsContentPolicyRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Content policy identifier. */
   policyId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingsContentPolicyResponse {
-  /** Content policy identifier. */
   id: string;
 }
 export interface DeleteSettingSendingDomainRestrictionRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Sending domain restriction identifier. */
   sendingDomainRestrictionId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingSendingDomainRestrictionResponse {
-  /** Sending domain restriction identifier. */
   id: string;
 }
 export interface DeleteSettingTrustedDomainRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Trusted domain identifier. */
   trustedDomainId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingTrustedDomainResponse {
-  /** Trusted domain identifier. */
   id: string;
 }
 export interface DeleteSettingUrlIgnorePatternRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** URL ignore pattern identifier. */
   patternId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingUrlIgnorePatternResponse {
-  /** URL ignore pattern identifier. */
   id: string;
 }
-export type EditSettingsContentPolicyRequestTargetsItem = "SUBJECT" | "BODY";
+/** Parts of the email the pattern is matched against. */
 export type EditSettingsContentPolicyRequestTargetsList = Array<
-  EditSettingsContentPolicyRequestTargetsItem | (string & {})
+  EmailSecurityContentPolicyTarget | (string & {})
 >;
 export interface EditSettingsContentPolicyRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Content policy identifier. */
   policyId: string;
   /** Whether the policy is active. */
   enabled?: boolean | undefined;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
+  expiresAt?: string | null | undefined;
   /** Human-readable name of the policy. */
   name?: string | undefined;
   /** Optional note describing the purpose of the policy. */
-  notes?: string | undefined;
+  notes?: string | null | undefined;
   /** Regular expression the policy matches against. */
   pattern?: string | undefined;
   /** Parts of the email the pattern is matched against. */
   targets?: EditSettingsContentPolicyRequestTargetsList | undefined;
 }
-export type EditSettingsContentPolicyResponseTargetsItem = "SUBJECT" | "BODY";
-export type EditSettingsContentPolicyResponseTargetsList =
-  Array<EditSettingsContentPolicyResponseTargetsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Parts of the email the pattern is matched against. */
+export type EditSettingsContentPolicyResponseTargetsList = Array<EmailSecurityContentPolicyTarget>;
 export interface EditSettingsContentPolicyResponse {
-  /** Content policy identifier. */
-  id?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Whether the policy is active. */
   enabled?: boolean | null | undefined;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Content policy identifier. */
+  id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** Human-readable name of the policy. */
   name?: string | null | undefined;
@@ -1381,78 +1127,44 @@ export interface EditSettingsContentPolicyResponse {
   targets?: EditSettingsContentPolicyResponseTargetsList | null | undefined;
 }
 export interface GetInvestigateRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Unique identifier for a message retrieved from investigation. */
   investigateId: string;
   /** When true, search the submissions datastore only. When false or omitted, search the regular datastore only. */
   submission?: boolean | undefined;
 }
-export type InvestigateGetResponseActionLogItemOperation =
+/** Type of action performed. */
+export type EmailSecurityActionLogEntryOperation =
   | "MOVE"
   | "RELEASE"
   | "RECLASSIFY"
   | "SUBMISSION"
   | "QUARANTINE_RELEASE"
   | "PREVIEW";
-export interface InvestigateGetResponseActionLogItemProperties {
+/** Additional properties for the action. */
+export interface EmailSecurityActionLogEntryProperties {
   /** Target folder for move operations. */
   folder?: string | null | undefined;
   /** User who requested the action. */
   requestedBy?: string | null | undefined;
 }
-export interface InvestigateGetResponseActionLogItem {
+export interface EmailSecurityActionLogEntry {
   /** Timestamp when action completed. */
   completedAt: string;
-  /** Type of action performed. */
-  operation: InvestigateGetResponseActionLogItemOperation;
-  /** Use `completed_at` instead. */
+  /** Deprecated, use `completed_at` instead. End of life: November 1, 2026. */
   completedTimestamp?: string | null | undefined;
+  /** Type of action performed. */
+  operation: EmailSecurityActionLogEntryOperation;
   /** Additional properties for the action. */
-  properties?: InvestigateGetResponseActionLogItemProperties | null | undefined;
+  properties?: EmailSecurityActionLogEntryProperties | null | undefined;
   /** Status of the action. */
   status?: string | null | undefined;
 }
-export type InvestigateGetResponseActionLogList = Array<InvestigateGetResponseActionLogItem>;
-export type InvestigateGetResponseClientRecipientsList = Array<string>;
-export type InvestigateGetResponseDetectionReasonsList = Array<string>;
-export type InvestigateGetResponsePropertiesAllowlistedPatternType =
-  | "quarantine_release"
-  | "acceptable_sender"
-  | "allowed_sender"
-  | "allowed_recipient"
-  | "domain_similarity"
-  | "domain_recency"
-  | "managed_acceptable_sender"
-  | "outbound_ndr";
-export type InvestigateGetResponsePropertiesWhitelistedPatternType =
-  | "quarantine_release"
-  | "acceptable_sender"
-  | "allowed_sender"
-  | "allowed_recipient"
-  | "domain_similarity"
-  | "domain_recency"
-  | "managed_acceptable_sender"
-  | "outbound_ndr";
-export interface InvestigateGetResponseProperties {
-  /** Pattern that allowlisted this message. */
-  allowlistedPattern?: string | null | undefined;
-  /** Type of allowlist pattern. */
-  allowlistedPatternType?:
-    | InvestigateGetResponsePropertiesAllowlistedPatternType
-    | null
-    | undefined;
-  /** Whether message was blocklisted. */
-  blocklistedMessage?: boolean | null | undefined;
-  /** Pattern that blocklisted this message. */
-  blocklistedPattern?: string | null | undefined;
-  /** Legacy field for allowlist pattern type. */
-  whitelistedPatternType?:
-    | InvestigateGetResponsePropertiesWhitelistedPatternType
-    | null
-    | undefined;
-}
-export type InvestigateGetResponseDeliveryMode =
+/** Deprecated, use `GET /investigate/{investigate_id}/action_log` instead. End of life: November 1, 2026. */
+export type GetInvestigateResponseActionLogList = Array<EmailSecurityActionLogEntry>;
+export type GetInvestigateResponseClientRecipientsList = Array<string>;
+export type GetInvestigateResponseDeliveryMode =
   | "DIRECT"
   | "BCC"
   | "JOURNAL"
@@ -1464,7 +1176,8 @@ export type InvestigateGetResponseDeliveryMode =
   | "SIMULATION_SUBMISSION"
   | "API"
   | "RETRO_SCAN";
-export type InvestigateGetResponseDeliveryStatusItem =
+/** Delivery status of the message. */
+export type EmailSecurityMessageDeliveryStatus =
   | "delivered"
   | "moved"
   | "quarantined"
@@ -1473,10 +1186,11 @@ export type InvestigateGetResponseDeliveryStatusItem =
   | "bounced"
   | "queued"
   | "move_failed";
-export type InvestigateGetResponseDeliveryStatusList =
-  Array<InvestigateGetResponseDeliveryStatusItem>;
-export type InvestigateGetResponseEnvelopeToList = Array<string>;
-export type InvestigateGetResponseFinalDisposition =
+export type GetInvestigateResponseDeliveryStatusList = Array<EmailSecurityMessageDeliveryStatus>;
+export type GetInvestigateResponseDetectionReasonsList = Array<string>;
+export type GetInvestigateResponseEnvelopeToList = Array<string>;
+/** The verdict Email Security assigns to a message. */
+export type GetInvestigateResponseFinalDisposition =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -1487,7 +1201,8 @@ export type InvestigateGetResponseFinalDisposition =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export type InvestigateGetResponseFindingsItemDetection =
+/** The verdict Email Security assigns to a message. */
+export type GetInvestigateResponseFindingsItemDetection =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -1498,11 +1213,11 @@ export type InvestigateGetResponseFindingsItemDetection =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export interface InvestigateGetResponseFindingsItem {
+export interface GetInvestigateResponseFindingsItem {
   attachment?: string | null | undefined;
   detail?: string | null | undefined;
   /** The verdict Email Security assigns to a message. */
-  detection?: InvestigateGetResponseFindingsItemDetection | null | undefined;
+  detection?: GetInvestigateResponseFindingsItemDetection | null | undefined;
   field?: string | null | undefined;
   name?: string | null | undefined;
   portion?: string | null | undefined;
@@ -1510,50 +1225,96 @@ export interface InvestigateGetResponseFindingsItem {
   score?: number | null | undefined;
   value?: string | null | undefined;
 }
-export type InvestigateGetResponseFindingsList = Array<InvestigateGetResponseFindingsItem>;
-export type InvestigateGetResponsePostDeliveryOperationsItem =
+/** Deprecated, use the `findings` field from `GET /investigate/{investigate_id}/detections` instead. End of life: November 1, 2026. Detection findings for this message. */
+export type GetInvestigateResponseFindingsList = Array<GetInvestigateResponseFindingsItem>;
+export type GetInvestigateResponsePostDeliveryOperationsItem =
   | "PREVIEW"
   | "QUARANTINE_RELEASE"
   | "SUBMISSION"
   | "MOVE";
-export type InvestigateGetResponsePostDeliveryOperationsList =
-  Array<InvestigateGetResponsePostDeliveryOperationsItem>;
-export type InvestigateGetResponseThreatCategoriesList = Array<string>;
-export type InvestigateGetResponseToList = Array<string>;
-export type InvestigateGetResponseToNameList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Post-delivery operations performed on this message. */
+export type GetInvestigateResponsePostDeliveryOperationsList =
+  Array<GetInvestigateResponsePostDeliveryOperationsItem>;
+/** Type of allowlist pattern. */
+export type GetInvestigateResponsePropertiesAllowlistedPatternType =
+  | "quarantine_release"
+  | "acceptable_sender"
+  | "allowed_sender"
+  | "allowed_recipient"
+  | "domain_similarity"
+  | "domain_recency"
+  | "managed_acceptable_sender"
+  | "outbound_ndr";
+/** Legacy field for allowlist pattern type. */
+export type GetInvestigateResponsePropertiesWhitelistedPatternType =
+  | "quarantine_release"
+  | "acceptable_sender"
+  | "allowed_sender"
+  | "allowed_recipient"
+  | "domain_similarity"
+  | "domain_recency"
+  | "managed_acceptable_sender"
+  | "outbound_ndr";
+/** Message processing properties. */
+export interface GetInvestigateResponseProperties {
+  /** Pattern that allowlisted this message. */
+  allowlistedPattern?: string | null | undefined;
+  /** Type of allowlist pattern. */
+  allowlistedPatternType?:
+    | GetInvestigateResponsePropertiesAllowlistedPatternType
+    | null
+    | undefined;
+  /** Whether message was blocklisted. */
+  blocklistedMessage?: boolean | null | undefined;
+  /** Pattern that blocklisted this message. */
+  blocklistedPattern?: string | null | undefined;
+  /** Legacy field for allowlist pattern type. */
+  whitelistedPatternType?:
+    | GetInvestigateResponsePropertiesWhitelistedPatternType
+    | null
+    | undefined;
+}
+export type GetInvestigateResponseThreatCategoriesList = Array<string>;
+export type GetInvestigateResponseToList = Array<string>;
+export type GetInvestigateResponseToNameList = Array<string>;
+export type EmailSecurityValidationDkim = "pass" | "neutral" | "fail" | "error" | "none";
+export type EmailSecurityValidationDmarc = "pass" | "neutral" | "fail" | "error" | "none";
+export type EmailSecurityValidationSpf = "pass" | "neutral" | "fail" | "error" | "none";
+export interface EmailSecurityValidation {
+  comment?: string | null | undefined;
+  dkim?: EmailSecurityValidationDkim | null | undefined;
+  dmarc?: EmailSecurityValidationDmarc | null | undefined;
+  spf?: EmailSecurityValidationSpf | null | undefined;
+}
 export interface GetInvestigateResponse {
-  /** Unique identifier for a message retrieved from investigation. */
-  id: string;
-  /** Use GET /investigate/{investigate_id}/action_log instead. */
-  actionLog: InvestigateGetResponseActionLogList;
-  clientRecipients: InvestigateGetResponseClientRecipientsList;
-  detectionReasons: InvestigateGetResponseDetectionReasonsList;
-  isPhishSubmission: boolean;
-  isQuarantined: boolean;
-  /** The identifier of the message. */
-  postfixId: string;
-  /** Message processing properties. */
-  properties: InvestigateGetResponseProperties;
-  /** Use `scanned_at` instead. */
-  ts: string;
+  /** Deprecated, use `GET /investigate/{investigate_id}/action_log` instead. End of life: November 1, 2026. */
+  actionLog: GetInvestigateResponseActionLogList;
   alertId?: string | null | undefined;
-  deliveryMode?: InvestigateGetResponseDeliveryMode | null | undefined;
-  deliveryStatus?: InvestigateGetResponseDeliveryStatusList | null | undefined;
+  clientRecipients: GetInvestigateResponseClientRecipientsList;
+  deliveryMode?: GetInvestigateResponseDeliveryMode | null | undefined;
+  deliveryStatus?: GetInvestigateResponseDeliveryStatusList | null | undefined;
+  detectionReasons: GetInvestigateResponseDetectionReasonsList;
   edfHash?: string | null | undefined;
   envelopeFrom?: string | null | undefined;
-  envelopeTo?: InvestigateGetResponseEnvelopeToList | null | undefined;
+  envelopeTo?: GetInvestigateResponseEnvelopeToList | null | undefined;
   /** The verdict Email Security assigns to a message. */
-  finalDisposition?: InvestigateGetResponseFinalDisposition | null | undefined;
-  /** Use the `findings` field from GET /investigate/{investigate_id}/detections instead. */
-  findings?: InvestigateGetResponseFindingsList | null | undefined;
+  finalDisposition?: GetInvestigateResponseFinalDisposition | null | undefined;
+  /** Deprecated, use the `findings` field from `GET /investigate/{investigate_id}/detections` instead. End of life: November 1, 2026. Detection findings for this message. */
+  findings?: GetInvestigateResponseFindingsList | null | undefined;
   from?: string | null | undefined;
   fromName?: string | null | undefined;
   htmltextStructureHash?: string | null | undefined;
+  /** Unique identifier for a message retrieved from investigation. */
+  id: string;
+  isPhishSubmission: boolean;
+  isQuarantined: boolean;
   messageId?: string | null | undefined;
   /** Post-delivery operations performed on this message. */
-  postDeliveryOperations?: InvestigateGetResponsePostDeliveryOperationsList | null | undefined;
+  postDeliveryOperations?: GetInvestigateResponsePostDeliveryOperationsList | null | undefined;
+  postfixId: string;
   postfixIdOutbound?: string | null | undefined;
+  /** Message processing properties. */
+  properties: GetInvestigateResponseProperties;
   replyto?: string | null | undefined;
   /** When the message was scanned (UTC). */
   scannedAt?: string | null | undefined;
@@ -1563,127 +1324,26 @@ export interface GetInvestigateResponse {
   smtpHeloServerIp?: string | null | undefined;
   smtpPreviousHopIp?: string | null | undefined;
   subject?: string | null | undefined;
-  threatCategories?: InvestigateGetResponseThreatCategoriesList | null | undefined;
-  to?: InvestigateGetResponseToList | null | undefined;
-  toName?: InvestigateGetResponseToNameList | null | undefined;
-  validation?: unknown | null | undefined;
+  threatCategories?: GetInvestigateResponseThreatCategoriesList | null | undefined;
+  to?: GetInvestigateResponseToList | null | undefined;
+  toName?: GetInvestigateResponseToNameList | null | undefined;
+  /** Deprecated, use `scanned_at` instead. End of life: November 1, 2026. */
+  ts: string;
+  validation?: EmailSecurityValidation | null | undefined;
   xOriginatingIp?: string | null | undefined;
 }
 export interface GetInvestigateBulkRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** Bulk action job identifier. */
+  /** Identifier of the bulk action job. */
   jobId: string;
 }
-export type InvestigateBulkGetResponseActionParamsMoveDestination =
-  | "Inbox"
-  | "JunkEmail"
-  | "DeletedItems"
-  | "RecoverableItemsDeletions"
-  | "RecoverableItemsPurges";
-export type InvestigateBulkGetResponseActionParamsMoveType = "MOVE";
-export type InvestigateBulkGetResponseActionParamsMoveExpectedDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export interface InvestigateBulkGetResponseActionParamsMove {
-  /** The mailbox folder to move messages to. */
-  destination: InvestigateBulkGetResponseActionParamsMoveDestination;
-  type: InvestigateBulkGetResponseActionParamsMoveType;
-  /** This field is nonfunctional. */
-  expectedDisposition?:
-    | InvestigateBulkGetResponseActionParamsMoveExpectedDisposition
-    | null
-    | undefined;
-}
-export type InvestigateBulkGetResponseActionParamsReleaseType = "RELEASE";
-export interface InvestigateBulkGetResponseActionParamsRelease {
-  type: InvestigateBulkGetResponseActionParamsReleaseType;
-}
-export type InvestigateBulkGetResponseActionParams =
-  | InvestigateBulkGetResponseActionParamsMove
-  | InvestigateBulkGetResponseActionParamsRelease;
-export type InvestigateBulkGetResponseActionType = "MOVE" | "RELEASE";
-export type InvestigateBulkGetResponseSearchParamsDeliveryStatus =
-  | "delivered"
-  | "moved"
-  | "quarantined"
-  | "rejected"
-  | "deferred"
-  | "bounced"
-  | "queued"
-  | "move_failed";
-export type InvestigateBulkGetResponseSearchParamsFinalDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type InvestigateBulkGetResponseSearchParamsMessageAction =
-  | "PREVIEW"
-  | "QUARANTINE_RELEASED"
-  | "MOVED";
-export interface InvestigateBulkGetResponseSearchParams {
-  /** Use GET /investigate/{investigate_id}/action_log instead. */
-  actionLog?: boolean | null | undefined;
-  /** Alert ID of the detection to filter by. */
-  alertId?: string | null | undefined;
-  /** Delivery status to filter by. */
-  deliveryStatus?: InvestigateBulkGetResponseSearchParamsDeliveryStatus | null | undefined;
-  /** Whether to include only detections in search results. */
-  detectionsOnly?: boolean | null | undefined;
-  /** Match messages that mention this domain -- sender domain, recipient domain, or a domain in a link. */
-  domain?: string | null | undefined;
-  /** End of search date range. */
-  end?: string | null | undefined;
-  /** Match messages whose subject line equals this value exactly. */
-  exactSubject?: string | null | undefined;
-  /** Dispositions to filter by. */
-  finalDisposition?: InvestigateBulkGetResponseSearchParamsFinalDisposition | null | undefined;
-  /** Message actions to filter by. */
-  messageAction?: InvestigateBulkGetResponseSearchParamsMessageAction | null | undefined;
-  /** Message-ID header value to filter by. */
-  messageId?: string | null | undefined;
-  /** Metric name to filter the search by. */
-  metric?: string | null | undefined;
-  /** Space-delimited search term. Case-insensitive. */
-  query?: string | null | undefined;
-  /** Match messages whose recipient is this email address or domain. */
-  recipient?: string | null | undefined;
-  /** Match messages whose sender is this email address or domain. */
-  sender?: string | null | undefined;
-  /** Matches messages whose SMTP HELO server IP address equals this value. */
-  smtpHeloIp?: string | null | undefined;
-  /** Beginning of search date range. */
-  start?: string | null | undefined;
-  /** Match messages whose subject contains these keywords, in any order. */
-  subject?: string | null | undefined;
-  /** Whether to search reclassification submissions instead of original messages. */
-  submissions?: boolean | null | undefined;
-}
-export type InvestigateBulkGetResponseStatus =
-  | "PENDING"
-  | "DISCOVERING"
-  | "PROCESSING"
-  | "COMPLETED"
-  | "FAILED"
-  | "CANCELLED";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type GetInvestigateBulkResponseActionType = "MOVE" | "RELEASE";
 export interface GetInvestigateBulkResponse {
-  actionParams: InvestigateBulkGetResponseActionParams;
-  actionType: InvestigateBulkGetResponseActionType;
+  actionParams: EmailSecurityBulkJobActionParams;
+  actionType: GetInvestigateBulkResponseActionType;
+  comment?: string | null | undefined;
+  completedAt?: string | null | undefined;
   createdAt: string;
   jobId: string;
   /** Messages that were cancelled: rows cancelled via the API before being claimed, and rows whose in-flight attempt ended when the job reached a terminal state. Together the counters satisfy total_messages_discovered = messages_pending + messages_successful + messages_failed + messages_skipped + messages_cancelled. */
@@ -1693,22 +1353,20 @@ export interface GetInvestigateBulkResponse {
   /** Messages that discovery skipped (for example, phish submissions, which the job cannot action). */
   messagesSkipped: number;
   messagesSuccessful: number;
-  searchParams: InvestigateBulkGetResponseSearchParams;
-  /** Status of a bulk action job. */
-  status: InvestigateBulkGetResponseStatus;
-  totalMessagesDiscovered: number;
-  comment?: string | null | undefined;
-  completedAt?: string | null | undefined;
+  searchParams: EmailSecurityBulkSearchParams;
   startedAt?: string | null | undefined;
+  status: EmailSecurityBulkJobStatus;
   statusMessage?: string | null | undefined;
+  totalMessagesDiscovered: number;
 }
 export interface GetInvestigateDetectionRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Unique identifier for a message retrieved from investigation. */
   investigateId: string;
 }
-export type InvestigateDetectionsGetResponseAttachmentsItemDetection =
+/** Detection result for this attachment. */
+export type EmailSecurityAttachmentDetection =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -1719,13 +1377,11 @@ export type InvestigateDetectionsGetResponseAttachmentsItemDetection =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export interface InvestigateDetectionsGetResponseAttachmentsItem {
-  /** Size of the attachment in bytes. */
-  size: number;
+export interface EmailSecurityAttachment {
   /** MIME type of the attachment. */
   contentType?: string | null | undefined;
   /** Detection result for this attachment. */
-  detection?: InvestigateDetectionsGetResponseAttachmentsItemDetection | null | undefined;
+  detection?: EmailSecurityAttachmentDetection | null | undefined;
   /** Whether the attachment is encrypted. */
   encrypted?: boolean | null | undefined;
   /** Name of the attached file. */
@@ -1738,10 +1394,12 @@ export interface InvestigateDetectionsGetResponseAttachmentsItem {
   sha1?: string | null | undefined;
   /** SHA256 hash of the attachment. */
   sha256?: string | null | undefined;
+  /** Size of the attachment in bytes. */
+  size: number;
 }
-export type InvestigateDetectionsGetResponseAttachmentsList =
-  Array<InvestigateDetectionsGetResponseAttachmentsItem>;
-export type InvestigateDetectionsGetResponseFindingsItemDetection =
+export type GetInvestigateDetectionResponseAttachmentsList = Array<EmailSecurityAttachment>;
+/** The verdict Email Security assigns to a message. */
+export type GetInvestigateDetectionResponseFinalDisposition =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -1752,11 +1410,24 @@ export type InvestigateDetectionsGetResponseFindingsItemDetection =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export interface InvestigateDetectionsGetResponseFindingsItem {
+/** Detection result associated with this finding. */
+export type EmailSecurityFindingDetection =
+  | "MALICIOUS"
+  | "MALICIOUS-BEC"
+  | "SUSPICIOUS"
+  | "SPOOF"
+  | "SPAM"
+  | "BULK"
+  | "ENCRYPTED"
+  | "EXTERNAL"
+  | "UNKNOWN"
+  | "NONE";
+/** A single detection finding for a message. */
+export interface EmailSecurityFinding {
   attachment?: string | null | undefined;
   detail?: string | null | undefined;
   /** Detection result associated with this finding. */
-  detection?: InvestigateDetectionsGetResponseFindingsItemDetection | null | undefined;
+  detection?: EmailSecurityFindingDetection | null | undefined;
   field?: string | null | undefined;
   name?: string | null | undefined;
   portion?: string | null | undefined;
@@ -1764,21 +1435,18 @@ export interface InvestigateDetectionsGetResponseFindingsItem {
   score?: number | null | undefined;
   value?: string | null | undefined;
 }
-export type InvestigateDetectionsGetResponseFindingsList =
-  Array<InvestigateDetectionsGetResponseFindingsItem>;
-export interface InvestigateDetectionsGetResponseHeadersItem {
+export type GetInvestigateDetectionResponseFindingsList = Array<EmailSecurityFinding>;
+export interface EmailSecurityMessageHeader {
   name: string;
   value: string;
 }
-export type InvestigateDetectionsGetResponseHeadersList =
-  Array<InvestigateDetectionsGetResponseHeadersItem>;
-export interface InvestigateDetectionsGetResponseLinksItem {
+export type GetInvestigateDetectionResponseHeadersList = Array<EmailSecurityMessageHeader>;
+export interface EmailSecurityLink {
   href: string;
   text?: string | null | undefined;
 }
-export type InvestigateDetectionsGetResponseLinksList =
-  Array<InvestigateDetectionsGetResponseLinksItem>;
-export interface InvestigateDetectionsGetResponseSenderInfo {
+export type GetInvestigateDetectionResponseLinksList = Array<EmailSecurityLink>;
+export interface GetInvestigateDetectionResponseSenderInfo {
   /** The name of the autonomous system. */
   asName?: string | null | undefined;
   /** The number of the autonomous system. */
@@ -1787,259 +1455,182 @@ export interface InvestigateDetectionsGetResponseSenderInfo {
   ip?: string | null | undefined;
   pld?: string | null | undefined;
 }
-export interface InvestigateDetectionsGetResponseThreatCategoriesItem {
-  id?: number | null | undefined;
+export interface EmailSecurityThreatCategory {
   description?: string | null | undefined;
+  id?: number | null | undefined;
   name?: string | null | undefined;
 }
-export type InvestigateDetectionsGetResponseThreatCategoriesList =
-  Array<InvestigateDetectionsGetResponseThreatCategoriesItem>;
-export type InvestigateDetectionsGetResponseValidationDkim =
-  | "pass"
-  | "neutral"
-  | "fail"
-  | "error"
-  | "none";
-export type InvestigateDetectionsGetResponseValidationDmarc =
-  | "pass"
-  | "neutral"
-  | "fail"
-  | "error"
-  | "none";
-export type InvestigateDetectionsGetResponseValidationSpf =
-  | "pass"
-  | "neutral"
-  | "fail"
-  | "error"
-  | "none";
-export interface InvestigateDetectionsGetResponseValidation {
-  comment?: string | null | undefined;
-  dkim?: InvestigateDetectionsGetResponseValidationDkim | null | undefined;
-  dmarc?: InvestigateDetectionsGetResponseValidationDmarc | null | undefined;
-  spf?: InvestigateDetectionsGetResponseValidationSpf | null | undefined;
-}
-export type InvestigateDetectionsGetResponseFinalDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type GetInvestigateDetectionResponseThreatCategoriesList =
+  Array<EmailSecurityThreatCategory>;
 export interface GetInvestigateDetectionResponse {
   action: string;
-  attachments: InvestigateDetectionsGetResponseAttachmentsList;
-  findings: InvestigateDetectionsGetResponseFindingsList;
-  headers: InvestigateDetectionsGetResponseHeadersList;
-  links: InvestigateDetectionsGetResponseLinksList;
-  senderInfo: InvestigateDetectionsGetResponseSenderInfo;
-  threatCategories: InvestigateDetectionsGetResponseThreatCategoriesList;
-  validation: InvestigateDetectionsGetResponseValidation;
+  attachments: GetInvestigateDetectionResponseAttachmentsList;
   /** The verdict Email Security assigns to a message. */
-  finalDisposition?: InvestigateDetectionsGetResponseFinalDisposition | null | undefined;
+  finalDisposition?: GetInvestigateDetectionResponseFinalDisposition | null | undefined;
+  findings: GetInvestigateDetectionResponseFindingsList | null;
+  headers: GetInvestigateDetectionResponseHeadersList;
+  links: GetInvestigateDetectionResponseLinksList;
+  senderInfo: GetInvestigateDetectionResponseSenderInfo;
+  threatCategories: GetInvestigateDetectionResponseThreatCategoriesList;
+  validation: EmailSecurityValidation;
 }
 export interface GetInvestigatePreviewRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Unique identifier for a message retrieved from investigation. */
   investigateId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetInvestigatePreviewResponse {
   /** A base64 encoded PNG image of the email. */
   screenshot: string;
 }
 export interface GetInvestigateRawRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Unique identifier for a message retrieved from investigation. */
   investigateId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetInvestigateRawResponse {
   /** A UTF-8 encoded eml file of the email. */
   raw: string;
 }
 export interface GetInvestigateTraceRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Unique identifier for a message retrieved from investigation. */
   investigateId: string;
 }
-export interface InvestigateTraceGetResponseInboundLinesItem {
+export interface EmailSecurityTraceLine {
   /** Line number in the trace log. */
   lineno?: number | null | undefined;
   loggedAt?: string | null | undefined;
   message?: string | null | undefined;
-  /** Use `logged_at` instead. */
+  /** Deprecated, use `logged_at` instead. End of life: November 1, 2026. */
   ts?: string | null | undefined;
 }
-export type InvestigateTraceGetResponseInboundLinesList =
-  Array<InvestigateTraceGetResponseInboundLinesItem>;
-export interface InvestigateTraceGetResponseInbound {
-  lines?: InvestigateTraceGetResponseInboundLinesList | null | undefined;
+export type GetInvestigateTraceResponseInboundLinesList = Array<EmailSecurityTraceLine>;
+export interface GetInvestigateTraceResponseInbound {
+  lines?: GetInvestigateTraceResponseInboundLinesList | null | undefined;
   pending?: boolean | null | undefined;
 }
-export type InvestigateTraceGetResponseOutboundLinesItem =
-  InvestigateTraceGetResponseInboundLinesItem;
-export type InvestigateTraceGetResponseOutboundLinesList =
-  Array<InvestigateTraceGetResponseInboundLinesItem>;
-export interface InvestigateTraceGetResponseOutbound {
-  lines?: InvestigateTraceGetResponseOutboundLinesList | null | undefined;
+export type GetInvestigateTraceResponseOutboundLinesList = Array<EmailSecurityTraceLine>;
+export interface GetInvestigateTraceResponseOutbound {
+  lines?: GetInvestigateTraceResponseOutboundLinesList | null | undefined;
   pending?: boolean | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetInvestigateTraceResponse {
-  inbound: InvestigateTraceGetResponseInbound;
-  outbound: InvestigateTraceGetResponseOutbound;
+  inbound: GetInvestigateTraceResponseInbound;
+  outbound: GetInvestigateTraceResponseOutbound;
 }
 export interface GetSettingAllowPolicyRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Allow policy identifier. */
   policyId: string;
 }
-export type SettingsAllowPoliciesGetResponsePatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingAllowPolicyResponse {
-  /** Allow policy identifier. */
-  id: string;
-  createdAt: string;
-  /** Use `modified_at` instead. */
-  lastModified: string;
   comments?: string | null | undefined;
+  createdAt: string;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Allow policy identifier. */
+  id: string;
   /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
   isAcceptableSender?: boolean | null | undefined;
   /** Bypasses all detections for messages to this recipient. */
   isExemptRecipient?: boolean | null | undefined;
-  /** Use `is_exempt_recipient` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_exempt_recipient` instead. End of life: July 1, 2026. */
   isRecipient?: boolean | null | undefined;
   isRegex?: boolean | null | undefined;
-  /** Use `is_trusted_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_trusted_sender` instead. End of life: July 1, 2026. */
   isSender?: boolean | null | undefined;
-  /** Use `is_acceptable_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026. */
   isSpoof?: boolean | null | undefined;
   /** Bypasses all detections and link following for messages from this sender. */
   isTrustedSender?: boolean | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
+  lastModified: string;
   modifiedAt?: string | null | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
   pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesGetResponsePatternType | null | undefined;
+  patternType?: EmailSecurityPatternType | null | undefined;
   /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
   verifySender?: boolean | null | undefined;
 }
 export interface GetSettingBlockSenderRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Blocked sender pattern identifier. */
   patternId: string;
 }
-export type SettingsBlockSendersGetResponsePatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingBlockSenderResponse {
-  /** Blocked sender pattern identifier. */
-  id?: string | null | undefined;
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Blocked sender pattern identifier. */
+  id?: string | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal value. */
   isRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
   pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsBlockSendersGetResponsePatternType | null | undefined;
+  patternType?: EmailSecurityPatternType | null | undefined;
 }
 export interface GetSettingDomainRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Domain identifier. */
   domainId: string;
 }
-export type SettingsDomainsGetResponseAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsGetResponseAllowedDeliveryModesList =
-  Array<SettingsDomainsGetResponseAllowedDeliveryModesItem>;
-export type SettingsDomainsGetResponseAuthorization = CreateSettingsDomainResponseAuthorization;
-export type SettingsDomainsGetResponseDmarcStatus = "none" | "good" | "invalid";
-export type SettingsDomainsGetResponseDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type SettingsDomainsGetResponseDropDispositionsList =
-  Array<SettingsDomainsGetResponseDropDispositionsItem>;
-export type SettingsDomainsGetResponseEmailsProcessed = CreateSettingsDomainResponseEmailsProcessed;
-export type SettingsDomainsGetResponseFolder = "AllItems" | "Inbox";
-export type SettingsDomainsGetResponseInboxProvider = "Microsoft" | "Google";
-export type SettingsDomainsGetResponseIpRestrictionsList = Array<string>;
-export type SettingsDomainsGetResponseRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type SettingsDomainsGetResponseRegionsList = Array<SettingsDomainsGetResponseRegionsItem>;
-export type SettingsDomainsGetResponseSpfStatus = "none" | "good" | "neutral" | "open" | "invalid";
-export type SettingsDomainsGetResponseStatus = "PENDING" | "ACTIVE" | "FAILED" | "TIMEOUT";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type GetSettingDomainResponseAllowedDeliveryModesList = Array<EmailSecurityDeliveryMode>;
+export type GetSettingDomainResponseDropDispositionsList = Array<EmailSecurityDispositionLabel>;
+/** The mailbox folder to scan, for API-scanning domains. */
+export type GetSettingDomainResponseFolder = "AllItems" | "Inbox";
+export type GetSettingDomainResponseInboxProvider = "Microsoft" | "Google";
+export type GetSettingDomainResponseIpRestrictionsList = Array<string>;
+export type GetSettingDomainResponseRegionsList = Array<EmailSecurityRegion>;
 export interface GetSettingDomainResponse {
-  /** Domain identifier. */
-  id?: string | null | undefined;
-  allowedDeliveryModes?: SettingsDomainsGetResponseAllowedDeliveryModesList | null | undefined;
-  authorization?: CreateSettingsDomainResponseAuthorization | null | undefined;
+  allowedDeliveryModes?: GetSettingDomainResponseAllowedDeliveryModesList | null | undefined;
+  authorization?: EmailSecurityDomainAuthorization | null | undefined;
   createdAt?: string | null | undefined;
-  dmarcStatus?: SettingsDomainsGetResponseDmarcStatus | null | undefined;
+  dmarcStatus?: EmailSecurityDmarcStatus | null | undefined;
   domain?: string | null | undefined;
-  dropDispositions?: SettingsDomainsGetResponseDropDispositionsList | null | undefined;
-  emailsProcessed?: CreateSettingsDomainResponseEmailsProcessed | null | undefined;
+  dropDispositions?: GetSettingDomainResponseDropDispositionsList | null | undefined;
+  emailsProcessed?: EmailSecurityEmailsProcessed | null | undefined;
   /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsGetResponseFolder | null | undefined;
-  inboxProvider?: SettingsDomainsGetResponseInboxProvider | null | undefined;
+  folder?: GetSettingDomainResponseFolder | null | undefined;
+  id?: string | null | undefined;
+  inboxProvider?: GetSettingDomainResponseInboxProvider | null | undefined;
   integrationId?: string | null | undefined;
-  ipRestrictions?: SettingsDomainsGetResponseIpRestrictionsList | null | undefined;
-  /** Use `modified_at` instead. */
+  ipRestrictions?: GetSettingDomainResponseIpRestrictionsList | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   lookbackHops?: number | null | undefined;
   modifiedAt?: string | null | undefined;
   o365TenantId?: string | null | undefined;
-  regions?: SettingsDomainsGetResponseRegionsList | null | undefined;
+  regions?: GetSettingDomainResponseRegionsList | null | undefined;
   requireTlsInbound?: boolean | null | undefined;
   requireTlsOutbound?: boolean | null | undefined;
-  spfStatus?: SettingsDomainsGetResponseSpfStatus | null | undefined;
-  status?: SettingsDomainsGetResponseStatus | null | undefined;
+  spfStatus?: EmailSecuritySpfStatus | null | undefined;
+  status?: EmailSecurityDomainStatus | null | undefined;
   transport?: string | null | undefined;
 }
 export interface GetSettingImpersonationRegistryRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Impersonation registry entry identifier. */
   impersonationRegistryId: string;
 }
-export type SettingsImpersonationRegistryGetResponseProvenance =
+/** Source the entry was created from. */
+export type GetSettingImpersonationRegistryResponseProvenance =
   | "A1S_INTERNAL"
   | "SNOOPY-CASB_OFFICE_365"
   | "SNOOPY-OFFICE_365"
   | "SNOOPY-GOOGLE_DIRECTORY";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingImpersonationRegistryResponse {
-  /** Impersonation registry entry identifier. */
-  id?: string | null | undefined;
   /** Optional note describing the entry. */
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
@@ -2049,36 +1640,36 @@ export interface GetSettingImpersonationRegistryResponse {
   directoryNodeId?: number | null | undefined;
   /** Email address (or pattern) of the protected identity. */
   email?: string | null | undefined;
-  /** This field is deprecated. */
+  /** Deprecated. External identifier of the directory node. */
   externalDirectoryNodeId?: string | null | undefined;
+  /** Impersonation registry entry identifier. */
+  id?: string | null | undefined;
   /** Whether `email` is a regular expression instead of a literal address. */
   isEmailRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** Display name of the protected identity. */
   name?: string | null | undefined;
   /** Source the entry was created from. */
-  provenance?: SettingsImpersonationRegistryGetResponseProvenance | null | undefined;
+  provenance?: GetSettingImpersonationRegistryResponseProvenance | null | undefined;
 }
 export interface GetSettingsContentPolicyRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Content policy identifier. */
   policyId: string;
 }
-export type GetSettingsContentPolicyResponseTargetsItem = "SUBJECT" | "BODY";
-export type GetSettingsContentPolicyResponseTargetsList =
-  Array<GetSettingsContentPolicyResponseTargetsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Parts of the email the pattern is matched against. */
+export type GetSettingsContentPolicyResponseTargetsList = Array<EmailSecurityContentPolicyTarget>;
 export interface GetSettingsContentPolicyResponse {
-  /** Content policy identifier. */
-  id?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Whether the policy is active. */
   enabled?: boolean | null | undefined;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Content policy identifier. */
+  id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** Human-readable name of the policy. */
   name?: string | null | undefined;
@@ -2090,70 +1681,69 @@ export interface GetSettingsContentPolicyResponse {
   targets?: GetSettingsContentPolicyResponseTargetsList | null | undefined;
 }
 export interface GetSettingSendingDomainRestrictionRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Sending domain restriction identifier. */
   sendingDomainRestrictionId: string;
 }
-export type SettingsSendingDomainRestrictionsGetResponseExcludeList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Subdomains to exempt from TLS requirements. */
+export type GetSettingSendingDomainRestrictionResponseExcludeList = Array<string>;
 export interface GetSettingSendingDomainRestrictionResponse {
-  /** Sending domain restriction identifier. */
-  id?: string | null | undefined;
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Domain that requires TLS enforcement. */
   domain?: string | null | undefined;
   /** Subdomains to exempt from TLS requirements. */
-  exclude?: SettingsSendingDomainRestrictionsGetResponseExcludeList | null | undefined;
-  /** Use `modified_at` instead. */
+  exclude?: GetSettingSendingDomainRestrictionResponseExcludeList | null | undefined;
+  /** Sending domain restriction identifier. */
+  id?: string | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
 }
 export interface GetSettingTrustedDomainRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Trusted domain identifier. */
   trustedDomainId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingTrustedDomainResponse {
-  /** Trusted domain identifier. */
-  id?: string | null | undefined;
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Trusted domain identifier. */
+  id?: string | null | undefined;
   /** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
   isRecent?: boolean | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal domain. */
   isRegex?: boolean | null | undefined;
   /** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition. */
   isSimilarity?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** The domain pattern to trust, e.g. `example.com`. */
   pattern?: string | null | undefined;
 }
 export interface GetSettingUrlIgnorePatternRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** URL ignore pattern identifier. */
   patternId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingUrlIgnorePatternResponse {
-  /** URL ignore pattern identifier. */
-  id: string;
-  createdAt: string;
-  /** Regular expression identifying URLs to exempt from rewriting. */
-  pattern: string;
   /** Optional note describing the reason for the ignore pattern. */
   comments?: string | null | undefined;
-  /** Use `modified_at` instead. */
+  createdAt: string;
+  /** URL ignore pattern identifier. */
+  id: string;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** Regular expression identifying URLs to exempt from rewriting. */
+  pattern: string;
 }
-export type InvestigateBulkMessagesListRequestStatus =
+/** Status of a message within a bulk action job. */
+export type EmailSecurityBulkActionMessageStatus =
   | "PENDING"
   | "PROCESSING"
   | "COMPLETED"
@@ -2161,25 +1751,19 @@ export type InvestigateBulkMessagesListRequestStatus =
   | "CANCELLED"
   | "SKIPPED";
 export interface ListInvestigateBulkMessagesRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** Bulk action job identifier. */
+  /** Identifier of the bulk action job whose messages to list. */
   jobId: string;
   /** Current page within paginated list of results. */
   page?: number | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
   /** Filter the job's messages by their processing status. */
-  status?: InvestigateBulkMessagesListRequestStatus | (string & {}) | undefined;
+  status?: EmailSecurityBulkActionMessageStatus | (string & {}) | undefined;
 }
-export type InvestigateBulkMessagesListResultItemActionParamsMoveDestination =
-  | "Inbox"
-  | "JunkEmail"
-  | "DeletedItems"
-  | "RecoverableItemsDeletions"
-  | "RecoverableItemsPurges";
-export type InvestigateBulkMessagesListResultItemActionParamsMoveType = "MOVE";
-export type InvestigateBulkMessagesListResultItemActionParamsMoveExpectedDisposition =
+/** Nonfunctional field. End of life: December 1, 2026. */
+export type EmailSecurityBulkMessageActionParamsCase0ExpectedDisposition =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -2190,95 +1774,30 @@ export type InvestigateBulkMessagesListResultItemActionParamsMoveExpectedDisposi
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export interface InvestigateBulkMessagesListResultItemActionParamsMove {
+export type EmailSecurityBulkMessageActionParamsCase0Type = "MOVE";
+export interface EmailSecurityBulkMessageActionParamsCase0 {
   clientRecipient: string;
-  /** The mailbox folder to move messages to. */
-  destination: InvestigateBulkMessagesListResultItemActionParamsMoveDestination;
-  type: InvestigateBulkMessagesListResultItemActionParamsMoveType;
-  /** This field is nonfunctional. */
+  destination: EmailSecurityMailboxDestination;
+  /** Nonfunctional field. End of life: December 1, 2026. */
   expectedDisposition?:
-    | InvestigateBulkMessagesListResultItemActionParamsMoveExpectedDisposition
+    | EmailSecurityBulkMessageActionParamsCase0ExpectedDisposition
     | null
     | undefined;
+  type: EmailSecurityBulkMessageActionParamsCase0Type;
 }
-export type InvestigateBulkMessagesListResultItemActionParamsReleaseType = "RELEASE";
-export interface InvestigateBulkMessagesListResultItemActionParamsRelease {
+export type EmailSecurityBulkMessageActionParamsCase1Type = "RELEASE";
+export interface EmailSecurityBulkMessageActionParamsCase1 {
   clientRecipient: string;
-  type: InvestigateBulkMessagesListResultItemActionParamsReleaseType;
+  type: EmailSecurityBulkMessageActionParamsCase1Type;
 }
-export type InvestigateBulkMessagesListResultItemActionParams =
-  | InvestigateBulkMessagesListResultItemActionParamsMove
-  | InvestigateBulkMessagesListResultItemActionParamsRelease;
-export type InvestigateBulkMessagesListResultItemActionType = "MOVE" | "RELEASE";
-export type InvestigateBulkMessagesListResultItemStatus =
-  | "PENDING"
-  | "PROCESSING"
-  | "COMPLETED"
-  | "FAILED"
-  | "CANCELLED"
-  | "SKIPPED";
-export type InvestigateBulkMessagesListResultItemMessageActionLogItemOperation =
-  | "MOVE"
-  | "RELEASE"
-  | "RECLASSIFY"
-  | "SUBMISSION"
-  | "QUARANTINE_RELEASE"
-  | "PREVIEW";
-export type InvestigateBulkMessagesListResultItemMessageActionLogItemProperties =
-  InvestigateGetResponseActionLogItemProperties;
-export interface InvestigateBulkMessagesListResultItemMessageActionLogItem {
-  /** Timestamp when action completed. */
-  completedAt: string;
-  /** Type of action performed. */
-  operation: InvestigateBulkMessagesListResultItemMessageActionLogItemOperation;
-  /** Use `completed_at` instead. */
-  completedTimestamp?: string | null | undefined;
-  /** Additional properties for the action. */
-  properties?: InvestigateGetResponseActionLogItemProperties | null | undefined;
-  /** Status of the action. */
-  status?: string | null | undefined;
-}
-export type InvestigateBulkMessagesListResultItemMessageActionLogList =
-  Array<InvestigateBulkMessagesListResultItemMessageActionLogItem>;
-export type InvestigateBulkMessagesListResultItemMessageClientRecipientsList = Array<string>;
-export type InvestigateBulkMessagesListResultItemMessageDetectionReasonsList = Array<string>;
-export type InvestigateBulkMessagesListResultItemMessagePropertiesAllowlistedPatternType =
-  | "quarantine_release"
-  | "acceptable_sender"
-  | "allowed_sender"
-  | "allowed_recipient"
-  | "domain_similarity"
-  | "domain_recency"
-  | "managed_acceptable_sender"
-  | "outbound_ndr";
-export type InvestigateBulkMessagesListResultItemMessagePropertiesWhitelistedPatternType =
-  | "quarantine_release"
-  | "acceptable_sender"
-  | "allowed_sender"
-  | "allowed_recipient"
-  | "domain_similarity"
-  | "domain_recency"
-  | "managed_acceptable_sender"
-  | "outbound_ndr";
-export interface InvestigateBulkMessagesListResultItemMessageProperties {
-  /** Pattern that allowlisted this message. */
-  allowlistedPattern?: string | null | undefined;
-  /** Type of allowlist pattern. */
-  allowlistedPatternType?:
-    | InvestigateBulkMessagesListResultItemMessagePropertiesAllowlistedPatternType
-    | null
-    | undefined;
-  /** Whether message was blocklisted. */
-  blocklistedMessage?: boolean | null | undefined;
-  /** Pattern that blocklisted this message. */
-  blocklistedPattern?: string | null | undefined;
-  /** Legacy field for allowlist pattern type. */
-  whitelistedPatternType?:
-    | InvestigateBulkMessagesListResultItemMessagePropertiesWhitelistedPatternType
-    | null
-    | undefined;
-}
-export type InvestigateBulkMessagesListResultItemMessageDeliveryMode =
+export type EmailSecurityBulkMessageActionParams =
+  | EmailSecurityBulkMessageActionParamsCase0
+  | EmailSecurityBulkMessageActionParamsCase1;
+export type EmailSecurityBulkActionMessageDetailActionType = "MOVE" | "RELEASE";
+/** Deprecated, use `GET /investigate/{investigate_id}/action_log` instead. End of life: November 1, 2026. */
+export type EmailSecurityMessageDetailsActionLogList = Array<EmailSecurityActionLogEntry>;
+export type EmailSecurityMessageDetailsClientRecipientsList = Array<string>;
+export type EmailSecurityMessageDetailsDeliveryMode =
   | "DIRECT"
   | "BCC"
   | "JOURNAL"
@@ -2290,19 +1809,12 @@ export type InvestigateBulkMessagesListResultItemMessageDeliveryMode =
   | "SIMULATION_SUBMISSION"
   | "API"
   | "RETRO_SCAN";
-export type InvestigateBulkMessagesListResultItemMessageDeliveryStatusItem =
-  | "delivered"
-  | "moved"
-  | "quarantined"
-  | "rejected"
-  | "deferred"
-  | "bounced"
-  | "queued"
-  | "move_failed";
-export type InvestigateBulkMessagesListResultItemMessageDeliveryStatusList =
-  Array<InvestigateBulkMessagesListResultItemMessageDeliveryStatusItem>;
-export type InvestigateBulkMessagesListResultItemMessageEnvelopeToList = Array<string>;
-export type InvestigateBulkMessagesListResultItemMessageFinalDisposition =
+export type EmailSecurityMessageDetailsDeliveryStatusList =
+  Array<EmailSecurityMessageDeliveryStatus>;
+export type EmailSecurityMessageDetailsDetectionReasonsList = Array<string>;
+export type EmailSecurityMessageDetailsEnvelopeToList = Array<string>;
+/** The verdict Email Security assigns to a message. */
+export type EmailSecurityMessageDetailsFinalDisposition =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -2313,7 +1825,8 @@ export type InvestigateBulkMessagesListResultItemMessageFinalDisposition =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export type InvestigateBulkMessagesListResultItemMessageFindingsItemDetection =
+/** The verdict Email Security assigns to a message. */
+export type EmailSecurityMessageDetailsFindingsItemDetection =
   | "MALICIOUS"
   | "MALICIOUS-BEC"
   | "SUSPICIOUS"
@@ -2324,11 +1837,11 @@ export type InvestigateBulkMessagesListResultItemMessageFindingsItemDetection =
   | "EXTERNAL"
   | "UNKNOWN"
   | "NONE";
-export interface InvestigateBulkMessagesListResultItemMessageFindingsItem {
+export interface EmailSecurityMessageDetailsFindingsItem {
   attachment?: string | null | undefined;
   detail?: string | null | undefined;
   /** The verdict Email Security assigns to a message. */
-  detection?: InvestigateBulkMessagesListResultItemMessageFindingsItemDetection | null | undefined;
+  detection?: EmailSecurityMessageDetailsFindingsItemDetection | null | undefined;
   field?: string | null | undefined;
   name?: string | null | undefined;
   portion?: string | null | undefined;
@@ -2336,59 +1849,88 @@ export interface InvestigateBulkMessagesListResultItemMessageFindingsItem {
   score?: number | null | undefined;
   value?: string | null | undefined;
 }
-export type InvestigateBulkMessagesListResultItemMessageFindingsList =
-  Array<InvestigateBulkMessagesListResultItemMessageFindingsItem>;
-export type InvestigateBulkMessagesListResultItemMessagePostDeliveryOperationsItem =
+/** Deprecated, use the `findings` field from `GET /investigate/{investigate_id}/detections` instead. End of life: November 1, 2026. Detection findings for this message. */
+export type EmailSecurityMessageDetailsFindingsList =
+  Array<EmailSecurityMessageDetailsFindingsItem>;
+export type EmailSecurityMessageDetailsPostDeliveryOperationsItem =
   | "PREVIEW"
   | "QUARANTINE_RELEASE"
   | "SUBMISSION"
   | "MOVE";
-export type InvestigateBulkMessagesListResultItemMessagePostDeliveryOperationsList =
-  Array<InvestigateBulkMessagesListResultItemMessagePostDeliveryOperationsItem>;
-export type InvestigateBulkMessagesListResultItemMessageThreatCategoriesList = Array<string>;
-export type InvestigateBulkMessagesListResultItemMessageToList = Array<string>;
-export type InvestigateBulkMessagesListResultItemMessageToNameList = Array<string>;
-export interface InvestigateBulkMessagesListResultItemMessage {
-  /** Unique identifier for a message retrieved from investigation. */
-  id: string;
-  /** Use GET /investigate/{investigate_id}/action_log instead. */
-  actionLog: InvestigateBulkMessagesListResultItemMessageActionLogList;
-  clientRecipients: InvestigateBulkMessagesListResultItemMessageClientRecipientsList;
-  detectionReasons: InvestigateBulkMessagesListResultItemMessageDetectionReasonsList;
-  isPhishSubmission: boolean;
-  isQuarantined: boolean;
-  /** The identifier of the message. */
-  postfixId: string;
-  /** Message processing properties. */
-  properties: InvestigateBulkMessagesListResultItemMessageProperties;
-  /** Use `scanned_at` instead. */
-  ts: string;
-  alertId?: string | null | undefined;
-  deliveryMode?: InvestigateBulkMessagesListResultItemMessageDeliveryMode | null | undefined;
-  deliveryStatus?:
-    | InvestigateBulkMessagesListResultItemMessageDeliveryStatusList
+/** Post-delivery operations performed on this message. */
+export type EmailSecurityMessageDetailsPostDeliveryOperationsList =
+  Array<EmailSecurityMessageDetailsPostDeliveryOperationsItem>;
+/** Type of allowlist pattern. */
+export type EmailSecurityMessageDetailsPropertiesAllowlistedPatternType =
+  | "quarantine_release"
+  | "acceptable_sender"
+  | "allowed_sender"
+  | "allowed_recipient"
+  | "domain_similarity"
+  | "domain_recency"
+  | "managed_acceptable_sender"
+  | "outbound_ndr";
+/** Legacy field for allowlist pattern type. */
+export type EmailSecurityMessageDetailsPropertiesWhitelistedPatternType =
+  | "quarantine_release"
+  | "acceptable_sender"
+  | "allowed_sender"
+  | "allowed_recipient"
+  | "domain_similarity"
+  | "domain_recency"
+  | "managed_acceptable_sender"
+  | "outbound_ndr";
+/** Message processing properties. */
+export interface EmailSecurityMessageDetailsProperties {
+  /** Pattern that allowlisted this message. */
+  allowlistedPattern?: string | null | undefined;
+  /** Type of allowlist pattern. */
+  allowlistedPatternType?:
+    | EmailSecurityMessageDetailsPropertiesAllowlistedPatternType
     | null
     | undefined;
+  /** Whether message was blocklisted. */
+  blocklistedMessage?: boolean | null | undefined;
+  /** Pattern that blocklisted this message. */
+  blocklistedPattern?: string | null | undefined;
+  /** Legacy field for allowlist pattern type. */
+  whitelistedPatternType?:
+    | EmailSecurityMessageDetailsPropertiesWhitelistedPatternType
+    | null
+    | undefined;
+}
+export type EmailSecurityMessageDetailsThreatCategoriesList = Array<string>;
+export type EmailSecurityMessageDetailsToList = Array<string>;
+export type EmailSecurityMessageDetailsToNameList = Array<string>;
+export interface EmailSecurityMessageDetails {
+  /** Deprecated, use `GET /investigate/{investigate_id}/action_log` instead. End of life: November 1, 2026. */
+  actionLog: EmailSecurityMessageDetailsActionLogList;
+  alertId?: string | null | undefined;
+  clientRecipients: EmailSecurityMessageDetailsClientRecipientsList;
+  deliveryMode?: EmailSecurityMessageDetailsDeliveryMode | null | undefined;
+  deliveryStatus?: EmailSecurityMessageDetailsDeliveryStatusList | null | undefined;
+  detectionReasons: EmailSecurityMessageDetailsDetectionReasonsList;
   edfHash?: string | null | undefined;
   envelopeFrom?: string | null | undefined;
-  envelopeTo?: InvestigateBulkMessagesListResultItemMessageEnvelopeToList | null | undefined;
+  envelopeTo?: EmailSecurityMessageDetailsEnvelopeToList | null | undefined;
   /** The verdict Email Security assigns to a message. */
-  finalDisposition?:
-    | InvestigateBulkMessagesListResultItemMessageFinalDisposition
-    | null
-    | undefined;
-  /** Use the `findings` field from GET /investigate/{investigate_id}/detections instead. */
-  findings?: InvestigateBulkMessagesListResultItemMessageFindingsList | null | undefined;
+  finalDisposition?: EmailSecurityMessageDetailsFinalDisposition | null | undefined;
+  /** Deprecated, use the `findings` field from `GET /investigate/{investigate_id}/detections` instead. End of life: November 1, 2026. Detection findings for this message. */
+  findings?: EmailSecurityMessageDetailsFindingsList | null | undefined;
   from?: string | null | undefined;
   fromName?: string | null | undefined;
   htmltextStructureHash?: string | null | undefined;
+  /** Unique identifier for a message retrieved from investigation. */
+  id: string;
+  isPhishSubmission: boolean;
+  isQuarantined: boolean;
   messageId?: string | null | undefined;
   /** Post-delivery operations performed on this message. */
-  postDeliveryOperations?:
-    | InvestigateBulkMessagesListResultItemMessagePostDeliveryOperationsList
-    | null
-    | undefined;
+  postDeliveryOperations?: EmailSecurityMessageDetailsPostDeliveryOperationsList | null | undefined;
+  postfixId: string;
   postfixIdOutbound?: string | null | undefined;
+  /** Message processing properties. */
+  properties: EmailSecurityMessageDetailsProperties;
   replyto?: string | null | undefined;
   /** When the message was scanned (UTC). */
   scannedAt?: string | null | undefined;
@@ -2398,167 +1940,56 @@ export interface InvestigateBulkMessagesListResultItemMessage {
   smtpHeloServerIp?: string | null | undefined;
   smtpPreviousHopIp?: string | null | undefined;
   subject?: string | null | undefined;
-  threatCategories?:
-    | InvestigateBulkMessagesListResultItemMessageThreatCategoriesList
-    | null
-    | undefined;
-  to?: InvestigateBulkMessagesListResultItemMessageToList | null | undefined;
-  toName?: InvestigateBulkMessagesListResultItemMessageToNameList | null | undefined;
-  validation?: unknown | null | undefined;
+  threatCategories?: EmailSecurityMessageDetailsThreatCategoriesList | null | undefined;
+  to?: EmailSecurityMessageDetailsToList | null | undefined;
+  toName?: EmailSecurityMessageDetailsToNameList | null | undefined;
+  /** Deprecated, use `scanned_at` instead. End of life: November 1, 2026. */
+  ts: string;
+  validation?: EmailSecurityValidation | null | undefined;
   xOriginatingIp?: string | null | undefined;
 }
-export interface InvestigateBulkMessagesListResultItem {
-  actionParams: InvestigateBulkMessagesListResultItemActionParams;
-  actionType: InvestigateBulkMessagesListResultItemActionType;
+export interface EmailSecurityBulkActionMessageDetail {
+  actionParams: EmailSecurityBulkMessageActionParams;
+  actionType: EmailSecurityBulkActionMessageDetailActionType;
+  alertId?: string | null | undefined;
   createdAt: string;
+  emailMessageId?: string | null | undefined;
+  message?: EmailSecurityMessageDetails | null | undefined;
   messageId: string;
   postfixId: string;
-  retryCount: number;
-  /** Status of a message within a bulk action job. */
-  status: InvestigateBulkMessagesListResultItemStatus;
-  alertId?: string | null | undefined;
-  emailMessageId?: string | null | undefined;
-  message?: InvestigateBulkMessagesListResultItemMessage | null | undefined;
   processedAt?: string | null | undefined;
   /** When to retry the action if it failed. */
   retryAfter?: string | null | undefined;
+  retryCount: number;
+  status: EmailSecurityBulkActionMessageStatus;
   statusMessage?: string | null | undefined;
 }
-export type InvestigateBulkMessagesListResultList = Array<InvestigateBulkMessagesListResultItem>;
+export type ListInvestigateBulkMessagesResponseBodyList =
+  Array<EmailSecurityBulkActionMessageDetail>;
 export interface ListInvestigateBulkMessagesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InvestigateBulkMessagesListResultList;
+  result: ListInvestigateBulkMessagesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type InvestigateBulkListRequestActionType = "MOVE" | "RELEASE";
-export type InvestigateBulkListRequestStatus =
-  | "PENDING"
-  | "DISCOVERING"
-  | "PROCESSING"
-  | "COMPLETED"
-  | "FAILED"
-  | "CANCELLED";
+export type ListInvestigateBulksRequestActionType = "MOVE" | "RELEASE";
 export interface ListInvestigateBulksRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** Filter jobs by the action they perform. */
-  actionType?: InvestigateBulkListRequestActionType | (string & {}) | undefined;
   /** Current page within paginated list of results. */
   page?: number | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
+  /** Filter jobs by the action they perform. */
+  actionType?: ListInvestigateBulksRequestActionType | (string & {}) | undefined;
   /** Filter jobs by their processing status. */
-  status?: InvestigateBulkListRequestStatus | (string & {}) | undefined;
+  status?: EmailSecurityBulkJobStatus | (string & {}) | undefined;
 }
-export type InvestigateBulkListResultItemActionParamsMoveDestination =
-  | "Inbox"
-  | "JunkEmail"
-  | "DeletedItems"
-  | "RecoverableItemsDeletions"
-  | "RecoverableItemsPurges";
-export type InvestigateBulkListResultItemActionParamsMoveType = "MOVE";
-export type InvestigateBulkListResultItemActionParamsMoveExpectedDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export interface InvestigateBulkListResultItemActionParamsMove {
-  /** The mailbox folder to move messages to. */
-  destination: InvestigateBulkListResultItemActionParamsMoveDestination;
-  type: InvestigateBulkListResultItemActionParamsMoveType;
-  /** This field is nonfunctional. */
-  expectedDisposition?:
-    | InvestigateBulkListResultItemActionParamsMoveExpectedDisposition
-    | null
-    | undefined;
-}
-export type InvestigateBulkListResultItemActionParamsReleaseType = "RELEASE";
-export interface InvestigateBulkListResultItemActionParamsRelease {
-  type: InvestigateBulkListResultItemActionParamsReleaseType;
-}
-export type InvestigateBulkListResultItemActionParams =
-  | InvestigateBulkListResultItemActionParamsMove
-  | InvestigateBulkListResultItemActionParamsRelease;
-export type InvestigateBulkListResultItemActionType = "MOVE" | "RELEASE";
-export type InvestigateBulkListResultItemSearchParamsDeliveryStatus =
-  | "delivered"
-  | "moved"
-  | "quarantined"
-  | "rejected"
-  | "deferred"
-  | "bounced"
-  | "queued"
-  | "move_failed";
-export type InvestigateBulkListResultItemSearchParamsFinalDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type InvestigateBulkListResultItemSearchParamsMessageAction =
-  | "PREVIEW"
-  | "QUARANTINE_RELEASED"
-  | "MOVED";
-export interface InvestigateBulkListResultItemSearchParams {
-  /** Use GET /investigate/{investigate_id}/action_log instead. */
-  actionLog?: boolean | null | undefined;
-  /** Alert ID of the detection to filter by. */
-  alertId?: string | null | undefined;
-  /** Delivery status to filter by. */
-  deliveryStatus?: InvestigateBulkListResultItemSearchParamsDeliveryStatus | null | undefined;
-  /** Whether to include only detections in search results. */
-  detectionsOnly?: boolean | null | undefined;
-  /** Match messages that mention this domain -- sender domain, recipient domain, or a domain in a link. */
-  domain?: string | null | undefined;
-  /** End of search date range. */
-  end?: string | null | undefined;
-  /** Match messages whose subject line equals this value exactly. */
-  exactSubject?: string | null | undefined;
-  /** Dispositions to filter by. */
-  finalDisposition?: InvestigateBulkListResultItemSearchParamsFinalDisposition | null | undefined;
-  /** Message actions to filter by. */
-  messageAction?: InvestigateBulkListResultItemSearchParamsMessageAction | null | undefined;
-  /** Message-ID header value to filter by. */
-  messageId?: string | null | undefined;
-  /** Metric name to filter the search by. */
-  metric?: string | null | undefined;
-  /** Space-delimited search term. Case-insensitive. */
-  query?: string | null | undefined;
-  /** Match messages whose recipient is this email address or domain. */
-  recipient?: string | null | undefined;
-  /** Match messages whose sender is this email address or domain. */
-  sender?: string | null | undefined;
-  /** Matches messages whose SMTP HELO server IP address equals this value. */
-  smtpHeloIp?: string | null | undefined;
-  /** Beginning of search date range. */
-  start?: string | null | undefined;
-  /** Match messages whose subject contains these keywords, in any order. */
-  subject?: string | null | undefined;
-  /** Whether to search reclassification submissions instead of original messages. */
-  submissions?: boolean | null | undefined;
-}
-export type InvestigateBulkListResultItemStatus =
-  | "PENDING"
-  | "DISCOVERING"
-  | "PROCESSING"
-  | "COMPLETED"
-  | "FAILED"
-  | "CANCELLED";
-export interface InvestigateBulkListResultItem {
-  actionParams: InvestigateBulkListResultItemActionParams;
-  actionType: InvestigateBulkListResultItemActionType;
+export type EmailSecurityBulkJobDetailActionType = "MOVE" | "RELEASE";
+export interface EmailSecurityBulkJobDetail {
+  actionParams: EmailSecurityBulkJobActionParams;
+  actionType: EmailSecurityBulkJobDetailActionType;
+  comment?: string | null | undefined;
+  completedAt?: string | null | undefined;
   createdAt: string;
   jobId: string;
   /** Messages that were cancelled: rows cancelled via the API before being claimed, and rows whose in-flight attempt ended when the job reached a terminal state. Together the counters satisfy total_messages_discovered = messages_pending + messages_successful + messages_failed + messages_skipped + messages_cancelled. */
@@ -2568,584 +1999,332 @@ export interface InvestigateBulkListResultItem {
   /** Messages that discovery skipped (for example, phish submissions, which the job cannot action). */
   messagesSkipped: number;
   messagesSuccessful: number;
-  searchParams: InvestigateBulkListResultItemSearchParams;
-  /** Status of a bulk action job. */
-  status: InvestigateBulkListResultItemStatus;
-  totalMessagesDiscovered: number;
-  comment?: string | null | undefined;
-  completedAt?: string | null | undefined;
+  searchParams: EmailSecurityBulkSearchParams;
   startedAt?: string | null | undefined;
+  status: EmailSecurityBulkJobStatus;
   statusMessage?: string | null | undefined;
+  totalMessagesDiscovered: number;
 }
-export type InvestigateBulkListResultList = Array<InvestigateBulkListResultItem>;
+export type ListInvestigateBulksResponseBodyList = Array<EmailSecurityBulkJobDetail>;
 export interface ListInvestigateBulksResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InvestigateBulkListResultList;
+  result: ListInvestigateBulksResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type InvestigateListRequestDeliveryStatus =
-  | "delivered"
-  | "moved"
-  | "quarantined"
-  | "rejected"
-  | "deferred"
-  | "bounced"
-  | "queued"
-  | "move_failed";
-export type InvestigateListRequestFinalDisposition =
+export type ListInvestigatesRequestFinalDisposition =
   | "MALICIOUS"
   | "SUSPICIOUS"
   | "SPOOF"
   | "SPAM"
   | "BULK"
   | "NONE";
-export type InvestigateListRequestMessageAction = "PREVIEW" | "QUARANTINE_RELEASED" | "MOVED";
+export type ListInvestigatesRequestMessageAction = "PREVIEW" | "QUARANTINE_RELEASED" | "MOVED";
 export interface ListInvestigatesRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** Filter by alert ID. */
-  alertId?: string | undefined;
-  /** Pagination cursor from the previous response's `result_info`. */
-  cursor?: string | undefined;
-  /** Delivery status to filter by. */
-  deliveryStatus?: InvestigateListRequestDeliveryStatus | (string & {}) | undefined;
-  /** Whether to include only detections in search results. */
-  detectionsOnly?: boolean | undefined;
-  /** Filter by a domain found in the email -- sender domain, recipient domain, or a domain in a link. */
-  domain?: string | undefined;
+  /** The beginning of the search date range. Defaults to `now - 30 days`. Must not be in the future. */
+  start?: string | undefined;
   /** The end of the search date range. Defaults to `now`. */
   end?: string | undefined;
-  /** Dispositions to filter by. */
-  finalDisposition?: InvestigateListRequestFinalDisposition | (string & {}) | undefined;
-  /** Message actions to filter by. */
-  messageAction?: InvestigateListRequestMessageAction | (string & {}) | undefined;
-  /** Filter by the RFC 5322 Message-ID header. */
-  messageId?: string | undefined;
-  /** Metric to aggregate the results by. */
-  metric?: string | undefined;
-  /** Deprecated: Use cursor pagination instead. End of life: November 1, 2026. */
-  page?: number | undefined;
-  /** The number of results per page. Maximum value is 1000. */
-  perPage?: number | undefined;
   /** Space-delimited term matched case-insensitively against message metadata -- sender, recipient, subject, attachment names and hashes, and message ID. */
   query?: string | undefined;
+  /** Whether to include only detections in search results. */
+  detectionsOnly?: boolean | undefined;
+  /** Dispositions to filter by. */
+  finalDisposition?: ListInvestigatesRequestFinalDisposition | (string & {}) | undefined;
+  /** Metric to aggregate the results by. */
+  metric?: string | undefined;
+  /** Message actions to filter by. */
+  messageAction?: ListInvestigatesRequestMessageAction | (string & {}) | undefined;
   /** Filter by recipient. Matches an email address or a domain. */
   recipient?: string | undefined;
   /** Filter by sender. Matches an email address or a domain. */
   sender?: string | undefined;
   /** Matches messages whose SMTP HELO server IP address equals this value. */
   smtpHeloIp?: string | undefined;
-  /** The beginning of the search date range. Defaults to `now - 30 days`. Must not be in the future. */
-  start?: string | undefined;
+  /** Filter by alert ID. */
+  alertId?: string | undefined;
+  /** Filter by a domain found in the email -- sender domain, recipient domain, or a domain in a link. */
+  domain?: string | undefined;
+  /** Filter by the RFC 5322 Message-ID header. */
+  messageId?: string | undefined;
   /** Search for messages containing individual keywords in any order within the subject. */
   subject?: string | undefined;
+  /** Delivery status to filter by. */
+  deliveryStatus?: EmailSecurityMessageDeliveryStatus | (string & {}) | undefined;
+  /** Pagination cursor from the previous response's `result_info`. */
+  cursor?: string | undefined;
+  /** The number of results per page. Maximum value is 1000. */
+  perPage?: number | undefined;
+  /** Deprecated: Use cursor pagination instead. End of life: November 1, 2026. */
+  page?: number | undefined;
 }
-export type InvestigateListResultItemActionLogItemOperation =
-  | "MOVE"
-  | "RELEASE"
-  | "RECLASSIFY"
-  | "SUBMISSION"
-  | "QUARANTINE_RELEASE"
-  | "PREVIEW";
-export type InvestigateListResultItemActionLogItemProperties =
-  InvestigateGetResponseActionLogItemProperties;
-export interface InvestigateListResultItemActionLogItem {
-  /** Timestamp when action completed. */
-  completedAt: string;
-  /** Type of action performed. */
-  operation: InvestigateListResultItemActionLogItemOperation;
-  /** Use `completed_at` instead. */
-  completedTimestamp?: string | null | undefined;
-  /** Additional properties for the action. */
-  properties?: InvestigateGetResponseActionLogItemProperties | null | undefined;
-  /** Status of the action. */
-  status?: string | null | undefined;
-}
-export type InvestigateListResultItemActionLogList = Array<InvestigateListResultItemActionLogItem>;
-export type InvestigateListResultItemClientRecipientsList = Array<string>;
-export type InvestigateListResultItemDetectionReasonsList = Array<string>;
-export type InvestigateListResultItemPropertiesAllowlistedPatternType =
-  | "quarantine_release"
-  | "acceptable_sender"
-  | "allowed_sender"
-  | "allowed_recipient"
-  | "domain_similarity"
-  | "domain_recency"
-  | "managed_acceptable_sender"
-  | "outbound_ndr";
-export type InvestigateListResultItemPropertiesWhitelistedPatternType =
-  | "quarantine_release"
-  | "acceptable_sender"
-  | "allowed_sender"
-  | "allowed_recipient"
-  | "domain_similarity"
-  | "domain_recency"
-  | "managed_acceptable_sender"
-  | "outbound_ndr";
-export interface InvestigateListResultItemProperties {
-  /** Pattern that allowlisted this message. */
-  allowlistedPattern?: string | null | undefined;
-  /** Type of allowlist pattern. */
-  allowlistedPatternType?:
-    | InvestigateListResultItemPropertiesAllowlistedPatternType
-    | null
-    | undefined;
-  /** Whether message was blocklisted. */
-  blocklistedMessage?: boolean | null | undefined;
-  /** Pattern that blocklisted this message. */
-  blocklistedPattern?: string | null | undefined;
-  /** Legacy field for allowlist pattern type. */
-  whitelistedPatternType?:
-    | InvestigateListResultItemPropertiesWhitelistedPatternType
-    | null
-    | undefined;
-}
-export type InvestigateListResultItemDeliveryMode =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "REVIEW_SUBMISSION"
-  | "DMARC_UNVERIFIED"
-  | "DMARC_FAILURE_REPORT"
-  | "DMARC_AGGREGATE_REPORT"
-  | "THREAT_INTEL_SUBMISSION"
-  | "SIMULATION_SUBMISSION"
-  | "API"
-  | "RETRO_SCAN";
-export type InvestigateListResultItemDeliveryStatusItem =
-  | "delivered"
-  | "moved"
-  | "quarantined"
-  | "rejected"
-  | "deferred"
-  | "bounced"
-  | "queued"
-  | "move_failed";
-export type InvestigateListResultItemDeliveryStatusList =
-  Array<InvestigateListResultItemDeliveryStatusItem>;
-export type InvestigateListResultItemEnvelopeToList = Array<string>;
-export type InvestigateListResultItemFinalDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type InvestigateListResultItemFindingsItemDetection =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export interface InvestigateListResultItemFindingsItem {
-  attachment?: string | null | undefined;
-  detail?: string | null | undefined;
-  /** The verdict Email Security assigns to a message. */
-  detection?: InvestigateListResultItemFindingsItemDetection | null | undefined;
-  field?: string | null | undefined;
-  name?: string | null | undefined;
-  portion?: string | null | undefined;
-  reason?: string | null | undefined;
-  score?: number | null | undefined;
-  value?: string | null | undefined;
-}
-export type InvestigateListResultItemFindingsList = Array<InvestigateListResultItemFindingsItem>;
-export type InvestigateListResultItemPostDeliveryOperationsItem =
-  | "PREVIEW"
-  | "QUARANTINE_RELEASE"
-  | "SUBMISSION"
-  | "MOVE";
-export type InvestigateListResultItemPostDeliveryOperationsList =
-  Array<InvestigateListResultItemPostDeliveryOperationsItem>;
-export type InvestigateListResultItemThreatCategoriesList = Array<string>;
-export type InvestigateListResultItemToList = Array<string>;
-export type InvestigateListResultItemToNameList = Array<string>;
-export interface InvestigateListResultItem {
-  /** Unique identifier for a message retrieved from investigation. */
-  id: string;
-  /** Use GET /investigate/{investigate_id}/action_log instead. */
-  actionLog: InvestigateListResultItemActionLogList;
-  clientRecipients: InvestigateListResultItemClientRecipientsList;
-  detectionReasons: InvestigateListResultItemDetectionReasonsList;
-  isPhishSubmission: boolean;
-  isQuarantined: boolean;
-  /** The identifier of the message. */
-  postfixId: string;
-  /** Message processing properties. */
-  properties: InvestigateListResultItemProperties;
-  /** Use `scanned_at` instead. */
-  ts: string;
-  alertId?: string | null | undefined;
-  deliveryMode?: InvestigateListResultItemDeliveryMode | null | undefined;
-  deliveryStatus?: InvestigateListResultItemDeliveryStatusList | null | undefined;
-  edfHash?: string | null | undefined;
-  envelopeFrom?: string | null | undefined;
-  envelopeTo?: InvestigateListResultItemEnvelopeToList | null | undefined;
-  /** The verdict Email Security assigns to a message. */
-  finalDisposition?: InvestigateListResultItemFinalDisposition | null | undefined;
-  /** Use the `findings` field from GET /investigate/{investigate_id}/detections instead. */
-  findings?: InvestigateListResultItemFindingsList | null | undefined;
-  from?: string | null | undefined;
-  fromName?: string | null | undefined;
-  htmltextStructureHash?: string | null | undefined;
-  messageId?: string | null | undefined;
-  /** Post-delivery operations performed on this message. */
-  postDeliveryOperations?: InvestigateListResultItemPostDeliveryOperationsList | null | undefined;
-  postfixIdOutbound?: string | null | undefined;
-  replyto?: string | null | undefined;
-  /** When the message was scanned (UTC). */
-  scannedAt?: string | null | undefined;
-  /** When the message was sent (UTC). */
-  sentAt?: string | null | undefined;
-  sentDate?: string | null | undefined;
-  smtpHeloServerIp?: string | null | undefined;
-  smtpPreviousHopIp?: string | null | undefined;
-  subject?: string | null | undefined;
-  threatCategories?: InvestigateListResultItemThreatCategoriesList | null | undefined;
-  to?: InvestigateListResultItemToList | null | undefined;
-  toName?: InvestigateListResultItemToNameList | null | undefined;
-  validation?: unknown | null | undefined;
-  xOriginatingIp?: string | null | undefined;
-}
-export type InvestigateListResultList = Array<InvestigateListResultItem>;
+export type ListInvestigatesResponseBodyList = Array<EmailSecurityMessageDetails>;
 export interface ListInvestigatesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InvestigateListResultList;
+  result: ListInvestigatesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListPhishguardReportsRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
+  /** Start of the time range (RFC3339). Takes precedence over from_date. */
+  start?: string | undefined;
   /** End of the time range (RFC3339). Takes precedence over to_date. */
   end?: string | undefined;
   /** Deprecated, use `start` instead. Start date in YYYY-MM-DD format. */
   fromDate?: string | undefined;
+  /** Deprecated, use `end` instead. End date in YYYY-MM-DD format. */
+  toDate?: string | undefined;
   /** Current page within paginated list of results. */
   page?: number | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
-  /** Start of the time range (RFC3339). Takes precedence over from_date. */
-  start?: string | undefined;
-  /** Deprecated, use `end` instead. End date in YYYY-MM-DD format. */
-  toDate?: string | undefined;
 }
-export type PhishguardReportsListResultItemDisposition =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type PhishguardReportsListResultItemFieldsToList = Array<string>;
-export interface PhishguardReportsListResultItemFields {
-  to: PhishguardReportsListResultItemFieldsToList;
+export type EmailSecurityPhishGuardReportFieldsToList = Array<string>;
+export interface EmailSecurityPhishGuardReportFields {
   from?: string | null | undefined;
   occurredAt?: string | null | undefined;
   postfixId?: string | null | undefined;
-  /** Use `occurred_at` instead. */
+  to: EmailSecurityPhishGuardReportFieldsToList;
+  /** Deprecated, use `occurred_at` instead. */
   ts?: string | null | undefined;
 }
-export interface PhishguardReportsListResultItemTagsItem {
+export interface EmailSecurityPhishGuardReportTag {
   category: string;
   value: string;
 }
-export type PhishguardReportsListResultItemTagsList =
-  Array<PhishguardReportsListResultItemTagsItem>;
-export interface PhishguardReportsListResultItem {
-  id: number;
+export type EmailSecurityPhishGuardReportTagsList = Array<EmailSecurityPhishGuardReportTag>;
+export interface EmailSecurityPhishGuardReport {
   content: string;
-  /** The verdict Email Security assigns to a message. */
-  disposition: PhishguardReportsListResultItemDisposition;
-  fields: PhishguardReportsListResultItemFields;
-  priority: string;
-  title: string;
   createdAt?: string | null | undefined;
-  tags?: PhishguardReportsListResultItemTagsList | null | undefined;
-  /** Use `created_at` instead. */
+  disposition: EmailSecurityDispositionLabel;
+  fields: EmailSecurityPhishGuardReportFields;
+  id: number;
+  priority: string;
+  tags?: EmailSecurityPhishGuardReportTagsList | null | undefined;
+  title: string;
+  /** Deprecated, use `created_at` instead. */
   ts?: string | null | undefined;
   updatedAt?: string | null | undefined;
 }
-export type PhishguardReportsListResultList = Array<PhishguardReportsListResultItem>;
+export type ListPhishguardReportsResponseBodyList = Array<EmailSecurityPhishGuardReport>;
 export interface ListPhishguardReportsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: PhishguardReportsListResultList;
+  result: ListPhishguardReportsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SettingsAllowPoliciesListRequestDirection = "asc" | "desc";
-export type SettingsAllowPoliciesListRequestOrder = "pattern" | "created_at";
-export type SettingsAllowPoliciesListRequestPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
+export type ListSettingAllowPoliciesRequestOrder = "pattern" | "created_at";
+export type ListSettingAllowPoliciesRequestDirection = "asc" | "desc";
+/** Type of pattern matching. - EMAIL: matches a full email address (e.g. `user@example.com`) - DOMAIN: matches a domain name (e.g. `example.com`) - IP: matches a plain IPv4 or IPv6 address (e.g. `1.2.3.4` or `2606:4700:4700::1111`) or CIDR block (e.g. `1.2.3.0/24` or `2606:4700:4700::/48`). The API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. - UNKNOWN: deprecated; you cannot use this when creating or updating policies, but it may appear on existing entries. */
+export type ListSettingAllowPoliciesRequestPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
 export interface ListSettingAllowPoliciesRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
+  /** Current page within paginated list of results. */
+  page?: number | undefined;
+  /** The number of results per page. Maximum value is 1000. */
+  perPage?: number | undefined;
+  /** Search term for filtering records. Behavior may change. */
+  search?: string | undefined;
+  /** Field to sort by. */
+  order?: ListSettingAllowPoliciesRequestOrder | (string & {}) | undefined;
   /** The sorting direction. */
-  direction?: SettingsAllowPoliciesListRequestDirection | (string & {}) | undefined;
-  /** Filter to return only expired policies (`true`) or only policies that still apply (`false`). Omit to return both. */
-  expired?: boolean | undefined;
-  /** Filter to show only policies where messages from the sender are exempted from Spam, Spoof, and Bulk dispositions (not Malicious or Suspicious). */
-  isAcceptableSender?: boolean | undefined;
+  direction?: ListSettingAllowPoliciesRequestDirection | (string & {}) | undefined;
   /** Filter to show only policies where messages to the recipient bypass all detections. */
   isExemptRecipient?: boolean | undefined;
   /** Filter to show only policies where messages from the sender bypass all detections and link following. */
   isTrustedSender?: boolean | undefined;
-  /** Field to sort by. */
-  order?: SettingsAllowPoliciesListRequestOrder | (string & {}) | undefined;
-  /** Current page within paginated list of results. */
-  page?: number | undefined;
-  /** Filter by exact pattern value. */
-  pattern?: string | undefined;
-  /** Filter by pattern type. */
-  patternType?: SettingsAllowPoliciesListRequestPatternType | (string & {}) | undefined;
-  /** The number of results per page. Maximum value is 1000. */
-  perPage?: number | undefined;
-  /** Search term for filtering records. Behavior may change. */
-  search?: string | undefined;
+  /** Filter to show only policies where messages from the sender are exempted from Spam, Spoof, and Bulk dispositions (not Malicious or Suspicious). */
+  isAcceptableSender?: boolean | undefined;
   /** Filter to show only policies that enforce DMARC, SPF, or DKIM authentication. */
   verifySender?: boolean | undefined;
+  /** Filter by pattern type. */
+  patternType?: ListSettingAllowPoliciesRequestPatternType | (string & {}) | undefined;
+  /** Filter by exact pattern value. */
+  pattern?: string | undefined;
+  /** Filter to return only expired policies (`true`) or only policies that still apply (`false`). Omit to return both. */
+  expired?: boolean | undefined;
 }
-export type SettingsAllowPoliciesListResultItemPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
-export interface SettingsAllowPoliciesListResultItem {
-  /** Allow policy identifier. */
-  id: string;
-  createdAt: string;
-  /** Use `modified_at` instead. */
-  lastModified: string;
+/** An email allow policy. */
+export interface EmailSecurityAllowPolicy {
   comments?: string | null | undefined;
+  createdAt: string;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Allow policy identifier. */
+  id: string;
   /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
   isAcceptableSender?: boolean | null | undefined;
   /** Bypasses all detections for messages to this recipient. */
   isExemptRecipient?: boolean | null | undefined;
-  /** Use `is_exempt_recipient` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_exempt_recipient` instead. End of life: July 1, 2026. */
   isRecipient?: boolean | null | undefined;
   isRegex?: boolean | null | undefined;
-  /** Use `is_trusted_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_trusted_sender` instead. End of life: July 1, 2026. */
   isSender?: boolean | null | undefined;
-  /** Use `is_acceptable_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026. */
   isSpoof?: boolean | null | undefined;
   /** Bypasses all detections and link following for messages from this sender. */
   isTrustedSender?: boolean | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
+  lastModified: string;
   modifiedAt?: string | null | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
   pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesListResultItemPatternType | null | undefined;
+  patternType?: EmailSecurityPatternType | null | undefined;
   /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
   verifySender?: boolean | null | undefined;
 }
-export type SettingsAllowPoliciesListResultList = Array<SettingsAllowPoliciesListResultItem>;
+export type EmailSecurityAllowPolicyList = Array<EmailSecurityAllowPolicy>;
 export interface ListSettingAllowPoliciesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SettingsAllowPoliciesListResultList;
+  result: EmailSecurityAllowPolicyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SettingsBlockSendersListRequestDirection = "asc" | "desc";
-export type SettingsBlockSendersListRequestOrder = "pattern" | "created_at";
-export type SettingsBlockSendersListRequestPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
+export type ListSettingBlockSendersRequestOrder = "pattern" | "created_at";
+export type ListSettingBlockSendersRequestDirection = "asc" | "desc";
+/** Type of pattern matching. - EMAIL: matches a full email address (e.g. `user@example.com`) - DOMAIN: matches a domain name (e.g. `example.com`) - IP: matches a plain IPv4 or IPv6 address (e.g. `1.2.3.4` or `2606:4700:4700::1111`) or CIDR block (e.g. `1.2.3.0/24` or `2606:4700:4700::/48`). The API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. - UNKNOWN: deprecated; you cannot use this when creating or updating policies, but it may appear on existing entries. */
+export type ListSettingBlockSendersRequestPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
 export interface ListSettingBlockSendersRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** The sorting direction. */
-  direction?: SettingsBlockSendersListRequestDirection | (string & {}) | undefined;
-  /** Filter to return only expired patterns (`true`) or only patterns that still apply (`false`). Omit to return both. */
-  expired?: boolean | undefined;
-  /** Field to sort by. */
-  order?: SettingsBlockSendersListRequestOrder | (string & {}) | undefined;
   /** Current page within paginated list of results. */
   page?: number | undefined;
-  /** Filter by pattern value. */
-  pattern?: string | undefined;
-  /** Filter by pattern type. */
-  patternType?: SettingsBlockSendersListRequestPatternType | (string & {}) | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
   /** Search term for filtering records. Behavior may change. */
   search?: string | undefined;
+  /** Field to sort by. */
+  order?: ListSettingBlockSendersRequestOrder | (string & {}) | undefined;
+  /** The sorting direction. */
+  direction?: ListSettingBlockSendersRequestDirection | (string & {}) | undefined;
+  /** Filter by pattern type. */
+  patternType?: ListSettingBlockSendersRequestPatternType | (string & {}) | undefined;
+  /** Filter by pattern value. */
+  pattern?: string | undefined;
+  /** Filter to return only expired patterns (`true`) or only patterns that still apply (`false`). Omit to return both. */
+  expired?: boolean | undefined;
 }
-export type SettingsBlockSendersListResultItemPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
-export interface SettingsBlockSendersListResultItem {
-  /** Blocked sender pattern identifier. */
-  id?: string | null | undefined;
+/** A blocked sender pattern. */
+export interface EmailSecurityBlockedSender {
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Blocked sender pattern identifier. */
+  id?: string | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal value. */
   isRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
   pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsBlockSendersListResultItemPatternType | null | undefined;
+  patternType?: EmailSecurityPatternType | null | undefined;
 }
-export type SettingsBlockSendersListResultList = Array<SettingsBlockSendersListResultItem>;
+export type EmailSecurityBlockedSenderList = Array<EmailSecurityBlockedSender>;
 export interface ListSettingBlockSendersResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SettingsBlockSendersListResultList;
+  result: EmailSecurityBlockedSenderList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SettingsDomainsListRequestActiveDeliveryMode =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsListRequestAllowedDeliveryMode =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsListRequestDirection = "asc" | "desc";
-export type SettingsDomainsListRequestDomainList = Array<string>;
-export type SettingsDomainsListRequestOrder = "domain" | "created_at";
-export type SettingsDomainsListRequestStatus = "PENDING" | "ACTIVE" | "FAILED" | "TIMEOUT";
+export type ListSettingDomainsRequestOrder = "domain" | "created_at";
+export type ListSettingDomainsRequestDirection = "asc" | "desc";
+export type ListSettingDomainsRequestDomainList = Array<string>;
 export interface ListSettingDomainsRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** Currently active delivery mode to filter by. */
-  activeDeliveryMode?: SettingsDomainsListRequestActiveDeliveryMode | (string & {}) | undefined;
-  /** Delivery mode to filter by. */
-  allowedDeliveryMode?: SettingsDomainsListRequestAllowedDeliveryMode | (string & {}) | undefined;
-  /** The sorting direction. */
-  direction?: SettingsDomainsListRequestDirection | (string & {}) | undefined;
-  /** Domain names to filter by. */
-  domain?: SettingsDomainsListRequestDomainList | undefined;
-  /** Integration ID to filter by. */
-  integrationId?: string | undefined;
-  /** Field to sort by. */
-  order?: SettingsDomainsListRequestOrder | (string & {}) | undefined;
   /** Current page within paginated list of results. */
   page?: number | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
   /** Search term for filtering records. Behavior may change. */
   search?: string | undefined;
+  /** Field to sort by. */
+  order?: ListSettingDomainsRequestOrder | (string & {}) | undefined;
+  /** The sorting direction. */
+  direction?: ListSettingDomainsRequestDirection | (string & {}) | undefined;
+  /** Delivery mode to filter by. */
+  allowedDeliveryMode?: EmailSecurityDeliveryMode | (string & {}) | undefined;
+  /** Domain names to filter by. */
+  domain?: ListSettingDomainsRequestDomainList | undefined;
+  /** Currently active delivery mode to filter by. */
+  activeDeliveryMode?: EmailSecurityDeliveryMode | (string & {}) | undefined;
+  /** Integration ID to filter by. */
+  integrationId?: string | undefined;
   /** Filters response to domains with the provided status. */
-  status?: SettingsDomainsListRequestStatus | (string & {}) | undefined;
+  status?: EmailSecurityDomainStatus | (string & {}) | undefined;
 }
-export type SettingsDomainsListResultItemAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsListResultItemAllowedDeliveryModesList =
-  Array<SettingsDomainsListResultItemAllowedDeliveryModesItem>;
-export type SettingsDomainsListResultItemAuthorization = CreateSettingsDomainResponseAuthorization;
-export type SettingsDomainsListResultItemDmarcStatus = "none" | "good" | "invalid";
-export type SettingsDomainsListResultItemDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type SettingsDomainsListResultItemDropDispositionsList =
-  Array<SettingsDomainsListResultItemDropDispositionsItem>;
-export type SettingsDomainsListResultItemEmailsProcessed =
-  CreateSettingsDomainResponseEmailsProcessed;
-export type SettingsDomainsListResultItemFolder = "AllItems" | "Inbox";
-export type SettingsDomainsListResultItemInboxProvider = "Microsoft" | "Google";
-export type SettingsDomainsListResultItemIpRestrictionsList = Array<string>;
-export type SettingsDomainsListResultItemRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type SettingsDomainsListResultItemRegionsList =
-  Array<SettingsDomainsListResultItemRegionsItem>;
-export type SettingsDomainsListResultItemSpfStatus =
-  | "none"
-  | "good"
-  | "neutral"
-  | "open"
-  | "invalid";
-export type SettingsDomainsListResultItemStatus = "PENDING" | "ACTIVE" | "FAILED" | "TIMEOUT";
-export interface SettingsDomainsListResultItem {
-  /** Domain identifier. */
-  id?: string | null | undefined;
-  allowedDeliveryModes?: SettingsDomainsListResultItemAllowedDeliveryModesList | null | undefined;
-  authorization?: CreateSettingsDomainResponseAuthorization | null | undefined;
+export type EmailSecurityDomainAllowedDeliveryModesList = Array<EmailSecurityDeliveryMode>;
+export type EmailSecurityDomainDropDispositionsList = Array<EmailSecurityDispositionLabel>;
+/** The mailbox folder to scan, for API-scanning domains. */
+export type EmailSecurityDomainFolder = "AllItems" | "Inbox";
+export type EmailSecurityDomainInboxProvider = "Microsoft" | "Google";
+export type EmailSecurityDomainIpRestrictionsList = Array<string>;
+export type EmailSecurityDomainRegionsList = Array<EmailSecurityRegion>;
+export interface EmailSecurityDomain {
+  allowedDeliveryModes?: EmailSecurityDomainAllowedDeliveryModesList | null | undefined;
+  authorization?: EmailSecurityDomainAuthorization | null | undefined;
   createdAt?: string | null | undefined;
-  dmarcStatus?: SettingsDomainsListResultItemDmarcStatus | null | undefined;
+  dmarcStatus?: EmailSecurityDmarcStatus | null | undefined;
   domain?: string | null | undefined;
-  dropDispositions?: SettingsDomainsListResultItemDropDispositionsList | null | undefined;
-  emailsProcessed?: CreateSettingsDomainResponseEmailsProcessed | null | undefined;
+  dropDispositions?: EmailSecurityDomainDropDispositionsList | null | undefined;
+  emailsProcessed?: EmailSecurityEmailsProcessed | null | undefined;
   /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsListResultItemFolder | null | undefined;
-  inboxProvider?: SettingsDomainsListResultItemInboxProvider | null | undefined;
+  folder?: EmailSecurityDomainFolder | null | undefined;
+  id?: string | null | undefined;
+  inboxProvider?: EmailSecurityDomainInboxProvider | null | undefined;
   integrationId?: string | null | undefined;
-  ipRestrictions?: SettingsDomainsListResultItemIpRestrictionsList | null | undefined;
-  /** Use `modified_at` instead. */
+  ipRestrictions?: EmailSecurityDomainIpRestrictionsList | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   lookbackHops?: number | null | undefined;
   modifiedAt?: string | null | undefined;
   o365TenantId?: string | null | undefined;
-  regions?: SettingsDomainsListResultItemRegionsList | null | undefined;
+  regions?: EmailSecurityDomainRegionsList | null | undefined;
   requireTlsInbound?: boolean | null | undefined;
   requireTlsOutbound?: boolean | null | undefined;
-  spfStatus?: SettingsDomainsListResultItemSpfStatus | null | undefined;
-  status?: SettingsDomainsListResultItemStatus | null | undefined;
+  spfStatus?: EmailSecuritySpfStatus | null | undefined;
+  status?: EmailSecurityDomainStatus | null | undefined;
   transport?: string | null | undefined;
 }
-export type SettingsDomainsListResultList = Array<SettingsDomainsListResultItem>;
+export type EmailSecurityDomainList = Array<EmailSecurityDomain>;
 export interface ListSettingDomainsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SettingsDomainsListResultList;
+  result: EmailSecurityDomainList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SettingsImpersonationRegistryListRequestDirection = "asc" | "desc";
-export type SettingsImpersonationRegistryListRequestOrder = "name" | "email" | "created_at";
-export type SettingsImpersonationRegistryListRequestProvenance =
+export type ListSettingImpersonationRegistriesRequestOrder = "name" | "email" | "created_at";
+export type ListSettingImpersonationRegistriesRequestDirection = "asc" | "desc";
+export type EmailSecurityProvenance =
   | "A1S_INTERNAL"
   | "SNOOPY-CASB_OFFICE_365"
   | "SNOOPY-OFFICE_365"
   | "SNOOPY-GOOGLE_DIRECTORY";
 export interface ListSettingImpersonationRegistriesRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** The sorting direction. */
-  direction?: SettingsImpersonationRegistryListRequestDirection | (string & {}) | undefined;
-  /** Field to sort by. */
-  order?: SettingsImpersonationRegistryListRequestOrder | (string & {}) | undefined;
   /** Current page within paginated list of results. */
   page?: number | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
-  provenance?: SettingsImpersonationRegistryListRequestProvenance | (string & {}) | undefined;
   /** Search term for filtering records. Behavior may change. */
   search?: string | undefined;
+  /** Field to sort by. */
+  order?: ListSettingImpersonationRegistriesRequestOrder | (string & {}) | undefined;
+  /** The sorting direction. */
+  direction?: ListSettingImpersonationRegistriesRequestDirection | (string & {}) | undefined;
+  provenance?: EmailSecurityProvenance | (string & {}) | undefined;
 }
-export type SettingsImpersonationRegistryListResultItemProvenance =
+/** Source the entry was created from. */
+export type EmailSecurityImpersonationRegistryProvenance =
   | "A1S_INTERNAL"
   | "SNOOPY-CASB_OFFICE_365"
   | "SNOOPY-OFFICE_365"
   | "SNOOPY-GOOGLE_DIRECTORY";
-export interface SettingsImpersonationRegistryListResultItem {
-  /** Impersonation registry entry identifier. */
-  id?: string | null | undefined;
+/** An impersonation registry entry. */
+export interface EmailSecurityImpersonationRegistry {
   /** Optional note describing the entry. */
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
@@ -3155,59 +2334,59 @@ export interface SettingsImpersonationRegistryListResultItem {
   directoryNodeId?: number | null | undefined;
   /** Email address (or pattern) of the protected identity. */
   email?: string | null | undefined;
-  /** This field is deprecated. */
+  /** Deprecated. External identifier of the directory node. */
   externalDirectoryNodeId?: string | null | undefined;
+  /** Impersonation registry entry identifier. */
+  id?: string | null | undefined;
   /** Whether `email` is a regular expression instead of a literal address. */
   isEmailRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** Display name of the protected identity. */
   name?: string | null | undefined;
   /** Source the entry was created from. */
-  provenance?: SettingsImpersonationRegistryListResultItemProvenance | null | undefined;
+  provenance?: EmailSecurityImpersonationRegistryProvenance | null | undefined;
 }
-export type SettingsImpersonationRegistryListResultList =
-  Array<SettingsImpersonationRegistryListResultItem>;
+export type EmailSecurityImpersonationRegistryList = Array<EmailSecurityImpersonationRegistry>;
 export interface ListSettingImpersonationRegistriesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SettingsImpersonationRegistryListResultList;
+  result: EmailSecurityImpersonationRegistryList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type ListSettingsContentPoliciesRequestDirection = "asc" | "desc";
 export type ListSettingsContentPoliciesRequestOrder = "name" | "created_at";
+export type ListSettingsContentPoliciesRequestDirection = "asc" | "desc";
 export interface ListSettingsContentPoliciesRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** The sorting direction. */
-  direction?: ListSettingsContentPoliciesRequestDirection | (string & {}) | undefined;
-  /** Filter by enabled status. */
-  enabled?: boolean | undefined;
-  /** Filter to return only expired policies (`true`) or only policies that still apply (`false`). Omit to return both. */
-  expired?: boolean | undefined;
-  /** Filter by exact policy name. */
-  name?: string | undefined;
-  /** Field to sort by. */
-  order?: ListSettingsContentPoliciesRequestOrder | (string & {}) | undefined;
   /** Current page within paginated list of results. */
   page?: number | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
   /** Search term for filtering records. Behavior may change. */
   search?: string | undefined;
+  /** Field to sort by. */
+  order?: ListSettingsContentPoliciesRequestOrder | (string & {}) | undefined;
+  /** The sorting direction. */
+  direction?: ListSettingsContentPoliciesRequestDirection | (string & {}) | undefined;
+  /** Filter by enabled status. */
+  enabled?: boolean | undefined;
+  /** Filter by exact policy name. */
+  name?: string | undefined;
+  /** Filter to return only expired policies (`true`) or only policies that still apply (`false`). Omit to return both. */
+  expired?: boolean | undefined;
 }
-export type ListSettingsContentPoliciesResultItemTargetsItem = "SUBJECT" | "BODY";
-export type ListSettingsContentPoliciesResultItemTargetsList =
-  Array<ListSettingsContentPoliciesResultItemTargetsItem>;
-export interface ListSettingsContentPoliciesResultItem {
-  /** Content policy identifier. */
-  id?: string | null | undefined;
+/** Parts of the email the pattern is matched against. */
+export type EmailSecurityContentPolicyTargetsList = Array<EmailSecurityContentPolicyTarget>;
+/** A content policy pattern that matches against the subject or body of an email. */
+export interface EmailSecurityContentPolicy {
   createdAt?: string | null | undefined;
   /** Whether the policy is active. */
   enabled?: boolean | null | undefined;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Content policy identifier. */
+  id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** Human-readable name of the policy. */
   name?: string | null | undefined;
@@ -3216,400 +2395,334 @@ export interface ListSettingsContentPoliciesResultItem {
   /** Regular expression the policy matches against. */
   pattern?: string | null | undefined;
   /** Parts of the email the pattern is matched against. */
-  targets?: ListSettingsContentPoliciesResultItemTargetsList | null | undefined;
+  targets?: EmailSecurityContentPolicyTargetsList | null | undefined;
 }
-export type ListSettingsContentPoliciesResultList = Array<ListSettingsContentPoliciesResultItem>;
-export type ListSettingsContentPoliciesResponse = ListSettingsContentPoliciesResultList;
-export type SettingsSendingDomainRestrictionsListRequestDirection = "asc" | "desc";
-export type SettingsSendingDomainRestrictionsListRequestOrder = "domain" | "created_at";
+export type EmailSecurityContentPolicyList = Array<EmailSecurityContentPolicy>;
+export interface ListSettingsContentPoliciesResponse {
+  result: EmailSecurityContentPolicyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ListSettingSendingDomainRestrictionsRequestOrder = "domain" | "created_at";
+export type ListSettingSendingDomainRestrictionsRequestDirection = "asc" | "desc";
 export interface ListSettingSendingDomainRestrictionsRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** The sorting direction. */
-  direction?: SettingsSendingDomainRestrictionsListRequestDirection | (string & {}) | undefined;
-  /** Field to sort by. */
-  order?: SettingsSendingDomainRestrictionsListRequestOrder | (string & {}) | undefined;
   /** Current page within paginated list of results. */
   page?: number | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
   /** Search term for filtering records. Behavior may change. */
   search?: string | undefined;
+  /** Field to sort by. */
+  order?: ListSettingSendingDomainRestrictionsRequestOrder | (string & {}) | undefined;
+  /** The sorting direction. */
+  direction?: ListSettingSendingDomainRestrictionsRequestDirection | (string & {}) | undefined;
 }
-export type SettingsSendingDomainRestrictionsListResultItemExcludeList = Array<string>;
-export interface SettingsSendingDomainRestrictionsListResultItem {
-  /** Sending domain restriction identifier. */
-  id?: string | null | undefined;
+/** Subdomains to exempt from TLS requirements. */
+export type EmailSecuritySendingDomainRestrictionExcludeList = Array<string>;
+/** A sending domain restriction that enforces TLS (Transport Layer Security) requirements for emails from specific domains. If TLS is required, the system drops mail without TLS from the specified domain. */
+export interface EmailSecuritySendingDomainRestriction {
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Domain that requires TLS enforcement. */
   domain?: string | null | undefined;
   /** Subdomains to exempt from TLS requirements. */
-  exclude?: SettingsSendingDomainRestrictionsListResultItemExcludeList | null | undefined;
-  /** Use `modified_at` instead. */
+  exclude?: EmailSecuritySendingDomainRestrictionExcludeList | null | undefined;
+  /** Sending domain restriction identifier. */
+  id?: string | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
 }
-export type SettingsSendingDomainRestrictionsListResultList =
-  Array<SettingsSendingDomainRestrictionsListResultItem>;
+export type EmailSecuritySendingDomainRestrictionList =
+  Array<EmailSecuritySendingDomainRestriction>;
 export interface ListSettingSendingDomainRestrictionsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SettingsSendingDomainRestrictionsListResultList;
+  result: EmailSecuritySendingDomainRestrictionList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SettingsTrustedDomainsListRequestDirection = "asc" | "desc";
-export type SettingsTrustedDomainsListRequestOrder = "pattern" | "created_at";
+export type ListSettingTrustedDomainsRequestOrder = "pattern" | "created_at";
+export type ListSettingTrustedDomainsRequestDirection = "asc" | "desc";
 export interface ListSettingTrustedDomainsRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** The sorting direction. */
-  direction?: SettingsTrustedDomainsListRequestDirection | (string & {}) | undefined;
-  /** Filter to show only recently registered domains that are trusted to prevent triggering Suspicious or Malicious dispositions. */
-  isRecent?: boolean | undefined;
-  /** Filter to show only proximity domains (partner or approved domains with similar spelling to connected domains) that prevent Spoof dispositions. */
-  isSimilarity?: boolean | undefined;
-  /** Field to sort by. */
-  order?: SettingsTrustedDomainsListRequestOrder | (string & {}) | undefined;
   /** Current page within paginated list of results. */
   page?: number | undefined;
-  pattern?: string | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
   /** Search term for filtering records. Behavior may change. */
   search?: string | undefined;
+  /** Field to sort by. */
+  order?: ListSettingTrustedDomainsRequestOrder | (string & {}) | undefined;
+  /** The sorting direction. */
+  direction?: ListSettingTrustedDomainsRequestDirection | (string & {}) | undefined;
+  /** Filter to show only recently registered domains that are trusted to prevent triggering Suspicious or Malicious dispositions. */
+  isRecent?: boolean | undefined;
+  /** Filter to show only proximity domains (partner or approved domains with similar spelling to connected domains) that prevent Spoof dispositions. */
+  isSimilarity?: boolean | undefined;
+  pattern?: string | undefined;
 }
-export interface SettingsTrustedDomainsListResultItem {
-  /** Trusted domain identifier. */
-  id?: string | null | undefined;
+/** A trusted email domain. */
+export interface EmailSecurityTrustedDomain {
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Trusted domain identifier. */
+  id?: string | null | undefined;
   /** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
   isRecent?: boolean | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal domain. */
   isRegex?: boolean | null | undefined;
   /** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition. */
   isSimilarity?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** The domain pattern to trust, e.g. `example.com`. */
   pattern?: string | null | undefined;
 }
-export type SettingsTrustedDomainsListResultList = Array<SettingsTrustedDomainsListResultItem>;
+export type EmailSecurityTrustedDomainList = Array<EmailSecurityTrustedDomain>;
 export interface ListSettingTrustedDomainsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SettingsTrustedDomainsListResultList;
+  result: EmailSecurityTrustedDomainList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListSettingUrlIgnorePatternsRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Current page within paginated list of results. */
   page?: number | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
 }
-export interface SettingsUrlIgnorePatternsListResultItem {
-  /** URL ignore pattern identifier. */
-  id: string;
-  createdAt: string;
-  /** Regular expression identifying URLs to exempt from rewriting. */
-  pattern: string;
+/** A URL ignore pattern that exempts matching URLs from Email Security's URL rewriting. */
+export interface EmailSecurityUrlIgnorePattern {
   /** Optional note describing the reason for the ignore pattern. */
   comments?: string | null | undefined;
-  /** Use `modified_at` instead. */
+  createdAt: string;
+  /** URL ignore pattern identifier. */
+  id: string;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** Regular expression identifying URLs to exempt from rewriting. */
+  pattern: string;
 }
-export type SettingsUrlIgnorePatternsListResultList =
-  Array<SettingsUrlIgnorePatternsListResultItem>;
+export type ListSettingUrlIgnorePatternsResponseBodyList = Array<EmailSecurityUrlIgnorePattern>;
 export interface ListSettingUrlIgnorePatternsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SettingsUrlIgnorePatternsListResultList;
+  result: ListSettingUrlIgnorePatternsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SubmissionsListRequestDirection = "asc" | "desc";
-export type SubmissionsListRequestOrder =
+export type ListSubmissionsRequestType = "TEAM" | "USER";
+export type ListSubmissionsRequestOrder =
   | "submission_id"
   | "subject"
   | "original_disposition"
   | "requested_disposition"
   | "outcome_disposition"
   | "requested_at";
-export type SubmissionsListRequestOriginalDisposition =
-  | "MALICIOUS"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "NONE";
-export type SubmissionsListRequestOutcomeDisposition =
-  | "MALICIOUS"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "NONE";
-export type SubmissionsListRequestRequestedDisposition =
-  | "MALICIOUS"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "NONE";
-export type SubmissionsListRequestType = "TEAM" | "USER";
+export type ListSubmissionsRequestDirection = "asc" | "desc";
 export interface ListSubmissionsRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
-  /** The sorting direction. */
-  direction?: SubmissionsListRequestDirection | (string & {}) | undefined;
+  /** The beginning of the search date range. Defaults to `now - 30 days`. */
+  start?: string | undefined;
   /** The end of the search date range. Defaults to `now`. */
   end?: string | undefined;
+  /** Filter by who created the submission -- `TEAM` for security team members or `USER` for end users. */
+  type?: ListSubmissionsRequestType | (string & {}) | undefined;
+  /** Filter by a specific submission ID. */
+  submissionId?: string | undefined;
+  /** The disposition a message is submitted to have. */
+  originalDisposition?: EmailSecuritySubmissionDisposition | (string & {}) | undefined;
+  /** The disposition a message is submitted to have. */
+  requestedDisposition?: EmailSecuritySubmissionDisposition | (string & {}) | undefined;
+  /** The disposition a message is submitted to have. */
+  outcomeDisposition?: EmailSecuritySubmissionDisposition | (string & {}) | undefined;
+  /** Filter by review status -- `escalated`, `reviewed`, or `unreviewed`. */
+  status?: string | undefined;
+  /** Search term for filtering submissions. */
+  query?: string | undefined;
   /** When true, return only submissions that were escalated by an end user (vs. by the security team). When false, return only submissions that were not escalated by an end user. When omitted, no filter is applied. */
   escalatedFromUser?: boolean | undefined;
   /** Field to sort by. */
-  order?: SubmissionsListRequestOrder | (string & {}) | undefined;
-  /** The disposition a message is submitted to have. */
-  originalDisposition?: SubmissionsListRequestOriginalDisposition | (string & {}) | undefined;
-  /** The disposition a message is submitted to have. */
-  outcomeDisposition?: SubmissionsListRequestOutcomeDisposition | (string & {}) | undefined;
+  order?: ListSubmissionsRequestOrder | (string & {}) | undefined;
+  /** The sorting direction. */
+  direction?: ListSubmissionsRequestDirection | (string & {}) | undefined;
   /** Current page within paginated list of results. */
   page?: number | undefined;
   /** The number of results per page. Maximum value is 1000. */
   perPage?: number | undefined;
-  /** Search term for filtering submissions. */
-  query?: string | undefined;
-  /** The disposition a message is submitted to have. */
-  requestedDisposition?: SubmissionsListRequestRequestedDisposition | (string & {}) | undefined;
-  /** The beginning of the search date range. Defaults to `now - 30 days`. */
-  start?: string | undefined;
-  /** Filter by review status -- `escalated`, `reviewed`, or `unreviewed`. */
-  status?: string | undefined;
-  /** Filter by a specific submission ID. */
-  submissionId?: string | undefined;
-  /** Filter by who created the submission -- `TEAM` for security team members or `USER` for end users. */
-  type?: SubmissionsListRequestType | (string & {}) | undefined;
 }
-export type SubmissionsListResultItemCustomerStatus = "escalated" | "reviewed" | "unreviewed";
-export type SubmissionsListResultItemEscalatedAs =
+export type EmailSecurityCustomerStatus = "escalated" | "reviewed" | "unreviewed";
+/** The disposition a message is submitted to have. */
+export type EmailSecurityOptionalSubmissionDisposition =
   | "MALICIOUS"
   | "SUSPICIOUS"
   | "SPOOF"
   | "SPAM"
   | "BULK"
   | "NONE";
-export type SubmissionsListResultItemOriginalDisposition =
-  | "MALICIOUS"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "NONE";
-export type SubmissionsListResultItemOutcomeDisposition =
-  | "MALICIOUS"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "NONE";
-export type SubmissionsListResultItemRequestedDisposition =
-  | "MALICIOUS"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "NONE";
-export type SubmissionsListResultItemType = "Team" | "User";
-export interface SubmissionsListResultItem {
-  /** When the submission was requested (UTC). */
-  requestedAt: string;
-  submissionId: string;
-  customerStatus?: SubmissionsListResultItemCustomerStatus | null | undefined;
-  /** The disposition a message is submitted to have. */
-  escalatedAs?: SubmissionsListResultItemEscalatedAs | null | undefined;
+/** Indicates whether a team member or an end user created the submission. */
+export type EmailSecuritySubmissionType = "Team" | "User";
+export interface EmailSecuritySubmission {
+  customerStatus?: EmailSecurityCustomerStatus | null | undefined;
+  escalatedAs?: EmailSecurityOptionalSubmissionDisposition | null | undefined;
   /** When the submission was escalated to the security team. */
   escalatedAt?: string | null | undefined;
   /** Email address of the user who escalated the submission. */
   escalatedBy?: string | null | undefined;
   /** Submission ID of the escalated team submission, when this user submission was escalated. */
   escalatedSubmissionId?: string | null | undefined;
-  /** The disposition a message is submitted to have. */
-  originalDisposition?: SubmissionsListResultItemOriginalDisposition | null | undefined;
+  originalDisposition?: EmailSecurityOptionalSubmissionDisposition | null | undefined;
   /** EDF hash of the original message. */
   originalEdfHash?: string | null | undefined;
   /** The postfix ID of the original message that was submitted. */
   originalPostfixId?: string | null | undefined;
   /** Processing outcome of the submission. */
   outcome?: string | null | undefined;
-  /** The disposition a message is submitted to have. */
-  outcomeDisposition?: SubmissionsListResultItemOutcomeDisposition | null | undefined;
+  outcomeDisposition?: EmailSecurityOptionalSubmissionDisposition | null | undefined;
+  /** When the submission was requested (UTC). */
+  requestedAt: string;
   /** Email address of the user who requested the submission. */
   requestedBy?: string | null | undefined;
-  /** The disposition a message is submitted to have. */
-  requestedDisposition?: SubmissionsListResultItemRequestedDisposition | null | undefined;
-  /** Use `requested_at` instead. */
+  requestedDisposition?: EmailSecurityOptionalSubmissionDisposition | null | undefined;
+  /** Deprecated, use `requested_at` instead. */
   requestedTs?: string | null | undefined;
   /** Processing status of the submission. */
   status?: string | null | undefined;
   /** Subject line of the submitted message. */
   subject?: string | null | undefined;
+  submissionId: string;
   /** Indicates whether a team member or an end user created the submission. */
-  type?: SubmissionsListResultItemType | null | undefined;
+  type?: EmailSecuritySubmissionType | null | undefined;
 }
-export type SubmissionsListResultList = Array<SubmissionsListResultItem>;
+export type ListSubmissionsResponseBodyList = Array<EmailSecuritySubmission>;
 export interface ListSubmissionsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SubmissionsListResultList;
+  result: ListSubmissionsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SettingsAllowPoliciesEditRequestPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
 export interface PatchSettingAllowPolicyRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Allow policy identifier. */
   policyId: string;
-  comments?: string | undefined;
+  comments?: string | null | undefined;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
+  expiresAt?: string | null | undefined;
   /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
   isAcceptableSender?: boolean | undefined;
   /** Bypasses all detections for messages to this recipient. */
   isExemptRecipient?: boolean | undefined;
-  /** Use `is_exempt_recipient` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_exempt_recipient` instead. End of life: July 1, 2026. */
   isRecipient?: boolean | undefined;
   isRegex?: boolean | undefined;
-  /** Use `is_trusted_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_trusted_sender` instead. End of life: July 1, 2026. */
   isSender?: boolean | undefined;
-  /** Use `is_acceptable_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026. */
   isSpoof?: boolean | undefined;
   /** Bypasses all detections and link following for messages from this sender. */
   isTrustedSender?: boolean | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
   pattern?: string | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesEditRequestPatternType | (string & {}) | undefined;
+  patternType?: EmailSecurityPatternType | (string & {}) | undefined;
   /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
   verifySender?: boolean | undefined;
 }
-export type SettingsAllowPoliciesEditResponsePatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSettingAllowPolicyResponse {
-  /** Allow policy identifier. */
-  id: string;
-  createdAt: string;
-  /** Use `modified_at` instead. */
-  lastModified: string;
   comments?: string | null | undefined;
+  createdAt: string;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Allow policy identifier. */
+  id: string;
   /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
   isAcceptableSender?: boolean | null | undefined;
   /** Bypasses all detections for messages to this recipient. */
   isExemptRecipient?: boolean | null | undefined;
-  /** Use `is_exempt_recipient` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_exempt_recipient` instead. End of life: July 1, 2026. */
   isRecipient?: boolean | null | undefined;
   isRegex?: boolean | null | undefined;
-  /** Use `is_trusted_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_trusted_sender` instead. End of life: July 1, 2026. */
   isSender?: boolean | null | undefined;
-  /** Use `is_acceptable_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026. */
   isSpoof?: boolean | null | undefined;
   /** Bypasses all detections and link following for messages from this sender. */
   isTrustedSender?: boolean | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
+  lastModified: string;
   modifiedAt?: string | null | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
   pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesEditResponsePatternType | null | undefined;
+  patternType?: EmailSecurityPatternType | null | undefined;
   /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
   verifySender?: boolean | null | undefined;
 }
-export type SettingsBlockSendersEditRequestPatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
 export interface PatchSettingBlockSenderRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Blocked sender pattern identifier. */
   patternId: string;
-  comments?: string | undefined;
+  comments?: string | null | undefined;
   /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
+  expiresAt?: string | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal value. */
   isRegex?: boolean | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
   pattern?: string | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsBlockSendersEditRequestPatternType | (string & {}) | undefined;
+  patternType?: EmailSecurityPatternType | (string & {}) | undefined;
 }
-export type SettingsBlockSendersEditResponsePatternType = "EMAIL" | "DOMAIN" | "IP" | "UNKNOWN";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSettingBlockSenderResponse {
-  /** Blocked sender pattern identifier. */
-  id?: string | null | undefined;
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
   expiresAt?: string | null | undefined;
+  /** Blocked sender pattern identifier. */
+  id?: string | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal value. */
   isRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
   pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsBlockSendersEditResponsePatternType | null | undefined;
+  patternType?: EmailSecurityPatternType | null | undefined;
 }
-export type SettingsDomainsEditRequestAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsEditRequestAllowedDeliveryModesList = Array<
-  SettingsDomainsEditRequestAllowedDeliveryModesItem | (string & {})
+/** Delivery modes to onboard the domain through. */
+export type PatchSettingDomainRequestAllowedDeliveryModesList = Array<
+  EmailSecurityDeliveryMode | (string & {})
 >;
-export type SettingsDomainsEditRequestDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type SettingsDomainsEditRequestDropDispositionsList = Array<
-  SettingsDomainsEditRequestDropDispositionsItem | (string & {})
+/** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
+export type PatchSettingDomainRequestDropDispositionsList = Array<
+  EmailSecurityDispositionLabel | (string & {})
 >;
-export type SettingsDomainsEditRequestFolder = "AllItems" | "Inbox";
-export type SettingsDomainsEditRequestIpRestrictionsList = Array<string>;
-export type SettingsDomainsEditRequestRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type SettingsDomainsEditRequestRegionsList = Array<
-  SettingsDomainsEditRequestRegionsItem | (string & {})
->;
+/** The mailbox folder to scan, for API-scanning domains. */
+export type PatchSettingDomainRequestFolder = "AllItems" | "Inbox";
+/** Source IP ranges mail is accepted from. Any other source is rejected. */
+export type PatchSettingDomainRequestIpRestrictionsList = Array<string>;
+/** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
+export type PatchSettingDomainRequestRegionsList = Array<EmailSecurityRegion | (string & {})>;
 export interface PatchSettingDomainRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Domain identifier. */
   domainId: string;
   /** Delivery modes to onboard the domain through. */
-  allowedDeliveryModes?: SettingsDomainsEditRequestAllowedDeliveryModesList | undefined;
+  allowedDeliveryModes?: PatchSettingDomainRequestAllowedDeliveryModesList | undefined;
   /** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
-  dropDispositions?: SettingsDomainsEditRequestDropDispositionsList | undefined;
+  dropDispositions?: PatchSettingDomainRequestDropDispositionsList | undefined;
   /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsEditRequestFolder | (string & {}) | undefined;
+  folder?: PatchSettingDomainRequestFolder | (string & {}) | null | undefined;
   /** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. */
-  integrationId?: string | undefined;
+  integrationId?: string | null | undefined;
   /** Source IP ranges mail is accepted from. Any other source is rejected. */
-  ipRestrictions?: SettingsDomainsEditRequestIpRestrictionsList | undefined;
+  ipRestrictions?: PatchSettingDomainRequestIpRestrictionsList | undefined;
   /** Number of hops to trace back through received headers when reconstructing the original message (1-20). */
   lookbackHops?: number | undefined;
   /** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
-  regions?: SettingsDomainsEditRequestRegionsList | undefined;
+  regions?: PatchSettingDomainRequestRegionsList | undefined;
   /** Require TLS on inbound connections. */
   requireTlsInbound?: boolean | undefined;
   /** Require TLS on outbound connections. */
@@ -3617,102 +2730,78 @@ export interface PatchSettingDomainRequest {
   /** The mail transport hostname for MX/Inline delivery -- the MX record Cloudflare delivers email to (e.g. `mx.example.com`). */
   transport?: string | undefined;
 }
-export type SettingsDomainsEditResponseAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsEditResponseAllowedDeliveryModesList =
-  Array<SettingsDomainsEditResponseAllowedDeliveryModesItem>;
-export type SettingsDomainsEditResponseAuthorization = CreateSettingsDomainResponseAuthorization;
-export type SettingsDomainsEditResponseDmarcStatus = "none" | "good" | "invalid";
-export type SettingsDomainsEditResponseDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type SettingsDomainsEditResponseDropDispositionsList =
-  Array<SettingsDomainsEditResponseDropDispositionsItem>;
-export type SettingsDomainsEditResponseEmailsProcessed =
-  CreateSettingsDomainResponseEmailsProcessed;
-export type SettingsDomainsEditResponseFolder = "AllItems" | "Inbox";
-export type SettingsDomainsEditResponseInboxProvider = "Microsoft" | "Google";
-export type SettingsDomainsEditResponseIpRestrictionsList = Array<string>;
-export type SettingsDomainsEditResponseRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type SettingsDomainsEditResponseRegionsList = Array<SettingsDomainsEditResponseRegionsItem>;
-export type SettingsDomainsEditResponseSpfStatus = "none" | "good" | "neutral" | "open" | "invalid";
-export type SettingsDomainsEditResponseStatus = "PENDING" | "ACTIVE" | "FAILED" | "TIMEOUT";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type PatchSettingDomainResponseAllowedDeliveryModesList = Array<EmailSecurityDeliveryMode>;
+export type PatchSettingDomainResponseDropDispositionsList = Array<EmailSecurityDispositionLabel>;
+/** The mailbox folder to scan, for API-scanning domains. */
+export type PatchSettingDomainResponseFolder = "AllItems" | "Inbox";
+export type PatchSettingDomainResponseInboxProvider = "Microsoft" | "Google";
+export type PatchSettingDomainResponseIpRestrictionsList = Array<string>;
+export type PatchSettingDomainResponseRegionsList = Array<EmailSecurityRegion>;
 export interface PatchSettingDomainResponse {
-  /** Domain identifier. */
-  id?: string | null | undefined;
-  allowedDeliveryModes?: SettingsDomainsEditResponseAllowedDeliveryModesList | null | undefined;
-  authorization?: CreateSettingsDomainResponseAuthorization | null | undefined;
+  allowedDeliveryModes?: PatchSettingDomainResponseAllowedDeliveryModesList | null | undefined;
+  authorization?: EmailSecurityDomainAuthorization | null | undefined;
   createdAt?: string | null | undefined;
-  dmarcStatus?: SettingsDomainsEditResponseDmarcStatus | null | undefined;
+  dmarcStatus?: EmailSecurityDmarcStatus | null | undefined;
   domain?: string | null | undefined;
-  dropDispositions?: SettingsDomainsEditResponseDropDispositionsList | null | undefined;
-  emailsProcessed?: CreateSettingsDomainResponseEmailsProcessed | null | undefined;
+  dropDispositions?: PatchSettingDomainResponseDropDispositionsList | null | undefined;
+  emailsProcessed?: EmailSecurityEmailsProcessed | null | undefined;
   /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsEditResponseFolder | null | undefined;
-  inboxProvider?: SettingsDomainsEditResponseInboxProvider | null | undefined;
+  folder?: PatchSettingDomainResponseFolder | null | undefined;
+  id?: string | null | undefined;
+  inboxProvider?: PatchSettingDomainResponseInboxProvider | null | undefined;
   integrationId?: string | null | undefined;
-  ipRestrictions?: SettingsDomainsEditResponseIpRestrictionsList | null | undefined;
-  /** Use `modified_at` instead. */
+  ipRestrictions?: PatchSettingDomainResponseIpRestrictionsList | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   lookbackHops?: number | null | undefined;
   modifiedAt?: string | null | undefined;
   o365TenantId?: string | null | undefined;
-  regions?: SettingsDomainsEditResponseRegionsList | null | undefined;
+  regions?: PatchSettingDomainResponseRegionsList | null | undefined;
   requireTlsInbound?: boolean | null | undefined;
   requireTlsOutbound?: boolean | null | undefined;
-  spfStatus?: SettingsDomainsEditResponseSpfStatus | null | undefined;
-  status?: SettingsDomainsEditResponseStatus | null | undefined;
+  spfStatus?: EmailSecuritySpfStatus | null | undefined;
+  status?: EmailSecurityDomainStatus | null | undefined;
   transport?: string | null | undefined;
 }
-export type SettingsImpersonationRegistryEditRequestProvenance =
+/** Source the entry was created from. */
+export type PatchSettingImpersonationRegistryRequestProvenance =
   | "A1S_INTERNAL"
   | "SNOOPY-CASB_OFFICE_365"
   | "SNOOPY-OFFICE_365"
   | "SNOOPY-GOOGLE_DIRECTORY";
 export interface PatchSettingImpersonationRegistryRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Impersonation registry entry identifier. */
   impersonationRegistryId: string;
   /** Optional note describing the entry. */
-  comments?: string | undefined;
+  comments?: string | null | undefined;
   /** Identifier of the directory the entry was synced from, when directory-synced. */
-  directoryId?: number | undefined;
+  directoryId?: number | null | undefined;
   /** Identifier of the directory node the entry was synced from, when directory-synced. */
-  directoryNodeId?: number | undefined;
+  directoryNodeId?: number | null | undefined;
   /** Email address (or pattern) of the protected identity. */
   email?: string | undefined;
-  /** This field is deprecated. */
-  externalDirectoryNodeId?: string | undefined;
+  /** Deprecated. External identifier of the directory node. */
+  externalDirectoryNodeId?: string | null | undefined;
   /** Whether `email` is a regular expression instead of a literal address. */
   isEmailRegex?: boolean | undefined;
   /** Display name of the protected identity. */
   name?: string | undefined;
   /** Source the entry was created from. */
-  provenance?: SettingsImpersonationRegistryEditRequestProvenance | (string & {}) | undefined;
+  provenance?:
+    | PatchSettingImpersonationRegistryRequestProvenance
+    | (string & {})
+    | null
+    | undefined;
 }
-export type SettingsImpersonationRegistryEditResponseProvenance =
+/** Source the entry was created from. */
+export type PatchSettingImpersonationRegistryResponseProvenance =
   | "A1S_INTERNAL"
   | "SNOOPY-CASB_OFFICE_365"
   | "SNOOPY-OFFICE_365"
   | "SNOOPY-GOOGLE_DIRECTORY";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSettingImpersonationRegistryResponse {
-  /** Impersonation registry entry identifier. */
-  id?: string | null | undefined;
   /** Optional note describing the entry. */
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
@@ -3722,51 +2811,54 @@ export interface PatchSettingImpersonationRegistryResponse {
   directoryNodeId?: number | null | undefined;
   /** Email address (or pattern) of the protected identity. */
   email?: string | null | undefined;
-  /** This field is deprecated. */
+  /** Deprecated. External identifier of the directory node. */
   externalDirectoryNodeId?: string | null | undefined;
+  /** Impersonation registry entry identifier. */
+  id?: string | null | undefined;
   /** Whether `email` is a regular expression instead of a literal address. */
   isEmailRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** Display name of the protected identity. */
   name?: string | null | undefined;
   /** Source the entry was created from. */
-  provenance?: SettingsImpersonationRegistryEditResponseProvenance | null | undefined;
+  provenance?: PatchSettingImpersonationRegistryResponseProvenance | null | undefined;
 }
-export type SettingsSendingDomainRestrictionsEditRequestExcludeList = Array<string>;
+/** Subdomains to exempt from TLS requirements. */
+export type PatchSettingSendingDomainRestrictionRequestExcludeList = Array<string>;
 export interface PatchSettingSendingDomainRestrictionRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Sending domain restriction identifier. */
   sendingDomainRestrictionId: string;
-  comments?: string | undefined;
+  comments?: string | null | undefined;
   /** Domain that requires TLS enforcement. */
   domain?: string | undefined;
   /** Subdomains to exempt from TLS requirements. */
-  exclude?: SettingsSendingDomainRestrictionsEditRequestExcludeList | undefined;
+  exclude?: PatchSettingSendingDomainRestrictionRequestExcludeList | undefined;
 }
-export type SettingsSendingDomainRestrictionsEditResponseExcludeList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Subdomains to exempt from TLS requirements. */
+export type PatchSettingSendingDomainRestrictionResponseExcludeList = Array<string>;
 export interface PatchSettingSendingDomainRestrictionResponse {
-  /** Sending domain restriction identifier. */
-  id?: string | null | undefined;
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
   /** Domain that requires TLS enforcement. */
   domain?: string | null | undefined;
   /** Subdomains to exempt from TLS requirements. */
-  exclude?: SettingsSendingDomainRestrictionsEditResponseExcludeList | null | undefined;
-  /** Use `modified_at` instead. */
+  exclude?: PatchSettingSendingDomainRestrictionResponseExcludeList | null | undefined;
+  /** Sending domain restriction identifier. */
+  id?: string | null | undefined;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
 }
 export interface PatchSettingTrustedDomainRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Trusted domain identifier. */
   trustedDomainId: string;
-  comments?: string | undefined;
+  comments?: string | null | undefined;
   /** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
   isRecent?: boolean | undefined;
   /** Whether `pattern` is a regular expression instead of a literal domain. */
@@ -3776,166 +2868,110 @@ export interface PatchSettingTrustedDomainRequest {
   /** The domain pattern to trust, e.g. `example.com`. */
   pattern?: string | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSettingTrustedDomainResponse {
-  /** Trusted domain identifier. */
-  id?: string | null | undefined;
   comments?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Trusted domain identifier. */
+  id?: string | null | undefined;
   /** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
   isRecent?: boolean | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal domain. */
   isRegex?: boolean | null | undefined;
   /** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition. */
   isSimilarity?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
   /** The domain pattern to trust, e.g. `example.com`. */
   pattern?: string | null | undefined;
 }
 export interface PatchSettingUrlIgnorePatternRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** URL ignore pattern identifier. */
   patternId: string;
   /** Optional note describing the reason for the ignore pattern. */
-  comments?: string | undefined;
+  comments?: string | null | undefined;
   /** Regular expression identifying URLs to exempt from rewriting. */
   pattern?: string | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSettingUrlIgnorePatternResponse {
-  /** URL ignore pattern identifier. */
-  id: string;
-  createdAt: string;
-  /** Regular expression identifying URLs to exempt from rewriting. */
-  pattern: string;
   /** Optional note describing the reason for the ignore pattern. */
   comments?: string | null | undefined;
-  /** Use `modified_at` instead. */
+  createdAt: string;
+  /** URL ignore pattern identifier. */
+  id: string;
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** Regular expression identifying URLs to exempt from rewriting. */
+  pattern: string;
 }
 export interface SettingsAllowPoliciesBatchRequestDeletesItem {
-  /** Allow policy identifier. */
   id: string;
 }
+/** IDs of the allow policies to delete. */
 export type SettingsAllowPoliciesBatchRequestDeletesList =
   Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
-export type SettingsAllowPoliciesBatchRequestPatchesItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
 export interface SettingsAllowPoliciesBatchRequestPatchesItem {
-  /** Allow policy identifier. */
-  id: string;
-  createdAt: string;
-  /** Use `modified_at` instead. */
-  lastModified: string;
-  comments?: string | undefined;
+  comments?: string | null | undefined;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
+  expiresAt?: string | null | undefined;
   /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
   isAcceptableSender?: boolean | undefined;
   /** Bypasses all detections for messages to this recipient. */
   isExemptRecipient?: boolean | undefined;
-  /** Use `is_exempt_recipient` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_exempt_recipient` instead. End of life: July 1, 2026. */
   isRecipient?: boolean | undefined;
   isRegex?: boolean | undefined;
-  /** Use `is_trusted_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_trusted_sender` instead. End of life: July 1, 2026. */
   isSender?: boolean | undefined;
-  /** Use `is_acceptable_sender` instead. */
+  /** Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026. */
   isSpoof?: boolean | undefined;
   /** Bypasses all detections and link following for messages from this sender. */
   isTrustedSender?: boolean | undefined;
-  modifiedAt?: string | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
   pattern?: string | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesBatchRequestPatchesItemPatternType | (string & {}) | undefined;
+  patternType?: EmailSecurityPatternType | (string & {}) | undefined;
   /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
   verifySender?: boolean | undefined;
 }
+/** Partial updates to apply -- each entry carries the policy's ID and only the fields to change. */
 export type SettingsAllowPoliciesBatchRequestPatchesList =
   Array<SettingsAllowPoliciesBatchRequestPatchesItem>;
-export type SettingsAllowPoliciesBatchRequestPostsItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
-export interface SettingsAllowPoliciesBatchRequestPostsItem {
+/** An email allow policy. */
+export type EmailSecurityAllowPolicyInput = SettingsAllowPoliciesBatchRequestPatchesItem;
+/** Allow policies to create. */
+export type SettingsAllowPoliciesBatchRequestPostsList =
+  Array<SettingsAllowPoliciesBatchRequestPatchesItem>;
+export interface SettingsAllowPoliciesBatchRequestPutsItem {
+  comments?: string | null | undefined;
+  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
+  expiresAt?: string | null | undefined;
   /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
   isAcceptableSender: boolean;
   /** Bypasses all detections for messages to this recipient. */
   isExemptRecipient: boolean;
+  /** Deprecated as of July 1, 2025. Use `is_exempt_recipient` instead. End of life: July 1, 2026. */
+  isRecipient?: boolean | undefined;
   isRegex: boolean;
+  /** Deprecated as of July 1, 2025. Use `is_trusted_sender` instead. End of life: July 1, 2026. */
+  isSender?: boolean | undefined;
+  /** Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026. */
+  isSpoof?: boolean | undefined;
   /** Bypasses all detections and link following for messages from this sender. */
   isTrustedSender: boolean;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
   pattern: string;
-  /** Type of pattern matching. */
-  patternType: SettingsAllowPoliciesBatchRequestPostsItemPatternType | (string & {});
+  patternType: EmailSecurityPatternType | (string & {});
   /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
   verifySender: boolean;
-  /** Allow policy identifier. */
-  id?: string | undefined;
-  comments?: string | undefined;
-  createdAt?: string | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
-  /** Use `is_exempt_recipient` instead. */
-  isRecipient?: boolean | undefined;
-  /** Use `is_trusted_sender` instead. */
-  isSender?: boolean | undefined;
-  /** Use `is_acceptable_sender` instead. */
-  isSpoof?: boolean | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | undefined;
-  modifiedAt?: string | undefined;
 }
-export type SettingsAllowPoliciesBatchRequestPostsList =
-  Array<SettingsAllowPoliciesBatchRequestPostsItem>;
-export type SettingsAllowPoliciesBatchRequestPutsItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
-export interface SettingsAllowPoliciesBatchRequestPutsItem {
-  /** Allow policy identifier. */
-  id: string;
-  createdAt: string;
-  /** Use `modified_at` instead. */
-  lastModified: string;
-  comments?: string | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
-  /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
-  isAcceptableSender?: boolean | undefined;
-  /** Bypasses all detections for messages to this recipient. */
-  isExemptRecipient?: boolean | undefined;
-  /** Use `is_exempt_recipient` instead. */
-  isRecipient?: boolean | undefined;
-  isRegex?: boolean | undefined;
-  /** Use `is_trusted_sender` instead. */
-  isSender?: boolean | undefined;
-  /** Use `is_acceptable_sender` instead. */
-  isSpoof?: boolean | undefined;
-  /** Bypasses all detections and link following for messages from this sender. */
-  isTrustedSender?: boolean | undefined;
-  modifiedAt?: string | undefined;
-  /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
-  pattern?: string | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesBatchRequestPutsItemPatternType | (string & {}) | undefined;
-  /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
-  verifySender?: boolean | undefined;
-}
+/** Full replacements to apply -- each entry carries the policy's ID and every field of its new value. */
 export type SettingsAllowPoliciesBatchRequestPutsList =
   Array<SettingsAllowPoliciesBatchRequestPutsItem>;
 export interface SettingsAllowPoliciesBatchRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** IDs of the allow policies to delete. */
   deletes: SettingsAllowPoliciesBatchRequestDeletesList;
@@ -3946,208 +2982,53 @@ export interface SettingsAllowPoliciesBatchRequest {
   /** Full replacements to apply -- each entry carries the policy's ID and every field of its new value. */
   puts: SettingsAllowPoliciesBatchRequestPutsList;
 }
-export type SettingsAllowPoliciesBatchResponseDeletesItem =
-  SettingsAllowPoliciesBatchRequestDeletesItem;
+export type EmailSecurityDeletedAllowPolicy = SettingsAllowPoliciesBatchRequestDeletesItem;
 export type SettingsAllowPoliciesBatchResponseDeletesList =
   Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
-export type SettingsAllowPoliciesBatchResponsePatchesItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
-export interface SettingsAllowPoliciesBatchResponsePatchesItem {
-  /** Allow policy identifier. */
-  id: string;
-  createdAt: string;
-  /** Use `modified_at` instead. */
-  lastModified: string;
-  comments?: string | null | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | null | undefined;
-  /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
-  isAcceptableSender?: boolean | null | undefined;
-  /** Bypasses all detections for messages to this recipient. */
-  isExemptRecipient?: boolean | null | undefined;
-  /** Use `is_exempt_recipient` instead. */
-  isRecipient?: boolean | null | undefined;
-  isRegex?: boolean | null | undefined;
-  /** Use `is_trusted_sender` instead. */
-  isSender?: boolean | null | undefined;
-  /** Use `is_acceptable_sender` instead. */
-  isSpoof?: boolean | null | undefined;
-  /** Bypasses all detections and link following for messages from this sender. */
-  isTrustedSender?: boolean | null | undefined;
-  modifiedAt?: string | null | undefined;
-  /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
-  pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesBatchResponsePatchesItemPatternType | null | undefined;
-  /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
-  verifySender?: boolean | null | undefined;
-}
-export type SettingsAllowPoliciesBatchResponsePatchesList =
-  Array<SettingsAllowPoliciesBatchResponsePatchesItem>;
-export type SettingsAllowPoliciesBatchResponsePostsItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
-export interface SettingsAllowPoliciesBatchResponsePostsItem {
-  /** Allow policy identifier. */
-  id: string;
-  createdAt: string;
-  /** Use `modified_at` instead. */
-  lastModified: string;
-  comments?: string | null | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | null | undefined;
-  /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
-  isAcceptableSender?: boolean | null | undefined;
-  /** Bypasses all detections for messages to this recipient. */
-  isExemptRecipient?: boolean | null | undefined;
-  /** Use `is_exempt_recipient` instead. */
-  isRecipient?: boolean | null | undefined;
-  isRegex?: boolean | null | undefined;
-  /** Use `is_trusted_sender` instead. */
-  isSender?: boolean | null | undefined;
-  /** Use `is_acceptable_sender` instead. */
-  isSpoof?: boolean | null | undefined;
-  /** Bypasses all detections and link following for messages from this sender. */
-  isTrustedSender?: boolean | null | undefined;
-  modifiedAt?: string | null | undefined;
-  /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
-  pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesBatchResponsePostsItemPatternType | null | undefined;
-  /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
-  verifySender?: boolean | null | undefined;
-}
-export type SettingsAllowPoliciesBatchResponsePostsList =
-  Array<SettingsAllowPoliciesBatchResponsePostsItem>;
-export type SettingsAllowPoliciesBatchResponsePutsItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
-export interface SettingsAllowPoliciesBatchResponsePutsItem {
-  /** Allow policy identifier. */
-  id: string;
-  createdAt: string;
-  /** Use `modified_at` instead. */
-  lastModified: string;
-  comments?: string | null | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | null | undefined;
-  /** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
-  isAcceptableSender?: boolean | null | undefined;
-  /** Bypasses all detections for messages to this recipient. */
-  isExemptRecipient?: boolean | null | undefined;
-  /** Use `is_exempt_recipient` instead. */
-  isRecipient?: boolean | null | undefined;
-  isRegex?: boolean | null | undefined;
-  /** Use `is_trusted_sender` instead. */
-  isSender?: boolean | null | undefined;
-  /** Use `is_acceptable_sender` instead. */
-  isSpoof?: boolean | null | undefined;
-  /** Bypasses all detections and link following for messages from this sender. */
-  isTrustedSender?: boolean | null | undefined;
-  modifiedAt?: string | null | undefined;
-  /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. The API also rejects a pattern that equals a domain onboarded to the account, ignoring case. */
-  pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsAllowPoliciesBatchResponsePutsItemPatternType | null | undefined;
-  /** Enforce DMARC, SPF or DKIM authentication. When on, Email Security only honors policies that pass authentication. */
-  verifySender?: boolean | null | undefined;
-}
-export type SettingsAllowPoliciesBatchResponsePutsList =
-  Array<SettingsAllowPoliciesBatchResponsePutsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SettingsAllowPoliciesBatchResponse {
   deletes?: SettingsAllowPoliciesBatchResponseDeletesList | null | undefined;
-  patches?: SettingsAllowPoliciesBatchResponsePatchesList | null | undefined;
-  posts?: SettingsAllowPoliciesBatchResponsePostsList | null | undefined;
-  puts?: SettingsAllowPoliciesBatchResponsePutsList | null | undefined;
+  patches?: EmailSecurityAllowPolicyList | null | undefined;
+  posts?: EmailSecurityAllowPolicyList | null | undefined;
+  puts?: EmailSecurityAllowPolicyList | null | undefined;
 }
-export interface SettingsBlockSendersBatchRequestDeletesItem {
-  /** Blocked sender pattern identifier. */
-  id: string;
-}
+export type SettingsBlockSendersBatchRequestDeletesItem =
+  SettingsAllowPoliciesBatchRequestDeletesItem;
+/** IDs of the blocked sender patterns to delete. */
 export type SettingsBlockSendersBatchRequestDeletesList =
-  Array<SettingsBlockSendersBatchRequestDeletesItem>;
-export type SettingsBlockSendersBatchRequestPatchesItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
 export interface SettingsBlockSendersBatchRequestPatchesItem {
-  /** Blocked sender pattern identifier. */
-  id: string;
-  comments?: string | undefined;
-  createdAt?: string | undefined;
+  comments?: string | null | undefined;
   /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
+  expiresAt?: string | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal value. */
   isRegex?: boolean | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | undefined;
-  modifiedAt?: string | undefined;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
   pattern?: string | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsBlockSendersBatchRequestPatchesItemPatternType | (string & {}) | undefined;
+  patternType?: EmailSecurityPatternType | (string & {}) | undefined;
 }
+/** Partial updates to apply -- each entry carries the pattern's ID and only the fields to change. */
 export type SettingsBlockSendersBatchRequestPatchesList =
   Array<SettingsBlockSendersBatchRequestPatchesItem>;
-export type SettingsBlockSendersBatchRequestPostsItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
-export interface SettingsBlockSendersBatchRequestPostsItem {
-  /** Whether `pattern` is a regular expression instead of a literal value. */
-  isRegex: boolean;
-  /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
-  pattern: string;
-  /** Type of pattern matching. */
-  patternType: SettingsBlockSendersBatchRequestPostsItemPatternType | (string & {});
-  /** Blocked sender pattern identifier. */
-  id?: string | undefined;
-  comments?: string | undefined;
-  createdAt?: string | undefined;
-  /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | undefined;
-  modifiedAt?: string | undefined;
-}
+/** A blocked sender pattern. */
+export type EmailSecurityBlockedSenderInput = SettingsBlockSendersBatchRequestPatchesItem;
+/** Blocked sender patterns to create. */
 export type SettingsBlockSendersBatchRequestPostsList =
-  Array<SettingsBlockSendersBatchRequestPostsItem>;
-export type SettingsBlockSendersBatchRequestPutsItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
+  Array<SettingsBlockSendersBatchRequestPatchesItem>;
 export interface SettingsBlockSendersBatchRequestPutsItem {
-  /** Blocked sender pattern identifier. */
-  id: string;
+  comments?: string | null | undefined;
+  /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
+  expiresAt?: string | null | undefined;
   /** Whether `pattern` is a regular expression instead of a literal value. */
   isRegex: boolean;
   /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
   pattern: string;
-  /** Type of pattern matching. */
-  patternType: SettingsBlockSendersBatchRequestPutsItemPatternType | (string & {});
-  comments?: string | undefined;
-  createdAt?: string | undefined;
-  /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | undefined;
-  modifiedAt?: string | undefined;
+  patternType: EmailSecurityPatternType | (string & {});
 }
+/** Full replacements to apply -- each entry carries the pattern's ID and every field of its new value. */
 export type SettingsBlockSendersBatchRequestPutsList =
   Array<SettingsBlockSendersBatchRequestPutsItem>;
 export interface SettingsBlockSendersBatchRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** IDs of the blocked sender patterns to delete. */
   deletes: SettingsBlockSendersBatchRequestDeletesList;
@@ -4158,169 +3039,85 @@ export interface SettingsBlockSendersBatchRequest {
   /** Full replacements to apply -- each entry carries the pattern's ID and every field of its new value. */
   puts: SettingsBlockSendersBatchRequestPutsList;
 }
-export type SettingsBlockSendersBatchResponseDeletesItem =
-  SettingsBlockSendersBatchRequestDeletesItem;
+export type EmailSecurityDeletedBlockedSender = SettingsAllowPoliciesBatchRequestDeletesItem;
 export type SettingsBlockSendersBatchResponseDeletesList =
-  Array<SettingsBlockSendersBatchRequestDeletesItem>;
-export type SettingsBlockSendersBatchResponsePatchesItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
-export interface SettingsBlockSendersBatchResponsePatchesItem {
-  /** Blocked sender pattern identifier. */
-  id?: string | null | undefined;
-  comments?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | null | undefined;
-  /** Whether `pattern` is a regular expression instead of a literal value. */
-  isRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-  /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
-  pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsBlockSendersBatchResponsePatchesItemPatternType | null | undefined;
-}
-export type SettingsBlockSendersBatchResponsePatchesList =
-  Array<SettingsBlockSendersBatchResponsePatchesItem>;
-export type SettingsBlockSendersBatchResponsePostsItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
-export interface SettingsBlockSendersBatchResponsePostsItem {
-  /** Blocked sender pattern identifier. */
-  id?: string | null | undefined;
-  comments?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | null | undefined;
-  /** Whether `pattern` is a regular expression instead of a literal value. */
-  isRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-  /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
-  pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsBlockSendersBatchResponsePostsItemPatternType | null | undefined;
-}
-export type SettingsBlockSendersBatchResponsePostsList =
-  Array<SettingsBlockSendersBatchResponsePostsItem>;
-export type SettingsBlockSendersBatchResponsePutsItemPatternType =
-  | "EMAIL"
-  | "DOMAIN"
-  | "IP"
-  | "UNKNOWN";
-export interface SettingsBlockSendersBatchResponsePutsItem {
-  /** Blocked sender pattern identifier. */
-  id?: string | null | undefined;
-  comments?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  /** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | null | undefined;
-  /** Whether `pattern` is a regular expression instead of a literal value. */
-  isRegex?: boolean | null | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-  /** The pattern value to match. The format depends on `pattern_type`: a valid email address for EMAIL (e.g. `user@example.com`), a valid domain name for DOMAIN (e.g. `example.com`), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. `1.2.3.4`, `1.2.3.0/24`, `2606:4700:4700::1111`, or `2606:4700:4700::/48`); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents. */
-  pattern?: string | null | undefined;
-  /** Type of pattern matching. */
-  patternType?: SettingsBlockSendersBatchResponsePutsItemPatternType | null | undefined;
-}
-export type SettingsBlockSendersBatchResponsePutsList =
-  Array<SettingsBlockSendersBatchResponsePutsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
 export interface SettingsBlockSendersBatchResponse {
   deletes?: SettingsBlockSendersBatchResponseDeletesList | null | undefined;
-  patches?: SettingsBlockSendersBatchResponsePatchesList | null | undefined;
-  posts?: SettingsBlockSendersBatchResponsePostsList | null | undefined;
-  puts?: SettingsBlockSendersBatchResponsePutsList | null | undefined;
+  patches?: EmailSecurityBlockedSenderList | null | undefined;
+  posts?: EmailSecurityBlockedSenderList | null | undefined;
+  puts?: EmailSecurityBlockedSenderList | null | undefined;
 }
-export interface SettingsContentPoliciesBatchRequestDeletesItem {
-  /** Content policy identifier. */
-  id: string;
-}
+export type SettingsContentPoliciesBatchRequestDeletesItem =
+  SettingsAllowPoliciesBatchRequestDeletesItem;
+/** IDs of the content policies to delete. */
 export type SettingsContentPoliciesBatchRequestDeletesList =
-  Array<SettingsContentPoliciesBatchRequestDeletesItem>;
-export type SettingsContentPoliciesBatchRequestPatchesItemTargetsItem = "SUBJECT" | "BODY";
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
+/** Parts of the email the pattern is matched against. */
 export type SettingsContentPoliciesBatchRequestPatchesItemTargetsList = Array<
-  SettingsContentPoliciesBatchRequestPatchesItemTargetsItem | (string & {})
+  EmailSecurityContentPolicyTarget | (string & {})
 >;
 export interface SettingsContentPoliciesBatchRequestPatchesItem {
-  /** Content policy identifier. */
-  id: string;
-  createdAt?: string | undefined;
   /** Whether the policy is active. */
   enabled?: boolean | undefined;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
-  modifiedAt?: string | undefined;
+  expiresAt?: string | null | undefined;
   /** Human-readable name of the policy. */
   name?: string | undefined;
   /** Optional note describing the purpose of the policy. */
-  notes?: string | undefined;
+  notes?: string | null | undefined;
   /** Regular expression the policy matches against. */
   pattern?: string | undefined;
   /** Parts of the email the pattern is matched against. */
   targets?: SettingsContentPoliciesBatchRequestPatchesItemTargetsList | undefined;
 }
+/** Partial updates to apply -- each entry carries the policy's ID and only the fields to change. */
 export type SettingsContentPoliciesBatchRequestPatchesList =
   Array<SettingsContentPoliciesBatchRequestPatchesItem>;
-export type SettingsContentPoliciesBatchRequestPostsItemTargetsItem = "SUBJECT" | "BODY";
-export type SettingsContentPoliciesBatchRequestPostsItemTargetsList = Array<
-  SettingsContentPoliciesBatchRequestPostsItemTargetsItem | (string & {})
+/** Parts of the email the pattern is matched against. */
+export type EmailSecurityContentPolicyInputTargetsList = Array<
+  EmailSecurityContentPolicyTarget | (string & {})
 >;
-export interface SettingsContentPoliciesBatchRequestPostsItem {
+/** A content policy pattern that matches against the subject or body of an email. */
+export interface EmailSecurityContentPolicyInput {
   /** Whether the policy is active. */
-  enabled: boolean;
-  /** Human-readable name of the policy. */
-  name: string;
-  /** Regular expression the policy matches against. */
-  pattern: string;
-  /** Parts of the email the pattern is matched against. */
-  targets: SettingsContentPoliciesBatchRequestPostsItemTargetsList;
-  /** Content policy identifier. */
-  id?: string | undefined;
-  createdAt?: string | undefined;
+  enabled?: boolean | undefined;
   /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
-  modifiedAt?: string | undefined;
+  expiresAt?: string | null | undefined;
+  /** Human-readable name of the policy. */
+  name?: string | undefined;
   /** Optional note describing the purpose of the policy. */
-  notes?: string | undefined;
+  notes?: string | null | undefined;
+  /** Regular expression the policy matches against. */
+  pattern?: string | undefined;
+  /** Parts of the email the pattern is matched against. */
+  targets?: EmailSecurityContentPolicyInputTargetsList | undefined;
 }
-export type SettingsContentPoliciesBatchRequestPostsList =
-  Array<SettingsContentPoliciesBatchRequestPostsItem>;
-export type SettingsContentPoliciesBatchRequestPutsItemTargetsItem = "SUBJECT" | "BODY";
+/** Content policies to create. */
+export type SettingsContentPoliciesBatchRequestPostsList = Array<EmailSecurityContentPolicyInput>;
+/** Parts of the email the pattern is matched against. */
 export type SettingsContentPoliciesBatchRequestPutsItemTargetsList = Array<
-  SettingsContentPoliciesBatchRequestPutsItemTargetsItem | (string & {})
+  EmailSecurityContentPolicyTarget | (string & {})
 >;
 export interface SettingsContentPoliciesBatchRequestPutsItem {
-  /** Content policy identifier. */
-  id: string;
   /** Whether the policy is active. */
   enabled: boolean;
+  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
+  expiresAt?: string | null | undefined;
   /** Human-readable name of the policy. */
   name: string;
+  /** Optional note describing the purpose of the policy. */
+  notes?: string | null | undefined;
   /** Regular expression the policy matches against. */
   pattern: string;
   /** Parts of the email the pattern is matched against. */
   targets: SettingsContentPoliciesBatchRequestPutsItemTargetsList;
-  createdAt?: string | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | undefined;
-  modifiedAt?: string | undefined;
-  /** Optional note describing the purpose of the policy. */
-  notes?: string | undefined;
 }
+/** Full replacements to apply -- each entry carries the policy's ID and every field of its new value. */
 export type SettingsContentPoliciesBatchRequestPutsList =
   Array<SettingsContentPoliciesBatchRequestPutsItem>;
 export interface SettingsContentPoliciesBatchRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** IDs of the content policies to delete. */
   deletes: SettingsContentPoliciesBatchRequestDeletesList;
@@ -4331,136 +3128,44 @@ export interface SettingsContentPoliciesBatchRequest {
   /** Full replacements to apply -- each entry carries the policy's ID and every field of its new value. */
   puts: SettingsContentPoliciesBatchRequestPutsList;
 }
-export type SettingsContentPoliciesBatchResponseDeletesItem =
-  SettingsContentPoliciesBatchRequestDeletesItem;
+export type EmailSecurityDeletedContentPolicy = SettingsAllowPoliciesBatchRequestDeletesItem;
 export type SettingsContentPoliciesBatchResponseDeletesList =
-  Array<SettingsContentPoliciesBatchRequestDeletesItem>;
-export type SettingsContentPoliciesBatchResponsePatchesItemTargetsItem = "SUBJECT" | "BODY";
-export type SettingsContentPoliciesBatchResponsePatchesItemTargetsList =
-  Array<SettingsContentPoliciesBatchResponsePatchesItemTargetsItem>;
-export interface SettingsContentPoliciesBatchResponsePatchesItem {
-  /** Content policy identifier. */
-  id?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  /** Whether the policy is active. */
-  enabled?: boolean | null | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-  /** Human-readable name of the policy. */
-  name?: string | null | undefined;
-  /** Optional note describing the purpose of the policy. */
-  notes?: string | null | undefined;
-  /** Regular expression the policy matches against. */
-  pattern?: string | null | undefined;
-  /** Parts of the email the pattern is matched against. */
-  targets?: SettingsContentPoliciesBatchResponsePatchesItemTargetsList | null | undefined;
-}
-export type SettingsContentPoliciesBatchResponsePatchesList =
-  Array<SettingsContentPoliciesBatchResponsePatchesItem>;
-export type SettingsContentPoliciesBatchResponsePostsItemTargetsItem = "SUBJECT" | "BODY";
-export type SettingsContentPoliciesBatchResponsePostsItemTargetsList =
-  Array<SettingsContentPoliciesBatchResponsePostsItemTargetsItem>;
-export interface SettingsContentPoliciesBatchResponsePostsItem {
-  /** Content policy identifier. */
-  id?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  /** Whether the policy is active. */
-  enabled?: boolean | null | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-  /** Human-readable name of the policy. */
-  name?: string | null | undefined;
-  /** Optional note describing the purpose of the policy. */
-  notes?: string | null | undefined;
-  /** Regular expression the policy matches against. */
-  pattern?: string | null | undefined;
-  /** Parts of the email the pattern is matched against. */
-  targets?: SettingsContentPoliciesBatchResponsePostsItemTargetsList | null | undefined;
-}
-export type SettingsContentPoliciesBatchResponsePostsList =
-  Array<SettingsContentPoliciesBatchResponsePostsItem>;
-export type SettingsContentPoliciesBatchResponsePutsItemTargetsItem = "SUBJECT" | "BODY";
-export type SettingsContentPoliciesBatchResponsePutsItemTargetsList =
-  Array<SettingsContentPoliciesBatchResponsePutsItemTargetsItem>;
-export interface SettingsContentPoliciesBatchResponsePutsItem {
-  /** Content policy identifier. */
-  id?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  /** Whether the policy is active. */
-  enabled?: boolean | null | undefined;
-  /** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
-  expiresAt?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-  /** Human-readable name of the policy. */
-  name?: string | null | undefined;
-  /** Optional note describing the purpose of the policy. */
-  notes?: string | null | undefined;
-  /** Regular expression the policy matches against. */
-  pattern?: string | null | undefined;
-  /** Parts of the email the pattern is matched against. */
-  targets?: SettingsContentPoliciesBatchResponsePutsItemTargetsList | null | undefined;
-}
-export type SettingsContentPoliciesBatchResponsePutsList =
-  Array<SettingsContentPoliciesBatchResponsePutsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
 export interface SettingsContentPoliciesBatchResponse {
   deletes?: SettingsContentPoliciesBatchResponseDeletesList | null | undefined;
-  patches?: SettingsContentPoliciesBatchResponsePatchesList | null | undefined;
-  posts?: SettingsContentPoliciesBatchResponsePostsList | null | undefined;
-  puts?: SettingsContentPoliciesBatchResponsePutsList | null | undefined;
+  patches?: EmailSecurityContentPolicyList | null | undefined;
+  posts?: EmailSecurityContentPolicyList | null | undefined;
+  puts?: EmailSecurityContentPolicyList | null | undefined;
 }
-export interface SettingsDomainsBatchRequestDeletesItem {
-  /** Domain identifier. */
-  id: string;
-}
-export type SettingsDomainsBatchRequestDeletesList = Array<SettingsDomainsBatchRequestDeletesItem>;
-export type SettingsDomainsBatchRequestPatchesItemAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
+export type SettingsDomainsBatchRequestDeletesItem = SettingsAllowPoliciesBatchRequestDeletesItem;
+/** IDs of the domains to remove protection from. */
+export type SettingsDomainsBatchRequestDeletesList =
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
+/** Delivery modes to onboard the domain through. */
 export type SettingsDomainsBatchRequestPatchesItemAllowedDeliveryModesList = Array<
-  SettingsDomainsBatchRequestPatchesItemAllowedDeliveryModesItem | (string & {})
+  EmailSecurityDeliveryMode | (string & {})
 >;
-export type SettingsDomainsBatchRequestPatchesItemDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
+/** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
 export type SettingsDomainsBatchRequestPatchesItemDropDispositionsList = Array<
-  SettingsDomainsBatchRequestPatchesItemDropDispositionsItem | (string & {})
+  EmailSecurityDispositionLabel | (string & {})
 >;
+/** The mailbox folder to scan, for API-scanning domains. */
 export type SettingsDomainsBatchRequestPatchesItemFolder = "AllItems" | "Inbox";
+/** Source IP ranges mail is accepted from. Any other source is rejected. */
 export type SettingsDomainsBatchRequestPatchesItemIpRestrictionsList = Array<string>;
-export type SettingsDomainsBatchRequestPatchesItemRegionsItem =
-  | "GLOBAL"
-  | "AU"
-  | "DE"
-  | "IN"
-  | "US";
+/** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
 export type SettingsDomainsBatchRequestPatchesItemRegionsList = Array<
-  SettingsDomainsBatchRequestPatchesItemRegionsItem | (string & {})
+  EmailSecurityRegion | (string & {})
 >;
 export interface SettingsDomainsBatchRequestPatchesItem {
-  /** Domain identifier. */
-  id: string;
   /** Delivery modes to onboard the domain through. */
   allowedDeliveryModes?: SettingsDomainsBatchRequestPatchesItemAllowedDeliveryModesList | undefined;
   /** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
   dropDispositions?: SettingsDomainsBatchRequestPatchesItemDropDispositionsList | undefined;
   /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsBatchRequestPatchesItemFolder | (string & {}) | undefined;
+  folder?: SettingsDomainsBatchRequestPatchesItemFolder | (string & {}) | null | undefined;
   /** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. */
-  integrationId?: string | undefined;
+  integrationId?: string | null | undefined;
   /** Source IP ranges mail is accepted from. Any other source is rejected. */
   ipRestrictions?: SettingsDomainsBatchRequestPatchesItemIpRestrictionsList | undefined;
   /** Number of hops to trace back through received headers when reconstructing the original message (1-20). */
@@ -4473,118 +3178,93 @@ export interface SettingsDomainsBatchRequestPatchesItem {
   requireTlsOutbound?: boolean | undefined;
   /** The mail transport hostname for MX/Inline delivery -- the MX record Cloudflare delivers email to (e.g. `mx.example.com`). */
   transport?: string | undefined;
+  id: string;
 }
+/** Partial updates to apply -- each entry carries the domain's ID and only the fields to change. */
 export type SettingsDomainsBatchRequestPatchesList = Array<SettingsDomainsBatchRequestPatchesItem>;
-export type SettingsDomainsBatchRequestPostsItemAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsBatchRequestPostsItemAllowedDeliveryModesList = Array<
-  SettingsDomainsBatchRequestPostsItemAllowedDeliveryModesItem | (string & {})
+/** Delivery modes to onboard the domain through. */
+export type EmailSecurityCreateDomainAllowedDeliveryModesList = Array<
+  EmailSecurityDeliveryMode | (string & {})
 >;
-export type SettingsDomainsBatchRequestPostsItemDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type SettingsDomainsBatchRequestPostsItemDropDispositionsList = Array<
-  SettingsDomainsBatchRequestPostsItemDropDispositionsItem | (string & {})
+/** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
+export type EmailSecurityCreateDomainDropDispositionsList = Array<
+  EmailSecurityDispositionLabel | (string & {})
 >;
-export type SettingsDomainsBatchRequestPostsItemIpRestrictionsList = Array<string>;
-export type SettingsDomainsBatchRequestPostsItemRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type SettingsDomainsBatchRequestPostsItemRegionsList = Array<
-  SettingsDomainsBatchRequestPostsItemRegionsItem | (string & {})
->;
-export type SettingsDomainsBatchRequestPostsItemFolder = "AllItems" | "Inbox";
-export interface SettingsDomainsBatchRequestPostsItem {
+/** The mailbox folder to scan, for API-scanning domains. */
+export type EmailSecurityCreateDomainFolder = "AllItems" | "Inbox";
+/** Source IP ranges mail is accepted from. Any other source is rejected. */
+export type EmailSecurityCreateDomainIpRestrictionsList = Array<string>;
+/** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
+export type EmailSecurityCreateDomainRegionsList = Array<EmailSecurityRegion | (string & {})>;
+export interface EmailSecurityCreateDomain {
   /** Delivery modes to onboard the domain through. */
-  allowedDeliveryModes: SettingsDomainsBatchRequestPostsItemAllowedDeliveryModesList;
+  allowedDeliveryModes: EmailSecurityCreateDomainAllowedDeliveryModesList;
   /** The email domain to protect. */
   domain: string;
   /** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
-  dropDispositions: SettingsDomainsBatchRequestPostsItemDropDispositionsList;
-  /** Source IP ranges mail is accepted from. Any other source is rejected. */
-  ipRestrictions: SettingsDomainsBatchRequestPostsItemIpRestrictionsList;
-  /** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
-  regions: SettingsDomainsBatchRequestPostsItemRegionsList;
+  dropDispositions: EmailSecurityCreateDomainDropDispositionsList;
   /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsBatchRequestPostsItemFolder | (string & {}) | undefined;
+  folder?: EmailSecurityCreateDomainFolder | (string & {}) | null | undefined;
   /** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. */
-  integrationId?: string | undefined;
+  integrationId?: string | null | undefined;
+  /** Source IP ranges mail is accepted from. Any other source is rejected. */
+  ipRestrictions: EmailSecurityCreateDomainIpRestrictionsList;
   /** Number of hops to trace back through received headers when reconstructing the original message (1-20). */
-  lookbackHops?: number | undefined;
+  lookbackHops?: number | null | undefined;
+  /** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
+  regions: EmailSecurityCreateDomainRegionsList;
   /** Require TLS on inbound connections. */
-  requireTlsInbound?: boolean | undefined;
+  requireTlsInbound?: boolean | null | undefined;
   /** Require TLS on outbound connections. */
-  requireTlsOutbound?: boolean | undefined;
+  requireTlsOutbound?: boolean | null | undefined;
   /** The mail transport hostname for MX/Inline delivery -- the MX record Cloudflare delivers email to (e.g. `mx.example.com`). */
-  transport?: string | undefined;
+  transport?: string | null | undefined;
 }
-export type SettingsDomainsBatchRequestPostsList = Array<SettingsDomainsBatchRequestPostsItem>;
-export type SettingsDomainsBatchRequestPutsItemAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
+/** Domains to add protection for. */
+export type SettingsDomainsBatchRequestPostsList = Array<EmailSecurityCreateDomain>;
+/** Delivery modes to onboard the domain through. */
 export type SettingsDomainsBatchRequestPutsItemAllowedDeliveryModesList = Array<
-  SettingsDomainsBatchRequestPutsItemAllowedDeliveryModesItem | (string & {})
+  EmailSecurityDeliveryMode | (string & {})
 >;
-export type SettingsDomainsBatchRequestPutsItemDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
+/** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
 export type SettingsDomainsBatchRequestPutsItemDropDispositionsList = Array<
-  SettingsDomainsBatchRequestPutsItemDropDispositionsItem | (string & {})
+  EmailSecurityDispositionLabel | (string & {})
 >;
-export type SettingsDomainsBatchRequestPutsItemIpRestrictionsList = Array<string>;
-export type SettingsDomainsBatchRequestPutsItemRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type SettingsDomainsBatchRequestPutsItemRegionsList = Array<
-  SettingsDomainsBatchRequestPutsItemRegionsItem | (string & {})
->;
+/** The mailbox folder to scan, for API-scanning domains. */
 export type SettingsDomainsBatchRequestPutsItemFolder = "AllItems" | "Inbox";
+/** Source IP ranges mail is accepted from. Any other source is rejected. */
+export type SettingsDomainsBatchRequestPutsItemIpRestrictionsList = Array<string>;
+/** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
+export type SettingsDomainsBatchRequestPutsItemRegionsList = Array<
+  EmailSecurityRegion | (string & {})
+>;
 export interface SettingsDomainsBatchRequestPutsItem {
-  /** Domain identifier. */
-  id: string;
   /** Delivery modes to onboard the domain through. */
   allowedDeliveryModes: SettingsDomainsBatchRequestPutsItemAllowedDeliveryModesList;
   /** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
   dropDispositions: SettingsDomainsBatchRequestPutsItemDropDispositionsList;
+  /** The mailbox folder to scan, for API-scanning domains. */
+  folder?: SettingsDomainsBatchRequestPutsItemFolder | (string & {}) | null | undefined;
+  /** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. */
+  integrationId?: string | null | undefined;
   /** Source IP ranges mail is accepted from. Any other source is rejected. */
   ipRestrictions: SettingsDomainsBatchRequestPutsItemIpRestrictionsList;
+  /** Number of hops to trace back through received headers when reconstructing the original message (1-20). */
+  lookbackHops?: number | null | undefined;
   /** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
   regions: SettingsDomainsBatchRequestPutsItemRegionsList;
-  /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsBatchRequestPutsItemFolder | (string & {}) | undefined;
-  /** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. */
-  integrationId?: string | undefined;
-  /** Number of hops to trace back through received headers when reconstructing the original message (1-20). */
-  lookbackHops?: number | undefined;
   /** Require TLS on inbound connections. */
-  requireTlsInbound?: boolean | undefined;
+  requireTlsInbound?: boolean | null | undefined;
   /** Require TLS on outbound connections. */
-  requireTlsOutbound?: boolean | undefined;
+  requireTlsOutbound?: boolean | null | undefined;
   /** The mail transport hostname for MX/Inline delivery -- the MX record Cloudflare delivers email to (e.g. `mx.example.com`). */
-  transport?: string | undefined;
+  transport?: string | null | undefined;
+  id: string;
 }
+/** Full replacements to apply -- each entry carries the domain's ID and every field of its new value. */
 export type SettingsDomainsBatchRequestPutsList = Array<SettingsDomainsBatchRequestPutsItem>;
 export interface SettingsDomainsBatchRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** IDs of the domains to remove protection from. */
   deletes: SettingsDomainsBatchRequestDeletesList;
@@ -4595,297 +3275,52 @@ export interface SettingsDomainsBatchRequest {
   /** Full replacements to apply -- each entry carries the domain's ID and every field of its new value. */
   puts: SettingsDomainsBatchRequestPutsList;
 }
-export type SettingsDomainsBatchResponseDeletesItem = SettingsDomainsBatchRequestDeletesItem;
-export type SettingsDomainsBatchResponseDeletesList = Array<SettingsDomainsBatchRequestDeletesItem>;
-export type SettingsDomainsBatchResponsePatchesItemAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsBatchResponsePatchesItemAllowedDeliveryModesList =
-  Array<SettingsDomainsBatchResponsePatchesItemAllowedDeliveryModesItem>;
-export type SettingsDomainsBatchResponsePatchesItemAuthorization =
-  CreateSettingsDomainResponseAuthorization;
-export type SettingsDomainsBatchResponsePatchesItemDmarcStatus = "none" | "good" | "invalid";
-export type SettingsDomainsBatchResponsePatchesItemDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type SettingsDomainsBatchResponsePatchesItemDropDispositionsList =
-  Array<SettingsDomainsBatchResponsePatchesItemDropDispositionsItem>;
-export type SettingsDomainsBatchResponsePatchesItemEmailsProcessed =
-  CreateSettingsDomainResponseEmailsProcessed;
-export type SettingsDomainsBatchResponsePatchesItemFolder = "AllItems" | "Inbox";
-export type SettingsDomainsBatchResponsePatchesItemInboxProvider = "Microsoft" | "Google";
-export type SettingsDomainsBatchResponsePatchesItemIpRestrictionsList = Array<string>;
-export type SettingsDomainsBatchResponsePatchesItemRegionsItem =
-  | "GLOBAL"
-  | "AU"
-  | "DE"
-  | "IN"
-  | "US";
-export type SettingsDomainsBatchResponsePatchesItemRegionsList =
-  Array<SettingsDomainsBatchResponsePatchesItemRegionsItem>;
-export type SettingsDomainsBatchResponsePatchesItemSpfStatus =
-  | "none"
-  | "good"
-  | "neutral"
-  | "open"
-  | "invalid";
-export type SettingsDomainsBatchResponsePatchesItemStatus =
-  | "PENDING"
-  | "ACTIVE"
-  | "FAILED"
-  | "TIMEOUT";
-export interface SettingsDomainsBatchResponsePatchesItem {
-  /** Domain identifier. */
-  id?: string | null | undefined;
-  allowedDeliveryModes?:
-    | SettingsDomainsBatchResponsePatchesItemAllowedDeliveryModesList
-    | null
-    | undefined;
-  authorization?: CreateSettingsDomainResponseAuthorization | null | undefined;
-  createdAt?: string | null | undefined;
-  dmarcStatus?: SettingsDomainsBatchResponsePatchesItemDmarcStatus | null | undefined;
-  domain?: string | null | undefined;
-  dropDispositions?: SettingsDomainsBatchResponsePatchesItemDropDispositionsList | null | undefined;
-  emailsProcessed?: CreateSettingsDomainResponseEmailsProcessed | null | undefined;
-  /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsBatchResponsePatchesItemFolder | null | undefined;
-  inboxProvider?: SettingsDomainsBatchResponsePatchesItemInboxProvider | null | undefined;
-  integrationId?: string | null | undefined;
-  ipRestrictions?: SettingsDomainsBatchResponsePatchesItemIpRestrictionsList | null | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | null | undefined;
-  lookbackHops?: number | null | undefined;
-  modifiedAt?: string | null | undefined;
-  o365TenantId?: string | null | undefined;
-  regions?: SettingsDomainsBatchResponsePatchesItemRegionsList | null | undefined;
-  requireTlsInbound?: boolean | null | undefined;
-  requireTlsOutbound?: boolean | null | undefined;
-  spfStatus?: SettingsDomainsBatchResponsePatchesItemSpfStatus | null | undefined;
-  status?: SettingsDomainsBatchResponsePatchesItemStatus | null | undefined;
-  transport?: string | null | undefined;
-}
-export type SettingsDomainsBatchResponsePatchesList =
-  Array<SettingsDomainsBatchResponsePatchesItem>;
-export type SettingsDomainsBatchResponsePostsItemAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsBatchResponsePostsItemAllowedDeliveryModesList =
-  Array<SettingsDomainsBatchResponsePostsItemAllowedDeliveryModesItem>;
-export type SettingsDomainsBatchResponsePostsItemAuthorization =
-  CreateSettingsDomainResponseAuthorization;
-export type SettingsDomainsBatchResponsePostsItemDmarcStatus = "none" | "good" | "invalid";
-export type SettingsDomainsBatchResponsePostsItemDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type SettingsDomainsBatchResponsePostsItemDropDispositionsList =
-  Array<SettingsDomainsBatchResponsePostsItemDropDispositionsItem>;
-export type SettingsDomainsBatchResponsePostsItemEmailsProcessed =
-  CreateSettingsDomainResponseEmailsProcessed;
-export type SettingsDomainsBatchResponsePostsItemFolder = "AllItems" | "Inbox";
-export type SettingsDomainsBatchResponsePostsItemInboxProvider = "Microsoft" | "Google";
-export type SettingsDomainsBatchResponsePostsItemIpRestrictionsList = Array<string>;
-export type SettingsDomainsBatchResponsePostsItemRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type SettingsDomainsBatchResponsePostsItemRegionsList =
-  Array<SettingsDomainsBatchResponsePostsItemRegionsItem>;
-export type SettingsDomainsBatchResponsePostsItemSpfStatus =
-  | "none"
-  | "good"
-  | "neutral"
-  | "open"
-  | "invalid";
-export type SettingsDomainsBatchResponsePostsItemStatus =
-  | "PENDING"
-  | "ACTIVE"
-  | "FAILED"
-  | "TIMEOUT";
-export interface SettingsDomainsBatchResponsePostsItem {
-  /** Domain identifier. */
-  id?: string | null | undefined;
-  allowedDeliveryModes?:
-    | SettingsDomainsBatchResponsePostsItemAllowedDeliveryModesList
-    | null
-    | undefined;
-  authorization?: CreateSettingsDomainResponseAuthorization | null | undefined;
-  createdAt?: string | null | undefined;
-  dmarcStatus?: SettingsDomainsBatchResponsePostsItemDmarcStatus | null | undefined;
-  domain?: string | null | undefined;
-  dropDispositions?: SettingsDomainsBatchResponsePostsItemDropDispositionsList | null | undefined;
-  emailsProcessed?: CreateSettingsDomainResponseEmailsProcessed | null | undefined;
-  /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsBatchResponsePostsItemFolder | null | undefined;
-  inboxProvider?: SettingsDomainsBatchResponsePostsItemInboxProvider | null | undefined;
-  integrationId?: string | null | undefined;
-  ipRestrictions?: SettingsDomainsBatchResponsePostsItemIpRestrictionsList | null | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | null | undefined;
-  lookbackHops?: number | null | undefined;
-  modifiedAt?: string | null | undefined;
-  o365TenantId?: string | null | undefined;
-  regions?: SettingsDomainsBatchResponsePostsItemRegionsList | null | undefined;
-  requireTlsInbound?: boolean | null | undefined;
-  requireTlsOutbound?: boolean | null | undefined;
-  spfStatus?: SettingsDomainsBatchResponsePostsItemSpfStatus | null | undefined;
-  status?: SettingsDomainsBatchResponsePostsItemStatus | null | undefined;
-  transport?: string | null | undefined;
-}
-export type SettingsDomainsBatchResponsePostsList = Array<SettingsDomainsBatchResponsePostsItem>;
-export type SettingsDomainsBatchResponsePutsItemAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type SettingsDomainsBatchResponsePutsItemAllowedDeliveryModesList =
-  Array<SettingsDomainsBatchResponsePutsItemAllowedDeliveryModesItem>;
-export type SettingsDomainsBatchResponsePutsItemAuthorization =
-  CreateSettingsDomainResponseAuthorization;
-export type SettingsDomainsBatchResponsePutsItemDmarcStatus = "none" | "good" | "invalid";
-export type SettingsDomainsBatchResponsePutsItemDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type SettingsDomainsBatchResponsePutsItemDropDispositionsList =
-  Array<SettingsDomainsBatchResponsePutsItemDropDispositionsItem>;
-export type SettingsDomainsBatchResponsePutsItemEmailsProcessed =
-  CreateSettingsDomainResponseEmailsProcessed;
-export type SettingsDomainsBatchResponsePutsItemFolder = "AllItems" | "Inbox";
-export type SettingsDomainsBatchResponsePutsItemInboxProvider = "Microsoft" | "Google";
-export type SettingsDomainsBatchResponsePutsItemIpRestrictionsList = Array<string>;
-export type SettingsDomainsBatchResponsePutsItemRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type SettingsDomainsBatchResponsePutsItemRegionsList =
-  Array<SettingsDomainsBatchResponsePutsItemRegionsItem>;
-export type SettingsDomainsBatchResponsePutsItemSpfStatus =
-  | "none"
-  | "good"
-  | "neutral"
-  | "open"
-  | "invalid";
-export type SettingsDomainsBatchResponsePutsItemStatus =
-  | "PENDING"
-  | "ACTIVE"
-  | "FAILED"
-  | "TIMEOUT";
-export interface SettingsDomainsBatchResponsePutsItem {
-  /** Domain identifier. */
-  id?: string | null | undefined;
-  allowedDeliveryModes?:
-    | SettingsDomainsBatchResponsePutsItemAllowedDeliveryModesList
-    | null
-    | undefined;
-  authorization?: CreateSettingsDomainResponseAuthorization | null | undefined;
-  createdAt?: string | null | undefined;
-  dmarcStatus?: SettingsDomainsBatchResponsePutsItemDmarcStatus | null | undefined;
-  domain?: string | null | undefined;
-  dropDispositions?: SettingsDomainsBatchResponsePutsItemDropDispositionsList | null | undefined;
-  emailsProcessed?: CreateSettingsDomainResponseEmailsProcessed | null | undefined;
-  /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: SettingsDomainsBatchResponsePutsItemFolder | null | undefined;
-  inboxProvider?: SettingsDomainsBatchResponsePutsItemInboxProvider | null | undefined;
-  integrationId?: string | null | undefined;
-  ipRestrictions?: SettingsDomainsBatchResponsePutsItemIpRestrictionsList | null | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | null | undefined;
-  lookbackHops?: number | null | undefined;
-  modifiedAt?: string | null | undefined;
-  o365TenantId?: string | null | undefined;
-  regions?: SettingsDomainsBatchResponsePutsItemRegionsList | null | undefined;
-  requireTlsInbound?: boolean | null | undefined;
-  requireTlsOutbound?: boolean | null | undefined;
-  spfStatus?: SettingsDomainsBatchResponsePutsItemSpfStatus | null | undefined;
-  status?: SettingsDomainsBatchResponsePutsItemStatus | null | undefined;
-  transport?: string | null | undefined;
-}
-export type SettingsDomainsBatchResponsePutsList = Array<SettingsDomainsBatchResponsePutsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type EmailSecurityDeletedDomain = SettingsAllowPoliciesBatchRequestDeletesItem;
+export type SettingsDomainsBatchResponseDeletesList =
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
 export interface SettingsDomainsBatchResponse {
   deletes: SettingsDomainsBatchResponseDeletesList;
-  patches: SettingsDomainsBatchResponsePatchesList;
-  posts: SettingsDomainsBatchResponsePostsList;
-  puts: SettingsDomainsBatchResponsePutsList;
+  patches: EmailSecurityDomainList;
+  posts: EmailSecurityDomainList;
+  puts: EmailSecurityDomainList;
 }
+export type SettingsDomainsBulkDeleteRequestBodyItem = SettingsAllowPoliciesBatchRequestDeletesItem;
+export type SettingsDomainsBulkDeleteRequestBodyList =
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
 export interface SettingsDomainsBulkDeleteRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
+  body: SettingsDomainsBulkDeleteRequestBodyList;
 }
-export type SettingsDomainsBulkDeleteResultItem = SettingsDomainsBatchRequestDeletesItem;
-export type SettingsDomainsBulkDeleteResultList = Array<SettingsDomainsBatchRequestDeletesItem>;
-export type SettingsDomainsBulkDeleteResponse = SettingsDomainsBulkDeleteResultList;
-export interface SettingsTrustedDomainsBatchRequestDeletesItem {
-  /** Trusted domain identifier. */
-  id: string;
-}
+export type SettingsDomainsBulkDeleteResponseBodyList =
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
+export type SettingsDomainsBulkDeleteResponse = SettingsDomainsBulkDeleteResponseBodyList;
+export type SettingsTrustedDomainsBatchRequestDeletesItem =
+  SettingsAllowPoliciesBatchRequestDeletesItem;
+/** IDs of the trusted domain patterns to delete. */
 export type SettingsTrustedDomainsBatchRequestDeletesList =
-  Array<SettingsTrustedDomainsBatchRequestDeletesItem>;
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
 export interface SettingsTrustedDomainsBatchRequestPatchesItem {
-  /** Trusted domain identifier. */
-  id: string;
-  comments?: string | undefined;
-  createdAt?: string | undefined;
+  comments?: string | null | undefined;
   /** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
   isRecent?: boolean | undefined;
   /** Whether `pattern` is a regular expression instead of a literal domain. */
   isRegex?: boolean | undefined;
   /** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition. */
   isSimilarity?: boolean | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | undefined;
-  modifiedAt?: string | undefined;
   /** The domain pattern to trust, e.g. `example.com`. */
   pattern?: string | undefined;
 }
+/** Partial updates to apply -- each entry carries the pattern's ID and only the fields to change. */
 export type SettingsTrustedDomainsBatchRequestPatchesList =
   Array<SettingsTrustedDomainsBatchRequestPatchesItem>;
-export interface SettingsTrustedDomainsBatchRequestPostsItem {
-  /** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
-  isRecent: boolean;
-  /** Whether `pattern` is a regular expression instead of a literal domain. */
-  isRegex: boolean;
-  /** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition. */
-  isSimilarity: boolean;
-  /** The domain pattern to trust, e.g. `example.com`. */
-  pattern: string;
-  /** Trusted domain identifier. */
-  id?: string | undefined;
-  comments?: string | undefined;
-  createdAt?: string | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | undefined;
-  modifiedAt?: string | undefined;
-}
+/** A trusted email domain. */
+export type EmailSecurityTrustedDomainInput = SettingsTrustedDomainsBatchRequestPatchesItem;
+/** Trusted domain patterns to create. */
 export type SettingsTrustedDomainsBatchRequestPostsList =
-  Array<SettingsTrustedDomainsBatchRequestPostsItem>;
+  Array<SettingsTrustedDomainsBatchRequestPatchesItem>;
 export interface SettingsTrustedDomainsBatchRequestPutsItem {
-  /** Trusted domain identifier. */
-  id: string;
+  comments?: string | null | undefined;
   /** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
   isRecent: boolean;
   /** Whether `pattern` is a regular expression instead of a literal domain. */
@@ -4894,16 +3329,12 @@ export interface SettingsTrustedDomainsBatchRequestPutsItem {
   isSimilarity: boolean;
   /** The domain pattern to trust, e.g. `example.com`. */
   pattern: string;
-  comments?: string | undefined;
-  createdAt?: string | undefined;
-  /** Use `modified_at` instead. */
-  lastModified?: string | undefined;
-  modifiedAt?: string | undefined;
 }
+/** Full replacements to apply -- each entry carries the pattern's ID and every field of its new value. */
 export type SettingsTrustedDomainsBatchRequestPutsList =
   Array<SettingsTrustedDomainsBatchRequestPutsItem>;
 export interface SettingsTrustedDomainsBatchRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** IDs of the trusted domain patterns to delete. */
   deletes: SettingsTrustedDomainsBatchRequestDeletesList;
@@ -4914,57 +3345,31 @@ export interface SettingsTrustedDomainsBatchRequest {
   /** Full replacements to apply -- each entry carries the pattern's ID and every field of its new value. */
   puts: SettingsTrustedDomainsBatchRequestPutsList;
 }
-export type SettingsTrustedDomainsBatchResponseDeletesItem =
-  SettingsTrustedDomainsBatchRequestDeletesItem;
+export type EmailSecurityDeletedTrustedDomain = SettingsAllowPoliciesBatchRequestDeletesItem;
 export type SettingsTrustedDomainsBatchResponseDeletesList =
-  Array<SettingsTrustedDomainsBatchRequestDeletesItem>;
-export type SettingsTrustedDomainsBatchResponsePatchesItem = SettingsTrustedDomainsListResultItem;
-export type SettingsTrustedDomainsBatchResponsePatchesList =
-  Array<SettingsTrustedDomainsListResultItem>;
-export type SettingsTrustedDomainsBatchResponsePostsItem = SettingsTrustedDomainsListResultItem;
-export type SettingsTrustedDomainsBatchResponsePostsList =
-  Array<SettingsTrustedDomainsListResultItem>;
-export type SettingsTrustedDomainsBatchResponsePutsItem = SettingsTrustedDomainsListResultItem;
-export type SettingsTrustedDomainsBatchResponsePutsList =
-  Array<SettingsTrustedDomainsListResultItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+  Array<SettingsAllowPoliciesBatchRequestDeletesItem>;
 export interface SettingsTrustedDomainsBatchResponse {
   deletes?: SettingsTrustedDomainsBatchResponseDeletesList | null | undefined;
-  patches?: SettingsTrustedDomainsBatchResponsePatchesList | null | undefined;
-  posts?: SettingsTrustedDomainsBatchResponsePostsList | null | undefined;
-  puts?: SettingsTrustedDomainsBatchResponsePutsList | null | undefined;
+  patches?: EmailSecurityTrustedDomainList | null | undefined;
+  posts?: EmailSecurityTrustedDomainList | null | undefined;
+  puts?: EmailSecurityTrustedDomainList | null | undefined;
 }
-export type UpdateSettingsDomainRequestAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
+/** Delivery modes to onboard the domain through. */
 export type UpdateSettingsDomainRequestAllowedDeliveryModesList = Array<
-  UpdateSettingsDomainRequestAllowedDeliveryModesItem | (string & {})
+  EmailSecurityDeliveryMode | (string & {})
 >;
-export type UpdateSettingsDomainRequestDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
+/** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
 export type UpdateSettingsDomainRequestDropDispositionsList = Array<
-  UpdateSettingsDomainRequestDropDispositionsItem | (string & {})
+  EmailSecurityDispositionLabel | (string & {})
 >;
-export type UpdateSettingsDomainRequestIpRestrictionsList = Array<string>;
-export type UpdateSettingsDomainRequestRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type UpdateSettingsDomainRequestRegionsList = Array<
-  UpdateSettingsDomainRequestRegionsItem | (string & {})
->;
+/** The mailbox folder to scan, for API-scanning domains. */
 export type UpdateSettingsDomainRequestFolder = "AllItems" | "Inbox";
+/** Source IP ranges mail is accepted from. Any other source is rejected. */
+export type UpdateSettingsDomainRequestIpRestrictionsList = Array<string>;
+/** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
+export type UpdateSettingsDomainRequestRegionsList = Array<EmailSecurityRegion | (string & {})>;
 export interface UpdateSettingsDomainRequest {
-  /** Identifier. */
+  /** Account identifier tag. */
   accountId: string;
   /** Domain identifier. */
   domainId: string;
@@ -4972,78 +3377,45 @@ export interface UpdateSettingsDomainRequest {
   allowedDeliveryModes: UpdateSettingsDomainRequestAllowedDeliveryModesList;
   /** Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`. */
   dropDispositions: UpdateSettingsDomainRequestDropDispositionsList;
+  /** The mailbox folder to scan, for API-scanning domains. */
+  folder?: UpdateSettingsDomainRequestFolder | (string & {}) | null | undefined;
+  /** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. */
+  integrationId?: string | null | undefined;
   /** Source IP ranges mail is accepted from. Any other source is rejected. */
   ipRestrictions: UpdateSettingsDomainRequestIpRestrictionsList;
+  /** Number of hops to trace back through received headers when reconstructing the original message (1-20). */
+  lookbackHops?: number | null | undefined;
   /** Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`. */
   regions: UpdateSettingsDomainRequestRegionsList;
-  /** The mailbox folder to scan, for API-scanning domains. */
-  folder?: UpdateSettingsDomainRequestFolder | (string & {}) | undefined;
-  /** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. */
-  integrationId?: string | undefined;
-  /** Number of hops to trace back through received headers when reconstructing the original message (1-20). */
-  lookbackHops?: number | undefined;
   /** Require TLS on inbound connections. */
-  requireTlsInbound?: boolean | undefined;
+  requireTlsInbound?: boolean | null | undefined;
   /** Require TLS on outbound connections. */
-  requireTlsOutbound?: boolean | undefined;
+  requireTlsOutbound?: boolean | null | undefined;
   /** The mail transport hostname for MX/Inline delivery -- the MX record Cloudflare delivers email to (e.g. `mx.example.com`). */
-  transport?: string | undefined;
+  transport?: string | null | undefined;
 }
-export type UpdateSettingsDomainResponseAllowedDeliveryModesItem =
-  | "DIRECT"
-  | "BCC"
-  | "JOURNAL"
-  | "API"
-  | "RETRO_SCAN";
-export type UpdateSettingsDomainResponseAllowedDeliveryModesList =
-  Array<UpdateSettingsDomainResponseAllowedDeliveryModesItem>;
-export type UpdateSettingsDomainResponseAuthorization = CreateSettingsDomainResponseAuthorization;
-export type UpdateSettingsDomainResponseDmarcStatus = "none" | "good" | "invalid";
-export type UpdateSettingsDomainResponseDropDispositionsItem =
-  | "MALICIOUS"
-  | "MALICIOUS-BEC"
-  | "SUSPICIOUS"
-  | "SPOOF"
-  | "SPAM"
-  | "BULK"
-  | "ENCRYPTED"
-  | "EXTERNAL"
-  | "UNKNOWN"
-  | "NONE";
-export type UpdateSettingsDomainResponseDropDispositionsList =
-  Array<UpdateSettingsDomainResponseDropDispositionsItem>;
-export type UpdateSettingsDomainResponseEmailsProcessed =
-  CreateSettingsDomainResponseEmailsProcessed;
+export type UpdateSettingsDomainResponseAllowedDeliveryModesList = Array<EmailSecurityDeliveryMode>;
+export type UpdateSettingsDomainResponseDropDispositionsList = Array<EmailSecurityDispositionLabel>;
+/** The mailbox folder to scan, for API-scanning domains. */
 export type UpdateSettingsDomainResponseFolder = "AllItems" | "Inbox";
 export type UpdateSettingsDomainResponseInboxProvider = "Microsoft" | "Google";
 export type UpdateSettingsDomainResponseIpRestrictionsList = Array<string>;
-export type UpdateSettingsDomainResponseRegionsItem = "GLOBAL" | "AU" | "DE" | "IN" | "US";
-export type UpdateSettingsDomainResponseRegionsList =
-  Array<UpdateSettingsDomainResponseRegionsItem>;
-export type UpdateSettingsDomainResponseSpfStatus =
-  | "none"
-  | "good"
-  | "neutral"
-  | "open"
-  | "invalid";
-export type UpdateSettingsDomainResponseStatus = "PENDING" | "ACTIVE" | "FAILED" | "TIMEOUT";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type UpdateSettingsDomainResponseRegionsList = Array<EmailSecurityRegion>;
 export interface UpdateSettingsDomainResponse {
-  /** Domain identifier. */
-  id?: string | null | undefined;
   allowedDeliveryModes?: UpdateSettingsDomainResponseAllowedDeliveryModesList | null | undefined;
-  authorization?: CreateSettingsDomainResponseAuthorization | null | undefined;
+  authorization?: EmailSecurityDomainAuthorization | null | undefined;
   createdAt?: string | null | undefined;
-  dmarcStatus?: UpdateSettingsDomainResponseDmarcStatus | null | undefined;
+  dmarcStatus?: EmailSecurityDmarcStatus | null | undefined;
   domain?: string | null | undefined;
   dropDispositions?: UpdateSettingsDomainResponseDropDispositionsList | null | undefined;
-  emailsProcessed?: CreateSettingsDomainResponseEmailsProcessed | null | undefined;
+  emailsProcessed?: EmailSecurityEmailsProcessed | null | undefined;
   /** The mailbox folder to scan, for API-scanning domains. */
   folder?: UpdateSettingsDomainResponseFolder | null | undefined;
+  id?: string | null | undefined;
   inboxProvider?: UpdateSettingsDomainResponseInboxProvider | null | undefined;
   integrationId?: string | null | undefined;
   ipRestrictions?: UpdateSettingsDomainResponseIpRestrictionsList | null | undefined;
-  /** Use `modified_at` instead. */
+  /** Deprecated, use `modified_at` instead. End of life: November 1, 2026. */
   lastModified?: string | null | undefined;
   lookbackHops?: number | null | undefined;
   modifiedAt?: string | null | undefined;
@@ -5051,18 +3423,18 @@ export interface UpdateSettingsDomainResponse {
   regions?: UpdateSettingsDomainResponseRegionsList | null | undefined;
   requireTlsInbound?: boolean | null | undefined;
   requireTlsOutbound?: boolean | null | undefined;
-  spfStatus?: UpdateSettingsDomainResponseSpfStatus | null | undefined;
-  status?: UpdateSettingsDomainResponseStatus | null | undefined;
+  spfStatus?: EmailSecuritySpfStatus | null | undefined;
+  status?: EmailSecurityDomainStatus | null | undefined;
   transport?: string | null | undefined;
 }
 export type BulkInvestigateMoveError = CloudflareOpError;
-/** Moves one or more messages to a specified mailbox folder (Inbox, JunkEmail, DeletedItems, RecoverableItemsDeletions, or RecoverableItemsPurges). Requires active integration. Operates on an explicit list of messages; to move all messages matching a search, create a bulk action job instead. */
+/** Move messages Moves one or more messages to a specified mailbox folder (Inbox, JunkEmail, DeletedItems, RecoverableItemsDeletions, or RecoverableItemsPurges). Requires active integration. Operates on an explicit list of messages; to move all messages matching a search, create a bulk action job instead. */
 export const bulkInvestigateMove: API.PaginatedOperationMethod<
   BulkInvestigateMoveRequest,
   BulkInvestigateMoveResponse,
   BulkInvestigateMoveError,
   CloudflareOpContext,
-  InvestigateMoveBulkResultItem
+  EmailSecurityMoveResponseItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1296, __c81, 0) as any as S.Schema<BulkInvestigateMoveRequest>,
@@ -5079,13 +3451,13 @@ export const bulkInvestigateMove: API.PaginatedOperationMethod<
 ) as any;
 
 export type BulkInvestigateReleaseError = CloudflareOpError;
-/** Delivers one or more quarantined messages to their intended recipients, for cases where a message was incorrectly quarantined. Operates on an explicit list of messages; to release all messages matching a search, create a bulk action job instead. The response includes delivery status for each recipient. */
+/** Release messages from quarantine Delivers one or more quarantined messages to their intended recipients, for cases where a message was incorrectly quarantined. Operates on an explicit list of messages; to release all messages matching a search, create a bulk action job instead. The response includes delivery status for each recipient. */
 export const bulkInvestigateRelease: API.PaginatedOperationMethod<
   BulkInvestigateReleaseRequest,
   BulkInvestigateReleaseResponse,
   BulkInvestigateReleaseError,
   CloudflareOpContext,
-  InvestigateReleaseBulkResultItem
+  EmailSecurityReleaseResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1408, __c88, 0) as any as S.Schema<BulkInvestigateReleaseRequest>,
@@ -5102,14 +3474,14 @@ export const bulkInvestigateRelease: API.PaginatedOperationMethod<
 ) as any;
 
 export type CreateInvestigateBulkError = CloudflareOpError;
-/** Creates a new bulk action job to move or release messages that match the provided search parameters. To move or release an explicit list of known messages instead of a search, use the move or release endpoints. */
+/** Create a bulk action job Creates a new bulk action job to move or release messages that match the provided search parameters. To move or release an explicit list of known messages instead of a search, use the move or release endpoints. */
 export const createInvestigateBulk: API.OperationMethod<
   CreateInvestigateBulkRequest,
   CreateInvestigateBulkResponse,
   CreateInvestigateBulkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1425, __c89, 1) as any as S.Schema<CreateInvestigateBulkRequest>,
+  input: __S(1424, __c89, 0) as any as S.Schema<CreateInvestigateBulkRequest>,
   output: __S(1440, __c90, 0) as any as S.Schema<CreateInvestigateBulkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5120,7 +3492,7 @@ export const createInvestigateBulk: API.OperationMethod<
 }));
 
 export type CreateInvestigateBulkCancelError = CloudflareOpError;
-/** Cancels the job, marking it as cancelled and stopping any pending message processing. The job record remains visible in list and detail endpoints. */
+/** Cancel a bulk action job Cancels the job, marking it as cancelled and stopping any pending message processing. The job record remains visible in list and detail endpoints. */
 export const createInvestigateBulkCancel: API.OperationMethod<
   CreateInvestigateBulkCancelRequest,
   CreateInvestigateBulkCancelResponse,
@@ -5138,13 +3510,13 @@ export const createInvestigateBulkCancel: API.OperationMethod<
 }));
 
 export type CreateInvestigateMoveError = CloudflareOpError;
-/** Moves a single message to a specified mailbox folder (Inbox, JunkEmail, DeletedItems, RecoverableItemsDeletions, or RecoverableItemsPurges). Requires active integration. */
+/** Move a message Moves a single message to a specified mailbox folder (Inbox, JunkEmail, DeletedItems, RecoverableItemsDeletions, or RecoverableItemsPurges). Requires active integration. */
 export const createInvestigateMove: API.PaginatedOperationMethod<
   CreateInvestigateMoveRequest,
   CreateInvestigateMoveResponse,
   CreateInvestigateMoveError,
   CloudflareOpContext,
-  InvestigateMoveBulkResultItem
+  EmailSecurityMoveResponseItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(16, __c1, 0) as any as S.Schema<CreateInvestigateMoveRequest>,
@@ -5161,7 +3533,7 @@ export const createInvestigateMove: API.PaginatedOperationMethod<
 ) as any;
 
 export type CreateInvestigatePreviewError = CloudflareOpError;
-/** Generates a preview image for a message that was not flagged as a detection. The message is rendered from the copy in the recipient's mailbox, so this requires an active integration and only works while the message is still in the recipient's inbox. Returns a base64-encoded PNG screenshot of the email body. For messages with a detection, use the detection preview endpoint instead. */
+/** Generate preview for a non-detection message Generates a preview image for a message that was not flagged as a detection. The message is rendered from the copy in the recipient's mailbox, so this requires an active integration and only works while the message is still in the recipient's inbox. Returns a base64-encoded PNG screenshot of the email body. For messages with a detection, use the detection preview endpoint instead. */
 export const createInvestigatePreview: API.OperationMethod<
   CreateInvestigatePreviewRequest,
   CreateInvestigatePreviewResponse,
@@ -5179,7 +3551,7 @@ export const createInvestigatePreview: API.OperationMethod<
 }));
 
 export type CreateInvestigateReclassifyError = CloudflareOpError;
-/** Submits a request to reclassify an email's disposition. Use for reporting false positives or false negatives. Optionally provide the raw EML content for reanalysis. The reclassification is processed asynchronously. Deprecated; use the create submissions endpoint instead. */
+/** Change email classification Submits a request to reclassify an email's disposition. Use for reporting false positives or false negatives. Optionally provide the raw EML content for reanalysis. The reclassification is processed asynchronously. Deprecated; use the create submissions endpoint instead. */
 export const createInvestigateReclassify: API.OperationMethod<
   CreateInvestigateReclassifyRequest,
   CreateInvestigateReclassifyResponse,
@@ -5200,7 +3572,7 @@ export type CreateSettingAllowPolicyError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Creates a new allow policy that exempts matching emails from security detections. Use with caution as this bypasses email security scanning. Policies can match on sender patterns and apply to specific detections or all detections. */
+/** Create email allow policy Creates a new allow policy that exempts matching emails from security detections. Use with caution as this bypasses email security scanning. Policies can match on sender patterns and apply to specific detections or all detections. */
 export const createSettingAllowPolicy: API.OperationMethod<
   CreateSettingAllowPolicyRequest,
   CreateSettingAllowPolicyResponse,
@@ -5221,7 +3593,7 @@ export type CreateSettingBlockSenderError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Creates a new blocked sender pattern. Emails matching this pattern will be blocked from delivery. Patterns can be email addresses, domains, or IP addresses, and support regular expressions. */
+/** Create blocked email sender Creates a new blocked sender pattern. Emails matching this pattern will be blocked from delivery. Patterns can be email addresses, domains, or IP addresses, and support regular expressions. */
 export const createSettingBlockSender: API.OperationMethod<
   CreateSettingBlockSenderRequest,
   CreateSettingBlockSenderResponse,
@@ -5242,7 +3614,7 @@ export type CreateSettingImpersonationRegistryError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Creates a new entry in the impersonation registry to protect against impersonation. Emails attempting to impersonate this identity will be flagged. Supports regex patterns for flexible email matching. */
+/** Create impersonation registry entry Creates a new entry in the impersonation registry to protect against impersonation. Emails attempting to impersonate this identity will be flagged. Supports regex patterns for flexible email matching. */
 export const createSettingImpersonationRegistry: API.OperationMethod<
   CreateSettingImpersonationRegistryRequest,
   CreateSettingImpersonationRegistryResponse,
@@ -5260,7 +3632,7 @@ export const createSettingImpersonationRegistry: API.OperationMethod<
 }));
 
 export type CreateSettingsContentPolicyError = CloudflareOpError;
-/** Creates a new content policy. Emails whose subject or body matches the pattern will be subject to the configured action. */
+/** Create a content policy Creates a new content policy. Emails whose subject or body matches the pattern will be subject to the configured action. */
 export const createSettingsContentPolicy: API.OperationMethod<
   CreateSettingsContentPolicyRequest,
   CreateSettingsContentPolicyResponse,
@@ -5278,7 +3650,7 @@ export const createSettingsContentPolicy: API.OperationMethod<
 }));
 
 export type CreateSettingsDomainError = CloudflareOpError;
-/** Protects a new email domain by adding it to Email Security. Accepts a flat configuration object covering all delivery modes. Returns the newly created domain configuration. */
+/** Add a new email domain Protects a new email domain by adding it to Email Security. Accepts a flat configuration object covering all delivery modes. Returns the newly created domain configuration. */
 export const createSettingsDomain: API.OperationMethod<
   CreateSettingsDomainRequest,
   CreateSettingsDomainResponse,
@@ -5296,7 +3668,7 @@ export const createSettingsDomain: API.OperationMethod<
 }));
 
 export type CreateSettingSendingDomainRestrictionError = CloudflareOpError;
-/** Creates a new sending domain restriction to enforce TLS requirements for a domain. Emails without TLS from this domain will be dropped unless the subdomain is in the exclude list. */
+/** Create a sending domain restriction Creates a new sending domain restriction to enforce TLS requirements for a domain. Emails without TLS from this domain will be dropped unless the subdomain is in the exclude list. */
 export const createSettingSendingDomainRestriction: API.OperationMethod<
   CreateSettingSendingDomainRestrictionRequest,
   CreateSettingSendingDomainRestrictionResponse,
@@ -5317,7 +3689,7 @@ export type CreateSettingTrustedDomainError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Creates a new trusted domain pattern. Use for partner domains or approved senders that should bypass recent domain registration and similarity checks. Configure whether it prevents recent domain or spoof dispositions. */
+/** Create trusted email domain Creates a new trusted domain pattern. Use for partner domains or approved senders that should bypass recent domain registration and similarity checks. Configure whether it prevents recent domain or spoof dispositions. */
 export const createSettingTrustedDomain: API.OperationMethod<
   CreateSettingTrustedDomainRequest,
   CreateSettingTrustedDomainResponse,
@@ -5335,7 +3707,7 @@ export const createSettingTrustedDomain: API.OperationMethod<
 }));
 
 export type CreateSettingUrlIgnorePatternError = CloudflareOpError;
-/** Creates a new URL rewrite ignore pattern. URLs matching this pattern will not be rewritten. */
+/** Create a URL ignore pattern Creates a new URL rewrite ignore pattern. URLs matching this pattern will not be rewritten. */
 export const createSettingUrlIgnorePattern: API.OperationMethod<
   CreateSettingUrlIgnorePatternRequest,
   CreateSettingUrlIgnorePatternResponse,
@@ -5353,15 +3725,15 @@ export const createSettingUrlIgnorePattern: API.OperationMethod<
 }));
 
 export type CreateSubmissionError = CloudflareOpError;
-/** Submits messages for reclassification or to report missed detections. */
+/** Create new submissions Submits messages for reclassification or to report missed detections. */
 export const createSubmission: API.OperationMethod<
   CreateSubmissionRequest,
   CreateSubmissionResponse,
   CreateSubmissionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(373, __c23, 5) as any as S.Schema<CreateSubmissionRequest>,
-  output: __S(376, __c23, 8) as any as S.Schema<CreateSubmissionResponse>,
+  input: __S(370, __c23, 2) as any as S.Schema<CreateSubmissionRequest>,
+  output: __S(373, __c23, 5) as any as S.Schema<CreateSubmissionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5371,7 +3743,7 @@ export const createSubmission: API.OperationMethod<
 }));
 
 export type DeleteInvestigateBulkError = CloudflareOpError;
-/** Deletes the job, removing it from all list and detail endpoints. Only jobs in a terminal state (`COMPLETED`, `CANCELLED`, or `FAILED`) can be deleted. To stop an in-progress job without removing it, use the cancel endpoint instead. */
+/** Delete a bulk action job Deletes the job, removing it from all list and detail endpoints. Only jobs in a terminal state (`COMPLETED`, `CANCELLED`, or `FAILED`) can be deleted. To stop an in-progress job without removing it, use the cancel endpoint instead. */
 export const deleteInvestigateBulk: API.OperationMethod<
   DeleteInvestigateBulkRequest,
   DeleteInvestigateBulkResponse,
@@ -5393,7 +3765,7 @@ export type DeleteSettingAllowPolicyError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Removes an allow policy. After deletion, emails matching this pattern will be subject to normal security scanning and disposition actions. */
+/** Delete an email allow policy Removes an allow policy. After deletion, emails matching this pattern will be subject to normal security scanning and disposition actions. */
 export const deleteSettingAllowPolicy: API.OperationMethod<
   DeleteSettingAllowPolicyRequest,
   DeleteSettingAllowPolicyResponse,
@@ -5415,7 +3787,7 @@ export type DeleteSettingBlockSenderError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Removes a blocked sender pattern. After deletion, emails from this sender will no longer be automatically blocked based on this rule. */
+/** Delete a blocked email sender Removes a blocked sender pattern. After deletion, emails from this sender will no longer be automatically blocked based on this rule. */
 export const deleteSettingBlockSender: API.OperationMethod<
   DeleteSettingBlockSenderRequest,
   DeleteSettingBlockSenderResponse,
@@ -5437,7 +3809,7 @@ export type DeleteSettingDomainError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Removes email security protection from a domain. After deletion, emails for this domain will no longer be processed by Email Security. This action cannot be undone. */
+/** Unprotect an email domain Removes email security protection from a domain. After deletion, emails for this domain will no longer be processed by Email Security. This action cannot be undone. */
 export const deleteSettingDomain: API.OperationMethod<
   DeleteSettingDomainRequest,
   DeleteSettingDomainResponse,
@@ -5459,7 +3831,7 @@ export type DeleteSettingImpersonationRegistryError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Removes an entry from the impersonation registry. After deletion, this identity will no longer be protected from impersonation. */
+/** Delete an impersonation registry entry Removes an entry from the impersonation registry. After deletion, this identity will no longer be protected from impersonation. */
 export const deleteSettingImpersonationRegistry: API.OperationMethod<
   DeleteSettingImpersonationRegistryRequest,
   DeleteSettingImpersonationRegistryResponse,
@@ -5477,7 +3849,7 @@ export const deleteSettingImpersonationRegistry: API.OperationMethod<
 }));
 
 export type DeleteSettingsContentPolicyError = CloudflareOpError;
-/** Removes a content policy. After deletion, emails will no longer be evaluated against this pattern. */
+/** Delete a content policy Removes a content policy. After deletion, emails will no longer be evaluated against this pattern. */
 export const deleteSettingsContentPolicy: API.OperationMethod<
   DeleteSettingsContentPolicyRequest,
   DeleteSettingsContentPolicyResponse,
@@ -5495,7 +3867,7 @@ export const deleteSettingsContentPolicy: API.OperationMethod<
 }));
 
 export type DeleteSettingSendingDomainRestrictionError = CloudflareOpError;
-/** Removes a sending domain restriction. After deletion, TLS will no longer be enforced for emails from this domain. */
+/** Delete a sending domain restriction Removes a sending domain restriction. After deletion, TLS will no longer be enforced for emails from this domain. */
 export const deleteSettingSendingDomainRestriction: API.OperationMethod<
   DeleteSettingSendingDomainRestrictionRequest,
   DeleteSettingSendingDomainRestrictionResponse,
@@ -5517,7 +3889,7 @@ export type DeleteSettingTrustedDomainError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Removes a trusted domain pattern. After deletion, emails from this domain will be subject to normal recent domain and similarity checks. */
+/** Delete a trusted email domain Removes a trusted domain pattern. After deletion, emails from this domain will be subject to normal recent domain and similarity checks. */
 export const deleteSettingTrustedDomain: API.OperationMethod<
   DeleteSettingTrustedDomainRequest,
   DeleteSettingTrustedDomainResponse,
@@ -5535,7 +3907,7 @@ export const deleteSettingTrustedDomain: API.OperationMethod<
 }));
 
 export type DeleteSettingUrlIgnorePatternError = CloudflareOpError;
-/** Removes a URL rewrite ignore pattern. After deletion, URLs matching this pattern will be rewritten again. */
+/** Delete a URL ignore pattern Removes a URL rewrite ignore pattern. After deletion, URLs matching this pattern will be rewritten again. */
 export const deleteSettingUrlIgnorePattern: API.OperationMethod<
   DeleteSettingUrlIgnorePatternRequest,
   DeleteSettingUrlIgnorePatternResponse,
@@ -5553,7 +3925,7 @@ export const deleteSettingUrlIgnorePattern: API.OperationMethod<
 }));
 
 export type EditSettingsContentPolicyError = CloudflareOpError;
-/** Updates an existing content policy. Only provided fields will be modified. */
+/** Update a content policy Updates an existing content policy. Only provided fields will be modified. */
 export const editSettingsContentPolicy: API.OperationMethod<
   EditSettingsContentPolicyRequest,
   EditSettingsContentPolicyResponse,
@@ -5571,7 +3943,7 @@ export const editSettingsContentPolicy: API.OperationMethod<
 }));
 
 export type GetInvestigateError = CloudflareOpError;
-/** Retrieves comprehensive details for a specific email message including headers, recipients, sender information, and current quarantine status. Use the investigate_id from search results to fetch detailed information. */
+/** Get message details Retrieves comprehensive details for a specific email message including headers, recipients, sender information, and current quarantine status. Use the investigate_id from search results to fetch detailed information. */
 export const getInvestigate: API.OperationMethod<
   GetInvestigateRequest,
   GetInvestigateResponse,
@@ -5589,7 +3961,7 @@ export const getInvestigate: API.OperationMethod<
 }));
 
 export type GetInvestigateBulkError = CloudflareOpError;
-/** Returns the status and details of a specific bulk action job. */
+/** Get bulk action job details Returns the status and details of a specific bulk action job. */
 export const getInvestigateBulk: API.OperationMethod<
   GetInvestigateBulkRequest,
   GetInvestigateBulkResponse,
@@ -5607,7 +3979,7 @@ export const getInvestigateBulk: API.OperationMethod<
 }));
 
 export type GetInvestigateDetectionError = CloudflareOpError;
-/** Returns detection details such as threat categories and sender information for messages with a detection. */
+/** Get message detection details Returns detection details such as threat categories and sender information for messages with a detection. */
 export const getInvestigateDetection: API.OperationMethod<
   GetInvestigateDetectionRequest,
   GetInvestigateDetectionResponse,
@@ -5615,7 +3987,7 @@ export const getInvestigateDetection: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(624, __c39, 0) as any as S.Schema<GetInvestigateDetectionRequest>,
-  output: __S(635, __c39, 11) as any as S.Schema<GetInvestigateDetectionResponse>,
+  output: __S(634, __c39, 10) as any as S.Schema<GetInvestigateDetectionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5625,7 +3997,7 @@ export const getInvestigateDetection: API.OperationMethod<
 }));
 
 export type GetInvestigatePreviewError = CloudflareOpError;
-/** Returns a preview of the message body as a base64-encoded PNG image for any message with a detection. For messages without a detection, use the non-detection preview endpoint instead. */
+/** Get preview for a detection Returns a preview of the message body as a base64-encoded PNG image for any message with a detection. For messages without a detection, use the non-detection preview endpoint instead. */
 export const getInvestigatePreview: API.OperationMethod<
   GetInvestigatePreviewRequest,
   GetInvestigatePreviewResponse,
@@ -5643,7 +4015,7 @@ export const getInvestigatePreview: API.OperationMethod<
 }));
 
 export type GetInvestigateRawError = CloudflareOpError;
-/** Returns the raw EML content of any message with a detection. */
+/** Get raw email content Returns the raw EML content of any message with a detection. */
 export const getInvestigateRaw: API.OperationMethod<
   GetInvestigateRawRequest,
   GetInvestigateRawResponse,
@@ -5661,7 +4033,7 @@ export const getInvestigateRaw: API.OperationMethod<
 }));
 
 export type GetInvestigateTraceError = CloudflareOpError;
-/** Retrieves delivery and processing trace information for an email message. Shows the delivery path, retraction history, and move operations performed on the message. Useful for debugging delivery issues. */
+/** Get email trace Retrieves delivery and processing trace information for an email message. Shows the delivery path, retraction history, and move operations performed on the message. Useful for debugging delivery issues. */
 export const getInvestigateTrace: API.OperationMethod<
   GetInvestigateTraceRequest,
   GetInvestigateTraceResponse,
@@ -5683,7 +4055,7 @@ export type GetSettingAllowPolicyError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Retrieves details for a specific allow policy including its pattern, dispositions that are exempted, and whether it applies to all detections. */
+/** Get an email allow policy Retrieves details for a specific allow policy including its pattern, dispositions that are exempted, and whether it applies to all detections. */
 export const getSettingAllowPolicy: API.OperationMethod<
   GetSettingAllowPolicyRequest,
   GetSettingAllowPolicyResponse,
@@ -5705,7 +4077,7 @@ export type GetSettingBlockSenderError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Retrieves details for a specific blocked sender pattern including its pattern type, value, and metadata. */
+/** Get a blocked email sender Retrieves details for a specific blocked sender pattern including its pattern type, value, and metadata. */
 export const getSettingBlockSender: API.OperationMethod<
   GetSettingBlockSenderRequest,
   GetSettingBlockSenderResponse,
@@ -5727,7 +4099,7 @@ export type GetSettingDomainError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Retrieves detailed information for a specific protected email domain including its delivery configuration, SPF/DMARC status, and authorization state. */
+/** Get an email domain Retrieves detailed information for a specific protected email domain including its delivery configuration, SPF/DMARC status, and authorization state. */
 export const getSettingDomain: API.OperationMethod<
   GetSettingDomainRequest,
   GetSettingDomainResponse,
@@ -5749,7 +4121,7 @@ export type GetSettingImpersonationRegistryError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Retrieves details for a specific impersonation registry entry including the protected identity, email pattern, and synchronization source if directory-synced. */
+/** Get an impersonation registry entry Retrieves details for a specific impersonation registry entry including the protected identity, email pattern, and synchronization source if directory-synced. */
 export const getSettingImpersonationRegistry: API.OperationMethod<
   GetSettingImpersonationRegistryRequest,
   GetSettingImpersonationRegistryResponse,
@@ -5767,7 +4139,7 @@ export const getSettingImpersonationRegistry: API.OperationMethod<
 }));
 
 export type GetSettingsContentPolicyError = CloudflareOpError;
-/** Retrieves details for a specific content policy including its pattern, targets, and metadata. */
+/** Get a content policy Retrieves details for a specific content policy including its pattern, targets, and metadata. */
 export const getSettingsContentPolicy: API.OperationMethod<
   GetSettingsContentPolicyRequest,
   GetSettingsContentPolicyResponse,
@@ -5785,7 +4157,7 @@ export const getSettingsContentPolicy: API.OperationMethod<
 }));
 
 export type GetSettingSendingDomainRestrictionError = CloudflareOpError;
-/** Retrieves details for a specific sending domain restriction including the domain requiring TLS and any excluded subdomains exempt from the TLS requirement. */
+/** Get a sending domain restriction Retrieves details for a specific sending domain restriction including the domain requiring TLS and any excluded subdomains exempt from the TLS requirement. */
 export const getSettingSendingDomainRestriction: API.OperationMethod<
   GetSettingSendingDomainRestrictionRequest,
   GetSettingSendingDomainRestrictionResponse,
@@ -5807,7 +4179,7 @@ export type GetSettingTrustedDomainError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Retrieves details for a specific trusted domain pattern including its pattern value, whether it uses regex matching, and which detection types it affects. */
+/** Get a trusted email domain Retrieves details for a specific trusted domain pattern including its pattern value, whether it uses regex matching, and which detection types it affects. */
 export const getSettingTrustedDomain: API.OperationMethod<
   GetSettingTrustedDomainRequest,
   GetSettingTrustedDomainResponse,
@@ -5825,7 +4197,7 @@ export const getSettingTrustedDomain: API.OperationMethod<
 }));
 
 export type GetSettingUrlIgnorePatternError = CloudflareOpError;
-/** Returns a single URL rewrite ignore pattern by its identifier. */
+/** Get a URL ignore pattern Returns a single URL rewrite ignore pattern by its identifier. */
 export const getSettingUrlIgnorePattern: API.OperationMethod<
   GetSettingUrlIgnorePatternRequest,
   GetSettingUrlIgnorePatternResponse,
@@ -5843,13 +4215,13 @@ export const getSettingUrlIgnorePattern: API.OperationMethod<
 }));
 
 export type ListInvestigateBulkMessagesError = CloudflareOpError;
-/** Returns the individual messages associated with a bulk action job, including their processing status. */
+/** List messages for a bulk action job Returns the individual messages associated with a bulk action job, including their processing status. */
 export const listInvestigateBulkMessages: API.PaginatedOperationMethod<
   ListInvestigateBulkMessagesRequest,
   ListInvestigateBulkMessagesResponse,
   ListInvestigateBulkMessagesError,
   CloudflareOpContext,
-  InvestigateBulkMessagesListResultItem
+  EmailSecurityBulkActionMessageDetail
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(816, __c51, 0) as any as S.Schema<ListInvestigateBulkMessagesRequest>,
@@ -5872,13 +4244,13 @@ export const listInvestigateBulkMessages: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListInvestigateBulksError = CloudflareOpError;
-/** Returns a paginated list of bulk action jobs for the account. */
+/** List bulk action jobs Returns a paginated list of bulk action jobs for the account. */
 export const listInvestigateBulks: API.PaginatedOperationMethod<
   ListInvestigateBulksRequest,
   ListInvestigateBulksResponse,
   ListInvestigateBulksError,
   CloudflareOpContext,
-  InvestigateBulkListResultItem
+  EmailSecurityBulkJobDetail
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(848, __c53, 0) as any as S.Schema<ListInvestigateBulksRequest>,
@@ -5901,13 +4273,13 @@ export const listInvestigateBulks: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListInvestigatesError = CloudflareOpError;
-/** Returns information for each email that matches the provided search parameters. */
+/** Search email messages Returns information for each email that matches the provided search parameters. */
 export const listInvestigates: API.PaginatedOperationMethod<
   ListInvestigatesRequest,
   ListInvestigatesResponse,
   ListInvestigatesError,
   CloudflareOpContext,
-  InvestigateListResultItem
+  EmailSecurityMessageDetails
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(864, __c54, 0) as any as S.Schema<ListInvestigatesRequest>,
@@ -5930,13 +4302,13 @@ export const listInvestigates: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPhishguardReportsError = CloudflareOpError;
-/** Retrieves PhishGuard security alert reports for a specified date range. Reports include detected threats, dispositions, and contextual information. Use for security monitoring and threat analysis. */
+/** List PhishGuard reports Retrieves PhishGuard security alert reports for a specified date range. Reports include detected threats, dispositions, and contextual information. Use for security monitoring and threat analysis. */
 export const listPhishguardReports: API.PaginatedOperationMethod<
   ListPhishguardReportsRequest,
   ListPhishguardReportsResponse,
   ListPhishguardReportsError,
   CloudflareOpContext,
-  PhishguardReportsListResultItem
+  EmailSecurityPhishGuardReport
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(880, __c55, 0) as any as S.Schema<ListPhishguardReportsRequest>,
@@ -5956,13 +4328,13 @@ export type ListSettingAllowPoliciesError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Returns a paginated list of email allow policies. These policies exempt matching emails from security detection, allowing them to bypass disposition actions. Supports filtering by pattern type and policy attributes. */
+/** List email allow policies Returns a paginated list of email allow policies. These policies exempt matching emails from security detection, allowing them to bypass disposition actions. Supports filtering by pattern type and policy attributes. */
 export const listSettingAllowPolicies: API.PaginatedOperationMethod<
   ListSettingAllowPoliciesRequest,
   ListSettingAllowPoliciesResponse,
   ListSettingAllowPoliciesError,
   CloudflareOpContext,
-  SettingsAllowPoliciesListResultItem
+  EmailSecurityAllowPolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(896, __c56, 0) as any as S.Schema<ListSettingAllowPoliciesRequest>,
@@ -5985,13 +4357,13 @@ export const listSettingAllowPolicies: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSettingBlockSendersError = EmailSecurityNotEntitled | Forbidden | CloudflareOpError;
-/** Returns a paginated list of blocked email sender patterns. These patterns prevent emails from matching senders from being delivered. Supports filtering by pattern type and searching across patterns. */
+/** List blocked email senders Returns a paginated list of blocked email sender patterns. These patterns prevent emails from matching senders from being delivered. Supports filtering by pattern type and searching across patterns. */
 export const listSettingBlockSenders: API.PaginatedOperationMethod<
   ListSettingBlockSendersRequest,
   ListSettingBlockSendersResponse,
   ListSettingBlockSendersError,
   CloudflareOpContext,
-  SettingsBlockSendersListResultItem
+  EmailSecurityBlockedSender
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(928, __c58, 0) as any as S.Schema<ListSettingBlockSendersRequest>,
@@ -6014,13 +4386,13 @@ export const listSettingBlockSenders: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSettingDomainsError = EmailSecurityNotEntitled | Forbidden | CloudflareOpError;
-/** Returns a paginated list of email domains protected by Email Security. Includes domain configuration, delivery modes, and authorization status. Supports filtering by delivery mode and integration ID. */
+/** List protected email domains Returns a paginated list of email domains protected by Email Security. Includes domain configuration, delivery modes, and authorization status. Supports filtering by delivery mode and integration ID. */
 export const listSettingDomains: API.PaginatedOperationMethod<
   ListSettingDomainsRequest,
   ListSettingDomainsResponse,
   ListSettingDomainsError,
   CloudflareOpContext,
-  SettingsDomainsListResultItem
+  EmailSecurityDomain
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(960, __c60, 0) as any as S.Schema<ListSettingDomainsRequest>,
@@ -6046,13 +4418,13 @@ export type ListSettingImpersonationRegistriesError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Returns a paginated list of protected identities in the impersonation registry. These entries define identities and email addresses to protect from impersonation attacks. Can be manually added or automatically synced from directory integrations. */
+/** List impersonation registry entries Returns a paginated list of protected identities in the impersonation registry. These entries define identities and email addresses to protect from impersonation attacks. Can be manually added or automatically synced from directory integrations. */
 export const listSettingImpersonationRegistries: API.PaginatedOperationMethod<
   ListSettingImpersonationRegistriesRequest,
   ListSettingImpersonationRegistriesResponse,
   ListSettingImpersonationRegistriesError,
   CloudflareOpContext,
-  SettingsImpersonationRegistryListResultItem
+  EmailSecurityImpersonationRegistry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(992, __c62, 0) as any as S.Schema<ListSettingImpersonationRegistriesRequest>,
@@ -6075,31 +4447,42 @@ export const listSettingImpersonationRegistries: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSettingsContentPoliciesError = CloudflareOpError;
-/** Returns a paginated list of content policies. These policies match against the subject or body of emails using a pattern. Supports filtering by name or enabled status, and searching across name and pattern fields. */
-export const listSettingsContentPolicies: API.OperationMethod<
+/** List content policies Returns a paginated list of content policies. These policies match against the subject or body of emails using a pattern. Supports filtering by name or enabled status, and searching across name and pattern fields. */
+export const listSettingsContentPolicies: API.PaginatedOperationMethod<
   ListSettingsContentPoliciesRequest,
   ListSettingsContentPoliciesResponse,
   ListSettingsContentPoliciesError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<ListSettingsContentPoliciesRequest>,
-  output: __S(1009, __c63, 1) as any as S.Schema<ListSettingsContentPoliciesResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListSettingsContentPolicies",
-}));
+  CloudflareOpContext,
+  EmailSecurityContentPolicy
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1008, __c63, 0) as any as S.Schema<ListSettingsContentPoliciesRequest>,
+    output: __S(1009, __c63, 1) as any as S.Schema<ListSettingsContentPoliciesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSettingsContentPolicies",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListSettingSendingDomainRestrictionsError = CloudflareOpError;
-/** Returns a paginated list of sending domain restrictions. These restrictions enforce TLS requirements for emails from specific domains. Mail without TLS from restricted domains will be dropped unless the subdomain is in the exclude list. Supports sorting and searching. */
+/** List sending domain restrictions Returns a paginated list of sending domain restrictions. These restrictions enforce TLS requirements for emails from specific domains. Mail without TLS from restricted domains will be dropped unless the subdomain is in the exclude list. Supports sorting and searching. */
 export const listSettingSendingDomainRestrictions: API.PaginatedOperationMethod<
   ListSettingSendingDomainRestrictionsRequest,
   ListSettingSendingDomainRestrictionsResponse,
   ListSettingSendingDomainRestrictionsError,
   CloudflareOpContext,
-  SettingsSendingDomainRestrictionsListResultItem
+  EmailSecuritySendingDomainRestriction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1040, __c65, 0) as any as S.Schema<ListSettingSendingDomainRestrictionsRequest>,
@@ -6125,13 +4508,13 @@ export type ListSettingTrustedDomainsError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Returns a paginated list of trusted domain patterns. Trusted domains prevent false positives for recently registered domains and lookalike domain detections. Patterns can use regular expressions for flexible matching. */
+/** List trusted email domains Returns a paginated list of trusted domain patterns. Trusted domains prevent false positives for recently registered domains and lookalike domain detections. Patterns can use regular expressions for flexible matching. */
 export const listSettingTrustedDomains: API.PaginatedOperationMethod<
   ListSettingTrustedDomainsRequest,
   ListSettingTrustedDomainsResponse,
   ListSettingTrustedDomainsError,
   CloudflareOpContext,
-  SettingsTrustedDomainsListResultItem
+  EmailSecurityTrustedDomain
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1056, __c66, 0) as any as S.Schema<ListSettingTrustedDomainsRequest>,
@@ -6154,13 +4537,13 @@ export const listSettingTrustedDomains: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSettingUrlIgnorePatternsError = CloudflareOpError;
-/** Returns a paginated list of URL rewrite ignore patterns for the account. URLs matching these patterns will not be rewritten. */
+/** List URL ignore patterns Returns a paginated list of URL rewrite ignore patterns for the account. URLs matching these patterns will not be rewritten. */
 export const listSettingUrlIgnorePatterns: API.PaginatedOperationMethod<
   ListSettingUrlIgnorePatternsRequest,
   ListSettingUrlIgnorePatternsResponse,
   ListSettingUrlIgnorePatternsError,
   CloudflareOpContext,
-  SettingsUrlIgnorePatternsListResultItem
+  EmailSecurityUrlIgnorePattern
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1088, __c68, 0) as any as S.Schema<ListSettingUrlIgnorePatternsRequest>,
@@ -6183,13 +4566,13 @@ export const listSettingUrlIgnorePatterns: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSubmissionsError = CloudflareOpError;
-/** Returns information for submissions made to reclassify emails. Shows the status, outcome, and disposition changes for reclassification requests made by users or the security team. Useful for tracking false positive/negative reports. */
+/** List reclassify submissions Returns information for submissions made to reclassify emails. Shows the status, outcome, and disposition changes for reclassification requests made by users or the security team. Useful for tracking false positive/negative reports. */
 export const listSubmissions: API.PaginatedOperationMethod<
   ListSubmissionsRequest,
   ListSubmissionsResponse,
   ListSubmissionsError,
   CloudflareOpContext,
-  SubmissionsListResultItem
+  EmailSecuritySubmission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1104, __c69, 0) as any as S.Schema<ListSubmissionsRequest>,
@@ -6216,7 +4599,7 @@ export type PatchSettingAllowPolicyError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Updates an existing allow policy. Only provided fields will be modified. Changes take effect for new emails matching the pattern. */
+/** Update an email allow policy Updates an existing allow policy. Only provided fields will be modified. Changes take effect for new emails matching the pattern. */
 export const patchSettingAllowPolicy: API.OperationMethod<
   PatchSettingAllowPolicyRequest,
   PatchSettingAllowPolicyResponse,
@@ -6238,7 +4621,7 @@ export type PatchSettingBlockSenderError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Updates an existing blocked sender pattern. Only provided fields will be modified. The pattern will continue blocking emails until deleted. */
+/** Update a blocked email sender Updates an existing blocked sender pattern. Only provided fields will be modified. The pattern will continue blocking emails until deleted. */
 export const patchSettingBlockSender: API.OperationMethod<
   PatchSettingBlockSenderRequest,
   PatchSettingBlockSenderResponse,
@@ -6260,7 +4643,7 @@ export type PatchSettingDomainError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Updates configuration for a protected email domain. Only provided fields will be modified. Changes affect delivery mode, security settings, and regional processing. */
+/** Update an email domain Updates configuration for a protected email domain. Only provided fields will be modified. Changes affect delivery mode, security settings, and regional processing. */
 export const patchSettingDomain: API.OperationMethod<
   PatchSettingDomainRequest,
   PatchSettingDomainResponse,
@@ -6282,7 +4665,7 @@ export type PatchSettingImpersonationRegistryError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Updates an existing impersonation registry entry. Only provided fields will be modified. Directory-synced entries can't be updated. */
+/** Update an impersonation registry entry Updates an existing impersonation registry entry. Only provided fields will be modified. Directory-synced entries can't be updated. */
 export const patchSettingImpersonationRegistry: API.OperationMethod<
   PatchSettingImpersonationRegistryRequest,
   PatchSettingImpersonationRegistryResponse,
@@ -6300,7 +4683,7 @@ export const patchSettingImpersonationRegistry: API.OperationMethod<
 }));
 
 export type PatchSettingSendingDomainRestrictionError = CloudflareOpError;
-/** Updates an existing sending domain restriction. Only provided fields will be modified. Changes affect which domains require TLS and which subdomains are excluded. */
+/** Update a sending domain restriction Updates an existing sending domain restriction. Only provided fields will be modified. Changes affect which domains require TLS and which subdomains are excluded. */
 export const patchSettingSendingDomainRestriction: API.OperationMethod<
   PatchSettingSendingDomainRestrictionRequest,
   PatchSettingSendingDomainRestrictionResponse,
@@ -6322,7 +4705,7 @@ export type PatchSettingTrustedDomainError =
   | EmailSecurityNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Updates an existing trusted domain pattern. Only provided fields will be modified. Changes take effect for new emails matching the pattern. */
+/** Update a trusted email domain Updates an existing trusted domain pattern. Only provided fields will be modified. Changes take effect for new emails matching the pattern. */
 export const patchSettingTrustedDomain: API.OperationMethod<
   PatchSettingTrustedDomainRequest,
   PatchSettingTrustedDomainResponse,
@@ -6340,7 +4723,7 @@ export const patchSettingTrustedDomain: API.OperationMethod<
 }));
 
 export type PatchSettingUrlIgnorePatternError = CloudflareOpError;
-/** Updates an existing URL rewrite ignore pattern. Only provided fields will be modified. */
+/** Update a URL ignore pattern Updates an existing URL rewrite ignore pattern. Only provided fields will be modified. */
 export const patchSettingUrlIgnorePattern: API.OperationMethod<
   PatchSettingUrlIgnorePatternRequest,
   PatchSettingUrlIgnorePatternResponse,
@@ -6358,7 +4741,7 @@ export const patchSettingUrlIgnorePattern: API.OperationMethod<
 }));
 
 export type SettingsAllowPoliciesBatchError = CloudflareOpError;
-/** Executes multiple allow policy operations atomically: delete, partially update, replace, and create allow policies in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
+/** Batch allow policy operations Executes multiple allow policy operations atomically: delete, partially update, replace, and create allow policies in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
 export const settingsAllowPoliciesBatch: API.OperationMethod<
   SettingsAllowPoliciesBatchRequest,
   SettingsAllowPoliciesBatchResponse,
@@ -6376,15 +4759,15 @@ export const settingsAllowPoliciesBatch: API.OperationMethod<
 }));
 
 export type SettingsBlockSendersBatchError = CloudflareOpError;
-/** Executes multiple blocked sender operations atomically: delete, partially update, replace, and create blocked sender patterns in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
+/** Batch blocked sender operations Executes multiple blocked sender operations atomically: delete, partially update, replace, and create blocked sender patterns in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
 export const settingsBlockSendersBatch: API.OperationMethod<
   SettingsBlockSendersBatchRequest,
   SettingsBlockSendersBatchResponse,
   SettingsBlockSendersBatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1270, __c79, 6) as any as S.Schema<SettingsBlockSendersBatchRequest>,
-  output: __S(1271, __c79, 7) as any as S.Schema<SettingsBlockSendersBatchResponse>,
+  input: __S(1268, __c79, 4) as any as S.Schema<SettingsBlockSendersBatchRequest>,
+  output: __S(1269, __c79, 5) as any as S.Schema<SettingsBlockSendersBatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6394,15 +4777,15 @@ export const settingsBlockSendersBatch: API.OperationMethod<
 }));
 
 export type SettingsContentPoliciesBatchError = CloudflareOpError;
-/** Executes multiple content policy operations atomically: delete, partially update, replace, and create content policies in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
+/** Batch content policy operations Executes multiple content policy operations atomically: delete, partially update, replace, and create content policies in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
 export const settingsContentPoliciesBatch: API.OperationMethod<
   SettingsContentPoliciesBatchRequest,
   SettingsContentPoliciesBatchResponse,
   SettingsContentPoliciesBatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1286, __c80, 6) as any as S.Schema<SettingsContentPoliciesBatchRequest>,
-  output: __S(1287, __c80, 7) as any as S.Schema<SettingsContentPoliciesBatchResponse>,
+  input: __S(1284, __c80, 4) as any as S.Schema<SettingsContentPoliciesBatchRequest>,
+  output: __S(1285, __c80, 5) as any as S.Schema<SettingsContentPoliciesBatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6412,7 +4795,7 @@ export const settingsContentPoliciesBatch: API.OperationMethod<
 }));
 
 export type SettingsDomainsBatchError = CloudflareOpError;
-/** Executes multiple domain operations in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
+/** Batch domain operations Executes multiple domain operations in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
 export const settingsDomainsBatch: API.OperationMethod<
   SettingsDomainsBatchRequest,
   SettingsDomainsBatchResponse,
@@ -6430,7 +4813,7 @@ export const settingsDomainsBatch: API.OperationMethod<
 }));
 
 export type SettingsDomainsBulkDeleteError = CloudflareOpError;
-/** Removes protection from multiple email domains. Deprecated; use the batch endpoint instead. */
+/** Unprotect multiple email domains Removes protection from multiple email domains. Deprecated; use the batch endpoint instead. */
 export const settingsDomainsBulkDelete: API.OperationMethod<
   SettingsDomainsBulkDeleteRequest,
   SettingsDomainsBulkDeleteResponse,
@@ -6448,15 +4831,15 @@ export const settingsDomainsBulkDelete: API.OperationMethod<
 }));
 
 export type SettingsTrustedDomainsBatchError = CloudflareOpError;
-/** Executes multiple trusted domain operations atomically: delete, partially update, replace, and create trusted domain patterns in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
+/** Batch trusted domain operations Executes multiple trusted domain operations atomically: delete, partially update, replace, and create trusted domain patterns in a single request. All four operation arrays (deletes, patches, puts, posts) are required and executed in order. Send empty arrays for unused operations. */
 export const settingsTrustedDomainsBatch: API.OperationMethod<
   SettingsTrustedDomainsBatchRequest,
   SettingsTrustedDomainsBatchResponse,
   SettingsTrustedDomainsBatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1382, __c86, 6) as any as S.Schema<SettingsTrustedDomainsBatchRequest>,
-  output: __S(1383, __c86, 7) as any as S.Schema<SettingsTrustedDomainsBatchResponse>,
+  input: __S(1380, __c86, 4) as any as S.Schema<SettingsTrustedDomainsBatchRequest>,
+  output: __S(1381, __c86, 5) as any as S.Schema<SettingsTrustedDomainsBatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6466,7 +4849,7 @@ export const settingsTrustedDomainsBatch: API.OperationMethod<
 }));
 
 export type UpdateSettingsDomainError = CloudflareOpError;
-/** Replaces all mutable fields of a protected email domain in a single atomic operation. Unlike PATCH, all non-computed fields are required. */
+/** Replace an email domain Replaces all mutable fields of a protected email domain in a single atomic operation. Unlike PATCH, all non-computed fields are required. */
 export const updateSettingsDomain: API.OperationMethod<
   UpdateSettingsDomainRequest,
   UpdateSettingsDomainResponse,
@@ -6511,7 +4894,7 @@ function __c1(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           investigateId: S.String.pipe(T.Label("investigate_id")),
           destination: S.String,
-          expectedDisposition: S.optional(S.String.pipe(T.Body("expected_disposition"))),
+          expectedDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("expected_disposition"))),
         })
           .pipe(
             T.Http({
@@ -6560,9 +4943,9 @@ function __c4(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           investigateId: S.String.pipe(T.Label("investigate_id")),
-          expectedDisposition: S.String.pipe(T.Body("expected_disposition")),
           emlContent: S.optional(S.String.pipe(T.Body("eml_content"))),
           escalatedSubmissionId: S.optional(S.String.pipe(T.Body("escalated_submission_id"))),
+          expectedDisposition: S.String.pipe(T.Body("expected_disposition")),
         })
           .pipe(
             T.Http({
@@ -6585,18 +4968,18 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          comments: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           isAcceptableSender: S.Boolean.pipe(T.Body("is_acceptable_sender")),
           isExemptRecipient: S.Boolean.pipe(T.Body("is_exempt_recipient")),
+          isRecipient: S.optional(S.Boolean.pipe(T.Body("is_recipient"))),
           isRegex: S.Boolean.pipe(T.Body("is_regex")),
+          isSender: S.optional(S.Boolean.pipe(T.Body("is_sender"))),
+          isSpoof: S.optional(S.Boolean.pipe(T.Body("is_spoof"))),
           isTrustedSender: S.Boolean.pipe(T.Body("is_trusted_sender")),
           pattern: S.String,
           patternType: S.String.pipe(T.Body("pattern_type")),
           verifySender: S.Boolean.pipe(T.Body("verify_sender")),
-          comments: S.optional(S.String),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
-          isRecipient: S.optional(S.Boolean.pipe(T.Body("is_recipient"))),
-          isSender: S.optional(S.Boolean.pipe(T.Body("is_sender"))),
-          isSpoof: S.optional(S.Boolean.pipe(T.Body("is_spoof"))),
         })
           .pipe(
             T.Http({
@@ -6614,11 +4997,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          lastModified: S.String.pipe(T.Body("last_modified")),
           comments: S.optional(S.NullOr(S.String)),
+          createdAt: S.String.pipe(T.Body("created_at")),
           expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
+          id: S.String,
           isAcceptableSender: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_acceptable_sender"))),
           isExemptRecipient: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_exempt_recipient"))),
           isRecipient: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_recipient"))),
@@ -6626,6 +5008,7 @@ function __c6(j: number): any {
           isSender: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_sender"))),
           isSpoof: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_spoof"))),
           isTrustedSender: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_trusted_sender"))),
+          lastModified: S.String.pipe(T.Body("last_modified")),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
           pattern: S.optional(S.NullOr(S.String)),
           patternType: S.optional(S.NullOr(S.String).pipe(T.Body("pattern_type"))),
@@ -6640,11 +5023,11 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          comments: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           isRegex: S.Boolean.pipe(T.Body("is_regex")),
           pattern: S.String,
           patternType: S.String.pipe(T.Body("pattern_type")),
-          comments: S.optional(S.String),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
         })
           .pipe(
             T.Http({
@@ -6662,10 +5045,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           comments: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
+          id: S.optional(S.NullOr(S.String)),
           isRegex: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_regex"))),
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
@@ -6681,14 +5064,16 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          comments: S.optional(S.NullOr(S.String)),
+          directoryId: S.optional(S.NullOr(S.Number).pipe(T.Body("directory_id"))),
+          directoryNodeId: S.optional(S.NullOr(S.Number).pipe(T.Body("directory_node_id"))),
           email: S.String,
+          externalDirectoryNodeId: S.optional(
+            S.NullOr(S.String).pipe(T.Body("external_directory_node_id")),
+          ),
           isEmailRegex: S.Boolean.pipe(T.Body("is_email_regex")),
           name: S.String,
-          comments: S.optional(S.String),
-          directoryId: S.optional(S.Number.pipe(T.Body("directory_id"))),
-          directoryNodeId: S.optional(S.Number.pipe(T.Body("directory_node_id"))),
-          externalDirectoryNodeId: S.optional(S.String.pipe(T.Body("external_directory_node_id"))),
-          provenance: S.optional(S.String),
+          provenance: S.optional(S.NullOr(S.String)),
         })
           .pipe(
             T.Http({
@@ -6706,7 +5091,6 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           comments: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           directoryId: S.optional(S.NullOr(S.Number).pipe(T.Body("directory_id"))),
@@ -6715,6 +5099,7 @@ function __c10(j: number): any {
           externalDirectoryNodeId: S.optional(
             S.NullOr(S.String).pipe(T.Body("external_directory_node_id")),
           ),
+          id: S.optional(S.NullOr(S.String)),
           isEmailRegex: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_email_regex"))),
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
@@ -6731,11 +5116,11 @@ function __c11(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           enabled: S.Boolean,
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           name: S.String,
+          notes: S.optional(S.NullOr(S.String)),
           pattern: S.String,
           targets: __S(192, __c12, 0),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
-          notes: S.optional(S.String),
         })
           .pipe(
             T.Http({
@@ -6759,10 +5144,10 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
+          id: S.optional(S.NullOr(S.String)),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
           name: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
@@ -6781,14 +5166,14 @@ function __c14(j: number): any {
           allowedDeliveryModes: __S(192, __c12, 0).pipe(T.Body("allowed_delivery_modes")),
           domain: S.String,
           dropDispositions: __S(192, __c12, 0).pipe(T.Body("drop_dispositions")),
+          folder: S.optional(S.NullOr(S.String)),
+          integrationId: S.optional(S.NullOr(S.String).pipe(T.Body("integration_id"))),
           ipRestrictions: __S(1328, __c83, 0).pipe(T.Body("ip_restrictions")),
+          lookbackHops: S.optional(S.NullOr(S.Number).pipe(T.Body("lookback_hops"))),
           regions: __S(192, __c12, 0),
-          folder: S.optional(S.String),
-          integrationId: S.optional(S.String.pipe(T.Body("integration_id"))),
-          lookbackHops: S.optional(S.Number.pipe(T.Body("lookback_hops"))),
-          requireTlsInbound: S.optional(S.Boolean.pipe(T.Body("require_tls_inbound"))),
-          requireTlsOutbound: S.optional(S.Boolean.pipe(T.Body("require_tls_outbound"))),
-          transport: S.optional(S.String),
+          requireTlsInbound: S.optional(S.NullOr(S.Boolean).pipe(T.Body("require_tls_inbound"))),
+          requireTlsOutbound: S.optional(S.NullOr(S.Boolean).pipe(T.Body("require_tls_outbound"))),
+          transport: S.optional(S.NullOr(S.String)),
         })
           .pipe(
             T.Http({
@@ -6807,10 +5192,10 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authorized: S.Boolean,
-          timestamp: S.String,
           statusMessage: S.optional(S.NullOr(S.String).pipe(T.Body("status_message"))),
+          timestamp: S.String,
         }),
-      ).annotate({ identifier: "CreateSettingsDomainResponseAuthorization" });
+      ).annotate({ identifier: "EmailSecurityDomainAuthorization" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -6818,7 +5203,7 @@ function __c15(j: number): any {
           totalEmailsProcessed: S.Number.pipe(T.Body("total_emails_processed")),
           totalEmailsProcessedPrevious: S.Number.pipe(T.Body("total_emails_processed_previous")),
         }),
-      ).annotate({ identifier: "CreateSettingsDomainResponseEmailsProcessed" });
+      ).annotate({ identifier: "EmailSecurityEmailsProcessed" });
   }
 }
 function __c16(j: number): any {
@@ -6826,7 +5211,6 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           allowedDeliveryModes: S.optional(
             S.NullOr(__S(192, __c12, 0)).pipe(T.Body("allowed_delivery_modes")),
           ),
@@ -6841,6 +5225,7 @@ function __c16(j: number): any {
             S.NullOr(__S(241, __c15, 1)).pipe(T.Body("emails_processed")),
           ),
           folder: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
           inboxProvider: S.optional(S.NullOr(S.String).pipe(T.Body("inbox_provider"))),
           integrationId: S.optional(S.NullOr(S.String).pipe(T.Body("integration_id"))),
           ipRestrictions: S.optional(S.NullOr(__S(1328, __c83, 0)).pipe(T.Body("ip_restrictions"))),
@@ -6864,9 +5249,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          comments: S.optional(S.NullOr(S.String)),
           domain: S.String,
           exclude: __S(1328, __c83, 0),
-          comments: S.optional(S.String),
         })
           .pipe(
             T.Http({
@@ -6884,11 +5269,11 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           comments: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           domain: S.optional(S.NullOr(S.String)),
           exclude: S.optional(S.NullOr(__S(1328, __c83, 0))),
+          id: S.optional(S.NullOr(S.String)),
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -6901,11 +5286,11 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          comments: S.optional(S.NullOr(S.String)),
           isRecent: S.Boolean.pipe(T.Body("is_recent")),
           isRegex: S.Boolean.pipe(T.Body("is_regex")),
           isSimilarity: S.Boolean.pipe(T.Body("is_similarity")),
           pattern: S.String,
-          comments: S.optional(S.String),
         })
           .pipe(
             T.Http({
@@ -6923,9 +5308,9 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           comments: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
           isRecent: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_recent"))),
           isRegex: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_regex"))),
           isSimilarity: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_similarity"))),
@@ -6942,8 +5327,8 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          comments: S.optional(S.NullOr(S.String)),
           pattern: S.String,
-          comments: S.optional(S.String),
         })
           .pipe(
             T.Http({
@@ -6961,12 +5346,12 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          pattern: S.String,
           comments: S.optional(S.NullOr(S.String)),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          id: S.String,
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
+          pattern: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSettingUrlIgnorePatternResponse" });
   }
@@ -6977,33 +5362,18 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           alertId: S.String.pipe(T.Body("alert_id")),
-          expectedDisposition: S.String.pipe(T.Body("expected_disposition")),
           escalatedSubmissionId: S.optional(S.String.pipe(T.Body("escalated_submission_id"))),
+          expectedDisposition: S.String.pipe(T.Body("expected_disposition")),
         }),
-      ).annotate({ identifier: "CreateSubmissionRequestMessagesReclassificationItem" });
+      ).annotate({ identifier: "EmailSecurityReclassificationSubmission" });
     case 1:
       return S.Array(__S(368, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          expectedDisposition: S.String.pipe(T.Body("expected_disposition")),
-          messageId: S.String.pipe(T.Body("message_id")),
-          postfixId: S.String.pipe(T.Body("postfix_id")),
-          recipientEmails: __S(1328, __c83, 0).pipe(T.Body("recipient_emails")),
-          emlContent: S.optional(S.String.pipe(T.Body("eml_content"))),
-          escalatedSubmissionId: S.optional(S.String.pipe(T.Body("escalated_submission_id"))),
-        }),
-      ).annotate({ identifier: "CreateSubmissionRequestMessagesMissedDetectionItem" });
-    case 3:
-      return S.Array(__S(370, __c23, 2));
-    case 4:
-      return S.Union([__S(369, __c23, 1), __S(371, __c23, 3)]);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          messages: __S(372, __c23, 4),
-          type: S.String,
+          messages: S.optional(__S(369, __c23, 1)),
+          type: S.optional(S.String),
         })
           .pipe(
             T.Http({
@@ -7014,20 +5384,20 @@ function __c23(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubmissionRequest" });
-    case 6:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           accepted: S.Boolean,
           error: S.optional(S.NullOr(S.String)),
+          id: S.String,
         }),
-      ).annotate({ identifier: "CreateSubmissionResponseResultsItem" });
-    case 7:
-      return S.Array(__S(374, __c23, 6));
-    case 8:
+      ).annotate({ identifier: "EmailSecuritySubmissionResult" });
+    case 4:
+      return S.Array(__S(371, __c23, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          results: __S(375, __c23, 7),
+          results: __S(372, __c23, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubmissionResponse" });
   }
@@ -7221,9 +5591,9 @@ function __c34(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           policyId: S.String.pipe(T.Label("policy_id")),
           enabled: S.optional(S.Boolean),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           name: S.optional(S.String),
-          notes: S.optional(S.String),
+          notes: S.optional(S.NullOr(S.String)),
           pattern: S.optional(S.String),
           targets: S.optional(__S(192, __c12, 0)),
         })
@@ -7259,18 +5629,12 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           actionLog: __S(594, __c37, 2).pipe(T.Body("action_log")),
-          clientRecipients: __S(1328, __c83, 0).pipe(T.Body("client_recipients")),
-          detectionReasons: __S(1328, __c83, 0).pipe(T.Body("detection_reasons")),
-          isPhishSubmission: S.Boolean.pipe(T.Body("is_phish_submission")),
-          isQuarantined: S.Boolean.pipe(T.Body("is_quarantined")),
-          postfixId: S.String.pipe(T.Body("postfix_id")),
-          properties: __S(595, __c37, 3),
-          ts: S.String,
           alertId: S.optional(S.NullOr(S.String).pipe(T.Body("alert_id"))),
+          clientRecipients: __S(1328, __c83, 0).pipe(T.Body("client_recipients")),
           deliveryMode: S.optional(S.NullOr(S.String).pipe(T.Body("delivery_mode"))),
           deliveryStatus: S.optional(S.NullOr(__S(192, __c12, 0)).pipe(T.Body("delivery_status"))),
+          detectionReasons: __S(1328, __c83, 0).pipe(T.Body("detection_reasons")),
           edfHash: S.optional(S.NullOr(S.String).pipe(T.Body("edf_hash"))),
           envelopeFrom: S.optional(S.NullOr(S.String).pipe(T.Body("envelope_from"))),
           envelopeTo: S.optional(S.NullOr(__S(1328, __c83, 0)).pipe(T.Body("envelope_to"))),
@@ -7281,11 +5645,16 @@ function __c35(j: number): any {
           htmltextStructureHash: S.optional(
             S.NullOr(S.String).pipe(T.Body("htmltext_structure_hash")),
           ),
+          id: S.String,
+          isPhishSubmission: S.Boolean.pipe(T.Body("is_phish_submission")),
+          isQuarantined: S.Boolean.pipe(T.Body("is_quarantined")),
           messageId: S.optional(S.NullOr(S.String).pipe(T.Body("message_id"))),
           postDeliveryOperations: S.optional(
             S.NullOr(__S(192, __c12, 0)).pipe(T.Body("post_delivery_operations")),
           ),
+          postfixId: S.String.pipe(T.Body("postfix_id")),
           postfixIdOutbound: S.optional(S.NullOr(S.String).pipe(T.Body("postfix_id_outbound"))),
+          properties: __S(595, __c37, 3),
           replyto: S.optional(S.NullOr(S.String)),
           scannedAt: S.optional(S.NullOr(S.String).pipe(T.Body("scanned_at"))),
           sentAt: S.optional(S.NullOr(S.String).pipe(T.Body("sent_at"))),
@@ -7298,7 +5667,8 @@ function __c35(j: number): any {
           ),
           to: S.optional(S.NullOr(__S(1328, __c83, 0))),
           toName: S.optional(S.NullOr(__S(1328, __c83, 0)).pipe(T.Body("to_name"))),
-          validation: S.optional(S.NullOr(S.Unknown)),
+          ts: S.String,
+          validation: S.optional(S.NullOr(__S(578, __c36, 2))),
           xOriginatingIp: S.optional(S.NullOr(S.String).pipe(T.Body("x_originating_ip"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetInvestigateResponse" });
@@ -7319,9 +5689,18 @@ function __c36(j: number): any {
           score: S.optional(S.NullOr(S.Number)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InvestigateGetResponseFindingsItem" });
+      ).annotate({ identifier: "GetInvestigateResponseFindingsItem" });
     case 1:
       return S.Array(__S(576, __c36, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.optional(S.NullOr(S.String)),
+          dkim: S.optional(S.NullOr(S.String)),
+          dmarc: S.optional(S.NullOr(S.String)),
+          spf: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "EmailSecurityValidation" });
   }
 }
 function __c37(j: number): any {
@@ -7332,17 +5711,17 @@ function __c37(j: number): any {
           folder: S.optional(S.NullOr(S.String)),
           requestedBy: S.optional(S.NullOr(S.String).pipe(T.Body("requested_by"))),
         }),
-      ).annotate({ identifier: "InvestigateGetResponseActionLogItemProperties" });
+      ).annotate({ identifier: "EmailSecurityActionLogEntryProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           completedAt: S.String.pipe(T.Body("completed_at")),
-          operation: S.String,
           completedTimestamp: S.optional(S.NullOr(S.String).pipe(T.Body("completed_timestamp"))),
+          operation: S.String,
           properties: S.optional(S.NullOr(__S(592, __c37, 0))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InvestigateGetResponseActionLogItem" });
+      ).annotate({ identifier: "EmailSecurityActionLogEntry" });
     case 2:
       return S.Array(__S(593, __c37, 1));
     case 3:
@@ -7358,7 +5737,7 @@ function __c37(j: number): any {
             S.NullOr(S.String).pipe(T.Body("whitelisted_pattern_type")),
           ),
         }),
-      ).annotate({ identifier: "InvestigateGetResponseProperties" });
+      ).annotate({ identifier: "GetInvestigateResponseProperties" });
   }
 }
 function __c38(j: number): any {
@@ -7400,7 +5779,6 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          size: S.Number,
           contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
           detection: S.optional(S.NullOr(S.String)),
           encrypted: S.optional(S.NullOr(S.Boolean)),
@@ -7409,8 +5787,9 @@ function __c39(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           sha1: S.optional(S.NullOr(S.String)),
           sha256: S.optional(S.NullOr(S.String)),
+          size: S.Number,
         }),
-      ).annotate({ identifier: "InvestigateDetectionsGetResponseAttachmentsItem" });
+      ).annotate({ identifier: "EmailSecurityAttachment" });
     case 2:
       return S.Array(__S(625, __c39, 1));
     case 3:
@@ -7419,7 +5798,7 @@ function __c39(j: number): any {
           name: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "InvestigateDetectionsGetResponseHeadersItem" });
+      ).annotate({ identifier: "EmailSecurityMessageHeader" });
     case 4:
       return S.Array(__S(627, __c39, 3));
     case 5:
@@ -7428,7 +5807,7 @@ function __c39(j: number): any {
           href: S.String,
           text: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InvestigateDetectionsGetResponseLinksItem" });
+      ).annotate({ identifier: "EmailSecurityLink" });
     case 6:
       return S.Array(__S(629, __c39, 5));
     case 7:
@@ -7440,38 +5819,29 @@ function __c39(j: number): any {
           ip: S.optional(S.NullOr(S.String)),
           pld: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InvestigateDetectionsGetResponseSenderInfo" });
+      ).annotate({ identifier: "GetInvestigateDetectionResponseSenderInfo" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InvestigateDetectionsGetResponseThreatCategoriesItem" });
+      ).annotate({ identifier: "EmailSecurityThreatCategory" });
     case 9:
       return S.Array(__S(632, __c39, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          dkim: S.optional(S.NullOr(S.String)),
-          dmarc: S.optional(S.NullOr(S.String)),
-          spf: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "InvestigateDetectionsGetResponseValidation" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
           action: S.String,
           attachments: __S(626, __c39, 2),
-          findings: __S(577, __c36, 1),
+          finalDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("final_disposition"))),
+          findings: S.NullOr(__S(577, __c36, 1)),
           headers: __S(628, __c39, 4),
           links: __S(630, __c39, 6),
           senderInfo: __S(631, __c39, 7).pipe(T.Body("sender_info")),
           threatCategories: __S(633, __c39, 9).pipe(T.Body("threat_categories")),
-          validation: __S(634, __c39, 10),
-          finalDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("final_disposition"))),
+          validation: __S(578, __c36, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetInvestigateDetectionResponse" });
   }
@@ -7545,7 +5915,7 @@ function __c42(j: number): any {
           message: S.optional(S.NullOr(S.String)),
           ts: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InvestigateTraceGetResponseInboundLinesItem" });
+      ).annotate({ identifier: "EmailSecurityTraceLine" });
     case 2:
       return S.Array(__S(673, __c42, 1));
     case 3:
@@ -7554,7 +5924,7 @@ function __c42(j: number): any {
           lines: S.optional(S.NullOr(__S(674, __c42, 2))),
           pending: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "InvestigateTraceGetResponseInbound" });
+      ).annotate({ identifier: "GetInvestigateTraceResponseInbound" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -7741,17 +6111,17 @@ function __c51(j: number): any {
         S.Struct({
           clientRecipient: S.String.pipe(T.Body("client_recipient")),
           destination: S.String,
-          type: S.String,
           expectedDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("expected_disposition"))),
+          type: S.String,
         }),
-      ).annotate({ identifier: "InvestigateBulkMessagesListResultItemActionParamsMove" });
+      ).annotate({ identifier: "EmailSecurityBulkMessageActionParamsCase0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           clientRecipient: S.String.pipe(T.Body("client_recipient")),
           type: S.String,
         }),
-      ).annotate({ identifier: "InvestigateBulkMessagesListResultItemActionParamsRelease" });
+      ).annotate({ identifier: "EmailSecurityBulkMessageActionParamsCase1" });
     case 3:
       return S.Union([__S(817, __c51, 1), __S(818, __c51, 2)]);
     case 4:
@@ -7759,19 +6129,19 @@ function __c51(j: number): any {
         S.Struct({
           actionParams: __S(819, __c51, 3).pipe(T.Body("action_params")),
           actionType: S.String.pipe(T.Body("action_type")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          messageId: S.String.pipe(T.Body("message_id")),
-          postfixId: S.String.pipe(T.Body("postfix_id")),
-          retryCount: S.Number.pipe(T.Body("retry_count")),
-          status: S.String,
           alertId: S.optional(S.NullOr(S.String).pipe(T.Body("alert_id"))),
+          createdAt: S.String.pipe(T.Body("created_at")),
           emailMessageId: S.optional(S.NullOr(S.String).pipe(T.Body("email_message_id"))),
           message: S.optional(S.NullOr(__S(832, __c52, 0))),
+          messageId: S.String.pipe(T.Body("message_id")),
+          postfixId: S.String.pipe(T.Body("postfix_id")),
           processedAt: S.optional(S.NullOr(S.String).pipe(T.Body("processed_at"))),
           retryAfter: S.optional(S.NullOr(S.String).pipe(T.Body("retry_after"))),
+          retryCount: S.Number.pipe(T.Body("retry_count")),
+          status: S.String,
           statusMessage: S.optional(S.NullOr(S.String).pipe(T.Body("status_message"))),
         }),
-      ).annotate({ identifier: "InvestigateBulkMessagesListResultItem" });
+      ).annotate({ identifier: "EmailSecurityBulkActionMessageDetail" });
     case 5:
       return S.Array(__S(820, __c51, 4));
     case 6:
@@ -7788,18 +6158,12 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           actionLog: __S(594, __c37, 2).pipe(T.Body("action_log")),
-          clientRecipients: __S(1328, __c83, 0).pipe(T.Body("client_recipients")),
-          detectionReasons: __S(1328, __c83, 0).pipe(T.Body("detection_reasons")),
-          isPhishSubmission: S.Boolean.pipe(T.Body("is_phish_submission")),
-          isQuarantined: S.Boolean.pipe(T.Body("is_quarantined")),
-          postfixId: S.String.pipe(T.Body("postfix_id")),
-          properties: __S(595, __c37, 3),
-          ts: S.String,
           alertId: S.optional(S.NullOr(S.String).pipe(T.Body("alert_id"))),
+          clientRecipients: __S(1328, __c83, 0).pipe(T.Body("client_recipients")),
           deliveryMode: S.optional(S.NullOr(S.String).pipe(T.Body("delivery_mode"))),
           deliveryStatus: S.optional(S.NullOr(__S(192, __c12, 0)).pipe(T.Body("delivery_status"))),
+          detectionReasons: __S(1328, __c83, 0).pipe(T.Body("detection_reasons")),
           edfHash: S.optional(S.NullOr(S.String).pipe(T.Body("edf_hash"))),
           envelopeFrom: S.optional(S.NullOr(S.String).pipe(T.Body("envelope_from"))),
           envelopeTo: S.optional(S.NullOr(__S(1328, __c83, 0)).pipe(T.Body("envelope_to"))),
@@ -7810,11 +6174,16 @@ function __c52(j: number): any {
           htmltextStructureHash: S.optional(
             S.NullOr(S.String).pipe(T.Body("htmltext_structure_hash")),
           ),
+          id: S.String,
+          isPhishSubmission: S.Boolean.pipe(T.Body("is_phish_submission")),
+          isQuarantined: S.Boolean.pipe(T.Body("is_quarantined")),
           messageId: S.optional(S.NullOr(S.String).pipe(T.Body("message_id"))),
           postDeliveryOperations: S.optional(
             S.NullOr(__S(192, __c12, 0)).pipe(T.Body("post_delivery_operations")),
           ),
+          postfixId: S.String.pipe(T.Body("postfix_id")),
           postfixIdOutbound: S.optional(S.NullOr(S.String).pipe(T.Body("postfix_id_outbound"))),
+          properties: __S(595, __c37, 3),
           replyto: S.optional(S.NullOr(S.String)),
           scannedAt: S.optional(S.NullOr(S.String).pipe(T.Body("scanned_at"))),
           sentAt: S.optional(S.NullOr(S.String).pipe(T.Body("sent_at"))),
@@ -7827,10 +6196,11 @@ function __c52(j: number): any {
           ),
           to: S.optional(S.NullOr(__S(1328, __c83, 0))),
           toName: S.optional(S.NullOr(__S(1328, __c83, 0)).pipe(T.Body("to_name"))),
-          validation: S.optional(S.NullOr(S.Unknown)),
+          ts: S.String,
+          validation: S.optional(S.NullOr(__S(578, __c36, 2))),
           xOriginatingIp: S.optional(S.NullOr(S.String).pipe(T.Body("x_originating_ip"))),
         }),
-      ).annotate({ identifier: "InvestigateBulkMessagesListResultItemMessage" });
+      ).annotate({ identifier: "EmailSecurityMessageDetails" });
   }
 }
 function __c53(j: number): any {
@@ -7839,9 +6209,9 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          actionType: S.optional(S.String.pipe(T.Query("action_type"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          actionType: S.optional(S.String.pipe(T.Query("action_type"))),
           status: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -7856,8 +6226,10 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          actionParams: __S(1458, __c91, 2).pipe(T.Body("action_params")),
+          actionParams: __S(1459, __c91, 3).pipe(T.Body("action_params")),
           actionType: S.String.pipe(T.Body("action_type")),
+          comment: S.optional(S.NullOr(S.String)),
+          completedAt: S.optional(S.NullOr(S.String).pipe(T.Body("completed_at"))),
           createdAt: S.String.pipe(T.Body("created_at")),
           jobId: S.String.pipe(T.Body("job_id")),
           messagesCancelled: S.Number.pipe(T.Body("messages_cancelled")),
@@ -7865,15 +6237,13 @@ function __c53(j: number): any {
           messagesPending: S.Number.pipe(T.Body("messages_pending")),
           messagesSkipped: S.Number.pipe(T.Body("messages_skipped")),
           messagesSuccessful: S.Number.pipe(T.Body("messages_successful")),
-          searchParams: __S(1459, __c91, 3).pipe(T.Body("search_params")),
-          status: S.String,
-          totalMessagesDiscovered: S.Number.pipe(T.Body("total_messages_discovered")),
-          comment: S.optional(S.NullOr(S.String)),
-          completedAt: S.optional(S.NullOr(S.String).pipe(T.Body("completed_at"))),
+          searchParams: __S(1456, __c91, 0).pipe(T.Body("search_params")),
           startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
+          status: S.String,
           statusMessage: S.optional(S.NullOr(S.String).pipe(T.Body("status_message"))),
+          totalMessagesDiscovered: S.Number.pipe(T.Body("total_messages_discovered")),
         }),
-      ).annotate({ identifier: "InvestigateBulkListResultItem" });
+      ).annotate({ identifier: "EmailSecurityBulkJobDetail" });
     case 2:
       return S.Array(__S(849, __c53, 1));
     case 3:
@@ -7891,24 +6261,24 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          alertId: S.optional(S.String.pipe(T.Query("alert_id"))),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          deliveryStatus: S.optional(S.String.pipe(T.Query("delivery_status"))),
-          detectionsOnly: S.optional(S.Boolean.pipe(T.Query("detections_only"))),
-          domain: S.optional(S.String.pipe(T.Query())),
+          start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
-          finalDisposition: S.optional(S.String.pipe(T.Query("final_disposition"))),
-          messageAction: S.optional(S.String.pipe(T.Query("message_action"))),
-          messageId: S.optional(S.String.pipe(T.Query("message_id"))),
-          metric: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           query: S.optional(S.String.pipe(T.Query())),
+          detectionsOnly: S.optional(S.Boolean.pipe(T.Query("detections_only"))),
+          finalDisposition: S.optional(S.String.pipe(T.Query("final_disposition"))),
+          metric: S.optional(S.String.pipe(T.Query())),
+          messageAction: S.optional(S.String.pipe(T.Query("message_action"))),
           recipient: S.optional(S.String.pipe(T.Query())),
           sender: S.optional(S.String.pipe(T.Query())),
           smtpHeloIp: S.optional(S.String.pipe(T.Query("smtp_helo_ip"))),
-          start: S.optional(S.String.pipe(T.Query())),
+          alertId: S.optional(S.String.pipe(T.Query("alert_id"))),
+          domain: S.optional(S.String.pipe(T.Query())),
+          messageId: S.optional(S.String.pipe(T.Query("message_id"))),
           subject: S.optional(S.String.pipe(T.Query())),
+          deliveryStatus: S.optional(S.String.pipe(T.Query("delivery_status"))),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          page: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -7936,12 +6306,12 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
           fromDate: S.optional(S.String.pipe(T.Query("from_date"))),
+          toDate: S.optional(S.String.pipe(T.Query("to_date"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          start: S.optional(S.String.pipe(T.Query())),
-          toDate: S.optional(S.String.pipe(T.Query("to_date"))),
         })
           .pipe(
             T.Http({
@@ -7955,37 +6325,37 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          to: __S(1328, __c83, 0),
           from: S.optional(S.NullOr(S.String)),
           occurredAt: S.optional(S.NullOr(S.String).pipe(T.Body("occurred_at"))),
           postfixId: S.optional(S.NullOr(S.String).pipe(T.Body("postfix_id"))),
+          to: __S(1328, __c83, 0),
           ts: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PhishguardReportsListResultItemFields" });
+      ).annotate({ identifier: "EmailSecurityPhishGuardReportFields" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           category: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "PhishguardReportsListResultItemTagsItem" });
+      ).annotate({ identifier: "EmailSecurityPhishGuardReportTag" });
     case 3:
       return S.Array(__S(882, __c55, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.Number,
           content: S.String,
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           disposition: S.String,
           fields: __S(881, __c55, 1),
+          id: S.Number,
           priority: S.String,
-          title: S.String,
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           tags: S.optional(S.NullOr(__S(883, __c55, 3))),
+          title: S.String,
           ts: S.optional(S.NullOr(S.String)),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }),
-      ).annotate({ identifier: "PhishguardReportsListResultItem" });
+      ).annotate({ identifier: "EmailSecurityPhishGuardReport" });
     case 5:
       return S.Array(__S(884, __c55, 4));
     case 6:
@@ -8003,18 +6373,18 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
-          expired: S.optional(S.Boolean.pipe(T.Query())),
-          isAcceptableSender: S.optional(S.Boolean.pipe(T.Query("is_acceptable_sender"))),
-          isExemptRecipient: S.optional(S.Boolean.pipe(T.Query("is_exempt_recipient"))),
-          isTrustedSender: S.optional(S.Boolean.pipe(T.Query("is_trusted_sender"))),
-          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
-          pattern: S.optional(S.String.pipe(T.Query())),
-          patternType: S.optional(S.String.pipe(T.Query("pattern_type"))),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           search: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          isExemptRecipient: S.optional(S.Boolean.pipe(T.Query("is_exempt_recipient"))),
+          isTrustedSender: S.optional(S.Boolean.pipe(T.Query("is_trusted_sender"))),
+          isAcceptableSender: S.optional(S.Boolean.pipe(T.Query("is_acceptable_sender"))),
           verifySender: S.optional(S.Boolean.pipe(T.Query("verify_sender"))),
+          patternType: S.optional(S.String.pipe(T.Query("pattern_type"))),
+          pattern: S.optional(S.String.pipe(T.Query())),
+          expired: S.optional(S.Boolean.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -8039,11 +6409,10 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          lastModified: S.String.pipe(T.Body("last_modified")),
           comments: S.optional(S.NullOr(S.String)),
+          createdAt: S.String.pipe(T.Body("created_at")),
           expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
+          id: S.String,
           isAcceptableSender: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_acceptable_sender"))),
           isExemptRecipient: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_exempt_recipient"))),
           isRecipient: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_recipient"))),
@@ -8051,12 +6420,13 @@ function __c57(j: number): any {
           isSender: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_sender"))),
           isSpoof: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_spoof"))),
           isTrustedSender: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_trusted_sender"))),
+          lastModified: S.String.pipe(T.Body("last_modified")),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
           pattern: S.optional(S.NullOr(S.String)),
           patternType: S.optional(S.NullOr(S.String).pipe(T.Body("pattern_type"))),
           verifySender: S.optional(S.NullOr(S.Boolean).pipe(T.Body("verify_sender"))),
         }),
-      ).annotate({ identifier: "SettingsAllowPoliciesListResultItem" });
+      ).annotate({ identifier: "EmailSecurityAllowPolicy" });
     case 1:
       return S.Array(__S(912, __c57, 0));
   }
@@ -8067,14 +6437,14 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
-          expired: S.optional(S.Boolean.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
-          pattern: S.optional(S.String.pipe(T.Query())),
-          patternType: S.optional(S.String.pipe(T.Query("pattern_type"))),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           search: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          patternType: S.optional(S.String.pipe(T.Query("pattern_type"))),
+          pattern: S.optional(S.String.pipe(T.Query())),
+          expired: S.optional(S.Boolean.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -8099,17 +6469,17 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           comments: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
+          id: S.optional(S.NullOr(S.String)),
           isRegex: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_regex"))),
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
           pattern: S.optional(S.NullOr(S.String)),
           patternType: S.optional(S.NullOr(S.String).pipe(T.Body("pattern_type"))),
         }),
-      ).annotate({ identifier: "SettingsBlockSendersListResultItem" });
+      ).annotate({ identifier: "EmailSecurityBlockedSender" });
     case 1:
       return S.Array(__S(944, __c59, 0));
   }
@@ -8120,15 +6490,15 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          activeDeliveryMode: S.optional(S.String.pipe(T.Query("active_delivery_mode"))),
-          allowedDeliveryMode: S.optional(S.String.pipe(T.Query("allowed_delivery_mode"))),
-          direction: S.optional(S.String.pipe(T.Query())),
-          domain: S.optional(__S(1328, __c83, 0).pipe(T.Query())),
-          integrationId: S.optional(S.String.pipe(T.Query("integration_id"))),
-          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           search: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          allowedDeliveryMode: S.optional(S.String.pipe(T.Query("allowed_delivery_mode"))),
+          domain: S.optional(__S(1328, __c83, 0).pipe(T.Query())),
+          activeDeliveryMode: S.optional(S.String.pipe(T.Query("active_delivery_mode"))),
+          integrationId: S.optional(S.String.pipe(T.Query("integration_id"))),
           status: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -8154,7 +6524,6 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           allowedDeliveryModes: S.optional(
             S.NullOr(__S(192, __c12, 0)).pipe(T.Body("allowed_delivery_modes")),
           ),
@@ -8169,6 +6538,7 @@ function __c61(j: number): any {
             S.NullOr(__S(241, __c15, 1)).pipe(T.Body("emails_processed")),
           ),
           folder: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
           inboxProvider: S.optional(S.NullOr(S.String).pipe(T.Body("inbox_provider"))),
           integrationId: S.optional(S.NullOr(S.String).pipe(T.Body("integration_id"))),
           ipRestrictions: S.optional(S.NullOr(__S(1328, __c83, 0)).pipe(T.Body("ip_restrictions"))),
@@ -8183,7 +6553,7 @@ function __c61(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           transport: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SettingsDomainsListResultItem" });
+      ).annotate({ identifier: "EmailSecurityDomain" });
     case 1:
       return S.Array(__S(976, __c61, 0));
   }
@@ -8194,12 +6564,12 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          provenance: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          provenance: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -8213,7 +6583,6 @@ function __c62(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           comments: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           directoryId: S.optional(S.NullOr(S.Number).pipe(T.Body("directory_id"))),
@@ -8222,13 +6591,14 @@ function __c62(j: number): any {
           externalDirectoryNodeId: S.optional(
             S.NullOr(S.String).pipe(T.Body("external_directory_node_id")),
           ),
+          id: S.optional(S.NullOr(S.String)),
           isEmailRegex: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_email_regex"))),
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
           name: S.optional(S.NullOr(S.String)),
           provenance: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SettingsImpersonationRegistryListResultItem" });
+      ).annotate({ identifier: "EmailSecurityImpersonationRegistry" });
     case 2:
       return S.Array(__S(993, __c62, 1));
     case 3:
@@ -8246,14 +6616,14 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
-          enabled: S.optional(S.Boolean.pipe(T.Query())),
-          expired: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           search: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          enabled: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          expired: S.optional(S.Boolean.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -8266,7 +6636,10 @@ function __c63(j: number): any {
       ).annotate({ identifier: "ListSettingsContentPoliciesRequest" });
     case 1:
       return S.suspend(() =>
-        __S(1025, __c64, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          result: __S(1025, __c64, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingsContentPoliciesResponse" });
   }
 }
@@ -8275,17 +6648,17 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
+          id: S.optional(S.NullOr(S.String)),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
           name: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
           pattern: S.optional(S.NullOr(S.String)),
           targets: S.optional(S.NullOr(__S(192, __c12, 0))),
         }),
-      ).annotate({ identifier: "ListSettingsContentPoliciesResultItem" });
+      ).annotate({ identifier: "EmailSecurityContentPolicy" });
     case 1:
       return S.Array(__S(1024, __c64, 0));
   }
@@ -8296,11 +6669,11 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           search: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -8314,15 +6687,15 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           comments: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           domain: S.optional(S.NullOr(S.String)),
           exclude: S.optional(S.NullOr(__S(1328, __c83, 0))),
+          id: S.optional(S.NullOr(S.String)),
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
         }),
-      ).annotate({ identifier: "SettingsSendingDomainRestrictionsListResultItem" });
+      ).annotate({ identifier: "EmailSecuritySendingDomainRestriction" });
     case 2:
       return S.Array(__S(1041, __c65, 1));
     case 3:
@@ -8340,14 +6713,14 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          search: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           isRecent: S.optional(S.Boolean.pipe(T.Query("is_recent"))),
           isSimilarity: S.optional(S.Boolean.pipe(T.Query("is_similarity"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
           pattern: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          search: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -8372,9 +6745,9 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           comments: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
           isRecent: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_recent"))),
           isRegex: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_regex"))),
           isSimilarity: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_similarity"))),
@@ -8382,7 +6755,7 @@ function __c67(j: number): any {
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
           pattern: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SettingsTrustedDomainsListResultItem" });
+      ).annotate({ identifier: "EmailSecurityTrustedDomain" });
     case 1:
       return S.Array(__S(1072, __c67, 0));
   }
@@ -8408,14 +6781,14 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          pattern: S.String,
           comments: S.optional(S.NullOr(S.String)),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          id: S.String,
           lastModified: S.optional(S.NullOr(S.String).pipe(T.Body("last_modified"))),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
+          pattern: S.String,
         }),
-      ).annotate({ identifier: "SettingsUrlIgnorePatternsListResultItem" });
+      ).annotate({ identifier: "EmailSecurityUrlIgnorePattern" });
     case 2:
       return S.Array(__S(1089, __c68, 1));
     case 3:
@@ -8433,20 +6806,20 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
+          start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          submissionId: S.optional(S.String.pipe(T.Query("submission_id"))),
+          originalDisposition: S.optional(S.String.pipe(T.Query("original_disposition"))),
+          requestedDisposition: S.optional(S.String.pipe(T.Query("requested_disposition"))),
+          outcomeDisposition: S.optional(S.String.pipe(T.Query("outcome_disposition"))),
+          status: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
           escalatedFromUser: S.optional(S.Boolean.pipe(T.Query("escalated_from_user"))),
           order: S.optional(S.String.pipe(T.Query())),
-          originalDisposition: S.optional(S.String.pipe(T.Query("original_disposition"))),
-          outcomeDisposition: S.optional(S.String.pipe(T.Query("outcome_disposition"))),
+          direction: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          query: S.optional(S.String.pipe(T.Query())),
-          requestedDisposition: S.optional(S.String.pipe(T.Query("requested_disposition"))),
-          start: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          submissionId: S.optional(S.String.pipe(T.Query("submission_id"))),
-          type: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -8460,8 +6833,6 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requestedAt: S.String.pipe(T.Body("requested_at")),
-          submissionId: S.String.pipe(T.Body("submission_id")),
           customerStatus: S.optional(S.NullOr(S.String).pipe(T.Body("customer_status"))),
           escalatedAs: S.optional(S.NullOr(S.String).pipe(T.Body("escalated_as"))),
           escalatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("escalated_at"))),
@@ -8474,6 +6845,7 @@ function __c69(j: number): any {
           originalPostfixId: S.optional(S.NullOr(S.String).pipe(T.Body("original_postfix_id"))),
           outcome: S.optional(S.NullOr(S.String)),
           outcomeDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("outcome_disposition"))),
+          requestedAt: S.String.pipe(T.Body("requested_at")),
           requestedBy: S.optional(S.NullOr(S.String).pipe(T.Body("requested_by"))),
           requestedDisposition: S.optional(
             S.NullOr(S.String).pipe(T.Body("requested_disposition")),
@@ -8481,9 +6853,10 @@ function __c69(j: number): any {
           requestedTs: S.optional(S.NullOr(S.String).pipe(T.Body("requested_ts"))),
           status: S.optional(S.NullOr(S.String)),
           subject: S.optional(S.NullOr(S.String)),
+          submissionId: S.String.pipe(T.Body("submission_id")),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SubmissionsListResultItem" });
+      ).annotate({ identifier: "EmailSecuritySubmission" });
     case 2:
       return S.Array(__S(1105, __c69, 1));
     case 3:
@@ -8502,8 +6875,8 @@ function __c70(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           policyId: S.String.pipe(T.Label("policy_id")),
-          comments: S.optional(S.String),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
+          comments: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           isAcceptableSender: S.optional(S.Boolean.pipe(T.Body("is_acceptable_sender"))),
           isExemptRecipient: S.optional(S.Boolean.pipe(T.Body("is_exempt_recipient"))),
           isRecipient: S.optional(S.Boolean.pipe(T.Body("is_recipient"))),
@@ -8533,8 +6906,8 @@ function __c71(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           patternId: S.String.pipe(T.Label("pattern_id")),
-          comments: S.optional(S.String),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
+          comments: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           isRegex: S.optional(S.Boolean.pipe(T.Body("is_regex"))),
           pattern: S.optional(S.String),
           patternType: S.optional(S.String.pipe(T.Body("pattern_type"))),
@@ -8561,8 +6934,8 @@ function __c72(j: number): any {
             __S(192, __c12, 0).pipe(T.Body("allowed_delivery_modes")),
           ),
           dropDispositions: S.optional(__S(192, __c12, 0).pipe(T.Body("drop_dispositions"))),
-          folder: S.optional(S.String),
-          integrationId: S.optional(S.String.pipe(T.Body("integration_id"))),
+          folder: S.optional(S.NullOr(S.String)),
+          integrationId: S.optional(S.NullOr(S.String).pipe(T.Body("integration_id"))),
           ipRestrictions: S.optional(__S(1328, __c83, 0).pipe(T.Body("ip_restrictions"))),
           lookbackHops: S.optional(S.Number.pipe(T.Body("lookback_hops"))),
           regions: S.optional(__S(192, __c12, 0)),
@@ -8588,14 +6961,16 @@ function __c73(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           impersonationRegistryId: S.String.pipe(T.Label("impersonation_registry_id")),
-          comments: S.optional(S.String),
-          directoryId: S.optional(S.Number.pipe(T.Body("directory_id"))),
-          directoryNodeId: S.optional(S.Number.pipe(T.Body("directory_node_id"))),
+          comments: S.optional(S.NullOr(S.String)),
+          directoryId: S.optional(S.NullOr(S.Number).pipe(T.Body("directory_id"))),
+          directoryNodeId: S.optional(S.NullOr(S.Number).pipe(T.Body("directory_node_id"))),
           email: S.optional(S.String),
-          externalDirectoryNodeId: S.optional(S.String.pipe(T.Body("external_directory_node_id"))),
+          externalDirectoryNodeId: S.optional(
+            S.NullOr(S.String).pipe(T.Body("external_directory_node_id")),
+          ),
           isEmailRegex: S.optional(S.Boolean.pipe(T.Body("is_email_regex"))),
           name: S.optional(S.String),
-          provenance: S.optional(S.String),
+          provenance: S.optional(S.NullOr(S.String)),
         })
           .pipe(
             T.Http({
@@ -8615,7 +6990,7 @@ function __c74(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           sendingDomainRestrictionId: S.String.pipe(T.Label("sending_domain_restriction_id")),
-          comments: S.optional(S.String),
+          comments: S.optional(S.NullOr(S.String)),
           domain: S.optional(S.String),
           exclude: S.optional(__S(1328, __c83, 0)),
         })
@@ -8637,7 +7012,7 @@ function __c75(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           trustedDomainId: S.String.pipe(T.Label("trusted_domain_id")),
-          comments: S.optional(S.String),
+          comments: S.optional(S.NullOr(S.String)),
           isRecent: S.optional(S.Boolean.pipe(T.Body("is_recent"))),
           isRegex: S.optional(S.Boolean.pipe(T.Body("is_regex"))),
           isSimilarity: S.optional(S.Boolean.pipe(T.Body("is_similarity"))),
@@ -8661,7 +7036,7 @@ function __c76(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           patternId: S.String.pipe(T.Label("pattern_id")),
-          comments: S.optional(S.String),
+          comments: S.optional(S.NullOr(S.String)),
           pattern: S.optional(S.String),
         })
           .pipe(
@@ -8680,11 +7055,8 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          lastModified: S.String.pipe(T.Body("last_modified")),
-          comments: S.optional(S.String),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
+          comments: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           isAcceptableSender: S.optional(S.Boolean.pipe(T.Body("is_acceptable_sender"))),
           isExemptRecipient: S.optional(S.Boolean.pipe(T.Body("is_exempt_recipient"))),
           isRecipient: S.optional(S.Boolean.pipe(T.Body("is_recipient"))),
@@ -8692,7 +7064,6 @@ function __c77(j: number): any {
           isSender: S.optional(S.Boolean.pipe(T.Body("is_sender"))),
           isSpoof: S.optional(S.Boolean.pipe(T.Body("is_spoof"))),
           isTrustedSender: S.optional(S.Boolean.pipe(T.Body("is_trusted_sender"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
           pattern: S.optional(S.String),
           patternType: S.optional(S.String.pipe(T.Body("pattern_type"))),
           verifySender: S.optional(S.Boolean.pipe(T.Body("verify_sender"))),
@@ -8703,24 +7074,20 @@ function __c77(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          comments: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           isAcceptableSender: S.Boolean.pipe(T.Body("is_acceptable_sender")),
           isExemptRecipient: S.Boolean.pipe(T.Body("is_exempt_recipient")),
+          isRecipient: S.optional(S.Boolean.pipe(T.Body("is_recipient"))),
           isRegex: S.Boolean.pipe(T.Body("is_regex")),
+          isSender: S.optional(S.Boolean.pipe(T.Body("is_sender"))),
+          isSpoof: S.optional(S.Boolean.pipe(T.Body("is_spoof"))),
           isTrustedSender: S.Boolean.pipe(T.Body("is_trusted_sender")),
           pattern: S.String,
           patternType: S.String.pipe(T.Body("pattern_type")),
           verifySender: S.Boolean.pipe(T.Body("verify_sender")),
-          id: S.optional(S.String),
-          comments: S.optional(S.String),
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
-          isRecipient: S.optional(S.Boolean.pipe(T.Body("is_recipient"))),
-          isSender: S.optional(S.Boolean.pipe(T.Body("is_sender"))),
-          isSpoof: S.optional(S.Boolean.pipe(T.Body("is_spoof"))),
-          lastModified: S.optional(S.String.pipe(T.Body("last_modified"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
         }),
-      ).annotate({ identifier: "SettingsAllowPoliciesBatchRequestPostsItem" });
+      ).annotate({ identifier: "SettingsAllowPoliciesBatchRequestPutsItem" });
     case 3:
       return S.Array(__S(1234, __c77, 2));
     case 4:
@@ -8729,8 +7096,8 @@ function __c77(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           deletes: __S(1249, __c78, 1),
           patches: __S(1233, __c77, 1),
-          posts: __S(1235, __c77, 3),
-          puts: __S(1233, __c77, 1),
+          posts: __S(1233, __c77, 1),
+          puts: __S(1235, __c77, 3),
         })
           .pipe(
             T.Http({
@@ -8769,13 +7136,9 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          comments: S.optional(S.String),
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
+          comments: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           isRegex: S.optional(S.Boolean.pipe(T.Body("is_regex"))),
-          lastModified: S.optional(S.String.pipe(T.Body("last_modified"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
           pattern: S.optional(S.String),
           patternType: S.optional(S.String.pipe(T.Body("pattern_type"))),
         }),
@@ -8785,43 +7148,23 @@ function __c79(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          comments: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           isRegex: S.Boolean.pipe(T.Body("is_regex")),
           pattern: S.String,
           patternType: S.String.pipe(T.Body("pattern_type")),
-          id: S.optional(S.String),
-          comments: S.optional(S.String),
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
-          lastModified: S.optional(S.String.pipe(T.Body("last_modified"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
         }),
-      ).annotate({ identifier: "SettingsBlockSendersBatchRequestPostsItem" });
+      ).annotate({ identifier: "SettingsBlockSendersBatchRequestPutsItem" });
     case 3:
       return S.Array(__S(1266, __c79, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          isRegex: S.Boolean.pipe(T.Body("is_regex")),
-          pattern: S.String,
-          patternType: S.String.pipe(T.Body("pattern_type")),
-          comments: S.optional(S.String),
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
-          lastModified: S.optional(S.String.pipe(T.Body("last_modified"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
-        }),
-      ).annotate({ identifier: "SettingsBlockSendersBatchRequestPutsItem" });
-    case 5:
-      return S.Array(__S(1268, __c79, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           deletes: __S(1249, __c78, 1),
           patches: __S(1265, __c79, 1),
-          posts: __S(1267, __c79, 3),
-          puts: __S(1269, __c79, 5),
+          posts: __S(1265, __c79, 1),
+          puts: __S(1267, __c79, 3),
         })
           .pipe(
             T.Http({
@@ -8832,7 +7175,7 @@ function __c79(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SettingsBlockSendersBatchRequest" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           deletes: S.optional(S.NullOr(__S(1249, __c78, 1))),
@@ -8848,13 +7191,10 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
           enabled: S.optional(S.Boolean),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           name: S.optional(S.String),
-          notes: S.optional(S.String),
+          notes: S.optional(S.NullOr(S.String)),
           pattern: S.optional(S.String),
           targets: S.optional(__S(192, __c12, 0)),
         }),
@@ -8865,42 +7205,23 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           name: S.String,
+          notes: S.optional(S.NullOr(S.String)),
           pattern: S.String,
           targets: __S(192, __c12, 0),
-          id: S.optional(S.String),
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
-          notes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SettingsContentPoliciesBatchRequestPostsItem" });
+      ).annotate({ identifier: "SettingsContentPoliciesBatchRequestPutsItem" });
     case 3:
       return S.Array(__S(1282, __c80, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          enabled: S.Boolean,
-          name: S.String,
-          pattern: S.String,
-          targets: __S(192, __c12, 0),
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
-          notes: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SettingsContentPoliciesBatchRequestPutsItem" });
-    case 5:
-      return S.Array(__S(1284, __c80, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           deletes: __S(1249, __c78, 1),
           patches: __S(1281, __c80, 1),
-          posts: __S(1283, __c80, 3),
-          puts: __S(1285, __c80, 5),
+          posts: __S(1281, __c80, 1),
+          puts: __S(1283, __c80, 3),
         })
           .pipe(
             T.Http({
@@ -8911,7 +7232,7 @@ function __c80(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SettingsContentPoliciesBatchRequest" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           deletes: S.optional(S.NullOr(__S(1249, __c78, 1))),
@@ -8929,8 +7250,8 @@ function __c81(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           destination: S.String,
+          expectedDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("expected_disposition"))),
           ids: __S(1328, __c83, 0),
-          expectedDisposition: S.optional(S.String.pipe(T.Body("expected_disposition"))),
           postfixIds: S.optional(__S(1328, __c83, 0).pipe(T.Body("postfix_ids"))),
         })
           .pipe(
@@ -8949,7 +7270,6 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          success: S.Boolean,
           completedAt: S.optional(S.NullOr(S.String).pipe(T.Body("completed_at"))),
           completedTimestamp: S.optional(S.NullOr(S.String).pipe(T.Body("completed_timestamp"))),
           destination: S.optional(S.NullOr(S.String)),
@@ -8958,8 +7278,9 @@ function __c82(j: number): any {
           operation: S.optional(S.NullOr(S.String)),
           recipient: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
+          success: S.Boolean,
         }),
-      ).annotate({ identifier: "InvestigateMoveBulkResultItem" });
+      ).annotate({ identifier: "EmailSecurityMoveResponseItem" });
     case 1:
       return S.Array(__S(1312, __c82, 0));
     case 2:
@@ -8982,19 +7303,19 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           allowedDeliveryModes: S.optional(
             __S(192, __c12, 0).pipe(T.Body("allowed_delivery_modes")),
           ),
           dropDispositions: S.optional(__S(192, __c12, 0).pipe(T.Body("drop_dispositions"))),
-          folder: S.optional(S.String),
-          integrationId: S.optional(S.String.pipe(T.Body("integration_id"))),
+          folder: S.optional(S.NullOr(S.String)),
+          integrationId: S.optional(S.NullOr(S.String).pipe(T.Body("integration_id"))),
           ipRestrictions: S.optional(__S(1328, __c83, 0).pipe(T.Body("ip_restrictions"))),
           lookbackHops: S.optional(S.Number.pipe(T.Body("lookback_hops"))),
           regions: S.optional(__S(192, __c12, 0)),
           requireTlsInbound: S.optional(S.Boolean.pipe(T.Body("require_tls_inbound"))),
           requireTlsOutbound: S.optional(S.Boolean.pipe(T.Body("require_tls_outbound"))),
           transport: S.optional(S.String),
+          id: S.String,
         }),
       ).annotate({ identifier: "SettingsDomainsBatchRequestPatchesItem" });
     case 1:
@@ -9005,32 +7326,32 @@ function __c84(j: number): any {
           allowedDeliveryModes: __S(192, __c12, 0).pipe(T.Body("allowed_delivery_modes")),
           domain: S.String,
           dropDispositions: __S(192, __c12, 0).pipe(T.Body("drop_dispositions")),
+          folder: S.optional(S.NullOr(S.String)),
+          integrationId: S.optional(S.NullOr(S.String).pipe(T.Body("integration_id"))),
           ipRestrictions: __S(1328, __c83, 0).pipe(T.Body("ip_restrictions")),
+          lookbackHops: S.optional(S.NullOr(S.Number).pipe(T.Body("lookback_hops"))),
           regions: __S(192, __c12, 0),
-          folder: S.optional(S.String),
-          integrationId: S.optional(S.String.pipe(T.Body("integration_id"))),
-          lookbackHops: S.optional(S.Number.pipe(T.Body("lookback_hops"))),
-          requireTlsInbound: S.optional(S.Boolean.pipe(T.Body("require_tls_inbound"))),
-          requireTlsOutbound: S.optional(S.Boolean.pipe(T.Body("require_tls_outbound"))),
-          transport: S.optional(S.String),
+          requireTlsInbound: S.optional(S.NullOr(S.Boolean).pipe(T.Body("require_tls_inbound"))),
+          requireTlsOutbound: S.optional(S.NullOr(S.Boolean).pipe(T.Body("require_tls_outbound"))),
+          transport: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SettingsDomainsBatchRequestPostsItem" });
+      ).annotate({ identifier: "EmailSecurityCreateDomain" });
     case 3:
       return S.Array(__S(1346, __c84, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           allowedDeliveryModes: __S(192, __c12, 0).pipe(T.Body("allowed_delivery_modes")),
           dropDispositions: __S(192, __c12, 0).pipe(T.Body("drop_dispositions")),
+          folder: S.optional(S.NullOr(S.String)),
+          integrationId: S.optional(S.NullOr(S.String).pipe(T.Body("integration_id"))),
           ipRestrictions: __S(1328, __c83, 0).pipe(T.Body("ip_restrictions")),
+          lookbackHops: S.optional(S.NullOr(S.Number).pipe(T.Body("lookback_hops"))),
           regions: __S(192, __c12, 0),
-          folder: S.optional(S.String),
-          integrationId: S.optional(S.String.pipe(T.Body("integration_id"))),
-          lookbackHops: S.optional(S.Number.pipe(T.Body("lookback_hops"))),
-          requireTlsInbound: S.optional(S.Boolean.pipe(T.Body("require_tls_inbound"))),
-          requireTlsOutbound: S.optional(S.Boolean.pipe(T.Body("require_tls_outbound"))),
-          transport: S.optional(S.String),
+          requireTlsInbound: S.optional(S.NullOr(S.Boolean).pipe(T.Body("require_tls_inbound"))),
+          requireTlsOutbound: S.optional(S.NullOr(S.Boolean).pipe(T.Body("require_tls_outbound"))),
+          transport: S.optional(S.NullOr(S.String)),
+          id: S.String,
         }),
       ).annotate({ identifier: "SettingsDomainsBatchRequestPutsItem" });
     case 5:
@@ -9070,6 +7391,7 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          body: __S(1249, __c78, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -9091,14 +7413,10 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          comments: S.optional(S.String),
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
+          comments: S.optional(S.NullOr(S.String)),
           isRecent: S.optional(S.Boolean.pipe(T.Body("is_recent"))),
           isRegex: S.optional(S.Boolean.pipe(T.Body("is_regex"))),
           isSimilarity: S.optional(S.Boolean.pipe(T.Body("is_similarity"))),
-          lastModified: S.optional(S.String.pipe(T.Body("last_modified"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
           pattern: S.optional(S.String),
         }),
       ).annotate({ identifier: "SettingsTrustedDomainsBatchRequestPatchesItem" });
@@ -9107,43 +7425,23 @@ function __c86(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          comments: S.optional(S.NullOr(S.String)),
           isRecent: S.Boolean.pipe(T.Body("is_recent")),
           isRegex: S.Boolean.pipe(T.Body("is_regex")),
           isSimilarity: S.Boolean.pipe(T.Body("is_similarity")),
           pattern: S.String,
-          id: S.optional(S.String),
-          comments: S.optional(S.String),
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
-          lastModified: S.optional(S.String.pipe(T.Body("last_modified"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
         }),
-      ).annotate({ identifier: "SettingsTrustedDomainsBatchRequestPostsItem" });
+      ).annotate({ identifier: "SettingsTrustedDomainsBatchRequestPutsItem" });
     case 3:
       return S.Array(__S(1378, __c86, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          isRecent: S.Boolean.pipe(T.Body("is_recent")),
-          isRegex: S.Boolean.pipe(T.Body("is_regex")),
-          isSimilarity: S.Boolean.pipe(T.Body("is_similarity")),
-          pattern: S.String,
-          comments: S.optional(S.String),
-          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
-          lastModified: S.optional(S.String.pipe(T.Body("last_modified"))),
-          modifiedAt: S.optional(S.String.pipe(T.Body("modified_at"))),
-        }),
-      ).annotate({ identifier: "SettingsTrustedDomainsBatchRequestPutsItem" });
-    case 5:
-      return S.Array(__S(1380, __c86, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           deletes: __S(1249, __c78, 1),
           patches: __S(1377, __c86, 1),
-          posts: __S(1379, __c86, 3),
-          puts: __S(1381, __c86, 5),
+          posts: __S(1377, __c86, 1),
+          puts: __S(1379, __c86, 3),
         })
           .pipe(
             T.Http({
@@ -9154,7 +7452,7 @@ function __c86(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SettingsTrustedDomainsBatchRequest" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           deletes: S.optional(S.NullOr(__S(1249, __c78, 1))),
@@ -9174,14 +7472,14 @@ function __c87(j: number): any {
           domainId: S.String.pipe(T.Label("domain_id")),
           allowedDeliveryModes: __S(192, __c12, 0).pipe(T.Body("allowed_delivery_modes")),
           dropDispositions: __S(192, __c12, 0).pipe(T.Body("drop_dispositions")),
+          folder: S.optional(S.NullOr(S.String)),
+          integrationId: S.optional(S.NullOr(S.String).pipe(T.Body("integration_id"))),
           ipRestrictions: __S(1328, __c83, 0).pipe(T.Body("ip_restrictions")),
+          lookbackHops: S.optional(S.NullOr(S.Number).pipe(T.Body("lookback_hops"))),
           regions: __S(192, __c12, 0),
-          folder: S.optional(S.String),
-          integrationId: S.optional(S.String.pipe(T.Body("integration_id"))),
-          lookbackHops: S.optional(S.Number.pipe(T.Body("lookback_hops"))),
-          requireTlsInbound: S.optional(S.Boolean.pipe(T.Body("require_tls_inbound"))),
-          requireTlsOutbound: S.optional(S.Boolean.pipe(T.Body("require_tls_outbound"))),
-          transport: S.optional(S.String),
+          requireTlsInbound: S.optional(S.NullOr(S.Boolean).pipe(T.Body("require_tls_inbound"))),
+          requireTlsOutbound: S.optional(S.NullOr(S.Boolean).pipe(T.Body("require_tls_outbound"))),
+          transport: S.optional(S.NullOr(S.String)),
         })
           .pipe(
             T.Http({
@@ -9214,13 +7512,13 @@ function __c88(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           delivered: S.optional(S.NullOr(__S(1328, __c83, 0))),
           failed: S.optional(S.NullOr(__S(1328, __c83, 0))),
+          id: S.String,
           postfixId: S.optional(S.NullOr(S.String).pipe(T.Body("postfix_id"))),
           undelivered: S.optional(S.NullOr(__S(1328, __c83, 0))),
         }),
-      ).annotate({ identifier: "InvestigateReleaseBulkResultItem" });
+      ).annotate({ identifier: "EmailSecurityReleaseResponse" });
     case 2:
       return S.Array(__S(1409, __c88, 1));
     case 3:
@@ -9237,35 +7535,12 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actionLog: S.optional(S.Boolean.pipe(T.Body("action_log"))),
-          alertId: S.optional(S.String.pipe(T.Body("alert_id"))),
-          deliveryStatus: S.optional(S.String.pipe(T.Body("delivery_status"))),
-          detectionsOnly: S.optional(S.Boolean.pipe(T.Body("detections_only"))),
-          domain: S.optional(S.String),
-          end: S.optional(S.String),
-          exactSubject: S.optional(S.String.pipe(T.Body("exact_subject"))),
-          finalDisposition: S.optional(S.String.pipe(T.Body("final_disposition"))),
-          messageAction: S.optional(S.String.pipe(T.Body("message_action"))),
-          messageId: S.optional(S.String.pipe(T.Body("message_id"))),
-          metric: S.optional(S.String),
-          query: S.optional(S.String),
-          recipient: S.optional(S.String),
-          sender: S.optional(S.String),
-          smtpHeloIp: S.optional(S.String.pipe(T.Body("smtp_helo_ip"))),
-          start: S.optional(S.String),
-          subject: S.optional(S.String),
-          submissions: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "InvestigateBulkCreateRequestSearchParams" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           action: S.String,
-          searchParams: __S(1424, __c89, 0).pipe(T.Body("search_params")),
-          comment: S.optional(S.String),
+          comment: S.optional(S.NullOr(S.String)),
           destination: S.optional(S.String),
-          expectedDisposition: S.optional(S.String.pipe(T.Body("expected_disposition"))),
+          expectedDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("expected_disposition"))),
+          searchParams: __S(1456, __c91, 0).pipe(T.Body("search_params")),
         })
           .pipe(
             T.Http({
@@ -9283,8 +7558,10 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actionParams: __S(1458, __c91, 2).pipe(T.Body("action_params")),
+          actionParams: __S(1459, __c91, 3).pipe(T.Body("action_params")),
           actionType: S.String.pipe(T.Body("action_type")),
+          comment: S.optional(S.NullOr(S.String)),
+          completedAt: S.optional(S.NullOr(S.String).pipe(T.Body("completed_at"))),
           createdAt: S.String.pipe(T.Body("created_at")),
           jobId: S.String.pipe(T.Body("job_id")),
           messagesCancelled: S.Number.pipe(T.Body("messages_cancelled")),
@@ -9292,13 +7569,11 @@ function __c90(j: number): any {
           messagesPending: S.Number.pipe(T.Body("messages_pending")),
           messagesSkipped: S.Number.pipe(T.Body("messages_skipped")),
           messagesSuccessful: S.Number.pipe(T.Body("messages_successful")),
-          searchParams: __S(1459, __c91, 3).pipe(T.Body("search_params")),
-          status: S.String,
-          totalMessagesDiscovered: S.Number.pipe(T.Body("total_messages_discovered")),
-          comment: S.optional(S.NullOr(S.String)),
-          completedAt: S.optional(S.NullOr(S.String).pipe(T.Body("completed_at"))),
+          searchParams: __S(1456, __c91, 0).pipe(T.Body("search_params")),
           startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
+          status: S.String,
           statusMessage: S.optional(S.NullOr(S.String).pipe(T.Body("status_message"))),
+          totalMessagesDiscovered: S.Number.pipe(T.Body("total_messages_discovered")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateInvestigateBulkResponse" });
   }
@@ -9306,22 +7581,6 @@ function __c90(j: number): any {
 function __c91(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destination: S.String,
-          type: S.String,
-          expectedDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("expected_disposition"))),
-        }),
-      ).annotate({ identifier: "InvestigateBulkCreateResponseActionParamsMove" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "InvestigateBulkCreateResponseActionParamsRelease" });
-    case 2:
-      return S.Union([__S(1456, __c91, 0), __S(1457, __c91, 1)]);
-    case 3:
       return S.suspend(() =>
         S.Struct({
           actionLog: S.optional(S.NullOr(S.Boolean).pipe(T.Body("action_log"))),
@@ -9343,7 +7602,23 @@ function __c91(j: number): any {
           subject: S.optional(S.NullOr(S.String)),
           submissions: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "InvestigateBulkCreateResponseSearchParams" });
+      ).annotate({ identifier: "EmailSecurityBulkSearchParams" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          destination: S.String,
+          expectedDisposition: S.optional(S.NullOr(S.String).pipe(T.Body("expected_disposition"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "EmailSecurityBulkJobActionParamsCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "EmailSecurityBulkJobActionParamsCase1" });
+    case 3:
+      return S.Union([__S(1457, __c91, 1), __S(1458, __c91, 2)]);
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

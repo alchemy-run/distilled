@@ -3,15 +3,7 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.zero_trust#TunnelsCloudflaredConfigurationsUpdateRequestConfigIngressItem/members/hostname/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.zero_trust#TunnelsCloudflaredConfigurationsUpdateResponseConfigIngressItem/members/hostname/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.zero_trust#TunnelsCloudflaredConfigurationsGetResponseConfigIngressItem/members/hostname/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.zero_trust#TunnelIngressRule/members/hostname/traits/smithy.api#required"
     }
   ]
 }

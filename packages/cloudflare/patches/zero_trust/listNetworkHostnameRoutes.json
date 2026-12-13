@@ -2,24 +2,9 @@
   "description": "Align zero_trust#NetworksHostnameRoutesList with distilled cloudflare/zero-trust listNetworkHostnameRoutes",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#NetworksHostnameRoutesList",
-      "path": "/shapes/com.cloudflare.zero_trust#ListNetworkHostnameRoutes"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#NetworksHostnameRoutesListRequest",
-      "path": "/shapes/com.cloudflare.zero_trust#ListNetworkHostnameRoutesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#ListNetworkHostnameRoutes/input/target",
       "value": "com.cloudflare.zero_trust#ListNetworkHostnameRoutesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#NetworksHostnameRoutesListResponse",
-      "path": "/shapes/com.cloudflare.zero_trust#ListNetworkHostnameRoutesResponse"
     },
     {
       "op": "replace",

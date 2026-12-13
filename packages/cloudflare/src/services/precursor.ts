@@ -33,71 +33,64 @@ export type GetRequestCloudflareVersion = "1.0";
 export interface GetRequest {
   /** Identifier. */
   zoneId: string;
+  /** Selects the split Precursor API schema. */
   cloudflareVersion: GetRequestCloudflareVersion | (string & {});
 }
+/** Controls Precursor detection for the zone. `off` disables detection, `monitor` records detections without affecting bot scores, and `arm` allows detections to affect bot scores. */
 export type GetResponseMode = "off" | "monitor" | "arm";
-export interface GetResponseRulesItem {
-  /** The filter expression that determines which requests the rule matches. */
-  expression: string;
-  /** Whether Precursor shows an interstitial when it takes action on a request. */
-  showInterstitial: boolean;
-  /** The read-only identifier that Cloudflare assigns to the rule. */
-  id?: string | null | undefined;
+export interface PrecursorPrecursorRule {
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule is active. */
   enabled?: boolean | null | undefined;
+  /** The filter expression that determines which requests the rule matches. */
+  expression: string;
+  /** The read-only identifier that Cloudflare assigns to the rule. */
+  id?: string | null | undefined;
+  showInterstitial: boolean;
 }
-export type GetResponseRulesList = Array<GetResponseRulesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The ordered list of Precursor rules for the zone. */
+export type PrecursorPrecursorRules = Array<PrecursorPrecursorRule>;
 export interface GetResponse {
   /** Controls Precursor detection for the zone. `off` disables detection, `monitor` records detections without affecting bot scores, and `arm` allows detections to affect bot scores. */
   mode?: GetResponseMode | null | undefined;
-  /** The ordered list of Precursor rules for the zone. */
-  rules?: GetResponseRulesList | null | undefined;
-  /** Whether Precursor shows an interstitial when it takes action on a request. */
+  rules?: PrecursorPrecursorRules | null | undefined;
   showInterstitial?: boolean | null | undefined;
 }
 export type UpdateRequestCloudflareVersion = "1.0";
+/** Controls Precursor detection for the zone. `off` disables detection, `monitor` records detections without affecting bot scores, and `arm` allows detections to affect bot scores. */
 export type UpdateRequestMode = "off" | "monitor" | "arm";
-export interface UpdateRequestRulesItem {
-  /** The filter expression that determines which requests the rule matches. */
-  expression: string;
-  /** Whether Precursor shows an interstitial when it takes action on a request. */
-  showInterstitial: boolean;
-  /** The read-only identifier that Cloudflare assigns to the rule. */
-  id?: string | undefined;
+export interface PrecursorPrecursorRuleInput {
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule is active. */
   enabled?: boolean | undefined;
+  /** The filter expression that determines which requests the rule matches. */
+  expression: string;
+  showInterstitial: boolean;
 }
-export type UpdateRequestRulesList = Array<UpdateRequestRulesItem>;
+/** The ordered list of Precursor rules for the zone. */
+export type PrecursorPrecursorRulesInput = Array<PrecursorPrecursorRuleInput>;
 export interface UpdateRequest {
   /** Identifier. */
   zoneId: string;
+  /** Selects the split Precursor API schema. */
   cloudflareVersion: UpdateRequestCloudflareVersion | (string & {});
   /** Controls Precursor detection for the zone. `off` disables detection, `monitor` records detections without affecting bot scores, and `arm` allows detections to affect bot scores. */
   mode?: UpdateRequestMode | (string & {}) | undefined;
-  /** The ordered list of Precursor rules for the zone. */
-  rules?: UpdateRequestRulesList | undefined;
-  /** Whether Precursor shows an interstitial when it takes action on a request. */
+  rules?: PrecursorPrecursorRulesInput | undefined;
   showInterstitial?: boolean | undefined;
 }
+/** Controls Precursor detection for the zone. `off` disables detection, `monitor` records detections without affecting bot scores, and `arm` allows detections to affect bot scores. */
 export type UpdateResponseMode = "off" | "monitor" | "arm";
-export type UpdateResponseRulesItem = GetResponseRulesItem;
-export type UpdateResponseRulesList = Array<GetResponseRulesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateResponse {
   /** Controls Precursor detection for the zone. `off` disables detection, `monitor` records detections without affecting bot scores, and `arm` allows detections to affect bot scores. */
   mode?: UpdateResponseMode | null | undefined;
-  /** The ordered list of Precursor rules for the zone. */
-  rules?: UpdateResponseRulesList | null | undefined;
-  /** Whether Precursor shows an interstitial when it takes action on a request. */
+  rules?: PrecursorPrecursorRules | null | undefined;
   showInterstitial?: boolean | null | undefined;
 }
 export type GetError = CloudflareOpError;
-/** Retrieve a zone's Precursor configuration: the detection `mode`, whether to `show_interstitial`, and the ordered list of `rules`. */
+/** Get Zone Precursor Config Retrieve a zone's Precursor configuration: the detection `mode`, whether to `show_interstitial`, and the ordered list of `rules`. */
 export const get: API.OperationMethod<GetRequest, GetResponse, GetError, CloudflareOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(0, __c0, 0) as any as S.Schema<GetRequest>,
@@ -111,7 +104,7 @@ export const get: API.OperationMethod<GetRequest, GetResponse, GetError, Cloudfl
   }));
 
 export type UpdateError = CloudflareOpError;
-/** Updates the Precursor configuration for a zone. `mode` controls whether Precursor detection is off, monitoring, or armed. `show_interstitial` controls the zone-level response when armed. `rules` is the ordered list of overrides for matching requests. This is a partial update: only the fields present in the request body are changed. - Sending an empty array ( `[]`) clears all rules. - At least one of `mode`, `show_interstitial`, or `rules` must be present; an empty body ( `{}`) is rejected with `400`. - Rule `id` is read-only (assigned by Cloudflare) and ignored on input. - Rule `show_interstitial` is required and controls the response for requests that match that rule. - Rule `expression` is limited to 4000 characters. The limit applies to each rule individually, not to the combined size of all rules. */
+/** Update Zone Precursor Config Updates the Precursor configuration for a zone. `mode` controls whether Precursor detection is off, monitoring, or armed. `show_interstitial` controls the zone-level response when armed. `rules` is the ordered list of overrides for matching requests. This is a partial update: only the fields present in the request body are changed. - Sending an empty array (`[]`) clears all rules. - At least one of `mode`, `show_interstitial`, or `rules` must be present; an empty body (`{}`) is rejected with `400`. - Rule `id` is read-only (assigned by Cloudflare) and ignored on input. - Rule `show_interstitial` is required and controls the response for requests that match that rule. - Rule `expression` is limited to 4000 characters. The limit applies to each rule individually, not to the combined size of all rules. */
 export const update: API.OperationMethod<
   UpdateRequest,
   UpdateResponse,
@@ -145,13 +138,13 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.String,
-          showInterstitial: S.Boolean.pipe(T.Body("show_interstitial")),
-          id: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
+          expression: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          showInterstitial: S.Boolean.pipe(T.Body("show_interstitial")),
         }),
-      ).annotate({ identifier: "GetResponseRulesItem" });
+      ).annotate({ identifier: "PrecursorPrecursorRule" });
     case 1:
       return S.Array(__S(4, __c1, 0));
     case 2:
@@ -169,13 +162,12 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.String,
-          showInterstitial: S.Boolean.pipe(T.Body("show_interstitial")),
-          id: S.optional(S.String),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
+          expression: S.String,
+          showInterstitial: S.Boolean.pipe(T.Body("show_interstitial")),
         }),
-      ).annotate({ identifier: "UpdateRequestRulesItem" });
+      ).annotate({ identifier: "PrecursorPrecursorRuleInput" });
     case 1:
       return S.Array(__S(8, __c2, 0));
     case 2:

@@ -2,24 +2,9 @@
   "description": "Align workflows#InstancesList with distilled cloudflare/workflows listInstances",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.workflows#InstancesList",
-      "path": "/shapes/com.cloudflare.workflows#ListInstances"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.workflows#InstancesListRequest",
-      "path": "/shapes/com.cloudflare.workflows#ListInstancesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.workflows#ListInstances/input/target",
       "value": "com.cloudflare.workflows#ListInstancesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.workflows#InstancesListResponse",
-      "path": "/shapes/com.cloudflare.workflows#ListInstancesResponse"
     },
     {
       "op": "replace",

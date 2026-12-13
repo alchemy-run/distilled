@@ -565,14 +565,35 @@ export class SiteWanNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteRequest {
+  /** The ID of the account. */
+  accountId: string;
+}
+export interface AdvancedDdosProtectionMessagesItemSource {
+  pointer?: string | null | undefined;
+}
+export interface AdvancedDdosProtectionMessagesItem {
+  code: number;
+  documentationUrl?: string | null | undefined;
+  message: string;
+  source?: AdvancedDdosProtectionMessagesItemSource | null | undefined;
+}
+export type AdvancedDdosProtectionMessages = Array<AdvancedDdosProtectionMessagesItem>;
+export interface AdvancedDdosProtectionApiResponseCommon {
+  errors: AdvancedDdosProtectionMessages;
+  messages: AdvancedDdosProtectionMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
 export interface BulkPutCfInterconnectsRequest {
   /** Identifier */
   accountId: string;
+  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemBgpExtraPrefixesList =
-  Array<string>;
-export interface CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemBgp {
+/** IPv4 prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. */
+export type MagicInterconnectBgpConfigExtraPrefixesList = Array<string>;
+export interface MagicInterconnectBgpConfig {
   /** Deprecated. Use customer_asn. */
   asNo?: number | null | undefined;
   /** Read-only for v1.5; derived from interface_address. */
@@ -584,488 +605,315 @@ export interface CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemBgp {
   /** ID of the BGP filter profile applied to routes advertised to the customer. */
   exportFilterId?: string | null | undefined;
   /** IPv4 prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. */
-  extraPrefixes?:
-    | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemBgpExtraPrefixesList
-    | null
-    | undefined;
+  extraPrefixes?: MagicInterconnectBgpConfigExtraPrefixesList | null | undefined;
   /** ID of the BGP filter profile applied to routes received from the customer. */
   importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
+  /** MD5 key to use for session authentication. Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the key is not treated as a secret value. This is *only* supported for preventing misconfiguration, not for defending against malicious attacks. The MD5 key, if set, must be of non-zero length and consist only of the following types of character: * ASCII alphanumerics: `[a-zA-Z0-9]` * Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|` In other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of these disallowed characters will be rejected. */
   md5Key?: string | null | undefined;
 }
-export interface CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemGre {
+export interface MagicInterconnectGre {
   /** The IP address assigned to the Cloudflare side of the GRE tunnel created as part of the Interconnect. */
   cloudflareEndpoint?: string | null | undefined;
 }
-export type CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckRate =
-  | "low"
-  | "mid"
-  | "high";
-export interface CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget {
+/** How frequent the health check is run. The default value is `mid`. */
+export type MagicInterconnectHealthCheckRate = "low" | "mid" | "high";
+/** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. */
+export interface MagicHealthCheckTarget {
   /** The effective health check target. If 'saved' is empty, then this field will be populated with the calculated default value on GET requests. Ignored in POST, PUT, and PATCH requests. */
   effective?: string | null | undefined;
   /** The saved health check target. Setting the value to the empty string indicates that the calculated default value will be used. */
   saved?: string | null | undefined;
 }
-export type CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckType =
-  | "reply"
-  | "request";
-export interface CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
-  direction?:
-    | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckDirection
-    | null
-    | undefined;
+/** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
+export type MagicInterconnectHealthCheckTarget = MagicHealthCheckTarget | string;
+/** The type of healthcheck to run, reply or request. The default value is `reply`. */
+export type MagicInterconnectHealthCheckType = "reply" | "request";
+/** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
+export type MagicInterconnectHealthCheckDirection = "unidirectional" | "bidirectional";
+export interface MagicInterconnectHealthCheck {
   /** Determines whether to run healthchecks for a tunnel. */
   enabled?: boolean | null | undefined;
   /** How frequent the health check is run. The default value is `mid`. */
-  rate?:
-    | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckRate
-    | null
-    | undefined;
+  rate?: MagicInterconnectHealthCheckRate | null | undefined;
+  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
+  target?: MagicInterconnectHealthCheckTarget | null | undefined;
+  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
+  type?: MagicInterconnectHealthCheckType | null | undefined;
+  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
+  direction?: MagicInterconnectHealthCheckDirection | null | undefined;
   /** The source IPv4 address used for bidirectional health checks. Supported only for version 1.5 interconnects. It is required when `direction` is `bidirectional` and must be omitted (and is cleared) when `direction` is `unidirectional`. The address must be within RFC1918 space, the approved link-local range 169.254.240.0/20, or the Cloudflare reserved range 198.41.199.224/27. */
   source?: string | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?:
-    | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTarget
-    | null
-    | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?:
-    | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckType
-    | null
-    | undefined;
 }
-export interface CfInterconnectsBulkUpdateResponseModifiedInterconnectsItem {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
+export interface MagicInterconnect {
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemBgp | null | undefined;
-  /** The name of the interconnect. The name cannot share a name with other tunnels. */
+  bgp?: MagicInterconnectBgpConfig | null | undefined;
   coloName?: string | null | undefined;
-  /** The date and time the tunnel was created. */
   createdOn?: string | null | undefined;
-  /** An optional description of the interconnect. */
   description?: string | null | undefined;
-  /** Omitted in responses for version 1.5 interconnects. */
-  gre?: CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemGre | null | undefined;
-  healthCheck?:
-    | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheck
-    | null
-    | undefined;
-  /** The IPv4 interface address for the interconnect. For MPLS Interconnects, use a /30 or /31 prefix. For GRE Interconnects, a /30 or /31 prefix may be used. Version 1.5 interconnects require a /31 prefix and may also use a prefix from the account's authorized prefixes; otherwise, select the subnet from RFC 1918 or the approved link-local ranges. */
+  gre?: MagicInterconnectGre | null | undefined;
+  healthCheck?: MagicInterconnectHealthCheck | null | undefined;
+  id?: string | null | undefined;
   interfaceAddress?: string | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
-  /** The Maximum Transmission Unit (MTU) in bytes for the interconnect. The minimum value is 576. */
   mtu?: number | null | undefined;
-  /** The name of the interconnect. The name cannot share a name with other tunnels. */
   name?: string | null | undefined;
-  /** Immutable interconnect version configured at creation time. One of: */
+  /** Immutable interconnect version configured at creation time. One of: - "1" - "1.5" - "2" */
   version?: string | null | undefined;
   /** An identifier that correlates this interconnect with the corresponding V2 CNI interconnect resource. */
   virtualPortReservationId?: string | null | undefined;
 }
-export type CfInterconnectsBulkUpdateResponseModifiedInterconnectsList =
-  Array<CfInterconnectsBulkUpdateResponseModifiedInterconnectsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type BulkPutCfInterconnectsResponseModifiedInterconnectsList = Array<MagicInterconnect>;
 export interface BulkPutCfInterconnectsResponse {
   modified?: boolean | null | undefined;
   modifiedInterconnects?:
-    | CfInterconnectsBulkUpdateResponseModifiedInterconnectsList
+    | BulkPutCfInterconnectsResponseModifiedInterconnectsList
     | null
     | undefined;
 }
 export interface BulkPutGreTunnelsRequest {
   /** Identifier */
   accountId: string;
+  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgpExtraPrefixesList = Array<string>;
-export interface GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgp {
+/** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
+export type MagicBgpConfigExtraPrefixesList = Array<string>;
+export interface MagicBgpConfig {
   /** ASN used on the customer end of the BGP session */
   customerAsn: number;
   /** ID of the BGP filter profile applied to routes advertised to the customer. */
   exportFilterId?: string | null | undefined;
   /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?:
-    | GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgpExtraPrefixesList
-    | null
-    | undefined;
+  extraPrefixes?: MagicBgpConfigExtraPrefixesList | null | undefined;
   /** ID of the BGP filter profile applied to routes received from the customer. */
   importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
+  /** MD5 key to use for session authentication. Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the key is not treated as a secret value. This is *only* supported for preventing misconfiguration, not for defending against malicious attacks. The MD5 key, if set, must be of non-zero length and consist only of the following types of character: * ASCII alphanumerics: `[a-zA-Z0-9]` * Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|` In other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of these disallowed characters will be rejected. */
   md5Key?: string | null | undefined;
 }
-export type GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgpStatus {
-  state: GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
+export type MagicBgpStatusWithStateState = "BGP_DOWN" | "BGP_UP" | "BGP_ESTABLISHING";
+export interface MagicBgpStatusWithState {
   bgpState?: string | null | undefined;
   cfSpeakerIp?: string | null | undefined;
   cfSpeakerPort?: number | null | undefined;
   customerSpeakerIp?: string | null | undefined;
   customerSpeakerPort?: number | null | undefined;
+  state: MagicBgpStatusWithStateState;
+  tcpEstablished: boolean;
+  updatedAt: string;
 }
-export type GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheckRate =
-  | "low"
-  | "mid"
-  | "high";
-export type GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheckType = "reply" | "request";
-export interface GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?:
-    | GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheckDirection
-    | null
-    | undefined;
+/** How frequent the health check is run. The default value is `mid`. */
+export type MagicTunnelHealthCheckRate = "low" | "mid" | "high";
+/** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
+export type MagicTunnelHealthCheckTarget = MagicHealthCheckTarget | string;
+/** The type of healthcheck to run, reply or request. The default value is `reply`. */
+export type MagicTunnelHealthCheckType = "reply" | "request";
+/** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
+export type MagicTunnelHealthCheckDirection = "unidirectional" | "bidirectional";
+export interface MagicTunnelHealthCheck {
   /** Determines whether to run healthchecks for a tunnel. */
   enabled?: boolean | null | undefined;
   /** How frequent the health check is run. The default value is `mid`. */
-  rate?: GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheckRate | null | undefined;
+  rate?: MagicTunnelHealthCheckRate | null | undefined;
   /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheckTarget | null | undefined;
+  target?: MagicTunnelHealthCheckTarget | null | undefined;
   /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheckType | null | undefined;
+  type?: MagicTunnelHealthCheckType | null | undefined;
+  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
+  direction?: MagicTunnelHealthCheckDirection | null | undefined;
 }
-export interface GreTunnelsBulkUpdateResponseModifiedGreTunnelsItem {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
-  cloudflareGreEndpoint: string;
-  /** The IP address assigned to the customer side of the GRE tunnel. */
-  customerGreEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
+export interface MagicGreTunnel {
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgp | null | undefined;
-  bgpStatus?: GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
+  bgp?: MagicBgpConfig | null | undefined;
+  bgpStatus?: MagicBgpStatusWithState | null | undefined;
+  cloudflareGreEndpoint: string;
   createdOn?: string | null | undefined;
-  /** An optional description of the GRE tunnel. */
+  customerGreEndpoint: string;
   description?: string | null | undefined;
-  healthCheck?: GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
+  healthCheck?: MagicTunnelHealthCheck | null | undefined;
+  id: string;
+  interfaceAddress: string;
   interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
-  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
   mtu?: number | null | undefined;
-  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
+  name: string;
   ttl?: number | null | undefined;
 }
-export type GreTunnelsBulkUpdateResponseModifiedGreTunnelsList =
-  Array<GreTunnelsBulkUpdateResponseModifiedGreTunnelsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type BulkPutGreTunnelsResponseModifiedGreTunnelsList = Array<MagicGreTunnel>;
 export interface BulkPutGreTunnelsResponse {
   modified?: boolean | null | undefined;
-  modifiedGreTunnels?: GreTunnelsBulkUpdateResponseModifiedGreTunnelsList | null | undefined;
+  modifiedGreTunnels?: BulkPutGreTunnelsResponseModifiedGreTunnelsList | null | undefined;
 }
 export interface BulkPutIpsecTunnelsRequest {
   /** Identifier */
   accountId: string;
+  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemBgpExtraPrefixesList =
-  Array<string>;
-export interface IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemBgpExtraPrefixesList
-    | null
-    | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemBgpStatus {
-  state: IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export interface IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities {
-  /** A custom IKE ID of type FQDN that may be used to identity the IPsec tunnel. The generated IKE IDs can still be used even if this custom value is specified. */
+export interface MagicCustomRemoteIdentities {
+  /** A custom IKE ID of type FQDN that may be used to identity the IPsec tunnel. The generated IKE IDs can still be used even if this custom value is specified. Must be of the form `<custom label>.<account ID>.custom.ipsec.cloudflare.com`. This custom ID does not need to be unique. Two IPsec tunnels may have the same custom fqdn_id. However, if another IPsec tunnel has the same value then the two tunnels cannot have the same cloudflare_endpoint. */
   fqdnId?: string | null | undefined;
 }
-export type IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheckRate =
-  | "low"
-  | "mid"
-  | "high";
-export type IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheckType =
-  | "reply"
-  | "request";
-export interface IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheckDirection
-    | null
-    | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheckTarget
-    | null
-    | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheckType | null | undefined;
-}
-export interface IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata {
-  /** The date and time the tunnel was last modified. */
+/** The PSK metadata that includes when the PSK was generated. */
+export interface MagicPskMetadata {
   lastGeneratedOn?: string | null | undefined;
 }
-export interface IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItem {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
-  cloudflareEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
-  name: string;
-  /** When `true`, the tunnel can use a null-cipher (`ENCR_NULL`) in the ESP tunnel (Phase 2). */
+export interface MagicIpsecTunnel {
   allowNullCipher?: boolean | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemBgp | null | undefined;
-  bgpStatus?: IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
+  bgp?: MagicBgpConfig | null | undefined;
+  bgpStatus?: MagicBgpStatusWithState | null | undefined;
+  cloudflareEndpoint: string;
   createdOn?: string | null | undefined;
-  customRemoteIdentities?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities
-    | null
-    | undefined;
-  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
+  customRemoteIdentities?: MagicCustomRemoteIdentities | null | undefined;
   customerEndpoint?: string | null | undefined;
-  /** An optional description forthe IPsec tunnel. */
   description?: string | null | undefined;
-  healthCheck?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemHealthCheck
-    | null
-    | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
+  healthCheck?: MagicTunnelHealthCheck | null | undefined;
+  id: string;
+  interfaceAddress: string;
   interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
-  /** The PSK metadata that includes when the PSK was generated. */
-  pskMetadata?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata
-    | null
-    | undefined;
-  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
+  name: string;
+  pskMetadata?: MagicPskMetadata | null | undefined;
   replayProtection?: boolean | null | undefined;
 }
-export type IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsList =
-  Array<IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type BulkPutIpsecTunnelsResponseModifiedIpsecTunnelsList = Array<MagicIpsecTunnel>;
 export interface BulkPutIpsecTunnelsResponse {
   modified?: boolean | null | undefined;
-  modifiedIpsecTunnels?: IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsList | null | undefined;
+  modifiedIpsecTunnels?: BulkPutIpsecTunnelsResponseModifiedIpsecTunnelsList | null | undefined;
 }
-export type RoutesBulkUpdateRequestRoutesItemScopeColoNamesList = Array<string>;
-export type RoutesBulkUpdateRequestRoutesItemScopeColoRegionsList = Array<string>;
-export interface RoutesBulkUpdateRequestRoutesItemScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesBulkUpdateRequestRoutesItemScopeColoNamesList | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesBulkUpdateRequestRoutesItemScopeColoRegionsList | undefined;
+/** List of colo names for the ECMP scope. */
+export type MagicColoNames = Array<string>;
+/** List of colo regions for the ECMP scope. */
+export type MagicColoRegions = Array<string>;
+/** Used only for ECMP routes. */
+export interface MagicScope {
+  coloNames?: MagicColoNames | null | undefined;
+  coloRegions?: MagicColoRegions | null | undefined;
 }
-export interface RoutesBulkUpdateRequestRoutesItem {
-  /** Identifier */
-  id: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** An optional human provided description of the static route. */
+export interface MagicRouteUpdateSingleRequestInput {
   description?: string | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesBulkUpdateRequestRoutesItemScope | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
+  nexthop: string;
+  prefix: string;
+  priority: number;
+  scope?: MagicScope | undefined;
   weight?: number | undefined;
 }
-export type RoutesBulkUpdateRequestRoutesList = Array<RoutesBulkUpdateRequestRoutesItem>;
+export type BulkPutRoutesRequestRoutesList = Array<MagicRouteUpdateSingleRequestInput>;
 export interface BulkPutRoutesRequest {
   /** Identifier */
   accountId: string;
-  routes: RoutesBulkUpdateRequestRoutesList;
+  routes: BulkPutRoutesRequestRoutesList;
 }
-export type RoutesBulkUpdateResponseModifiedRoutesItemScopeColoNamesList = Array<string>;
-export type RoutesBulkUpdateResponseModifiedRoutesItemScopeColoRegionsList = Array<string>;
-export interface RoutesBulkUpdateResponseModifiedRoutesItemScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesBulkUpdateResponseModifiedRoutesItemScopeColoNamesList | null | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesBulkUpdateResponseModifiedRoutesItemScopeColoRegionsList | null | undefined;
-}
-export interface RoutesBulkUpdateResponseModifiedRoutesItem {
-  /** Identifier */
-  id: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** When the route was created. */
+export interface MagicRoute {
   createdOn?: string | null | undefined;
-  /** An optional human provided description of the static route. */
   description?: string | null | undefined;
-  /** When the route was last modified. */
+  id: string;
   modifiedOn?: string | null | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesBulkUpdateResponseModifiedRoutesItemScope | null | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
+  nexthop: string;
+  prefix: string;
+  priority: number;
+  scope?: MagicScope | null | undefined;
   weight?: number | null | undefined;
 }
-export type RoutesBulkUpdateResponseModifiedRoutesList =
-  Array<RoutesBulkUpdateResponseModifiedRoutesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type BulkPutRoutesResponseModifiedRoutesList = Array<MagicRoute>;
 export interface BulkPutRoutesResponse {
   modified?: boolean | null | undefined;
-  modifiedRoutes?: RoutesBulkUpdateResponseModifiedRoutesList | null | undefined;
+  modifiedRoutes?: BulkPutRoutesResponseModifiedRoutesList | null | undefined;
 }
-export type AppsCreateRequestHostnamesList = Array<string>;
-export type AppsCreateRequestIpSubnetsList = Array<string>;
-export type AppsCreateRequestSourceSubnetsList = Array<string>;
+export interface CreateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** Whether to block DNS ANY queries. Optional. Defaults to true. */
+  blockAnyQueries?: boolean | undefined;
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The mode for DNS Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The name of the DNS Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The profile sensitivity. Recommended setting is 'low'. Must be one of 'low', 'medium', 'high', or 'very_high'. */
+  profileSensitivity: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export interface CreateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse {
+  /** Whether to block DNS ANY queries. Defaults to true. */
+  blockAnyQueries: boolean;
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the DNS Protection rule. */
+  createdOn: string;
+  /** The unique ID of the DNS Protection rule. */
+  id: string;
+  /** The mode for DNS Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the DNS Protection rule. */
+  modifiedOn: string;
+  /** The name of the DNS Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The profile sensitivity. Recommended setting is 'low'. Must be one of 'low', 'medium', 'high', or 'very_high'. */
+  profileSensitivity: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+/** FQDNs to associate with traffic decisions. */
+export type MagicAppHostnames = Array<string>;
+/** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+export type MagicAppSubnets = Array<string>;
+/** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+export type MagicAppSourceSubnets = Array<string>;
 export interface CreateAppRequest {
   /** Identifier */
   accountId: string;
-  /** Display name for the app. */
+  hostnames?: MagicAppHostnames | undefined;
+  ipSubnets?: MagicAppSubnets | undefined;
   name: string;
-  /** Category of the app. */
+  sourceSubnets?: MagicAppSourceSubnets | undefined;
   type: string;
-  /** FQDNs to associate with traffic decisions. */
-  hostnames?: AppsCreateRequestHostnamesList | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  ipSubnets?: AppsCreateRequestIpSubnetsList | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  sourceSubnets?: AppsCreateRequestSourceSubnetsList | undefined;
 }
-export type AppsCreateResponseHostnamesList = Array<string>;
-export type AppsCreateResponseIpSubnetsList = Array<string>;
-export type AppsCreateResponseSourceSubnetsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAppResponse {
-  /** Magic account app ID. */
   accountAppId: string;
-  /** FQDNs to associate with traffic decisions. */
-  hostnames?: AppsCreateResponseHostnamesList | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  ipSubnets?: AppsCreateResponseIpSubnetsList | null | undefined;
-  /** Display name for the app. */
+  hostnames?: MagicAppHostnames | null | undefined;
+  ipSubnets?: MagicAppSubnets | null | undefined;
   name?: string | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  sourceSubnets?: AppsCreateResponseSourceSubnetsList | null | undefined;
-  /** Category of the app. */
+  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
   type?: string | null | undefined;
 }
-export type CreateBgpFilterProfileRequestMatchAction = "allow" | "deny";
+/** Action to take when a route matches one of the targets in this profile */
+export type MagicBgpFilterMatchAction = "allow" | "deny";
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
 export type CreateBgpFilterProfileRequestTargetsList = Array<string>;
 export interface CreateBgpFilterProfileRequest {
   /** Identifier */
   accountId: string;
-  /** Action to take when a route matches one of the targets in this profile */
-  matchAction: CreateBgpFilterProfileRequestMatchAction | (string & {});
+  /** Description of the filter profile */
+  description?: string | undefined;
+  matchAction: MagicBgpFilterMatchAction | (string & {});
   /** Friendly name for the filter profile */
   name: string;
   /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
   targets: CreateBgpFilterProfileRequestTargetsList;
-  /** Description of the filter profile */
-  description?: string | undefined;
 }
-export type CreateBgpFilterProfileResponseMatchAction = "allow" | "deny";
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
 export type CreateBgpFilterProfileResponseTargetsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateBgpFilterProfileResponse {
-  /** Identifier */
-  id: string;
+  createdOn?: string | null | undefined;
   /** Description of the filter profile */
   description: string;
-  /** Action to take when a route matches one of the targets in this profile */
-  matchAction: CreateBgpFilterProfileResponseMatchAction;
+  id: string;
+  matchAction: MagicBgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
   /** Friendly name for the filter profile */
   name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N &lt;= X &lt;= Y &lt;= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
   targets: CreateBgpFilterProfileResponseTargetsList;
-  createdOn?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
 }
-export interface Cf1SitesCreateRequestBodyItemLocation {
-  /** Latitude of the CF1 Site. */
-  lat?: number | undefined;
-  /** Longitude of the CF1 Site. */
-  long?: number | undefined;
-  /** Name of nearest town, city, or village. */
-  name?: string | undefined;
-}
-export interface Cf1SitesCreateRequestBodyItem {
-  /** A human-provided name describing the CF1 Site that should be unique within the account. */
-  name: string;
-  /** Identifier */
-  id?: string | undefined;
-  createdOn?: string | undefined;
-  /** A human-provided description of the CF1 Site. */
-  description?: string | undefined;
-  location?: Cf1SitesCreateRequestBodyItemLocation | undefined;
-  modifiedOn?: string | undefined;
-}
-export type Cf1SitesCreateRequestBodyList = Array<Cf1SitesCreateRequestBodyItem>;
-export interface CreateCf1SiteRequest {
-  /** Identifier */
-  accountId: string;
-  body: Cf1SitesCreateRequestBodyList;
-}
-export interface Cf1SitesCreateResultItemLocation {
+export interface MagicCf1SiteLocation {
   /** Latitude of the CF1 Site. */
   lat?: number | null | undefined;
   /** Longitude of the CF1 Site. */
@@ -1073,89 +921,68 @@ export interface Cf1SitesCreateResultItemLocation {
   /** Name of nearest town, city, or village. */
   name?: string | null | undefined;
 }
-export interface Cf1SitesCreateResultItem {
+export interface MagicCf1SiteInput {
+  /** A human-provided description of the CF1 Site. */
+  description?: string | undefined;
+  location?: MagicCf1SiteLocation | undefined;
   /** A human-provided name describing the CF1 Site that should be unique within the account. */
   name: string;
+}
+export type CreateCf1SiteRequestBodyList = Array<MagicCf1SiteInput>;
+export interface CreateCf1SiteRequest {
   /** Identifier */
-  id?: string | null | undefined;
+  accountId: string;
+  body: CreateCf1SiteRequestBodyList;
+}
+export interface MagicCf1Site {
   createdOn?: string | null | undefined;
   /** A human-provided description of the CF1 Site. */
   description?: string | null | undefined;
-  location?: Cf1SitesCreateResultItemLocation | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  location?: MagicCf1SiteLocation | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A human-provided name describing the CF1 Site that should be unique within the account. */
+  name: string;
 }
-export type Cf1SitesCreateResultList = Array<Cf1SitesCreateResultItem>;
+export type CreateCf1SiteResponseBodyList = Array<MagicCf1Site>;
 export interface CreateCf1SiteResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: Cf1SitesCreateResultList;
+  result: CreateCf1SiteResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type Cf1SitesRampsCreateRequestBodyItemType =
+/** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
+export type MagicCf1SiteRampType =
   | "gre"
   | "gre_interconnect"
   | "mpls_interconnect"
   | "mconn"
   | "ipsec";
-export interface Cf1SitesRampsCreateRequestBodyItem {
-  /** Identifier of the source network resource to associate as a ramp. */
-  sourceRampId: string;
-  /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
-  type: Cf1SitesRampsCreateRequestBodyItemType | (string & {});
+export interface MagicCf1SiteRampBodyInput {
+  type: MagicCf1SiteRampType | (string & {});
 }
-export type Cf1SitesRampsCreateRequestBodyList = Array<Cf1SitesRampsCreateRequestBodyItem>;
+export type CreateCf1SiteRampRequestBodyList = Array<MagicCf1SiteRampBodyInput>;
 export interface CreateCf1SiteRampRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   cf1SiteId: string;
-  body: Cf1SitesRampsCreateRequestBodyList;
+  body: CreateCf1SiteRampRequestBodyList;
 }
-export type Cf1SitesRampsCreateResultItemType =
-  | "gre"
-  | "gre_interconnect"
-  | "mpls_interconnect"
-  | "mconn"
-  | "ipsec";
-export interface Cf1SitesRampsCreateResultItemGre {
-  /** URL reference to the source network resource that this ramp is managed by. */
-  managedBy?: string | null | undefined;
-}
-export type Cf1SitesRampsCreateResultItemGreInterconnect = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsCreateResultItemIpsec = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsCreateResultItemMconn = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsCreateResultItemMplsInterconnect = Cf1SitesRampsCreateResultItemGre;
-export interface Cf1SitesRampsCreateResultItem {
-  /** Identifier */
-  id: string;
-  createdOn: string;
-  modifiedOn: string;
-  /** A human-provided name describing the ramp that should be unique within the CF1 Site. */
-  name: string;
-  /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
-  type: Cf1SitesRampsCreateResultItemType;
-  /** A human-provided description of the ramp. */
-  description?: string | null | undefined;
-  gre?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  greInterconnect?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  ipsec?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  mconn?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  mplsInterconnect?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-}
-export type Cf1SitesRampsCreateResultList = Array<Cf1SitesRampsCreateResultItem>;
+export type CreateCf1SiteRampResponseBodyList = Array<unknown>;
 export interface CreateCf1SiteRampResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: Cf1SitesRampsCreateResultList;
+  result: CreateCf1SiteRampResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ConnectorsCreateRequestDevice {
+/** Exactly one of id, serial_number, or provision_license must be provided. */
+export interface MconnCustomerDeviceOptions {
   id?: string | undefined;
   /** When true, create and provision a new licence key for the connector. */
   provisionLicense?: boolean | undefined;
   serialNumber?: string | undefined;
 }
-export type ConnectorsCreateRequestInterruptWindowDaysOfWeekItem =
+export type MconnDayOfWeek =
   | "Sunday"
   | "Monday"
   | "Tuesday"
@@ -1163,58 +990,51 @@ export type ConnectorsCreateRequestInterruptWindowDaysOfWeekItem =
   | "Thursday"
   | "Friday"
   | "Saturday";
-export type ConnectorsCreateRequestInterruptWindowDaysOfWeekList = Array<
-  ConnectorsCreateRequestInterruptWindowDaysOfWeekItem | (string & {})
+/** Allowed days of the week for upgrades. Default is all days. */
+export type CreateConnectorRequestInterruptWindowDaysOfWeekList = Array<
+  MconnDayOfWeek | (string & {})
 >;
-export type ConnectorsCreateRequestInterruptWindowEmbargoDatesList = Array<string>;
+/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
+export type CreateConnectorRequestInterruptWindowEmbargoDatesList = Array<string>;
 export interface CreateConnectorRequest {
   accountId: string;
-  /** Exactly one of id, serial_number, or provision_license must be provided. */
-  device: ConnectorsCreateRequestDevice;
+  device: MconnCustomerDeviceOptions;
   activated?: boolean | undefined;
   /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek?: ConnectorsCreateRequestInterruptWindowDaysOfWeekList | undefined;
+  interruptWindowDaysOfWeek?: CreateConnectorRequestInterruptWindowDaysOfWeekList | undefined;
   interruptWindowDurationHours?: number | undefined;
   /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates?: ConnectorsCreateRequestInterruptWindowEmbargoDatesList | undefined;
+  interruptWindowEmbargoDates?: CreateConnectorRequestInterruptWindowEmbargoDatesList | undefined;
   interruptWindowHourOfDay?: number | undefined;
   notes?: string | undefined;
   timezone?: string | undefined;
 }
-export type ConnectorsCreateResponseInterruptWindowDaysOfWeekItem =
-  | "Sunday"
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday";
-export type ConnectorsCreateResponseInterruptWindowDaysOfWeekList =
-  Array<ConnectorsCreateResponseInterruptWindowDaysOfWeekItem>;
-export type ConnectorsCreateResponseInterruptWindowEmbargoDatesList = Array<string>;
-export type ConnectorsCreateResponseDeviceType = "MANAGED" | "LICENSED";
-export interface ConnectorsCreateResponseDevice {
+export type MconnCustomerDeviceType = "MANAGED" | "LICENSED";
+export interface MconnCustomerDevice {
   id: string;
   serialNumber?: string | null | undefined;
-  type?: ConnectorsCreateResponseDeviceType | null | undefined;
+  type?: MconnCustomerDeviceType | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Allowed days of the week for upgrades. Default is all days. */
+export type CreateConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
+/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
+export type CreateConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
 export interface CreateConnectorResponse {
-  id: string;
   activated: boolean;
+  device?: MconnCustomerDevice | null | undefined;
+  id: string;
   /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: ConnectorsCreateResponseInterruptWindowDaysOfWeekList;
+  interruptWindowDaysOfWeek: CreateConnectorResponseInterruptWindowDaysOfWeekList;
   interruptWindowDurationHours: number;
   /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: ConnectorsCreateResponseInterruptWindowEmbargoDatesList;
+  interruptWindowEmbargoDates: CreateConnectorResponseInterruptWindowEmbargoDatesList;
   interruptWindowHourOfDay: number;
-  lastUpdated: string;
-  notes: string;
-  timezone: string;
-  device?: ConnectorsCreateResponseDevice | null | undefined;
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
+  lastUpdated: string;
   licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  notes: string;
+  timezone: string;
 }
 export interface CreateConnectorsInterruptRequestReboot {
   /** Purge connector state. */
@@ -1235,337 +1055,111 @@ export interface CreateConnectorsInterruptResponseReboot {
 }
 export type CreateConnectorsInterruptResponseRestart = CreateConnectorsInterruptResponseReboot;
 export type CreateConnectorsInterruptResponseShutdown = CreateConnectorsInterruptResponseReboot;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateConnectorsInterruptResponse {
-  submittedAt: string;
   reboot?: CreateConnectorsInterruptResponseReboot | null | undefined;
   restart?: CreateConnectorsInterruptResponseReboot | null | undefined;
   shutdown?: CreateConnectorsInterruptResponseReboot | null | undefined;
+  submittedAt: string;
   triggeredAt?: string | null | undefined;
 }
-export type GreTunnelsCreateRequestBgpExtraPrefixesList = Array<string>;
-export interface GreTunnelsCreateRequestBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: GreTunnelsCreateRequestBgpExtraPrefixesList | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | undefined;
-}
-export type GreTunnelsCreateRequestHealthCheckDirection = "unidirectional" | "bidirectional";
-export type GreTunnelsCreateRequestHealthCheckRate = "low" | "mid" | "high";
-export interface GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget {
-  /** The effective health check target. If 'saved' is empty, then this field will be populated with the calculated default value on GET requests. Ignored in POST, PUT, and PATCH requests. */
-  effective?: string | undefined;
+/** How frequent the health check is run. The default value is `mid`. */
+export type MagicTunnelHealthCheckInputRate = "low" | "mid" | "high";
+/** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. */
+export interface MagicHealthCheckTargetInput {
   /** The saved health check target. Setting the value to the empty string indicates that the calculated default value will be used. */
   saved?: string | undefined;
 }
-export type GreTunnelsCreateRequestHealthCheckTarget =
-  | string
-  | GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsCreateRequestHealthCheckType = "reply" | "request";
-export interface GreTunnelsCreateRequestHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: GreTunnelsCreateRequestHealthCheckDirection | (string & {}) | undefined;
+/** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
+export type MagicTunnelHealthCheckInputTarget = MagicHealthCheckTargetInput | string;
+/** The type of healthcheck to run, reply or request. The default value is `reply`. */
+export type MagicTunnelHealthCheckInputType = "reply" | "request";
+/** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
+export type MagicTunnelHealthCheckInputDirection = "unidirectional" | "bidirectional";
+export interface MagicTunnelHealthCheckInput {
   /** Determines whether to run healthchecks for a tunnel. */
   enabled?: boolean | undefined;
   /** How frequent the health check is run. The default value is `mid`. */
-  rate?: GreTunnelsCreateRequestHealthCheckRate | (string & {}) | undefined;
+  rate?: MagicTunnelHealthCheckInputRate | (string & {}) | undefined;
   /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: GreTunnelsCreateRequestHealthCheckTarget | undefined;
+  target?: MagicTunnelHealthCheckInputTarget | undefined;
   /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: GreTunnelsCreateRequestHealthCheckType | (string & {}) | undefined;
+  type?: MagicTunnelHealthCheckInputType | (string & {}) | undefined;
+  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
+  direction?: MagicTunnelHealthCheckInputDirection | (string & {}) | undefined;
 }
 export interface CreateGreTunnelRequest {
   /** Identifier */
   accountId: string;
-  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
-  cloudflareGreEndpoint: string;
-  /** The IP address assigned to the customer side of the GRE tunnel. */
-  customerGreEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | undefined;
-  bgp?: GreTunnelsCreateRequestBgp | undefined;
-  /** An optional description of the GRE tunnel. */
+  bgp?: MagicBgpConfig | undefined;
+  cloudflareGreEndpoint: string;
+  customerGreEndpoint: string;
   description?: string | undefined;
-  healthCheck?: GreTunnelsCreateRequestHealthCheck | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
+  healthCheck?: MagicTunnelHealthCheckInput | undefined;
+  interfaceAddress: string;
   interfaceAddress6?: string | undefined;
-  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
   mtu?: number | undefined;
-  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
+  name: string;
   ttl?: number | undefined;
+  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type GreTunnelsCreateResponseBgpExtraPrefixesList = Array<string>;
-export interface GreTunnelsCreateResponseBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: GreTunnelsCreateResponseBgpExtraPrefixesList | null | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type GreTunnelsCreateResponseBgpStatusState = "BGP_DOWN" | "BGP_UP" | "BGP_ESTABLISHING";
-export interface GreTunnelsCreateResponseBgpStatus {
-  state: GreTunnelsCreateResponseBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type GreTunnelsCreateResponseHealthCheckDirection = "unidirectional" | "bidirectional";
-export type GreTunnelsCreateResponseHealthCheckRate = "low" | "mid" | "high";
-export type GreTunnelsCreateResponseHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsCreateResponseHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsCreateResponseHealthCheckType = "reply" | "request";
-export interface GreTunnelsCreateResponseHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: GreTunnelsCreateResponseHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: GreTunnelsCreateResponseHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: GreTunnelsCreateResponseHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: GreTunnelsCreateResponseHealthCheckType | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateGreTunnelResponse {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
-  cloudflareGreEndpoint: string;
-  /** The IP address assigned to the customer side of the GRE tunnel. */
-  customerGreEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: GreTunnelsCreateResponseBgp | null | undefined;
-  bgpStatus?: GreTunnelsCreateResponseBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
+  bgp?: MagicBgpConfig | null | undefined;
+  bgpStatus?: MagicBgpStatusWithState | null | undefined;
+  cloudflareGreEndpoint: string;
   createdOn?: string | null | undefined;
-  /** An optional description of the GRE tunnel. */
+  customerGreEndpoint: string;
   description?: string | null | undefined;
-  healthCheck?: GreTunnelsCreateResponseHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
+  healthCheck?: MagicTunnelHealthCheck | null | undefined;
+  id: string;
+  interfaceAddress: string;
   interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
-  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
   mtu?: number | null | undefined;
-  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
+  name: string;
   ttl?: number | null | undefined;
-}
-export type IpsecTunnelsCreateRequestBgpExtraPrefixesList = Array<string>;
-export interface IpsecTunnelsCreateRequestBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: IpsecTunnelsCreateRequestBgpExtraPrefixesList | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | undefined;
-}
-export interface IpsecTunnelsCreateRequestCustomRemoteIdentities {
-  /** A custom IKE ID of type FQDN that may be used to identity the IPsec tunnel. The generated IKE IDs can still be used even if this custom value is specified. */
-  fqdnId?: string | undefined;
-}
-export type IpsecTunnelsCreateRequestHealthCheckDirection = "unidirectional" | "bidirectional";
-export type IpsecTunnelsCreateRequestHealthCheckRate = "low" | "mid" | "high";
-export type IpsecTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget =
-  GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsCreateRequestHealthCheckTarget =
-  | string
-  | GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsCreateRequestHealthCheckType = "reply" | "request";
-export interface IpsecTunnelsCreateRequestHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: IpsecTunnelsCreateRequestHealthCheckDirection | (string & {}) | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: IpsecTunnelsCreateRequestHealthCheckRate | (string & {}) | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: IpsecTunnelsCreateRequestHealthCheckTarget | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: IpsecTunnelsCreateRequestHealthCheckType | (string & {}) | undefined;
 }
 export interface CreateIpsecTunnelRequest {
   /** Identifier */
   accountId: string;
-  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
-  cloudflareEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | undefined;
-  bgp?: IpsecTunnelsCreateRequestBgp | undefined;
-  customRemoteIdentities?: IpsecTunnelsCreateRequestCustomRemoteIdentities | undefined;
-  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
+  bgp?: MagicBgpConfig | undefined;
+  cloudflareEndpoint: string;
+  customRemoteIdentities?: MagicCustomRemoteIdentities | undefined;
   customerEndpoint?: string | undefined;
-  /** An optional description forthe IPsec tunnel. */
   description?: string | undefined;
-  healthCheck?: IpsecTunnelsCreateRequestHealthCheck | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
+  healthCheck?: MagicTunnelHealthCheckInput | undefined;
+  interfaceAddress: string;
   interfaceAddress6?: string | undefined;
-  /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk?: string | undefined;
-  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
+  name: string;
+  psk?: string | Redacted.Redacted<string> | undefined;
   replayProtection?: boolean | undefined;
+  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type IpsecTunnelsCreateResponseBgpExtraPrefixesList = Array<string>;
-export interface IpsecTunnelsCreateResponseBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: IpsecTunnelsCreateResponseBgpExtraPrefixesList | null | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type IpsecTunnelsCreateResponseBgpStatusState = "BGP_DOWN" | "BGP_UP" | "BGP_ESTABLISHING";
-export interface IpsecTunnelsCreateResponseBgpStatus {
-  state: IpsecTunnelsCreateResponseBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type IpsecTunnelsCreateResponseCustomRemoteIdentities =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities;
-export type IpsecTunnelsCreateResponseHealthCheckDirection = "unidirectional" | "bidirectional";
-export type IpsecTunnelsCreateResponseHealthCheckRate = "low" | "mid" | "high";
-export type IpsecTunnelsCreateResponseHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsCreateResponseHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsCreateResponseHealthCheckType = "reply" | "request";
-export interface IpsecTunnelsCreateResponseHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: IpsecTunnelsCreateResponseHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: IpsecTunnelsCreateResponseHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: IpsecTunnelsCreateResponseHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: IpsecTunnelsCreateResponseHealthCheckType | null | undefined;
-}
-export type IpsecTunnelsCreateResponsePskMetadata =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateIpsecTunnelResponse {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
-  cloudflareEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
-  name: string;
-  /** When `true`, the tunnel can use a null-cipher (`ENCR_NULL`) in the ESP tunnel (Phase 2). */
   allowNullCipher?: boolean | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: IpsecTunnelsCreateResponseBgp | null | undefined;
-  bgpStatus?: IpsecTunnelsCreateResponseBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
+  bgp?: MagicBgpConfig | null | undefined;
+  bgpStatus?: MagicBgpStatusWithState | null | undefined;
+  cloudflareEndpoint: string;
   createdOn?: string | null | undefined;
-  customRemoteIdentities?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities
-    | null
-    | undefined;
-  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
+  customRemoteIdentities?: MagicCustomRemoteIdentities | null | undefined;
   customerEndpoint?: string | null | undefined;
-  /** An optional description forthe IPsec tunnel. */
   description?: string | null | undefined;
-  healthCheck?: IpsecTunnelsCreateResponseHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
+  healthCheck?: MagicTunnelHealthCheck | null | undefined;
+  id: string;
+  interfaceAddress: string;
   interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
-  /** The PSK metadata that includes when the PSK was generated. */
-  pskMetadata?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata
-    | null
-    | undefined;
-  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
+  name: string;
+  pskMetadata?: MagicPskMetadata | null | undefined;
   replayProtection?: boolean | null | undefined;
 }
-export type PcapsCreateRequestSystem = "magic-transit";
-export type PcapsCreateRequestType = "simple" | "full";
-export interface PcapsCreateRequestFilterV1 {
-  /** The destination IP address of the packet. */
-  destinationAddress?: string | undefined;
-  /** The destination port of the packet. */
-  destinationPort?: number | undefined;
-  /** The protocol number of the packet. */
-  protocol?: number | undefined;
-  /** The source IP address of the packet. */
-  sourceAddress?: string | undefined;
-  /** The source port of the packet. */
-  sourcePort?: number | undefined;
-}
-export interface CreatePcapRequest {
-  /** Identifier. */
-  accountId: string;
-  /** The limit of packets contained in a packet capture. */
-  packetLimit?: number | undefined;
-  /** The system used to collect packet captures. */
-  system: PcapsCreateRequestSystem | (string & {});
-  /** The packet capture duration in seconds. */
-  timeLimit: number;
-  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
-  type: PcapsCreateRequestType | (string & {});
-  /** The packet capture filter. When this field is empty, all packets are captured. */
-  filterV1?: PcapsCreateRequestFilterV1 | undefined;
-  /** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request. */
-  offsetTime?: string | undefined;
-  /** The name of the data center used for the packet capture. This can be a specific colo (ord02) or a multi-colo name (ORD). This field only applies to `full` packet captures. */
-  coloName?: string | undefined;
-  /** The full URI for the bucket. This field only applies to `full` packet captures. */
-  destinationConf?: string | undefined;
-  /** The maximum number of bytes to capture. This field only applies to `full` packet captures. */
-  byteLimit?: number | undefined;
-}
-export interface PcapsCreateResultPCAPFilterV1 {
+/** The packet capture filter. When this field is empty, all packets are captured. */
+export interface MagicVisibilityPcapsPcapsFilterV1 {
   /** The destination IP address of the packet. */
   destinationAddress?: string | null | undefined;
   /** The destination port of the packet. */
@@ -1577,7 +1171,27 @@ export interface PcapsCreateResultPCAPFilterV1 {
   /** The source port of the packet. */
   sourcePort?: number | null | undefined;
 }
-export type PcapsCreateResultPCAPStatus =
+/** The system used to collect packet captures. */
+export type CreatePcapRequestSystem = "magic-transit";
+/** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
+export type CreatePcapRequestType = "simple" | "full";
+export interface CreatePcapRequest {
+  /** Identifier. */
+  accountId: string;
+  filterV1?: MagicVisibilityPcapsPcapsFilterV1 | undefined;
+  offsetTime?: string | undefined;
+  packetLimit?: number | undefined;
+  /** The system used to collect packet captures. */
+  system?: CreatePcapRequestSystem | (string & {}) | undefined;
+  timeLimit?: number | undefined;
+  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
+  type?: CreatePcapRequestType | (string & {}) | undefined;
+  byteLimit?: number | undefined;
+  coloName?: string | undefined;
+  destinationConf?: string | undefined;
+}
+/** The status of the packet capture request. */
+export type MagicVisibilityPcapsPcapsStatus =
   | "unknown"
   | "success"
   | "pending"
@@ -1586,358 +1200,245 @@ export type PcapsCreateResultPCAPStatus =
   | "conversion_running"
   | "complete"
   | "failed";
-export type PcapsCreateResultPCAPSystem = "magic-transit";
-export type PcapsCreateResultPCAPType = "simple" | "full";
-export interface PcapsCreateResultPCAP {
-  /** The ID for the packet capture. */
+/** The system used to collect packet captures. */
+export type MagicVisibilityPcapsPcapsSystem = "magic-transit";
+/** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
+export type MagicVisibilityPcapsPcapsType = "simple" | "full";
+export interface MagicVisibilityPcapsPcapsResponseSimple {
+  filterV1?: MagicVisibilityPcapsPcapsFilterV1 | null | undefined;
   id?: string | null | undefined;
-  /** The packet capture filter. When this field is empty, all packets are captured. */
-  filterV1?: PcapsCreateResultPCAPFilterV1 | null | undefined;
-  /** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request. */
   offsetTime?: string | null | undefined;
-  /** The status of the packet capture request. */
-  status?: PcapsCreateResultPCAPStatus | null | undefined;
-  /** The RFC 3339 timestamp when the packet capture was created. */
+  status?: MagicVisibilityPcapsPcapsStatus | null | undefined;
   submitted?: string | null | undefined;
-  /** The system used to collect packet captures. */
-  system?: PcapsCreateResultPCAPSystem | null | undefined;
-  /** The packet capture duration in seconds. */
+  system?: MagicVisibilityPcapsPcapsSystem | null | undefined;
   timeLimit?: number | null | undefined;
-  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
-  type?: PcapsCreateResultPCAPType | null | undefined;
+  type?: MagicVisibilityPcapsPcapsType | null | undefined;
 }
-export type PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFullFilterV1 =
-  PcapsCreateResultPCAPFilterV1;
-export type PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFullStatus =
-  | "unknown"
-  | "success"
-  | "pending"
-  | "running"
-  | "conversion_pending"
-  | "conversion_running"
-  | "complete"
-  | "failed";
-export type PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFullSystem = "magic-transit";
-export type PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFullType = "simple" | "full";
-export interface PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFull {
-  /** The ID for the packet capture. */
-  id?: string | null | undefined;
-  /** The maximum number of bytes to capture. This field only applies to `full` packet captures. */
+export interface MagicVisibilityPcapsPcapsResponseFull {
   byteLimit?: number | null | undefined;
-  /** The name of the data center used for the packet capture. This can be a specific colo (ord02) or a multi-colo name (ORD). This field only applies to `full` packet captures. */
   coloName?: string | null | undefined;
-  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf?: string | null | undefined;
-  /** An error message that describes why the packet capture failed. This field only applies to `full` packet captures. */
   errorMessage?: string | null | undefined;
-  /** The packet capture filter. When this field is empty, all packets are captured. */
-  filterV1?: PcapsCreateResultPCAPFilterV1 | null | undefined;
-  /** The number of packets captured. */
+  filterV1?: MagicVisibilityPcapsPcapsFilterV1 | null | undefined;
+  id?: string | null | undefined;
   packetsCaptured?: number | null | undefined;
-  /** The status of the packet capture request. */
-  status?: PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFullStatus | null | undefined;
-  /** The RFC 3339 timestamp when stopping the packet capture was requested. This field only applies to `full` packet captures. */
+  status?: MagicVisibilityPcapsPcapsStatus | null | undefined;
   stopRequested?: string | null | undefined;
-  /** The RFC 3339 timestamp when the packet capture was created. */
   submitted?: string | null | undefined;
-  /** The system used to collect packet captures. */
-  system?: PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFullSystem | null | undefined;
-  /** The packet capture duration in seconds. */
+  system?: MagicVisibilityPcapsPcapsSystem | null | undefined;
   timeLimit?: number | null | undefined;
-  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
-  type?: PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFullType | null | undefined;
+  type?: MagicVisibilityPcapsPcapsType | null | undefined;
 }
-export type PcapsCreateResult =
-  | PcapsCreateResultPCAP
-  | PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFull;
-export type CreatePcapResponse = PcapsCreateResult;
+export type CreatePcapResponseBody =
+  | MagicVisibilityPcapsPcapsResponseSimple
+  | MagicVisibilityPcapsPcapsResponseFull;
+export type CreatePcapResponse = CreatePcapResponseBody;
 export interface CreatePcapOwnershipRequest {
   /** Identifier. */
   accountId: string;
-  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf: string;
 }
-export type PcapsOwnershipCreateResponseStatus = "pending" | "success" | "failed";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The status of the ownership challenge. Can be pending, success or failed. */
+export type CreatePcapOwnershipResponseStatus = "pending" | "success" | "failed";
 export interface CreatePcapOwnershipResponse {
+  destinationConf: string;
+  filename: string;
   /** The bucket ID associated with the packet captures API. */
   id: string;
-  /** The full URI for the bucket. This field only applies to `full` packet captures. */
-  destinationConf: string;
-  /** The ownership challenge filename stored in the bucket. */
-  filename: string;
   /** The status of the ownership challenge. Can be pending, success or failed. */
-  status: PcapsOwnershipCreateResponseStatus;
+  status: CreatePcapOwnershipResponseStatus;
   /** The RFC 3339 timestamp when the bucket was added to packet captures API. */
   submitted: string;
   /** The RFC 3339 timestamp when the bucket was validated. */
   validated?: string | null | undefined;
 }
-export type RoutesCreateRequestScopeColoNamesList = Array<string>;
-export type RoutesCreateRequestScopeColoRegionsList = Array<string>;
-export interface RoutesCreateRequestScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesCreateRequestScopeColoNamesList | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesCreateRequestScopeColoRegionsList | undefined;
+/** Tunnel type: gre, ipsec, or cni */
+export type MagicRedundancyMemberRequestType = "gre" | "ipsec" | "cni";
+export interface MagicRedundancyMemberRequest {
+  /** UUID of the tunnel or interconnect */
+  id: string;
+  /** Tunnel type: gre, ipsec, or cni */
+  type: MagicRedundancyMemberRequestType | (string & {});
+}
+/** Tunnels to add to the group */
+export type CreateRedundancyGroupRequestMembersList = Array<MagicRedundancyMemberRequest>;
+export interface CreateRedundancyGroupRequest {
+  /** Identifier */
+  accountId: string;
+  /** Optional description */
+  description?: string | undefined;
+  /** Tunnels to add to the group */
+  members?: CreateRedundancyGroupRequestMembersList | undefined;
+  /** Human-readable name for the redundancy group */
+  name: string;
+}
+export interface CreateRedundancyGroupResponse {
+  createdOn?: string | null | undefined;
+  /** Optional description */
+  description?: string | null | undefined;
+  /** Redundancy group identifier */
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** Human-readable name */
+  name?: string | null | undefined;
 }
 export interface CreateRouteRequest {
   /** Identifier */
   accountId: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** An optional human provided description of the static route. */
   description?: string | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesCreateRequestScope | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
+  nexthop: string;
+  prefix: string;
+  priority: number;
+  scope?: MagicScope | undefined;
   weight?: number | undefined;
 }
-export type RoutesCreateResponseScopeColoNamesList = Array<string>;
-export type RoutesCreateResponseScopeColoRegionsList = Array<string>;
-export interface RoutesCreateResponseScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesCreateResponseScopeColoNamesList | null | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesCreateResponseScopeColoRegionsList | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateRouteResponse {
-  /** Identifier */
-  id: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** When the route was created. */
   createdOn?: string | null | undefined;
-  /** An optional human provided description of the static route. */
   description?: string | null | undefined;
-  /** When the route was last modified. */
+  id: string;
   modifiedOn?: string | null | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesCreateResponseScope | null | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
+  nexthop: string;
+  prefix: string;
+  priority: number;
+  scope?: MagicScope | null | undefined;
   weight?: number | null | undefined;
 }
-export interface SitesCreateRequestLocation {
-  /** Latitude */
-  lat?: string | undefined;
-  /** Longitude */
-  lon?: string | undefined;
-}
-export interface CreateSiteRequest {
-  /** Identifier */
-  accountId: string;
-  /** The name of the site. */
-  name: string;
-  /** Magic Connector identifier tag. */
-  connectorId?: string | undefined;
-  description?: string | undefined;
-  /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
-  haMode?: boolean | undefined;
-  /** Location of site in latitude and longitude. */
-  location?: SitesCreateRequestLocation | undefined;
-  /** Magic Connector identifier tag. Used when high availability mode is on. */
-  secondaryConnectorId?: string | undefined;
-}
-export interface SitesCreateResponseLocation {
+/** Location of site in latitude and longitude. */
+export interface MagicSiteLocation {
   /** Latitude */
   lat?: string | null | undefined;
   /** Longitude */
   lon?: string | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateSiteResponse {
+export interface CreateSiteRequest {
   /** Identifier */
-  id?: string | null | undefined;
-  /** Magic Connector identifier tag. */
+  accountId: string;
+  connectorId?: string | undefined;
+  description?: string | undefined;
+  /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
+  haMode?: boolean | undefined;
+  location?: MagicSiteLocation | undefined;
+  name: string;
+  secondaryConnectorId?: string | undefined;
+}
+export interface CreateSiteResponse {
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
-  /** Location of site in latitude and longitude. */
-  location?: SitesCreateResponseLocation | null | undefined;
-  /** The name of the site. */
+  id?: string | null | undefined;
+  location?: MagicSiteLocation | null | undefined;
   name?: string | null | undefined;
-  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
-export type SitesAclsCreateRequestLan1PortRangesList = Array<string>;
-export type SitesAclsCreateRequestLan1PortsList = Array<number>;
-export type SitesAclsCreateRequestLan1SubnetsList = Array<string>;
-export interface SitesAclsCreateRequestLan1 {
+/** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
+export type MagicLanAclConfigurationPortRangesList = Array<string>;
+/** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
+export type MagicLanAclConfigurationPortsList = Array<number>;
+/** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
+export type MagicLanAclConfigurationSubnetsList = Array<string>;
+export interface MagicLanAclConfiguration {
   /** The identifier for the LAN you want to create an ACL policy with. */
   lanId: string;
   /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | undefined;
+  lanName?: string | null | undefined;
   /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsCreateRequestLan1PortRangesList | undefined;
+  portRanges?: MagicLanAclConfigurationPortRangesList | null | undefined;
   /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsCreateRequestLan1PortsList | undefined;
+  ports?: MagicLanAclConfigurationPortsList | null | undefined;
   /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsCreateRequestLan1SubnetsList | undefined;
+  subnets?: MagicLanAclConfigurationSubnetsList | null | undefined;
 }
-export type SitesAclsCreateRequestLan2PortRangesList = Array<string>;
-export type SitesAclsCreateRequestLan2PortsList = Array<number>;
-export type SitesAclsCreateRequestLan2SubnetsList = Array<string>;
-export interface SitesAclsCreateRequestLan2 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsCreateRequestLan2PortRangesList | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsCreateRequestLan2PortsList | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsCreateRequestLan2SubnetsList | undefined;
-}
-export type SitesAclsCreateRequestProtocolsItem = "tcp" | "udp" | "icmp";
-export type SitesAclsCreateRequestProtocolsList = Array<
-  SitesAclsCreateRequestProtocolsItem | (string & {})
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type CreateSiteAclRequestProtocolsItem = "tcp" | "udp" | "icmp";
+export type CreateSiteAclRequestProtocolsList = Array<
+  CreateSiteAclRequestProtocolsItem | (string & {})
 >;
 export interface CreateSiteAclRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
-  lan_1: SitesAclsCreateRequestLan1;
-  lan_2: SitesAclsCreateRequestLan2;
-  /** The name of the ACL. */
-  name: string;
   /** Description for the ACL. */
   description?: string | undefined;
-  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | undefined;
-  protocols?: SitesAclsCreateRequestProtocolsList | undefined;
-  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  lan_1: MagicLanAclConfiguration;
+  lan_2: MagicLanAclConfiguration;
+  /** The name of the ACL. */
+  name: string;
+  protocols?: CreateSiteAclRequestProtocolsList | undefined;
   unidirectional?: boolean | undefined;
 }
-export type SitesAclsCreateResponseLan1PortRangesList = Array<string>;
-export type SitesAclsCreateResponseLan1PortsList = Array<number>;
-export type SitesAclsCreateResponseLan1SubnetsList = Array<string>;
-export interface SitesAclsCreateResponseLan1 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsCreateResponseLan1PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsCreateResponseLan1PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsCreateResponseLan1SubnetsList | null | undefined;
-}
-export type SitesAclsCreateResponseLan2PortRangesList = Array<string>;
-export type SitesAclsCreateResponseLan2PortsList = Array<number>;
-export type SitesAclsCreateResponseLan2SubnetsList = Array<string>;
-export interface SitesAclsCreateResponseLan2 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsCreateResponseLan2PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsCreateResponseLan2PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsCreateResponseLan2SubnetsList | null | undefined;
-}
-export type SitesAclsCreateResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type SitesAclsCreateResponseProtocolsList = Array<SitesAclsCreateResponseProtocolsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type CreateSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
+export type CreateSiteAclResponseProtocolsList = Array<CreateSiteAclResponseProtocolsItem>;
 export interface CreateSiteAclResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   /** Description for the ACL. */
   description?: string | null | undefined;
-  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
-  lan_1?: SitesAclsCreateResponseLan1 | null | undefined;
-  lan_2?: SitesAclsCreateResponseLan2 | null | undefined;
+  id?: string | null | undefined;
+  lan_1?: MagicLanAclConfiguration | null | undefined;
+  lan_2?: MagicLanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: SitesAclsCreateResponseProtocolsList | null | undefined;
-  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  protocols?: CreateSiteAclResponseProtocolsList | null | undefined;
   unidirectional?: boolean | null | undefined;
 }
-export interface SitesLansCreateRequestNat {
-  /** A valid CIDR notation representing an IP range. */
-  staticPrefix?: string | undefined;
+export interface MagicNat {
+  staticPrefix?: string | null | undefined;
 }
-export interface SitesLansCreateRequestRemoteSubnetsItem {
-  /** A valid CIDR notation representing an IP range. */
+/** A remote subnet reachable through Cloudflare that is addressed from this LAN by a local alias prefix of the same size. The local alias prefix must not overlap other subnets on the LAN, and the remote prefix must not overlap other remote prefixes on the LAN. */
+export interface MagicRemoteSubnet {
   localAliasPrefix: string;
-  /** A valid CIDR notation representing an IP range. */
   remotePrefix: string;
 }
-export type SitesLansCreateRequestRemoteSubnetsList =
-  Array<SitesLansCreateRequestRemoteSubnetsItem>;
-export type SitesLansCreateRequestRoutedSubnetsItemNat = SitesLansCreateRequestNat;
-export interface SitesLansCreateRequestRoutedSubnetsItem {
-  /** A valid IPv4 address. */
+export type CreateSiteLanRequestRemoteSubnetsList = Array<MagicRemoteSubnet>;
+export interface MagicRoutedSubnet {
+  nat?: MagicNat | null | undefined;
   nextHop: string;
-  /** A valid CIDR notation representing an IP range. */
   prefix: string;
-  nat?: SitesLansCreateRequestNat | undefined;
 }
-export type SitesLansCreateRequestRoutedSubnetsList =
-  Array<SitesLansCreateRequestRoutedSubnetsItem>;
-export type SitesLansCreateRequestStaticAddressingDhcpRelayServerAddressesList = Array<string>;
-export interface SitesLansCreateRequestStaticAddressingDhcpRelay {
+export type CreateSiteLanRequestRoutedSubnetsList = Array<MagicRoutedSubnet>;
+/** List of DHCP server IPs. */
+export type MagicLanDhcpRelayServerAddressesList = Array<string>;
+export interface MagicLanDhcpRelay {
   /** List of DHCP server IPs. */
-  serverAddresses?: SitesLansCreateRequestStaticAddressingDhcpRelayServerAddressesList | undefined;
+  serverAddresses?: MagicLanDhcpRelayServerAddressesList | null | undefined;
 }
-export type SitesLansCreateRequestStaticAddressingDhcpServerDhcpOptionsItemType =
-  | "text"
-  | "hex"
-  | "ip"
-  | "byte"
-  | "short"
-  | "integer";
-export interface SitesLansCreateRequestStaticAddressingDhcpServerDhcpOptionsItem {
+/** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
+export type MagicDhcpOptionType = "text" | "hex" | "ip" | "byte" | "short" | "integer";
+/** A custom DHCP option to include in DHCP responses. */
+export interface MagicDhcpOption {
   /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
   code: number;
   /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: SitesLansCreateRequestStaticAddressingDhcpServerDhcpOptionsItemType | (string & {});
+  type: MagicDhcpOptionType | (string & {});
   /** The option value, interpreted according to the type field. */
   value: string;
 }
-export type SitesLansCreateRequestStaticAddressingDhcpServerDhcpOptionsList =
-  Array<SitesLansCreateRequestStaticAddressingDhcpServerDhcpOptionsItem>;
-export type SitesLansCreateRequestStaticAddressingDhcpServerDnsServersList = Array<string>;
-export type SitesLansCreateRequestStaticAddressingDhcpServerReservationsMap = {
-  [key: string]: unknown | undefined;
-};
-export interface SitesLansCreateRequestStaticAddressingDhcpServer {
+/** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
+export type MagicLanDhcpServerDhcpOptionsList = Array<MagicDhcpOption>;
+export type MagicLanDhcpServerDnsServersList = Array<string>;
+/** Mapping of MAC addresses to IP addresses */
+export type MagicLanDhcpServerReservationsMap = { [key: string]: unknown | undefined };
+export interface MagicLanDhcpServer {
   /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?: SitesLansCreateRequestStaticAddressingDhcpServerDhcpOptionsList | undefined;
+  dhcpOptions?: MagicLanDhcpServerDhcpOptionsList | null | undefined;
+  dhcpPoolEnd?: string | null | undefined;
+  dhcpPoolStart?: string | null | undefined;
   /** A valid IPv4 address. */
-  dhcpPoolEnd?: string | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolStart?: string | undefined;
-  /** A valid IPv4 address. */
-  dnsServer?: string | undefined;
-  dnsServers?: SitesLansCreateRequestStaticAddressingDhcpServerDnsServersList | undefined;
+  dnsServer?: string | null | undefined;
+  dnsServers?: MagicLanDhcpServerDnsServersList | null | undefined;
   /** Mapping of MAC addresses to IP addresses */
-  reservations?: SitesLansCreateRequestStaticAddressingDhcpServerReservationsMap | undefined;
+  reservations?: MagicLanDhcpServerReservationsMap | null | undefined;
 }
-export interface SitesLansCreateRequestStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
+/** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
+export interface MagicLanStaticAddressing {
   address: string;
-  dhcpRelay?: SitesLansCreateRequestStaticAddressingDhcpRelay | undefined;
-  dhcpServer?: SitesLansCreateRequestStaticAddressingDhcpServer | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  secondaryAddress?: string | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  virtualAddress?: string | undefined;
+  dhcpRelay?: MagicLanDhcpRelay | null | undefined;
+  dhcpServer?: MagicLanDhcpServer | null | undefined;
+  secondaryAddress?: string | null | undefined;
+  virtualAddress?: string | null | undefined;
 }
 export interface CreateSiteLanRequest {
   /** Identifier */
@@ -1952,177 +1453,109 @@ export interface CreateSiteLanRequest {
   /** mark true to use this LAN for source-based prioritized traffic */
   isPrioritized?: boolean | undefined;
   name?: string | undefined;
-  nat?: SitesLansCreateRequestNat | undefined;
+  nat?: MagicNat | undefined;
   physport?: number | undefined;
-  remoteSubnets?: SitesLansCreateRequestRemoteSubnetsList | undefined;
-  routedSubnets?: SitesLansCreateRequestRoutedSubnetsList | undefined;
-  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-  staticAddressing?: SitesLansCreateRequestStaticAddressing | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  remoteSubnets?: CreateSiteLanRequestRemoteSubnetsList | undefined;
+  routedSubnets?: CreateSiteLanRequestRoutedSubnetsList | undefined;
+  staticAddressing?: MagicLanStaticAddressing | undefined;
   vlanTag?: number | undefined;
 }
-export interface SitesLansCreateResultItemNat {
-  /** A valid CIDR notation representing an IP range. */
-  staticPrefix?: string | null | undefined;
-}
-export type SitesLansCreateResultItemRemoteSubnetsItem = SitesLansCreateRequestRemoteSubnetsItem;
-export type SitesLansCreateResultItemRemoteSubnetsList =
-  Array<SitesLansCreateRequestRemoteSubnetsItem>;
-export type SitesLansCreateResultItemRoutedSubnetsItemNat = SitesLansCreateResultItemNat;
-export interface SitesLansCreateResultItemRoutedSubnetsItem {
-  /** A valid IPv4 address. */
-  nextHop: string;
-  /** A valid CIDR notation representing an IP range. */
-  prefix: string;
-  nat?: SitesLansCreateResultItemNat | null | undefined;
-}
-export type SitesLansCreateResultItemRoutedSubnetsList =
-  Array<SitesLansCreateResultItemRoutedSubnetsItem>;
-export type SitesLansCreateResultItemStaticAddressingDhcpRelayServerAddressesList = Array<string>;
-export interface SitesLansCreateResultItemStaticAddressingDhcpRelay {
-  /** List of DHCP server IPs. */
-  serverAddresses?:
-    | SitesLansCreateResultItemStaticAddressingDhcpRelayServerAddressesList
-    | null
-    | undefined;
-}
-export type SitesLansCreateResultItemStaticAddressingDhcpServerDhcpOptionsItemType =
-  | "text"
-  | "hex"
-  | "ip"
-  | "byte"
-  | "short"
-  | "integer";
-export interface SitesLansCreateResultItemStaticAddressingDhcpServerDhcpOptionsItem {
-  /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
-  code: number;
-  /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: SitesLansCreateResultItemStaticAddressingDhcpServerDhcpOptionsItemType;
-  /** The option value, interpreted according to the type field. */
-  value: string;
-}
-export type SitesLansCreateResultItemStaticAddressingDhcpServerDhcpOptionsList =
-  Array<SitesLansCreateResultItemStaticAddressingDhcpServerDhcpOptionsItem>;
-export type SitesLansCreateResultItemStaticAddressingDhcpServerDnsServersList = Array<string>;
-export type SitesLansCreateResultItemStaticAddressingDhcpServerReservationsMap = {
-  [key: string]: unknown | undefined;
-};
-export interface SitesLansCreateResultItemStaticAddressingDhcpServer {
-  /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?:
-    | SitesLansCreateResultItemStaticAddressingDhcpServerDhcpOptionsList
-    | null
-    | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolEnd?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolStart?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dnsServer?: string | null | undefined;
-  dnsServers?: SitesLansCreateResultItemStaticAddressingDhcpServerDnsServersList | null | undefined;
-  /** Mapping of MAC addresses to IP addresses */
-  reservations?:
-    | SitesLansCreateResultItemStaticAddressingDhcpServerReservationsMap
-    | null
-    | undefined;
-}
-export interface SitesLansCreateResultItemStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
-  address: string;
-  dhcpRelay?: SitesLansCreateResultItemStaticAddressingDhcpRelay | null | undefined;
-  dhcpServer?: SitesLansCreateResultItemStaticAddressingDhcpServer | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  secondaryAddress?: string | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  virtualAddress?: string | null | undefined;
-}
-export interface SitesLansCreateResultItem {
-  /** Identifier */
-  id?: string | null | undefined;
+export type MagicLanRemoteSubnetsList = Array<MagicRemoteSubnet>;
+export type MagicLanRoutedSubnetsList = Array<MagicRoutedSubnet>;
+export interface MagicLan {
   bondId?: number | null | undefined;
   /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
   haLink?: boolean | null | undefined;
+  id?: string | null | undefined;
   /** mark true to use this LAN for source-based breakout traffic */
   isBreakout?: boolean | null | undefined;
   /** mark true to use this LAN for source-based prioritized traffic */
   isPrioritized?: boolean | null | undefined;
   name?: string | null | undefined;
-  nat?: SitesLansCreateResultItemNat | null | undefined;
+  nat?: MagicNat | null | undefined;
   physport?: number | null | undefined;
-  remoteSubnets?: SitesLansCreateResultItemRemoteSubnetsList | null | undefined;
-  routedSubnets?: SitesLansCreateResultItemRoutedSubnetsList | null | undefined;
-  /** Identifier */
+  remoteSubnets?: MagicLanRemoteSubnetsList | null | undefined;
+  routedSubnets?: MagicLanRoutedSubnetsList | null | undefined;
   siteId?: string | null | undefined;
-  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-  staticAddressing?: SitesLansCreateResultItemStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicLanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
 }
-export type SitesLansCreateResultList = Array<SitesLansCreateResultItem>;
+export type CreateSiteLanResponseBodyList = Array<MagicLan>;
 export interface CreateSiteLanResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SitesLansCreateResultList;
+  result: CreateSiteLanResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type CreateSitesAppConfigurationRequestPreferredWansList = Array<string>;
+/** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
+export type MagicAppBreakoutPreferredWansInput = Array<string>;
 export interface CreateSitesAppConfigurationRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
-  /** Magic account app ID. */
   accountAppId?: string | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
-  breakout?: boolean | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: CreateSitesAppConfigurationRequestPreferredWansList | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
-  priority?: number | undefined;
-  /** Managed app ID. */
   managedAppId?: string | undefined;
+  breakout?: boolean | undefined;
+  preferredWans?: MagicAppBreakoutPreferredWansInput | undefined;
+  priority?: number | undefined;
 }
-export type CreateSitesAppConfigurationResultAccountAppPreferredWansList = Array<string>;
-export interface CreateSitesAppConfigurationResultAccountApp {
-  /** Magic account app ID. */
+/** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
+export type MagicAppBreakoutPreferredWans = Array<string>;
+export interface MagicAppConfigMagicAppConfigAccountApp {
   accountAppId: string;
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
   breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: CreateSitesAppConfigurationResultAccountAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
+  id: string;
+  preferredWans?: MagicAppBreakoutPreferredWans | null | undefined;
   priority?: number | null | undefined;
-  /** Identifier */
-  siteId?: string | null | undefined;
+  siteId: string;
 }
-export type CreateSitesAppConfigurationResultManagedAppPreferredWansList = Array<string>;
-export interface CreateSitesAppConfigurationResultManagedApp {
-  /** Managed app ID. */
+export interface MagicAppConfigMagicAppConfigManagedApp {
   managedAppId: string;
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
   breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: CreateSitesAppConfigurationResultManagedAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
+  id: string;
+  preferredWans?: MagicAppBreakoutPreferredWans | null | undefined;
   priority?: number | null | undefined;
-  /** Identifier */
-  siteId?: string | null | undefined;
+  siteId: string;
 }
-export type CreateSitesAppConfigurationResult =
-  | CreateSitesAppConfigurationResultAccountApp
-  | CreateSitesAppConfigurationResultManagedApp;
-export type CreateSitesAppConfigurationResponse = CreateSitesAppConfigurationResult;
-export type SitesWansCreateRequestHealthCheckRate = "low" | "mid" | "high";
-export interface SitesWansCreateRequestStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
+/** Traffic decision configuration for an app. */
+export type MagicAppConfig =
+  | MagicAppConfigMagicAppConfigAccountApp
+  | MagicAppConfigMagicAppConfigManagedApp;
+export type CreateSitesAppConfigurationResponse = MagicAppConfig;
+export interface CreateSitesNetflowConfigRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  siteId: string;
+  /** Timeout in seconds for active flows. */
+  activeTimeout?: number | undefined;
+  /** IPv4 address of the NetFlow collector. */
+  collectorIp?: string | undefined;
+  /** UDP port of the NetFlow collector. */
+  collectorPort?: number | undefined;
+  /** Timeout in seconds for inactive flows. */
+  inactiveTimeout?: number | undefined;
+  /** Sampling rate for NetFlow records (1 = every packet). */
+  samplingRate?: number | undefined;
+}
+export interface CreateSitesNetflowConfigResponse {
+  /** Timeout in seconds for active flows (defaults to 30). */
+  activeTimeout?: number | null | undefined;
+  /** IPv4 address of the NetFlow collector. */
+  collectorIp: string;
+  /** UDP port of the NetFlow collector (defaults to 2055). */
+  collectorPort?: number | null | undefined;
+  /** Timeout in seconds for inactive flows (defaults to 15). */
+  inactiveTimeout?: number | null | undefined;
+  /** Sampling rate for NetFlow records (1 = every packet, 1000 = 1 in 1000 packets). Defaults to 1. */
+  samplingRate?: number | null | undefined;
+}
+/** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
+export type CreateSiteWanRequestHealthCheckRate = "low" | "mid" | "high";
+/** Static addressing configuration for a WAN. Omit to use DHCP. Submit secondary_address when the site is in high availability mode. */
+export interface MagicWanStaticAddressingCreateRequest {
   address: string;
-  /** A valid IPv4 address. */
   gatewayAddress: string;
-  /** A valid CIDR notation representing an IP range. */
   secondaryAddress?: string | undefined;
   /** Gateway address for the secondary connector of a high availability site. */
   secondaryGatewayAddress?: string | undefined;
@@ -2132,37 +1565,33 @@ export interface CreateSiteWanRequest {
   accountId: string;
   /** Identifier */
   siteId: string;
-  physport: number;
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
-  healthCheckRate?: SitesWansCreateRequestHealthCheckRate | (string & {}) | undefined;
+  healthCheckRate?: CreateSiteWanRequestHealthCheckRate | (string & {}) | undefined;
   loadBalanceInnerFlows?: boolean | undefined;
   name?: string | undefined;
+  physport: number;
   priority?: number | undefined;
   /** Provisioned download rate of the WAN circuit in kilobits per second. */
   provisionedDownloadKbps?: number | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | undefined;
-  /** Static addressing configuration for a WAN. Omit to use DHCP. Submit secondary_address when the site is in high availability mode. */
-  staticAddressing?: SitesWansCreateRequestStaticAddressing | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicWanStaticAddressingCreateRequest | undefined;
   vlanTag?: number | undefined;
 }
-export type SitesWansCreateResultItemHealthCheckRate = "low" | "mid" | "high";
-export interface SitesWansCreateResultItemStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
+/** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
+export type MagicWanHealthCheckRate = "low" | "mid" | "high";
+/** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
+export interface MagicWanStaticAddressing {
   address: string;
-  /** A valid IPv4 address. */
   gatewayAddress: string;
-  /** A valid CIDR notation representing an IP range. */
   secondaryAddress?: string | null | undefined;
   /** Gateway address for the secondary connector of a high availability site. */
   secondaryGatewayAddress?: string | null | undefined;
 }
-export interface SitesWansCreateResultItem {
-  /** Identifier */
-  id?: string | null | undefined;
+export interface MagicWan {
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
-  healthCheckRate?: SitesWansCreateResultItemHealthCheckRate | null | undefined;
+  healthCheckRate?: MagicWanHealthCheckRate | null | undefined;
+  id?: string | null | undefined;
   loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | null | undefined;
   physport?: number | null | undefined;
@@ -2172,19 +1601,21 @@ export interface SitesWansCreateResultItem {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | null | undefined;
-  /** Identifier */
   siteId?: string | null | undefined;
-  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
-  staticAddressing?: SitesWansCreateResultItemStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicWanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
 }
-export type SitesWansCreateResultList = Array<SitesWansCreateResultItem>;
+export type CreateSiteWanResponseBodyList = Array<MagicWan>;
 export interface CreateSiteWanResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SitesWansCreateResultList;
+  result: CreateSiteWanResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
+}
+export interface DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the DNS Protection rule to delete. */
+  ruleId: string;
 }
 export interface DeleteAppRequest {
   /** Identifier */
@@ -2192,22 +1623,12 @@ export interface DeleteAppRequest {
   /** Identifier */
   accountAppId: string;
 }
-export type AppsDeleteResponseHostnamesList = Array<string>;
-export type AppsDeleteResponseIpSubnetsList = Array<string>;
-export type AppsDeleteResponseSourceSubnetsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteAppResponse {
-  /** Magic account app ID. */
   accountAppId: string;
-  /** FQDNs to associate with traffic decisions. */
-  hostnames?: AppsDeleteResponseHostnamesList | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  ipSubnets?: AppsDeleteResponseIpSubnetsList | null | undefined;
-  /** Display name for the app. */
+  hostnames?: MagicAppHostnames | null | undefined;
+  ipSubnets?: MagicAppSubnets | null | undefined;
   name?: string | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  sourceSubnets?: AppsDeleteResponseSourceSubnetsList | null | undefined;
-  /** Category of the app. */
+  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
   type?: string | null | undefined;
 }
 export interface DeleteBgpFilterProfileRequest {
@@ -2216,22 +1637,19 @@ export interface DeleteBgpFilterProfileRequest {
   /** Identifier */
   profileId: string;
 }
-export type DeleteBgpFilterProfileResponseMatchAction = "allow" | "deny";
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
 export type DeleteBgpFilterProfileResponseTargetsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteBgpFilterProfileResponse {
-  /** Identifier */
-  id: string;
+  createdOn?: string | null | undefined;
   /** Description of the filter profile */
   description: string;
-  /** Action to take when a route matches one of the targets in this profile */
-  matchAction: DeleteBgpFilterProfileResponseMatchAction;
+  id: string;
+  matchAction: MagicBgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
   /** Friendly name for the filter profile */
   name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N &lt;= X &lt;= Y &lt;= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
   targets: DeleteBgpFilterProfileResponseTargetsList;
-  createdOn?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
 }
 export interface DeleteCf1SiteRequest {
   /** Identifier */
@@ -2239,18 +1657,16 @@ export interface DeleteCf1SiteRequest {
   /** Identifier */
   cf1SiteId: string;
 }
-export type Cf1SitesDeleteResponseLocation = Cf1SitesCreateResultItemLocation;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteCf1SiteResponse {
-  /** A human-provided name describing the CF1 Site that should be unique within the account. */
-  name: string;
-  /** Identifier */
-  id?: string | null | undefined;
   createdOn?: string | null | undefined;
   /** A human-provided description of the CF1 Site. */
   description?: string | null | undefined;
-  location?: Cf1SitesCreateResultItemLocation | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  location?: MagicCf1SiteLocation | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A human-provided name describing the CF1 Site that should be unique within the account. */
+  name: string;
 }
 export interface DeleteCf1SiteRampRequest {
   /** Identifier */
@@ -2260,269 +1676,54 @@ export interface DeleteCf1SiteRampRequest {
   /** Identifier */
   rampId: string;
 }
-export type Cf1SitesRampsDeleteResponseType =
-  | "gre"
-  | "gre_interconnect"
-  | "mpls_interconnect"
-  | "mconn"
-  | "ipsec";
-export type Cf1SitesRampsDeleteResponseGre = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsDeleteResponseGreInterconnect = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsDeleteResponseIpsec = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsDeleteResponseMconn = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsDeleteResponseMplsInterconnect = Cf1SitesRampsCreateResultItemGre;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface DeleteCf1SiteRampResponse {
-  /** Identifier */
-  id: string;
-  createdOn: string;
-  modifiedOn: string;
-  /** A human-provided name describing the ramp that should be unique within the CF1 Site. */
-  name: string;
-  /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
-  type: Cf1SitesRampsDeleteResponseType;
-  /** A human-provided description of the ramp. */
-  description?: string | null | undefined;
-  gre?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  greInterconnect?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  ipsec?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  mconn?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  mplsInterconnect?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-}
 export interface DeleteConnectorRequest {
   accountId: string;
   connectorId: string;
 }
-export type ConnectorsDeleteResponseInterruptWindowDaysOfWeekItem =
-  | "Sunday"
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday";
-export type ConnectorsDeleteResponseInterruptWindowDaysOfWeekList =
-  Array<ConnectorsDeleteResponseInterruptWindowDaysOfWeekItem>;
-export type ConnectorsDeleteResponseInterruptWindowEmbargoDatesList = Array<string>;
-export type ConnectorsDeleteResponseDeviceType = "MANAGED" | "LICENSED";
-export interface ConnectorsDeleteResponseDevice {
-  id: string;
-  serialNumber?: string | null | undefined;
-  type?: ConnectorsDeleteResponseDeviceType | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Allowed days of the week for upgrades. Default is all days. */
+export type DeleteConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
+/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
+export type DeleteConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
 export interface DeleteConnectorResponse {
-  id: string;
   activated: boolean;
+  device?: MconnCustomerDevice | null | undefined;
+  id: string;
   /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: ConnectorsDeleteResponseInterruptWindowDaysOfWeekList;
+  interruptWindowDaysOfWeek: DeleteConnectorResponseInterruptWindowDaysOfWeekList;
   interruptWindowDurationHours: number;
   /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: ConnectorsDeleteResponseInterruptWindowEmbargoDatesList;
+  interruptWindowEmbargoDates: DeleteConnectorResponseInterruptWindowEmbargoDatesList;
   interruptWindowHourOfDay: number;
-  lastUpdated: string;
-  notes: string;
-  timezone: string;
-  device?: ConnectorsDeleteResponseDevice | null | undefined;
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
+  lastUpdated: string;
   licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  notes: string;
+  timezone: string;
 }
 export interface DeleteGreTunnelRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   greTunnelId: string;
+  /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type GreTunnelsDeleteResponseDeletedGreTunnelBgpExtraPrefixesList = Array<string>;
-export interface GreTunnelsDeleteResponseDeletedGreTunnelBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: GreTunnelsDeleteResponseDeletedGreTunnelBgpExtraPrefixesList | null | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type GreTunnelsDeleteResponseDeletedGreTunnelBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface GreTunnelsDeleteResponseDeletedGreTunnelBgpStatus {
-  state: GreTunnelsDeleteResponseDeletedGreTunnelBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type GreTunnelsDeleteResponseDeletedGreTunnelHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type GreTunnelsDeleteResponseDeletedGreTunnelHealthCheckRate = "low" | "mid" | "high";
-export type GreTunnelsDeleteResponseDeletedGreTunnelHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsDeleteResponseDeletedGreTunnelHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsDeleteResponseDeletedGreTunnelHealthCheckType = "reply" | "request";
-export interface GreTunnelsDeleteResponseDeletedGreTunnelHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: GreTunnelsDeleteResponseDeletedGreTunnelHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: GreTunnelsDeleteResponseDeletedGreTunnelHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: GreTunnelsDeleteResponseDeletedGreTunnelHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: GreTunnelsDeleteResponseDeletedGreTunnelHealthCheckType | null | undefined;
-}
-export interface GreTunnelsDeleteResponseDeletedGreTunnel {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
-  cloudflareGreEndpoint: string;
-  /** The IP address assigned to the customer side of the GRE tunnel. */
-  customerGreEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: GreTunnelsDeleteResponseDeletedGreTunnelBgp | null | undefined;
-  bgpStatus?: GreTunnelsDeleteResponseDeletedGreTunnelBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  /** An optional description of the GRE tunnel. */
-  description?: string | null | undefined;
-  healthCheck?: GreTunnelsDeleteResponseDeletedGreTunnelHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
-  mtu?: number | null | undefined;
-  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
-  ttl?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteGreTunnelResponse {
   deleted?: boolean | null | undefined;
-  deletedGreTunnel?: GreTunnelsDeleteResponseDeletedGreTunnel | null | undefined;
+  deletedGreTunnel?: MagicGreTunnel | null | undefined;
 }
 export interface DeleteIpsecTunnelRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   ipsecTunnelId: string;
+  /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type IpsecTunnelsDeleteResponseDeletedIpsecTunnelBgpExtraPrefixesList = Array<string>;
-export interface IpsecTunnelsDeleteResponseDeletedIpsecTunnelBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?:
-    | IpsecTunnelsDeleteResponseDeletedIpsecTunnelBgpExtraPrefixesList
-    | null
-    | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type IpsecTunnelsDeleteResponseDeletedIpsecTunnelBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface IpsecTunnelsDeleteResponseDeletedIpsecTunnelBgpStatus {
-  state: IpsecTunnelsDeleteResponseDeletedIpsecTunnelBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type IpsecTunnelsDeleteResponseDeletedIpsecTunnelCustomRemoteIdentities =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities;
-export type IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheckRate = "low" | "mid" | "high";
-export type IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheckType = "reply" | "request";
-export interface IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheckType | null | undefined;
-}
-export type IpsecTunnelsDeleteResponseDeletedIpsecTunnelPskMetadata =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata;
-export interface IpsecTunnelsDeleteResponseDeletedIpsecTunnel {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
-  cloudflareEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
-  name: string;
-  /** When `true`, the tunnel can use a null-cipher (`ENCR_NULL`) in the ESP tunnel (Phase 2). */
-  allowNullCipher?: boolean | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: IpsecTunnelsDeleteResponseDeletedIpsecTunnelBgp | null | undefined;
-  bgpStatus?: IpsecTunnelsDeleteResponseDeletedIpsecTunnelBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  customRemoteIdentities?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities
-    | null
-    | undefined;
-  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
-  customerEndpoint?: string | null | undefined;
-  /** An optional description forthe IPsec tunnel. */
-  description?: string | null | undefined;
-  healthCheck?: IpsecTunnelsDeleteResponseDeletedIpsecTunnelHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** The PSK metadata that includes when the PSK was generated. */
-  pskMetadata?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata
-    | null
-    | undefined;
-  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
-  replayProtection?: boolean | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteIpsecTunnelResponse {
   deleted?: boolean | null | undefined;
-  deletedIpsecTunnel?: IpsecTunnelsDeleteResponseDeletedIpsecTunnel | null | undefined;
+  deletedIpsecTunnel?: MagicIpsecTunnel | null | undefined;
 }
 export interface DeletePcapOwnershipRequest {
   /** Identifier. */
@@ -2531,44 +1732,35 @@ export interface DeletePcapOwnershipRequest {
   ownershipId: string;
 }
 export interface DeletePcapOwnershipResponse {}
+export interface DeleteRedundancyGroupRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  redundancyGroupId: string;
+}
+export interface MagicRedundancyGroup {
+  createdOn?: string | null | undefined;
+  /** Optional description */
+  description?: string | null | undefined;
+  /** Redundancy group identifier */
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** Human-readable name */
+  name?: string | null | undefined;
+}
+export interface DeleteRedundancyGroupResponse {
+  deleted: boolean;
+  deletedRedundancyGroup: MagicRedundancyGroup;
+}
 export interface DeleteRouteRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   routeId: string;
 }
-export type RoutesDeleteResponseDeletedRouteScopeColoNamesList = Array<string>;
-export type RoutesDeleteResponseDeletedRouteScopeColoRegionsList = Array<string>;
-export interface RoutesDeleteResponseDeletedRouteScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesDeleteResponseDeletedRouteScopeColoNamesList | null | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesDeleteResponseDeletedRouteScopeColoRegionsList | null | undefined;
-}
-export interface RoutesDeleteResponseDeletedRoute {
-  /** Identifier */
-  id: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** When the route was created. */
-  createdOn?: string | null | undefined;
-  /** An optional human provided description of the static route. */
-  description?: string | null | undefined;
-  /** When the route was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesDeleteResponseDeletedRouteScope | null | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
-  weight?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteRouteResponse {
   deleted?: boolean | null | undefined;
-  deletedRoute?: RoutesDeleteResponseDeletedRoute | null | undefined;
+  deletedRoute?: MagicRoute | null | undefined;
 }
 export interface DeleteSiteRequest {
   /** Identifier */
@@ -2576,21 +1768,14 @@ export interface DeleteSiteRequest {
   /** Identifier */
   siteId: string;
 }
-export type SitesDeleteResponseLocation = SitesCreateResponseLocation;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSiteResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Magic Connector identifier tag. */
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
-  /** Location of site in latitude and longitude. */
-  location?: SitesCreateResponseLocation | null | undefined;
-  /** The name of the site. */
+  id?: string | null | undefined;
+  location?: MagicSiteLocation | null | undefined;
   name?: string | null | undefined;
-  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
 export interface DeleteSiteAclRequest {
@@ -2601,52 +1786,19 @@ export interface DeleteSiteAclRequest {
   /** Identifier */
   aclId: string;
 }
-export type SitesAclsDeleteResponseLan1PortRangesList = Array<string>;
-export type SitesAclsDeleteResponseLan1PortsList = Array<number>;
-export type SitesAclsDeleteResponseLan1SubnetsList = Array<string>;
-export interface SitesAclsDeleteResponseLan1 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsDeleteResponseLan1PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsDeleteResponseLan1PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsDeleteResponseLan1SubnetsList | null | undefined;
-}
-export type SitesAclsDeleteResponseLan2PortRangesList = Array<string>;
-export type SitesAclsDeleteResponseLan2PortsList = Array<number>;
-export type SitesAclsDeleteResponseLan2SubnetsList = Array<string>;
-export interface SitesAclsDeleteResponseLan2 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsDeleteResponseLan2PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsDeleteResponseLan2PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsDeleteResponseLan2SubnetsList | null | undefined;
-}
-export type SitesAclsDeleteResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type SitesAclsDeleteResponseProtocolsList = Array<SitesAclsDeleteResponseProtocolsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type DeleteSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
+export type DeleteSiteAclResponseProtocolsList = Array<DeleteSiteAclResponseProtocolsItem>;
 export interface DeleteSiteAclResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   /** Description for the ACL. */
   description?: string | null | undefined;
-  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
-  lan_1?: SitesAclsDeleteResponseLan1 | null | undefined;
-  lan_2?: SitesAclsDeleteResponseLan2 | null | undefined;
+  id?: string | null | undefined;
+  lan_1?: MagicLanAclConfiguration | null | undefined;
+  lan_2?: MagicLanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: SitesAclsDeleteResponseProtocolsList | null | undefined;
-  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  protocols?: DeleteSiteAclResponseProtocolsList | null | undefined;
   unidirectional?: boolean | null | undefined;
 }
 export interface DeleteSiteLanRequest {
@@ -2657,90 +1809,24 @@ export interface DeleteSiteLanRequest {
   /** Identifier */
   lanId: string;
 }
-export type SitesLansDeleteResponseNat = SitesLansCreateResultItemNat;
-export type SitesLansDeleteResponseRemoteSubnetsItem = SitesLansCreateRequestRemoteSubnetsItem;
-export type SitesLansDeleteResponseRemoteSubnetsList =
-  Array<SitesLansCreateRequestRemoteSubnetsItem>;
-export type SitesLansDeleteResponseRoutedSubnetsItemNat = SitesLansCreateResultItemNat;
-export type SitesLansDeleteResponseRoutedSubnetsItem = SitesLansCreateResultItemRoutedSubnetsItem;
-export type SitesLansDeleteResponseRoutedSubnetsList =
-  Array<SitesLansCreateResultItemRoutedSubnetsItem>;
-export type SitesLansDeleteResponseStaticAddressingDhcpRelayServerAddressesList = Array<string>;
-export interface SitesLansDeleteResponseStaticAddressingDhcpRelay {
-  /** List of DHCP server IPs. */
-  serverAddresses?:
-    | SitesLansDeleteResponseStaticAddressingDhcpRelayServerAddressesList
-    | null
-    | undefined;
-}
-export type SitesLansDeleteResponseStaticAddressingDhcpServerDhcpOptionsItemType =
-  | "text"
-  | "hex"
-  | "ip"
-  | "byte"
-  | "short"
-  | "integer";
-export interface SitesLansDeleteResponseStaticAddressingDhcpServerDhcpOptionsItem {
-  /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
-  code: number;
-  /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: SitesLansDeleteResponseStaticAddressingDhcpServerDhcpOptionsItemType;
-  /** The option value, interpreted according to the type field. */
-  value: string;
-}
-export type SitesLansDeleteResponseStaticAddressingDhcpServerDhcpOptionsList =
-  Array<SitesLansDeleteResponseStaticAddressingDhcpServerDhcpOptionsItem>;
-export type SitesLansDeleteResponseStaticAddressingDhcpServerDnsServersList = Array<string>;
-export type SitesLansDeleteResponseStaticAddressingDhcpServerReservationsMap = {
-  [key: string]: unknown | undefined;
-};
-export interface SitesLansDeleteResponseStaticAddressingDhcpServer {
-  /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?: SitesLansDeleteResponseStaticAddressingDhcpServerDhcpOptionsList | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolEnd?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolStart?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dnsServer?: string | null | undefined;
-  dnsServers?: SitesLansDeleteResponseStaticAddressingDhcpServerDnsServersList | null | undefined;
-  /** Mapping of MAC addresses to IP addresses */
-  reservations?:
-    | SitesLansDeleteResponseStaticAddressingDhcpServerReservationsMap
-    | null
-    | undefined;
-}
-export interface SitesLansDeleteResponseStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
-  address: string;
-  dhcpRelay?: SitesLansDeleteResponseStaticAddressingDhcpRelay | null | undefined;
-  dhcpServer?: SitesLansDeleteResponseStaticAddressingDhcpServer | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  secondaryAddress?: string | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  virtualAddress?: string | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type DeleteSiteLanResponseRemoteSubnetsList = Array<MagicRemoteSubnet>;
+export type DeleteSiteLanResponseRoutedSubnetsList = Array<MagicRoutedSubnet>;
 export interface DeleteSiteLanResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   bondId?: number | null | undefined;
   /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
   haLink?: boolean | null | undefined;
+  id?: string | null | undefined;
   /** mark true to use this LAN for source-based breakout traffic */
   isBreakout?: boolean | null | undefined;
   /** mark true to use this LAN for source-based prioritized traffic */
   isPrioritized?: boolean | null | undefined;
   name?: string | null | undefined;
-  nat?: SitesLansCreateResultItemNat | null | undefined;
+  nat?: MagicNat | null | undefined;
   physport?: number | null | undefined;
-  remoteSubnets?: SitesLansDeleteResponseRemoteSubnetsList | null | undefined;
-  routedSubnets?: SitesLansDeleteResponseRoutedSubnetsList | null | undefined;
-  /** Identifier */
+  remoteSubnets?: DeleteSiteLanResponseRemoteSubnetsList | null | undefined;
+  routedSubnets?: DeleteSiteLanResponseRoutedSubnetsList | null | undefined;
   siteId?: string | null | undefined;
-  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-  staticAddressing?: SitesLansDeleteResponseStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicLanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
 }
 export interface DeleteSitesAppConfigurationRequest {
@@ -2751,40 +1837,25 @@ export interface DeleteSitesAppConfigurationRequest {
   /** Identifier */
   appConfigId: string;
 }
-export type DeleteSitesAppConfigurationResultAccountAppPreferredWansList = Array<string>;
-export interface DeleteSitesAppConfigurationResultAccountApp {
-  /** Magic account app ID. */
-  accountAppId: string;
+export type DeleteSitesAppConfigurationResponse = MagicAppConfig;
+export interface DeleteSitesNetflowConfigRequest {
   /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
-  breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: DeleteSitesAppConfigurationResultAccountAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
-  priority?: number | null | undefined;
+  accountId: string;
   /** Identifier */
-  siteId?: string | null | undefined;
+  siteId: string;
 }
-export type DeleteSitesAppConfigurationResultManagedAppPreferredWansList = Array<string>;
-export interface DeleteSitesAppConfigurationResultManagedApp {
-  /** Managed app ID. */
-  managedAppId: string;
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
-  breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: DeleteSitesAppConfigurationResultManagedAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
-  priority?: number | null | undefined;
-  /** Identifier */
-  siteId?: string | null | undefined;
+export interface DeleteSitesNetflowConfigResponse {
+  /** Timeout in seconds for active flows (defaults to 30). */
+  activeTimeout?: number | null | undefined;
+  /** IPv4 address of the NetFlow collector. */
+  collectorIp: string;
+  /** UDP port of the NetFlow collector (defaults to 2055). */
+  collectorPort?: number | null | undefined;
+  /** Timeout in seconds for inactive flows (defaults to 15). */
+  inactiveTimeout?: number | null | undefined;
+  /** Sampling rate for NetFlow records (1 = every packet, 1000 = 1 in 1000 packets). Defaults to 1. */
+  samplingRate?: number | null | undefined;
 }
-export type DeleteSitesAppConfigurationResult =
-  | DeleteSitesAppConfigurationResultAccountApp
-  | DeleteSitesAppConfigurationResultManagedApp;
-export type DeleteSitesAppConfigurationResponse = DeleteSitesAppConfigurationResult;
 export interface DeleteSiteWanRequest {
   /** Identifier */
   accountId: string;
@@ -2793,14 +1864,12 @@ export interface DeleteSiteWanRequest {
   /** Identifier */
   wanId: string;
 }
-export type SitesWansDeleteResponseHealthCheckRate = "low" | "mid" | "high";
-export type SitesWansDeleteResponseStaticAddressing = SitesWansCreateResultItemStaticAddressing;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
+export type DeleteSiteWanResponseHealthCheckRate = "low" | "mid" | "high";
 export interface DeleteSiteWanResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
-  healthCheckRate?: SitesWansDeleteResponseHealthCheckRate | null | undefined;
+  healthCheckRate?: DeleteSiteWanResponseHealthCheckRate | null | undefined;
+  id?: string | null | undefined;
   loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | null | undefined;
   physport?: number | null | undefined;
@@ -2810,14 +1879,10 @@ export interface DeleteSiteWanResponse {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | null | undefined;
-  /** Identifier */
   siteId?: string | null | undefined;
-  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
-  staticAddressing?: SitesWansCreateResultItemStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicWanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
 }
-export type EditSitesAppConfigurationRequestPreferredWansList = Array<string>;
 export interface EditSitesAppConfigurationRequest {
   /** Identifier */
   accountId: string;
@@ -2825,88 +1890,80 @@ export interface EditSitesAppConfigurationRequest {
   siteId: string;
   /** Identifier */
   appConfigId: string;
-  /** Magic account app ID. */
   accountAppId?: string | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
   breakout?: boolean | undefined;
-  /** Managed app ID. */
   managedAppId?: string | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: EditSitesAppConfigurationRequestPreferredWansList | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
+  preferredWans?: MagicAppBreakoutPreferredWansInput | undefined;
   priority?: number | undefined;
 }
-export type EditSitesAppConfigurationResultAccountAppPreferredWansList = Array<string>;
-export interface EditSitesAppConfigurationResultAccountApp {
-  /** Magic account app ID. */
-  accountAppId: string;
+export type EditSitesAppConfigurationResponse = MagicAppConfig;
+export interface EditSitesNetflowConfigRequest {
   /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
-  breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: EditSitesAppConfigurationResultAccountAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
-  priority?: number | null | undefined;
+  accountId: string;
   /** Identifier */
-  siteId?: string | null | undefined;
+  siteId: string;
+  /** Timeout in seconds for active flows. */
+  activeTimeout?: number | undefined;
+  /** IPv4 address of the NetFlow collector. */
+  collectorIp?: string | undefined;
+  /** UDP port of the NetFlow collector. */
+  collectorPort?: number | undefined;
+  /** Timeout in seconds for inactive flows. */
+  inactiveTimeout?: number | undefined;
+  /** Sampling rate for NetFlow records (1 = every packet). */
+  samplingRate?: number | undefined;
 }
-export type EditSitesAppConfigurationResultManagedAppPreferredWansList = Array<string>;
-export interface EditSitesAppConfigurationResultManagedApp {
-  /** Managed app ID. */
-  managedAppId: string;
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
-  breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: EditSitesAppConfigurationResultManagedAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
-  priority?: number | null | undefined;
-  /** Identifier */
-  siteId?: string | null | undefined;
+export interface EditSitesNetflowConfigResponse {
+  /** Timeout in seconds for active flows (defaults to 30). */
+  activeTimeout?: number | null | undefined;
+  /** IPv4 address of the NetFlow collector. */
+  collectorIp: string;
+  /** UDP port of the NetFlow collector (defaults to 2055). */
+  collectorPort?: number | null | undefined;
+  /** Timeout in seconds for inactive flows (defaults to 15). */
+  inactiveTimeout?: number | null | undefined;
+  /** Sampling rate for NetFlow records (1 = every packet, 1000 = 1 in 1000 packets). Defaults to 1. */
+  samplingRate?: number | null | undefined;
 }
-export type EditSitesAppConfigurationResult =
-  | EditSitesAppConfigurationResultAccountApp
-  | EditSitesAppConfigurationResultManagedApp;
-export type EditSitesAppConfigurationResponse = EditSitesAppConfigurationResult;
+export interface MagicRouteDeleteIdInput {}
+export type EmptyRouteRequestRoutesList = Array<MagicRouteDeleteIdInput>;
 export interface EmptyRouteRequest {
   /** Identifier */
   accountId: string;
+  routes: EmptyRouteRequestRoutesList;
 }
-export type RoutesEmptyResponseDeletedRoutesItemScopeColoNamesList = Array<string>;
-export type RoutesEmptyResponseDeletedRoutesItemScopeColoRegionsList = Array<string>;
-export interface RoutesEmptyResponseDeletedRoutesItemScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesEmptyResponseDeletedRoutesItemScopeColoNamesList | null | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesEmptyResponseDeletedRoutesItemScopeColoRegionsList | null | undefined;
-}
-export interface RoutesEmptyResponseDeletedRoutesItem {
-  /** Identifier */
-  id: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** When the route was created. */
-  createdOn?: string | null | undefined;
-  /** An optional human provided description of the static route. */
-  description?: string | null | undefined;
-  /** When the route was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesEmptyResponseDeletedRoutesItemScope | null | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
-  weight?: number | null | undefined;
-}
-export type RoutesEmptyResponseDeletedRoutesList = Array<RoutesEmptyResponseDeletedRoutesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type EmptyRouteResponseDeletedRoutesList = Array<MagicRoute>;
 export interface EmptyRouteResponse {
   deleted?: boolean | null | undefined;
-  deletedRoutes?: RoutesEmptyResponseDeletedRoutesList | null | undefined;
+  deletedRoutes?: EmptyRouteResponseDeletedRoutesList | null | undefined;
+}
+export interface GetAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the DNS Protection rule. */
+  ruleId: string;
+}
+export interface GetAdvancedDnsProtectionConfigsDnsProtectionRuleResponse {
+  /** Whether to block DNS ANY queries. Defaults to true. */
+  blockAnyQueries: boolean;
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the DNS Protection rule. */
+  createdOn: string;
+  /** The unique ID of the DNS Protection rule. */
+  id: string;
+  /** The mode for DNS Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the DNS Protection rule. */
+  modifiedOn: string;
+  /** The name of the DNS Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The profile sensitivity. Recommended setting is 'low'. Must be one of 'low', 'medium', 'high', or 'very_high'. */
+  profileSensitivity: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
 }
 export interface GetBgpFilterProfileRequest {
   /** Identifier */
@@ -2914,22 +1971,19 @@ export interface GetBgpFilterProfileRequest {
   /** Identifier */
   profileId: string;
 }
-export type GetBgpFilterProfileResponseMatchAction = "allow" | "deny";
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
 export type GetBgpFilterProfileResponseTargetsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetBgpFilterProfileResponse {
-  /** Identifier */
-  id: string;
+  createdOn?: string | null | undefined;
   /** Description of the filter profile */
   description: string;
-  /** Action to take when a route matches one of the targets in this profile */
-  matchAction: GetBgpFilterProfileResponseMatchAction;
+  id: string;
+  matchAction: MagicBgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
   /** Friendly name for the filter profile */
   name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N &lt;= X &lt;= Y &lt;= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
   targets: GetBgpFilterProfileResponseTargetsList;
-  createdOn?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
 }
 export interface GetCf1SiteRequest {
   /** Identifier */
@@ -2937,18 +1991,16 @@ export interface GetCf1SiteRequest {
   /** Identifier */
   cf1SiteId: string;
 }
-export type Cf1SitesGetResponseLocation = Cf1SitesCreateResultItemLocation;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCf1SiteResponse {
-  /** A human-provided name describing the CF1 Site that should be unique within the account. */
-  name: string;
-  /** Identifier */
-  id?: string | null | undefined;
   createdOn?: string | null | undefined;
   /** A human-provided description of the CF1 Site. */
   description?: string | null | undefined;
-  location?: Cf1SitesCreateResultItemLocation | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  location?: MagicCf1SiteLocation | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A human-provided name describing the CF1 Site that should be unique within the account. */
+  name: string;
 }
 export interface GetCf1SiteRampRequest {
   /** Identifier */
@@ -2958,159 +2010,41 @@ export interface GetCf1SiteRampRequest {
   /** Identifier */
   rampId: string;
 }
-export type Cf1SitesRampsGetResponseType =
-  | "gre"
-  | "gre_interconnect"
-  | "mpls_interconnect"
-  | "mconn"
-  | "ipsec";
-export type Cf1SitesRampsGetResponseGre = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsGetResponseGreInterconnect = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsGetResponseIpsec = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsGetResponseMconn = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsGetResponseMplsInterconnect = Cf1SitesRampsCreateResultItemGre;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetCf1SiteRampResponse {
-  /** Identifier */
-  id: string;
-  createdOn: string;
-  modifiedOn: string;
-  /** A human-provided name describing the ramp that should be unique within the CF1 Site. */
-  name: string;
-  /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
-  type: Cf1SitesRampsGetResponseType;
-  /** A human-provided description of the ramp. */
-  description?: string | null | undefined;
-  gre?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  greInterconnect?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  ipsec?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  mconn?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  mplsInterconnect?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-}
 export interface GetCfInterconnectRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   cfInterconnectId: string;
+  /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type CfInterconnectsGetResponseInterconnectBgpExtraPrefixesList = Array<string>;
-export interface CfInterconnectsGetResponseInterconnectBgp {
-  /** Deprecated. Use customer_asn. */
-  asNo?: number | null | undefined;
-  /** Read-only for v1.5; derived from interface_address. */
-  cloudflareEndpoint?: string | null | undefined;
-  /** ASN used on the customer end of the BGP session. */
-  customerAsn?: number | null | undefined;
-  /** Read-only for v1.5; derived from interface_address. */
-  customerEndpoint?: string | null | undefined;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** IPv4 prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. */
-  extraPrefixes?: CfInterconnectsGetResponseInterconnectBgpExtraPrefixesList | null | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type CfInterconnectsGetResponseInterconnectGre =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemGre;
-export type CfInterconnectsGetResponseInterconnectHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type CfInterconnectsGetResponseInterconnectHealthCheckRate = "low" | "mid" | "high";
-export type CfInterconnectsGetResponseInterconnectHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type CfInterconnectsGetResponseInterconnectHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type CfInterconnectsGetResponseInterconnectHealthCheckType = "reply" | "request";
-export interface CfInterconnectsGetResponseInterconnectHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
-  direction?: CfInterconnectsGetResponseInterconnectHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: CfInterconnectsGetResponseInterconnectHealthCheckRate | null | undefined;
-  /** The source IPv4 address used for bidirectional health checks. Supported only for version 1.5 interconnects. It is required when `direction` is `bidirectional` and must be omitted (and is cleared) when `direction` is `unidirectional`. The address must be within RFC1918 space, the approved link-local range 169.254.240.0/20, or the Cloudflare reserved range 198.41.199.224/27. */
-  source?: string | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: CfInterconnectsGetResponseInterconnectHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: CfInterconnectsGetResponseInterconnectHealthCheckType | null | undefined;
-}
-export interface CfInterconnectsGetResponseInterconnect {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: CfInterconnectsGetResponseInterconnectBgp | null | undefined;
-  /** The name of the interconnect. The name cannot share a name with other tunnels. */
-  coloName?: string | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  /** An optional description of the interconnect. */
-  description?: string | null | undefined;
-  /** Omitted in responses for version 1.5 interconnects. */
-  gre?: CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemGre | null | undefined;
-  healthCheck?: CfInterconnectsGetResponseInterconnectHealthCheck | null | undefined;
-  /** The IPv4 interface address for the interconnect. For MPLS Interconnects, use a /30 or /31 prefix. For GRE Interconnects, a /30 or /31 prefix may be used. Version 1.5 interconnects require a /31 prefix and may also use a prefix from the account's authorized prefixes; otherwise, select the subnet from RFC 1918 or the approved link-local ranges. */
-  interfaceAddress?: string | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** The Maximum Transmission Unit (MTU) in bytes for the interconnect. The minimum value is 576. */
-  mtu?: number | null | undefined;
-  /** The name of the interconnect. The name cannot share a name with other tunnels. */
-  name?: string | null | undefined;
-  /** Immutable interconnect version configured at creation time. One of: */
-  version?: string | null | undefined;
-  /** An identifier that correlates this interconnect with the corresponding V2 CNI interconnect resource. */
-  virtualPortReservationId?: string | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCfInterconnectResponse {
-  interconnect?: CfInterconnectsGetResponseInterconnect | null | undefined;
+  interconnect?: MagicInterconnect | null | undefined;
 }
 export interface GetConnectorRequest {
   accountId: string;
   connectorId: string;
 }
-export type ConnectorsGetResponseInterruptWindowDaysOfWeekItem =
-  | "Sunday"
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday";
-export type ConnectorsGetResponseInterruptWindowDaysOfWeekList =
-  Array<ConnectorsGetResponseInterruptWindowDaysOfWeekItem>;
-export type ConnectorsGetResponseInterruptWindowEmbargoDatesList = Array<string>;
-export type ConnectorsGetResponseDeviceType = "MANAGED" | "LICENSED";
-export interface ConnectorsGetResponseDevice {
-  id: string;
-  serialNumber?: string | null | undefined;
-  type?: ConnectorsGetResponseDeviceType | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Allowed days of the week for upgrades. Default is all days. */
+export type GetConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
+/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
+export type GetConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
 export interface GetConnectorResponse {
-  id: string;
   activated: boolean;
+  device?: MconnCustomerDevice | null | undefined;
+  id: string;
   /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: ConnectorsGetResponseInterruptWindowDaysOfWeekList;
+  interruptWindowDaysOfWeek: GetConnectorResponseInterruptWindowDaysOfWeekList;
   interruptWindowDurationHours: number;
   /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: ConnectorsGetResponseInterruptWindowEmbargoDatesList;
+  interruptWindowEmbargoDates: GetConnectorResponseInterruptWindowEmbargoDatesList;
   interruptWindowHourOfDay: number;
-  lastUpdated: string;
-  notes: string;
-  timezone: string;
-  device?: ConnectorsGetResponseDevice | null | undefined;
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
+  lastUpdated: string;
   licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  notes: string;
+  timezone: string;
 }
 export interface GetConnectorEventRequest {
   /** Account identifier */
@@ -3119,7 +2053,8 @@ export interface GetConnectorEventRequest {
   eventT: number;
   eventN: number;
 }
-export type ConnectorsEventsGetResponseEK =
+/** Event kind */
+export type MconnTelemetryEventK =
   | "Init"
   | "Leave"
   | "StartAttestation"
@@ -3149,14 +2084,14 @@ export type ConnectorsEventsGetResponseEK =
   | "HaError"
   | "HaInit"
   | "HaLeave";
-export interface ConnectorsEventsGetResponseE {
+/** Event kind plus event-specific payload fields. Event kinds: - `Init`: Initialized process - `Leave`: Stopped process - `StartAttestation`: Started attestation - `FinishAttestationSuccess`: Finished attestation - `FinishAttestationFailure`: Failed attestation - `StartRotateCryptKey`: Started crypt key rotation - `FinishRotateCryptKeySuccess`: Finished crypt key rotation - `FinishRotateCryptKeyFailure`: Failed crypt key rotation - `StartRotatePki`: Started PKI rotation - `FinishRotatePkiSuccess`: Finished PKI rotation - `FinishRotatePkiFailure`: Failed PKI rotation - `StartUpgrade`: Started upgrade - `FinishUpgradeSuccess`: Finished upgrade - `FinishUpgradeFailure`: Failed upgrade - `BlessSlotSuccess`: Blessed boot entry slot - `BlessSlotPending`: Boot entry slot is not yet blessed - `BlessSlotFailure`: Failed to bless boot entry slot - `Reconcile`: Reconciled - `ConfigureCloudflaredTunnel`: Configured Cloudflared tunnel - `RekeyInstallBoth`: Installed initial inbound and outbound keys - `RekeyStart`: Installed new inbound key, kept old outbound - `RekeyRestart`: Restarted in-progress rekey with newer key material - `RekeyAdvance`: Confirmed traffic on new inbound key, swapped outbound to new - `RekeyComplete`: Deleted old keys - `RekeyReset`: Deleted all keys after receiving an unexpected key - `HaTransition`: Completed HA state transition - `HaError`: Received unexpected HA error - `HaInit`: Initialized HA subsystem - `HaLeave`: Stopped HA subsystem */
+export interface MconnTelemetryEvent {
   /** Event kind */
-  k: ConnectorsEventsGetResponseEK;
+  k: MconnTelemetryEventK;
+  [key: string]: unknown;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConnectorEventResponse {
-  /** Event kind plus event-specific payload fields. */
-  e: ConnectorsEventsGetResponseE;
+  e: MconnTelemetryEvent;
   /** Sequence number, used to order events with the same timestamp */
   n: number;
   /** Time the Event was recorded (seconds since the Unix epoch) */
@@ -3170,15 +2105,16 @@ export interface GetConnectorSnapshotRequest {
   connectorId: string;
   snapshotT: number;
 }
-export interface ConnectorsSnapshotsGetResponseBondsItem {
+/** Snapshot Bond */
+export interface MconnTelemetrySnapshotBond {
   /** Name of the network interface */
   name: string;
   /** Current status of the network interface */
   status: string;
 }
-export type ConnectorsSnapshotsGetResponseBondsList =
-  Array<ConnectorsSnapshotsGetResponseBondsItem>;
-export interface ConnectorsSnapshotsGetResponseDhcpLeasesItem {
+export type GetConnectorSnapshotResponseBondsList = Array<MconnTelemetrySnapshotBond>;
+/** Snapshot DHCP lease */
+export interface MconnTelemetrySnapshotDhcpLease {
   /** Client ID of the device the IP Address was leased to */
   clientId: string;
   /** Expiry time of the DHCP lease (seconds since the Unix epoch) */
@@ -3192,9 +2128,15 @@ export interface ConnectorsSnapshotsGetResponseDhcpLeasesItem {
   /** MAC Address of the device the IP Address was leased to */
   macAddress: string;
 }
-export type ConnectorsSnapshotsGetResponseDhcpLeasesList =
-  Array<ConnectorsSnapshotsGetResponseDhcpLeasesItem>;
-export interface ConnectorsSnapshotsGetResponseDisksItem {
+export type GetConnectorSnapshotResponseDhcpLeasesList = Array<MconnTelemetrySnapshotDhcpLease>;
+/** Snapshot Disk */
+export interface MconnTelemetrySnapshotDisk {
+  /** Discards completed successfully */
+  discards?: number | null | undefined;
+  /** Discards merged */
+  discardsMerged?: number | null | undefined;
+  /** Flushes completed successfully */
+  flushes?: number | null | undefined;
   /** I/Os currently in progress */
   inProgress: number;
   /** Device major number */
@@ -3207,10 +2149,16 @@ export interface ConnectorsSnapshotsGetResponseDisksItem {
   name: string;
   /** Reads completed successfully */
   reads: number;
+  /** Sectors discarded */
+  sectorsDiscarded?: number | null | undefined;
   /** Sectors read successfully */
   sectorsRead: number;
   /** Sectors written successfully */
   sectorsWritten: number;
+  /** Time spent discarding (milliseconds) */
+  timeDiscardingMs?: number | null | undefined;
+  /** Time spent flushing (milliseconds) */
+  timeFlushingMs?: number | null | undefined;
   /** Time spent doing I/Os (milliseconds) */
   timeInProgressMs: number;
   /** Time spent reading (milliseconds) */
@@ -3223,69 +2171,58 @@ export interface ConnectorsSnapshotsGetResponseDisksItem {
   writes: number;
   /** Writes merged */
   writesMerged: number;
-  /** Discards completed successfully */
-  discards?: number | null | undefined;
-  /** Discards merged */
-  discardsMerged?: number | null | undefined;
-  /** Flushes completed successfully */
-  flushes?: number | null | undefined;
-  /** Sectors discarded */
-  sectorsDiscarded?: number | null | undefined;
-  /** Time spent discarding (milliseconds) */
-  timeDiscardingMs?: number | null | undefined;
-  /** Time spent flushing (milliseconds) */
-  timeFlushingMs?: number | null | undefined;
 }
-export type ConnectorsSnapshotsGetResponseDisksList =
-  Array<ConnectorsSnapshotsGetResponseDisksItem>;
-export interface ConnectorsSnapshotsGetResponseInterfacesItemIpAddressesItem {
+export type GetConnectorSnapshotResponseDisksList = Array<MconnTelemetrySnapshotDisk>;
+/** Snapshot Interface Address */
+export interface MconnTelemetrySnapshotInterfaceAddress {
   /** Name of the network interface */
   interfaceName: string;
   /** IP address of the network interface */
   ipAddress: string;
 }
-export type ConnectorsSnapshotsGetResponseInterfacesItemIpAddressesList =
-  Array<ConnectorsSnapshotsGetResponseInterfacesItemIpAddressesItem>;
-export interface ConnectorsSnapshotsGetResponseInterfacesItem {
-  /** Name of the network interface */
-  name: string;
-  /** UP/DOWN state of the network interface */
-  operstate: string;
+export type MconnTelemetrySnapshotInterfaceIpAddressesList =
+  Array<MconnTelemetrySnapshotInterfaceAddress>;
+/** Snapshot Interface */
+export interface MconnTelemetrySnapshotInterface {
   /** Comma-separated list of reasons for health score */
   healthReason?: string | null | undefined;
   /** Aggregate health score (0-100) */
   healthScore?: number | null | undefined;
-  ipAddresses?: ConnectorsSnapshotsGetResponseInterfacesItemIpAddressesList | null | undefined;
+  ipAddresses?: MconnTelemetrySnapshotInterfaceIpAddressesList | null | undefined;
+  /** Name of the network interface */
+  name: string;
+  /** UP/DOWN state of the network interface */
+  operstate: string;
   /** Speed of the network interface (bits per second) */
   speed?: number | null | undefined;
 }
-export type ConnectorsSnapshotsGetResponseInterfacesList =
-  Array<ConnectorsSnapshotsGetResponseInterfacesItem>;
-export interface ConnectorsSnapshotsGetResponseMountsItem {
+export type GetConnectorSnapshotResponseInterfacesList = Array<MconnTelemetrySnapshotInterface>;
+/** Snapshot Mount */
+export interface MconnTelemetrySnapshotMount {
+  /** Available disk size (bytes) */
+  availableBytes?: number | null | undefined;
+  /** Available inodes on filesystem */
+  availableInodes?: number | null | undefined;
   /** File system on disk (EXT4, NTFS, etc.) */
   fileSystem: string;
+  /** Determines whether the disk is read-only */
+  isReadOnly?: boolean | null | undefined;
+  /** Determines whether the disk is removable */
+  isRemovable?: boolean | null | undefined;
   /** Kind of disk (HDD, SSD, etc.) */
   kind: string;
   /** Path where disk is mounted */
   mountPoint: string;
   /** Name of the disk mount */
   name: string;
-  /** Available disk size (bytes) */
-  availableBytes?: number | null | undefined;
-  /** Available inodes on filesystem */
-  availableInodes?: number | null | undefined;
-  /** Determines whether the disk is read-only */
-  isReadOnly?: boolean | null | undefined;
-  /** Determines whether the disk is removable */
-  isRemovable?: boolean | null | undefined;
   /** Total disk size (bytes) */
   totalBytes?: number | null | undefined;
   /** Total inodes on filesystem */
   totalInodes?: number | null | undefined;
 }
-export type ConnectorsSnapshotsGetResponseMountsList =
-  Array<ConnectorsSnapshotsGetResponseMountsItem>;
-export interface ConnectorsSnapshotsGetResponseNetdevsItem {
+export type GetConnectorSnapshotResponseMountsList = Array<MconnTelemetrySnapshotMount>;
+/** Snapshot Netdev */
+export interface MconnTelemetrySnapshotNetdev {
   /** Name of the network device */
   name: string;
   /** Total bytes received */
@@ -3321,11 +2258,15 @@ export interface ConnectorsSnapshotsGetResponseNetdevsItem {
   /** Total packets transmitted */
   sentPackets: number;
 }
-export type ConnectorsSnapshotsGetResponseNetdevsList =
-  Array<ConnectorsSnapshotsGetResponseNetdevsItem>;
-export interface ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsOptions {
+export type GetConnectorSnapshotResponseNetdevsList = Array<MconnTelemetrySnapshotNetdev>;
+/** Snapshot Qdisc CAKE Options */
+export interface MconnTelemetrySnapshotQdiscCakeOptions {
   /** ACK filter mode */
   ackFilter: string;
+  /** ATM cell compensation mode (absent when raw without ATM or PTM compensation) */
+  atm?: string | null | undefined;
+  /** Automatic rate estimation mode (absent when disabled) */
+  autorate?: string | null | undefined;
   /** Shaped rate (bytes per second, 0 when unlimited) */
   bandwidth: number;
   /** Diffserv mode */
@@ -3336,6 +2277,10 @@ export interface ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsOptions {
   fwmark: string;
   /** Set when shaping in ingress mode */
   ingress: boolean;
+  /** Configured memory limit for queued packets (bytes, absent when unset) */
+  memlimit?: number | null | undefined;
+  /** Minimum packet size (bytes, absent when unset) */
+  mpu?: number | null | undefined;
   /** Set when flow isolation uses post-NAT addresses */
   nat: boolean;
   /** Per-packet overhead compensation (bytes) */
@@ -3348,16 +2293,9 @@ export interface ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsOptions {
   splitGso: boolean;
   /** Set when DSCP markings are cleared on egress */
   wash: boolean;
-  /** ATM cell compensation mode (absent when raw without ATM or PTM compensation) */
-  atm?: string | null | undefined;
-  /** Automatic rate estimation mode (absent when disabled) */
-  autorate?: string | null | undefined;
-  /** Configured memory limit for queued packets (bytes, absent when unset) */
-  memlimit?: number | null | undefined;
-  /** Minimum packet size (bytes, absent when unset) */
-  mpu?: number | null | undefined;
 }
-export interface ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsTinsItem {
+/** Snapshot Qdisc CAKE Tin */
+export interface MconnTelemetrySnapshotQdiscCakeTin {
   /** Total ACKs dropped by the ACK filter */
   ackDrops: number;
   /** Average queueing delay (microseconds) */
@@ -3399,9 +2337,9 @@ export interface ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsTinsItem {
   /** Total flow hash lookups that allocated a new queue */
   wayMisses: number;
 }
-export type ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsTinsList =
-  Array<ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsTinsItem>;
-export interface ConnectorsSnapshotsGetResponseQdiscsItemCakeStats {
+export type MconnTelemetrySnapshotQdiscCakeTinsList = Array<MconnTelemetrySnapshotQdiscCakeTin>;
+/** Snapshot Qdisc CAKE */
+export interface MconnTelemetrySnapshotQdiscCake {
   /** Average offset of the network header within packets (bytes) */
   avgHdrOffset: number;
   /** Estimated link capacity (bytes per second) */
@@ -3418,15 +2356,16 @@ export interface ConnectorsSnapshotsGetResponseQdiscsItemCakeStats {
   minAdjSize: number;
   /** Smallest network-layer packet seen (bytes, 65535 until the first packet after creation or an overhead change) */
   minNetworkSize: number;
-  /** Snapshot Qdisc CAKE Options */
-  options: ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsOptions;
-  tins: ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsTinsList;
+  options: MconnTelemetrySnapshotQdiscCakeOptions;
+  tins: MconnTelemetrySnapshotQdiscCakeTinsList;
 }
-export interface ConnectorsSnapshotsGetResponseQdiscsItem {
+/** Snapshot Qdisc */
+export interface MconnTelemetrySnapshotQdisc {
   /** Bytes currently queued */
   backlog: number;
   /** Total bytes sent */
   bytes: number;
+  cakeStats?: MconnTelemetrySnapshotQdiscCake | null | undefined;
   /** Interface the qdisc is attached to */
   dev: string;
   /** Total packets dropped */
@@ -3439,56 +2378,52 @@ export interface ConnectorsSnapshotsGetResponseQdiscsItem {
   overlimits: number;
   /** Total packets sent */
   packets: number;
+  /** Parent class handle (absent when root) */
+  parent?: string | null | undefined;
   /** Packets currently queued */
   qlen: number;
   /** Total packets requeued */
   requeues: number;
-  /** Snapshot Qdisc CAKE */
-  cakeStats?: ConnectorsSnapshotsGetResponseQdiscsItemCakeStats | null | undefined;
-  /** Parent class handle (absent when root) */
-  parent?: string | null | undefined;
   /** Set when attached at the root of the interface */
   root?: boolean | null | undefined;
 }
-export type ConnectorsSnapshotsGetResponseQdiscsList =
-  Array<ConnectorsSnapshotsGetResponseQdiscsItem>;
-export interface ConnectorsSnapshotsGetResponseRoutesItem {
+export type GetConnectorSnapshotResponseQdiscsList = Array<MconnTelemetrySnapshotQdisc>;
+/** Snapshot Route */
+export interface MconnTelemetrySnapshotRoute {
   /** Route destination as default or an IPv4 CIDR */
   destination: string;
+  /** Gateway address for the next hop */
+  gateway?: string | null | undefined;
   /** Interface used by the next hop */
   interfaceName: string;
   /** Routing decision type: tunnel, breakout, or lan */
   kind: string;
   /** Route metric; lower metrics are preferred */
   metric: number;
-  /** Gateway address for the next hop */
-  gateway?: string | null | undefined;
   /** Relative weight within an equal-cost route */
   weight?: number | null | undefined;
 }
-export type ConnectorsSnapshotsGetResponseRoutesList =
-  Array<ConnectorsSnapshotsGetResponseRoutesItem>;
-export interface ConnectorsSnapshotsGetResponseThermalsItem {
-  /** Sensor identifier for the component */
-  label: string;
+export type GetConnectorSnapshotResponseRoutesList = Array<MconnTelemetrySnapshotRoute>;
+/** Snapshot Thermal */
+export interface MconnTelemetrySnapshotThermal {
   /** Critical failure temperature of the component (degrees Celsius) */
   criticalCelcius?: number | null | undefined;
   /** Current temperature of the component (degrees Celsius) */
   currentCelcius?: number | null | undefined;
+  /** Sensor identifier for the component */
+  label: string;
   /** Maximum temperature of the component (degrees Celsius) */
   maxCelcius?: number | null | undefined;
 }
-export type ConnectorsSnapshotsGetResponseThermalsList =
-  Array<ConnectorsSnapshotsGetResponseThermalsItem>;
-export interface ConnectorsSnapshotsGetResponseTunnelsItem {
+export type GetConnectorSnapshotResponseThermalsList = Array<MconnTelemetrySnapshotThermal>;
+/** Snapshot Tunnels */
+export interface MconnTelemetrySnapshotTunnel {
   /** Name of tunnel health state (unknown, healthy, degraded, down) */
   healthState: string;
   /** Numeric value associated with tunnel state (0 = unknown, 1 = healthy, 2 = degraded, 3 = down) */
   healthValue: number;
   /** The tunnel interface name (i.e. xfrm1, xfrm3.99, etc.) */
   interfaceName: string;
-  /** Tunnel identifier */
-  tunnelId: string;
   /** Tunnel round-trip latency variation in milliseconds */
   jitterMs?: number | null | undefined;
   /** 50th percentile tunnel round-trip latency in milliseconds */
@@ -3505,11 +2440,12 @@ export interface ConnectorsSnapshotsGetResponseTunnelsItem {
   recentHealthyPings?: number | null | undefined;
   /** Number of recent unhealthy pings for this tunnel */
   recentUnhealthyPings?: number | null | undefined;
+  /** Tunnel identifier */
+  tunnelId: string;
 }
-export type ConnectorsSnapshotsGetResponseTunnelsList =
-  Array<ConnectorsSnapshotsGetResponseTunnelsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type GetConnectorSnapshotResponseTunnelsList = Array<MconnTelemetrySnapshotTunnel>;
 export interface GetConnectorSnapshotResponse {
+  bonds?: GetConnectorSnapshotResponseBondsList | null | undefined;
   /** Count of failures to reclaim space */
   countReclaimFailures: number;
   /** Count of reclaimed paths */
@@ -3518,11 +2454,6 @@ export interface GetConnectorSnapshotResponse {
   countRecordFailed: number;
   /** Count of failed snapshot transmissions */
   countTransmitFailures: number;
-  /** Time the Snapshot was recorded (seconds since the Unix epoch) */
-  t: number;
-  /** Version */
-  v: string;
-  bonds?: ConnectorsSnapshotsGetResponseBondsList | null | undefined;
   /** Count of processors/cores */
   cpuCount?: number | null | undefined;
   /** Percentage of time over a 10 second window that tasks were stalled */
@@ -3555,15 +2486,15 @@ export interface GetConnectorSnapshotResponse {
   cpuTimeUserMs?: number | null | undefined;
   /** Number of network operations applied during state transition */
   delta?: number | null | undefined;
-  dhcpLeases?: ConnectorsSnapshotsGetResponseDhcpLeasesList | null | undefined;
-  disks?: ConnectorsSnapshotsGetResponseDisksList | null | undefined;
+  dhcpLeases?: GetConnectorSnapshotResponseDhcpLeasesList | null | undefined;
+  disks?: GetConnectorSnapshotResponseDisksList | null | undefined;
   /** Simulated number of network operations applied during state transition */
   epsilon?: number | null | undefined;
   /** Name of high availability state */
   haState?: string | null | undefined;
   /** Numeric value associated with high availability state (0 = disabled, 1 = active, 2 = standby, 3 = stopped, 4 = fault) */
   haValue?: number | null | undefined;
-  interfaces?: ConnectorsSnapshotsGetResponseInterfacesList | null | undefined;
+  interfaces?: GetConnectorSnapshotResponseInterfacesList | null | undefined;
   /** Percentage of time over a 10 second window that all tasks were stalled */
   io_pressure_full_10s?: number | null | undefined;
   /** Percentage of time over a 5 minute window that all tasks were stalled */
@@ -3708,12 +2639,12 @@ export interface GetConnectorSnapshotResponse {
   memoryZSwapBytes?: number | null | undefined;
   /** Amount of anonymous memory stored in zswap, uncompressed */
   memoryZSwappedBytes?: number | null | undefined;
-  mounts?: ConnectorsSnapshotsGetResponseMountsList | null | undefined;
-  netdevs?: ConnectorsSnapshotsGetResponseNetdevsList | null | undefined;
+  mounts?: GetConnectorSnapshotResponseMountsList | null | undefined;
+  netdevs?: GetConnectorSnapshotResponseNetdevsList | null | undefined;
   /** Platform identifier */
   platform?: string | null | undefined;
-  qdiscs?: ConnectorsSnapshotsGetResponseQdiscsList | null | undefined;
-  routes?: ConnectorsSnapshotsGetResponseRoutesList | null | undefined;
+  qdiscs?: GetConnectorSnapshotResponseQdiscsList | null | undefined;
+  routes?: GetConnectorSnapshotResponseRoutesList | null | undefined;
   /** Site identifier */
   siteId?: string | null | undefined;
   /** Number of ICMP Address Mask Reply messages received */
@@ -3846,201 +2777,38 @@ export interface GetConnectorSnapshotResponse {
   snmpUdpOutDatagrams?: number | null | undefined;
   /** Boottime of the system (seconds since the Unix epoch) */
   systemBootTimeS?: number | null | undefined;
-  thermals?: ConnectorsSnapshotsGetResponseThermalsList | null | undefined;
-  tunnels?: ConnectorsSnapshotsGetResponseTunnelsList | null | undefined;
+  /** Time the Snapshot was recorded (seconds since the Unix epoch) */
+  t: number;
+  thermals?: GetConnectorSnapshotResponseThermalsList | null | undefined;
+  tunnels?: GetConnectorSnapshotResponseTunnelsList | null | undefined;
   /** Sum of how much time each core has spent idle */
   uptimeIdleMs?: number | null | undefined;
   /** Uptime of the system, including time spent in suspend */
   uptimeTotalMs?: number | null | undefined;
+  /** Version */
+  v: string;
 }
 export interface GetGreTunnelRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   greTunnelId: string;
+  /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type GreTunnelsGetResponseGreTunnelBgpExtraPrefixesList = Array<string>;
-export interface GreTunnelsGetResponseGreTunnelBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: GreTunnelsGetResponseGreTunnelBgpExtraPrefixesList | null | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type GreTunnelsGetResponseGreTunnelBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface GreTunnelsGetResponseGreTunnelBgpStatus {
-  state: GreTunnelsGetResponseGreTunnelBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type GreTunnelsGetResponseGreTunnelHealthCheckDirection = "unidirectional" | "bidirectional";
-export type GreTunnelsGetResponseGreTunnelHealthCheckRate = "low" | "mid" | "high";
-export type GreTunnelsGetResponseGreTunnelHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsGetResponseGreTunnelHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsGetResponseGreTunnelHealthCheckType = "reply" | "request";
-export interface GreTunnelsGetResponseGreTunnelHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: GreTunnelsGetResponseGreTunnelHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: GreTunnelsGetResponseGreTunnelHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: GreTunnelsGetResponseGreTunnelHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: GreTunnelsGetResponseGreTunnelHealthCheckType | null | undefined;
-}
-export interface GreTunnelsGetResponseGreTunnel {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
-  cloudflareGreEndpoint: string;
-  /** The IP address assigned to the customer side of the GRE tunnel. */
-  customerGreEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: GreTunnelsGetResponseGreTunnelBgp | null | undefined;
-  bgpStatus?: GreTunnelsGetResponseGreTunnelBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  /** An optional description of the GRE tunnel. */
-  description?: string | null | undefined;
-  healthCheck?: GreTunnelsGetResponseGreTunnelHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
-  mtu?: number | null | undefined;
-  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
-  ttl?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetGreTunnelResponse {
-  greTunnel?: GreTunnelsGetResponseGreTunnel | null | undefined;
+  greTunnel?: MagicGreTunnel | null | undefined;
 }
 export interface GetIpsecTunnelRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   ipsecTunnelId: string;
+  /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type IpsecTunnelsGetResponseIpsecTunnelBgpExtraPrefixesList = Array<string>;
-export interface IpsecTunnelsGetResponseIpsecTunnelBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: IpsecTunnelsGetResponseIpsecTunnelBgpExtraPrefixesList | null | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type IpsecTunnelsGetResponseIpsecTunnelBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface IpsecTunnelsGetResponseIpsecTunnelBgpStatus {
-  state: IpsecTunnelsGetResponseIpsecTunnelBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type IpsecTunnelsGetResponseIpsecTunnelCustomRemoteIdentities =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities;
-export type IpsecTunnelsGetResponseIpsecTunnelHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type IpsecTunnelsGetResponseIpsecTunnelHealthCheckRate = "low" | "mid" | "high";
-export type IpsecTunnelsGetResponseIpsecTunnelHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsGetResponseIpsecTunnelHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsGetResponseIpsecTunnelHealthCheckType = "reply" | "request";
-export interface IpsecTunnelsGetResponseIpsecTunnelHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: IpsecTunnelsGetResponseIpsecTunnelHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: IpsecTunnelsGetResponseIpsecTunnelHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: IpsecTunnelsGetResponseIpsecTunnelHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: IpsecTunnelsGetResponseIpsecTunnelHealthCheckType | null | undefined;
-}
-export type IpsecTunnelsGetResponseIpsecTunnelPskMetadata =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata;
-export interface IpsecTunnelsGetResponseIpsecTunnel {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
-  cloudflareEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
-  name: string;
-  /** When `true`, the tunnel can use a null-cipher (`ENCR_NULL`) in the ESP tunnel (Phase 2). */
-  allowNullCipher?: boolean | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: IpsecTunnelsGetResponseIpsecTunnelBgp | null | undefined;
-  bgpStatus?: IpsecTunnelsGetResponseIpsecTunnelBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  customRemoteIdentities?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities
-    | null
-    | undefined;
-  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
-  customerEndpoint?: string | null | undefined;
-  /** An optional description forthe IPsec tunnel. */
-  description?: string | null | undefined;
-  healthCheck?: IpsecTunnelsGetResponseIpsecTunnelHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** The PSK metadata that includes when the PSK was generated. */
-  pskMetadata?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata
-    | null
-    | undefined;
-  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
-  replayProtection?: boolean | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetIpsecTunnelResponse {
-  ipsecTunnel?: IpsecTunnelsGetResponseIpsecTunnel | null | undefined;
+  ipsecTunnel?: MagicIpsecTunnel | null | undefined;
 }
 export interface GetPcapRequest {
   /** Identifier. */
@@ -4048,81 +2816,10 @@ export interface GetPcapRequest {
   /** Identifier. */
   pcapId: string;
 }
-export type PcapsGetResultPCAPFilterV1 = PcapsCreateResultPCAPFilterV1;
-export type PcapsGetResultPCAPStatus =
-  | "unknown"
-  | "success"
-  | "pending"
-  | "running"
-  | "conversion_pending"
-  | "conversion_running"
-  | "complete"
-  | "failed";
-export type PcapsGetResultPCAPSystem = "magic-transit";
-export type PcapsGetResultPCAPType = "simple" | "full";
-export interface PcapsGetResultPCAP {
-  /** The ID for the packet capture. */
-  id?: string | null | undefined;
-  /** The packet capture filter. When this field is empty, all packets are captured. */
-  filterV1?: PcapsCreateResultPCAPFilterV1 | null | undefined;
-  /** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request. */
-  offsetTime?: string | null | undefined;
-  /** The status of the packet capture request. */
-  status?: PcapsGetResultPCAPStatus | null | undefined;
-  /** The RFC 3339 timestamp when the packet capture was created. */
-  submitted?: string | null | undefined;
-  /** The system used to collect packet captures. */
-  system?: PcapsGetResultPCAPSystem | null | undefined;
-  /** The packet capture duration in seconds. */
-  timeLimit?: number | null | undefined;
-  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
-  type?: PcapsGetResultPCAPType | null | undefined;
-}
-export type PcapsGetResultMagicVisibilityPCAPsPCAPsResponseFullFilterV1 =
-  PcapsCreateResultPCAPFilterV1;
-export type PcapsGetResultMagicVisibilityPCAPsPCAPsResponseFullStatus =
-  | "unknown"
-  | "success"
-  | "pending"
-  | "running"
-  | "conversion_pending"
-  | "conversion_running"
-  | "complete"
-  | "failed";
-export type PcapsGetResultMagicVisibilityPCAPsPCAPsResponseFullSystem = "magic-transit";
-export type PcapsGetResultMagicVisibilityPCAPsPCAPsResponseFullType = "simple" | "full";
-export interface PcapsGetResultMagicVisibilityPCAPsPCAPsResponseFull {
-  /** The ID for the packet capture. */
-  id?: string | null | undefined;
-  /** The maximum number of bytes to capture. This field only applies to `full` packet captures. */
-  byteLimit?: number | null | undefined;
-  /** The name of the data center used for the packet capture. This can be a specific colo (ord02) or a multi-colo name (ORD). This field only applies to `full` packet captures. */
-  coloName?: string | null | undefined;
-  /** The full URI for the bucket. This field only applies to `full` packet captures. */
-  destinationConf?: string | null | undefined;
-  /** An error message that describes why the packet capture failed. This field only applies to `full` packet captures. */
-  errorMessage?: string | null | undefined;
-  /** The packet capture filter. When this field is empty, all packets are captured. */
-  filterV1?: PcapsCreateResultPCAPFilterV1 | null | undefined;
-  /** The number of packets captured. */
-  packetsCaptured?: number | null | undefined;
-  /** The status of the packet capture request. */
-  status?: PcapsGetResultMagicVisibilityPCAPsPCAPsResponseFullStatus | null | undefined;
-  /** The RFC 3339 timestamp when stopping the packet capture was requested. This field only applies to `full` packet captures. */
-  stopRequested?: string | null | undefined;
-  /** The RFC 3339 timestamp when the packet capture was created. */
-  submitted?: string | null | undefined;
-  /** The system used to collect packet captures. */
-  system?: PcapsGetResultMagicVisibilityPCAPsPCAPsResponseFullSystem | null | undefined;
-  /** The packet capture duration in seconds. */
-  timeLimit?: number | null | undefined;
-  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
-  type?: PcapsGetResultMagicVisibilityPCAPsPCAPsResponseFullType | null | undefined;
-}
-export type PcapsGetResult =
-  | PcapsGetResultPCAP
-  | PcapsGetResultMagicVisibilityPCAPsPCAPsResponseFull;
-export type GetPcapResponse = PcapsGetResult;
+export type GetPcapResponseBody =
+  | MagicVisibilityPcapsPcapsResponseSimple
+  | MagicVisibilityPcapsPcapsResponseFull;
+export type GetPcapResponse = GetPcapResponseBody;
 export interface GetPcapDownloadRequest {
   /** Identifier. */
   accountId: string;
@@ -4134,27 +2831,51 @@ export interface GetPcapOwnershipRequest {
   /** Identifier. */
   accountId: string;
 }
-export type PcapsOwnershipGetResultItemStatus = "pending" | "success" | "failed";
-export interface PcapsOwnershipGetResultItem {
+/** The status of the ownership challenge. Can be pending, success or failed. */
+export type MagicVisibilityPcapsPcapsOwnershipResponseStatus = "pending" | "success" | "failed";
+export interface MagicVisibilityPcapsPcapsOwnershipResponse {
+  destinationConf: string;
+  filename: string;
   /** The bucket ID associated with the packet captures API. */
   id: string;
-  /** The full URI for the bucket. This field only applies to `full` packet captures. */
-  destinationConf: string;
-  /** The ownership challenge filename stored in the bucket. */
-  filename: string;
   /** The status of the ownership challenge. Can be pending, success or failed. */
-  status: PcapsOwnershipGetResultItemStatus;
+  status: MagicVisibilityPcapsPcapsOwnershipResponseStatus;
   /** The RFC 3339 timestamp when the bucket was added to packet captures API. */
   submitted: string;
   /** The RFC 3339 timestamp when the bucket was validated. */
   validated?: string | null | undefined;
 }
-export type PcapsOwnershipGetResultList = Array<PcapsOwnershipGetResultItem>;
+export type GetPcapOwnershipResponseBodyList = Array<MagicVisibilityPcapsPcapsOwnershipResponse>;
 export interface GetPcapOwnershipResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: PcapsOwnershipGetResultList;
+  result: GetPcapOwnershipResponseBodyList | null;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
+}
+export interface GetRedundancyGroupRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  redundancyGroupId: string;
+}
+/** Tunnel type */
+export type MagicRedundancyMemberDataType = "gre" | "ipsec" | "cni";
+export interface MagicRedundancyMemberData {
+  /** Full tunnel object as returned by the corresponding endpoint */
+  data: unknown;
+  /** Tunnel type */
+  type: MagicRedundancyMemberDataType;
+}
+export type GetRedundancyGroupResponseMemberDataList = Array<MagicRedundancyMemberData>;
+export interface GetRedundancyGroupResponse {
+  createdOn?: string | null | undefined;
+  /** Optional description */
+  description?: string | null | undefined;
+  /** Redundancy group identifier */
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** Human-readable name */
+  name?: string | null | undefined;
+  memberData?: GetRedundancyGroupResponseMemberDataList | null | undefined;
 }
 export interface GetRouteRequest {
   /** Identifier */
@@ -4162,60 +2883,25 @@ export interface GetRouteRequest {
   /** Identifier */
   routeId: string;
 }
-export type RoutesGetResponseRouteScopeColoNamesList = Array<string>;
-export type RoutesGetResponseRouteScopeColoRegionsList = Array<string>;
-export interface RoutesGetResponseRouteScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesGetResponseRouteScopeColoNamesList | null | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesGetResponseRouteScopeColoRegionsList | null | undefined;
-}
-export interface RoutesGetResponseRoute {
-  /** Identifier */
-  id: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** When the route was created. */
-  createdOn?: string | null | undefined;
-  /** An optional human provided description of the static route. */
-  description?: string | null | undefined;
-  /** When the route was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesGetResponseRouteScope | null | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
-  weight?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetRouteResponse {
-  route?: RoutesGetResponseRoute | null | undefined;
+  route?: MagicRoute | null | undefined;
 }
 export interface GetSiteRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
+  /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type SitesGetResponseLocation = SitesCreateResponseLocation;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSiteResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Magic Connector identifier tag. */
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
-  /** Location of site in latitude and longitude. */
-  location?: SitesCreateResponseLocation | null | undefined;
-  /** The name of the site. */
+  id?: string | null | undefined;
+  location?: MagicSiteLocation | null | undefined;
   name?: string | null | undefined;
-  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
 export interface GetSiteAclRequest {
@@ -4226,52 +2912,19 @@ export interface GetSiteAclRequest {
   /** Identifier */
   aclId: string;
 }
-export type SitesAclsGetResponseLan1PortRangesList = Array<string>;
-export type SitesAclsGetResponseLan1PortsList = Array<number>;
-export type SitesAclsGetResponseLan1SubnetsList = Array<string>;
-export interface SitesAclsGetResponseLan1 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsGetResponseLan1PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsGetResponseLan1PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsGetResponseLan1SubnetsList | null | undefined;
-}
-export type SitesAclsGetResponseLan2PortRangesList = Array<string>;
-export type SitesAclsGetResponseLan2PortsList = Array<number>;
-export type SitesAclsGetResponseLan2SubnetsList = Array<string>;
-export interface SitesAclsGetResponseLan2 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsGetResponseLan2PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsGetResponseLan2PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsGetResponseLan2SubnetsList | null | undefined;
-}
-export type SitesAclsGetResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type SitesAclsGetResponseProtocolsList = Array<SitesAclsGetResponseProtocolsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type GetSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
+export type GetSiteAclResponseProtocolsList = Array<GetSiteAclResponseProtocolsItem>;
 export interface GetSiteAclResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   /** Description for the ACL. */
   description?: string | null | undefined;
-  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
-  lan_1?: SitesAclsGetResponseLan1 | null | undefined;
-  lan_2?: SitesAclsGetResponseLan2 | null | undefined;
+  id?: string | null | undefined;
+  lan_1?: MagicLanAclConfiguration | null | undefined;
+  lan_2?: MagicLanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: SitesAclsGetResponseProtocolsList | null | undefined;
-  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  protocols?: GetSiteAclResponseProtocolsList | null | undefined;
   unidirectional?: boolean | null | undefined;
 }
 export interface GetSiteLanRequest {
@@ -4282,87 +2935,43 @@ export interface GetSiteLanRequest {
   /** Identifier */
   lanId: string;
 }
-export type SitesLansGetResponseNat = SitesLansCreateResultItemNat;
-export type SitesLansGetResponseRemoteSubnetsItem = SitesLansCreateRequestRemoteSubnetsItem;
-export type SitesLansGetResponseRemoteSubnetsList = Array<SitesLansCreateRequestRemoteSubnetsItem>;
-export type SitesLansGetResponseRoutedSubnetsItemNat = SitesLansCreateResultItemNat;
-export type SitesLansGetResponseRoutedSubnetsItem = SitesLansCreateResultItemRoutedSubnetsItem;
-export type SitesLansGetResponseRoutedSubnetsList =
-  Array<SitesLansCreateResultItemRoutedSubnetsItem>;
-export type SitesLansGetResponseStaticAddressingDhcpRelayServerAddressesList = Array<string>;
-export interface SitesLansGetResponseStaticAddressingDhcpRelay {
-  /** List of DHCP server IPs. */
-  serverAddresses?:
-    | SitesLansGetResponseStaticAddressingDhcpRelayServerAddressesList
-    | null
-    | undefined;
-}
-export type SitesLansGetResponseStaticAddressingDhcpServerDhcpOptionsItemType =
-  | "text"
-  | "hex"
-  | "ip"
-  | "byte"
-  | "short"
-  | "integer";
-export interface SitesLansGetResponseStaticAddressingDhcpServerDhcpOptionsItem {
-  /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
-  code: number;
-  /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: SitesLansGetResponseStaticAddressingDhcpServerDhcpOptionsItemType;
-  /** The option value, interpreted according to the type field. */
-  value: string;
-}
-export type SitesLansGetResponseStaticAddressingDhcpServerDhcpOptionsList =
-  Array<SitesLansGetResponseStaticAddressingDhcpServerDhcpOptionsItem>;
-export type SitesLansGetResponseStaticAddressingDhcpServerDnsServersList = Array<string>;
-export type SitesLansGetResponseStaticAddressingDhcpServerReservationsMap = {
-  [key: string]: unknown | undefined;
-};
-export interface SitesLansGetResponseStaticAddressingDhcpServer {
-  /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?: SitesLansGetResponseStaticAddressingDhcpServerDhcpOptionsList | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolEnd?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolStart?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dnsServer?: string | null | undefined;
-  dnsServers?: SitesLansGetResponseStaticAddressingDhcpServerDnsServersList | null | undefined;
-  /** Mapping of MAC addresses to IP addresses */
-  reservations?: SitesLansGetResponseStaticAddressingDhcpServerReservationsMap | null | undefined;
-}
-export interface SitesLansGetResponseStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
-  address: string;
-  dhcpRelay?: SitesLansGetResponseStaticAddressingDhcpRelay | null | undefined;
-  dhcpServer?: SitesLansGetResponseStaticAddressingDhcpServer | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  secondaryAddress?: string | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  virtualAddress?: string | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type GetSiteLanResponseRemoteSubnetsList = Array<MagicRemoteSubnet>;
+export type GetSiteLanResponseRoutedSubnetsList = Array<MagicRoutedSubnet>;
 export interface GetSiteLanResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   bondId?: number | null | undefined;
   /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
   haLink?: boolean | null | undefined;
+  id?: string | null | undefined;
   /** mark true to use this LAN for source-based breakout traffic */
   isBreakout?: boolean | null | undefined;
   /** mark true to use this LAN for source-based prioritized traffic */
   isPrioritized?: boolean | null | undefined;
   name?: string | null | undefined;
-  nat?: SitesLansCreateResultItemNat | null | undefined;
+  nat?: MagicNat | null | undefined;
   physport?: number | null | undefined;
-  remoteSubnets?: SitesLansGetResponseRemoteSubnetsList | null | undefined;
-  routedSubnets?: SitesLansGetResponseRoutedSubnetsList | null | undefined;
-  /** Identifier */
+  remoteSubnets?: GetSiteLanResponseRemoteSubnetsList | null | undefined;
+  routedSubnets?: GetSiteLanResponseRoutedSubnetsList | null | undefined;
   siteId?: string | null | undefined;
-  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-  staticAddressing?: SitesLansGetResponseStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicLanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
+}
+export interface GetSitesNetflowConfigRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  siteId: string;
+}
+export interface GetSitesNetflowConfigResponse {
+  /** Timeout in seconds for active flows (defaults to 30). */
+  activeTimeout?: number | null | undefined;
+  /** IPv4 address of the NetFlow collector. */
+  collectorIp: string;
+  /** UDP port of the NetFlow collector (defaults to 2055). */
+  collectorPort?: number | null | undefined;
+  /** Timeout in seconds for inactive flows (defaults to 15). */
+  inactiveTimeout?: number | null | undefined;
+  /** Sampling rate for NetFlow records (1 = every packet, 1000 = 1 in 1000 packets). Defaults to 1. */
+  samplingRate?: number | null | undefined;
 }
 export interface GetSiteWanRequest {
   /** Identifier */
@@ -4372,14 +2981,12 @@ export interface GetSiteWanRequest {
   /** Identifier */
   wanId: string;
 }
-export type SitesWansGetResponseHealthCheckRate = "low" | "mid" | "high";
-export type SitesWansGetResponseStaticAddressing = SitesWansCreateResultItemStaticAddressing;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
+export type GetSiteWanResponseHealthCheckRate = "low" | "mid" | "high";
 export interface GetSiteWanResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
-  healthCheckRate?: SitesWansGetResponseHealthCheckRate | null | undefined;
+  healthCheckRate?: GetSiteWanResponseHealthCheckRate | null | undefined;
+  id?: string | null | undefined;
   loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | null | undefined;
   physport?: number | null | undefined;
@@ -4389,58 +2996,78 @@ export interface GetSiteWanResponse {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | null | undefined;
-  /** Identifier */
   siteId?: string | null | undefined;
-  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
-  staticAddressing?: SitesWansCreateResultItemStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicWanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
+}
+export interface ListAdvancedDnsProtectionConfigsDnsProtectionRulesRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The page number for pagination. Defaults to 1. */
+  page?: number | undefined;
+  /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
+  perPage?: number | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+}
+export interface AdvancedDdosProtectionDnsProtectionRule {
+  /** Whether to block DNS ANY queries. Defaults to true. */
+  blockAnyQueries: boolean;
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the DNS Protection rule. */
+  createdOn: string;
+  /** The unique ID of the DNS Protection rule. */
+  id: string;
+  /** The mode for DNS Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the DNS Protection rule. */
+  modifiedOn: string;
+  /** The name of the DNS Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The profile sensitivity. Recommended setting is 'low'. Must be one of 'low', 'medium', 'high', or 'very_high'. */
+  profileSensitivity: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export type ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponseBodyList =
+  Array<AdvancedDdosProtectionDnsProtectionRule>;
+export interface ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponse {
+  result: ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListAppsRequest {
   /** Identifier */
   accountId: string;
 }
-export type AppsListResultItemMagicAccountAppHostnamesList = Array<string>;
-export type AppsListResultItemMagicAccountAppIpSubnetsList = Array<string>;
-export type AppsListResultItemMagicAccountAppSourceSubnetsList = Array<string>;
-export interface AppsListResultItemMagicAccountApp {
-  /** Magic account app ID. */
+/** Custom app defined for an account. */
+export interface MagicAccountApp {
   accountAppId: string;
-  /** FQDNs to associate with traffic decisions. */
-  hostnames?: AppsListResultItemMagicAccountAppHostnamesList | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  ipSubnets?: AppsListResultItemMagicAccountAppIpSubnetsList | null | undefined;
-  /** Display name for the app. */
+  hostnames?: MagicAppHostnames | null | undefined;
+  ipSubnets?: MagicAppSubnets | null | undefined;
   name?: string | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  sourceSubnets?: AppsListResultItemMagicAccountAppSourceSubnetsList | null | undefined;
-  /** Category of the app. */
+  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
   type?: string | null | undefined;
 }
-export type AppsListResultItemMagicManagedAppHostnamesList = Array<string>;
-export type AppsListResultItemMagicManagedAppIpSubnetsList = Array<string>;
-export type AppsListResultItemMagicManagedAppSourceSubnetsList = Array<string>;
-export interface AppsListResultItemMagicManagedApp {
-  /** Managed app ID. */
+/** Managed app defined by Cloudflare. */
+export interface MagicManagedApp {
+  hostnames?: MagicAppHostnames | null | undefined;
+  ipSubnets?: MagicAppSubnets | null | undefined;
   managedAppId: string;
-  /** FQDNs to associate with traffic decisions. */
-  hostnames?: AppsListResultItemMagicManagedAppHostnamesList | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  ipSubnets?: AppsListResultItemMagicManagedAppIpSubnetsList | null | undefined;
-  /** Display name for the app. */
   name?: string | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  sourceSubnets?: AppsListResultItemMagicManagedAppSourceSubnetsList | null | undefined;
-  /** Category of the app. */
+  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
   type?: string | null | undefined;
 }
-export type AppsListResultItem =
-  | AppsListResultItemMagicAccountApp
-  | AppsListResultItemMagicManagedApp;
-export type AppsListResultList = Array<AppsListResultItem>;
+/** Collection of Hostnames and/or IP Subnets to associate with traffic decisions. */
+export type MagicApp = MagicAccountApp | MagicManagedApp;
+export type ListAppsResponseBodyList = Array<MagicApp>;
 export interface ListAppsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: AppsListResultList;
+  result: ListAppsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -4448,62 +3075,31 @@ export interface ListBgpFilterProfilesRequest {
   /** Identifier */
   accountId: string;
 }
-export type ListBgpFilterProfilesResultItemMatchAction = "allow" | "deny";
-export type ListBgpFilterProfilesResultItemTargetsList = Array<string>;
-export interface ListBgpFilterProfilesResultItem {
-  /** Identifier */
-  id: string;
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+export type MagicBgpFilterProfileTargetsList = Array<string>;
+export interface MagicBgpFilterProfile {
+  createdOn?: string | null | undefined;
   /** Description of the filter profile */
   description: string;
-  /** Action to take when a route matches one of the targets in this profile */
-  matchAction: ListBgpFilterProfilesResultItemMatchAction;
+  id: string;
+  matchAction: MagicBgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
   /** Friendly name for the filter profile */
   name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N &lt;= X &lt;= Y &lt;= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-  targets: ListBgpFilterProfilesResultItemTargetsList;
-  createdOn?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  targets: MagicBgpFilterProfileTargetsList;
 }
-export type ListBgpFilterProfilesResultList = Array<ListBgpFilterProfilesResultItem>;
-export type ListBgpFilterProfilesResponse = ListBgpFilterProfilesResultList;
+export type ListBgpFilterProfilesResponseBodyList = Array<MagicBgpFilterProfile>;
+export type ListBgpFilterProfilesResponse = ListBgpFilterProfilesResponseBodyList;
 export interface ListCf1SiteRampsRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   cf1SiteId: string;
 }
-export type Cf1SitesRampsListResultItemType =
-  | "gre"
-  | "gre_interconnect"
-  | "mpls_interconnect"
-  | "mconn"
-  | "ipsec";
-export type Cf1SitesRampsListResultItemGre = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsListResultItemGreInterconnect = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsListResultItemIpsec = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsListResultItemMconn = Cf1SitesRampsCreateResultItemGre;
-export type Cf1SitesRampsListResultItemMplsInterconnect = Cf1SitesRampsCreateResultItemGre;
-export interface Cf1SitesRampsListResultItem {
-  /** Identifier */
-  id: string;
-  createdOn: string;
-  modifiedOn: string;
-  /** A human-provided name describing the ramp that should be unique within the CF1 Site. */
-  name: string;
-  /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
-  type: Cf1SitesRampsListResultItemType;
-  /** A human-provided description of the ramp. */
-  description?: string | null | undefined;
-  gre?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  greInterconnect?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  ipsec?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  mconn?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-  mplsInterconnect?: Cf1SitesRampsCreateResultItemGre | null | undefined;
-}
-export type Cf1SitesRampsListResultList = Array<Cf1SitesRampsListResultItem>;
+export type ListCf1SiteRampsResponseBodyList = Array<unknown>;
 export interface ListCf1SiteRampsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: Cf1SitesRampsListResultList;
+  result: ListCf1SiteRampsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -4511,146 +3107,30 @@ export interface ListCf1SitesRequest {
   /** Identifier */
   accountId: string;
 }
-export type Cf1SitesListResultItemLocation = Cf1SitesCreateResultItemLocation;
-export type Cf1SitesListResultItem = Cf1SitesCreateResultItem;
-export type Cf1SitesListResultList = Array<Cf1SitesCreateResultItem>;
+export type ListCf1SitesResponseBodyList = Array<MagicCf1Site>;
 export interface ListCf1SitesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: Cf1SitesListResultList;
+  result: ListCf1SitesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListCfInterconnectsRequest {
   /** Identifier */
   accountId: string;
+  /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type CfInterconnectsListResponseInterconnectsItemBgpExtraPrefixesList = Array<string>;
-export interface CfInterconnectsListResponseInterconnectsItemBgp {
-  /** Deprecated. Use customer_asn. */
-  asNo?: number | null | undefined;
-  /** Read-only for v1.5; derived from interface_address. */
-  cloudflareEndpoint?: string | null | undefined;
-  /** ASN used on the customer end of the BGP session. */
-  customerAsn?: number | null | undefined;
-  /** Read-only for v1.5; derived from interface_address. */
-  customerEndpoint?: string | null | undefined;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** IPv4 prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. */
-  extraPrefixes?:
-    | CfInterconnectsListResponseInterconnectsItemBgpExtraPrefixesList
-    | null
-    | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type CfInterconnectsListResponseInterconnectsItemGre =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemGre;
-export type CfInterconnectsListResponseInterconnectsItemHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type CfInterconnectsListResponseInterconnectsItemHealthCheckRate = "low" | "mid" | "high";
-export type CfInterconnectsListResponseInterconnectsItemHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type CfInterconnectsListResponseInterconnectsItemHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type CfInterconnectsListResponseInterconnectsItemHealthCheckType = "reply" | "request";
-export interface CfInterconnectsListResponseInterconnectsItemHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
-  direction?: CfInterconnectsListResponseInterconnectsItemHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: CfInterconnectsListResponseInterconnectsItemHealthCheckRate | null | undefined;
-  /** The source IPv4 address used for bidirectional health checks. Supported only for version 1.5 interconnects. It is required when `direction` is `bidirectional` and must be omitted (and is cleared) when `direction` is `unidirectional`. The address must be within RFC1918 space, the approved link-local range 169.254.240.0/20, or the Cloudflare reserved range 198.41.199.224/27. */
-  source?: string | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: CfInterconnectsListResponseInterconnectsItemHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: CfInterconnectsListResponseInterconnectsItemHealthCheckType | null | undefined;
-}
-export interface CfInterconnectsListResponseInterconnectsItem {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: CfInterconnectsListResponseInterconnectsItemBgp | null | undefined;
-  /** The name of the interconnect. The name cannot share a name with other tunnels. */
-  coloName?: string | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  /** An optional description of the interconnect. */
-  description?: string | null | undefined;
-  /** Omitted in responses for version 1.5 interconnects. */
-  gre?: CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemGre | null | undefined;
-  healthCheck?: CfInterconnectsListResponseInterconnectsItemHealthCheck | null | undefined;
-  /** The IPv4 interface address for the interconnect. For MPLS Interconnects, use a /30 or /31 prefix. For GRE Interconnects, a /30 or /31 prefix may be used. Version 1.5 interconnects require a /31 prefix and may also use a prefix from the account's authorized prefixes; otherwise, select the subnet from RFC 1918 or the approved link-local ranges. */
-  interfaceAddress?: string | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** The Maximum Transmission Unit (MTU) in bytes for the interconnect. The minimum value is 576. */
-  mtu?: number | null | undefined;
-  /** The name of the interconnect. The name cannot share a name with other tunnels. */
-  name?: string | null | undefined;
-  /** Immutable interconnect version configured at creation time. One of: */
-  version?: string | null | undefined;
-  /** An identifier that correlates this interconnect with the corresponding V2 CNI interconnect resource. */
-  virtualPortReservationId?: string | null | undefined;
-}
-export type CfInterconnectsListResponseInterconnectsList =
-  Array<CfInterconnectsListResponseInterconnectsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ListCfInterconnectsResponseInterconnectsList = Array<MagicInterconnect>;
 export interface ListCfInterconnectsResponse {
-  interconnects?: CfInterconnectsListResponseInterconnectsList | null | undefined;
+  interconnects?: ListCfInterconnectsResponseInterconnectsList | null | undefined;
 }
 export interface ListConnectorEventLatestsRequest {
   /** Account identifier */
   accountId: string;
   connectorId: string;
 }
-export type ConnectorsEventsLatestListResponseItemsItemEK =
-  | "Init"
-  | "Leave"
-  | "StartAttestation"
-  | "FinishAttestationSuccess"
-  | "FinishAttestationFailure"
-  | "StartRotateCryptKey"
-  | "FinishRotateCryptKeySuccess"
-  | "FinishRotateCryptKeyFailure"
-  | "StartRotatePki"
-  | "FinishRotatePkiSuccess"
-  | "FinishRotatePkiFailure"
-  | "StartUpgrade"
-  | "FinishUpgradeSuccess"
-  | "FinishUpgradeFailure"
-  | "BlessSlotSuccess"
-  | "BlessSlotPending"
-  | "BlessSlotFailure"
-  | "Reconcile"
-  | "ConfigureCloudflaredTunnel"
-  | "RekeyInstallBoth"
-  | "RekeyStart"
-  | "RekeyRestart"
-  | "RekeyAdvance"
-  | "RekeyComplete"
-  | "RekeyReset"
-  | "HaTransition"
-  | "HaError"
-  | "HaInit"
-  | "HaLeave";
-export interface ConnectorsEventsLatestListResponseItemsItemE {
-  /** Event kind */
-  k: ConnectorsEventsLatestListResponseItemsItemEK;
-}
-export interface ConnectorsEventsLatestListResponseItemsItem {
-  /** Event kind plus event-specific payload fields. */
-  e: ConnectorsEventsLatestListResponseItemsItemE;
+/** Recorded Event */
+export interface MconnTelemetryRecordedEvent {
+  e: MconnTelemetryEvent;
   /** Sequence number, used to order events with the same timestamp */
   n: number;
   /** Time the Event was recorded (seconds since the Unix epoch) */
@@ -4658,12 +3138,10 @@ export interface ConnectorsEventsLatestListResponseItemsItem {
   /** Version */
   v?: string | null | undefined;
 }
-export type ConnectorsEventsLatestListResponseItemsList =
-  Array<ConnectorsEventsLatestListResponseItemsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ListConnectorEventLatestsResponseItemsList = Array<MconnTelemetryRecordedEvent>;
 export interface ListConnectorEventLatestsResponse {
   count: number;
-  items: ConnectorsEventsLatestListResponseItemsList;
+  items: ListConnectorEventLatestsResponseItemsList;
 }
 export interface ListConnectorEventsRequest {
   /** Account identifier */
@@ -4671,12 +3149,12 @@ export interface ListConnectorEventsRequest {
   connectorId: string;
   from: number;
   to: number;
+  limit?: number | undefined;
   cursor?: string | undefined;
   /** Filter by event kind */
   k?: string | undefined;
-  limit?: number | undefined;
 }
-export interface ConnectorsEventsListResponseItemsItem {
+export interface MconnTelemetryEventMetadata {
   /** Time the Event was collected (seconds since the Unix epoch) */
   a: number;
   /** Kind */
@@ -4686,57 +3164,42 @@ export interface ConnectorsEventsListResponseItemsItem {
   /** Time the Event was recorded (seconds since the Unix epoch) */
   t: number;
 }
-export type ConnectorsEventsListResponseItemsList = Array<ConnectorsEventsListResponseItemsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ListConnectorEventsResponseItemsList = Array<MconnTelemetryEventMetadata>;
 export interface ListConnectorEventsResponse {
   count: number;
-  items: ConnectorsEventsListResponseItemsList;
   cursor?: string | null | undefined;
+  items: ListConnectorEventsResponseItemsList;
 }
-export type ConnectorsListRequestDeviceType = "MANAGED" | "LICENSED";
+export type ListConnectorsRequestDeviceType = "MANAGED" | "LICENSED";
 export interface ListConnectorsRequest {
   accountId: string;
   /** Filter connectors by device type. */
-  deviceType?: ConnectorsListRequestDeviceType | (string & {}) | undefined;
+  deviceType?: ListConnectorsRequestDeviceType | (string & {}) | undefined;
 }
-export type ConnectorsListResultItemInterruptWindowDaysOfWeekItem =
-  | "Sunday"
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday";
-export type ConnectorsListResultItemInterruptWindowDaysOfWeekList =
-  Array<ConnectorsListResultItemInterruptWindowDaysOfWeekItem>;
-export type ConnectorsListResultItemInterruptWindowEmbargoDatesList = Array<string>;
-export type ConnectorsListResultItemDeviceType = "MANAGED" | "LICENSED";
-export interface ConnectorsListResultItemDevice {
-  id: string;
-  serialNumber?: string | null | undefined;
-  type?: ConnectorsListResultItemDeviceType | null | undefined;
-}
-export interface ConnectorsListResultItem {
-  id: string;
+/** Allowed days of the week for upgrades. Default is all days. */
+export type MconnCustomerConnectorInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
+/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
+export type MconnCustomerConnectorInterruptWindowEmbargoDatesList = Array<string>;
+export interface MconnCustomerConnector {
   activated: boolean;
+  device?: MconnCustomerDevice | null | undefined;
+  id: string;
   /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: ConnectorsListResultItemInterruptWindowDaysOfWeekList;
+  interruptWindowDaysOfWeek: MconnCustomerConnectorInterruptWindowDaysOfWeekList;
   interruptWindowDurationHours: number;
   /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: ConnectorsListResultItemInterruptWindowEmbargoDatesList;
+  interruptWindowEmbargoDates: MconnCustomerConnectorInterruptWindowEmbargoDatesList;
   interruptWindowHourOfDay: number;
-  lastUpdated: string;
-  notes: string;
-  timezone: string;
-  device?: ConnectorsListResultItemDevice | null | undefined;
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
+  lastUpdated: string;
   licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  notes: string;
+  timezone: string;
 }
-export type ConnectorsListResultList = Array<ConnectorsListResultItem>;
+export type ListConnectorsResponseBodyList = Array<MconnCustomerConnector>;
 export interface ListConnectorsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ConnectorsListResultList;
+  result: ListConnectorsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -4744,135 +3207,36 @@ export interface ListConnectorsInterruptsRequest {
   accountId: string;
   connectorId: string;
 }
-export type ListConnectorsInterruptsResultItemReboot = CreateConnectorsInterruptResponseReboot;
-export type ListConnectorsInterruptsResultItemRestart = CreateConnectorsInterruptResponseReboot;
-export type ListConnectorsInterruptsResultItemShutdown = CreateConnectorsInterruptResponseReboot;
-export interface ListConnectorsInterruptsResultItem {
-  submittedAt: string;
+export type MconnConnectorInterruptsResultReboot = CreateConnectorsInterruptResponseReboot;
+export type MconnConnectorInterruptsResultRestart = CreateConnectorsInterruptResponseReboot;
+export type MconnConnectorInterruptsResultShutdown = CreateConnectorsInterruptResponseReboot;
+export interface MconnConnectorInterruptsResult {
   reboot?: CreateConnectorsInterruptResponseReboot | null | undefined;
   restart?: CreateConnectorsInterruptResponseReboot | null | undefined;
   shutdown?: CreateConnectorsInterruptResponseReboot | null | undefined;
+  submittedAt: string;
   triggeredAt?: string | null | undefined;
 }
-export type ListConnectorsInterruptsResultList = Array<ListConnectorsInterruptsResultItem>;
-export type ListConnectorsInterruptsResponse = ListConnectorsInterruptsResultList;
+export type ListConnectorsInterruptsResponseBodyList = Array<MconnConnectorInterruptsResult>;
+export type ListConnectorsInterruptsResponse = ListConnectorsInterruptsResponseBodyList;
 export interface ListConnectorSnapshotLatestsRequest {
   /** Account identifier */
   accountId: string;
   connectorId: string;
 }
-export type ConnectorsSnapshotsLatestListResponseItemsItemBondsItem =
-  ConnectorsSnapshotsGetResponseBondsItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemBondsList =
-  Array<ConnectorsSnapshotsGetResponseBondsItem>;
-export type ConnectorsSnapshotsLatestListResponseItemsItemDhcpLeasesItem =
-  ConnectorsSnapshotsGetResponseDhcpLeasesItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemDhcpLeasesList =
-  Array<ConnectorsSnapshotsGetResponseDhcpLeasesItem>;
-export type ConnectorsSnapshotsLatestListResponseItemsItemDisksItem =
-  ConnectorsSnapshotsGetResponseDisksItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemDisksList =
-  Array<ConnectorsSnapshotsGetResponseDisksItem>;
-export type ConnectorsSnapshotsLatestListResponseItemsItemInterfacesItemIpAddressesItem =
-  ConnectorsSnapshotsGetResponseInterfacesItemIpAddressesItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemInterfacesItemIpAddressesList =
-  Array<ConnectorsSnapshotsGetResponseInterfacesItemIpAddressesItem>;
-export interface ConnectorsSnapshotsLatestListResponseItemsItemInterfacesItem {
-  /** Name of the network interface */
-  name: string;
-  /** UP/DOWN state of the network interface */
-  operstate: string;
-  /** Comma-separated list of reasons for health score */
-  healthReason?: string | null | undefined;
-  /** Aggregate health score (0-100) */
-  healthScore?: number | null | undefined;
-  ipAddresses?:
-    | ConnectorsSnapshotsLatestListResponseItemsItemInterfacesItemIpAddressesList
-    | null
-    | undefined;
-  /** Speed of the network interface (bits per second) */
-  speed?: number | null | undefined;
-}
-export type ConnectorsSnapshotsLatestListResponseItemsItemInterfacesList =
-  Array<ConnectorsSnapshotsLatestListResponseItemsItemInterfacesItem>;
-export type ConnectorsSnapshotsLatestListResponseItemsItemMountsItem =
-  ConnectorsSnapshotsGetResponseMountsItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemMountsList =
-  Array<ConnectorsSnapshotsGetResponseMountsItem>;
-export type ConnectorsSnapshotsLatestListResponseItemsItemNetdevsItem =
-  ConnectorsSnapshotsGetResponseNetdevsItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemNetdevsList =
-  Array<ConnectorsSnapshotsGetResponseNetdevsItem>;
-export type ConnectorsSnapshotsLatestListResponseItemsItemQdiscsItemCakeStatsOptions =
-  ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsOptions;
-export type ConnectorsSnapshotsLatestListResponseItemsItemQdiscsItemCakeStatsTinsItem =
-  ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsTinsItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemQdiscsItemCakeStatsTinsList =
-  Array<ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsTinsItem>;
-export interface ConnectorsSnapshotsLatestListResponseItemsItemQdiscsItemCakeStats {
-  /** Average offset of the network header within packets (bytes) */
-  avgHdrOffset: number;
-  /** Estimated link capacity (bytes per second) */
-  capacityEstimate: number;
-  /** Largest overhead-adjusted packet seen (bytes) */
-  maxAdjSize: number;
-  /** Largest network-layer packet seen (bytes) */
-  maxNetworkSize: number;
-  /** Memory limit for queued packets (bytes) */
-  memoryLimit: number;
-  /** Peak memory used by queued packets (bytes) */
-  memoryUsed: number;
-  /** Smallest overhead-adjusted packet seen (bytes, 65535 until the first packet after creation or an overhead change) */
-  minAdjSize: number;
-  /** Smallest network-layer packet seen (bytes, 65535 until the first packet after creation or an overhead change) */
-  minNetworkSize: number;
-  /** Snapshot Qdisc CAKE Options */
-  options: ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsOptions;
-  tins: ConnectorsSnapshotsLatestListResponseItemsItemQdiscsItemCakeStatsTinsList;
-}
-export interface ConnectorsSnapshotsLatestListResponseItemsItemQdiscsItem {
-  /** Bytes currently queued */
-  backlog: number;
-  /** Total bytes sent */
-  bytes: number;
-  /** Interface the qdisc is attached to */
-  dev: string;
-  /** Total packets dropped */
-  drops: number;
-  /** Qdisc handle */
-  handle: string;
-  /** Kind of qdisc */
-  kind: string;
-  /** Total times the qdisc was over its limit */
-  overlimits: number;
-  /** Total packets sent */
-  packets: number;
-  /** Packets currently queued */
-  qlen: number;
-  /** Total packets requeued */
-  requeues: number;
-  /** Snapshot Qdisc CAKE */
-  cakeStats?: ConnectorsSnapshotsLatestListResponseItemsItemQdiscsItemCakeStats | null | undefined;
-  /** Parent class handle (absent when root) */
-  parent?: string | null | undefined;
-  /** Set when attached at the root of the interface */
-  root?: boolean | null | undefined;
-}
-export type ConnectorsSnapshotsLatestListResponseItemsItemQdiscsList =
-  Array<ConnectorsSnapshotsLatestListResponseItemsItemQdiscsItem>;
-export type ConnectorsSnapshotsLatestListResponseItemsItemRoutesItem =
-  ConnectorsSnapshotsGetResponseRoutesItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemRoutesList =
-  Array<ConnectorsSnapshotsGetResponseRoutesItem>;
-export type ConnectorsSnapshotsLatestListResponseItemsItemThermalsItem =
-  ConnectorsSnapshotsGetResponseThermalsItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemThermalsList =
-  Array<ConnectorsSnapshotsGetResponseThermalsItem>;
-export type ConnectorsSnapshotsLatestListResponseItemsItemTunnelsItem =
-  ConnectorsSnapshotsGetResponseTunnelsItem;
-export type ConnectorsSnapshotsLatestListResponseItemsItemTunnelsList =
-  Array<ConnectorsSnapshotsGetResponseTunnelsItem>;
-export interface ConnectorsSnapshotsLatestListResponseItemsItem {
+export type MconnTelemetrySnapshotBondsList = Array<MconnTelemetrySnapshotBond>;
+export type MconnTelemetrySnapshotDhcpLeasesList = Array<MconnTelemetrySnapshotDhcpLease>;
+export type MconnTelemetrySnapshotDisksList = Array<MconnTelemetrySnapshotDisk>;
+export type MconnTelemetrySnapshotInterfacesList = Array<MconnTelemetrySnapshotInterface>;
+export type MconnTelemetrySnapshotMountsList = Array<MconnTelemetrySnapshotMount>;
+export type MconnTelemetrySnapshotNetdevsList = Array<MconnTelemetrySnapshotNetdev>;
+export type MconnTelemetrySnapshotQdiscsList = Array<MconnTelemetrySnapshotQdisc>;
+export type MconnTelemetrySnapshotRoutesList = Array<MconnTelemetrySnapshotRoute>;
+export type MconnTelemetrySnapshotThermalsList = Array<MconnTelemetrySnapshotThermal>;
+export type MconnTelemetrySnapshotTunnelsList = Array<MconnTelemetrySnapshotTunnel>;
+/** Snapshot */
+export interface MconnTelemetrySnapshot {
+  bonds?: MconnTelemetrySnapshotBondsList | null | undefined;
   /** Count of failures to reclaim space */
   countReclaimFailures: number;
   /** Count of reclaimed paths */
@@ -4881,11 +3245,6 @@ export interface ConnectorsSnapshotsLatestListResponseItemsItem {
   countRecordFailed: number;
   /** Count of failed snapshot transmissions */
   countTransmitFailures: number;
-  /** Time the Snapshot was recorded (seconds since the Unix epoch) */
-  t: number;
-  /** Version */
-  v: string;
-  bonds?: ConnectorsSnapshotsLatestListResponseItemsItemBondsList | null | undefined;
   /** Count of processors/cores */
   cpuCount?: number | null | undefined;
   /** Percentage of time over a 10 second window that tasks were stalled */
@@ -4918,15 +3277,15 @@ export interface ConnectorsSnapshotsLatestListResponseItemsItem {
   cpuTimeUserMs?: number | null | undefined;
   /** Number of network operations applied during state transition */
   delta?: number | null | undefined;
-  dhcpLeases?: ConnectorsSnapshotsLatestListResponseItemsItemDhcpLeasesList | null | undefined;
-  disks?: ConnectorsSnapshotsLatestListResponseItemsItemDisksList | null | undefined;
+  dhcpLeases?: MconnTelemetrySnapshotDhcpLeasesList | null | undefined;
+  disks?: MconnTelemetrySnapshotDisksList | null | undefined;
   /** Simulated number of network operations applied during state transition */
   epsilon?: number | null | undefined;
   /** Name of high availability state */
   haState?: string | null | undefined;
   /** Numeric value associated with high availability state (0 = disabled, 1 = active, 2 = standby, 3 = stopped, 4 = fault) */
   haValue?: number | null | undefined;
-  interfaces?: ConnectorsSnapshotsLatestListResponseItemsItemInterfacesList | null | undefined;
+  interfaces?: MconnTelemetrySnapshotInterfacesList | null | undefined;
   /** Percentage of time over a 10 second window that all tasks were stalled */
   io_pressure_full_10s?: number | null | undefined;
   /** Percentage of time over a 5 minute window that all tasks were stalled */
@@ -5071,12 +3430,12 @@ export interface ConnectorsSnapshotsLatestListResponseItemsItem {
   memoryZSwapBytes?: number | null | undefined;
   /** Amount of anonymous memory stored in zswap, uncompressed */
   memoryZSwappedBytes?: number | null | undefined;
-  mounts?: ConnectorsSnapshotsLatestListResponseItemsItemMountsList | null | undefined;
-  netdevs?: ConnectorsSnapshotsLatestListResponseItemsItemNetdevsList | null | undefined;
+  mounts?: MconnTelemetrySnapshotMountsList | null | undefined;
+  netdevs?: MconnTelemetrySnapshotNetdevsList | null | undefined;
   /** Platform identifier */
   platform?: string | null | undefined;
-  qdiscs?: ConnectorsSnapshotsLatestListResponseItemsItemQdiscsList | null | undefined;
-  routes?: ConnectorsSnapshotsLatestListResponseItemsItemRoutesList | null | undefined;
+  qdiscs?: MconnTelemetrySnapshotQdiscsList | null | undefined;
+  routes?: MconnTelemetrySnapshotRoutesList | null | undefined;
   /** Site identifier */
   siteId?: string | null | undefined;
   /** Number of ICMP Address Mask Reply messages received */
@@ -5209,19 +3568,21 @@ export interface ConnectorsSnapshotsLatestListResponseItemsItem {
   snmpUdpOutDatagrams?: number | null | undefined;
   /** Boottime of the system (seconds since the Unix epoch) */
   systemBootTimeS?: number | null | undefined;
-  thermals?: ConnectorsSnapshotsLatestListResponseItemsItemThermalsList | null | undefined;
-  tunnels?: ConnectorsSnapshotsLatestListResponseItemsItemTunnelsList | null | undefined;
+  /** Time the Snapshot was recorded (seconds since the Unix epoch) */
+  t: number;
+  thermals?: MconnTelemetrySnapshotThermalsList | null | undefined;
+  tunnels?: MconnTelemetrySnapshotTunnelsList | null | undefined;
   /** Sum of how much time each core has spent idle */
   uptimeIdleMs?: number | null | undefined;
   /** Uptime of the system, including time spent in suspend */
   uptimeTotalMs?: number | null | undefined;
+  /** Version */
+  v: string;
 }
-export type ConnectorsSnapshotsLatestListResponseItemsList =
-  Array<ConnectorsSnapshotsLatestListResponseItemsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ListConnectorSnapshotLatestsResponseItemsList = Array<MconnTelemetrySnapshot>;
 export interface ListConnectorSnapshotLatestsResponse {
   count: number;
-  items: ConnectorsSnapshotsLatestListResponseItemsList;
+  items: ListConnectorSnapshotLatestsResponseItemsList;
 }
 export interface ListConnectorSnapshotsRequest {
   /** Account identifier */
@@ -5229,334 +3590,82 @@ export interface ListConnectorSnapshotsRequest {
   connectorId: string;
   from: number;
   to: number;
-  cursor?: string | undefined;
   limit?: number | undefined;
+  cursor?: string | undefined;
 }
-export interface ConnectorsSnapshotsListResponseItemsItem {
+export interface MconnTelemetrySnapshotMetadata {
   /** Time the Snapshot was collected (seconds since the Unix epoch) */
   a: number;
   /** Time the Snapshot was recorded (seconds since the Unix epoch) */
   t: number;
 }
-export type ConnectorsSnapshotsListResponseItemsList =
-  Array<ConnectorsSnapshotsListResponseItemsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ListConnectorSnapshotsResponseItemsList = Array<MconnTelemetrySnapshotMetadata>;
 export interface ListConnectorSnapshotsResponse {
   count: number;
-  items: ConnectorsSnapshotsListResponseItemsList;
   cursor?: string | null | undefined;
+  items: ListConnectorSnapshotsResponseItemsList;
 }
 export interface ListGreTunnelsRequest {
   /** Identifier */
   accountId: string;
+  /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type GreTunnelsListResponseGreTunnelsItemBgpExtraPrefixesList = Array<string>;
-export interface GreTunnelsListResponseGreTunnelsItemBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: GreTunnelsListResponseGreTunnelsItemBgpExtraPrefixesList | null | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type GreTunnelsListResponseGreTunnelsItemBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface GreTunnelsListResponseGreTunnelsItemBgpStatus {
-  state: GreTunnelsListResponseGreTunnelsItemBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type GreTunnelsListResponseGreTunnelsItemHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type GreTunnelsListResponseGreTunnelsItemHealthCheckRate = "low" | "mid" | "high";
-export type GreTunnelsListResponseGreTunnelsItemHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsListResponseGreTunnelsItemHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsListResponseGreTunnelsItemHealthCheckType = "reply" | "request";
-export interface GreTunnelsListResponseGreTunnelsItemHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: GreTunnelsListResponseGreTunnelsItemHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: GreTunnelsListResponseGreTunnelsItemHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: GreTunnelsListResponseGreTunnelsItemHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: GreTunnelsListResponseGreTunnelsItemHealthCheckType | null | undefined;
-}
-export interface GreTunnelsListResponseGreTunnelsItem {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
-  cloudflareGreEndpoint: string;
-  /** The IP address assigned to the customer side of the GRE tunnel. */
-  customerGreEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: GreTunnelsListResponseGreTunnelsItemBgp | null | undefined;
-  bgpStatus?: GreTunnelsListResponseGreTunnelsItemBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  /** An optional description of the GRE tunnel. */
-  description?: string | null | undefined;
-  healthCheck?: GreTunnelsListResponseGreTunnelsItemHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
-  mtu?: number | null | undefined;
-  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
-  ttl?: number | null | undefined;
-}
-export type GreTunnelsListResponseGreTunnelsList = Array<GreTunnelsListResponseGreTunnelsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ListGreTunnelsResponseGreTunnelsList = Array<MagicGreTunnel>;
 export interface ListGreTunnelsResponse {
-  greTunnels?: GreTunnelsListResponseGreTunnelsList | null | undefined;
+  greTunnels?: ListGreTunnelsResponseGreTunnelsList | null | undefined;
 }
 export interface ListIpsecTunnelsRequest {
   /** Identifier */
   accountId: string;
+  /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type IpsecTunnelsListResponseIpsecTunnelsItemBgpExtraPrefixesList = Array<string>;
-export interface IpsecTunnelsListResponseIpsecTunnelsItemBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: IpsecTunnelsListResponseIpsecTunnelsItemBgpExtraPrefixesList | null | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type IpsecTunnelsListResponseIpsecTunnelsItemBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface IpsecTunnelsListResponseIpsecTunnelsItemBgpStatus {
-  state: IpsecTunnelsListResponseIpsecTunnelsItemBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type IpsecTunnelsListResponseIpsecTunnelsItemCustomRemoteIdentities =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities;
-export type IpsecTunnelsListResponseIpsecTunnelsItemHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type IpsecTunnelsListResponseIpsecTunnelsItemHealthCheckRate = "low" | "mid" | "high";
-export type IpsecTunnelsListResponseIpsecTunnelsItemHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsListResponseIpsecTunnelsItemHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsListResponseIpsecTunnelsItemHealthCheckType = "reply" | "request";
-export interface IpsecTunnelsListResponseIpsecTunnelsItemHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: IpsecTunnelsListResponseIpsecTunnelsItemHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: IpsecTunnelsListResponseIpsecTunnelsItemHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: IpsecTunnelsListResponseIpsecTunnelsItemHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: IpsecTunnelsListResponseIpsecTunnelsItemHealthCheckType | null | undefined;
-}
-export type IpsecTunnelsListResponseIpsecTunnelsItemPskMetadata =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata;
-export interface IpsecTunnelsListResponseIpsecTunnelsItem {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
-  cloudflareEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
-  name: string;
-  /** When `true`, the tunnel can use a null-cipher (`ENCR_NULL`) in the ESP tunnel (Phase 2). */
-  allowNullCipher?: boolean | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: IpsecTunnelsListResponseIpsecTunnelsItemBgp | null | undefined;
-  bgpStatus?: IpsecTunnelsListResponseIpsecTunnelsItemBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  customRemoteIdentities?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities
-    | null
-    | undefined;
-  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
-  customerEndpoint?: string | null | undefined;
-  /** An optional description forthe IPsec tunnel. */
-  description?: string | null | undefined;
-  healthCheck?: IpsecTunnelsListResponseIpsecTunnelsItemHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** The PSK metadata that includes when the PSK was generated. */
-  pskMetadata?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata
-    | null
-    | undefined;
-  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
-  replayProtection?: boolean | null | undefined;
-}
-export type IpsecTunnelsListResponseIpsecTunnelsList =
-  Array<IpsecTunnelsListResponseIpsecTunnelsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ListIpsecTunnelsResponseIpsecTunnelsList = Array<MagicIpsecTunnel>;
 export interface ListIpsecTunnelsResponse {
-  ipsecTunnels?: IpsecTunnelsListResponseIpsecTunnelsList | null | undefined;
+  ipsecTunnels?: ListIpsecTunnelsResponseIpsecTunnelsList | null | undefined;
 }
 export interface ListPcapsRequest {
   /** Identifier. */
   accountId: string;
 }
-export type PcapsListResultItemPCAPFilterV1 = PcapsCreateResultPCAPFilterV1;
-export type PcapsListResultItemPCAPStatus =
-  | "unknown"
-  | "success"
-  | "pending"
-  | "running"
-  | "conversion_pending"
-  | "conversion_running"
-  | "complete"
-  | "failed";
-export type PcapsListResultItemPCAPSystem = "magic-transit";
-export type PcapsListResultItemPCAPType = "simple" | "full";
-export interface PcapsListResultItemPCAP {
-  /** The ID for the packet capture. */
-  id?: string | null | undefined;
-  /** The packet capture filter. When this field is empty, all packets are captured. */
-  filterV1?: PcapsCreateResultPCAPFilterV1 | null | undefined;
-  /** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request. */
-  offsetTime?: string | null | undefined;
-  /** The status of the packet capture request. */
-  status?: PcapsListResultItemPCAPStatus | null | undefined;
-  /** The RFC 3339 timestamp when the packet capture was created. */
-  submitted?: string | null | undefined;
-  /** The system used to collect packet captures. */
-  system?: PcapsListResultItemPCAPSystem | null | undefined;
-  /** The packet capture duration in seconds. */
-  timeLimit?: number | null | undefined;
-  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
-  type?: PcapsListResultItemPCAPType | null | undefined;
-}
-export type PcapsListResultItemMagicVisibilityPCAPsPCAPsResponseFullFilterV1 =
-  PcapsCreateResultPCAPFilterV1;
-export type PcapsListResultItemMagicVisibilityPCAPsPCAPsResponseFullStatus =
-  | "unknown"
-  | "success"
-  | "pending"
-  | "running"
-  | "conversion_pending"
-  | "conversion_running"
-  | "complete"
-  | "failed";
-export type PcapsListResultItemMagicVisibilityPCAPsPCAPsResponseFullSystem = "magic-transit";
-export type PcapsListResultItemMagicVisibilityPCAPsPCAPsResponseFullType = "simple" | "full";
-export interface PcapsListResultItemMagicVisibilityPCAPsPCAPsResponseFull {
-  /** The ID for the packet capture. */
-  id?: string | null | undefined;
-  /** The maximum number of bytes to capture. This field only applies to `full` packet captures. */
-  byteLimit?: number | null | undefined;
-  /** The name of the data center used for the packet capture. This can be a specific colo (ord02) or a multi-colo name (ORD). This field only applies to `full` packet captures. */
-  coloName?: string | null | undefined;
-  /** The full URI for the bucket. This field only applies to `full` packet captures. */
-  destinationConf?: string | null | undefined;
-  /** An error message that describes why the packet capture failed. This field only applies to `full` packet captures. */
-  errorMessage?: string | null | undefined;
-  /** The packet capture filter. When this field is empty, all packets are captured. */
-  filterV1?: PcapsCreateResultPCAPFilterV1 | null | undefined;
-  /** The number of packets captured. */
-  packetsCaptured?: number | null | undefined;
-  /** The status of the packet capture request. */
-  status?: PcapsListResultItemMagicVisibilityPCAPsPCAPsResponseFullStatus | null | undefined;
-  /** The RFC 3339 timestamp when stopping the packet capture was requested. This field only applies to `full` packet captures. */
-  stopRequested?: string | null | undefined;
-  /** The RFC 3339 timestamp when the packet capture was created. */
-  submitted?: string | null | undefined;
-  /** The system used to collect packet captures. */
-  system?: PcapsListResultItemMagicVisibilityPCAPsPCAPsResponseFullSystem | null | undefined;
-  /** The packet capture duration in seconds. */
-  timeLimit?: number | null | undefined;
-  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
-  type?: PcapsListResultItemMagicVisibilityPCAPsPCAPsResponseFullType | null | undefined;
-}
-export type PcapsListResultItem =
-  | PcapsListResultItemPCAP
-  | PcapsListResultItemMagicVisibilityPCAPsPCAPsResponseFull;
-export type PcapsListResultList = Array<PcapsListResultItem>;
+export type ListPcapsResponseBodyItem =
+  | MagicVisibilityPcapsPcapsResponseSimple
+  | MagicVisibilityPcapsPcapsResponseFull;
+export type ListPcapsResponseBodyList = Array<ListPcapsResponseBodyItem>;
 export interface ListPcapsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: PcapsListResultList;
+  result: ListPcapsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListRedundancyGroupsRequest {
+  /** Identifier */
+  accountId: string;
+}
+export type MagicRedundancyGroupWithMembersMemberDataList = Array<MagicRedundancyMemberData>;
+export interface MagicRedundancyGroupWithMembers {
+  createdOn?: string | null | undefined;
+  /** Optional description */
+  description?: string | null | undefined;
+  /** Redundancy group identifier */
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** Human-readable name */
+  name?: string | null | undefined;
+  memberData?: MagicRedundancyGroupWithMembersMemberDataList | null | undefined;
+}
+export type ListRedundancyGroupsResponseRedundancyGroupsList =
+  Array<MagicRedundancyGroupWithMembers>;
+export interface ListRedundancyGroupsResponse {
+  redundancyGroups?: ListRedundancyGroupsResponseRedundancyGroupsList | null | undefined;
 }
 export interface ListRoutesRequest {
   /** Identifier */
   accountId: string;
 }
-export type RoutesListResponseRoutesItemScopeColoNamesList = Array<string>;
-export type RoutesListResponseRoutesItemScopeColoRegionsList = Array<string>;
-export interface RoutesListResponseRoutesItemScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesListResponseRoutesItemScopeColoNamesList | null | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesListResponseRoutesItemScopeColoRegionsList | null | undefined;
-}
-export interface RoutesListResponseRoutesItem {
-  /** Identifier */
-  id: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** When the route was created. */
-  createdOn?: string | null | undefined;
-  /** An optional human provided description of the static route. */
-  description?: string | null | undefined;
-  /** When the route was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesListResponseRoutesItemScope | null | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
-  weight?: number | null | undefined;
-}
-export type RoutesListResponseRoutesList = Array<RoutesListResponseRoutesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type ListRoutesResponseRoutesList = Array<MagicRoute>;
 export interface ListRoutesResponse {
-  routes?: RoutesListResponseRoutesList | null | undefined;
+  routes?: ListRoutesResponseRoutesList | null | undefined;
 }
 export interface ListSiteAclsRequest {
   /** Identifier */
@@ -5564,57 +3673,25 @@ export interface ListSiteAclsRequest {
   /** Identifier */
   siteId: string;
 }
-export type SitesAclsListResultItemLan1PortRangesList = Array<string>;
-export type SitesAclsListResultItemLan1PortsList = Array<number>;
-export type SitesAclsListResultItemLan1SubnetsList = Array<string>;
-export interface SitesAclsListResultItemLan1 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsListResultItemLan1PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsListResultItemLan1PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsListResultItemLan1SubnetsList | null | undefined;
-}
-export type SitesAclsListResultItemLan2PortRangesList = Array<string>;
-export type SitesAclsListResultItemLan2PortsList = Array<number>;
-export type SitesAclsListResultItemLan2SubnetsList = Array<string>;
-export interface SitesAclsListResultItemLan2 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsListResultItemLan2PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsListResultItemLan2PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsListResultItemLan2SubnetsList | null | undefined;
-}
-export type SitesAclsListResultItemProtocolsItem = "tcp" | "udp" | "icmp";
-export type SitesAclsListResultItemProtocolsList = Array<SitesAclsListResultItemProtocolsItem>;
-export interface SitesAclsListResultItem {
-  /** Identifier */
-  id?: string | null | undefined;
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type MagicAclProtocolsItem = "tcp" | "udp" | "icmp";
+export type MagicAclProtocolsList = Array<MagicAclProtocolsItem>;
+/** Bidirectional ACL policy for network traffic within a site. */
+export interface MagicAcl {
   /** Description for the ACL. */
   description?: string | null | undefined;
-  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
-  lan_1?: SitesAclsListResultItemLan1 | null | undefined;
-  lan_2?: SitesAclsListResultItemLan2 | null | undefined;
+  id?: string | null | undefined;
+  lan_1?: MagicLanAclConfiguration | null | undefined;
+  lan_2?: MagicLanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: SitesAclsListResultItemProtocolsList | null | undefined;
-  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  protocols?: MagicAclProtocolsList | null | undefined;
   unidirectional?: boolean | null | undefined;
 }
-export type SitesAclsListResultList = Array<SitesAclsListResultItem>;
+export type ListSiteAclsResponseBodyList = Array<MagicAcl>;
 export interface ListSiteAclsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SitesAclsListResultList;
+  result: ListSiteAclsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -5624,95 +3701,9 @@ export interface ListSiteLansRequest {
   /** Identifier */
   siteId: string;
 }
-export type SitesLansListResultItemNat = SitesLansCreateResultItemNat;
-export type SitesLansListResultItemRemoteSubnetsItem = SitesLansCreateRequestRemoteSubnetsItem;
-export type SitesLansListResultItemRemoteSubnetsList =
-  Array<SitesLansCreateRequestRemoteSubnetsItem>;
-export type SitesLansListResultItemRoutedSubnetsItemNat = SitesLansCreateResultItemNat;
-export type SitesLansListResultItemRoutedSubnetsItem = SitesLansCreateResultItemRoutedSubnetsItem;
-export type SitesLansListResultItemRoutedSubnetsList =
-  Array<SitesLansCreateResultItemRoutedSubnetsItem>;
-export type SitesLansListResultItemStaticAddressingDhcpRelayServerAddressesList = Array<string>;
-export interface SitesLansListResultItemStaticAddressingDhcpRelay {
-  /** List of DHCP server IPs. */
-  serverAddresses?:
-    | SitesLansListResultItemStaticAddressingDhcpRelayServerAddressesList
-    | null
-    | undefined;
-}
-export type SitesLansListResultItemStaticAddressingDhcpServerDhcpOptionsItemType =
-  | "text"
-  | "hex"
-  | "ip"
-  | "byte"
-  | "short"
-  | "integer";
-export interface SitesLansListResultItemStaticAddressingDhcpServerDhcpOptionsItem {
-  /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
-  code: number;
-  /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: SitesLansListResultItemStaticAddressingDhcpServerDhcpOptionsItemType;
-  /** The option value, interpreted according to the type field. */
-  value: string;
-}
-export type SitesLansListResultItemStaticAddressingDhcpServerDhcpOptionsList =
-  Array<SitesLansListResultItemStaticAddressingDhcpServerDhcpOptionsItem>;
-export type SitesLansListResultItemStaticAddressingDhcpServerDnsServersList = Array<string>;
-export type SitesLansListResultItemStaticAddressingDhcpServerReservationsMap = {
-  [key: string]: unknown | undefined;
-};
-export interface SitesLansListResultItemStaticAddressingDhcpServer {
-  /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?: SitesLansListResultItemStaticAddressingDhcpServerDhcpOptionsList | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolEnd?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolStart?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dnsServer?: string | null | undefined;
-  dnsServers?: SitesLansListResultItemStaticAddressingDhcpServerDnsServersList | null | undefined;
-  /** Mapping of MAC addresses to IP addresses */
-  reservations?:
-    | SitesLansListResultItemStaticAddressingDhcpServerReservationsMap
-    | null
-    | undefined;
-}
-export interface SitesLansListResultItemStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
-  address: string;
-  dhcpRelay?: SitesLansListResultItemStaticAddressingDhcpRelay | null | undefined;
-  dhcpServer?: SitesLansListResultItemStaticAddressingDhcpServer | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  secondaryAddress?: string | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  virtualAddress?: string | null | undefined;
-}
-export interface SitesLansListResultItem {
-  /** Identifier */
-  id?: string | null | undefined;
-  bondId?: number | null | undefined;
-  /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
-  haLink?: boolean | null | undefined;
-  /** mark true to use this LAN for source-based breakout traffic */
-  isBreakout?: boolean | null | undefined;
-  /** mark true to use this LAN for source-based prioritized traffic */
-  isPrioritized?: boolean | null | undefined;
-  name?: string | null | undefined;
-  nat?: SitesLansCreateResultItemNat | null | undefined;
-  physport?: number | null | undefined;
-  remoteSubnets?: SitesLansListResultItemRemoteSubnetsList | null | undefined;
-  routedSubnets?: SitesLansListResultItemRoutedSubnetsList | null | undefined;
-  /** Identifier */
-  siteId?: string | null | undefined;
-  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-  staticAddressing?: SitesLansListResultItemStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
-  vlanTag?: number | null | undefined;
-}
-export type SitesLansListResultList = Array<SitesLansListResultItem>;
+export type ListSiteLansResponseBodyList = Array<MagicLan>;
 export interface ListSiteLansResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SitesLansListResultList;
+  result: ListSiteLansResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -5722,26 +3713,19 @@ export interface ListSitesRequest {
   /** Identifier */
   connectorid?: string | undefined;
 }
-export type SitesListResultItemLocation = SitesCreateResponseLocation;
-export interface SitesListResultItem {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Magic Connector identifier tag. */
+export interface MagicSite {
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
-  /** Location of site in latitude and longitude. */
-  location?: SitesCreateResponseLocation | null | undefined;
-  /** The name of the site. */
+  id?: string | null | undefined;
+  location?: MagicSiteLocation | null | undefined;
   name?: string | null | undefined;
-  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
-export type SitesListResultList = Array<SitesListResultItem>;
+export type ListSitesResponseBodyList = Array<MagicSite>;
 export interface ListSitesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SitesListResultList;
+  result: ListSitesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -5751,115 +3735,39 @@ export interface ListSitesAppConfigurationRequest {
   /** Identifier */
   siteId: string;
 }
-export type ListSitesAppConfigurationResultItemAccountAppPreferredWansList = Array<string>;
-export interface ListSitesAppConfigurationResultItemAccountApp {
-  /** Magic account app ID. */
-  accountAppId: string;
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
-  breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: ListSitesAppConfigurationResultItemAccountAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
-  priority?: number | null | undefined;
-  /** Identifier */
-  siteId?: string | null | undefined;
-}
-export type ListSitesAppConfigurationResultItemManagedAppPreferredWansList = Array<string>;
-export interface ListSitesAppConfigurationResultItemManagedApp {
-  /** Managed app ID. */
-  managedAppId: string;
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
-  breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: ListSitesAppConfigurationResultItemManagedAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
-  priority?: number | null | undefined;
-  /** Identifier */
-  siteId?: string | null | undefined;
-}
-export type ListSitesAppConfigurationResultItem =
-  | ListSitesAppConfigurationResultItemAccountApp
-  | ListSitesAppConfigurationResultItemManagedApp;
-export type ListSitesAppConfigurationResultList = Array<ListSitesAppConfigurationResultItem>;
-export type ListSitesAppConfigurationResponse = ListSitesAppConfigurationResultList;
+export type ListSitesAppConfigurationResponseBodyList = Array<MagicAppConfig>;
+export type ListSitesAppConfigurationResponse = ListSitesAppConfigurationResponseBodyList;
 export interface ListSiteWansRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
 }
-export type SitesWansListResultItemHealthCheckRate = "low" | "mid" | "high";
-export type SitesWansListResultItemStaticAddressing = SitesWansCreateResultItemStaticAddressing;
-export interface SitesWansListResultItem {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
-  healthCheckRate?: SitesWansListResultItemHealthCheckRate | null | undefined;
-  loadBalanceInnerFlows?: boolean | null | undefined;
-  name?: string | null | undefined;
-  physport?: number | null | undefined;
-  /** Priority of WAN for traffic loadbalancing. */
-  priority?: number | null | undefined;
-  /** Provisioned download rate of the WAN circuit in kilobits per second. */
-  provisionedDownloadKbps?: number | null | undefined;
-  /** Provisioned upload rate of the WAN circuit in kilobits per second. */
-  provisionedUploadKbps?: number | null | undefined;
-  /** Identifier */
-  siteId?: string | null | undefined;
-  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
-  staticAddressing?: SitesWansCreateResultItemStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
-  vlanTag?: number | null | undefined;
-}
-export type SitesWansListResultList = Array<SitesWansListResultItem>;
+export type ListSiteWansResponseBodyList = Array<MagicWan>;
 export interface ListSiteWansResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SitesWansListResultList;
+  result: ListSiteWansResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type AppsEditRequestHostnamesList = Array<string>;
-export type AppsEditRequestIpSubnetsList = Array<string>;
-export type AppsEditRequestSourceSubnetsList = Array<string>;
 export interface PatchAppRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   accountAppId: string;
-  /** FQDNs to associate with traffic decisions. */
-  hostnames?: AppsEditRequestHostnamesList | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  ipSubnets?: AppsEditRequestIpSubnetsList | undefined;
-  /** Display name for the app. */
+  hostnames?: MagicAppHostnames | undefined;
+  ipSubnets?: MagicAppSubnets | undefined;
   name?: string | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  sourceSubnets?: AppsEditRequestSourceSubnetsList | undefined;
-  /** Category of the app. */
+  sourceSubnets?: MagicAppSourceSubnets | undefined;
   type?: string | undefined;
 }
-export type AppsEditResponseHostnamesList = Array<string>;
-export type AppsEditResponseIpSubnetsList = Array<string>;
-export type AppsEditResponseSourceSubnetsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAppResponse {
-  /** Magic account app ID. */
   accountAppId: string;
-  /** FQDNs to associate with traffic decisions. */
-  hostnames?: AppsEditResponseHostnamesList | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  ipSubnets?: AppsEditResponseIpSubnetsList | null | undefined;
-  /** Display name for the app. */
+  hostnames?: MagicAppHostnames | null | undefined;
+  ipSubnets?: MagicAppSubnets | null | undefined;
   name?: string | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  sourceSubnets?: AppsEditResponseSourceSubnetsList | null | undefined;
-  /** Category of the app. */
+  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
   type?: string | null | undefined;
 }
-export type Cf1SitesUpdateRequestLocation = Cf1SitesCreateRequestBodyItemLocation;
 export interface PatchCf1SiteRequest {
   /** Identifier */
   accountId: string;
@@ -5867,153 +3775,90 @@ export interface PatchCf1SiteRequest {
   cf1SiteId: string;
   /** A human-provided description of the CF1 Site. */
   description?: string | undefined;
-  location?: Cf1SitesCreateRequestBodyItemLocation | undefined;
+  location?: MagicCf1SiteLocation | undefined;
   /** A human-provided name describing the CF1 Site that should be unique within the account. */
   name?: string | undefined;
 }
-export type Cf1SitesUpdateResponseLocation = Cf1SitesCreateResultItemLocation;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchCf1SiteResponse {
-  /** A human-provided name describing the CF1 Site that should be unique within the account. */
-  name: string;
-  /** Identifier */
-  id?: string | null | undefined;
   createdOn?: string | null | undefined;
   /** A human-provided description of the CF1 Site. */
   description?: string | null | undefined;
-  location?: Cf1SitesCreateResultItemLocation | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  location?: MagicCf1SiteLocation | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A human-provided name describing the CF1 Site that should be unique within the account. */
+  name: string;
 }
-export type ConnectorsEditRequestInterruptWindowDaysOfWeekItem =
-  | "Sunday"
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday";
-export type ConnectorsEditRequestInterruptWindowDaysOfWeekList = Array<
-  ConnectorsEditRequestInterruptWindowDaysOfWeekItem | (string & {})
+/** Allowed days of the week for upgrades. Default is all days. */
+export type PatchConnectorRequestInterruptWindowDaysOfWeekList = Array<
+  MconnDayOfWeek | (string & {})
 >;
-export type ConnectorsEditRequestInterruptWindowEmbargoDatesList = Array<string>;
+/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
+export type PatchConnectorRequestInterruptWindowEmbargoDatesList = Array<string>;
 export interface PatchConnectorRequest {
   accountId: string;
   connectorId: string;
   activated?: boolean | undefined;
   /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek?: ConnectorsEditRequestInterruptWindowDaysOfWeekList | undefined;
+  interruptWindowDaysOfWeek?: PatchConnectorRequestInterruptWindowDaysOfWeekList | undefined;
   interruptWindowDurationHours?: number | undefined;
   /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates?: ConnectorsEditRequestInterruptWindowEmbargoDatesList | undefined;
+  interruptWindowEmbargoDates?: PatchConnectorRequestInterruptWindowEmbargoDatesList | undefined;
   interruptWindowHourOfDay?: number | undefined;
   notes?: string | undefined;
+  timezone?: string | undefined;
   /** When true, regenerate license key for the connector. */
   provisionLicense?: boolean | undefined;
-  timezone?: string | undefined;
 }
-export type ConnectorsEditResponseInterruptWindowDaysOfWeekItem =
-  | "Sunday"
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday";
-export type ConnectorsEditResponseInterruptWindowDaysOfWeekList =
-  Array<ConnectorsEditResponseInterruptWindowDaysOfWeekItem>;
-export type ConnectorsEditResponseInterruptWindowEmbargoDatesList = Array<string>;
-export type ConnectorsEditResponseDeviceType = "MANAGED" | "LICENSED";
-export interface ConnectorsEditResponseDevice {
-  id: string;
-  serialNumber?: string | null | undefined;
-  type?: ConnectorsEditResponseDeviceType | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Allowed days of the week for upgrades. Default is all days. */
+export type PatchConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
+/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
+export type PatchConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
 export interface PatchConnectorResponse {
-  id: string;
   activated: boolean;
+  device?: MconnCustomerDevice | null | undefined;
+  id: string;
   /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: ConnectorsEditResponseInterruptWindowDaysOfWeekList;
+  interruptWindowDaysOfWeek: PatchConnectorResponseInterruptWindowDaysOfWeekList;
   interruptWindowDurationHours: number;
   /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: ConnectorsEditResponseInterruptWindowEmbargoDatesList;
+  interruptWindowEmbargoDates: PatchConnectorResponseInterruptWindowEmbargoDatesList;
   interruptWindowHourOfDay: number;
-  lastUpdated: string;
-  notes: string;
-  timezone: string;
-  device?: ConnectorsEditResponseDevice | null | undefined;
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
+  lastUpdated: string;
   licenseKey?: string | Redacted.Redacted<string> | null | undefined;
+  notes: string;
+  timezone: string;
 }
-export type SitesEditRequestLocation = SitesCreateRequestLocation;
 export interface PatchSiteRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
-  /** Magic Connector identifier tag. */
   connectorId?: string | undefined;
   description?: string | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | undefined;
-  /** Location of site in latitude and longitude. */
-  location?: SitesCreateRequestLocation | undefined;
-  /** The name of the site. */
+  location?: MagicSiteLocation | undefined;
   name?: string | undefined;
-  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | undefined;
 }
-export type SitesEditResponseLocation = SitesCreateResponseLocation;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSiteResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Magic Connector identifier tag. */
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
-  /** Location of site in latitude and longitude. */
-  location?: SitesCreateResponseLocation | null | undefined;
-  /** The name of the site. */
+  id?: string | null | undefined;
+  location?: MagicSiteLocation | null | undefined;
   name?: string | null | undefined;
-  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
-export type SitesAclsEditRequestLan1PortRangesList = Array<string>;
-export type SitesAclsEditRequestLan1PortsList = Array<number>;
-export type SitesAclsEditRequestLan1SubnetsList = Array<string>;
-export interface SitesAclsEditRequestLan1 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsEditRequestLan1PortRangesList | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsEditRequestLan1PortsList | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsEditRequestLan1SubnetsList | undefined;
-}
-export type SitesAclsEditRequestLan2PortRangesList = Array<string>;
-export type SitesAclsEditRequestLan2PortsList = Array<number>;
-export type SitesAclsEditRequestLan2SubnetsList = Array<string>;
-export interface SitesAclsEditRequestLan2 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsEditRequestLan2PortRangesList | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsEditRequestLan2PortsList | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsEditRequestLan2SubnetsList | undefined;
-}
-export type SitesAclsEditRequestProtocolsItem = "tcp" | "udp" | "icmp";
-export type SitesAclsEditRequestProtocolsList = Array<
-  SitesAclsEditRequestProtocolsItem | (string & {})
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type PatchSiteAclRequestProtocolsItem = "tcp" | "udp" | "icmp";
+export type PatchSiteAclRequestProtocolsList = Array<
+  PatchSiteAclRequestProtocolsItem | (string & {})
 >;
 export interface PatchSiteAclRequest {
   /** Identifier */
@@ -6024,119 +3869,31 @@ export interface PatchSiteAclRequest {
   aclId: string;
   /** Description for the ACL. */
   description?: string | undefined;
-  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | undefined;
-  lan_1?: SitesAclsEditRequestLan1 | undefined;
-  lan_2?: SitesAclsEditRequestLan2 | undefined;
+  lan_1?: MagicLanAclConfiguration | undefined;
+  lan_2?: MagicLanAclConfiguration | undefined;
   /** The name of the ACL. */
   name?: string | undefined;
-  protocols?: SitesAclsEditRequestProtocolsList | undefined;
-  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  protocols?: PatchSiteAclRequestProtocolsList | undefined;
   unidirectional?: boolean | undefined;
 }
-export type SitesAclsEditResponseLan1PortRangesList = Array<string>;
-export type SitesAclsEditResponseLan1PortsList = Array<number>;
-export type SitesAclsEditResponseLan1SubnetsList = Array<string>;
-export interface SitesAclsEditResponseLan1 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsEditResponseLan1PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsEditResponseLan1PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsEditResponseLan1SubnetsList | null | undefined;
-}
-export type SitesAclsEditResponseLan2PortRangesList = Array<string>;
-export type SitesAclsEditResponseLan2PortsList = Array<number>;
-export type SitesAclsEditResponseLan2SubnetsList = Array<string>;
-export interface SitesAclsEditResponseLan2 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsEditResponseLan2PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsEditResponseLan2PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsEditResponseLan2SubnetsList | null | undefined;
-}
-export type SitesAclsEditResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type SitesAclsEditResponseProtocolsList = Array<SitesAclsEditResponseProtocolsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type PatchSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
+export type PatchSiteAclResponseProtocolsList = Array<PatchSiteAclResponseProtocolsItem>;
 export interface PatchSiteAclResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   /** Description for the ACL. */
   description?: string | null | undefined;
-  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
-  lan_1?: SitesAclsEditResponseLan1 | null | undefined;
-  lan_2?: SitesAclsEditResponseLan2 | null | undefined;
+  id?: string | null | undefined;
+  lan_1?: MagicLanAclConfiguration | null | undefined;
+  lan_2?: MagicLanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: SitesAclsEditResponseProtocolsList | null | undefined;
-  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  protocols?: PatchSiteAclResponseProtocolsList | null | undefined;
   unidirectional?: boolean | null | undefined;
 }
-export type SitesLansEditRequestNat = SitesLansCreateRequestNat;
-export type SitesLansEditRequestRemoteSubnetsItem = SitesLansCreateRequestRemoteSubnetsItem;
-export type SitesLansEditRequestRemoteSubnetsList = Array<SitesLansCreateRequestRemoteSubnetsItem>;
-export type SitesLansEditRequestRoutedSubnetsItemNat = SitesLansCreateRequestNat;
-export type SitesLansEditRequestRoutedSubnetsItem = SitesLansCreateRequestRoutedSubnetsItem;
-export type SitesLansEditRequestRoutedSubnetsList = Array<SitesLansCreateRequestRoutedSubnetsItem>;
-export type SitesLansEditRequestStaticAddressingDhcpRelayServerAddressesList = Array<string>;
-export interface SitesLansEditRequestStaticAddressingDhcpRelay {
-  /** List of DHCP server IPs. */
-  serverAddresses?: SitesLansEditRequestStaticAddressingDhcpRelayServerAddressesList | undefined;
-}
-export type SitesLansEditRequestStaticAddressingDhcpServerDhcpOptionsItemType =
-  | "text"
-  | "hex"
-  | "ip"
-  | "byte"
-  | "short"
-  | "integer";
-export interface SitesLansEditRequestStaticAddressingDhcpServerDhcpOptionsItem {
-  /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
-  code: number;
-  /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: SitesLansEditRequestStaticAddressingDhcpServerDhcpOptionsItemType | (string & {});
-  /** The option value, interpreted according to the type field. */
-  value: string;
-}
-export type SitesLansEditRequestStaticAddressingDhcpServerDhcpOptionsList =
-  Array<SitesLansEditRequestStaticAddressingDhcpServerDhcpOptionsItem>;
-export type SitesLansEditRequestStaticAddressingDhcpServerDnsServersList = Array<string>;
-export type SitesLansEditRequestStaticAddressingDhcpServerReservationsMap = {
-  [key: string]: unknown | undefined;
-};
-export interface SitesLansEditRequestStaticAddressingDhcpServer {
-  /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?: SitesLansEditRequestStaticAddressingDhcpServerDhcpOptionsList | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolEnd?: string | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolStart?: string | undefined;
-  /** A valid IPv4 address. */
-  dnsServer?: string | undefined;
-  dnsServers?: SitesLansEditRequestStaticAddressingDhcpServerDnsServersList | undefined;
-  /** Mapping of MAC addresses to IP addresses */
-  reservations?: SitesLansEditRequestStaticAddressingDhcpServerReservationsMap | undefined;
-}
-export interface SitesLansEditRequestStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
-  address: string;
-  dhcpRelay?: SitesLansEditRequestStaticAddressingDhcpRelay | undefined;
-  dhcpServer?: SitesLansEditRequestStaticAddressingDhcpServer | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  secondaryAddress?: string | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  virtualAddress?: string | undefined;
-}
+export type PatchSiteLanRequestRemoteSubnetsList = Array<MagicRemoteSubnet>;
+export type PatchSiteLanRequestRoutedSubnetsList = Array<MagicRoutedSubnet>;
 export interface PatchSiteLanRequest {
   /** Identifier */
   accountId: string;
@@ -6152,107 +3909,42 @@ export interface PatchSiteLanRequest {
   /** mark true to use this LAN for source-based prioritized traffic */
   isPrioritized?: boolean | undefined;
   name?: string | undefined;
-  nat?: SitesLansCreateRequestNat | undefined;
+  nat?: MagicNat | undefined;
   physport?: number | undefined;
-  remoteSubnets?: SitesLansEditRequestRemoteSubnetsList | undefined;
-  routedSubnets?: SitesLansEditRequestRoutedSubnetsList | undefined;
-  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-  staticAddressing?: SitesLansEditRequestStaticAddressing | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  remoteSubnets?: PatchSiteLanRequestRemoteSubnetsList | undefined;
+  routedSubnets?: PatchSiteLanRequestRoutedSubnetsList | undefined;
+  staticAddressing?: MagicLanStaticAddressing | undefined;
   vlanTag?: number | undefined;
 }
-export type SitesLansEditResponseNat = SitesLansCreateResultItemNat;
-export type SitesLansEditResponseRemoteSubnetsItem = SitesLansCreateRequestRemoteSubnetsItem;
-export type SitesLansEditResponseRemoteSubnetsList = Array<SitesLansCreateRequestRemoteSubnetsItem>;
-export type SitesLansEditResponseRoutedSubnetsItemNat = SitesLansCreateResultItemNat;
-export type SitesLansEditResponseRoutedSubnetsItem = SitesLansCreateResultItemRoutedSubnetsItem;
-export type SitesLansEditResponseRoutedSubnetsList =
-  Array<SitesLansCreateResultItemRoutedSubnetsItem>;
-export type SitesLansEditResponseStaticAddressingDhcpRelayServerAddressesList = Array<string>;
-export interface SitesLansEditResponseStaticAddressingDhcpRelay {
-  /** List of DHCP server IPs. */
-  serverAddresses?:
-    | SitesLansEditResponseStaticAddressingDhcpRelayServerAddressesList
-    | null
-    | undefined;
-}
-export type SitesLansEditResponseStaticAddressingDhcpServerDhcpOptionsItemType =
-  | "text"
-  | "hex"
-  | "ip"
-  | "byte"
-  | "short"
-  | "integer";
-export interface SitesLansEditResponseStaticAddressingDhcpServerDhcpOptionsItem {
-  /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
-  code: number;
-  /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: SitesLansEditResponseStaticAddressingDhcpServerDhcpOptionsItemType;
-  /** The option value, interpreted according to the type field. */
-  value: string;
-}
-export type SitesLansEditResponseStaticAddressingDhcpServerDhcpOptionsList =
-  Array<SitesLansEditResponseStaticAddressingDhcpServerDhcpOptionsItem>;
-export type SitesLansEditResponseStaticAddressingDhcpServerDnsServersList = Array<string>;
-export type SitesLansEditResponseStaticAddressingDhcpServerReservationsMap = {
-  [key: string]: unknown | undefined;
-};
-export interface SitesLansEditResponseStaticAddressingDhcpServer {
-  /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?: SitesLansEditResponseStaticAddressingDhcpServerDhcpOptionsList | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolEnd?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolStart?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dnsServer?: string | null | undefined;
-  dnsServers?: SitesLansEditResponseStaticAddressingDhcpServerDnsServersList | null | undefined;
-  /** Mapping of MAC addresses to IP addresses */
-  reservations?: SitesLansEditResponseStaticAddressingDhcpServerReservationsMap | null | undefined;
-}
-export interface SitesLansEditResponseStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
-  address: string;
-  dhcpRelay?: SitesLansEditResponseStaticAddressingDhcpRelay | null | undefined;
-  dhcpServer?: SitesLansEditResponseStaticAddressingDhcpServer | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  secondaryAddress?: string | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  virtualAddress?: string | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type PatchSiteLanResponseRemoteSubnetsList = Array<MagicRemoteSubnet>;
+export type PatchSiteLanResponseRoutedSubnetsList = Array<MagicRoutedSubnet>;
 export interface PatchSiteLanResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   bondId?: number | null | undefined;
   /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
   haLink?: boolean | null | undefined;
+  id?: string | null | undefined;
   /** mark true to use this LAN for source-based breakout traffic */
   isBreakout?: boolean | null | undefined;
   /** mark true to use this LAN for source-based prioritized traffic */
   isPrioritized?: boolean | null | undefined;
   name?: string | null | undefined;
-  nat?: SitesLansCreateResultItemNat | null | undefined;
+  nat?: MagicNat | null | undefined;
   physport?: number | null | undefined;
-  remoteSubnets?: SitesLansEditResponseRemoteSubnetsList | null | undefined;
-  routedSubnets?: SitesLansEditResponseRoutedSubnetsList | null | undefined;
-  /** Identifier */
+  remoteSubnets?: PatchSiteLanResponseRemoteSubnetsList | null | undefined;
+  routedSubnets?: PatchSiteLanResponseRoutedSubnetsList | null | undefined;
   siteId?: string | null | undefined;
-  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-  staticAddressing?: SitesLansEditResponseStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicLanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
 }
-export type SitesWansEditRequestHealthCheckRate = "low" | "mid" | "high";
-export interface SitesWansEditRequestStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
+/** Magic WAN health check rate for tunnels created on this link. */
+export type PatchSiteWanRequestHealthCheckRate = "low" | "mid" | "high";
+/** Static addressing configuration. PATCH updates only the fields provided, and PUT replaces the configuration. */
+export interface MagicWanStaticAddressingUpdate {
   address?: string | undefined;
-  /** A valid IPv4 address. */
   gatewayAddress?: string | undefined;
-  /** A valid CIDR notation representing an IP range. */
   secondaryAddress?: string | undefined;
   /** Gateway address for the secondary connector of a high availability site. Set to null to remove it. */
-  secondaryGatewayAddress?: string | undefined;
+  secondaryGatewayAddress?: string | null | undefined;
 }
 export interface PatchSiteWanRequest {
   /** Identifier */
@@ -6262,28 +3954,24 @@ export interface PatchSiteWanRequest {
   /** Identifier */
   wanId: string;
   /** Magic WAN health check rate for tunnels created on this link. */
-  healthCheckRate?: SitesWansEditRequestHealthCheckRate | (string & {}) | undefined;
-  loadBalanceInnerFlows?: boolean | undefined;
+  healthCheckRate?: PatchSiteWanRequestHealthCheckRate | (string & {}) | undefined;
+  loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | undefined;
   physport?: number | undefined;
   priority?: number | undefined;
   /** Provisioned download rate of the WAN circuit in kilobits per second. Set to null to remove it. */
-  provisionedDownloadKbps?: number | undefined;
+  provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. Set to null to remove it. */
-  provisionedUploadKbps?: number | undefined;
-  /** Static addressing configuration. PATCH updates only the fields provided, and PUT replaces the configuration. */
-  staticAddressing?: SitesWansEditRequestStaticAddressing | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  provisionedUploadKbps?: number | null | undefined;
+  staticAddressing?: MagicWanStaticAddressingUpdate | undefined;
   vlanTag?: number | undefined;
 }
-export type SitesWansEditResponseHealthCheckRate = "low" | "mid" | "high";
-export type SitesWansEditResponseStaticAddressing = SitesWansCreateResultItemStaticAddressing;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
+export type PatchSiteWanResponseHealthCheckRate = "low" | "mid" | "high";
 export interface PatchSiteWanResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
-  healthCheckRate?: SitesWansEditResponseHealthCheckRate | null | undefined;
+  healthCheckRate?: PatchSiteWanResponseHealthCheckRate | null | undefined;
+  id?: string | null | undefined;
   loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | null | undefined;
   physport?: number | null | undefined;
@@ -6293,11 +3981,8 @@ export interface PatchSiteWanResponse {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | null | undefined;
-  /** Identifier */
   siteId?: string | null | undefined;
-  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
-  staticAddressing?: SitesWansCreateResultItemStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicWanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
 }
 export interface PskGenerateIpsecTunnelRequest {
@@ -6306,214 +3991,91 @@ export interface PskGenerateIpsecTunnelRequest {
   /** Identifier */
   ipsecTunnelId: string;
 }
-export type IpsecTunnelsPskGenerateResponsePskMetadata =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PskGenerateIpsecTunnelResponse {
-  /** Identifier */
   ipsecTunnelId?: string | null | undefined;
-  /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk?: string | null | undefined;
-  /** The PSK metadata that includes when the PSK was generated. */
-  pskMetadata?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata
-    | null
-    | undefined;
+  psk?: string | Redacted.Redacted<string> | null | undefined;
+  pskMetadata?: MagicPskMetadata | null | undefined;
 }
-export interface IpsecTunnelsPskSetRequestPsksItem {
-  /** The ID of the IPsec tunnel. */
-  id: string;
-  /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk: string;
+/** A PSK entry for a specific IPsec tunnel. */
+export interface MagicIpsecTunnelPskEntryInput {
+  psk: string | Redacted.Redacted<string>;
 }
-export type IpsecTunnelsPskSetRequestPsksList = Array<IpsecTunnelsPskSetRequestPsksItem>;
+/** List of tunnel ID and PSK pairs. */
+export type PskSetIpsecTunnelRequestPsksList = Array<MagicIpsecTunnelPskEntryInput>;
 export interface PskSetIpsecTunnelRequest {
   /** Identifier */
   accountId: string;
   /** If `true`, only run validation without persisting changes. */
   validateOnly?: boolean | undefined;
   /** List of tunnel ID and PSK pairs. */
-  psks: IpsecTunnelsPskSetRequestPsksList;
+  psks: PskSetIpsecTunnelRequestPsksList;
 }
-export type IpsecTunnelsPskSetResponseSuccessfullyAppliedPsksValuePskMetadata =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata;
-export interface IpsecTunnelsPskSetResponseSuccessfullyAppliedPsksValue {
+/** A successfully applied PSK for an IPsec tunnel. */
+export interface MagicIpsecTunnelAppliedPsk {
   /** The IKE identifier used for this tunnel on the Cloudflare edge. */
   ipsecId: string;
-  /** Identifier */
   ipsecTunnelId: string;
-  /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk: string;
-  /** The PSK metadata that includes when the PSK was generated. */
-  pskMetadata: IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata;
+  psk: string | Redacted.Redacted<string>;
+  pskMetadata: MagicPskMetadata;
 }
-export type IpsecTunnelsPskSetResponseSuccessfullyAppliedPsksMap = {
-  [key: string]: IpsecTunnelsPskSetResponseSuccessfullyAppliedPsksValue | undefined;
+/** Map of tunnel IDs to successfully applied PSK details. */
+export type PskSetIpsecTunnelResponseSuccessfullyAppliedPsksMap = {
+  [key: string]: MagicIpsecTunnelAppliedPsk | undefined;
 };
-export type IpsecTunnelsPskSetResponseUnappliedPsksMap = { [key: string]: string | undefined };
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Map of tunnel IDs to failure reasons for PSKs that could not be applied. */
+export type PskSetIpsecTunnelResponseUnappliedPsksMap = { [key: string]: string | undefined };
 export interface PskSetIpsecTunnelResponse {
   /** Map of tunnel IDs to successfully applied PSK details. */
-  successfullyAppliedPsks?: IpsecTunnelsPskSetResponseSuccessfullyAppliedPsksMap | null | undefined;
+  successfullyAppliedPsks?: PskSetIpsecTunnelResponseSuccessfullyAppliedPsksMap | null | undefined;
   /** Map of tunnel IDs to failure reasons for PSKs that could not be applied. */
-  unappliedPsks?: IpsecTunnelsPskSetResponseUnappliedPsksMap | null | undefined;
+  unappliedPsks?: PskSetIpsecTunnelResponseUnappliedPsksMap | null | undefined;
 }
-export type CfInterconnectsUpdateRequestBgpExtraPrefixesList = Array<string>;
-export interface CfInterconnectsUpdateRequestBgp {
-  /** Deprecated. Use customer_asn. */
-  asNo?: number | undefined;
-  /** Read-only for v1.5; derived from interface_address. */
-  cloudflareEndpoint?: string | undefined;
-  /** ASN used on the customer end of the BGP session. */
-  customerAsn?: number | undefined;
-  /** Read-only for v1.5; derived from interface_address. */
-  customerEndpoint?: string | undefined;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | undefined;
-  /** IPv4 prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. */
-  extraPrefixes?: CfInterconnectsUpdateRequestBgpExtraPrefixesList | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | undefined;
-}
-export interface CfInterconnectsUpdateRequestGre {
+export interface PutCfInterconnectRequestGre {
   /** The IP address assigned to the Cloudflare side of the GRE tunnel created as part of the Interconnect. */
   cloudflareEndpoint?: string | undefined;
 }
-export type CfInterconnectsUpdateRequestHealthCheckDirection = "unidirectional" | "bidirectional";
-export type CfInterconnectsUpdateRequestHealthCheckRate = "low" | "mid" | "high";
-export type CfInterconnectsUpdateRequestHealthCheckTargetMagicHealthCheckTarget =
-  GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget;
-export type CfInterconnectsUpdateRequestHealthCheckTarget =
-  | string
-  | GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget;
-export type CfInterconnectsUpdateRequestHealthCheckType = "reply" | "request";
-export interface CfInterconnectsUpdateRequestHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
-  direction?: CfInterconnectsUpdateRequestHealthCheckDirection | (string & {}) | undefined;
+/** How frequent the health check is run. The default value is `mid`. */
+export type MagicInterconnectHealthCheckInputRate = "low" | "mid" | "high";
+/** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
+export type MagicInterconnectHealthCheckInputTarget = MagicHealthCheckTargetInput | string;
+/** The type of healthcheck to run, reply or request. The default value is `reply`. */
+export type MagicInterconnectHealthCheckInputType = "reply" | "request";
+/** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
+export type MagicInterconnectHealthCheckInputDirection = "unidirectional" | "bidirectional";
+export interface MagicInterconnectHealthCheckInput {
   /** Determines whether to run healthchecks for a tunnel. */
   enabled?: boolean | undefined;
   /** How frequent the health check is run. The default value is `mid`. */
-  rate?: CfInterconnectsUpdateRequestHealthCheckRate | (string & {}) | undefined;
+  rate?: MagicInterconnectHealthCheckInputRate | (string & {}) | undefined;
+  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
+  target?: MagicInterconnectHealthCheckInputTarget | undefined;
+  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
+  type?: MagicInterconnectHealthCheckInputType | (string & {}) | undefined;
+  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
+  direction?: MagicInterconnectHealthCheckInputDirection | (string & {}) | undefined;
   /** The source IPv4 address used for bidirectional health checks. Supported only for version 1.5 interconnects. It is required when `direction` is `bidirectional` and must be omitted (and is cleared) when `direction` is `unidirectional`. The address must be within RFC1918 space, the approved link-local range 169.254.240.0/20, or the Cloudflare reserved range 198.41.199.224/27. */
   source?: string | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: CfInterconnectsUpdateRequestHealthCheckTarget | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: CfInterconnectsUpdateRequestHealthCheckType | (string & {}) | undefined;
 }
 export interface PutCfInterconnectRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   cfInterconnectId: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | undefined;
-  bgp?: CfInterconnectsUpdateRequestBgp | undefined;
-  /** An optional description of the interconnect. */
-  description?: string | undefined;
-  /** Not configurable for version 1.5 interconnects; supplying it returns an error. */
-  gre?: CfInterconnectsUpdateRequestGre | undefined;
-  healthCheck?: CfInterconnectsUpdateRequestHealthCheck | undefined;
-  /** The IPv4 interface address for the interconnect. For MPLS Interconnects, use a /30 or /31 prefix. For GRE Interconnects, a /30 or /31 prefix may be used. Version 1.5 interconnects require a /31 prefix and may also use a prefix from the account's authorized prefixes; otherwise, select the subnet from RFC 1918 or the approved link-local ranges. */
-  interfaceAddress?: string | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | undefined;
-  /** The Maximum Transmission Unit (MTU) in bytes for the interconnect. The minimum value is 576. */
-  mtu?: number | undefined;
-  /** The name of the interconnect. The name cannot share a name with other tunnels. */
-  name?: string | undefined;
+  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
+  automaticReturnRouting?: boolean | undefined;
+  bgp?: MagicInterconnectBgpConfig | undefined;
+  description?: string | undefined;
+  gre?: PutCfInterconnectRequestGre | undefined;
+  healthCheck?: MagicInterconnectHealthCheckInput | undefined;
+  interfaceAddress?: string | undefined;
+  interfaceAddress6?: string | undefined;
+  mtu?: number | undefined;
+  name?: string | undefined;
 }
-export type CfInterconnectsUpdateResponseModifiedInterconnectBgpExtraPrefixesList = Array<string>;
-export interface CfInterconnectsUpdateResponseModifiedInterconnectBgp {
-  /** Deprecated. Use customer_asn. */
-  asNo?: number | null | undefined;
-  /** Read-only for v1.5; derived from interface_address. */
-  cloudflareEndpoint?: string | null | undefined;
-  /** ASN used on the customer end of the BGP session. */
-  customerAsn?: number | null | undefined;
-  /** Read-only for v1.5; derived from interface_address. */
-  customerEndpoint?: string | null | undefined;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** IPv4 prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. */
-  extraPrefixes?:
-    | CfInterconnectsUpdateResponseModifiedInterconnectBgpExtraPrefixesList
-    | null
-    | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type CfInterconnectsUpdateResponseModifiedInterconnectGre =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemGre;
-export type CfInterconnectsUpdateResponseModifiedInterconnectHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type CfInterconnectsUpdateResponseModifiedInterconnectHealthCheckRate =
-  | "low"
-  | "mid"
-  | "high";
-export type CfInterconnectsUpdateResponseModifiedInterconnectHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type CfInterconnectsUpdateResponseModifiedInterconnectHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type CfInterconnectsUpdateResponseModifiedInterconnectHealthCheckType = "reply" | "request";
-export interface CfInterconnectsUpdateResponseModifiedInterconnectHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
-  direction?:
-    | CfInterconnectsUpdateResponseModifiedInterconnectHealthCheckDirection
-    | null
-    | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: CfInterconnectsUpdateResponseModifiedInterconnectHealthCheckRate | null | undefined;
-  /** The source IPv4 address used for bidirectional health checks. Supported only for version 1.5 interconnects. It is required when `direction` is `bidirectional` and must be omitted (and is cleared) when `direction` is `unidirectional`. The address must be within RFC1918 space, the approved link-local range 169.254.240.0/20, or the Cloudflare reserved range 198.41.199.224/27. */
-  source?: string | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: CfInterconnectsUpdateResponseModifiedInterconnectHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: CfInterconnectsUpdateResponseModifiedInterconnectHealthCheckType | null | undefined;
-}
-export interface CfInterconnectsUpdateResponseModifiedInterconnect {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: CfInterconnectsUpdateResponseModifiedInterconnectBgp | null | undefined;
-  /** The name of the interconnect. The name cannot share a name with other tunnels. */
-  coloName?: string | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  /** An optional description of the interconnect. */
-  description?: string | null | undefined;
-  /** Omitted in responses for version 1.5 interconnects. */
-  gre?: CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemGre | null | undefined;
-  healthCheck?: CfInterconnectsUpdateResponseModifiedInterconnectHealthCheck | null | undefined;
-  /** The IPv4 interface address for the interconnect. For MPLS Interconnects, use a /30 or /31 prefix. For GRE Interconnects, a /30 or /31 prefix may be used. Version 1.5 interconnects require a /31 prefix and may also use a prefix from the account's authorized prefixes; otherwise, select the subnet from RFC 1918 or the approved link-local ranges. */
-  interfaceAddress?: string | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** The Maximum Transmission Unit (MTU) in bytes for the interconnect. The minimum value is 576. */
-  mtu?: number | null | undefined;
-  /** The name of the interconnect. The name cannot share a name with other tunnels. */
-  name?: string | null | undefined;
-  /** Immutable interconnect version configured at creation time. One of: */
-  version?: string | null | undefined;
-  /** An identifier that correlates this interconnect with the corresponding V2 CNI interconnect resource. */
-  virtualPortReservationId?: string | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutCfInterconnectResponse {
   modified?: boolean | null | undefined;
-  modifiedInterconnect?: CfInterconnectsUpdateResponseModifiedInterconnect | null | undefined;
+  modifiedInterconnect?: MagicInterconnect | null | undefined;
 }
 export interface StopPcapRequest {
   /** Identifier. */
@@ -6522,44 +4084,64 @@ export interface StopPcapRequest {
   pcapId: string;
 }
 export interface StopPcapResponse {}
-export type AppsUpdateRequestHostnamesList = Array<string>;
-export type AppsUpdateRequestIpSubnetsList = Array<string>;
-export type AppsUpdateRequestSourceSubnetsList = Array<string>;
+export interface UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the DNS Protection rule to update. */
+  ruleId: string;
+  /** The new value for whether to block DNS ANY queries. Optional. */
+  blockAnyQueries?: boolean | undefined;
+  /** The new burst sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity?: string | undefined;
+  /** The new mode for DNS Protection. Optional. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode?: string | undefined;
+  /** The new profile sensitivity. Optional. Recommended setting is 'low'. Must be one of 'low', 'medium', 'high', or 'very_high'. */
+  profileSensitivity?: string | undefined;
+  /** The new rate sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity?: string | undefined;
+}
+export interface UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse {
+  /** Whether to block DNS ANY queries. Defaults to true. */
+  blockAnyQueries: boolean;
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the DNS Protection rule. */
+  createdOn: string;
+  /** The unique ID of the DNS Protection rule. */
+  id: string;
+  /** The mode for DNS Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the DNS Protection rule. */
+  modifiedOn: string;
+  /** The name of the DNS Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The profile sensitivity. Recommended setting is 'low'. Must be one of 'low', 'medium', 'high', or 'very_high'. */
+  profileSensitivity: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
 export interface UpdateAppRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   accountAppId: string;
-  /** FQDNs to associate with traffic decisions. */
-  hostnames?: AppsUpdateRequestHostnamesList | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  ipSubnets?: AppsUpdateRequestIpSubnetsList | undefined;
-  /** Display name for the app. */
+  hostnames?: MagicAppHostnames | undefined;
+  ipSubnets?: MagicAppSubnets | undefined;
   name?: string | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  sourceSubnets?: AppsUpdateRequestSourceSubnetsList | undefined;
-  /** Category of the app. */
+  sourceSubnets?: MagicAppSourceSubnets | undefined;
   type?: string | undefined;
 }
-export type AppsUpdateResponseHostnamesList = Array<string>;
-export type AppsUpdateResponseIpSubnetsList = Array<string>;
-export type AppsUpdateResponseSourceSubnetsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateAppResponse {
-  /** Magic account app ID. */
   accountAppId: string;
-  /** FQDNs to associate with traffic decisions. */
-  hostnames?: AppsUpdateResponseHostnamesList | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  ipSubnets?: AppsUpdateResponseIpSubnetsList | null | undefined;
-  /** Display name for the app. */
+  hostnames?: MagicAppHostnames | null | undefined;
+  ipSubnets?: MagicAppSubnets | null | undefined;
   name?: string | null | undefined;
-  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-  sourceSubnets?: AppsUpdateResponseSourceSubnetsList | null | undefined;
-  /** Category of the app. */
+  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
   type?: string | null | undefined;
 }
-export type UpdateBgpFilterProfileRequestMatchAction = "allow" | "deny";
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
 export type UpdateBgpFilterProfileRequestTargetsList = Array<string>;
 export interface UpdateBgpFilterProfileRequest {
   /** Identifier */
@@ -6568,510 +4150,181 @@ export interface UpdateBgpFilterProfileRequest {
   profileId: string;
   /** Description of the filter profile */
   description?: string | undefined;
-  /** Action to take when a route matches one of the targets in this profile */
-  matchAction?: UpdateBgpFilterProfileRequestMatchAction | (string & {}) | undefined;
+  matchAction?: MagicBgpFilterMatchAction | (string & {}) | undefined;
   /** Friendly name for the filter profile */
   name?: string | undefined;
   /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
   targets?: UpdateBgpFilterProfileRequestTargetsList | undefined;
 }
-export type UpdateBgpFilterProfileResponseMatchAction = "allow" | "deny";
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
 export type UpdateBgpFilterProfileResponseTargetsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateBgpFilterProfileResponse {
-  /** Identifier */
-  id: string;
+  createdOn?: string | null | undefined;
   /** Description of the filter profile */
   description: string;
-  /** Action to take when a route matches one of the targets in this profile */
-  matchAction: UpdateBgpFilterProfileResponseMatchAction;
+  id: string;
+  matchAction: MagicBgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
   /** Friendly name for the filter profile */
   name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N &lt;= X &lt;= Y &lt;= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
   targets: UpdateBgpFilterProfileResponseTargetsList;
-  createdOn?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
 }
-export type ConnectorsUpdateRequestInterruptWindowDaysOfWeekItem =
-  | "Sunday"
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday";
-export type ConnectorsUpdateRequestInterruptWindowDaysOfWeekList = Array<
-  ConnectorsUpdateRequestInterruptWindowDaysOfWeekItem | (string & {})
+/** Allowed days of the week for upgrades. Default is all days. */
+export type UpdateConnectorRequestInterruptWindowDaysOfWeekList = Array<
+  MconnDayOfWeek | (string & {})
 >;
-export type ConnectorsUpdateRequestInterruptWindowEmbargoDatesList = Array<string>;
+/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
+export type UpdateConnectorRequestInterruptWindowEmbargoDatesList = Array<string>;
 export interface UpdateConnectorRequest {
   accountId: string;
   connectorId: string;
   activated?: boolean | undefined;
   /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek?: ConnectorsUpdateRequestInterruptWindowDaysOfWeekList | undefined;
+  interruptWindowDaysOfWeek?: UpdateConnectorRequestInterruptWindowDaysOfWeekList | undefined;
   interruptWindowDurationHours?: number | undefined;
   /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates?: ConnectorsUpdateRequestInterruptWindowEmbargoDatesList | undefined;
+  interruptWindowEmbargoDates?: UpdateConnectorRequestInterruptWindowEmbargoDatesList | undefined;
   interruptWindowHourOfDay?: number | undefined;
   notes?: string | undefined;
+  timezone?: string | undefined;
   /** When true, regenerate license key for the connector. */
   provisionLicense?: boolean | undefined;
-  timezone?: string | undefined;
 }
-export type ConnectorsUpdateResponseInterruptWindowDaysOfWeekItem =
-  | "Sunday"
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday";
-export type ConnectorsUpdateResponseInterruptWindowDaysOfWeekList =
-  Array<ConnectorsUpdateResponseInterruptWindowDaysOfWeekItem>;
-export type ConnectorsUpdateResponseInterruptWindowEmbargoDatesList = Array<string>;
-export type ConnectorsUpdateResponseDeviceType = "MANAGED" | "LICENSED";
-export interface ConnectorsUpdateResponseDevice {
-  id: string;
-  serialNumber?: string | null | undefined;
-  type?: ConnectorsUpdateResponseDeviceType | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Allowed days of the week for upgrades. Default is all days. */
+export type UpdateConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
+/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
+export type UpdateConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
 export interface UpdateConnectorResponse {
-  id: string;
   activated: boolean;
+  device?: MconnCustomerDevice | null | undefined;
+  id: string;
   /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: ConnectorsUpdateResponseInterruptWindowDaysOfWeekList;
+  interruptWindowDaysOfWeek: UpdateConnectorResponseInterruptWindowDaysOfWeekList;
   interruptWindowDurationHours: number;
   /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: ConnectorsUpdateResponseInterruptWindowEmbargoDatesList;
+  interruptWindowEmbargoDates: UpdateConnectorResponseInterruptWindowEmbargoDatesList;
   interruptWindowHourOfDay: number;
-  lastUpdated: string;
-  notes: string;
-  timezone: string;
-  device?: ConnectorsUpdateResponseDevice | null | undefined;
   lastHeartbeat?: string | null | undefined;
   lastSeenVersion?: string | null | undefined;
+  lastUpdated: string;
   licenseKey?: string | Redacted.Redacted<string> | null | undefined;
-}
-export type GreTunnelsUpdateRequestHealthCheckDirection = "unidirectional" | "bidirectional";
-export type GreTunnelsUpdateRequestHealthCheckRate = "low" | "mid" | "high";
-export type GreTunnelsUpdateRequestHealthCheckTargetMagicHealthCheckTarget =
-  GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsUpdateRequestHealthCheckTarget =
-  | string
-  | GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsUpdateRequestHealthCheckType = "reply" | "request";
-export interface GreTunnelsUpdateRequestHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: GreTunnelsUpdateRequestHealthCheckDirection | (string & {}) | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: GreTunnelsUpdateRequestHealthCheckRate | (string & {}) | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: GreTunnelsUpdateRequestHealthCheckTarget | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: GreTunnelsUpdateRequestHealthCheckType | (string & {}) | undefined;
+  notes: string;
+  timezone: string;
 }
 export interface UpdateGreTunnelRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   greTunnelId: string;
-  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
-  cloudflareGreEndpoint: string;
-  /** The IP address assigned to the customer side of the GRE tunnel. */
-  customerGreEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | undefined;
-  /** An optional description of the GRE tunnel. */
+  cloudflareGreEndpoint: string;
+  customerGreEndpoint: string;
   description?: string | undefined;
-  healthCheck?: GreTunnelsUpdateRequestHealthCheck | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
+  healthCheck?: MagicTunnelHealthCheckInput | undefined;
+  interfaceAddress: string;
   interfaceAddress6?: string | undefined;
-  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
   mtu?: number | undefined;
-  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
+  name: string;
   ttl?: number | undefined;
+  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type GreTunnelsUpdateResponseModifiedGreTunnelBgpExtraPrefixesList = Array<string>;
-export interface GreTunnelsUpdateResponseModifiedGreTunnelBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: GreTunnelsUpdateResponseModifiedGreTunnelBgpExtraPrefixesList | null | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type GreTunnelsUpdateResponseModifiedGreTunnelBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface GreTunnelsUpdateResponseModifiedGreTunnelBgpStatus {
-  state: GreTunnelsUpdateResponseModifiedGreTunnelBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type GreTunnelsUpdateResponseModifiedGreTunnelHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type GreTunnelsUpdateResponseModifiedGreTunnelHealthCheckRate = "low" | "mid" | "high";
-export type GreTunnelsUpdateResponseModifiedGreTunnelHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsUpdateResponseModifiedGreTunnelHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type GreTunnelsUpdateResponseModifiedGreTunnelHealthCheckType = "reply" | "request";
-export interface GreTunnelsUpdateResponseModifiedGreTunnelHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: GreTunnelsUpdateResponseModifiedGreTunnelHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: GreTunnelsUpdateResponseModifiedGreTunnelHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: GreTunnelsUpdateResponseModifiedGreTunnelHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: GreTunnelsUpdateResponseModifiedGreTunnelHealthCheckType | null | undefined;
-}
-export interface GreTunnelsUpdateResponseModifiedGreTunnel {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
-  cloudflareGreEndpoint: string;
-  /** The IP address assigned to the customer side of the GRE tunnel. */
-  customerGreEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: GreTunnelsUpdateResponseModifiedGreTunnelBgp | null | undefined;
-  bgpStatus?: GreTunnelsUpdateResponseModifiedGreTunnelBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  /** An optional description of the GRE tunnel. */
-  description?: string | null | undefined;
-  healthCheck?: GreTunnelsUpdateResponseModifiedGreTunnelHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
-  mtu?: number | null | undefined;
-  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
-  ttl?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateGreTunnelResponse {
   modified?: boolean | null | undefined;
-  modifiedGreTunnel?: GreTunnelsUpdateResponseModifiedGreTunnel | null | undefined;
-}
-export type IpsecTunnelsUpdateRequestBgpExtraPrefixesList = Array<string>;
-export interface IpsecTunnelsUpdateRequestBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: IpsecTunnelsUpdateRequestBgpExtraPrefixesList | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | undefined;
-}
-export type IpsecTunnelsUpdateRequestCustomRemoteIdentities =
-  IpsecTunnelsCreateRequestCustomRemoteIdentities;
-export type IpsecTunnelsUpdateRequestHealthCheckDirection = "unidirectional" | "bidirectional";
-export type IpsecTunnelsUpdateRequestHealthCheckRate = "low" | "mid" | "high";
-export type IpsecTunnelsUpdateRequestHealthCheckTargetMagicHealthCheckTarget =
-  GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsUpdateRequestHealthCheckTarget =
-  | string
-  | GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsUpdateRequestHealthCheckType = "reply" | "request";
-export interface IpsecTunnelsUpdateRequestHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: IpsecTunnelsUpdateRequestHealthCheckDirection | (string & {}) | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: IpsecTunnelsUpdateRequestHealthCheckRate | (string & {}) | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: IpsecTunnelsUpdateRequestHealthCheckTarget | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: IpsecTunnelsUpdateRequestHealthCheckType | (string & {}) | undefined;
+  modifiedGreTunnel?: MagicGreTunnel | null | undefined;
 }
 export interface UpdateIpsecTunnelRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   ipsecTunnelId: string;
-  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
-  cloudflareEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
-  name: string;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | undefined;
-  bgp?: IpsecTunnelsUpdateRequestBgp | undefined;
-  customRemoteIdentities?: IpsecTunnelsCreateRequestCustomRemoteIdentities | undefined;
-  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
+  bgp?: MagicBgpConfig | undefined;
+  cloudflareEndpoint: string;
+  customRemoteIdentities?: MagicCustomRemoteIdentities | undefined;
   customerEndpoint?: string | undefined;
-  /** An optional description forthe IPsec tunnel. */
   description?: string | undefined;
-  healthCheck?: IpsecTunnelsUpdateRequestHealthCheck | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
+  healthCheck?: MagicTunnelHealthCheckInput | undefined;
+  interfaceAddress: string;
   interfaceAddress6?: string | undefined;
-  /** A randomly generated or provided string for use in the IPsec tunnel. */
-  psk?: string | undefined;
-  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
+  name: string;
+  psk?: string | Redacted.Redacted<string> | undefined;
   replayProtection?: boolean | undefined;
+  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type IpsecTunnelsUpdateResponseModifiedIpsecTunnelBgpExtraPrefixesList = Array<string>;
-export interface IpsecTunnelsUpdateResponseModifiedIpsecTunnelBgp {
-  /** ASN used on the customer end of the BGP session */
-  customerAsn: number;
-  /** ID of the BGP filter profile applied to routes advertised to the customer. */
-  exportFilterId?: string | null | undefined;
-  /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?:
-    | IpsecTunnelsUpdateResponseModifiedIpsecTunnelBgpExtraPrefixesList
-    | null
-    | undefined;
-  /** ID of the BGP filter profile applied to routes received from the customer. */
-  importFilterId?: string | null | undefined;
-  /** MD5 key to use for session authentication. */
-  md5Key?: string | null | undefined;
-}
-export type IpsecTunnelsUpdateResponseModifiedIpsecTunnelBgpStatusState =
-  | "BGP_DOWN"
-  | "BGP_UP"
-  | "BGP_ESTABLISHING";
-export interface IpsecTunnelsUpdateResponseModifiedIpsecTunnelBgpStatus {
-  state: IpsecTunnelsUpdateResponseModifiedIpsecTunnelBgpStatusState;
-  tcpEstablished: boolean;
-  updatedAt: string;
-  bgpState?: string | null | undefined;
-  cfSpeakerIp?: string | null | undefined;
-  cfSpeakerPort?: number | null | undefined;
-  customerSpeakerIp?: string | null | undefined;
-  customerSpeakerPort?: number | null | undefined;
-}
-export type IpsecTunnelsUpdateResponseModifiedIpsecTunnelCustomRemoteIdentities =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities;
-export type IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheckDirection =
-  | "unidirectional"
-  | "bidirectional";
-export type IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheckRate = "low" | "mid" | "high";
-export type IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheckTargetMagicHealthCheckTarget =
-  CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheckTarget =
-  | string
-  | CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget;
-export type IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheckType = "reply" | "request";
-export interface IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheck {
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheckDirection | null | undefined;
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | null | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheckRate | null | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheckTarget | null | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheckType | null | undefined;
-}
-export type IpsecTunnelsUpdateResponseModifiedIpsecTunnelPskMetadata =
-  IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata;
-export interface IpsecTunnelsUpdateResponseModifiedIpsecTunnel {
-  /** Identifier */
-  id: string;
-  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
-  cloudflareEndpoint: string;
-  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
-  interfaceAddress: string;
-  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
-  name: string;
-  /** When `true`, the tunnel can use a null-cipher (`ENCR_NULL`) in the ESP tunnel (Phase 2). */
-  allowNullCipher?: boolean | null | undefined;
-  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
-  automaticReturnRouting?: boolean | null | undefined;
-  bgp?: IpsecTunnelsUpdateResponseModifiedIpsecTunnelBgp | null | undefined;
-  bgpStatus?: IpsecTunnelsUpdateResponseModifiedIpsecTunnelBgpStatus | null | undefined;
-  /** The date and time the tunnel was created. */
-  createdOn?: string | null | undefined;
-  customRemoteIdentities?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities
-    | null
-    | undefined;
-  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
-  customerEndpoint?: string | null | undefined;
-  /** An optional description forthe IPsec tunnel. */
-  description?: string | null | undefined;
-  healthCheck?: IpsecTunnelsUpdateResponseModifiedIpsecTunnelHealthCheck | null | undefined;
-  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
-  interfaceAddress6?: string | null | undefined;
-  /** The date and time the tunnel was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** The PSK metadata that includes when the PSK was generated. */
-  pskMetadata?:
-    | IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata
-    | null
-    | undefined;
-  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
-  replayProtection?: boolean | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateIpsecTunnelResponse {
   modified?: boolean | null | undefined;
-  modifiedIpsecTunnel?: IpsecTunnelsUpdateResponseModifiedIpsecTunnel | null | undefined;
+  modifiedIpsecTunnel?: MagicIpsecTunnel | null | undefined;
 }
-export type RoutesUpdateRequestScopeColoNamesList = Array<string>;
-export type RoutesUpdateRequestScopeColoRegionsList = Array<string>;
-export interface RoutesUpdateRequestScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesUpdateRequestScopeColoNamesList | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesUpdateRequestScopeColoRegionsList | undefined;
+/** Tunnels to add to the group */
+export type UpdateRedundancyGroupRequestMembersList = Array<MagicRedundancyMemberRequest>;
+export interface UpdateRedundancyGroupRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  redundancyGroupId: string;
+  /** Optional description */
+  description?: string | undefined;
+  /** Tunnels to add to the group */
+  members?: UpdateRedundancyGroupRequestMembersList | undefined;
+  /** Human-readable name for the redundancy group */
+  name: string;
+}
+export interface UpdateRedundancyGroupResponse {
+  createdOn?: string | null | undefined;
+  /** Optional description */
+  description?: string | null | undefined;
+  /** Redundancy group identifier */
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** Human-readable name */
+  name?: string | null | undefined;
 }
 export interface UpdateRouteRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   routeId: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** An optional human provided description of the static route. */
   description?: string | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesUpdateRequestScope | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
+  nexthop: string;
+  prefix: string;
+  priority: number;
+  scope?: MagicScope | undefined;
   weight?: number | undefined;
 }
-export type RoutesUpdateResponseModifiedRouteScopeColoNamesList = Array<string>;
-export type RoutesUpdateResponseModifiedRouteScopeColoRegionsList = Array<string>;
-export interface RoutesUpdateResponseModifiedRouteScope {
-  /** List of colo names for the ECMP scope. */
-  coloNames?: RoutesUpdateResponseModifiedRouteScopeColoNamesList | null | undefined;
-  /** List of colo regions for the ECMP scope. */
-  coloRegions?: RoutesUpdateResponseModifiedRouteScopeColoRegionsList | null | undefined;
-}
-export interface RoutesUpdateResponseModifiedRoute {
-  /** Identifier */
-  id: string;
-  /** The next-hop IP Address for the static route. */
-  nexthop: string;
-  /** IP Prefix in Classless Inter-Domain Routing format. */
-  prefix: string;
-  /** Priority of the static route. */
-  priority: number;
-  /** When the route was created. */
-  createdOn?: string | null | undefined;
-  /** An optional human provided description of the static route. */
-  description?: string | null | undefined;
-  /** When the route was last modified. */
-  modifiedOn?: string | null | undefined;
-  /** Used only for ECMP routes. */
-  scope?: RoutesUpdateResponseModifiedRouteScope | null | undefined;
-  /** Optional weight of the ECMP scope - if provided. */
-  weight?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateRouteResponse {
   modified?: boolean | null | undefined;
-  modifiedRoute?: RoutesUpdateResponseModifiedRoute | null | undefined;
+  modifiedRoute?: MagicRoute | null | undefined;
 }
-export type SitesUpdateRequestLocation = SitesCreateRequestLocation;
 export interface UpdateSiteRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
-  /** Magic Connector identifier tag. */
   connectorId?: string | undefined;
   description?: string | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | undefined;
-  /** Location of site in latitude and longitude. */
-  location?: SitesCreateRequestLocation | undefined;
-  /** The name of the site. */
+  location?: MagicSiteLocation | undefined;
   name?: string | undefined;
-  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | undefined;
 }
-export type SitesUpdateResponseLocation = SitesCreateResponseLocation;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateSiteResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Magic Connector identifier tag. */
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
-  /** Location of site in latitude and longitude. */
-  location?: SitesCreateResponseLocation | null | undefined;
-  /** The name of the site. */
+  id?: string | null | undefined;
+  location?: MagicSiteLocation | null | undefined;
   name?: string | null | undefined;
-  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
-export type SitesAclsUpdateRequestLan1PortRangesList = Array<string>;
-export type SitesAclsUpdateRequestLan1PortsList = Array<number>;
-export type SitesAclsUpdateRequestLan1SubnetsList = Array<string>;
-export interface SitesAclsUpdateRequestLan1 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsUpdateRequestLan1PortRangesList | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsUpdateRequestLan1PortsList | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsUpdateRequestLan1SubnetsList | undefined;
-}
-export type SitesAclsUpdateRequestLan2PortRangesList = Array<string>;
-export type SitesAclsUpdateRequestLan2PortsList = Array<number>;
-export type SitesAclsUpdateRequestLan2SubnetsList = Array<string>;
-export interface SitesAclsUpdateRequestLan2 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsUpdateRequestLan2PortRangesList | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsUpdateRequestLan2PortsList | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsUpdateRequestLan2SubnetsList | undefined;
-}
-export type SitesAclsUpdateRequestProtocolsItem = "tcp" | "udp" | "icmp";
-export type SitesAclsUpdateRequestProtocolsList = Array<
-  SitesAclsUpdateRequestProtocolsItem | (string & {})
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type UpdateSiteAclRequestProtocolsItem = "tcp" | "udp" | "icmp";
+export type UpdateSiteAclRequestProtocolsList = Array<
+  UpdateSiteAclRequestProtocolsItem | (string & {})
 >;
 export interface UpdateSiteAclRequest {
   /** Identifier */
@@ -7082,121 +4335,31 @@ export interface UpdateSiteAclRequest {
   aclId: string;
   /** Description for the ACL. */
   description?: string | undefined;
-  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | undefined;
-  lan_1?: SitesAclsUpdateRequestLan1 | undefined;
-  lan_2?: SitesAclsUpdateRequestLan2 | undefined;
+  lan_1?: MagicLanAclConfiguration | undefined;
+  lan_2?: MagicLanAclConfiguration | undefined;
   /** The name of the ACL. */
   name?: string | undefined;
-  protocols?: SitesAclsUpdateRequestProtocolsList | undefined;
-  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  protocols?: UpdateSiteAclRequestProtocolsList | undefined;
   unidirectional?: boolean | undefined;
 }
-export type SitesAclsUpdateResponseLan1PortRangesList = Array<string>;
-export type SitesAclsUpdateResponseLan1PortsList = Array<number>;
-export type SitesAclsUpdateResponseLan1SubnetsList = Array<string>;
-export interface SitesAclsUpdateResponseLan1 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsUpdateResponseLan1PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsUpdateResponseLan1PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsUpdateResponseLan1SubnetsList | null | undefined;
-}
-export type SitesAclsUpdateResponseLan2PortRangesList = Array<string>;
-export type SitesAclsUpdateResponseLan2PortsList = Array<number>;
-export type SitesAclsUpdateResponseLan2SubnetsList = Array<string>;
-export interface SitesAclsUpdateResponseLan2 {
-  /** The identifier for the LAN you want to create an ACL policy with. */
-  lanId: string;
-  /** The name of the LAN based on the provided lan_id. */
-  lanName?: string | null | undefined;
-  /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: SitesAclsUpdateResponseLan2PortRangesList | null | undefined;
-  /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: SitesAclsUpdateResponseLan2PortsList | null | undefined;
-  /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: SitesAclsUpdateResponseLan2SubnetsList | null | undefined;
-}
-export type SitesAclsUpdateResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type SitesAclsUpdateResponseProtocolsList = Array<SitesAclsUpdateResponseProtocolsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type UpdateSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
+export type UpdateSiteAclResponseProtocolsList = Array<UpdateSiteAclResponseProtocolsItem>;
 export interface UpdateSiteAclResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   /** Description for the ACL. */
   description?: string | null | undefined;
-  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
-  lan_1?: SitesAclsUpdateResponseLan1 | null | undefined;
-  lan_2?: SitesAclsUpdateResponseLan2 | null | undefined;
+  id?: string | null | undefined;
+  lan_1?: MagicLanAclConfiguration | null | undefined;
+  lan_2?: MagicLanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: SitesAclsUpdateResponseProtocolsList | null | undefined;
-  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  protocols?: UpdateSiteAclResponseProtocolsList | null | undefined;
   unidirectional?: boolean | null | undefined;
 }
-export type SitesLansUpdateRequestNat = SitesLansCreateRequestNat;
-export type SitesLansUpdateRequestRemoteSubnetsItem = SitesLansCreateRequestRemoteSubnetsItem;
-export type SitesLansUpdateRequestRemoteSubnetsList =
-  Array<SitesLansCreateRequestRemoteSubnetsItem>;
-export type SitesLansUpdateRequestRoutedSubnetsItemNat = SitesLansCreateRequestNat;
-export type SitesLansUpdateRequestRoutedSubnetsItem = SitesLansCreateRequestRoutedSubnetsItem;
-export type SitesLansUpdateRequestRoutedSubnetsList =
-  Array<SitesLansCreateRequestRoutedSubnetsItem>;
-export type SitesLansUpdateRequestStaticAddressingDhcpRelayServerAddressesList = Array<string>;
-export interface SitesLansUpdateRequestStaticAddressingDhcpRelay {
-  /** List of DHCP server IPs. */
-  serverAddresses?: SitesLansUpdateRequestStaticAddressingDhcpRelayServerAddressesList | undefined;
-}
-export type SitesLansUpdateRequestStaticAddressingDhcpServerDhcpOptionsItemType =
-  | "text"
-  | "hex"
-  | "ip"
-  | "byte"
-  | "short"
-  | "integer";
-export interface SitesLansUpdateRequestStaticAddressingDhcpServerDhcpOptionsItem {
-  /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
-  code: number;
-  /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: SitesLansUpdateRequestStaticAddressingDhcpServerDhcpOptionsItemType | (string & {});
-  /** The option value, interpreted according to the type field. */
-  value: string;
-}
-export type SitesLansUpdateRequestStaticAddressingDhcpServerDhcpOptionsList =
-  Array<SitesLansUpdateRequestStaticAddressingDhcpServerDhcpOptionsItem>;
-export type SitesLansUpdateRequestStaticAddressingDhcpServerDnsServersList = Array<string>;
-export type SitesLansUpdateRequestStaticAddressingDhcpServerReservationsMap = {
-  [key: string]: unknown | undefined;
-};
-export interface SitesLansUpdateRequestStaticAddressingDhcpServer {
-  /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?: SitesLansUpdateRequestStaticAddressingDhcpServerDhcpOptionsList | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolEnd?: string | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolStart?: string | undefined;
-  /** A valid IPv4 address. */
-  dnsServer?: string | undefined;
-  dnsServers?: SitesLansUpdateRequestStaticAddressingDhcpServerDnsServersList | undefined;
-  /** Mapping of MAC addresses to IP addresses */
-  reservations?: SitesLansUpdateRequestStaticAddressingDhcpServerReservationsMap | undefined;
-}
-export interface SitesLansUpdateRequestStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
-  address: string;
-  dhcpRelay?: SitesLansUpdateRequestStaticAddressingDhcpRelay | undefined;
-  dhcpServer?: SitesLansUpdateRequestStaticAddressingDhcpServer | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  secondaryAddress?: string | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  virtualAddress?: string | undefined;
-}
+export type UpdateSiteLanRequestRemoteSubnetsList = Array<MagicRemoteSubnet>;
+export type UpdateSiteLanRequestRoutedSubnetsList = Array<MagicRoutedSubnet>;
 export interface UpdateSiteLanRequest {
   /** Identifier */
   accountId: string;
@@ -7212,102 +4375,33 @@ export interface UpdateSiteLanRequest {
   /** mark true to use this LAN for source-based prioritized traffic */
   isPrioritized?: boolean | undefined;
   name?: string | undefined;
-  nat?: SitesLansCreateRequestNat | undefined;
+  nat?: MagicNat | undefined;
   physport?: number | undefined;
-  remoteSubnets?: SitesLansUpdateRequestRemoteSubnetsList | undefined;
-  routedSubnets?: SitesLansUpdateRequestRoutedSubnetsList | undefined;
-  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-  staticAddressing?: SitesLansUpdateRequestStaticAddressing | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  remoteSubnets?: UpdateSiteLanRequestRemoteSubnetsList | undefined;
+  routedSubnets?: UpdateSiteLanRequestRoutedSubnetsList | undefined;
+  staticAddressing?: MagicLanStaticAddressing | undefined;
   vlanTag?: number | undefined;
 }
-export type SitesLansUpdateResponseNat = SitesLansCreateResultItemNat;
-export type SitesLansUpdateResponseRemoteSubnetsItem = SitesLansCreateRequestRemoteSubnetsItem;
-export type SitesLansUpdateResponseRemoteSubnetsList =
-  Array<SitesLansCreateRequestRemoteSubnetsItem>;
-export type SitesLansUpdateResponseRoutedSubnetsItemNat = SitesLansCreateResultItemNat;
-export type SitesLansUpdateResponseRoutedSubnetsItem = SitesLansCreateResultItemRoutedSubnetsItem;
-export type SitesLansUpdateResponseRoutedSubnetsList =
-  Array<SitesLansCreateResultItemRoutedSubnetsItem>;
-export type SitesLansUpdateResponseStaticAddressingDhcpRelayServerAddressesList = Array<string>;
-export interface SitesLansUpdateResponseStaticAddressingDhcpRelay {
-  /** List of DHCP server IPs. */
-  serverAddresses?:
-    | SitesLansUpdateResponseStaticAddressingDhcpRelayServerAddressesList
-    | null
-    | undefined;
-}
-export type SitesLansUpdateResponseStaticAddressingDhcpServerDhcpOptionsItemType =
-  | "text"
-  | "hex"
-  | "ip"
-  | "byte"
-  | "short"
-  | "integer";
-export interface SitesLansUpdateResponseStaticAddressingDhcpServerDhcpOptionsItem {
-  /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
-  code: number;
-  /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: SitesLansUpdateResponseStaticAddressingDhcpServerDhcpOptionsItemType;
-  /** The option value, interpreted according to the type field. */
-  value: string;
-}
-export type SitesLansUpdateResponseStaticAddressingDhcpServerDhcpOptionsList =
-  Array<SitesLansUpdateResponseStaticAddressingDhcpServerDhcpOptionsItem>;
-export type SitesLansUpdateResponseStaticAddressingDhcpServerDnsServersList = Array<string>;
-export type SitesLansUpdateResponseStaticAddressingDhcpServerReservationsMap = {
-  [key: string]: unknown | undefined;
-};
-export interface SitesLansUpdateResponseStaticAddressingDhcpServer {
-  /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?: SitesLansUpdateResponseStaticAddressingDhcpServerDhcpOptionsList | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolEnd?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dhcpPoolStart?: string | null | undefined;
-  /** A valid IPv4 address. */
-  dnsServer?: string | null | undefined;
-  dnsServers?: SitesLansUpdateResponseStaticAddressingDhcpServerDnsServersList | null | undefined;
-  /** Mapping of MAC addresses to IP addresses */
-  reservations?:
-    | SitesLansUpdateResponseStaticAddressingDhcpServerReservationsMap
-    | null
-    | undefined;
-}
-export interface SitesLansUpdateResponseStaticAddressing {
-  /** A valid CIDR notation representing an IP range. */
-  address: string;
-  dhcpRelay?: SitesLansUpdateResponseStaticAddressingDhcpRelay | null | undefined;
-  dhcpServer?: SitesLansUpdateResponseStaticAddressingDhcpServer | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  secondaryAddress?: string | null | undefined;
-  /** A valid CIDR notation representing an IP range. */
-  virtualAddress?: string | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type UpdateSiteLanResponseRemoteSubnetsList = Array<MagicRemoteSubnet>;
+export type UpdateSiteLanResponseRoutedSubnetsList = Array<MagicRoutedSubnet>;
 export interface UpdateSiteLanResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   bondId?: number | null | undefined;
   /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
   haLink?: boolean | null | undefined;
+  id?: string | null | undefined;
   /** mark true to use this LAN for source-based breakout traffic */
   isBreakout?: boolean | null | undefined;
   /** mark true to use this LAN for source-based prioritized traffic */
   isPrioritized?: boolean | null | undefined;
   name?: string | null | undefined;
-  nat?: SitesLansCreateResultItemNat | null | undefined;
+  nat?: MagicNat | null | undefined;
   physport?: number | null | undefined;
-  remoteSubnets?: SitesLansUpdateResponseRemoteSubnetsList | null | undefined;
-  routedSubnets?: SitesLansUpdateResponseRoutedSubnetsList | null | undefined;
-  /** Identifier */
+  remoteSubnets?: UpdateSiteLanResponseRemoteSubnetsList | null | undefined;
+  routedSubnets?: UpdateSiteLanResponseRoutedSubnetsList | null | undefined;
   siteId?: string | null | undefined;
-  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-  staticAddressing?: SitesLansUpdateResponseStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicLanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
 }
-export type UpdateSitesAppConfigurationRequestPreferredWansList = Array<string>;
 export interface UpdateSitesAppConfigurationRequest {
   /** Identifier */
   accountId: string;
@@ -7315,53 +4409,43 @@ export interface UpdateSitesAppConfigurationRequest {
   siteId: string;
   /** Identifier */
   appConfigId: string;
-  /** Magic account app ID. */
   accountAppId?: string | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
   breakout?: boolean | undefined;
-  /** Managed app ID. */
   managedAppId?: string | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: UpdateSitesAppConfigurationRequestPreferredWansList | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
+  preferredWans?: MagicAppBreakoutPreferredWansInput | undefined;
   priority?: number | undefined;
 }
-export type UpdateSitesAppConfigurationResultAccountAppPreferredWansList = Array<string>;
-export interface UpdateSitesAppConfigurationResultAccountApp {
-  /** Magic account app ID. */
-  accountAppId: string;
+export type UpdateSitesAppConfigurationResponse = MagicAppConfig;
+export interface UpdateSitesNetflowConfigRequest {
   /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
-  breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: UpdateSitesAppConfigurationResultAccountAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
-  priority?: number | null | undefined;
+  accountId: string;
   /** Identifier */
-  siteId?: string | null | undefined;
+  siteId: string;
+  /** Timeout in seconds for active flows. */
+  activeTimeout?: number | undefined;
+  /** IPv4 address of the NetFlow collector. */
+  collectorIp?: string | undefined;
+  /** UDP port of the NetFlow collector. */
+  collectorPort?: number | undefined;
+  /** Timeout in seconds for inactive flows. */
+  inactiveTimeout?: number | undefined;
+  /** Sampling rate for NetFlow records (1 = every packet). */
+  samplingRate?: number | undefined;
 }
-export type UpdateSitesAppConfigurationResultManagedAppPreferredWansList = Array<string>;
-export interface UpdateSitesAppConfigurationResultManagedApp {
-  /** Managed app ID. */
-  managedAppId: string;
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
-  breakout?: boolean | null | undefined;
-  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-  preferredWans?: UpdateSitesAppConfigurationResultManagedAppPreferredWansList | null | undefined;
-  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
-  priority?: number | null | undefined;
-  /** Identifier */
-  siteId?: string | null | undefined;
+export interface UpdateSitesNetflowConfigResponse {
+  /** Timeout in seconds for active flows (defaults to 30). */
+  activeTimeout?: number | null | undefined;
+  /** IPv4 address of the NetFlow collector. */
+  collectorIp: string;
+  /** UDP port of the NetFlow collector (defaults to 2055). */
+  collectorPort?: number | null | undefined;
+  /** Timeout in seconds for inactive flows (defaults to 15). */
+  inactiveTimeout?: number | null | undefined;
+  /** Sampling rate for NetFlow records (1 = every packet, 1000 = 1 in 1000 packets). Defaults to 1. */
+  samplingRate?: number | null | undefined;
 }
-export type UpdateSitesAppConfigurationResult =
-  | UpdateSitesAppConfigurationResultAccountApp
-  | UpdateSitesAppConfigurationResultManagedApp;
-export type UpdateSitesAppConfigurationResponse = UpdateSitesAppConfigurationResult;
-export type SitesWansUpdateRequestHealthCheckRate = "low" | "mid" | "high";
-export type SitesWansUpdateRequestStaticAddressing = SitesWansEditRequestStaticAddressing;
+/** Magic WAN health check rate for tunnels created on this link. */
+export type UpdateSiteWanRequestHealthCheckRate = "low" | "mid" | "high";
 export interface UpdateSiteWanRequest {
   /** Identifier */
   accountId: string;
@@ -7370,28 +4454,24 @@ export interface UpdateSiteWanRequest {
   /** Identifier */
   wanId: string;
   /** Magic WAN health check rate for tunnels created on this link. */
-  healthCheckRate?: SitesWansUpdateRequestHealthCheckRate | (string & {}) | undefined;
-  loadBalanceInnerFlows?: boolean | undefined;
+  healthCheckRate?: UpdateSiteWanRequestHealthCheckRate | (string & {}) | undefined;
+  loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | undefined;
   physport?: number | undefined;
   priority?: number | undefined;
   /** Provisioned download rate of the WAN circuit in kilobits per second. Set to null to remove it. */
-  provisionedDownloadKbps?: number | undefined;
+  provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. Set to null to remove it. */
-  provisionedUploadKbps?: number | undefined;
-  /** Static addressing configuration. PATCH updates only the fields provided, and PUT replaces the configuration. */
-  staticAddressing?: SitesWansEditRequestStaticAddressing | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  provisionedUploadKbps?: number | null | undefined;
+  staticAddressing?: MagicWanStaticAddressingUpdate | undefined;
   vlanTag?: number | undefined;
 }
-export type SitesWansUpdateResponseHealthCheckRate = "low" | "mid" | "high";
-export type SitesWansUpdateResponseStaticAddressing = SitesWansCreateResultItemStaticAddressing;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
+export type UpdateSiteWanResponseHealthCheckRate = "low" | "mid" | "high";
 export interface UpdateSiteWanResponse {
-  /** Identifier */
-  id?: string | null | undefined;
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
-  healthCheckRate?: SitesWansUpdateResponseHealthCheckRate | null | undefined;
+  healthCheckRate?: UpdateSiteWanResponseHealthCheckRate | null | undefined;
+  id?: string | null | undefined;
   loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | null | undefined;
   physport?: number | null | undefined;
@@ -7401,47 +4481,62 @@ export interface UpdateSiteWanResponse {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | null | undefined;
-  /** Identifier */
   siteId?: string | null | undefined;
-  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
-  staticAddressing?: SitesWansCreateResultItemStaticAddressing | null | undefined;
-  /** VLAN ID. Use zero for untagged. */
+  staticAddressing?: MagicWanStaticAddressing | null | undefined;
   vlanTag?: number | null | undefined;
 }
 export interface ValidatePcapOwnershipRequest {
   /** Identifier. */
   accountId: string;
-  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf: string;
-  /** The ownership challenge filename stored in the bucket. */
   ownershipChallenge: string;
 }
-export type PcapsOwnershipValidateResponseStatus = "pending" | "success" | "failed";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The status of the ownership challenge. Can be pending, success or failed. */
+export type ValidatePcapOwnershipResponseStatus = "pending" | "success" | "failed";
 export interface ValidatePcapOwnershipResponse {
+  destinationConf: string;
+  filename: string;
   /** The bucket ID associated with the packet captures API. */
   id: string;
-  /** The full URI for the bucket. This field only applies to `full` packet captures. */
-  destinationConf: string;
-  /** The ownership challenge filename stored in the bucket. */
-  filename: string;
   /** The status of the ownership challenge. Can be pending, success or failed. */
-  status: PcapsOwnershipValidateResponseStatus;
+  status: ValidatePcapOwnershipResponseStatus;
   /** The RFC 3339 timestamp when the bucket was added to packet captures API. */
   submitted: string;
   /** The RFC 3339 timestamp when the bucket was validated. */
   validated?: string | null | undefined;
 }
+export type AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteError = CloudflareOpError;
+/** Delete all DNS Protection rules. Delete all DNS Protection rules for an account. */
+export const advancedDnsProtectionConfigsDnsProtectionRulesBulkDelete: API.OperationMethod<
+  AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteRequest,
+  AdvancedDdosProtectionApiResponseCommon,
+  AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    672,
+    __c21,
+    0,
+  ) as any as S.Schema<AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteRequest>,
+  output: __S(707, __c22, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDelete",
+}));
+
 export type BulkPutCfInterconnectsError = CloudflareOpError;
-/** Updates multiple interconnects associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Update multiple interconnects Updates multiple interconnects associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const bulkPutCfInterconnects: API.OperationMethod<
   BulkPutCfInterconnectsRequest,
   BulkPutCfInterconnectsResponse,
   BulkPutCfInterconnectsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<BulkPutCfInterconnectsRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<BulkPutCfInterconnectsResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<BulkPutCfInterconnectsRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<BulkPutCfInterconnectsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7451,15 +4546,15 @@ export const bulkPutCfInterconnects: API.OperationMethod<
 }));
 
 export type BulkPutGreTunnelsError = CloudflareOpError;
-/** Updates multiple GRE tunnels. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Update multiple GRE tunnels Updates multiple GRE tunnels. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const bulkPutGreTunnels: API.OperationMethod<
   BulkPutGreTunnelsRequest,
   BulkPutGreTunnelsResponse,
   BulkPutGreTunnelsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<BulkPutGreTunnelsRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<BulkPutGreTunnelsResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<BulkPutGreTunnelsRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<BulkPutGreTunnelsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7469,15 +4564,15 @@ export const bulkPutGreTunnels: API.OperationMethod<
 }));
 
 export type BulkPutIpsecTunnelsError = CloudflareOpError;
-/** Update multiple IPsec tunnels associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Update multiple IPsec tunnels Update multiple IPsec tunnels associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const bulkPutIpsecTunnels: API.OperationMethod<
   BulkPutIpsecTunnelsRequest,
   BulkPutIpsecTunnelsResponse,
   BulkPutIpsecTunnelsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<BulkPutIpsecTunnelsRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<BulkPutIpsecTunnelsResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<BulkPutIpsecTunnelsRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<BulkPutIpsecTunnelsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7487,15 +4582,15 @@ export const bulkPutIpsecTunnels: API.OperationMethod<
 }));
 
 export type BulkPutRoutesError = CloudflareOpError;
-/** Update multiple Magic static routes. Use `?validate_only=true` as an optional query parameter to run validation only without persisting changes. Only fields for a route that need to be changed need be provided. */
+/** Update Many Routes Update multiple Magic static routes. Use `?validate_only=true` as an optional query parameter to run validation only without persisting changes. Only fields for a route that need to be changed need be provided. */
 export const bulkPutRoutes: API.OperationMethod<
   BulkPutRoutesRequest,
   BulkPutRoutesResponse,
   BulkPutRoutesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(706, __c22, 2) as any as S.Schema<BulkPutRoutesRequest>,
-  output: __S(707, __c22, 3) as any as S.Schema<BulkPutRoutesResponse>,
+  input: __S(1314, __c41, 2) as any as S.Schema<BulkPutRoutesRequest>,
+  output: __S(1315, __c41, 3) as any as S.Schema<BulkPutRoutesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7504,20 +4599,46 @@ export const bulkPutRoutes: API.OperationMethod<
   span: "BulkPutRoutes",
 }));
 
+export type CreateAdvancedDnsProtectionConfigsDnsProtectionRuleError = CloudflareOpError;
+/** Create DNS Protection rule. Create a DNS Protection rule for an account. */
+export const createAdvancedDnsProtectionConfigsDnsProtectionRule: API.OperationMethod<
+  CreateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest,
+  CreateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse,
+  CreateAdvancedDnsProtectionConfigsDnsProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1440,
+    __c45,
+    0,
+  ) as any as S.Schema<CreateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest>,
+  output: __S(
+    1472,
+    __c46,
+    0,
+  ) as any as S.Schema<CreateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAdvancedDnsProtectionConfigsDnsProtectionRule",
+}));
+
 export type CreateAppError =
   | MagicWanUnauthorized
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Creates a new App for an account */
+/** Create a new App Creates a new App for an account */
 export const createApp: API.OperationMethod<
   CreateAppRequest,
   CreateAppResponse,
   CreateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<CreateAppResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<CreateAppResponse>,
   errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7527,15 +4648,15 @@ export const createApp: API.OperationMethod<
 }));
 
 export type CreateBgpFilterProfileError = CloudflareOpError;
-/** Creates a new BGP filter profile for an account. */
+/** Create BGP Filter Profile Creates a new BGP filter profile for an account. */
 export const createBgpFilterProfile: API.OperationMethod<
   CreateBgpFilterProfileRequest,
   CreateBgpFilterProfileResponse,
   CreateBgpFilterProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<CreateBgpFilterProfileRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<CreateBgpFilterProfileResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<CreateBgpFilterProfileRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CreateBgpFilterProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7545,17 +4666,17 @@ export const createBgpFilterProfile: API.OperationMethod<
 }));
 
 export type CreateCf1SiteError = CloudflareOpError;
-/** Creates new CF1 Sites for an account. Each site must have a unique name within the account. */
+/** Create CF1 Sites Creates new CF1 Sites for an account. Each site must have a unique name within the account. */
 export const createCf1Site: API.PaginatedOperationMethod<
   CreateCf1SiteRequest,
   CreateCf1SiteResponse,
   CreateCf1SiteError,
   CloudflareOpContext,
-  Cf1SitesCreateResultItem
+  MagicCf1Site
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(994, __c31, 2) as any as S.Schema<CreateCf1SiteRequest>,
-    output: __S(1058, __c33, 2) as any as S.Schema<CreateCf1SiteResponse>,
+    input: __S(1634, __c51, 2) as any as S.Schema<CreateCf1SiteRequest>,
+    output: __S(1698, __c53, 2) as any as S.Schema<CreateCf1SiteResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7568,17 +4689,17 @@ export const createCf1Site: API.PaginatedOperationMethod<
 ) as any;
 
 export type CreateCf1SiteRampError = CloudflareOpError;
-/** Creates ramps (network connections) for a CF1 Site. */
+/** Create CF1 Site Ramps Creates ramps (network connections) for a CF1 Site. */
 export const createCf1SiteRamp: API.PaginatedOperationMethod<
   CreateCf1SiteRampRequest,
   CreateCf1SiteRampResponse,
   CreateCf1SiteRampError,
   CloudflareOpContext,
-  Cf1SitesRampsCreateResultItem
+  unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1122, __c35, 2) as any as S.Schema<CreateCf1SiteRampRequest>,
-    output: __S(1186, __c37, 2) as any as S.Schema<CreateCf1SiteRampResponse>,
+    input: __S(1730, __c54, 2) as any as S.Schema<CreateCf1SiteRampRequest>,
+    output: __S(1761, __c55, 1) as any as S.Schema<CreateCf1SiteRampResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7591,15 +4712,15 @@ export const createCf1SiteRamp: API.PaginatedOperationMethod<
 ) as any;
 
 export type CreateConnectorError = CloudflareOpError;
-/** Creates a Magic WAN Connector. */
+/** Create Connector Creates a Magic WAN Connector. */
 export const createConnector: API.OperationMethod<
   CreateConnectorRequest,
   CreateConnectorResponse,
   CreateConnectorError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1217, __c38, 1) as any as S.Schema<CreateConnectorRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<CreateConnectorResponse>,
+  input: __S(1793, __c56, 1) as any as S.Schema<CreateConnectorRequest>,
+  output: __S(1856, __c58, 0) as any as S.Schema<CreateConnectorResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7609,15 +4730,15 @@ export const createConnector: API.OperationMethod<
 }));
 
 export type CreateConnectorsInterruptError = CloudflareOpError;
-/** Creates an interrupt for a Magic WAN Connector. */
+/** Create Interrupt Creates an interrupt for a Magic WAN Connector. */
 export const createConnectorsInterrupt: API.OperationMethod<
   CreateConnectorsInterruptRequest,
   CreateConnectorsInterruptResponse,
   CreateConnectorsInterruptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1345, __c42, 1) as any as S.Schema<CreateConnectorsInterruptRequest>,
-  output: __S(1346, __c42, 2) as any as S.Schema<CreateConnectorsInterruptResponse>,
+  input: __S(1921, __c60, 1) as any as S.Schema<CreateConnectorsInterruptRequest>,
+  output: __S(1922, __c60, 2) as any as S.Schema<CreateConnectorsInterruptResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7627,15 +4748,15 @@ export const createConnectorsInterrupt: API.OperationMethod<
 }));
 
 export type CreateGreTunnelError = MagicTransitNotOnboarded | Forbidden | CloudflareOpError;
-/** Creates a new GRE tunnel. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Create a GRE tunnel Creates a new GRE tunnel. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const createGreTunnel: API.OperationMethod<
   CreateGreTunnelRequest,
   CreateGreTunnelResponse,
   CreateGreTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<CreateGreTunnelRequest>,
-  output: __S(1409, __c44, 1) as any as S.Schema<CreateGreTunnelResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<CreateGreTunnelRequest>,
+  output: __S(1985, __c62, 1) as any as S.Schema<CreateGreTunnelResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7645,15 +4766,15 @@ export const createGreTunnel: API.OperationMethod<
 }));
 
 export type CreateIpsecTunnelError = MagicTransitNotOnboarded | Forbidden | CloudflareOpError;
-/** Creates a new IPsec tunnel associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Create an IPsec tunnel Creates a new IPsec tunnel associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const createIpsecTunnel: API.OperationMethod<
   CreateIpsecTunnelRequest,
   CreateIpsecTunnelResponse,
   CreateIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<CreateIpsecTunnelRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<CreateIpsecTunnelResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<CreateIpsecTunnelRequest>,
+  output: __S(2081, __c65, 1) as any as S.Schema<CreateIpsecTunnelResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7663,15 +4784,15 @@ export const createIpsecTunnel: API.OperationMethod<
 }));
 
 export type CreatePcapError = CloudflareOpError;
-/** Create new PCAP request for account. */
+/** Create PCAP request Create new PCAP request for account. */
 export const createPcap: API.OperationMethod<
   CreatePcapRequest,
   CreatePcapResponse,
   CreatePcapError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1601, __c50, 1) as any as S.Schema<CreatePcapRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<CreatePcapResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<CreatePcapRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<CreatePcapResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7681,15 +4802,15 @@ export const createPcap: API.OperationMethod<
 }));
 
 export type CreatePcapOwnershipError = CloudflareOpError;
-/** Adds an AWS or GCP bucket to use with full packet captures. */
+/** Add buckets for full packet captures Adds an AWS or GCP bucket to use with full packet captures. */
 export const createPcapOwnership: API.OperationMethod<
   CreatePcapOwnershipRequest,
   CreatePcapOwnershipResponse,
   CreatePcapOwnershipError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<CreatePcapOwnershipRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<CreatePcapOwnershipResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<CreatePcapOwnershipRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<CreatePcapOwnershipResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7698,16 +4819,34 @@ export const createPcapOwnership: API.OperationMethod<
   span: "CreatePcapOwnership",
 }));
 
+export type CreateRedundancyGroupError = CloudflareOpError;
+/** Create a Redundancy Group Creates a new redundancy group, optionally with tunnel members. */
+export const createRedundancyGroup: API.OperationMethod<
+  CreateRedundancyGroupRequest,
+  CreateRedundancyGroupResponse,
+  CreateRedundancyGroupError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2272, __c71, 0) as any as S.Schema<CreateRedundancyGroupRequest>,
+  output: __S(2306, __c72, 2) as any as S.Schema<CreateRedundancyGroupResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateRedundancyGroup",
+}));
+
 export type CreateRouteError = MagicTransitNotOnboarded | Forbidden | CloudflareOpError;
-/** Creates a new Magic static route. Use `?validate_only=true` as an optional query parameter to run validation only without persisting changes. */
+/** Create a Route Creates a new Magic static route. Use `?validate_only=true` as an optional query parameter to run validation only without persisting changes. */
 export const createRoute: API.OperationMethod<
   CreateRouteRequest,
   CreateRouteResponse,
   CreateRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<CreateRouteRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<CreateRouteResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<CreateRouteRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<CreateRouteResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7721,15 +4860,15 @@ export type CreateSiteError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Creates a new Site */
+/** Create a new Site Creates a new Site */
 export const createSite: API.OperationMethod<
   CreateSiteRequest,
   CreateSiteResponse,
   CreateSiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<CreateSiteRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<CreateSiteResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<CreateSiteRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<CreateSiteResponse>,
   errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7743,15 +4882,15 @@ export type CreateSiteAclError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Creates a new Site ACL. */
+/** Create a new Site ACL Creates a new Site ACL. */
 export const createSiteAcl: API.OperationMethod<
   CreateSiteAclRequest,
   CreateSiteAclResponse,
   CreateSiteAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<CreateSiteAclRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<CreateSiteAclResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<CreateSiteAclRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<CreateSiteAclResponse>,
   errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7765,17 +4904,17 @@ export type CreateSiteLanError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Creates a new Site LAN. If the site is in high availability mode, static_addressing is required along with secondary and virtual address. */
+/** Create a new Site LAN Creates a new Site LAN. If the site is in high availability mode, static_addressing is required along with secondary and virtual address. */
 export const createSiteLan: API.PaginatedOperationMethod<
   CreateSiteLanRequest,
   CreateSiteLanResponse,
   CreateSiteLanError,
   CloudflareOpContext,
-  SitesLansCreateResultItem
+  MagicLan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2048, __c64, 0) as any as S.Schema<CreateSiteLanRequest>,
-    output: __S(2114, __c66, 2) as any as S.Schema<CreateSiteLanResponse>,
+    input: __S(2560, __c80, 0) as any as S.Schema<CreateSiteLanRequest>,
+    output: __S(2626, __c82, 2) as any as S.Schema<CreateSiteLanResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7788,15 +4927,15 @@ export const createSiteLan: API.PaginatedOperationMethod<
 ) as any;
 
 export type CreateSitesAppConfigurationError = CloudflareOpError;
-/** Creates a new App Config for a site */
+/** Create a new App Config Creates a new App Config for a site */
 export const createSitesAppConfiguration: API.OperationMethod<
   CreateSitesAppConfigurationRequest,
   CreateSitesAppConfigurationResponse,
   CreateSitesAppConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<CreateSitesAppConfigurationRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<CreateSitesAppConfigurationResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<CreateSitesAppConfigurationRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<CreateSitesAppConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7805,22 +4944,40 @@ export const createSitesAppConfiguration: API.OperationMethod<
   span: "CreateSitesAppConfiguration",
 }));
 
+export type CreateSitesNetflowConfigError = CloudflareOpError;
+/** Create NetFlow Configuration Creates a NetFlow configuration for a site. */
+export const createSitesNetflowConfig: API.OperationMethod<
+  CreateSitesNetflowConfigRequest,
+  CreateSitesNetflowConfigResponse,
+  CreateSitesNetflowConfigError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2752, __c86, 0) as any as S.Schema<CreateSitesNetflowConfigRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<CreateSitesNetflowConfigResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSitesNetflowConfig",
+}));
+
 export type CreateSiteWanError =
   | MagicWanUnauthorized
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Creates a new Site WAN. */
+/** Create a new Site WAN Creates a new Site WAN. */
 export const createSiteWan: API.PaginatedOperationMethod<
   CreateSiteWanRequest,
   CreateSiteWanResponse,
   CreateSiteWanError,
   CloudflareOpContext,
-  SitesWansCreateResultItem
+  MagicWan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2273, __c71, 1) as any as S.Schema<CreateSiteWanRequest>,
-    output: __S(2338, __c73, 2) as any as S.Schema<CreateSiteWanResponse>,
+    input: __S(2817, __c88, 1) as any as S.Schema<CreateSiteWanRequest>,
+    output: __S(2882, __c90, 2) as any as S.Schema<CreateSiteWanResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7832,21 +4989,43 @@ export const createSiteWan: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleError = CloudflareOpError;
+/** Delete DNS Protection rule. Delete a DNS Protection rule specified by the given UUID. */
+export const deleteAdvancedDnsProtectionConfigsDnsProtectionRule: API.OperationMethod<
+  DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleRequest,
+  AdvancedDdosProtectionApiResponseCommon,
+  DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2912,
+    __c91,
+    0,
+  ) as any as S.Schema<DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleRequest>,
+  output: __S(707, __c22, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAdvancedDnsProtectionConfigsDnsProtectionRule",
+}));
+
 export type DeleteAppError =
   | AppNotFound
   | MagicWanUnauthorized
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Deletes specific Account App. */
+/** Delete Account App Deletes specific Account App. */
 export const deleteApp: API.OperationMethod<
   DeleteAppRequest,
   DeleteAppResponse,
   DeleteAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<DeleteAppResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<DeleteAppResponse>,
   errors: [AppNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7856,15 +5035,15 @@ export const deleteApp: API.OperationMethod<
 }));
 
 export type DeleteBgpFilterProfileError = CloudflareOpError;
-/** Deletes a BGP filter profile. */
+/** Delete BGP Filter Profile Deletes a BGP filter profile. */
 export const deleteBgpFilterProfile: API.OperationMethod<
   DeleteBgpFilterProfileRequest,
   DeleteBgpFilterProfileResponse,
   DeleteBgpFilterProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<DeleteBgpFilterProfileRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<DeleteBgpFilterProfileResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<DeleteBgpFilterProfileRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<DeleteBgpFilterProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7874,15 +5053,15 @@ export const deleteBgpFilterProfile: API.OperationMethod<
 }));
 
 export type DeleteCf1SiteError = CloudflareOpError;
-/** Deletes a specific CF1 Site for an account. */
+/** Delete CF1 Site Deletes a specific CF1 Site for an account. */
 export const deleteCf1Site: API.OperationMethod<
   DeleteCf1SiteRequest,
   DeleteCf1SiteResponse,
   DeleteCf1SiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<DeleteCf1SiteRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<DeleteCf1SiteResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<DeleteCf1SiteRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<DeleteCf1SiteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7892,15 +5071,15 @@ export const deleteCf1Site: API.OperationMethod<
 }));
 
 export type DeleteCf1SiteRampError = CloudflareOpError;
-/** Deletes a specific ramp from a CF1 Site. */
+/** Delete CF1 Site Ramp Deletes a specific ramp from a CF1 Site. */
 export const deleteCf1SiteRamp: API.OperationMethod<
   DeleteCf1SiteRampRequest,
-  DeleteCf1SiteRampResponse,
+  unknown,
   DeleteCf1SiteRampError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<DeleteCf1SiteRampRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<DeleteCf1SiteRampResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<DeleteCf1SiteRampRequest>,
+  output: S.Unknown,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7910,15 +5089,15 @@ export const deleteCf1SiteRamp: API.OperationMethod<
 }));
 
 export type DeleteConnectorError = CloudflareOpError;
-/** Deletes a Magic WAN Connector. */
+/** Delete Connector Deletes a Magic WAN Connector. */
 export const deleteConnector: API.OperationMethod<
   DeleteConnectorRequest,
   DeleteConnectorResponse,
   DeleteConnectorError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<DeleteConnectorRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<DeleteConnectorResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<DeleteConnectorRequest>,
+  output: __S(1856, __c58, 0) as any as S.Schema<DeleteConnectorResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7932,15 +5111,15 @@ export type DeleteGreTunnelError =
   | MagicTransitNotOnboarded
   | Forbidden
   | CloudflareOpError;
-/** Disables and removes a specific static GRE tunnel. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Delete GRE Tunnel Disables and removes a specific static GRE tunnel. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const deleteGreTunnel: API.OperationMethod<
   DeleteGreTunnelRequest,
   DeleteGreTunnelResponse,
   DeleteGreTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<DeleteGreTunnelRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<DeleteGreTunnelResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<DeleteGreTunnelRequest>,
+  output: __S(3137, __c98, 1) as any as S.Schema<DeleteGreTunnelResponse>,
   errors: [GreTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7954,15 +5133,15 @@ export type DeleteIpsecTunnelError =
   | MagicTransitNotOnboarded
   | Forbidden
   | CloudflareOpError;
-/** Disables and removes a specific static IPsec Tunnel associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Delete IPsec Tunnel Disables and removes a specific static IPsec Tunnel associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const deleteIpsecTunnel: API.OperationMethod<
   DeleteIpsecTunnelRequest,
   DeleteIpsecTunnelResponse,
   DeleteIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<DeleteIpsecTunnelRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<DeleteIpsecTunnelResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<DeleteIpsecTunnelRequest>,
+  output: __S(3169, __c99, 1) as any as S.Schema<DeleteIpsecTunnelResponse>,
   errors: [IpsecTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7972,15 +5151,15 @@ export const deleteIpsecTunnel: API.OperationMethod<
 }));
 
 export type DeletePcapOwnershipError = CloudflareOpError;
-/** Deletes buckets added to the packet captures API. */
+/** Delete buckets for full packet captures Deletes buckets added to the packet captures API. */
 export const deletePcapOwnership: API.OperationMethod<
   DeletePcapOwnershipRequest,
   DeletePcapOwnershipResponse,
   DeletePcapOwnershipError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<DeletePcapOwnershipRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<DeletePcapOwnershipResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<DeletePcapOwnershipRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<DeletePcapOwnershipResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7989,20 +5168,38 @@ export const deletePcapOwnership: API.OperationMethod<
   span: "DeletePcapOwnership",
 }));
 
+export type DeleteRedundancyGroupError = CloudflareOpError;
+/** Delete a Redundancy Group Deletes a redundancy group. Member tunnels are not deleted -- their redundancy_group_id is cleared. */
+export const deleteRedundancyGroup: API.OperationMethod<
+  DeleteRedundancyGroupRequest,
+  DeleteRedundancyGroupResponse,
+  DeleteRedundancyGroupError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3264, __c102, 0) as any as S.Schema<DeleteRedundancyGroupRequest>,
+  output: __S(3266, __c102, 2) as any as S.Schema<DeleteRedundancyGroupResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteRedundancyGroup",
+}));
+
 export type DeleteRouteError =
   | RouteNotFound
   | MagicTransitNotOnboarded
   | Forbidden
   | CloudflareOpError;
-/** Disable and remove a specific Magic static route. */
+/** Delete Route Disable and remove a specific Magic static route. */
 export const deleteRoute: API.OperationMethod<
   DeleteRouteRequest,
   DeleteRouteResponse,
   DeleteRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<DeleteRouteRequest>,
-  output: __S(2721, __c85, 1) as any as S.Schema<DeleteRouteResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<DeleteRouteRequest>,
+  output: __S(3297, __c103, 1) as any as S.Schema<DeleteRouteResponse>,
   errors: [RouteNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8017,15 +5214,15 @@ export type DeleteSiteError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Remove a specific Site. */
+/** Delete Site Remove a specific Site. */
 export const deleteSite: API.OperationMethod<
   DeleteSiteRequest,
   DeleteSiteResponse,
   DeleteSiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<DeleteSiteRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<DeleteSiteResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<DeleteSiteRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<DeleteSiteResponse>,
   errors: [SiteNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8040,15 +5237,15 @@ export type DeleteSiteAclError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Remove a specific Site ACL. */
+/** Delete Site ACL Remove a specific Site ACL. */
 export const deleteSiteAcl: API.OperationMethod<
   DeleteSiteAclRequest,
   DeleteSiteAclResponse,
   DeleteSiteAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<DeleteSiteAclRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<DeleteSiteAclResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<DeleteSiteAclRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<DeleteSiteAclResponse>,
   errors: [SiteAclNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8063,15 +5260,15 @@ export type DeleteSiteLanError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Remove a specific Site LAN. */
+/** Delete Site LAN Remove a specific Site LAN. */
 export const deleteSiteLan: API.OperationMethod<
   DeleteSiteLanRequest,
   DeleteSiteLanResponse,
   DeleteSiteLanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<DeleteSiteLanRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<DeleteSiteLanResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<DeleteSiteLanRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<DeleteSiteLanResponse>,
   errors: [SiteLanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8081,15 +5278,15 @@ export const deleteSiteLan: API.OperationMethod<
 }));
 
 export type DeleteSitesAppConfigurationError = CloudflareOpError;
-/** Deletes specific App Config associated with a site. */
+/** Delete App Config Deletes specific App Config associated with a site. */
 export const deleteSitesAppConfiguration: API.OperationMethod<
   DeleteSitesAppConfigurationRequest,
   DeleteSitesAppConfigurationResponse,
   DeleteSitesAppConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<DeleteSitesAppConfigurationRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteSitesAppConfigurationResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<DeleteSitesAppConfigurationRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<DeleteSitesAppConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8098,21 +5295,39 @@ export const deleteSitesAppConfiguration: API.OperationMethod<
   span: "DeleteSitesAppConfiguration",
 }));
 
+export type DeleteSitesNetflowConfigError = CloudflareOpError;
+/** Delete NetFlow Configuration Remove NetFlow configuration for a site. */
+export const deleteSitesNetflowConfig: API.OperationMethod<
+  DeleteSitesNetflowConfigRequest,
+  DeleteSitesNetflowConfigResponse,
+  DeleteSitesNetflowConfigError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3488, __c109, 0) as any as S.Schema<DeleteSitesNetflowConfigRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteSitesNetflowConfigResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSitesNetflowConfig",
+}));
+
 export type DeleteSiteWanError =
   | SiteWanNotFound
   | MagicWanUnauthorized
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Remove a specific Site WAN. */
+/** Delete Site WAN Remove a specific Site WAN. */
 export const deleteSiteWan: API.OperationMethod<
   DeleteSiteWanRequest,
   DeleteSiteWanResponse,
   DeleteSiteWanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<DeleteSiteWanRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<DeleteSiteWanResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<DeleteSiteWanRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<DeleteSiteWanResponse>,
   errors: [SiteWanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8122,15 +5337,15 @@ export const deleteSiteWan: API.OperationMethod<
 }));
 
 export type EditSitesAppConfigurationError = CloudflareOpError;
-/** Updates an App Config for a site */
+/** Update an App Config Updates an App Config for a site */
 export const editSitesAppConfiguration: API.OperationMethod<
   EditSitesAppConfigurationRequest,
   EditSitesAppConfigurationResponse,
   EditSitesAppConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<EditSitesAppConfigurationRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<EditSitesAppConfigurationResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<EditSitesAppConfigurationRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<EditSitesAppConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8139,16 +5354,34 @@ export const editSitesAppConfiguration: API.OperationMethod<
   span: "EditSitesAppConfiguration",
 }));
 
+export type EditSitesNetflowConfigError = CloudflareOpError;
+/** Update NetFlow Configuration Updates NetFlow configuration for a site. */
+export const editSitesNetflowConfig: API.OperationMethod<
+  EditSitesNetflowConfigRequest,
+  EditSitesNetflowConfigResponse,
+  EditSitesNetflowConfigError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3616, __c113, 0) as any as S.Schema<EditSitesNetflowConfigRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<EditSitesNetflowConfigResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditSitesNetflowConfig",
+}));
+
 export type EmptyRouteError = CloudflareOpError;
-/** Delete multiple Magic static routes. */
+/** Delete Many Routes Delete multiple Magic static routes. */
 export const emptyRoute: API.OperationMethod<
   EmptyRouteRequest,
   EmptyRouteResponse,
   EmptyRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<EmptyRouteRequest>,
-  output: __S(3009, __c94, 1) as any as S.Schema<EmptyRouteResponse>,
+  input: __S(3650, __c114, 2) as any as S.Schema<EmptyRouteRequest>,
+  output: __S(3651, __c114, 3) as any as S.Schema<EmptyRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8157,16 +5390,42 @@ export const emptyRoute: API.OperationMethod<
   span: "EmptyRoute",
 }));
 
+export type GetAdvancedDnsProtectionConfigsDnsProtectionRuleError = CloudflareOpError;
+/** Get DNS Protection rule. Get a DNS Protection rule specified by the given UUID. */
+export const getAdvancedDnsProtectionConfigsDnsProtectionRule: API.OperationMethod<
+  GetAdvancedDnsProtectionConfigsDnsProtectionRuleRequest,
+  GetAdvancedDnsProtectionConfigsDnsProtectionRuleResponse,
+  GetAdvancedDnsProtectionConfigsDnsProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    3680,
+    __c115,
+    0,
+  ) as any as S.Schema<GetAdvancedDnsProtectionConfigsDnsProtectionRuleRequest>,
+  output: __S(
+    1472,
+    __c46,
+    0,
+  ) as any as S.Schema<GetAdvancedDnsProtectionConfigsDnsProtectionRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAdvancedDnsProtectionConfigsDnsProtectionRule",
+}));
+
 export type GetBgpFilterProfileError = CloudflareOpError;
-/** Gets a specific BGP filter profile for an account. */
+/** Get BGP Filter Profile Gets a specific BGP filter profile for an account. */
 export const getBgpFilterProfile: API.OperationMethod<
   GetBgpFilterProfileRequest,
   GetBgpFilterProfileResponse,
   GetBgpFilterProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<GetBgpFilterProfileRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<GetBgpFilterProfileResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<GetBgpFilterProfileRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<GetBgpFilterProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8176,15 +5435,15 @@ export const getBgpFilterProfile: API.OperationMethod<
 }));
 
 export type GetCf1SiteError = CloudflareOpError;
-/** Gets a specific CF1 Site for an account. */
+/** Get CF1 Site Gets a specific CF1 Site for an account. */
 export const getCf1Site: API.OperationMethod<
   GetCf1SiteRequest,
   GetCf1SiteResponse,
   GetCf1SiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<GetCf1SiteRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<GetCf1SiteResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<GetCf1SiteRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<GetCf1SiteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8194,15 +5453,15 @@ export const getCf1Site: API.OperationMethod<
 }));
 
 export type GetCf1SiteRampError = CloudflareOpError;
-/** Gets a specific ramp for a CF1 Site. */
+/** Get CF1 Site Ramp Gets a specific ramp for a CF1 Site. */
 export const getCf1SiteRamp: API.OperationMethod<
   GetCf1SiteRampRequest,
-  GetCf1SiteRampResponse,
+  unknown,
   GetCf1SiteRampError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<GetCf1SiteRampRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<GetCf1SiteRampResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetCf1SiteRampRequest>,
+  output: S.Unknown,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8212,15 +5471,15 @@ export const getCf1SiteRamp: API.OperationMethod<
 }));
 
 export type GetCfInterconnectError = CloudflareOpError;
-/** Lists details for a specific interconnect. */
+/** List interconnect Details Lists details for a specific interconnect. */
 export const getCfInterconnect: API.OperationMethod<
   GetCfInterconnectRequest,
   GetCfInterconnectResponse,
   GetCfInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<GetCfInterconnectRequest>,
-  output: __S(3137, __c98, 1) as any as S.Schema<GetCfInterconnectResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<GetCfInterconnectRequest>,
+  output: __S(3809, __c119, 1) as any as S.Schema<GetCfInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8230,15 +5489,15 @@ export const getCfInterconnect: API.OperationMethod<
 }));
 
 export type GetConnectorError = CloudflareOpError;
-/** Gets a Magic WAN Connector. */
+/** Get Connector Gets a Magic WAN Connector. */
 export const getConnector: API.OperationMethod<
   GetConnectorRequest,
   GetConnectorResponse,
   GetConnectorError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<GetConnectorRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<GetConnectorResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<GetConnectorRequest>,
+  output: __S(1856, __c58, 0) as any as S.Schema<GetConnectorResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8248,15 +5507,15 @@ export const getConnector: API.OperationMethod<
 }));
 
 export type GetConnectorEventError = CloudflareOpError;
-/** Gets Magic WAN Connector Telemetry Event */
+/** Get Event Gets Magic WAN Connector Telemetry Event */
 export const getConnectorEvent: API.OperationMethod<
   GetConnectorEventRequest,
   GetConnectorEventResponse,
   GetConnectorEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<GetConnectorEventRequest>,
-  output: __S(3201, __c100, 1) as any as S.Schema<GetConnectorEventResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<GetConnectorEventRequest>,
+  output: __S(3873, __c121, 1) as any as S.Schema<GetConnectorEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8266,15 +5525,15 @@ export const getConnectorEvent: API.OperationMethod<
 }));
 
 export type GetConnectorSnapshotError = CloudflareOpError;
-/** Gets Magic WAN Connector Telemetry Snapshot */
+/** Get Snapshot Gets Magic WAN Connector Telemetry Snapshot */
 export const getConnectorSnapshot: API.OperationMethod<
   GetConnectorSnapshotRequest,
   GetConnectorSnapshotResponse,
   GetConnectorSnapshotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<GetConnectorSnapshotRequest>,
-  output: __S(3265, __c102, 1) as any as S.Schema<GetConnectorSnapshotResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<GetConnectorSnapshotRequest>,
+  output: __S(3937, __c123, 1) as any as S.Schema<GetConnectorSnapshotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8288,15 +5547,15 @@ export type GetGreTunnelError =
   | MagicTransitNotOnboarded
   | Forbidden
   | CloudflareOpError;
-/** Lists informtion for a specific GRE tunnel. */
+/** List GRE Tunnel Details Lists informtion for a specific GRE tunnel. */
 export const getGreTunnel: API.OperationMethod<
   GetGreTunnelRequest,
   GetGreTunnelResponse,
   GetGreTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<GetGreTunnelRequest>,
-  output: __S(3329, __c104, 1) as any as S.Schema<GetGreTunnelResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<GetGreTunnelRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<GetGreTunnelResponse>,
   errors: [GreTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8310,15 +5569,15 @@ export type GetIpsecTunnelError =
   | MagicTransitNotOnboarded
   | Forbidden
   | CloudflareOpError;
-/** Lists details for a specific IPsec tunnel. */
+/** List IPsec tunnel details Lists details for a specific IPsec tunnel. */
 export const getIpsecTunnel: API.OperationMethod<
   GetIpsecTunnelRequest,
   GetIpsecTunnelResponse,
   GetIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<GetIpsecTunnelRequest>,
-  output: __S(3361, __c105, 1) as any as S.Schema<GetIpsecTunnelResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<GetIpsecTunnelRequest>,
+  output: __S(4033, __c126, 1) as any as S.Schema<GetIpsecTunnelResponse>,
   errors: [IpsecTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8328,15 +5587,15 @@ export const getIpsecTunnel: API.OperationMethod<
 }));
 
 export type GetPcapError = CloudflareOpError;
-/** Get information for a PCAP request by id. */
+/** Get PCAP request Get information for a PCAP request by id. */
 export const getPcap: API.OperationMethod<
   GetPcapRequest,
   GetPcapResponse,
   GetPcapError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<GetPcapRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetPcapResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<GetPcapRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<GetPcapResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8346,15 +5605,15 @@ export const getPcap: API.OperationMethod<
 }));
 
 export type GetPcapDownloadError = CloudflareOpError;
-/** Download PCAP information into a file. Response is a binary PCAP file. */
+/** Download Simple PCAP Download PCAP information into a file. Response is a binary PCAP file. */
 export const getPcapDownload: API.OperationMethod<
   GetPcapDownloadRequest,
   GetPcapDownloadResponse,
   GetPcapDownloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<GetPcapDownloadRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<GetPcapDownloadResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<GetPcapDownloadRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<GetPcapDownloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8364,17 +5623,17 @@ export const getPcapDownload: API.OperationMethod<
 }));
 
 export type GetPcapOwnershipError = CloudflareOpError;
-/** List all buckets configured for use with PCAPs API. */
+/** List PCAPs Bucket Ownership List all buckets configured for use with PCAPs API. */
 export const getPcapOwnership: API.PaginatedOperationMethod<
   GetPcapOwnershipRequest,
   GetPcapOwnershipResponse,
   GetPcapOwnershipError,
   CloudflareOpContext,
-  PcapsOwnershipGetResultItem
+  MagicVisibilityPcapsPcapsOwnershipResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3456, __c108, 0) as any as S.Schema<GetPcapOwnershipRequest>,
-    output: __S(3459, __c108, 3) as any as S.Schema<GetPcapOwnershipResponse>,
+    input: __S(4128, __c129, 0) as any as S.Schema<GetPcapOwnershipRequest>,
+    output: __S(4131, __c129, 3) as any as S.Schema<GetPcapOwnershipResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8386,20 +5645,38 @@ export const getPcapOwnership: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type GetRedundancyGroupError = CloudflareOpError;
+/** Get Redundancy Group Details Gets details for a specific redundancy group, including full member tunnel data. */
+export const getRedundancyGroup: API.OperationMethod<
+  GetRedundancyGroupRequest,
+  GetRedundancyGroupResponse,
+  GetRedundancyGroupError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4160, __c130, 0) as any as S.Schema<GetRedundancyGroupRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<GetRedundancyGroupResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRedundancyGroup",
+}));
+
 export type GetRouteError =
   | RouteNotFound
   | MagicTransitNotOnboarded
   | Forbidden
   | CloudflareOpError;
-/** Get a specific Magic static route. */
+/** Route Details Get a specific Magic static route. */
 export const getRoute: API.OperationMethod<
   GetRouteRequest,
   GetRouteResponse,
   GetRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<GetRouteRequest>,
-  output: __S(3489, __c109, 1) as any as S.Schema<GetRouteResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<GetRouteRequest>,
+  output: __S(4225, __c132, 1) as any as S.Schema<GetRouteResponse>,
   errors: [RouteNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8414,15 +5691,15 @@ export type GetSiteError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Get a specific Site. */
+/** Site Details Get a specific Site. */
 export const getSite: API.OperationMethod<
   GetSiteRequest,
   GetSiteResponse,
   GetSiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<GetSiteRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<GetSiteResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<GetSiteRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<GetSiteResponse>,
   errors: [SiteNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8437,15 +5714,15 @@ export type GetSiteAclError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Get a specific Site ACL. */
+/** Site ACL Details Get a specific Site ACL. */
 export const getSiteAcl: API.OperationMethod<
   GetSiteAclRequest,
   GetSiteAclResponse,
   GetSiteAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<GetSiteAclRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GetSiteAclResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<GetSiteAclRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<GetSiteAclResponse>,
   errors: [SiteAclNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8460,15 +5737,15 @@ export type GetSiteLanError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Get a specific Site LAN. */
+/** Site LAN Details Get a specific Site LAN. */
 export const getSiteLan: API.OperationMethod<
   GetSiteLanRequest,
   GetSiteLanResponse,
   GetSiteLanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<GetSiteLanRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<GetSiteLanResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<GetSiteLanRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<GetSiteLanResponse>,
   errors: [SiteLanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8477,21 +5754,39 @@ export const getSiteLan: API.OperationMethod<
   span: "GetSiteLan",
 }));
 
+export type GetSitesNetflowConfigError = CloudflareOpError;
+/** NetFlow Configuration Details Get NetFlow configuration for a site. */
+export const getSitesNetflowConfig: API.OperationMethod<
+  GetSitesNetflowConfigRequest,
+  GetSitesNetflowConfigResponse,
+  GetSitesNetflowConfigError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4352, __c136, 0) as any as S.Schema<GetSitesNetflowConfigRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<GetSitesNetflowConfigResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSitesNetflowConfig",
+}));
+
 export type GetSiteWanError =
   | SiteWanNotFound
   | MagicWanUnauthorized
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Get a specific Site WAN. */
+/** Site WAN Details Get a specific Site WAN. */
 export const getSiteWan: API.OperationMethod<
   GetSiteWanRequest,
   GetSiteWanResponse,
   GetSiteWanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<GetSiteWanRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<GetSiteWanResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<GetSiteWanRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<GetSiteWanResponse>,
   errors: [SiteWanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8500,22 +5795,59 @@ export const getSiteWan: API.OperationMethod<
   span: "GetSiteWan",
 }));
 
+export type ListAdvancedDnsProtectionConfigsDnsProtectionRulesError = CloudflareOpError;
+/** List all DNS Protection rules. List all DNS Protection rules for an account. */
+export const listAdvancedDnsProtectionConfigsDnsProtectionRules: API.PaginatedOperationMethod<
+  ListAdvancedDnsProtectionConfigsDnsProtectionRulesRequest,
+  ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponse,
+  ListAdvancedDnsProtectionConfigsDnsProtectionRulesError,
+  CloudflareOpContext,
+  AdvancedDdosProtectionDnsProtectionRule
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(
+      4416,
+      __c138,
+      0,
+    ) as any as S.Schema<ListAdvancedDnsProtectionConfigsDnsProtectionRulesRequest>,
+    output: __S(
+      4419,
+      __c138,
+      3,
+    ) as any as S.Schema<ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAdvancedDnsProtectionConfigsDnsProtectionRules",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListAppsError =
   | MagicWanUnauthorized
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Lists Apps associated with an account. */
+/** List Apps Lists Apps associated with an account. */
 export const listApps: API.PaginatedOperationMethod<
   ListAppsRequest,
   ListAppsResponse,
   ListAppsError,
   CloudflareOpContext,
-  AppsListResultItem
+  MagicApp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3648, __c114, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(3653, __c114, 5) as any as S.Schema<ListAppsResponse>,
+    input: __S(4448, __c139, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(4453, __c139, 5) as any as S.Schema<ListAppsResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8528,15 +5860,15 @@ export const listApps: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListBgpFilterProfilesError = CloudflareOpError;
-/** Lists all BGP filter profiles for an account. */
+/** List BGP Filter Profiles Lists all BGP filter profiles for an account. */
 export const listBgpFilterProfiles: API.OperationMethod<
   ListBgpFilterProfilesRequest,
   ListBgpFilterProfilesResponse,
   ListBgpFilterProfilesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<ListBgpFilterProfilesRequest>,
-  output: __S(3683, __c115, 3) as any as S.Schema<ListBgpFilterProfilesResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<ListBgpFilterProfilesRequest>,
+  output: __S(4483, __c140, 3) as any as S.Schema<ListBgpFilterProfilesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8546,17 +5878,17 @@ export const listBgpFilterProfiles: API.OperationMethod<
 }));
 
 export type ListCf1SiteRampsError = CloudflareOpError;
-/** Lists ramps (network connections) associated with a CF1 Site. Ramps represent GRE tunnels, IPsec tunnels, interconnects, or MCONN links. */
+/** List CF1 Site Ramps Lists ramps (network connections) associated with a CF1 Site. Ramps represent GRE tunnels, IPsec tunnels, interconnects, or MCONN links. */
 export const listCf1SiteRamps: API.PaginatedOperationMethod<
   ListCf1SiteRampsRequest,
   ListCf1SiteRampsResponse,
   ListCf1SiteRampsError,
   CloudflareOpContext,
-  Cf1SitesRampsListResultItem
+  unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3712, __c116, 0) as any as S.Schema<ListCf1SiteRampsRequest>,
-    output: __S(1186, __c37, 2) as any as S.Schema<ListCf1SiteRampsResponse>,
+    input: __S(4512, __c141, 0) as any as S.Schema<ListCf1SiteRampsRequest>,
+    output: __S(1761, __c55, 1) as any as S.Schema<ListCf1SiteRampsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8569,17 +5901,17 @@ export const listCf1SiteRamps: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListCf1SitesError = CloudflareOpError;
-/** Lists CF1 Sites associated with an account. A CF1 Site represents a physical customer network location with optional geographic coordinates. */
+/** List CF1 Sites Lists CF1 Sites associated with an account. A CF1 Site represents a physical customer network location with optional geographic coordinates. */
 export const listCf1Sites: API.PaginatedOperationMethod<
   ListCf1SitesRequest,
   ListCf1SitesResponse,
   ListCf1SitesError,
   CloudflareOpContext,
-  Cf1SitesCreateResultItem
+  MagicCf1Site
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3744, __c117, 0) as any as S.Schema<ListCf1SitesRequest>,
-    output: __S(1058, __c33, 2) as any as S.Schema<ListCf1SitesResponse>,
+    input: __S(4544, __c142, 0) as any as S.Schema<ListCf1SitesRequest>,
+    output: __S(1698, __c53, 2) as any as S.Schema<ListCf1SitesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8592,15 +5924,15 @@ export const listCf1Sites: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListCfInterconnectsError = CloudflareOpError;
-/** Lists interconnects associated with an account. */
+/** List interconnects Lists interconnects associated with an account. */
 export const listCfInterconnects: API.OperationMethod<
   ListCfInterconnectsRequest,
   ListCfInterconnectsResponse,
   ListCfInterconnectsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ListCfInterconnectsRequest>,
-  output: __S(3777, __c118, 1) as any as S.Schema<ListCfInterconnectsResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<ListCfInterconnectsRequest>,
+  output: __S(4577, __c143, 1) as any as S.Schema<ListCfInterconnectsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8610,15 +5942,15 @@ export const listCfInterconnects: API.OperationMethod<
 }));
 
 export type ListConnectorEventLatestsError = CloudflareOpError;
-/** Gets latest Magic WAN Connector Telemetry Events */
+/** Get latest Events Gets latest Magic WAN Connector Telemetry Events */
 export const listConnectorEventLatests: API.OperationMethod<
   ListConnectorEventLatestsRequest,
   ListConnectorEventLatestsResponse,
   ListConnectorEventLatestsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ListConnectorEventLatestsRequest>,
-  output: __S(3811, __c119, 3) as any as S.Schema<ListConnectorEventLatestsResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<ListConnectorEventLatestsRequest>,
+  output: __S(4611, __c144, 3) as any as S.Schema<ListConnectorEventLatestsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8628,15 +5960,15 @@ export const listConnectorEventLatests: API.OperationMethod<
 }));
 
 export type ListConnectorEventsError = CloudflareOpError;
-/** Lists Magic WAN Connector Telemetry Events */
+/** List Events Lists Magic WAN Connector Telemetry Events */
 export const listConnectorEvents: API.OperationMethod<
   ListConnectorEventsRequest,
   ListConnectorEventsResponse,
   ListConnectorEventsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<ListConnectorEventsRequest>,
-  output: __S(3843, __c120, 3) as any as S.Schema<ListConnectorEventsResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<ListConnectorEventsRequest>,
+  output: __S(4643, __c145, 3) as any as S.Schema<ListConnectorEventsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8646,17 +5978,17 @@ export const listConnectorEvents: API.OperationMethod<
 }));
 
 export type ListConnectorsError = CloudflareOpError;
-/** Lists Magic WAN Connectors. */
+/** List Connectors Lists Magic WAN Connectors. */
 export const listConnectors: API.PaginatedOperationMethod<
   ListConnectorsRequest,
   ListConnectorsResponse,
   ListConnectorsError,
   CloudflareOpContext,
-  ConnectorsListResultItem
+  MconnCustomerConnector
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3872, __c121, 0) as any as S.Schema<ListConnectorsRequest>,
-    output: __S(3875, __c121, 3) as any as S.Schema<ListConnectorsResponse>,
+    input: __S(4672, __c146, 0) as any as S.Schema<ListConnectorsRequest>,
+    output: __S(4675, __c146, 3) as any as S.Schema<ListConnectorsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8669,15 +6001,15 @@ export const listConnectors: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListConnectorsInterruptsError = CloudflareOpError;
-/** Lists interrupts for a Magic WAN Connector. */
+/** List Interrupts Lists interrupts for a Magic WAN Connector. */
 export const listConnectorsInterrupts: API.OperationMethod<
   ListConnectorsInterruptsRequest,
   ListConnectorsInterruptsResponse,
   ListConnectorsInterruptsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<ListConnectorsInterruptsRequest>,
-  output: __S(3907, __c122, 3) as any as S.Schema<ListConnectorsInterruptsResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<ListConnectorsInterruptsRequest>,
+  output: __S(4707, __c147, 3) as any as S.Schema<ListConnectorsInterruptsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8687,15 +6019,15 @@ export const listConnectorsInterrupts: API.OperationMethod<
 }));
 
 export type ListConnectorSnapshotLatestsError = CloudflareOpError;
-/** Gets latest Magic WAN Connector Telemetry Snapshots */
+/** Get latest Snapshots Gets latest Magic WAN Connector Telemetry Snapshots */
 export const listConnectorSnapshotLatests: API.OperationMethod<
   ListConnectorSnapshotLatestsRequest,
   ListConnectorSnapshotLatestsResponse,
   ListConnectorSnapshotLatestsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<ListConnectorSnapshotLatestsRequest>,
-  output: __S(3939, __c123, 3) as any as S.Schema<ListConnectorSnapshotLatestsResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<ListConnectorSnapshotLatestsRequest>,
+  output: __S(4739, __c148, 3) as any as S.Schema<ListConnectorSnapshotLatestsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8705,15 +6037,15 @@ export const listConnectorSnapshotLatests: API.OperationMethod<
 }));
 
 export type ListConnectorSnapshotsError = CloudflareOpError;
-/** Lists Magic WAN Connector Telemetry Snapshots */
+/** List Snapshots Lists Magic WAN Connector Telemetry Snapshots */
 export const listConnectorSnapshots: API.OperationMethod<
   ListConnectorSnapshotsRequest,
   ListConnectorSnapshotsResponse,
   ListConnectorSnapshotsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<ListConnectorSnapshotsRequest>,
-  output: __S(3971, __c124, 3) as any as S.Schema<ListConnectorSnapshotsResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<ListConnectorSnapshotsRequest>,
+  output: __S(4771, __c149, 3) as any as S.Schema<ListConnectorSnapshotsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8723,15 +6055,15 @@ export const listConnectorSnapshots: API.OperationMethod<
 }));
 
 export type ListGreTunnelsError = MagicTransitNotOnboarded | Forbidden | CloudflareOpError;
-/** Lists GRE tunnels associated with an account. */
+/** List GRE tunnels Lists GRE tunnels associated with an account. */
 export const listGreTunnels: API.OperationMethod<
   ListGreTunnelsRequest,
   ListGreTunnelsResponse,
   ListGreTunnelsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<ListGreTunnelsRequest>,
-  output: __S(4001, __c125, 1) as any as S.Schema<ListGreTunnelsResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<ListGreTunnelsRequest>,
+  output: __S(4801, __c150, 1) as any as S.Schema<ListGreTunnelsResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8741,15 +6073,15 @@ export const listGreTunnels: API.OperationMethod<
 }));
 
 export type ListIpsecTunnelsError = MagicTransitNotOnboarded | Forbidden | CloudflareOpError;
-/** Lists IPsec tunnels associated with an account. */
+/** List IPsec tunnels Lists IPsec tunnels associated with an account. */
 export const listIpsecTunnels: API.OperationMethod<
   ListIpsecTunnelsRequest,
   ListIpsecTunnelsResponse,
   ListIpsecTunnelsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<ListIpsecTunnelsRequest>,
-  output: __S(4033, __c126, 1) as any as S.Schema<ListIpsecTunnelsResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<ListIpsecTunnelsRequest>,
+  output: __S(4833, __c151, 1) as any as S.Schema<ListIpsecTunnelsResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8759,17 +6091,17 @@ export const listIpsecTunnels: API.OperationMethod<
 }));
 
 export type ListPcapsError = CloudflareOpError;
-/** Lists all packet capture requests for an account. */
+/** List packet capture requests Lists all packet capture requests for an account. */
 export const listPcaps: API.PaginatedOperationMethod<
   ListPcapsRequest,
   ListPcapsResponse,
   ListPcapsError,
   CloudflareOpContext,
-  PcapsListResultItem
+  ListPcapsResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4064, __c127, 0) as any as S.Schema<ListPcapsRequest>,
-    output: __S(4066, __c127, 2) as any as S.Schema<ListPcapsResponse>,
+    input: __S(4864, __c152, 0) as any as S.Schema<ListPcapsRequest>,
+    output: __S(4866, __c152, 2) as any as S.Schema<ListPcapsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8781,16 +6113,34 @@ export const listPcaps: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type ListRedundancyGroupsError = CloudflareOpError;
+/** List Redundancy Groups Lists redundancy groups associated with an account, including full member tunnel data. */
+export const listRedundancyGroups: API.OperationMethod<
+  ListRedundancyGroupsRequest,
+  ListRedundancyGroupsResponse,
+  ListRedundancyGroupsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4896, __c153, 0) as any as S.Schema<ListRedundancyGroupsRequest>,
+  output: __S(4899, __c153, 3) as any as S.Schema<ListRedundancyGroupsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListRedundancyGroups",
+}));
+
 export type ListRoutesError = MagicTransitNotOnboarded | Forbidden | CloudflareOpError;
-/** List all Magic static routes. */
+/** List Routes List all Magic static routes. */
 export const listRoutes: API.OperationMethod<
   ListRoutesRequest,
   ListRoutesResponse,
   ListRoutesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<ListRoutesRequest>,
-  output: __S(4097, __c128, 1) as any as S.Schema<ListRoutesResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<ListRoutesRequest>,
+  output: __S(4929, __c154, 1) as any as S.Schema<ListRoutesResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8804,17 +6154,17 @@ export type ListSiteAclsError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Lists Site ACLs associated with an account. */
+/** List Site ACLs Lists Site ACLs associated with an account. */
 export const listSiteAcls: API.PaginatedOperationMethod<
   ListSiteAclsRequest,
   ListSiteAclsResponse,
   ListSiteAclsError,
   CloudflareOpContext,
-  SitesAclsListResultItem
+  MagicAcl
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4128, __c129, 0) as any as S.Schema<ListSiteAclsRequest>,
-    output: __S(4131, __c129, 3) as any as S.Schema<ListSiteAclsResponse>,
+    input: __S(4960, __c155, 0) as any as S.Schema<ListSiteAclsRequest>,
+    output: __S(4963, __c155, 3) as any as S.Schema<ListSiteAclsResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8831,17 +6181,17 @@ export type ListSiteLansError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Lists Site LANs associated with an account. */
+/** List Site LANs Lists Site LANs associated with an account. */
 export const listSiteLans: API.PaginatedOperationMethod<
   ListSiteLansRequest,
   ListSiteLansResponse,
   ListSiteLansError,
   CloudflareOpContext,
-  SitesLansListResultItem
+  MagicLan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4160, __c130, 0) as any as S.Schema<ListSiteLansRequest>,
-    output: __S(2114, __c66, 2) as any as S.Schema<ListSiteLansResponse>,
+    input: __S(4992, __c156, 0) as any as S.Schema<ListSiteLansRequest>,
+    output: __S(2626, __c82, 2) as any as S.Schema<ListSiteLansResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8858,17 +6208,17 @@ export type ListSitesError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Lists Sites associated with an account. Use connectorid query param to return sites where connectorid matches either site.ConnectorID or site.SecondaryConnectorID. */
+/** List Sites Lists Sites associated with an account. Use connectorid query param to return sites where connectorid matches either site.ConnectorID or site.SecondaryConnectorID. */
 export const listSites: API.PaginatedOperationMethod<
   ListSitesRequest,
   ListSitesResponse,
   ListSitesError,
   CloudflareOpContext,
-  SitesListResultItem
+  MagicSite
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4192, __c131, 0) as any as S.Schema<ListSitesRequest>,
-    output: __S(4195, __c131, 3) as any as S.Schema<ListSitesResponse>,
+    input: __S(5024, __c157, 0) as any as S.Schema<ListSitesRequest>,
+    output: __S(5027, __c157, 3) as any as S.Schema<ListSitesResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8881,15 +6231,15 @@ export const listSites: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSitesAppConfigurationError = CloudflareOpError;
-/** Lists App Configs associated with a site. */
+/** List App Configs Lists App Configs associated with a site. */
 export const listSitesAppConfiguration: API.OperationMethod<
   ListSitesAppConfigurationRequest,
   ListSitesAppConfigurationResponse,
   ListSitesAppConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<ListSitesAppConfigurationRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<ListSitesAppConfigurationResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<ListSitesAppConfigurationRequest>,
+  output: __S(5058, __c158, 2) as any as S.Schema<ListSitesAppConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8903,17 +6253,17 @@ export type ListSiteWansError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Lists Site WANs associated with an account. */
+/** List Site WANs Lists Site WANs associated with an account. */
 export const listSiteWans: API.PaginatedOperationMethod<
   ListSiteWansRequest,
   ListSiteWansResponse,
   ListSiteWansError,
   CloudflareOpContext,
-  SitesWansListResultItem
+  MagicWan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4256, __c133, 0) as any as S.Schema<ListSiteWansRequest>,
-    output: __S(2338, __c73, 2) as any as S.Schema<ListSiteWansResponse>,
+    input: __S(5088, __c159, 0) as any as S.Schema<ListSiteWansRequest>,
+    output: __S(2882, __c90, 2) as any as S.Schema<ListSiteWansResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8931,15 +6281,15 @@ export type PatchAppError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Updates an Account App */
+/** Update an App Updates an Account App */
 export const patchApp: API.OperationMethod<
   PatchAppRequest,
   PatchAppResponse,
   PatchAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<PatchAppRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<PatchAppResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<PatchAppRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<PatchAppResponse>,
   errors: [AppNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8949,15 +6299,15 @@ export const patchApp: API.OperationMethod<
 }));
 
 export type PatchCf1SiteError = CloudflareOpError;
-/** Partially updates a specific CF1 Site for an account. Only the fields included in the request body are modified; omitted fields retain their existing values. */
+/** Update CF1 Site Partially updates a specific CF1 Site for an account. Only the fields included in the request body are modified; omitted fields retain their existing values. */
 export const patchCf1Site: API.OperationMethod<
   PatchCf1SiteRequest,
   PatchCf1SiteResponse,
   PatchCf1SiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<PatchCf1SiteRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<PatchCf1SiteResponse>,
+  input: __S(5152, __c161, 0) as any as S.Schema<PatchCf1SiteRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<PatchCf1SiteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8967,15 +6317,15 @@ export const patchCf1Site: API.OperationMethod<
 }));
 
 export type PatchConnectorError = CloudflareOpError;
-/** Edits properties of a Magic WAN Connector. May be used to re-provision a license key. */
+/** Edit Connector Edits properties of a Magic WAN Connector. May be used to re-provision a license key. */
 export const patchConnector: API.OperationMethod<
   PatchConnectorRequest,
   PatchConnectorResponse,
   PatchConnectorError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<PatchConnectorRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<PatchConnectorResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<PatchConnectorRequest>,
+  output: __S(1856, __c58, 0) as any as S.Schema<PatchConnectorResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8990,15 +6340,15 @@ export type PatchSiteError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Patch a specific Site. */
+/** Patch Site Patch a specific Site. */
 export const patchSite: API.OperationMethod<
   PatchSiteRequest,
   PatchSiteResponse,
   PatchSiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<PatchSiteRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<PatchSiteResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<PatchSiteRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<PatchSiteResponse>,
   errors: [SiteNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9013,15 +6363,15 @@ export type PatchSiteAclError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Patch a specific Site ACL. */
+/** Patch Site ACL Patch a specific Site ACL. */
 export const patchSiteAcl: API.OperationMethod<
   PatchSiteAclRequest,
   PatchSiteAclResponse,
   PatchSiteAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<PatchSiteAclRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<PatchSiteAclResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<PatchSiteAclRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<PatchSiteAclResponse>,
   errors: [SiteAclNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9036,15 +6386,15 @@ export type PatchSiteLanError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Patch a specific Site LAN. */
+/** Patch Site LAN Patch a specific Site LAN. */
 export const patchSiteLan: API.OperationMethod<
   PatchSiteLanRequest,
   PatchSiteLanResponse,
   PatchSiteLanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<PatchSiteLanRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<PatchSiteLanResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<PatchSiteLanRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<PatchSiteLanResponse>,
   errors: [SiteLanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9059,15 +6409,15 @@ export type PatchSiteWanError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Patch a specific Site WAN. */
+/** Patch Site WAN Patch a specific Site WAN. */
 export const patchSiteWan: API.OperationMethod<
   PatchSiteWanRequest,
   PatchSiteWanResponse,
   PatchSiteWanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<PatchSiteWanRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<PatchSiteWanResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<PatchSiteWanRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<PatchSiteWanResponse>,
   errors: [SiteWanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9077,15 +6427,15 @@ export const patchSiteWan: API.OperationMethod<
 }));
 
 export type PskGenerateIpsecTunnelError = CloudflareOpError;
-/** Generates a Pre-Shared Key for a specific IPsec tunnel used in the IKE session. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. After a PSK is generated, the PSK is immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSK in a safe place. */
+/** Generate Pre-Shared Key (PSK) for IPsec tunnels Generates a Pre-Shared Key for a specific IPsec tunnel used in the IKE session. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. After a PSK is generated, the PSK is immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSK in a safe place. */
 export const pskGenerateIpsecTunnel: API.OperationMethod<
   PskGenerateIpsecTunnelRequest,
   PskGenerateIpsecTunnelResponse,
   PskGenerateIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<PskGenerateIpsecTunnelRequest>,
-  output: __S(4545, __c142, 1) as any as S.Schema<PskGenerateIpsecTunnelResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<PskGenerateIpsecTunnelRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<PskGenerateIpsecTunnelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9095,15 +6445,15 @@ export const pskGenerateIpsecTunnel: API.OperationMethod<
 }));
 
 export type PskSetIpsecTunnelError = CloudflareOpError;
-/** Sets Pre-Shared Keys for multiple IPsec tunnels associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. After PSKs are applied, they are immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSKs in a safe place. */
+/** Set Pre-Shared Keys (PSK) for IPsec tunnels Sets Pre-Shared Keys for multiple IPsec tunnels associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. After PSKs are applied, they are immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSKs in a safe place. */
 export const pskSetIpsecTunnel: API.OperationMethod<
   PskSetIpsecTunnelRequest,
   PskSetIpsecTunnelResponse,
   PskSetIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4578, __c143, 2) as any as S.Schema<PskSetIpsecTunnelRequest>,
-  output: __S(4582, __c143, 6) as any as S.Schema<PskSetIpsecTunnelResponse>,
+  input: __S(226, __c7, 2) as any as S.Schema<PskSetIpsecTunnelRequest>,
+  output: __S(230, __c7, 6) as any as S.Schema<PskSetIpsecTunnelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9113,15 +6463,15 @@ export const pskSetIpsecTunnel: API.OperationMethod<
 }));
 
 export type PutCfInterconnectError = CloudflareOpError;
-/** Updates a specific interconnect associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Update interconnect Updates a specific interconnect associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const putCfInterconnect: API.OperationMethod<
   PutCfInterconnectRequest,
   PutCfInterconnectResponse,
   PutCfInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4611, __c144, 3) as any as S.Schema<PutCfInterconnectRequest>,
-  output: __S(4612, __c144, 4) as any as S.Schema<PutCfInterconnectResponse>,
+  input: __S(258, __c8, 2) as any as S.Schema<PutCfInterconnectRequest>,
+  output: __S(259, __c8, 3) as any as S.Schema<PutCfInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9131,15 +6481,15 @@ export const putCfInterconnect: API.OperationMethod<
 }));
 
 export type StopPcapError = CloudflareOpError;
-/** Stop full PCAP. */
+/** Stop full PCAP Stop full PCAP. */
 export const stopPcap: API.OperationMethod<
   StopPcapRequest,
   StopPcapResponse,
   StopPcapError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<StopPcapRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<StopPcapResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<StopPcapRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<StopPcapResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9148,21 +6498,47 @@ export const stopPcap: API.OperationMethod<
   span: "StopPcap",
 }));
 
+export type UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleError = CloudflareOpError;
+/** Update DNS Protection rule. Update a DNS Protection rule specified by the given UUID. */
+export const updateAdvancedDnsProtectionConfigsDnsProtectionRule: API.OperationMethod<
+  UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest,
+  UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse,
+  UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    320,
+    __c10,
+    0,
+  ) as any as S.Schema<UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest>,
+  output: __S(
+    1472,
+    __c46,
+    0,
+  ) as any as S.Schema<UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAdvancedDnsProtectionConfigsDnsProtectionRule",
+}));
+
 export type UpdateAppError =
   | AppNotFound
   | MagicWanUnauthorized
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Updates an Account App */
+/** Update an App Updates an Account App */
 export const updateApp: API.OperationMethod<
   UpdateAppRequest,
   UpdateAppResponse,
   UpdateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<UpdateAppRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<UpdateAppResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateAppRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<UpdateAppResponse>,
   errors: [AppNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9172,15 +6548,15 @@ export const updateApp: API.OperationMethod<
 }));
 
 export type UpdateBgpFilterProfileError = CloudflareOpError;
-/** Updates a BGP filter profile. Omitted properties are left unchanged. To clear an existing description send `description: ""`. */
+/** Update BGP Filter Profile Updates a BGP filter profile. Omitted properties are left unchanged. To clear an existing description send `description: ""`. */
 export const updateBgpFilterProfile: API.OperationMethod<
   UpdateBgpFilterProfileRequest,
   UpdateBgpFilterProfileResponse,
   UpdateBgpFilterProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<UpdateBgpFilterProfileRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<UpdateBgpFilterProfileResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<UpdateBgpFilterProfileRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<UpdateBgpFilterProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9190,15 +6566,15 @@ export const updateBgpFilterProfile: API.OperationMethod<
 }));
 
 export type UpdateConnectorError = CloudflareOpError;
-/** Updates properties of a Magic WAN Connector. May be used to re-provision a license key. */
+/** Update Connector Updates properties of a Magic WAN Connector. May be used to re-provision a license key. */
 export const updateConnector: API.OperationMethod<
   UpdateConnectorRequest,
   UpdateConnectorResponse,
   UpdateConnectorError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<UpdateConnectorRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<UpdateConnectorResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<UpdateConnectorRequest>,
+  output: __S(1856, __c58, 0) as any as S.Schema<UpdateConnectorResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9212,15 +6588,15 @@ export type UpdateGreTunnelError =
   | MagicTransitNotOnboarded
   | Forbidden
   | CloudflareOpError;
-/** Updates a specific GRE tunnel. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Update GRE Tunnel Updates a specific GRE tunnel. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const updateGreTunnel: API.OperationMethod<
   UpdateGreTunnelRequest,
   UpdateGreTunnelResponse,
   UpdateGreTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<UpdateGreTunnelRequest>,
-  output: __S(4769, __c149, 1) as any as S.Schema<UpdateGreTunnelResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<UpdateGreTunnelRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<UpdateGreTunnelResponse>,
   errors: [GreTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9234,15 +6610,15 @@ export type UpdateIpsecTunnelError =
   | MagicTransitNotOnboarded
   | Forbidden
   | CloudflareOpError;
-/** Updates a specific IPsec tunnel associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+/** Update IPsec Tunnel Updates a specific IPsec tunnel associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const updateIpsecTunnel: API.OperationMethod<
   UpdateIpsecTunnelRequest,
   UpdateIpsecTunnelResponse,
   UpdateIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<UpdateIpsecTunnelRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<UpdateIpsecTunnelResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<UpdateIpsecTunnelRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<UpdateIpsecTunnelResponse>,
   errors: [IpsecTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9251,20 +6627,38 @@ export const updateIpsecTunnel: API.OperationMethod<
   span: "UpdateIpsecTunnel",
 }));
 
+export type UpdateRedundancyGroupError = CloudflareOpError;
+/** Update a Redundancy Group Replaces the name, description, and full set of members for an existing redundancy group. */
+export const updateRedundancyGroup: API.OperationMethod<
+  UpdateRedundancyGroupRequest,
+  UpdateRedundancyGroupResponse,
+  UpdateRedundancyGroupError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(512, __c16, 0) as any as S.Schema<UpdateRedundancyGroupRequest>,
+  output: __S(2306, __c72, 2) as any as S.Schema<UpdateRedundancyGroupResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateRedundancyGroup",
+}));
+
 export type UpdateRouteError =
   | RouteNotFound
   | MagicTransitNotOnboarded
   | Forbidden
   | CloudflareOpError;
-/** Update a specific Magic static route. Use `?validate_only=true` as an optional query parameter to run validation only without persisting changes. */
+/** Update Route Update a specific Magic static route. Use `?validate_only=true` as an optional query parameter to run validation only without persisting changes. */
 export const updateRoute: API.OperationMethod<
   UpdateRouteRequest,
   UpdateRouteResponse,
   UpdateRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<UpdateRouteRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<UpdateRouteResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<UpdateRouteRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<UpdateRouteResponse>,
   errors: [RouteNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9279,15 +6673,15 @@ export type UpdateSiteError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Update a specific Site. */
+/** Update Site Update a specific Site. */
 export const updateSite: API.OperationMethod<
   UpdateSiteRequest,
   UpdateSiteResponse,
   UpdateSiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<UpdateSiteRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<UpdateSiteResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<UpdateSiteRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<UpdateSiteResponse>,
   errors: [SiteNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9302,15 +6696,15 @@ export type UpdateSiteAclError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Update a specific Site ACL. */
+/** Update Site ACL Update a specific Site ACL. */
 export const updateSiteAcl: API.OperationMethod<
   UpdateSiteAclRequest,
   UpdateSiteAclResponse,
   UpdateSiteAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<UpdateSiteAclRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<UpdateSiteAclResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<UpdateSiteAclRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<UpdateSiteAclResponse>,
   errors: [SiteAclNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9325,15 +6719,15 @@ export type UpdateSiteLanError =
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Update a specific Site LAN. */
+/** Update Site LAN Update a specific Site LAN. */
 export const updateSiteLan: API.OperationMethod<
   UpdateSiteLanRequest,
   UpdateSiteLanResponse,
   UpdateSiteLanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<UpdateSiteLanRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<UpdateSiteLanResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<UpdateSiteLanRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<UpdateSiteLanResponse>,
   errors: [SiteLanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9343,15 +6737,15 @@ export const updateSiteLan: API.OperationMethod<
 }));
 
 export type UpdateSitesAppConfigurationError = CloudflareOpError;
-/** Updates an App Config for a site */
+/** Update an App Config Updates an App Config for a site */
 export const updateSitesAppConfiguration: API.OperationMethod<
   UpdateSitesAppConfigurationRequest,
   UpdateSitesAppConfigurationResponse,
   UpdateSitesAppConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<UpdateSitesAppConfigurationRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<UpdateSitesAppConfigurationResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<UpdateSitesAppConfigurationRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<UpdateSitesAppConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9360,21 +6754,39 @@ export const updateSitesAppConfiguration: API.OperationMethod<
   span: "UpdateSitesAppConfiguration",
 }));
 
+export type UpdateSitesNetflowConfigError = CloudflareOpError;
+/** Update NetFlow Configuration Updates NetFlow configuration for a site (partial update). */
+export const updateSitesNetflowConfig: API.OperationMethod<
+  UpdateSitesNetflowConfigRequest,
+  UpdateSitesNetflowConfigResponse,
+  UpdateSitesNetflowConfigError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c24, 0) as any as S.Schema<UpdateSitesNetflowConfigRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<UpdateSitesNetflowConfigResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSitesNetflowConfig",
+}));
+
 export type UpdateSiteWanError =
   | SiteWanNotFound
   | MagicWanUnauthorized
   | Forbidden
   | MagicWanNotEnabled
   | CloudflareOpError;
-/** Update a specific Site WAN. */
+/** Update Site WAN Update a specific Site WAN. */
 export const updateSiteWan: API.OperationMethod<
   UpdateSiteWanRequest,
   UpdateSiteWanResponse,
   UpdateSiteWanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<UpdateSiteWanRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<UpdateSiteWanResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<UpdateSiteWanRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<UpdateSiteWanResponse>,
   errors: [SiteWanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9384,15 +6796,15 @@ export const updateSiteWan: API.OperationMethod<
 }));
 
 export type ValidatePcapOwnershipError = CloudflareOpError;
-/** Validates buckets added to the packet captures API. */
+/** Validate buckets for full packet captures Validates buckets added to the packet captures API. */
 export const validatePcapOwnership: API.OperationMethod<
   ValidatePcapOwnershipRequest,
   ValidatePcapOwnershipResponse,
   ValidatePcapOwnershipError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ValidatePcapOwnershipRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<ValidatePcapOwnershipResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<ValidatePcapOwnershipRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<ValidatePcapOwnershipResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9408,20 +6820,484 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          connectorId: S.String.pipe(T.Label("connector_id")),
+          activated: S.optional(S.Boolean),
+          interruptWindowDaysOfWeek: S.optional(
+            __S(1824, __c57, 0).pipe(T.Body("interrupt_window_days_of_week")),
+          ),
+          interruptWindowDurationHours: S.optional(
+            S.Number.pipe(T.Body("interrupt_window_duration_hours")),
+          ),
+          interruptWindowEmbargoDates: S.optional(
+            __S(896, __c28, 0).pipe(T.Body("interrupt_window_embargo_dates")),
+          ),
+          interruptWindowHourOfDay: S.optional(
+            S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
+          ),
+          notes: S.optional(S.String),
+          timezone: S.optional(S.String),
+          provisionLicense: S.optional(S.Boolean.pipe(T.Body("provision_license"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/connectors/{connector_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PatchConnectorRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          connectorId: S.optional(S.String.pipe(T.Body("connector_id"))),
+          description: S.optional(S.String),
+          haMode: S.optional(S.Boolean.pipe(T.Body("ha_mode"))),
+          location: S.optional(__S(2432, __c76, 0)),
+          name: S.optional(S.String),
+          secondaryConnectorId: S.optional(S.String.pipe(T.Body("secondary_connector_id"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PatchSiteRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          aclId: S.String.pipe(T.Label("acl_id")),
+          description: S.optional(S.String),
+          forwardLocally: S.optional(S.Boolean.pipe(T.Body("forward_locally"))),
+          lan_1: S.optional(__S(2529, __c79, 1)),
+          lan_2: S.optional(__S(2529, __c79, 1)),
+          name: S.optional(S.String),
+          protocols: S.optional(__S(1824, __c57, 0)),
+          unidirectional: S.optional(S.Boolean),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PatchSiteAclRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          lanId: S.String.pipe(T.Label("lan_id")),
+          bondId: S.optional(S.Number.pipe(T.Body("bond_id"))),
+          haLink: S.optional(S.Boolean.pipe(T.Body("ha_link"))),
+          isBreakout: S.optional(S.Boolean.pipe(T.Body("is_breakout"))),
+          isPrioritized: S.optional(S.Boolean.pipe(T.Body("is_prioritized"))),
+          name: S.optional(S.String),
+          nat: S.optional(__S(2592, __c81, 0)),
+          physport: S.optional(S.Number),
+          remoteSubnets: S.optional(__S(2594, __c81, 2).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(__S(2596, __c81, 4).pipe(T.Body("routed_subnets"))),
+          staticAddressing: S.optional(__S(2602, __c81, 10).pipe(T.Body("static_addressing"))),
+          vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PatchSiteLanRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          wanId: S.String.pipe(T.Label("wan_id")),
+          healthCheckRate: S.optional(S.String.pipe(T.Body("health_check_rate"))),
+          loadBalanceInnerFlows: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("load_balance_inner_flows")),
+          ),
+          name: S.optional(S.String),
+          physport: S.optional(S.Number),
+          priority: S.optional(S.Number),
+          provisionedDownloadKbps: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("provisioned_download_kbps")),
+          ),
+          provisionedUploadKbps: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("provisioned_upload_kbps")),
+          ),
+          staticAddressing: S.optional(__S(160, __c5, 0).pipe(T.Body("static_addressing"))),
+          vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PatchSiteWanRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.optional(S.String),
+          gatewayAddress: S.optional(S.String.pipe(T.Body("gateway_address"))),
+          secondaryAddress: S.optional(S.String.pipe(T.Body("secondary_address"))),
+          secondaryGatewayAddress: S.optional(
+            S.NullOr(S.String).pipe(T.Body("secondary_gateway_address")),
+          ),
+        }),
+      ).annotate({ identifier: "MagicWanStaticAddressingUpdate" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           ipsecTunnelId: S.String.pipe(T.Label("ipsec_tunnel_id")),
-          cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
-          interfaceAddress: S.String.pipe(T.Body("interface_address")),
-          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PskGenerateIpsecTunnelRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ipsecTunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("ipsec_tunnel_id"))),
+          psk: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          pskMetadata: S.optional(S.NullOr(__S(1184, __c37, 0)).pipe(T.Body("psk_metadata"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PskGenerateIpsecTunnelResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          psk: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "MagicIpsecTunnelPskEntryInput" });
+    case 1:
+      return S.Array(__S(224, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query("validate_only"))),
+          psks: __S(225, __c7, 1),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/ipsec_tunnels/psk",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PskSetIpsecTunnelRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ipsecId: S.String.pipe(T.Body("ipsec_id")),
+          ipsecTunnelId: S.String.pipe(T.Body("ipsec_tunnel_id")),
+          psk: S.String.pipe(T.SensitiveValue({})),
+          pskMetadata: __S(1184, __c37, 0).pipe(T.Body("psk_metadata")),
+        }),
+      ).annotate({ identifier: "MagicIpsecTunnelAppliedPsk" });
+    case 4:
+      return S.Record(S.String, __S(227, __c7, 3));
+    case 5:
+      return S.Record(S.String, S.String);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          successfullyAppliedPsks: S.optional(
+            S.NullOr(__S(228, __c7, 4)).pipe(T.Body("successfully_applied_psks")),
+          ),
+          unappliedPsks: S.optional(S.NullOr(__S(229, __c7, 5)).pipe(T.Body("unapplied_psks"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PskSetIpsecTunnelResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cloudflareEndpoint: S.optional(S.String.pipe(T.Body("cloudflare_endpoint"))),
+        }),
+      ).annotate({ identifier: "PutCfInterconnectRequestGre" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          rate: S.optional(S.String),
+          target: S.optional(__S(2017, __c63, 1)),
+          type: S.optional(S.String),
+          direction: S.optional(S.String),
+          source: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MagicInterconnectHealthCheckInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cfInterconnectId: S.String.pipe(T.Label("cf_interconnect_id")),
+          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
           automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
-          bgp: S.optional(__S(1440, __c45, 0)),
+          bgp: S.optional(__S(960, __c30, 0)),
+          description: S.optional(S.String),
+          gre: S.optional(__S(256, __c8, 0)),
+          healthCheck: S.optional(__S(257, __c8, 1).pipe(T.Body("health_check"))),
+          interfaceAddress: S.optional(S.String.pipe(T.Body("interface_address"))),
+          interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
+          mtu: S.optional(S.Number),
+          name: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PutCfInterconnectRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          modified: S.optional(S.NullOr(S.Boolean)),
+          modifiedInterconnect: S.optional(
+            S.NullOr(__S(963, __c30, 3)).pipe(T.Body("modified_interconnect")),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PutCfInterconnectResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          pcapId: S.String.pipe(T.Label("pcap_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/pcaps/{pcap_id}/stop",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "StopPcapRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          blockAnyQueries: S.optional(S.Boolean.pipe(T.Body("block_any_queries"))),
+          burstSensitivity: S.optional(S.String.pipe(T.Body("burst_sensitivity"))),
+          mode: S.optional(S.String),
+          profileSensitivity: S.optional(S.String.pipe(T.Body("profile_sensitivity"))),
+          rateSensitivity: S.optional(S.String.pipe(T.Body("rate_sensitivity"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          accountAppId: S.String.pipe(T.Label("account_app_id")),
+          hostnames: S.optional(__S(896, __c28, 0)),
+          ipSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("ip_subnets"))),
+          name: S.optional(S.String),
+          sourceSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("source_subnets"))),
+          type: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/magic/apps/{account_app_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAppRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          profileId: S.String.pipe(T.Label("profile_id")),
+          description: S.optional(S.String),
+          matchAction: S.optional(S.String.pipe(T.Body("match_action"))),
+          name: S.optional(S.String),
+          targets: S.optional(__S(896, __c28, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateBgpFilterProfileRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          connectorId: S.String.pipe(T.Label("connector_id")),
+          activated: S.optional(S.Boolean),
+          interruptWindowDaysOfWeek: S.optional(
+            __S(1824, __c57, 0).pipe(T.Body("interrupt_window_days_of_week")),
+          ),
+          interruptWindowDurationHours: S.optional(
+            S.Number.pipe(T.Body("interrupt_window_duration_hours")),
+          ),
+          interruptWindowEmbargoDates: S.optional(
+            __S(896, __c28, 0).pipe(T.Body("interrupt_window_embargo_dates")),
+          ),
+          interruptWindowHourOfDay: S.optional(
+            S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
+          ),
+          notes: S.optional(S.String),
+          timezone: S.optional(S.String),
+          provisionLicense: S.optional(S.Boolean.pipe(T.Body("provision_license"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/magic/connectors/{connector_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateConnectorRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          greTunnelId: S.String.pipe(T.Label("gre_tunnel_id")),
+          automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
+          cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
+          customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
+          description: S.optional(S.String),
+          healthCheck: S.optional(__S(2048, __c64, 0).pipe(T.Body("health_check"))),
+          interfaceAddress: S.String.pipe(T.Body("interface_address")),
+          interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
+          mtu: S.optional(S.Number),
+          name: S.String,
+          ttl: S.optional(S.Number),
+          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/magic/gre_tunnels/{gre_tunnel_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateGreTunnelRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          modified: S.optional(S.NullOr(S.Boolean)),
+          modifiedGreTunnel: S.optional(
+            S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("modified_gre_tunnel")),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateGreTunnelResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ipsecTunnelId: S.String.pipe(T.Label("ipsec_tunnel_id")),
+          automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
+          bgp: S.optional(__S(1056, __c33, 0)),
+          cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
           customRemoteIdentities: S.optional(
-            __S(1568, __c49, 0).pipe(T.Body("custom_remote_identities")),
+            __S(1216, __c38, 0).pipe(T.Body("custom_remote_identities")),
           ),
           customerEndpoint: S.optional(S.String.pipe(T.Body("customer_endpoint"))),
           description: S.optional(S.String),
-          healthCheck: S.optional(__S(1504, __c47, 0).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(__S(2048, __c64, 0).pipe(T.Body("health_check"))),
+          interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
-          psk: S.optional(S.String),
+          name: S.String,
+          psk: S.optional(S.String.pipe(T.SensitiveValue({}))),
           replayProtection: S.optional(S.Boolean.pipe(T.Body("replay_protection"))),
           xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
         })
@@ -9439,24 +7315,46 @@ function __c0(j: number): any {
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
           modifiedIpsecTunnel: S.optional(
-            S.NullOr(__S(640, __c20, 0)).pipe(T.Body("modified_ipsec_tunnel")),
+            S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("modified_ipsec_tunnel")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateIpsecTunnelResponse" });
   }
 }
-function __c1(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          redundancyGroupId: S.String.pipe(T.Label("redundancy_group_id")),
+          description: S.optional(S.String),
+          members: S.optional(__S(2305, __c72, 1)),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/magic/redundancy_groups/{redundancy_group_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateRedundancyGroupRequest" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           routeId: S.String.pipe(T.Label("route_id")),
+          description: S.optional(S.String),
           nexthop: S.String,
           prefix: S.String,
           priority: S.Number,
-          description: S.optional(S.String),
-          scope: S.optional(__S(736, __c23, 0)),
+          scope: S.optional(__S(1344, __c42, 0)),
           weight: S.optional(S.Number),
         })
           .pipe(
@@ -9472,12 +7370,12 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
-          modifiedRoute: S.optional(S.NullOr(__S(800, __c25, 0)).pipe(T.Body("modified_route"))),
+          modifiedRoute: S.optional(S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("modified_route"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateRouteResponse" });
   }
 }
-function __c2(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9487,7 +7385,7 @@ function __c2(j: number): any {
           connectorId: S.optional(S.String.pipe(T.Body("connector_id"))),
           description: S.optional(S.String),
           haMode: S.optional(S.Boolean.pipe(T.Body("ha_mode"))),
-          location: S.optional(__S(1888, __c59, 0)),
+          location: S.optional(__S(2432, __c76, 0)),
           name: S.optional(S.String),
           secondaryConnectorId: S.optional(S.String.pipe(T.Body("secondary_connector_id"))),
         })
@@ -9502,7 +7400,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateSiteRequest" });
   }
 }
-function __c3(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9512,10 +7410,10 @@ function __c3(j: number): any {
           aclId: S.String.pipe(T.Label("acl_id")),
           description: S.optional(S.String),
           forwardLocally: S.optional(S.Boolean.pipe(T.Body("forward_locally"))),
-          lan_1: S.optional(__S(2016, __c63, 0)),
-          lan_2: S.optional(__S(2016, __c63, 0)),
+          lan_1: S.optional(__S(2529, __c79, 1)),
+          lan_2: S.optional(__S(2529, __c79, 1)),
           name: S.optional(S.String),
-          protocols: S.optional(__S(1248, __c39, 0)),
+          protocols: S.optional(__S(1824, __c57, 0)),
           unidirectional: S.optional(S.Boolean),
         })
           .pipe(
@@ -9529,7 +7427,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpdateSiteAclRequest" });
   }
 }
-function __c4(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9542,11 +7440,11 @@ function __c4(j: number): any {
           isBreakout: S.optional(S.Boolean.pipe(T.Body("is_breakout"))),
           isPrioritized: S.optional(S.Boolean.pipe(T.Body("is_prioritized"))),
           name: S.optional(S.String),
-          nat: S.optional(__S(2144, __c67, 0)),
+          nat: S.optional(__S(2592, __c81, 0)),
           physport: S.optional(S.Number),
-          remoteSubnets: S.optional(__S(2081, __c65, 1).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(__S(2146, __c67, 2).pipe(T.Body("routed_subnets"))),
-          staticAddressing: S.optional(__S(2149, __c67, 5).pipe(T.Body("static_addressing"))),
+          remoteSubnets: S.optional(__S(2594, __c81, 2).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(__S(2596, __c81, 4).pipe(T.Body("routed_subnets"))),
+          staticAddressing: S.optional(__S(2602, __c81, 10).pipe(T.Body("static_addressing"))),
           vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
@@ -9560,7 +7458,54 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateSiteLanRequest" });
   }
 }
-function __c5(j: number): any {
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pointer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AdvancedDdosProtectionMessagesItemSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(704, __c22, 0))),
+        }),
+      ).annotate({ identifier: "AdvancedDdosProtectionMessagesItem" });
+    case 2:
+      return S.Array(__S(705, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(706, __c22, 2),
+          messages: __S(706, __c22, 2),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AdvancedDdosProtectionApiResponseCommon" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9571,7 +7516,7 @@ function __c5(j: number): any {
           accountAppId: S.optional(S.String.pipe(T.Body("account_app_id"))),
           breakout: S.optional(S.Boolean),
           managedAppId: S.optional(S.String.pipe(T.Body("managed_app_id"))),
-          preferredWans: S.optional(__S(288, __c9, 0).pipe(T.Body("preferred_wans"))),
+          preferredWans: S.optional(__S(896, __c28, 0).pipe(T.Body("preferred_wans"))),
           priority: S.optional(S.Number),
         })
           .pipe(
@@ -9585,7 +7530,31 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateSitesAppConfigurationRequest" });
   }
 }
-function __c6(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          activeTimeout: S.optional(S.Number.pipe(T.Body("active_timeout"))),
+          collectorIp: S.optional(S.String.pipe(T.Body("collector_ip"))),
+          collectorPort: S.optional(S.Number.pipe(T.Body("collector_port"))),
+          inactiveTimeout: S.optional(S.Number.pipe(T.Body("inactive_timeout"))),
+          samplingRate: S.optional(S.Number.pipe(T.Body("sampling_rate"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/netflow_config",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateSitesNetflowConfigRequest" });
+  }
+}
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9594,13 +7563,19 @@ function __c6(j: number): any {
           siteId: S.String.pipe(T.Label("site_id")),
           wanId: S.String.pipe(T.Label("wan_id")),
           healthCheckRate: S.optional(S.String.pipe(T.Body("health_check_rate"))),
-          loadBalanceInnerFlows: S.optional(S.Boolean.pipe(T.Body("load_balance_inner_flows"))),
+          loadBalanceInnerFlows: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("load_balance_inner_flows")),
+          ),
           name: S.optional(S.String),
           physport: S.optional(S.Number),
           priority: S.optional(S.Number),
-          provisionedDownloadKbps: S.optional(S.Number.pipe(T.Body("provisioned_download_kbps"))),
-          provisionedUploadKbps: S.optional(S.Number.pipe(T.Body("provisioned_upload_kbps"))),
-          staticAddressing: S.optional(__S(4512, __c141, 0).pipe(T.Body("static_addressing"))),
+          provisionedDownloadKbps: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("provisioned_download_kbps")),
+          ),
+          provisionedUploadKbps: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("provisioned_upload_kbps")),
+          ),
+          staticAddressing: S.optional(__S(160, __c5, 0).pipe(T.Body("static_addressing"))),
           vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
@@ -9614,7 +7589,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "UpdateSiteWanRequest" });
   }
 }
-function __c7(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9634,7 +7609,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ValidatePcapOwnershipRequest" });
   }
 }
-function __c8(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9656,19 +7631,19 @@ function __c8(j: number): any {
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
           modifiedInterconnects: S.optional(
-            S.NullOr(__S(384, __c12, 0)).pipe(T.Body("modified_interconnects")),
+            S.NullOr(__S(992, __c31, 0)).pipe(T.Body("modified_interconnects")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPutCfInterconnectsResponse" });
   }
 }
-function __c9(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9676,15 +7651,12 @@ function __c10(j: number): any {
           effective: S.optional(S.NullOr(S.String)),
           saved: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({
-        identifier:
-          "CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheckTargetMagicHealthCheckTarget",
-      });
+      ).annotate({ identifier: "MagicHealthCheckTarget" });
     case 1:
-      return S.Union([S.String, __S(320, __c10, 0)]);
+      return S.Union([__S(928, __c29, 0), S.String]);
   }
 }
-function __c11(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9694,43 +7666,41 @@ function __c11(j: number): any {
           customerAsn: S.optional(S.NullOr(S.Number).pipe(T.Body("customer_asn"))),
           customerEndpoint: S.optional(S.NullOr(S.String).pipe(T.Body("customer_endpoint"))),
           exportFilterId: S.optional(S.NullOr(S.String).pipe(T.Body("export_filter_id"))),
-          extraPrefixes: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("extra_prefixes"))),
+          extraPrefixes: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("extra_prefixes"))),
           importFilterId: S.optional(S.NullOr(S.String).pipe(T.Body("import_filter_id"))),
           md5Key: S.optional(S.NullOr(S.String).pipe(T.Body("md5_key"))),
         }),
-      ).annotate({ identifier: "CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemBgp" });
+      ).annotate({ identifier: "MagicInterconnectBgpConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           cloudflareEndpoint: S.optional(S.NullOr(S.String).pipe(T.Body("cloudflare_endpoint"))),
         }),
-      ).annotate({ identifier: "CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemGre" });
+      ).annotate({ identifier: "MagicInterconnectGre" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          direction: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
           rate: S.optional(S.NullOr(S.String)),
-          source: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(321, __c10, 1))),
+          target: S.optional(S.NullOr(__S(929, __c29, 1))),
           type: S.optional(S.NullOr(S.String)),
+          direction: S.optional(S.NullOr(S.String)),
+          source: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({
-        identifier: "CfInterconnectsBulkUpdateResponseModifiedInterconnectsItemHealthCheck",
-      });
+      ).annotate({ identifier: "MagicInterconnectHealthCheck" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(352, __c11, 0))),
+          bgp: S.optional(S.NullOr(__S(960, __c30, 0))),
           coloName: S.optional(S.NullOr(S.String).pipe(T.Body("colo_name"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           description: S.optional(S.NullOr(S.String)),
-          gre: S.optional(S.NullOr(__S(353, __c11, 1))),
-          healthCheck: S.optional(S.NullOr(__S(354, __c11, 2)).pipe(T.Body("health_check"))),
+          gre: S.optional(S.NullOr(__S(961, __c30, 1))),
+          healthCheck: S.optional(S.NullOr(__S(962, __c30, 2)).pipe(T.Body("health_check"))),
+          id: S.optional(S.NullOr(S.String)),
           interfaceAddress: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address"))),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
@@ -9741,16 +7711,16 @@ function __c11(j: number): any {
             S.NullOr(S.String).pipe(T.Body("virtual_port_reservation_id")),
           ),
         }),
-      ).annotate({ identifier: "CfInterconnectsBulkUpdateResponseModifiedInterconnectsItem" });
+      ).annotate({ identifier: "MagicInterconnect" });
   }
 }
-function __c12(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(355, __c11, 3));
+      return S.Array(__S(963, __c30, 3));
   }
 }
-function __c13(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9768,82 +7738,82 @@ function __c13(j: number): any {
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
           modifiedGreTunnels: S.optional(
-            S.NullOr(__S(512, __c16, 0)).pipe(T.Body("modified_gre_tunnels")),
+            S.NullOr(__S(1120, __c35, 0)).pipe(T.Body("modified_gre_tunnels")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPutGreTunnelsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           customerAsn: S.Number.pipe(T.Body("customer_asn")),
           exportFilterId: S.optional(S.NullOr(S.String).pipe(T.Body("export_filter_id"))),
-          extraPrefixes: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("extra_prefixes"))),
+          extraPrefixes: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("extra_prefixes"))),
           importFilterId: S.optional(S.NullOr(S.String).pipe(T.Body("import_filter_id"))),
           md5Key: S.optional(S.NullOr(S.String).pipe(T.Body("md5_key"))),
         }),
-      ).annotate({ identifier: "GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgp" });
+      ).annotate({ identifier: "MagicBgpConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          state: S.String,
-          tcpEstablished: S.Boolean.pipe(T.Body("tcp_established")),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
           bgpState: S.optional(S.NullOr(S.String).pipe(T.Body("bgp_state"))),
           cfSpeakerIp: S.optional(S.NullOr(S.String).pipe(T.Body("cf_speaker_ip"))),
           cfSpeakerPort: S.optional(S.NullOr(S.Number).pipe(T.Body("cf_speaker_port"))),
           customerSpeakerIp: S.optional(S.NullOr(S.String).pipe(T.Body("customer_speaker_ip"))),
           customerSpeakerPort: S.optional(S.NullOr(S.Number).pipe(T.Body("customer_speaker_port"))),
+          state: S.String,
+          tcpEstablished: S.Boolean.pipe(T.Body("tcp_established")),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
-      ).annotate({ identifier: "GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemBgpStatus" });
+      ).annotate({ identifier: "MagicBgpStatusWithState" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          direction: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
           rate: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(321, __c10, 1))),
+          target: S.optional(S.NullOr(__S(929, __c29, 1))),
           type: S.optional(S.NullOr(S.String)),
+          direction: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GreTunnelsBulkUpdateResponseModifiedGreTunnelsItemHealthCheck" });
+      ).annotate({ identifier: "MagicTunnelHealthCheck" });
   }
 }
-function __c15(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
-          customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
-          interfaceAddress: S.String.pipe(T.Body("interface_address")),
-          name: S.String,
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(448, __c14, 0))),
-          bgpStatus: S.optional(S.NullOr(__S(449, __c14, 1)).pipe(T.Body("bgp_status"))),
+          bgp: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          bgpStatus: S.optional(S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("bgp_status"))),
+          cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
           description: S.optional(S.NullOr(S.String)),
-          healthCheck: S.optional(S.NullOr(__S(450, __c14, 2)).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("health_check"))),
+          id: S.String,
+          interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           mtu: S.optional(S.NullOr(S.Number)),
+          name: S.String,
           ttl: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "GreTunnelsBulkUpdateResponseModifiedGreTunnelsItem" });
+      ).annotate({ identifier: "MagicGreTunnel" });
   }
 }
-function __c16(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(1088, __c34, 0));
   }
 }
-function __c17(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9861,93 +7831,88 @@ function __c17(j: number): any {
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
           modifiedIpsecTunnels: S.optional(
-            S.NullOr(__S(672, __c21, 0)).pipe(T.Body("modified_ipsec_tunnels")),
+            S.NullOr(__S(1280, __c40, 0)).pipe(T.Body("modified_ipsec_tunnels")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPutIpsecTunnelsResponse" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fqdnId: S.optional(S.NullOr(S.String).pipe(T.Body("fqdn_id"))),
-        }),
-      ).annotate({
-        identifier: "IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemCustomRemoteIdentities",
-      });
-  }
-}
-function __c19(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           lastGeneratedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_generated_on"))),
         }),
-      ).annotate({
-        identifier: "IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItemPskMetadata",
-      });
+      ).annotate({ identifier: "MagicPskMetadata" });
   }
 }
-function __c20(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
-          interfaceAddress: S.String.pipe(T.Body("interface_address")),
-          name: S.String,
+          fqdnId: S.optional(S.NullOr(S.String).pipe(T.Body("fqdn_id"))),
+        }),
+      ).annotate({ identifier: "MagicCustomRemoteIdentities" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           allowNullCipher: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_null_cipher"))),
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(448, __c14, 0))),
-          bgpStatus: S.optional(S.NullOr(__S(449, __c14, 1)).pipe(T.Body("bgp_status"))),
+          bgp: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          bgpStatus: S.optional(S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("bgp_status"))),
+          cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           customRemoteIdentities: S.optional(
-            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("custom_remote_identities")),
+            S.NullOr(__S(1216, __c38, 0)).pipe(T.Body("custom_remote_identities")),
           ),
           customerEndpoint: S.optional(S.NullOr(S.String).pipe(T.Body("customer_endpoint"))),
           description: S.optional(S.NullOr(S.String)),
-          healthCheck: S.optional(S.NullOr(__S(450, __c14, 2)).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("health_check"))),
+          id: S.String,
+          interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          pskMetadata: S.optional(S.NullOr(__S(608, __c19, 0)).pipe(T.Body("psk_metadata"))),
+          name: S.String,
+          pskMetadata: S.optional(S.NullOr(__S(1184, __c37, 0)).pipe(T.Body("psk_metadata"))),
           replayProtection: S.optional(S.NullOr(S.Boolean).pipe(T.Body("replay_protection"))),
         }),
-      ).annotate({ identifier: "IpsecTunnelsBulkUpdateResponseModifiedIpsecTunnelsItem" });
+      ).annotate({ identifier: "MagicIpsecTunnel" });
   }
 }
-function __c21(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(1248, __c39, 0));
   }
 }
-function __c22(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          description: S.optional(S.String),
           nexthop: S.String,
           prefix: S.String,
           priority: S.Number,
-          description: S.optional(S.String),
-          scope: S.optional(__S(736, __c23, 0)),
+          scope: S.optional(__S(1344, __c42, 0)),
           weight: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "RoutesBulkUpdateRequestRoutesItem" });
+      ).annotate({ identifier: "MagicRouteUpdateSingleRequestInput" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(1312, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          routes: __S(705, __c22, 1),
+          routes: __S(1313, __c41, 1),
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/magic/routes", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -9956,99 +7921,132 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
-          modifiedRoutes: S.optional(S.NullOr(__S(832, __c26, 0)).pipe(T.Body("modified_routes"))),
+          modifiedRoutes: S.optional(S.NullOr(__S(1408, __c44, 0)).pipe(T.Body("modified_routes"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPutRoutesResponse" });
   }
 }
-function __c23(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          coloNames: S.optional(__S(288, __c9, 0).pipe(T.Body("colo_names"))),
-          coloRegions: S.optional(__S(288, __c9, 0).pipe(T.Body("colo_regions"))),
+          coloNames: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("colo_names"))),
+          coloRegions: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("colo_regions"))),
         }),
-      ).annotate({ identifier: "RoutesBulkUpdateRequestRoutesItemScope" });
+      ).annotate({ identifier: "MagicScope" });
   }
 }
-function __c24(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          coloNames: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("colo_names"))),
-          coloRegions: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("colo_regions"))),
-        }),
-      ).annotate({ identifier: "RoutesBulkUpdateResponseModifiedRoutesItemScope" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
           id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           nexthop: S.String,
           prefix: S.String,
           priority: S.Number,
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          description: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          scope: S.optional(S.NullOr(__S(768, __c24, 0))),
+          scope: S.optional(S.NullOr(__S(1344, __c42, 0))),
           weight: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "RoutesBulkUpdateResponseModifiedRoutesItem" });
+      ).annotate({ identifier: "MagicRoute" });
   }
 }
-function __c26(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(1376, __c43, 0));
   }
 }
-function __c27(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          blockAnyQueries: S.optional(S.Boolean.pipe(T.Body("block_any_queries"))),
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          mode: S.String,
           name: S.String,
+          profileSensitivity: S.String.pipe(T.Body("profile_sensitivity")),
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          blockAnyQueries: S.Boolean.pipe(T.Body("block_any_queries")),
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          name: S.String,
+          profileSensitivity: S.String.pipe(T.Body("profile_sensitivity")),
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          hostnames: S.optional(__S(896, __c28, 0)),
+          ipSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("ip_subnets"))),
+          name: S.String,
+          sourceSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("source_subnets"))),
           type: S.String,
-          hostnames: S.optional(__S(288, __c9, 0)),
-          ipSubnets: S.optional(__S(288, __c9, 0).pipe(T.Body("ip_subnets"))),
-          sourceSubnets: S.optional(__S(288, __c9, 0).pipe(T.Body("source_subnets"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/magic/apps", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAppRequest" });
   }
 }
-function __c28(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountAppId: S.String.pipe(T.Body("account_app_id")),
-          hostnames: S.optional(S.NullOr(__S(288, __c9, 0))),
-          ipSubnets: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("ip_subnets"))),
+          hostnames: S.optional(S.NullOr(__S(896, __c28, 0))),
+          ipSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("ip_subnets"))),
           name: S.optional(S.NullOr(S.String)),
-          sourceSubnets: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("source_subnets"))),
+          sourceSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("source_subnets"))),
           type: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAppResponse" });
   }
 }
-function __c29(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          description: S.optional(S.String),
           matchAction: S.String.pipe(T.Body("match_action")),
           name: S.String,
-          targets: __S(288, __c9, 0),
-          description: S.optional(S.String),
+          targets: __S(896, __c28, 0),
         })
           .pipe(
             T.Http({
@@ -10061,42 +8059,39 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateBgpFilterProfileRequest" });
   }
 }
-function __c30(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
-          matchAction: S.String.pipe(T.Body("match_action")),
-          name: S.String,
-          targets: __S(288, __c9, 0),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.String,
+          id: S.String,
+          matchAction: S.String.pipe(T.Body("match_action")),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.String,
+          targets: __S(896, __c28, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateBgpFilterProfileResponse" });
   }
 }
-function __c31(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          id: S.optional(S.String),
-          createdOn: S.optional(S.String.pipe(T.Body("created_on"))),
           description: S.optional(S.String),
-          location: S.optional(__S(1088, __c34, 0)),
-          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+          location: S.optional(__S(1664, __c52, 0)),
+          name: S.String,
         }),
-      ).annotate({ identifier: "Cf1SitesCreateRequestBodyItem" });
+      ).annotate({ identifier: "MagicCf1SiteInput" });
     case 1:
-      return S.Array(__S(992, __c31, 0));
+      return S.Array(__S(1632, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          body: __S(993, __c31, 1).pipe(T.HttpBody()),
+          body: __S(1633, __c51, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/magic/cf1_sites", code: 200 }),
@@ -10105,7 +8100,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateCf1SiteRequest" });
   }
 }
-function __c32(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10114,62 +8109,49 @@ function __c32(j: number): any {
           long: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "Cf1SitesCreateResultItemLocation" });
+      ).annotate({ identifier: "MagicCf1SiteLocation" });
   }
 }
-function __c33(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          id: S.optional(S.NullOr(S.String)),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           description: S.optional(S.NullOr(S.String)),
-          location: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          id: S.optional(S.NullOr(S.String)),
+          location: S.optional(S.NullOr(__S(1664, __c52, 0))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.String,
         }),
-      ).annotate({ identifier: "Cf1SitesCreateResultItem" });
+      ).annotate({ identifier: "MagicCf1Site" });
     case 1:
-      return S.Array(__S(1056, __c33, 0));
+      return S.Array(__S(1696, __c53, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1057, __c33, 1).pipe(T.EnvelopePayload()),
+          result: __S(1697, __c53, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCf1SiteResponse" });
   }
 }
-function __c34(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lat: S.optional(S.Number),
-          long: S.optional(S.Number),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Cf1SitesCreateRequestBodyItemLocation" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sourceRampId: S.String.pipe(T.Body("source_ramp_id")),
           type: S.String,
         }),
-      ).annotate({ identifier: "Cf1SitesRampsCreateRequestBodyItem" });
+      ).annotate({ identifier: "MagicCf1SiteRampBodyInput" });
     case 1:
-      return S.Array(__S(1120, __c35, 0));
+      return S.Array(__S(1728, __c54, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           cf1SiteId: S.String.pipe(T.Label("cf1_site_id")),
-          body: __S(1121, __c35, 1).pipe(T.HttpBody()),
+          body: __S(1729, __c54, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -10182,50 +8164,20 @@ function __c35(j: number): any {
       ).annotate({ identifier: "CreateCf1SiteRampRequest" });
   }
 }
-function __c36(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          managedBy: S.optional(S.NullOr(S.String).pipe(T.Body("managed_by"))),
-        }),
-      ).annotate({ identifier: "Cf1SitesRampsCreateResultItemGre" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdOn: S.String.pipe(T.Body("created_on")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          name: S.String,
-          type: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          gre: S.optional(S.NullOr(__S(1152, __c36, 0))),
-          greInterconnect: S.optional(
-            S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("gre_interconnect")),
-          ),
-          ipsec: S.optional(S.NullOr(__S(1152, __c36, 0))),
-          mconn: S.optional(S.NullOr(__S(1152, __c36, 0))),
-          mplsInterconnect: S.optional(
-            S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("mpls_interconnect")),
-          ),
-        }),
-      ).annotate({ identifier: "Cf1SitesRampsCreateResultItem" });
+      return S.Array(S.Unknown);
     case 1:
-      return S.Array(__S(1184, __c37, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1185, __c37, 1).pipe(T.EnvelopePayload()),
+          result: __S(1760, __c55, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCf1SiteRampResponse" });
   }
 }
-function __c38(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10234,21 +8186,21 @@ function __c38(j: number): any {
           provisionLicense: S.optional(S.Boolean.pipe(T.Body("provision_license"))),
           serialNumber: S.optional(S.String.pipe(T.Body("serial_number"))),
         }),
-      ).annotate({ identifier: "ConnectorsCreateRequestDevice" });
+      ).annotate({ identifier: "MconnCustomerDeviceOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          device: __S(1216, __c38, 0),
+          device: __S(1792, __c56, 0),
           activated: S.optional(S.Boolean),
           interruptWindowDaysOfWeek: S.optional(
-            __S(1248, __c39, 0).pipe(T.Body("interrupt_window_days_of_week")),
+            __S(1824, __c57, 0).pipe(T.Body("interrupt_window_days_of_week")),
           ),
           interruptWindowDurationHours: S.optional(
             S.Number.pipe(T.Body("interrupt_window_duration_hours")),
           ),
           interruptWindowEmbargoDates: S.optional(
-            __S(288, __c9, 0).pipe(T.Body("interrupt_window_embargo_dates")),
+            __S(896, __c28, 0).pipe(T.Body("interrupt_window_embargo_dates")),
           ),
           interruptWindowHourOfDay: S.optional(
             S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
@@ -10263,13 +8215,41 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreateConnectorRequest" });
   }
 }
-function __c39(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c40(j: number): any {
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          activated: S.Boolean,
+          device: S.optional(S.NullOr(__S(1888, __c59, 0))),
+          id: S.String,
+          interruptWindowDaysOfWeek: __S(1824, __c57, 0).pipe(
+            T.Body("interrupt_window_days_of_week"),
+          ),
+          interruptWindowDurationHours: S.Number.pipe(T.Body("interrupt_window_duration_hours")),
+          interruptWindowEmbargoDates: __S(896, __c28, 0).pipe(
+            T.Body("interrupt_window_embargo_dates"),
+          ),
+          interruptWindowHourOfDay: S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
+          lastHeartbeat: S.optional(S.NullOr(S.String).pipe(T.Body("last_heartbeat"))),
+          lastSeenVersion: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_version"))),
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          licenseKey: S.optional(
+            S.NullOr(S.String).pipe(T.Body("license_key"), T.SensitiveValue({})),
+          ),
+          notes: S.String,
+          timezone: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateConnectorResponse" });
+  }
+}
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10278,38 +8258,10 @@ function __c40(j: number): any {
           serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ConnectorsCreateResponseDevice" });
+      ).annotate({ identifier: "MconnCustomerDevice" });
   }
 }
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          activated: S.Boolean,
-          interruptWindowDaysOfWeek: __S(1248, __c39, 0).pipe(
-            T.Body("interrupt_window_days_of_week"),
-          ),
-          interruptWindowDurationHours: S.Number.pipe(T.Body("interrupt_window_duration_hours")),
-          interruptWindowEmbargoDates: __S(288, __c9, 0).pipe(
-            T.Body("interrupt_window_embargo_dates"),
-          ),
-          interruptWindowHourOfDay: S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          notes: S.String,
-          timezone: S.String,
-          device: S.optional(S.NullOr(__S(1280, __c40, 0))),
-          lastHeartbeat: S.optional(S.NullOr(S.String).pipe(T.Body("last_heartbeat"))),
-          lastSeenVersion: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_version"))),
-          licenseKey: S.optional(
-            S.NullOr(S.String).pipe(T.Body("license_key"), T.SensitiveValue({})),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateConnectorResponse" });
-  }
-}
-function __c42(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10322,9 +8274,9 @@ function __c42(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           connectorId: S.String.pipe(T.Label("connector_id")),
-          reboot: S.optional(__S(1344, __c42, 0)),
-          restart: S.optional(__S(1344, __c42, 0)),
-          shutdown: S.optional(__S(1344, __c42, 0)),
+          reboot: S.optional(__S(1920, __c60, 0)),
+          restart: S.optional(__S(1920, __c60, 0)),
+          shutdown: S.optional(__S(1920, __c60, 0)),
         })
           .pipe(
             T.Http({
@@ -10338,16 +8290,16 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          reboot: S.optional(S.NullOr(__S(1952, __c61, 0))),
+          restart: S.optional(S.NullOr(__S(1952, __c61, 0))),
+          shutdown: S.optional(S.NullOr(__S(1952, __c61, 0))),
           submittedAt: S.String.pipe(T.Body("submitted_at")),
-          reboot: S.optional(S.NullOr(__S(1376, __c43, 0))),
-          restart: S.optional(S.NullOr(__S(1376, __c43, 0))),
-          shutdown: S.optional(S.NullOr(__S(1376, __c43, 0))),
           triggeredAt: S.optional(S.NullOr(S.String).pipe(T.Body("triggered_at"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateConnectorsInterruptResponse" });
   }
 }
-function __c43(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10357,22 +8309,22 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateConnectorsInterruptResponseReboot" });
   }
 }
-function __c44(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
+          bgp: S.optional(__S(1056, __c33, 0)),
           cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
           customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
-          interfaceAddress: S.String.pipe(T.Body("interface_address")),
-          name: S.String,
-          automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
-          bgp: S.optional(__S(1440, __c45, 0)),
           description: S.optional(S.String),
-          healthCheck: S.optional(__S(1504, __c47, 0).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(__S(2048, __c64, 0).pipe(T.Body("health_check"))),
+          interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
           mtu: S.optional(S.Number),
+          name: S.String,
           ttl: S.optional(S.Number),
           xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
         })
@@ -10384,87 +8336,72 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
-          customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
-          interfaceAddress: S.String.pipe(T.Body("interface_address")),
-          name: S.String,
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(448, __c14, 0))),
-          bgpStatus: S.optional(S.NullOr(__S(449, __c14, 1)).pipe(T.Body("bgp_status"))),
+          bgp: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          bgpStatus: S.optional(S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("bgp_status"))),
+          cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
           description: S.optional(S.NullOr(S.String)),
-          healthCheck: S.optional(S.NullOr(__S(450, __c14, 2)).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("health_check"))),
+          id: S.String,
+          interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           mtu: S.optional(S.NullOr(S.Number)),
+          name: S.String,
           ttl: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateGreTunnelResponse" });
   }
 }
-function __c45(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerAsn: S.Number.pipe(T.Body("customer_asn")),
-          exportFilterId: S.optional(S.String.pipe(T.Body("export_filter_id"))),
-          extraPrefixes: S.optional(__S(288, __c9, 0).pipe(T.Body("extra_prefixes"))),
-          importFilterId: S.optional(S.String.pipe(T.Body("import_filter_id"))),
-          md5Key: S.optional(S.String.pipe(T.Body("md5_key"))),
-        }),
-      ).annotate({ identifier: "GreTunnelsCreateRequestBgp" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          effective: S.optional(S.String),
           saved: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GreTunnelsCreateRequestHealthCheckTargetMagicHealthCheckTarget" });
+      ).annotate({ identifier: "MagicHealthCheckTargetInput" });
     case 1:
-      return S.Union([S.String, __S(1472, __c46, 0)]);
+      return S.Union([__S(2016, __c63, 0), S.String]);
   }
 }
-function __c47(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          direction: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           rate: S.optional(S.String),
-          target: S.optional(__S(1473, __c46, 1)),
+          target: S.optional(__S(2017, __c63, 1)),
           type: S.optional(S.String),
+          direction: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GreTunnelsCreateRequestHealthCheck" });
+      ).annotate({ identifier: "MagicTunnelHealthCheckInput" });
   }
 }
-function __c48(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
-          interfaceAddress: S.String.pipe(T.Body("interface_address")),
-          name: S.String,
           automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
-          bgp: S.optional(__S(1440, __c45, 0)),
+          bgp: S.optional(__S(1056, __c33, 0)),
+          cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
           customRemoteIdentities: S.optional(
-            __S(1568, __c49, 0).pipe(T.Body("custom_remote_identities")),
+            __S(1216, __c38, 0).pipe(T.Body("custom_remote_identities")),
           ),
           customerEndpoint: S.optional(S.String.pipe(T.Body("customer_endpoint"))),
           description: S.optional(S.String),
-          healthCheck: S.optional(__S(1504, __c47, 0).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(__S(2048, __c64, 0).pipe(T.Body("health_check"))),
+          interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
-          psk: S.optional(S.String),
+          name: S.String,
+          psk: S.optional(S.String.pipe(T.SensitiveValue({}))),
           replayProtection: S.optional(S.Boolean.pipe(T.Body("replay_protection"))),
           xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
         })
@@ -10480,81 +8417,61 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
-          interfaceAddress: S.String.pipe(T.Body("interface_address")),
-          name: S.String,
           allowNullCipher: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_null_cipher"))),
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(448, __c14, 0))),
-          bgpStatus: S.optional(S.NullOr(__S(449, __c14, 1)).pipe(T.Body("bgp_status"))),
+          bgp: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          bgpStatus: S.optional(S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("bgp_status"))),
+          cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           customRemoteIdentities: S.optional(
-            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("custom_remote_identities")),
+            S.NullOr(__S(1216, __c38, 0)).pipe(T.Body("custom_remote_identities")),
           ),
           customerEndpoint: S.optional(S.NullOr(S.String).pipe(T.Body("customer_endpoint"))),
           description: S.optional(S.NullOr(S.String)),
-          healthCheck: S.optional(S.NullOr(__S(450, __c14, 2)).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("health_check"))),
+          id: S.String,
+          interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          pskMetadata: S.optional(S.NullOr(__S(608, __c19, 0)).pipe(T.Body("psk_metadata"))),
+          name: S.String,
+          pskMetadata: S.optional(S.NullOr(__S(1184, __c37, 0)).pipe(T.Body("psk_metadata"))),
           replayProtection: S.optional(S.NullOr(S.Boolean).pipe(T.Body("replay_protection"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateIpsecTunnelResponse" });
   }
 }
-function __c49(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fqdnId: S.optional(S.String.pipe(T.Body("fqdn_id"))),
-        }),
-      ).annotate({ identifier: "IpsecTunnelsCreateRequestCustomRemoteIdentities" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destinationAddress: S.optional(S.String.pipe(T.Body("destination_address"))),
-          destinationPort: S.optional(S.Number.pipe(T.Body("destination_port"))),
-          protocol: S.optional(S.Number),
-          sourceAddress: S.optional(S.String.pipe(T.Body("source_address"))),
-          sourcePort: S.optional(S.Number.pipe(T.Body("source_port"))),
-        }),
-      ).annotate({ identifier: "PcapsCreateRequestFilterV1" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          packetLimit: S.optional(S.Number.pipe(T.Body("packet_limit"))),
-          system: S.String,
-          timeLimit: S.Number.pipe(T.Body("time_limit")),
-          type: S.String,
-          filterV1: S.optional(__S(1600, __c50, 0).pipe(T.Body("filter_v1"))),
+          filterV1: S.optional(__S(2176, __c68, 0).pipe(T.Body("filter_v1"))),
           offsetTime: S.optional(S.String.pipe(T.Body("offset_time"))),
+          packetLimit: S.optional(S.Number.pipe(T.Body("packet_limit"))),
+          system: S.optional(S.String),
+          timeLimit: S.optional(S.Number.pipe(T.Body("time_limit"))),
+          type: S.optional(S.String),
+          byteLimit: S.optional(S.Number.pipe(T.Body("byte_limit"))),
           coloName: S.optional(S.String.pipe(T.Body("colo_name"))),
           destinationConf: S.optional(S.String.pipe(T.Body("destination_conf"))),
-          byteLimit: S.optional(S.Number.pipe(T.Body("byte_limit"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/pcaps", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreatePcapRequest" });
   }
 }
-function __c51(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(1667, __c52, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2179, __c68, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreatePcapResponse" });
   }
 }
-function __c52(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10565,12 +8482,12 @@ function __c52(j: number): any {
           sourceAddress: S.optional(S.NullOr(S.String).pipe(T.Body("source_address"))),
           sourcePort: S.optional(S.NullOr(S.Number).pipe(T.Body("source_port"))),
         }),
-      ).annotate({ identifier: "PcapsCreateResultPCAPFilterV1" });
+      ).annotate({ identifier: "MagicVisibilityPcapsPcapsFilterV1" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          filterV1: S.optional(S.NullOr(__S(2176, __c68, 0)).pipe(T.Body("filter_v1"))),
           id: S.optional(S.NullOr(S.String)),
-          filterV1: S.optional(S.NullOr(__S(1664, __c52, 0)).pipe(T.Body("filter_v1"))),
           offsetTime: S.optional(S.NullOr(S.String).pipe(T.Body("offset_time"))),
           status: S.optional(S.NullOr(S.String)),
           submitted: S.optional(S.NullOr(S.String)),
@@ -10578,16 +8495,16 @@ function __c52(j: number): any {
           timeLimit: S.optional(S.NullOr(S.Number).pipe(T.Body("time_limit"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PcapsCreateResultPCAP" });
+      ).annotate({ identifier: "MagicVisibilityPcapsPcapsResponseSimple" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           byteLimit: S.optional(S.NullOr(S.Number).pipe(T.Body("byte_limit"))),
           coloName: S.optional(S.NullOr(S.String).pipe(T.Body("colo_name"))),
           destinationConf: S.optional(S.NullOr(S.String).pipe(T.Body("destination_conf"))),
           errorMessage: S.optional(S.NullOr(S.String).pipe(T.Body("error_message"))),
-          filterV1: S.optional(S.NullOr(__S(1664, __c52, 0)).pipe(T.Body("filter_v1"))),
+          filterV1: S.optional(S.NullOr(__S(2176, __c68, 0)).pipe(T.Body("filter_v1"))),
+          id: S.optional(S.NullOr(S.String)),
           packetsCaptured: S.optional(S.NullOr(S.Number).pipe(T.Body("packets_captured"))),
           status: S.optional(S.NullOr(S.String)),
           stopRequested: S.optional(S.NullOr(S.String).pipe(T.Body("stop_requested"))),
@@ -10596,12 +8513,12 @@ function __c52(j: number): any {
           timeLimit: S.optional(S.NullOr(S.Number).pipe(T.Body("time_limit"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PcapsCreateResultMagicVisibilityPCAPsPCAPsResponseFull" });
+      ).annotate({ identifier: "MagicVisibilityPcapsPcapsResponseFull" });
     case 3:
-      return S.Union([__S(1665, __c52, 1), __S(1666, __c52, 2)]);
+      return S.Union([__S(2177, __c68, 1), __S(2178, __c68, 2)]);
   }
 }
-function __c53(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10616,14 +8533,14 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CreatePcapOwnershipRequest" });
   }
 }
-function __c54(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           destinationConf: S.String.pipe(T.Body("destination_conf")),
           filename: S.String,
+          id: S.String,
           status: S.String,
           submitted: S.String,
           validated: S.optional(S.NullOr(S.String)),
@@ -10631,17 +8548,61 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CreatePcapOwnershipResponse" });
   }
 }
-function __c55(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          description: S.optional(S.String),
+          members: S.optional(__S(2305, __c72, 1)),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/redundancy_groups",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateRedundancyGroupRequest" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "MagicRedundancyMemberRequest" });
+    case 1:
+      return S.Array(__S(2304, __c72, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateRedundancyGroupResponse" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          description: S.optional(S.String),
           nexthop: S.String,
           prefix: S.String,
           priority: S.Number,
-          description: S.optional(S.String),
-          scope: S.optional(__S(736, __c23, 0)),
+          scope: S.optional(__S(1344, __c42, 0)),
           weight: S.optional(S.Number),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/magic/routes", code: 200 }))
@@ -10650,30 +8611,30 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
           id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           nexthop: S.String,
           prefix: S.String,
           priority: S.Number,
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          description: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          scope: S.optional(S.NullOr(__S(768, __c24, 0))),
+          scope: S.optional(S.NullOr(__S(1344, __c42, 0))),
           weight: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRouteResponse" });
   }
 }
-function __c56(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          name: S.String,
           connectorId: S.optional(S.String.pipe(T.Body("connector_id"))),
           description: S.optional(S.String),
           haMode: S.optional(S.Boolean.pipe(T.Body("ha_mode"))),
-          location: S.optional(__S(1888, __c59, 0)),
+          location: S.optional(__S(2432, __c76, 0)),
+          name: S.String,
           secondaryConnectorId: S.optional(S.String.pipe(T.Body("secondary_connector_id"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/magic/sites", code: 200 }))
@@ -10681,27 +8642,16 @@ function __c56(j: number): any {
       ).annotate({ identifier: "CreateSiteRequest" });
   }
 }
-function __c57(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lat: S.optional(S.NullOr(S.String)),
-          lon: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SitesCreateResponseLocation" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           connectorId: S.optional(S.NullOr(S.String).pipe(T.Body("connector_id"))),
           description: S.optional(S.NullOr(S.String)),
           haMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ha_mode"))),
-          location: S.optional(S.NullOr(__S(1824, __c57, 0))),
+          id: S.optional(S.NullOr(S.String)),
+          location: S.optional(S.NullOr(__S(2432, __c76, 0))),
           name: S.optional(S.NullOr(S.String)),
           secondaryConnectorId: S.optional(
             S.NullOr(S.String).pipe(T.Body("secondary_connector_id")),
@@ -10710,30 +8660,30 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CreateSiteResponse" });
   }
 }
-function __c59(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lat: S.optional(S.String),
-          lon: S.optional(S.String),
+          lat: S.optional(S.NullOr(S.String)),
+          lon: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SitesCreateRequestLocation" });
+      ).annotate({ identifier: "MagicSiteLocation" });
   }
 }
-function __c60(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           siteId: S.String.pipe(T.Label("site_id")),
-          lan_1: __S(2016, __c63, 0),
-          lan_2: __S(2016, __c63, 0),
-          name: S.String,
           description: S.optional(S.String),
           forwardLocally: S.optional(S.Boolean.pipe(T.Body("forward_locally"))),
-          protocols: S.optional(__S(1248, __c39, 0)),
+          lan_1: __S(2529, __c79, 1),
+          lan_2: __S(2529, __c79, 1),
+          name: S.String,
+          protocols: S.optional(__S(1824, __c57, 0)),
           unidirectional: S.optional(S.Boolean),
         })
           .pipe(
@@ -10747,7 +8697,24 @@ function __c60(j: number): any {
       ).annotate({ identifier: "CreateSiteAclRequest" });
   }
 }
-function __c61(j: number): any {
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          forwardLocally: S.optional(S.NullOr(S.Boolean).pipe(T.Body("forward_locally"))),
+          id: S.optional(S.NullOr(S.String)),
+          lan_1: S.optional(S.NullOr(__S(2529, __c79, 1))),
+          lan_2: S.optional(S.NullOr(__S(2529, __c79, 1))),
+          name: S.optional(S.NullOr(S.String)),
+          protocols: S.optional(S.NullOr(__S(1824, __c57, 0))),
+          unidirectional: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSiteAclResponse" });
+  }
+}
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -10756,45 +8723,14 @@ function __c61(j: number): any {
         S.Struct({
           lanId: S.String.pipe(T.Body("lan_id")),
           lanName: S.optional(S.NullOr(S.String).pipe(T.Body("lan_name"))),
-          portRanges: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("port_ranges"))),
-          ports: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          subnets: S.optional(S.NullOr(__S(288, __c9, 0))),
+          portRanges: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("port_ranges"))),
+          ports: S.optional(S.NullOr(__S(2528, __c79, 0))),
+          subnets: S.optional(S.NullOr(__S(896, __c28, 0))),
         }),
-      ).annotate({ identifier: "SitesAclsCreateResponseLan1" });
+      ).annotate({ identifier: "MagicLanAclConfiguration" });
   }
 }
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          forwardLocally: S.optional(S.NullOr(S.Boolean).pipe(T.Body("forward_locally"))),
-          lan_1: S.optional(S.NullOr(__S(1953, __c61, 1))),
-          lan_2: S.optional(S.NullOr(__S(1953, __c61, 1))),
-          name: S.optional(S.NullOr(S.String)),
-          protocols: S.optional(S.NullOr(__S(1248, __c39, 0))),
-          unidirectional: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSiteAclResponse" });
-  }
-}
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lanId: S.String.pipe(T.Body("lan_id")),
-          lanName: S.optional(S.String.pipe(T.Body("lan_name"))),
-          portRanges: S.optional(__S(288, __c9, 0).pipe(T.Body("port_ranges"))),
-          ports: S.optional(__S(1952, __c61, 0)),
-          subnets: S.optional(__S(288, __c9, 0)),
-        }),
-      ).annotate({ identifier: "SitesAclsCreateRequestLan1" });
-  }
-}
-function __c64(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10806,11 +8742,11 @@ function __c64(j: number): any {
           isBreakout: S.optional(S.Boolean.pipe(T.Body("is_breakout"))),
           isPrioritized: S.optional(S.Boolean.pipe(T.Body("is_prioritized"))),
           name: S.optional(S.String),
-          nat: S.optional(__S(2144, __c67, 0)),
+          nat: S.optional(__S(2592, __c81, 0)),
           physport: S.optional(S.Number),
-          remoteSubnets: S.optional(__S(2081, __c65, 1).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(__S(2146, __c67, 2).pipe(T.Body("routed_subnets"))),
-          staticAddressing: S.optional(__S(2149, __c67, 5).pipe(T.Body("static_addressing"))),
+          remoteSubnets: S.optional(__S(2594, __c81, 2).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(__S(2596, __c81, 4).pipe(T.Body("routed_subnets"))),
+          staticAddressing: S.optional(__S(2602, __c81, 10).pipe(T.Body("static_addressing"))),
           vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
@@ -10824,155 +8760,110 @@ function __c64(j: number): any {
       ).annotate({ identifier: "CreateSiteLanRequest" });
   }
 }
-function __c65(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          staticPrefix: S.optional(S.NullOr(S.String).pipe(T.Body("static_prefix"))),
+        }),
+      ).annotate({ identifier: "MagicNat" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           localAliasPrefix: S.String.pipe(T.Body("local_alias_prefix")),
           remotePrefix: S.String.pipe(T.Body("remote_prefix")),
         }),
-      ).annotate({ identifier: "SitesLansCreateRequestRemoteSubnetsItem" });
-    case 1:
-      return S.Array(__S(2080, __c65, 0));
+      ).annotate({ identifier: "MagicRemoteSubnet" });
     case 2:
+      return S.Array(__S(2593, __c81, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          nat: S.optional(S.NullOr(__S(2592, __c81, 0))),
+          nextHop: S.String.pipe(T.Body("next_hop")),
+          prefix: S.String,
+        }),
+      ).annotate({ identifier: "MagicRoutedSubnet" });
+    case 4:
+      return S.Array(__S(2595, __c81, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          serverAddresses: S.optional(
+            S.NullOr(__S(896, __c28, 0)).pipe(T.Body("server_addresses")),
+          ),
+        }),
+      ).annotate({ identifier: "MagicLanDhcpRelay" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
           type: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "SitesLansCreateRequestStaticAddressingDhcpServerDhcpOptionsItem" });
-    case 3:
-      return S.Array(__S(2082, __c65, 2));
-    case 4:
-      return S.Record(S.String, S.Unknown);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          staticPrefix: S.optional(S.NullOr(S.String).pipe(T.Body("static_prefix"))),
-        }),
-      ).annotate({ identifier: "SitesLansCreateResultItemNat" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          nextHop: S.String.pipe(T.Body("next_hop")),
-          prefix: S.String,
-          nat: S.optional(S.NullOr(__S(2085, __c65, 5))),
-        }),
-      ).annotate({ identifier: "SitesLansCreateResultItemRoutedSubnetsItem" });
+      ).annotate({ identifier: "MagicDhcpOption" });
     case 7:
-      return S.Array(__S(2086, __c65, 6));
+      return S.Array(__S(2598, __c81, 6));
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          serverAddresses: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("server_addresses"))),
-        }),
-      ).annotate({ identifier: "SitesLansCreateResultItemStaticAddressingDhcpRelay" });
+      return S.Record(S.String, S.Unknown);
     case 9:
       return S.suspend(() =>
         S.Struct({
-          dhcpOptions: S.optional(S.NullOr(__S(2083, __c65, 3)).pipe(T.Body("dhcp_options"))),
+          dhcpOptions: S.optional(S.NullOr(__S(2599, __c81, 7)).pipe(T.Body("dhcp_options"))),
           dhcpPoolEnd: S.optional(S.NullOr(S.String).pipe(T.Body("dhcp_pool_end"))),
           dhcpPoolStart: S.optional(S.NullOr(S.String).pipe(T.Body("dhcp_pool_start"))),
           dnsServer: S.optional(S.NullOr(S.String).pipe(T.Body("dns_server"))),
-          dnsServers: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("dns_servers"))),
-          reservations: S.optional(S.NullOr(__S(2084, __c65, 4))),
+          dnsServers: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("dns_servers"))),
+          reservations: S.optional(S.NullOr(__S(2600, __c81, 8))),
         }),
-      ).annotate({ identifier: "SitesLansCreateResultItemStaticAddressingDhcpServer" });
+      ).annotate({ identifier: "MagicLanDhcpServer" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
-          dhcpRelay: S.optional(S.NullOr(__S(2088, __c65, 8)).pipe(T.Body("dhcp_relay"))),
-          dhcpServer: S.optional(S.NullOr(__S(2089, __c65, 9)).pipe(T.Body("dhcp_server"))),
+          dhcpRelay: S.optional(S.NullOr(__S(2597, __c81, 5)).pipe(T.Body("dhcp_relay"))),
+          dhcpServer: S.optional(S.NullOr(__S(2601, __c81, 9)).pipe(T.Body("dhcp_server"))),
           secondaryAddress: S.optional(S.NullOr(S.String).pipe(T.Body("secondary_address"))),
           virtualAddress: S.optional(S.NullOr(S.String).pipe(T.Body("virtual_address"))),
         }),
-      ).annotate({ identifier: "SitesLansCreateResultItemStaticAddressing" });
+      ).annotate({ identifier: "MagicLanStaticAddressing" });
   }
 }
-function __c66(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           bondId: S.optional(S.NullOr(S.Number).pipe(T.Body("bond_id"))),
           haLink: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ha_link"))),
+          id: S.optional(S.NullOr(S.String)),
           isBreakout: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_breakout"))),
           isPrioritized: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_prioritized"))),
           name: S.optional(S.NullOr(S.String)),
-          nat: S.optional(S.NullOr(__S(2085, __c65, 5))),
+          nat: S.optional(S.NullOr(__S(2592, __c81, 0))),
           physport: S.optional(S.NullOr(S.Number)),
-          remoteSubnets: S.optional(S.NullOr(__S(2081, __c65, 1)).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(S.NullOr(__S(2087, __c65, 7)).pipe(T.Body("routed_subnets"))),
+          remoteSubnets: S.optional(S.NullOr(__S(2594, __c81, 2)).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(S.NullOr(__S(2596, __c81, 4)).pipe(T.Body("routed_subnets"))),
           siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
           staticAddressing: S.optional(
-            S.NullOr(__S(2090, __c65, 10)).pipe(T.Body("static_addressing")),
+            S.NullOr(__S(2602, __c81, 10)).pipe(T.Body("static_addressing")),
           ),
           vlanTag: S.optional(S.NullOr(S.Number).pipe(T.Body("vlan_tag"))),
         }),
-      ).annotate({ identifier: "SitesLansCreateResultItem" });
+      ).annotate({ identifier: "MagicLan" });
     case 1:
-      return S.Array(__S(2112, __c66, 0));
+      return S.Array(__S(2624, __c82, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2113, __c66, 1).pipe(T.EnvelopePayload()),
+          result: __S(2625, __c82, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSiteLanResponse" });
   }
 }
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          staticPrefix: S.optional(S.String.pipe(T.Body("static_prefix"))),
-        }),
-      ).annotate({ identifier: "SitesLansCreateRequestNat" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextHop: S.String.pipe(T.Body("next_hop")),
-          prefix: S.String,
-          nat: S.optional(__S(2144, __c67, 0)),
-        }),
-      ).annotate({ identifier: "SitesLansCreateRequestRoutedSubnetsItem" });
-    case 2:
-      return S.Array(__S(2145, __c67, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          serverAddresses: S.optional(__S(288, __c9, 0).pipe(T.Body("server_addresses"))),
-        }),
-      ).annotate({ identifier: "SitesLansCreateRequestStaticAddressingDhcpRelay" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          dhcpOptions: S.optional(__S(2083, __c65, 3).pipe(T.Body("dhcp_options"))),
-          dhcpPoolEnd: S.optional(S.String.pipe(T.Body("dhcp_pool_end"))),
-          dhcpPoolStart: S.optional(S.String.pipe(T.Body("dhcp_pool_start"))),
-          dnsServer: S.optional(S.String.pipe(T.Body("dns_server"))),
-          dnsServers: S.optional(__S(288, __c9, 0).pipe(T.Body("dns_servers"))),
-          reservations: S.optional(__S(2084, __c65, 4)),
-        }),
-      ).annotate({ identifier: "SitesLansCreateRequestStaticAddressingDhcpServer" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String,
-          dhcpRelay: S.optional(__S(2147, __c67, 3).pipe(T.Body("dhcp_relay"))),
-          dhcpServer: S.optional(__S(2148, __c67, 4).pipe(T.Body("dhcp_server"))),
-          secondaryAddress: S.optional(S.String.pipe(T.Body("secondary_address"))),
-          virtualAddress: S.optional(S.String.pipe(T.Body("virtual_address"))),
-        }),
-      ).annotate({ identifier: "SitesLansCreateRequestStaticAddressing" });
-  }
-}
-function __c68(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10980,10 +8871,10 @@ function __c68(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           siteId: S.String.pipe(T.Label("site_id")),
           accountAppId: S.optional(S.String.pipe(T.Body("account_app_id"))),
-          breakout: S.optional(S.Boolean),
-          preferredWans: S.optional(__S(288, __c9, 0).pipe(T.Body("preferred_wans"))),
-          priority: S.optional(S.Number),
           managedAppId: S.optional(S.String.pipe(T.Body("managed_app_id"))),
+          breakout: S.optional(S.Boolean),
+          preferredWans: S.optional(__S(896, __c28, 0).pipe(T.Body("preferred_wans"))),
+          priority: S.optional(S.Number),
         })
           .pipe(
             T.Http({
@@ -10996,43 +8887,81 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreateSitesAppConfigurationRequest" });
   }
 }
-function __c69(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(2242, __c70, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2722, __c85, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSitesAppConfigurationResponse" });
   }
 }
-function __c70(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountAppId: S.String.pipe(T.Body("account_app_id")),
-          id: S.optional(S.NullOr(S.String)),
           breakout: S.optional(S.NullOr(S.Boolean)),
-          preferredWans: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("preferred_wans"))),
+          id: S.String,
+          preferredWans: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("preferred_wans"))),
           priority: S.optional(S.NullOr(S.Number)),
-          siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
+          siteId: S.String.pipe(T.Body("site_id")),
         }),
-      ).annotate({ identifier: "CreateSitesAppConfigurationResultAccountApp" });
+      ).annotate({ identifier: "MagicAppConfigMagicAppConfigAccountApp" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           managedAppId: S.String.pipe(T.Body("managed_app_id")),
-          id: S.optional(S.NullOr(S.String)),
           breakout: S.optional(S.NullOr(S.Boolean)),
-          preferredWans: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("preferred_wans"))),
+          id: S.String,
+          preferredWans: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("preferred_wans"))),
           priority: S.optional(S.NullOr(S.Number)),
-          siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
+          siteId: S.String.pipe(T.Body("site_id")),
         }),
-      ).annotate({ identifier: "CreateSitesAppConfigurationResultManagedApp" });
+      ).annotate({ identifier: "MagicAppConfigMagicAppConfigManagedApp" });
     case 2:
-      return S.Union([__S(2240, __c70, 0), __S(2241, __c70, 1)]);
+      return S.Union([__S(2720, __c85, 0), __S(2721, __c85, 1)]);
   }
 }
-function __c71(j: number): any {
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          activeTimeout: S.optional(S.Number.pipe(T.Body("active_timeout"))),
+          collectorIp: S.optional(S.String.pipe(T.Body("collector_ip"))),
+          collectorPort: S.optional(S.Number.pipe(T.Body("collector_port"))),
+          inactiveTimeout: S.optional(S.Number.pipe(T.Body("inactive_timeout"))),
+          samplingRate: S.optional(S.Number.pipe(T.Body("sampling_rate"))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/netflow_config",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSitesNetflowConfigRequest" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          activeTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("active_timeout"))),
+          collectorIp: S.String.pipe(T.Body("collector_ip")),
+          collectorPort: S.optional(S.NullOr(S.Number).pipe(T.Body("collector_port"))),
+          inactiveTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("inactive_timeout"))),
+          samplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("sampling_rate"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSitesNetflowConfigResponse" });
+  }
+}
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11042,20 +8971,20 @@ function __c71(j: number): any {
           secondaryAddress: S.optional(S.String.pipe(T.Body("secondary_address"))),
           secondaryGatewayAddress: S.optional(S.String.pipe(T.Body("secondary_gateway_address"))),
         }),
-      ).annotate({ identifier: "SitesWansCreateRequestStaticAddressing" });
+      ).annotate({ identifier: "MagicWanStaticAddressingCreateRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           siteId: S.String.pipe(T.Label("site_id")),
-          physport: S.Number,
           healthCheckRate: S.optional(S.String.pipe(T.Body("health_check_rate"))),
           loadBalanceInnerFlows: S.optional(S.Boolean.pipe(T.Body("load_balance_inner_flows"))),
           name: S.optional(S.String),
+          physport: S.Number,
           priority: S.optional(S.Number),
           provisionedDownloadKbps: S.optional(S.Number.pipe(T.Body("provisioned_download_kbps"))),
           provisionedUploadKbps: S.optional(S.Number.pipe(T.Body("provisioned_upload_kbps"))),
-          staticAddressing: S.optional(__S(2272, __c71, 0).pipe(T.Body("static_addressing"))),
+          staticAddressing: S.optional(__S(2816, __c88, 0).pipe(T.Body("static_addressing"))),
           vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
@@ -11069,7 +8998,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateSiteWanRequest" });
   }
 }
-function __c72(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11081,16 +9010,16 @@ function __c72(j: number): any {
             S.NullOr(S.String).pipe(T.Body("secondary_gateway_address")),
           ),
         }),
-      ).annotate({ identifier: "SitesWansCreateResultItemStaticAddressing" });
+      ).annotate({ identifier: "MagicWanStaticAddressing" });
   }
 }
-function __c73(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           healthCheckRate: S.optional(S.NullOr(S.String).pipe(T.Body("health_check_rate"))),
+          id: S.optional(S.NullOr(S.String)),
           loadBalanceInnerFlows: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("load_balance_inner_flows")),
           ),
@@ -11105,23 +9034,42 @@ function __c73(j: number): any {
           ),
           siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
           staticAddressing: S.optional(
-            S.NullOr(__S(2304, __c72, 0)).pipe(T.Body("static_addressing")),
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("static_addressing")),
           ),
           vlanTag: S.optional(S.NullOr(S.Number).pipe(T.Body("vlan_tag"))),
         }),
-      ).annotate({ identifier: "SitesWansCreateResultItem" });
+      ).annotate({ identifier: "MagicWan" });
     case 1:
-      return S.Array(__S(2336, __c73, 0));
+      return S.Array(__S(2880, __c90, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2337, __c73, 1).pipe(T.EnvelopePayload()),
+          result: __S(2881, __c90, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSiteWanResponse" });
   }
 }
-function __c74(j: number): any {
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleRequest" });
+  }
+}
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11140,7 +9088,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "DeleteAppRequest" });
   }
 }
-function __c75(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11159,7 +9107,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "DeleteBgpFilterProfileRequest" });
   }
 }
-function __c76(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11178,22 +9126,22 @@ function __c76(j: number): any {
       ).annotate({ identifier: "DeleteCf1SiteRequest" });
   }
 }
-function __c77(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          id: S.optional(S.NullOr(S.String)),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           description: S.optional(S.NullOr(S.String)),
-          location: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          id: S.optional(S.NullOr(S.String)),
+          location: S.optional(S.NullOr(__S(1664, __c52, 0))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteCf1SiteResponse" });
   }
 }
-function __c78(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11213,31 +9161,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "DeleteCf1SiteRampRequest" });
   }
 }
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdOn: S.String.pipe(T.Body("created_on")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          name: S.String,
-          type: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          gre: S.optional(S.NullOr(__S(1152, __c36, 0))),
-          greInterconnect: S.optional(
-            S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("gre_interconnect")),
-          ),
-          ipsec: S.optional(S.NullOr(__S(1152, __c36, 0))),
-          mconn: S.optional(S.NullOr(__S(1152, __c36, 0))),
-          mplsInterconnect: S.optional(
-            S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("mpls_interconnect")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteCf1SiteRampResponse" });
-  }
-}
-function __c80(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11256,7 +9180,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "DeleteConnectorRequest" });
   }
 }
-function __c81(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11279,13 +9203,13 @@ function __c81(j: number): any {
         S.Struct({
           deleted: S.optional(S.NullOr(S.Boolean)),
           deletedGreTunnel: S.optional(
-            S.NullOr(__S(480, __c15, 0)).pipe(T.Body("deleted_gre_tunnel")),
+            S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("deleted_gre_tunnel")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteGreTunnelResponse" });
   }
 }
-function __c82(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11308,13 +9232,13 @@ function __c82(j: number): any {
         S.Struct({
           deleted: S.optional(S.NullOr(S.Boolean)),
           deletedIpsecTunnel: S.optional(
-            S.NullOr(__S(640, __c20, 0)).pipe(T.Body("deleted_ipsec_tunnel")),
+            S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("deleted_ipsec_tunnel")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteIpsecTunnelResponse" });
   }
 }
-function __c83(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11333,7 +9257,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "DeletePcapOwnershipRequest" });
   }
 }
-function __c84(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -11341,7 +9265,43 @@ function __c84(j: number): any {
       });
   }
 }
-function __c85(j: number): any {
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          redundancyGroupId: S.String.pipe(T.Label("redundancy_group_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/redundancy_groups/{redundancy_group_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteRedundancyGroupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MagicRedundancyGroup" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.Boolean,
+          deletedRedundancyGroup: __S(3265, __c102, 1).pipe(T.Body("deleted_redundancy_group")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteRedundancyGroupResponse" });
+  }
+}
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11362,12 +9322,12 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deleted: S.optional(S.NullOr(S.Boolean)),
-          deletedRoute: S.optional(S.NullOr(__S(800, __c25, 0)).pipe(T.Body("deleted_route"))),
+          deletedRoute: S.optional(S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("deleted_route"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteRouteResponse" });
   }
 }
-function __c86(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11386,7 +9346,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "DeleteSiteRequest" });
   }
 }
-function __c87(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11406,7 +9366,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "DeleteSiteAclRequest" });
   }
 }
-function __c88(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11426,31 +9386,31 @@ function __c88(j: number): any {
       ).annotate({ identifier: "DeleteSiteLanRequest" });
   }
 }
-function __c89(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           bondId: S.optional(S.NullOr(S.Number).pipe(T.Body("bond_id"))),
           haLink: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ha_link"))),
+          id: S.optional(S.NullOr(S.String)),
           isBreakout: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_breakout"))),
           isPrioritized: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_prioritized"))),
           name: S.optional(S.NullOr(S.String)),
-          nat: S.optional(S.NullOr(__S(2085, __c65, 5))),
+          nat: S.optional(S.NullOr(__S(2592, __c81, 0))),
           physport: S.optional(S.NullOr(S.Number)),
-          remoteSubnets: S.optional(S.NullOr(__S(2081, __c65, 1)).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(S.NullOr(__S(2087, __c65, 7)).pipe(T.Body("routed_subnets"))),
+          remoteSubnets: S.optional(S.NullOr(__S(2594, __c81, 2)).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(S.NullOr(__S(2596, __c81, 4)).pipe(T.Body("routed_subnets"))),
           siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
           staticAddressing: S.optional(
-            S.NullOr(__S(2090, __c65, 10)).pipe(T.Body("static_addressing")),
+            S.NullOr(__S(2602, __c81, 10)).pipe(T.Body("static_addressing")),
           ),
           vlanTag: S.optional(S.NullOr(S.Number).pipe(T.Body("vlan_tag"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSiteLanResponse" });
   }
 }
-function __c90(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11470,7 +9430,26 @@ function __c90(j: number): any {
       ).annotate({ identifier: "DeleteSitesAppConfigurationRequest" });
   }
 }
-function __c91(j: number): any {
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/netflow_config",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSitesNetflowConfigRequest" });
+  }
+}
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11490,13 +9469,13 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DeleteSiteWanRequest" });
   }
 }
-function __c92(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           healthCheckRate: S.optional(S.NullOr(S.String).pipe(T.Body("health_check_rate"))),
+          id: S.optional(S.NullOr(S.String)),
           loadBalanceInnerFlows: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("load_balance_inner_flows")),
           ),
@@ -11511,14 +9490,14 @@ function __c92(j: number): any {
           ),
           siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
           staticAddressing: S.optional(
-            S.NullOr(__S(2304, __c72, 0)).pipe(T.Body("static_addressing")),
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("static_addressing")),
           ),
           vlanTag: S.optional(S.NullOr(S.Number).pipe(T.Body("vlan_tag"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSiteWanResponse" });
   }
 }
-function __c93(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11529,7 +9508,7 @@ function __c93(j: number): any {
           accountAppId: S.optional(S.String.pipe(T.Body("account_app_id"))),
           breakout: S.optional(S.Boolean),
           managedAppId: S.optional(S.String.pipe(T.Body("managed_app_id"))),
-          preferredWans: S.optional(__S(288, __c9, 0).pipe(T.Body("preferred_wans"))),
+          preferredWans: S.optional(__S(896, __c28, 0).pipe(T.Body("preferred_wans"))),
           priority: S.optional(S.Number),
         })
           .pipe(
@@ -11543,26 +9522,74 @@ function __c93(j: number): any {
       ).annotate({ identifier: "EditSitesAppConfigurationRequest" });
   }
 }
-function __c94(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          activeTimeout: S.optional(S.Number.pipe(T.Body("active_timeout"))),
+          collectorIp: S.optional(S.String.pipe(T.Body("collector_ip"))),
+          collectorPort: S.optional(S.Number.pipe(T.Body("collector_port"))),
+          inactiveTimeout: S.optional(S.Number.pipe(T.Body("inactive_timeout"))),
+          samplingRate: S.optional(S.Number.pipe(T.Body("sampling_rate"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/netflow_config",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSitesNetflowConfigRequest" });
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "MagicRouteDeleteIdInput" });
+    case 1:
+      return S.Array(__S(3648, __c114, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          routes: __S(3649, __c114, 1),
         })
           .pipe(T.Http({ method: "DELETE", uri: "/accounts/{account_id}/magic/routes", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EmptyRouteRequest" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           deleted: S.optional(S.NullOr(S.Boolean)),
-          deletedRoutes: S.optional(S.NullOr(__S(832, __c26, 0)).pipe(T.Body("deleted_routes"))),
+          deletedRoutes: S.optional(S.NullOr(__S(1408, __c44, 0)).pipe(T.Body("deleted_routes"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EmptyRouteResponse" });
   }
 }
-function __c95(j: number): any {
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAdvancedDnsProtectionConfigsDnsProtectionRuleRequest" });
+  }
+}
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11581,7 +9608,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "GetBgpFilterProfileRequest" });
   }
 }
-function __c96(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11600,7 +9627,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "GetCf1SiteRequest" });
   }
 }
-function __c97(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11620,7 +9647,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "GetCf1SiteRampRequest" });
   }
 }
-function __c98(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11641,12 +9668,12 @@ function __c98(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          interconnect: S.optional(S.NullOr(__S(355, __c11, 3))),
+          interconnect: S.optional(S.NullOr(__S(963, __c30, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCfInterconnectResponse" });
   }
 }
-function __c99(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11665,7 +9692,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "GetConnectorRequest" });
   }
 }
-function __c100(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11687,7 +9714,7 @@ function __c100(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          e: __S(3232, __c101, 0),
+          e: __S(3904, __c122, 0),
           n: S.Number,
           t: S.Number,
           v: S.optional(S.NullOr(S.String)),
@@ -11695,17 +9722,20 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GetConnectorEventResponse" });
   }
 }
-function __c101(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          k: S.String,
-        }),
-      ).annotate({ identifier: "ConnectorsEventsGetResponseE" });
+        S.StructWithRest(
+          S.Struct({
+            k: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "MconnTelemetryEvent" });
   }
 }
-function __c102(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11726,13 +9756,11 @@ function __c102(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          bonds: S.optional(S.NullOr(__S(3969, __c124, 1))),
           countReclaimFailures: S.Number.pipe(T.Body("count_reclaim_failures")),
           countReclaimedPaths: S.Number.pipe(T.Body("count_reclaimed_paths")),
           countRecordFailed: S.Number.pipe(T.Body("count_record_failed")),
           countTransmitFailures: S.Number.pipe(T.Body("count_transmit_failures")),
-          t: S.Number,
-          v: S.String,
-          bonds: S.optional(S.NullOr(__S(3297, __c103, 1))),
           cpuCount: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_count"))),
           cpu_pressure_10s: S.optional(S.NullOr(S.Number)),
           cpu_pressure_300s: S.optional(S.NullOr(S.Number)),
@@ -11749,12 +9777,12 @@ function __c102(j: number): any {
           cpuTimeSystemMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_system_ms"))),
           cpuTimeUserMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_user_ms"))),
           delta: S.optional(S.NullOr(S.Number)),
-          dhcpLeases: S.optional(S.NullOr(__S(3299, __c103, 3)).pipe(T.Body("dhcp_leases"))),
-          disks: S.optional(S.NullOr(__S(3301, __c103, 5))),
+          dhcpLeases: S.optional(S.NullOr(__S(3971, __c124, 3)).pipe(T.Body("dhcp_leases"))),
+          disks: S.optional(S.NullOr(__S(3973, __c124, 5))),
           epsilon: S.optional(S.NullOr(S.Number)),
           haState: S.optional(S.NullOr(S.String).pipe(T.Body("ha_state"))),
           haValue: S.optional(S.NullOr(S.Number).pipe(T.Body("ha_value"))),
-          interfaces: S.optional(S.NullOr(__S(3305, __c103, 9))),
+          interfaces: S.optional(S.NullOr(__S(3977, __c124, 9))),
           io_pressure_full_10s: S.optional(S.NullOr(S.Number)),
           io_pressure_full_300s: S.optional(S.NullOr(S.Number)),
           io_pressure_full_60s: S.optional(S.NullOr(S.Number)),
@@ -11895,11 +9923,11 @@ function __c102(j: number): any {
           memoryZSwappedBytes: S.optional(
             S.NullOr(S.Number).pipe(T.Body("memory_z_swapped_bytes")),
           ),
-          mounts: S.optional(S.NullOr(__S(3307, __c103, 11))),
-          netdevs: S.optional(S.NullOr(__S(3309, __c103, 13))),
+          mounts: S.optional(S.NullOr(__S(3979, __c124, 11))),
+          netdevs: S.optional(S.NullOr(__S(3981, __c124, 13))),
           platform: S.optional(S.NullOr(S.String)),
-          qdiscs: S.optional(S.NullOr(__S(3315, __c103, 19))),
-          routes: S.optional(S.NullOr(__S(3317, __c103, 21))),
+          qdiscs: S.optional(S.NullOr(__S(3987, __c124, 19))),
+          routes: S.optional(S.NullOr(__S(3989, __c124, 21))),
           siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
           snmpIcmpInAddrMaskReps: S.optional(
             S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_addr_mask_reps")),
@@ -12020,15 +10048,17 @@ function __c102(j: number): any {
             S.NullOr(S.Number).pipe(T.Body("snmp_udp_out_datagrams")),
           ),
           systemBootTimeS: S.optional(S.NullOr(S.Number).pipe(T.Body("system_boot_time_s"))),
-          thermals: S.optional(S.NullOr(__S(3319, __c103, 23))),
-          tunnels: S.optional(S.NullOr(__S(3321, __c103, 25))),
+          t: S.Number,
+          thermals: S.optional(S.NullOr(__S(3991, __c124, 23))),
+          tunnels: S.optional(S.NullOr(__S(3993, __c124, 25))),
           uptimeIdleMs: S.optional(S.NullOr(S.Number).pipe(T.Body("uptime_idle_ms"))),
           uptimeTotalMs: S.optional(S.NullOr(S.Number).pipe(T.Body("uptime_total_ms"))),
+          v: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetConnectorSnapshotResponse" });
   }
 }
-function __c103(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12036,9 +10066,9 @@ function __c103(j: number): any {
           name: S.String,
           status: S.String,
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseBondsItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotBond" });
     case 1:
-      return S.Array(__S(3296, __c103, 0));
+      return S.Array(__S(3968, __c124, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12049,75 +10079,75 @@ function __c103(j: number): any {
           ipAddress: S.String.pipe(T.Body("ip_address")),
           macAddress: S.String.pipe(T.Body("mac_address")),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseDhcpLeasesItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotDhcpLease" });
     case 3:
-      return S.Array(__S(3298, __c103, 2));
+      return S.Array(__S(3970, __c124, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          discards: S.optional(S.NullOr(S.Number)),
+          discardsMerged: S.optional(S.NullOr(S.Number).pipe(T.Body("discards_merged"))),
+          flushes: S.optional(S.NullOr(S.Number)),
           inProgress: S.Number.pipe(T.Body("in_progress")),
           major: S.Number,
           merged: S.Number,
           minor: S.Number,
           name: S.String,
           reads: S.Number,
+          sectorsDiscarded: S.optional(S.NullOr(S.Number).pipe(T.Body("sectors_discarded"))),
           sectorsRead: S.Number.pipe(T.Body("sectors_read")),
           sectorsWritten: S.Number.pipe(T.Body("sectors_written")),
+          timeDiscardingMs: S.optional(S.NullOr(S.Number).pipe(T.Body("time_discarding_ms"))),
+          timeFlushingMs: S.optional(S.NullOr(S.Number).pipe(T.Body("time_flushing_ms"))),
           timeInProgressMs: S.Number.pipe(T.Body("time_in_progress_ms")),
           timeReadingMs: S.Number.pipe(T.Body("time_reading_ms")),
           timeWritingMs: S.Number.pipe(T.Body("time_writing_ms")),
           weightedTimeInProgressMs: S.Number.pipe(T.Body("weighted_time_in_progress_ms")),
           writes: S.Number,
           writesMerged: S.Number.pipe(T.Body("writes_merged")),
-          discards: S.optional(S.NullOr(S.Number)),
-          discardsMerged: S.optional(S.NullOr(S.Number).pipe(T.Body("discards_merged"))),
-          flushes: S.optional(S.NullOr(S.Number)),
-          sectorsDiscarded: S.optional(S.NullOr(S.Number).pipe(T.Body("sectors_discarded"))),
-          timeDiscardingMs: S.optional(S.NullOr(S.Number).pipe(T.Body("time_discarding_ms"))),
-          timeFlushingMs: S.optional(S.NullOr(S.Number).pipe(T.Body("time_flushing_ms"))),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseDisksItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotDisk" });
     case 5:
-      return S.Array(__S(3300, __c103, 4));
+      return S.Array(__S(3972, __c124, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           interfaceName: S.String.pipe(T.Body("interface_name")),
           ipAddress: S.String.pipe(T.Body("ip_address")),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseInterfacesItemIpAddressesItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotInterfaceAddress" });
     case 7:
-      return S.Array(__S(3302, __c103, 6));
+      return S.Array(__S(3974, __c124, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          operstate: S.String,
           healthReason: S.optional(S.NullOr(S.String).pipe(T.Body("health_reason"))),
           healthScore: S.optional(S.NullOr(S.Number).pipe(T.Body("health_score"))),
-          ipAddresses: S.optional(S.NullOr(__S(3303, __c103, 7)).pipe(T.Body("ip_addresses"))),
+          ipAddresses: S.optional(S.NullOr(__S(3975, __c124, 7)).pipe(T.Body("ip_addresses"))),
+          name: S.String,
+          operstate: S.String,
           speed: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseInterfacesItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotInterface" });
     case 9:
-      return S.Array(__S(3304, __c103, 8));
+      return S.Array(__S(3976, __c124, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
+          availableBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("available_bytes"))),
+          availableInodes: S.optional(S.NullOr(S.Number).pipe(T.Body("available_inodes"))),
           fileSystem: S.String.pipe(T.Body("file_system")),
+          isReadOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_read_only"))),
+          isRemovable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_removable"))),
           kind: S.String,
           mountPoint: S.String.pipe(T.Body("mount_point")),
           name: S.String,
-          availableBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("available_bytes"))),
-          availableInodes: S.optional(S.NullOr(S.Number).pipe(T.Body("available_inodes"))),
-          isReadOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_read_only"))),
-          isRemovable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_removable"))),
           totalBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("total_bytes"))),
           totalInodes: S.optional(S.NullOr(S.Number).pipe(T.Body("total_inodes"))),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseMountsItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotMount" });
     case 11:
-      return S.Array(__S(3306, __c103, 10));
+      return S.Array(__S(3978, __c124, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -12139,30 +10169,30 @@ function __c103(j: number): any {
           sentFifo: S.Number.pipe(T.Body("sent_fifo")),
           sentPackets: S.Number.pipe(T.Body("sent_packets")),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseNetdevsItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotNetdev" });
     case 13:
-      return S.Array(__S(3308, __c103, 12));
+      return S.Array(__S(3980, __c124, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           ackFilter: S.String.pipe(T.Body("ack_filter")),
+          atm: S.optional(S.NullOr(S.String)),
+          autorate: S.optional(S.NullOr(S.String)),
           bandwidth: S.Number,
           diffserv: S.String,
           flowmode: S.String,
           fwmark: S.String,
           ingress: S.Boolean,
+          memlimit: S.optional(S.NullOr(S.Number)),
+          mpu: S.optional(S.NullOr(S.Number)),
           nat: S.Boolean,
           overhead: S.Number,
           raw: S.Boolean,
           rtt: S.Number,
           splitGso: S.Boolean.pipe(T.Body("split_gso")),
           wash: S.Boolean,
-          atm: S.optional(S.NullOr(S.String)),
-          autorate: S.optional(S.NullOr(S.String)),
-          memlimit: S.optional(S.NullOr(S.Number)),
-          mpu: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsOptions" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotQdiscCakeOptions" });
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -12187,9 +10217,9 @@ function __c103(j: number): any {
           wayIndirectHits: S.Number.pipe(T.Body("way_indirect_hits")),
           wayMisses: S.Number.pipe(T.Body("way_misses")),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseQdiscsItemCakeStatsTinsItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotQdiscCakeTin" });
     case 16:
-      return S.Array(__S(3311, __c103, 15));
+      return S.Array(__S(3983, __c124, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -12201,61 +10231,60 @@ function __c103(j: number): any {
           memoryUsed: S.Number.pipe(T.Body("memory_used")),
           minAdjSize: S.Number.pipe(T.Body("min_adj_size")),
           minNetworkSize: S.Number.pipe(T.Body("min_network_size")),
-          options: __S(3310, __c103, 14),
-          tins: __S(3312, __c103, 16),
+          options: __S(3982, __c124, 14),
+          tins: __S(3984, __c124, 16),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseQdiscsItemCakeStats" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotQdiscCake" });
     case 18:
       return S.suspend(() =>
         S.Struct({
           backlog: S.Number,
           bytes: S.Number,
+          cakeStats: S.optional(S.NullOr(__S(3985, __c124, 17)).pipe(T.Body("cake_stats"))),
           dev: S.String,
           drops: S.Number,
           handle: S.String,
           kind: S.String,
           overlimits: S.Number,
           packets: S.Number,
+          parent: S.optional(S.NullOr(S.String)),
           qlen: S.Number,
           requeues: S.Number,
-          cakeStats: S.optional(S.NullOr(__S(3313, __c103, 17)).pipe(T.Body("cake_stats"))),
-          parent: S.optional(S.NullOr(S.String)),
           root: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseQdiscsItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotQdisc" });
     case 19:
-      return S.Array(__S(3314, __c103, 18));
+      return S.Array(__S(3986, __c124, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
           destination: S.String,
+          gateway: S.optional(S.NullOr(S.String)),
           interfaceName: S.String.pipe(T.Body("interface_name")),
           kind: S.String,
           metric: S.Number,
-          gateway: S.optional(S.NullOr(S.String)),
           weight: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseRoutesItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotRoute" });
     case 21:
-      return S.Array(__S(3316, __c103, 20));
+      return S.Array(__S(3988, __c124, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          label: S.String,
           criticalCelcius: S.optional(S.NullOr(S.Number).pipe(T.Body("critical_celcius"))),
           currentCelcius: S.optional(S.NullOr(S.Number).pipe(T.Body("current_celcius"))),
+          label: S.String,
           maxCelcius: S.optional(S.NullOr(S.Number).pipe(T.Body("max_celcius"))),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseThermalsItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotThermal" });
     case 23:
-      return S.Array(__S(3318, __c103, 22));
+      return S.Array(__S(3990, __c124, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
           healthState: S.String.pipe(T.Body("health_state")),
           healthValue: S.Number.pipe(T.Body("health_value")),
           interfaceName: S.String.pipe(T.Body("interface_name")),
-          tunnelId: S.String.pipe(T.Body("tunnel_id")),
           jitterMs: S.optional(S.NullOr(S.Number).pipe(T.Body("jitter_ms"))),
           latencyMs: S.optional(S.NullOr(S.Number).pipe(T.Body("latency_ms"))),
           natdResult: S.optional(S.NullOr(S.String).pipe(T.Body("natd_result"))),
@@ -12266,13 +10295,14 @@ function __c103(j: number): any {
           recentUnhealthyPings: S.optional(
             S.NullOr(S.Number).pipe(T.Body("recent_unhealthy_pings")),
           ),
+          tunnelId: S.String.pipe(T.Body("tunnel_id")),
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsGetResponseTunnelsItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotTunnel" });
     case 25:
-      return S.Array(__S(3320, __c103, 24));
+      return S.Array(__S(3992, __c124, 24));
   }
 }
-function __c104(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12293,12 +10323,12 @@ function __c104(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          greTunnel: S.optional(S.NullOr(__S(480, __c15, 0)).pipe(T.Body("gre_tunnel"))),
+          greTunnel: S.optional(S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("gre_tunnel"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetGreTunnelResponse" });
   }
 }
-function __c105(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12319,12 +10349,12 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ipsecTunnel: S.optional(S.NullOr(__S(640, __c20, 0)).pipe(T.Body("ipsec_tunnel"))),
+          ipsecTunnel: S.optional(S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("ipsec_tunnel"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetIpsecTunnelResponse" });
   }
 }
-function __c106(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12337,7 +10367,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "GetPcapRequest" });
   }
 }
-function __c107(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12356,7 +10386,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "GetPcapDownloadRequest" });
   }
 }
-function __c108(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12369,26 +10399,69 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           destinationConf: S.String.pipe(T.Body("destination_conf")),
           filename: S.String,
+          id: S.String,
           status: S.String,
           submitted: S.String,
           validated: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PcapsOwnershipGetResultItem" });
+      ).annotate({ identifier: "MagicVisibilityPcapsPcapsOwnershipResponse" });
     case 2:
-      return S.Array(__S(3457, __c108, 1));
+      return S.Array(__S(4129, __c129, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(3458, __c108, 2).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(4130, __c129, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPcapOwnershipResponse" });
   }
 }
-function __c109(j: number): any {
+function __c130(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          redundancyGroupId: S.String.pipe(T.Label("redundancy_group_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/redundancy_groups/{redundancy_group_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRedundancyGroupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.optional(S.NullOr(S.String)),
+          memberData: S.optional(S.NullOr(__S(4193, __c131, 1)).pipe(T.Body("member_data"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRedundancyGroupResponse" });
+  }
+}
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.Unknown,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "MagicRedundancyMemberData" });
+    case 1:
+      return S.Array(__S(4192, __c131, 0));
+  }
+}
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12408,12 +10481,12 @@ function __c109(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          route: S.optional(S.NullOr(__S(800, __c25, 0))),
+          route: S.optional(S.NullOr(__S(1376, __c43, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRouteResponse" });
   }
 }
-function __c110(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12433,7 +10506,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetSiteRequest" });
   }
 }
-function __c111(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12453,7 +10526,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GetSiteAclRequest" });
   }
 }
-function __c112(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12473,7 +10546,26 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetSiteLanRequest" });
   }
 }
-function __c113(j: number): any {
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/netflow_config",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSitesNetflowConfigRequest" });
+  }
+}
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12493,7 +10585,53 @@ function __c113(j: number): any {
       ).annotate({ identifier: "GetSiteWanRequest" });
   }
 }
-function __c114(j: number): any {
+function __c138(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAdvancedDnsProtectionConfigsDnsProtectionRulesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          blockAnyQueries: S.Boolean.pipe(T.Body("block_any_queries")),
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          name: S.String,
+          profileSensitivity: S.String.pipe(T.Body("profile_sensitivity")),
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "AdvancedDdosProtectionDnsProtectionRule" });
+    case 2:
+      return S.Array(__S(4417, __c138, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(4418, __c138, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponse" });
+  }
+}
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12507,38 +10645,38 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountAppId: S.String.pipe(T.Body("account_app_id")),
-          hostnames: S.optional(S.NullOr(__S(288, __c9, 0))),
-          ipSubnets: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("ip_subnets"))),
+          hostnames: S.optional(S.NullOr(__S(896, __c28, 0))),
+          ipSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("ip_subnets"))),
           name: S.optional(S.NullOr(S.String)),
-          sourceSubnets: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("source_subnets"))),
+          sourceSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("source_subnets"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AppsListResultItemMagicAccountApp" });
+      ).annotate({ identifier: "MagicAccountApp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          hostnames: S.optional(S.NullOr(__S(896, __c28, 0))),
+          ipSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("ip_subnets"))),
           managedAppId: S.String.pipe(T.Body("managed_app_id")),
-          hostnames: S.optional(S.NullOr(__S(288, __c9, 0))),
-          ipSubnets: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("ip_subnets"))),
           name: S.optional(S.NullOr(S.String)),
-          sourceSubnets: S.optional(S.NullOr(__S(288, __c9, 0)).pipe(T.Body("source_subnets"))),
+          sourceSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("source_subnets"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AppsListResultItemMagicManagedApp" });
+      ).annotate({ identifier: "MagicManagedApp" });
     case 3:
-      return S.Union([__S(3649, __c114, 1), __S(3650, __c114, 2)]);
+      return S.Union([__S(4449, __c139, 1), __S(4450, __c139, 2)]);
     case 4:
-      return S.Array(__S(3651, __c114, 3));
+      return S.Array(__S(4451, __c139, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(3652, __c114, 4).pipe(T.EnvelopePayload()),
+          result: __S(4452, __c139, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppsResponse" });
   }
 }
-function __c115(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12557,24 +10695,24 @@ function __c115(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
-          matchAction: S.String.pipe(T.Body("match_action")),
-          name: S.String,
-          targets: __S(288, __c9, 0),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.String,
+          id: S.String,
+          matchAction: S.String.pipe(T.Body("match_action")),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.String,
+          targets: __S(896, __c28, 0),
         }),
-      ).annotate({ identifier: "ListBgpFilterProfilesResultItem" });
+      ).annotate({ identifier: "MagicBgpFilterProfile" });
     case 2:
-      return S.Array(__S(3681, __c115, 1));
+      return S.Array(__S(4481, __c140, 1));
     case 3:
       return S.suspend(() =>
-        __S(3682, __c115, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(4482, __c140, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBgpFilterProfilesResponse" });
   }
 }
-function __c116(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12593,7 +10731,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "ListCf1SiteRampsRequest" });
   }
 }
-function __c117(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12605,7 +10743,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "ListCf1SitesRequest" });
   }
 }
-function __c118(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12625,12 +10763,12 @@ function __c118(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          interconnects: S.optional(S.NullOr(__S(384, __c12, 0))),
+          interconnects: S.optional(S.NullOr(__S(992, __c31, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCfInterconnectsResponse" });
   }
 }
-function __c119(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12650,24 +10788,24 @@ function __c119(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          e: __S(3232, __c101, 0),
+          e: __S(3904, __c122, 0),
           n: S.Number,
           t: S.Number,
           v: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ConnectorsEventsLatestListResponseItemsItem" });
+      ).annotate({ identifier: "MconnTelemetryRecordedEvent" });
     case 2:
-      return S.Array(__S(3809, __c119, 1));
+      return S.Array(__S(4609, __c144, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          items: __S(3810, __c119, 2),
+          items: __S(4610, __c144, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConnectorEventLatestsResponse" });
   }
 }
-function __c120(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12676,9 +10814,9 @@ function __c120(j: number): any {
           connectorId: S.String.pipe(T.Label("connector_id")),
           from: S.Number.pipe(T.Query()),
           to: S.Number.pipe(T.Query()),
+          limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           k: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -12697,20 +10835,20 @@ function __c120(j: number): any {
           n: S.Number,
           t: S.Number,
         }),
-      ).annotate({ identifier: "ConnectorsEventsListResponseItemsItem" });
+      ).annotate({ identifier: "MconnTelemetryEventMetadata" });
     case 2:
-      return S.Array(__S(3841, __c120, 1));
+      return S.Array(__S(4641, __c145, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          items: __S(3842, __c120, 2),
           cursor: S.optional(S.NullOr(S.String)),
+          items: __S(4642, __c145, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConnectorEventsResponse" });
   }
 }
-function __c121(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12726,39 +10864,39 @@ function __c121(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           activated: S.Boolean,
-          interruptWindowDaysOfWeek: __S(1248, __c39, 0).pipe(
+          device: S.optional(S.NullOr(__S(1888, __c59, 0))),
+          id: S.String,
+          interruptWindowDaysOfWeek: __S(1824, __c57, 0).pipe(
             T.Body("interrupt_window_days_of_week"),
           ),
           interruptWindowDurationHours: S.Number.pipe(T.Body("interrupt_window_duration_hours")),
-          interruptWindowEmbargoDates: __S(288, __c9, 0).pipe(
+          interruptWindowEmbargoDates: __S(896, __c28, 0).pipe(
             T.Body("interrupt_window_embargo_dates"),
           ),
           interruptWindowHourOfDay: S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          notes: S.String,
-          timezone: S.String,
-          device: S.optional(S.NullOr(__S(1280, __c40, 0))),
           lastHeartbeat: S.optional(S.NullOr(S.String).pipe(T.Body("last_heartbeat"))),
           lastSeenVersion: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_version"))),
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
           licenseKey: S.optional(
             S.NullOr(S.String).pipe(T.Body("license_key"), T.SensitiveValue({})),
           ),
+          notes: S.String,
+          timezone: S.String,
         }),
-      ).annotate({ identifier: "ConnectorsListResultItem" });
+      ).annotate({ identifier: "MconnCustomerConnector" });
     case 2:
-      return S.Array(__S(3873, __c121, 1));
+      return S.Array(__S(4673, __c146, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(3874, __c121, 2).pipe(T.EnvelopePayload()),
+          result: __S(4674, __c146, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConnectorsResponse" });
   }
 }
-function __c122(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12778,22 +10916,22 @@ function __c122(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          reboot: S.optional(S.NullOr(__S(1952, __c61, 0))),
+          restart: S.optional(S.NullOr(__S(1952, __c61, 0))),
+          shutdown: S.optional(S.NullOr(__S(1952, __c61, 0))),
           submittedAt: S.String.pipe(T.Body("submitted_at")),
-          reboot: S.optional(S.NullOr(__S(1376, __c43, 0))),
-          restart: S.optional(S.NullOr(__S(1376, __c43, 0))),
-          shutdown: S.optional(S.NullOr(__S(1376, __c43, 0))),
           triggeredAt: S.optional(S.NullOr(S.String).pipe(T.Body("triggered_at"))),
         }),
-      ).annotate({ identifier: "ListConnectorsInterruptsResultItem" });
+      ).annotate({ identifier: "MconnConnectorInterruptsResult" });
     case 2:
-      return S.Array(__S(3905, __c122, 1));
+      return S.Array(__S(4705, __c147, 1));
     case 3:
       return S.suspend(() =>
-        __S(3906, __c122, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(4706, __c147, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConnectorsInterruptsResponse" });
   }
 }
-function __c123(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12813,13 +10951,11 @@ function __c123(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          bonds: S.optional(S.NullOr(__S(3969, __c124, 1))),
           countReclaimFailures: S.Number.pipe(T.Body("count_reclaim_failures")),
           countReclaimedPaths: S.Number.pipe(T.Body("count_reclaimed_paths")),
           countRecordFailed: S.Number.pipe(T.Body("count_record_failed")),
           countTransmitFailures: S.Number.pipe(T.Body("count_transmit_failures")),
-          t: S.Number,
-          v: S.String,
-          bonds: S.optional(S.NullOr(__S(3297, __c103, 1))),
           cpuCount: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_count"))),
           cpu_pressure_10s: S.optional(S.NullOr(S.Number)),
           cpu_pressure_300s: S.optional(S.NullOr(S.Number)),
@@ -12836,12 +10972,12 @@ function __c123(j: number): any {
           cpuTimeSystemMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_system_ms"))),
           cpuTimeUserMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_user_ms"))),
           delta: S.optional(S.NullOr(S.Number)),
-          dhcpLeases: S.optional(S.NullOr(__S(3299, __c103, 3)).pipe(T.Body("dhcp_leases"))),
-          disks: S.optional(S.NullOr(__S(3301, __c103, 5))),
+          dhcpLeases: S.optional(S.NullOr(__S(3971, __c124, 3)).pipe(T.Body("dhcp_leases"))),
+          disks: S.optional(S.NullOr(__S(3973, __c124, 5))),
           epsilon: S.optional(S.NullOr(S.Number)),
           haState: S.optional(S.NullOr(S.String).pipe(T.Body("ha_state"))),
           haValue: S.optional(S.NullOr(S.Number).pipe(T.Body("ha_value"))),
-          interfaces: S.optional(S.NullOr(__S(3305, __c103, 9))),
+          interfaces: S.optional(S.NullOr(__S(3977, __c124, 9))),
           io_pressure_full_10s: S.optional(S.NullOr(S.Number)),
           io_pressure_full_300s: S.optional(S.NullOr(S.Number)),
           io_pressure_full_60s: S.optional(S.NullOr(S.Number)),
@@ -12982,11 +11118,11 @@ function __c123(j: number): any {
           memoryZSwappedBytes: S.optional(
             S.NullOr(S.Number).pipe(T.Body("memory_z_swapped_bytes")),
           ),
-          mounts: S.optional(S.NullOr(__S(3307, __c103, 11))),
-          netdevs: S.optional(S.NullOr(__S(3309, __c103, 13))),
+          mounts: S.optional(S.NullOr(__S(3979, __c124, 11))),
+          netdevs: S.optional(S.NullOr(__S(3981, __c124, 13))),
           platform: S.optional(S.NullOr(S.String)),
-          qdiscs: S.optional(S.NullOr(__S(3315, __c103, 19))),
-          routes: S.optional(S.NullOr(__S(3317, __c103, 21))),
+          qdiscs: S.optional(S.NullOr(__S(3987, __c124, 19))),
+          routes: S.optional(S.NullOr(__S(3989, __c124, 21))),
           siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
           snmpIcmpInAddrMaskReps: S.optional(
             S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_addr_mask_reps")),
@@ -13107,24 +11243,26 @@ function __c123(j: number): any {
             S.NullOr(S.Number).pipe(T.Body("snmp_udp_out_datagrams")),
           ),
           systemBootTimeS: S.optional(S.NullOr(S.Number).pipe(T.Body("system_boot_time_s"))),
-          thermals: S.optional(S.NullOr(__S(3319, __c103, 23))),
-          tunnels: S.optional(S.NullOr(__S(3321, __c103, 25))),
+          t: S.Number,
+          thermals: S.optional(S.NullOr(__S(3991, __c124, 23))),
+          tunnels: S.optional(S.NullOr(__S(3993, __c124, 25))),
           uptimeIdleMs: S.optional(S.NullOr(S.Number).pipe(T.Body("uptime_idle_ms"))),
           uptimeTotalMs: S.optional(S.NullOr(S.Number).pipe(T.Body("uptime_total_ms"))),
+          v: S.String,
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsLatestListResponseItemsItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshot" });
     case 2:
-      return S.Array(__S(3937, __c123, 1));
+      return S.Array(__S(4737, __c148, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          items: __S(3938, __c123, 2),
+          items: __S(4738, __c148, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConnectorSnapshotLatestsResponse" });
   }
 }
-function __c124(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13133,8 +11271,8 @@ function __c124(j: number): any {
           connectorId: S.String.pipe(T.Label("connector_id")),
           from: S.Number.pipe(T.Query()),
           to: S.Number.pipe(T.Query()),
-          cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -13151,20 +11289,20 @@ function __c124(j: number): any {
           a: S.Number,
           t: S.Number,
         }),
-      ).annotate({ identifier: "ConnectorsSnapshotsListResponseItemsItem" });
+      ).annotate({ identifier: "MconnTelemetrySnapshotMetadata" });
     case 2:
-      return S.Array(__S(3969, __c124, 1));
+      return S.Array(__S(4769, __c149, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          items: __S(3970, __c124, 2),
           cursor: S.optional(S.NullOr(S.String)),
+          items: __S(4770, __c149, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConnectorSnapshotsResponse" });
   }
 }
-function __c125(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13180,12 +11318,12 @@ function __c125(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          greTunnels: S.optional(S.NullOr(__S(512, __c16, 0)).pipe(T.Body("gre_tunnels"))),
+          greTunnels: S.optional(S.NullOr(__S(1120, __c35, 0)).pipe(T.Body("gre_tunnels"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListGreTunnelsResponse" });
   }
 }
-function __c126(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13201,12 +11339,12 @@ function __c126(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ipsecTunnels: S.optional(S.NullOr(__S(672, __c21, 0)).pipe(T.Body("ipsec_tunnels"))),
+          ipsecTunnels: S.optional(S.NullOr(__S(1280, __c40, 0)).pipe(T.Body("ipsec_tunnels"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListIpsecTunnelsResponse" });
   }
 }
-function __c127(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13217,17 +11355,56 @@ function __c127(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPcapsRequest" });
     case 1:
-      return S.Array(__S(1667, __c52, 3));
+      return S.Array(__S(2179, __c68, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(4065, __c127, 1).pipe(T.EnvelopePayload()),
+          result: __S(4865, __c152, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPcapsResponse" });
   }
 }
-function __c128(j: number): any {
+function __c153(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/redundancy_groups",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRedundancyGroupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.optional(S.NullOr(S.String)),
+          memberData: S.optional(S.NullOr(__S(4193, __c131, 1)).pipe(T.Body("member_data"))),
+        }),
+      ).annotate({ identifier: "MagicRedundancyGroupWithMembers" });
+    case 2:
+      return S.Array(__S(4897, __c153, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          redundancyGroups: S.optional(
+            S.NullOr(__S(4898, __c153, 2)).pipe(T.Body("redundancy_groups")),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRedundancyGroupsResponse" });
+  }
+}
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13240,12 +11417,12 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          routes: S.optional(S.NullOr(__S(832, __c26, 0))),
+          routes: S.optional(S.NullOr(__S(1408, __c44, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRoutesResponse" });
   }
 }
-function __c129(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13265,28 +11442,28 @@ function __c129(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           forwardLocally: S.optional(S.NullOr(S.Boolean).pipe(T.Body("forward_locally"))),
-          lan_1: S.optional(S.NullOr(__S(1953, __c61, 1))),
-          lan_2: S.optional(S.NullOr(__S(1953, __c61, 1))),
+          id: S.optional(S.NullOr(S.String)),
+          lan_1: S.optional(S.NullOr(__S(2529, __c79, 1))),
+          lan_2: S.optional(S.NullOr(__S(2529, __c79, 1))),
           name: S.optional(S.NullOr(S.String)),
-          protocols: S.optional(S.NullOr(__S(1248, __c39, 0))),
+          protocols: S.optional(S.NullOr(__S(1824, __c57, 0))),
           unidirectional: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "SitesAclsListResultItem" });
+      ).annotate({ identifier: "MagicAcl" });
     case 2:
-      return S.Array(__S(4129, __c129, 1));
+      return S.Array(__S(4961, __c155, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(4130, __c129, 2).pipe(T.EnvelopePayload()),
+          result: __S(4962, __c155, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSiteAclsResponse" });
   }
 }
-function __c130(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13305,7 +11482,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "ListSiteLansRequest" });
   }
 }
-function __c131(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13319,29 +11496,29 @@ function __c131(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           connectorId: S.optional(S.NullOr(S.String).pipe(T.Body("connector_id"))),
           description: S.optional(S.NullOr(S.String)),
           haMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ha_mode"))),
-          location: S.optional(S.NullOr(__S(1824, __c57, 0))),
+          id: S.optional(S.NullOr(S.String)),
+          location: S.optional(S.NullOr(__S(2432, __c76, 0))),
           name: S.optional(S.NullOr(S.String)),
           secondaryConnectorId: S.optional(
             S.NullOr(S.String).pipe(T.Body("secondary_connector_id")),
           ),
         }),
-      ).annotate({ identifier: "SitesListResultItem" });
+      ).annotate({ identifier: "MagicSite" });
     case 2:
-      return S.Array(__S(4193, __c131, 1));
+      return S.Array(__S(5025, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(4194, __c131, 2).pipe(T.EnvelopePayload()),
+          result: __S(5026, __c157, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSitesResponse" });
   }
 }
-function __c132(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13359,14 +11536,14 @@ function __c132(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSitesAppConfigurationRequest" });
     case 1:
-      return S.Array(__S(2242, __c70, 2));
+      return S.Array(__S(2722, __c85, 2));
     case 2:
       return S.suspend(() =>
-        __S(4225, __c132, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(5057, __c158, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSitesAppConfigurationResponse" });
   }
 }
-function __c133(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13385,17 +11562,17 @@ function __c133(j: number): any {
       ).annotate({ identifier: "ListSiteWansRequest" });
   }
 }
-function __c134(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           accountAppId: S.String.pipe(T.Label("account_app_id")),
-          hostnames: S.optional(__S(288, __c9, 0)),
-          ipSubnets: S.optional(__S(288, __c9, 0).pipe(T.Body("ip_subnets"))),
+          hostnames: S.optional(__S(896, __c28, 0)),
+          ipSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("ip_subnets"))),
           name: S.optional(S.String),
-          sourceSubnets: S.optional(__S(288, __c9, 0).pipe(T.Body("source_subnets"))),
+          sourceSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("source_subnets"))),
           type: S.optional(S.String),
         })
           .pipe(
@@ -13409,7 +11586,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "PatchAppRequest" });
   }
 }
-function __c135(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13417,7 +11594,7 @@ function __c135(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           cf1SiteId: S.String.pipe(T.Label("cf1_site_id")),
           description: S.optional(S.String),
-          location: S.optional(__S(1088, __c34, 0)),
+          location: S.optional(__S(1664, __c52, 0)),
           name: S.optional(S.String),
         })
           .pipe(
@@ -13429,452 +11606,6 @@ function __c135(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchCf1SiteRequest" });
-  }
-}
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-          activated: S.optional(S.Boolean),
-          interruptWindowDaysOfWeek: S.optional(
-            __S(1248, __c39, 0).pipe(T.Body("interrupt_window_days_of_week")),
-          ),
-          interruptWindowDurationHours: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_duration_hours")),
-          ),
-          interruptWindowEmbargoDates: S.optional(
-            __S(288, __c9, 0).pipe(T.Body("interrupt_window_embargo_dates")),
-          ),
-          interruptWindowHourOfDay: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
-          ),
-          notes: S.optional(S.String),
-          provisionLicense: S.optional(S.Boolean.pipe(T.Body("provision_license"))),
-          timezone: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchConnectorRequest" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          connectorId: S.optional(S.String.pipe(T.Body("connector_id"))),
-          description: S.optional(S.String),
-          haMode: S.optional(S.Boolean.pipe(T.Body("ha_mode"))),
-          location: S.optional(__S(1888, __c59, 0)),
-          name: S.optional(S.String),
-          secondaryConnectorId: S.optional(S.String.pipe(T.Body("secondary_connector_id"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSiteRequest" });
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          aclId: S.String.pipe(T.Label("acl_id")),
-          description: S.optional(S.String),
-          forwardLocally: S.optional(S.Boolean.pipe(T.Body("forward_locally"))),
-          lan_1: S.optional(__S(2016, __c63, 0)),
-          lan_2: S.optional(__S(2016, __c63, 0)),
-          name: S.optional(S.String),
-          protocols: S.optional(__S(1248, __c39, 0)),
-          unidirectional: S.optional(S.Boolean),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSiteAclRequest" });
-  }
-}
-function __c139(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          lanId: S.String.pipe(T.Label("lan_id")),
-          bondId: S.optional(S.Number.pipe(T.Body("bond_id"))),
-          haLink: S.optional(S.Boolean.pipe(T.Body("ha_link"))),
-          isBreakout: S.optional(S.Boolean.pipe(T.Body("is_breakout"))),
-          isPrioritized: S.optional(S.Boolean.pipe(T.Body("is_prioritized"))),
-          name: S.optional(S.String),
-          nat: S.optional(__S(2144, __c67, 0)),
-          physport: S.optional(S.Number),
-          remoteSubnets: S.optional(__S(2081, __c65, 1).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(__S(2146, __c67, 2).pipe(T.Body("routed_subnets"))),
-          staticAddressing: S.optional(__S(2149, __c67, 5).pipe(T.Body("static_addressing"))),
-          vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSiteLanRequest" });
-  }
-}
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          wanId: S.String.pipe(T.Label("wan_id")),
-          healthCheckRate: S.optional(S.String.pipe(T.Body("health_check_rate"))),
-          loadBalanceInnerFlows: S.optional(S.Boolean.pipe(T.Body("load_balance_inner_flows"))),
-          name: S.optional(S.String),
-          physport: S.optional(S.Number),
-          priority: S.optional(S.Number),
-          provisionedDownloadKbps: S.optional(S.Number.pipe(T.Body("provisioned_download_kbps"))),
-          provisionedUploadKbps: S.optional(S.Number.pipe(T.Body("provisioned_upload_kbps"))),
-          staticAddressing: S.optional(__S(4512, __c141, 0).pipe(T.Body("static_addressing"))),
-          vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSiteWanRequest" });
-  }
-}
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.optional(S.String),
-          gatewayAddress: S.optional(S.String.pipe(T.Body("gateway_address"))),
-          secondaryAddress: S.optional(S.String.pipe(T.Body("secondary_address"))),
-          secondaryGatewayAddress: S.optional(S.String.pipe(T.Body("secondary_gateway_address"))),
-        }),
-      ).annotate({ identifier: "SitesWansEditRequestStaticAddressing" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          ipsecTunnelId: S.String.pipe(T.Label("ipsec_tunnel_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PskGenerateIpsecTunnelRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ipsecTunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("ipsec_tunnel_id"))),
-          psk: S.optional(S.NullOr(S.String)),
-          pskMetadata: S.optional(S.NullOr(__S(608, __c19, 0)).pipe(T.Body("psk_metadata"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PskGenerateIpsecTunnelResponse" });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          psk: S.String,
-        }),
-      ).annotate({ identifier: "IpsecTunnelsPskSetRequestPsksItem" });
-    case 1:
-      return S.Array(__S(4576, __c143, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query("validate_only"))),
-          psks: __S(4577, __c143, 1),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/magic/ipsec_tunnels/psk",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PskSetIpsecTunnelRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ipsecId: S.String.pipe(T.Body("ipsec_id")),
-          ipsecTunnelId: S.String.pipe(T.Body("ipsec_tunnel_id")),
-          psk: S.String,
-          pskMetadata: __S(608, __c19, 0).pipe(T.Body("psk_metadata")),
-        }),
-      ).annotate({ identifier: "IpsecTunnelsPskSetResponseSuccessfullyAppliedPsksValue" });
-    case 4:
-      return S.Record(S.String, __S(4579, __c143, 3));
-    case 5:
-      return S.Record(S.String, S.String);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          successfullyAppliedPsks: S.optional(
-            S.NullOr(__S(4580, __c143, 4)).pipe(T.Body("successfully_applied_psks")),
-          ),
-          unappliedPsks: S.optional(S.NullOr(__S(4581, __c143, 5)).pipe(T.Body("unapplied_psks"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PskSetIpsecTunnelResponse" });
-  }
-}
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asNo: S.optional(S.Number.pipe(T.Body("as_no"))),
-          cloudflareEndpoint: S.optional(S.String.pipe(T.Body("cloudflare_endpoint"))),
-          customerAsn: S.optional(S.Number.pipe(T.Body("customer_asn"))),
-          customerEndpoint: S.optional(S.String.pipe(T.Body("customer_endpoint"))),
-          exportFilterId: S.optional(S.String.pipe(T.Body("export_filter_id"))),
-          extraPrefixes: S.optional(__S(288, __c9, 0).pipe(T.Body("extra_prefixes"))),
-          importFilterId: S.optional(S.String.pipe(T.Body("import_filter_id"))),
-          md5Key: S.optional(S.String.pipe(T.Body("md5_key"))),
-        }),
-      ).annotate({ identifier: "CfInterconnectsUpdateRequestBgp" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cloudflareEndpoint: S.optional(S.String.pipe(T.Body("cloudflare_endpoint"))),
-        }),
-      ).annotate({ identifier: "CfInterconnectsUpdateRequestGre" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          direction: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          rate: S.optional(S.String),
-          source: S.optional(S.String),
-          target: S.optional(__S(1473, __c46, 1)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CfInterconnectsUpdateRequestHealthCheck" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          cfInterconnectId: S.String.pipe(T.Label("cf_interconnect_id")),
-          automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
-          bgp: S.optional(__S(4608, __c144, 0)),
-          description: S.optional(S.String),
-          gre: S.optional(__S(4609, __c144, 1)),
-          healthCheck: S.optional(__S(4610, __c144, 2).pipe(T.Body("health_check"))),
-          interfaceAddress: S.optional(S.String.pipe(T.Body("interface_address"))),
-          interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
-          mtu: S.optional(S.Number),
-          name: S.optional(S.String),
-          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutCfInterconnectRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          modified: S.optional(S.NullOr(S.Boolean)),
-          modifiedInterconnect: S.optional(
-            S.NullOr(__S(355, __c11, 3)).pipe(T.Body("modified_interconnect")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutCfInterconnectResponse" });
-  }
-}
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          pcapId: S.String.pipe(T.Label("pcap_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/pcaps/{pcap_id}/stop",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "StopPcapRequest" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          accountAppId: S.String.pipe(T.Label("account_app_id")),
-          hostnames: S.optional(__S(288, __c9, 0)),
-          ipSubnets: S.optional(__S(288, __c9, 0).pipe(T.Body("ip_subnets"))),
-          name: S.optional(S.String),
-          sourceSubnets: S.optional(__S(288, __c9, 0).pipe(T.Body("source_subnets"))),
-          type: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/magic/apps/{account_app_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateAppRequest" });
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          profileId: S.String.pipe(T.Label("profile_id")),
-          description: S.optional(S.String),
-          matchAction: S.optional(S.String.pipe(T.Body("match_action"))),
-          name: S.optional(S.String),
-          targets: S.optional(__S(288, __c9, 0)),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateBgpFilterProfileRequest" });
-  }
-}
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-          activated: S.optional(S.Boolean),
-          interruptWindowDaysOfWeek: S.optional(
-            __S(1248, __c39, 0).pipe(T.Body("interrupt_window_days_of_week")),
-          ),
-          interruptWindowDurationHours: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_duration_hours")),
-          ),
-          interruptWindowEmbargoDates: S.optional(
-            __S(288, __c9, 0).pipe(T.Body("interrupt_window_embargo_dates")),
-          ),
-          interruptWindowHourOfDay: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
-          ),
-          notes: S.optional(S.String),
-          provisionLicense: S.optional(S.Boolean.pipe(T.Body("provision_license"))),
-          timezone: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateConnectorRequest" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          greTunnelId: S.String.pipe(T.Label("gre_tunnel_id")),
-          cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
-          customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
-          interfaceAddress: S.String.pipe(T.Body("interface_address")),
-          name: S.String,
-          automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
-          description: S.optional(S.String),
-          healthCheck: S.optional(__S(1504, __c47, 0).pipe(T.Body("health_check"))),
-          interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
-          mtu: S.optional(S.Number),
-          ttl: S.optional(S.Number),
-          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/magic/gre_tunnels/{gre_tunnel_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateGreTunnelRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          modified: S.optional(S.NullOr(S.Boolean)),
-          modifiedGreTunnel: S.optional(
-            S.NullOr(__S(480, __c15, 0)).pipe(T.Body("modified_gre_tunnel")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateGreTunnelResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -2,24 +2,9 @@
   "description": "Align user#TokensUpdate with distilled cloudflare/user updateToken",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.user#TokensUpdate",
-      "path": "/shapes/com.cloudflare.user#UpdateToken"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.user#TokensUpdateRequest",
-      "path": "/shapes/com.cloudflare.user#UpdateTokenRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.user#UpdateToken/input/target",
       "value": "com.cloudflare.user#UpdateTokenRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.user#TokensUpdateResponse",
-      "path": "/shapes/com.cloudflare.user#UpdateTokenResponse"
     },
     {
       "op": "replace",

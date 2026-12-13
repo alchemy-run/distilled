@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#DlpEntriesCustomList/traits/smithy.api#paginated",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDlpCustomEntries/traits/smithy.api#paginated",
       "value": {
         "mode": "single",
         "items": "result"

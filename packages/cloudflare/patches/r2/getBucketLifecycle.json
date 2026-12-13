@@ -2,24 +2,9 @@
   "description": "Align r2#BucketsLifecycleGet with distilled cloudflare/r2 getBucketLifecycle",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2#BucketsLifecycleGet",
-      "path": "/shapes/com.cloudflare.r2#GetBucketLifecycle"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2#BucketsLifecycleGetRequest",
-      "path": "/shapes/com.cloudflare.r2#GetBucketLifecycleRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.r2#GetBucketLifecycle/input/target",
       "value": "com.cloudflare.r2#GetBucketLifecycleRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2#BucketsLifecycleGetResponse",
-      "path": "/shapes/com.cloudflare.r2#GetBucketLifecycleResponse"
     },
     {
       "op": "replace",
@@ -40,7 +25,7 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.r2#GetBucketLifecycleRequest/members/cf_r2_jurisdiction",
+      "from": "/shapes/com.cloudflare.r2#GetBucketLifecycleRequest/members/cfR2Jurisdiction",
       "path": "/shapes/com.cloudflare.r2#GetBucketLifecycleRequest/members/jurisdiction"
     }
   ]

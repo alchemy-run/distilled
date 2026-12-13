@@ -2,24 +2,9 @@
   "description": "Align r2_data_catalog#NamespacesTablesMaintenanceConfigsGet with distilled cloudflare/r2-data-catalog getNamespaceTableMaintenanceConfig",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2_data_catalog#NamespacesTablesMaintenanceConfigsGet",
-      "path": "/shapes/com.cloudflare.r2_data_catalog#GetNamespaceTableMaintenanceConfig"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2_data_catalog#NamespacesTablesMaintenanceConfigsGetRequest",
-      "path": "/shapes/com.cloudflare.r2_data_catalog#GetNamespaceTableMaintenanceConfigRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.r2_data_catalog#GetNamespaceTableMaintenanceConfig/input/target",
       "value": "com.cloudflare.r2_data_catalog#GetNamespaceTableMaintenanceConfigRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2_data_catalog#NamespacesTablesMaintenanceConfigsGetResponse",
-      "path": "/shapes/com.cloudflare.r2_data_catalog#GetNamespaceTableMaintenanceConfigResponse"
     },
     {
       "op": "replace",

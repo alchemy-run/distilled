@@ -3,12 +3,12 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.containers#RegistriesListResultList/member/target",
+      "path": "/shapes/com.cloudflare.containers#ListContainerRegistriesResponseBodyList/member/target",
       "value": "com.cloudflare.containers#ContainerRegistry"
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#RegistriesListResultItem",
+      "from": "/shapes/com.cloudflare.containers#CcCustomerImageRegistry",
       "path": "/shapes/com.cloudflare.containers#ContainerRegistry"
     },
     {
@@ -18,23 +18,18 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#RegistriesListResultItemKind",
+      "from": "/shapes/com.cloudflare.containers#CcCustomerImageRegistryKind",
       "path": "/shapes/com.cloudflare.containers#ContainerRegistryKind"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.containers#RegistriesListResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.containers#ListContainerRegistriesResponse/members/result/target",
       "value": "com.cloudflare.containers#ContainerRegistryList"
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#RegistriesListResultList",
+      "from": "/shapes/com.cloudflare.containers#ListContainerRegistriesResponseBodyList",
       "path": "/shapes/com.cloudflare.containers#ContainerRegistryList"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.containers#RegistriesList",
-      "path": "/shapes/com.cloudflare.containers#ListContainerRegistries"
     },
     {
       "op": "replace",
@@ -42,19 +37,9 @@
       "value": "com.cloudflare.containers#ListContainerRegistriesRequest"
     },
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.containers#RegistriesListRequest",
-      "path": "/shapes/com.cloudflare.containers#ListContainerRegistriesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.containers#ListContainerRegistries/output/target",
       "value": "com.cloudflare.containers#ListContainerRegistriesResponse"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.containers#RegistriesListResponse",
-      "path": "/shapes/com.cloudflare.containers#ListContainerRegistriesResponse"
     }
   ]
 }

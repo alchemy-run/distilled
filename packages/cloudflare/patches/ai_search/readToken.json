@@ -2,24 +2,9 @@
   "description": "Align ai_search#TokensRead with distilled cloudflare/aisearch readToken",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai_search#TokensRead",
-      "path": "/shapes/com.cloudflare.ai_search#ReadToken"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai_search#TokensReadRequest",
-      "path": "/shapes/com.cloudflare.ai_search#ReadTokenRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ai_search#ReadToken/input/target",
       "value": "com.cloudflare.ai_search#ReadTokenRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai_search#TokensReadResponse",
-      "path": "/shapes/com.cloudflare.ai_search#ReadTokenResponse"
     },
     {
       "op": "replace",

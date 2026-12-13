@@ -2,24 +2,9 @@
   "description": "Align workers#ObservabilityTelemetryKeys with distilled cloudflare/workers keysObservabilityTelemetry",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.workers#ObservabilityTelemetryKeys",
-      "path": "/shapes/com.cloudflare.workers#KeysObservabilityTelemetry"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.workers#ObservabilityTelemetryKeysRequest",
-      "path": "/shapes/com.cloudflare.workers#KeysObservabilityTelemetryRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.workers#KeysObservabilityTelemetry/input/target",
       "value": "com.cloudflare.workers#KeysObservabilityTelemetryRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.workers#ObservabilityTelemetryKeysResponse",
-      "path": "/shapes/com.cloudflare.workers#KeysObservabilityTelemetryResponse"
     },
     {
       "op": "replace",

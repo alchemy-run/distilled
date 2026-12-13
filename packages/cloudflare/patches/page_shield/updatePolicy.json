@@ -2,24 +2,9 @@
   "description": "Align page_shield#PoliciesUpdate with distilled cloudflare/page-shield updatePolicy",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.page_shield#PoliciesUpdate",
-      "path": "/shapes/com.cloudflare.page_shield#UpdatePolicy"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.page_shield#PoliciesUpdateRequest",
-      "path": "/shapes/com.cloudflare.page_shield#UpdatePolicyRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.page_shield#UpdatePolicy/input/target",
       "value": "com.cloudflare.page_shield#UpdatePolicyRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.page_shield#PoliciesUpdateResponse",
-      "path": "/shapes/com.cloudflare.page_shield#UpdatePolicyResponse"
     },
     {
       "op": "replace",

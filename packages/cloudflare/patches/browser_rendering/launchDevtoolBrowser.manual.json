@@ -1,0 +1,74 @@
+{
+  "description": "openapi.json leaves out GET /accounts/{account_id}/browser-rendering/devtools/browser, which the SDK exported as launchDevtoolBrowser before the OpenAPI move. Evidence: the official docs page frozen in specs/spec-mirror-cloudflare/specs/api/resources/browser_rendering/subresources/devtools/subresources/browser/methods/launch/index.md. An unauthenticated call on 2026-12-13 answers 10000 Authentication error on GET …/browser-rendering/devtools/browser; a made-up route under the same prefix (GET …/browser-rendering/no-such-route-xyz) answers 10000 Authentication error too, so the probe cannot tell whether the route still exists. Not proven gone. Operation and shapes copied from the SDK's model before the move, so the export name and types stay the same.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.browser_rendering#LaunchDevtoolBrowser",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.browser_rendering#LaunchDevtoolBrowserRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/accounts/{account_id}/browser-rendering/devtools/browser",
+            "code": 200
+          },
+          "smithy.api#documentation": "Acquires and establishes a WebSocket connection to a browser session. Session guardrails may be supplied in the `cf-brapi-guardrails` header as base64url-encoded JSON of the same `guardrails` object the POST body accepts (for example `{\"allowedDomains\":[\"*.example.com\"]}`).",
+          "smithy.api#readonly": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.browser_rendering#LaunchDevtoolBrowserRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Account ID.",
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "keep_alive": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#documentation": "Keep-alive time in ms (only valid when acquiring new session).",
+              "smithy.api#httpQuery": "keep_alive"
+            }
+          },
+          "lab": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Use experimental browser.",
+              "smithy.api#httpQuery": "lab"
+            }
+          },
+          "recording": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#httpQuery": "recording"
+            }
+          },
+          "cf_brapi_guardrails": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Optional base64url-encoded JSON session guardrails (allowedDomains and allowedDomainSets)",
+              "smithy.api#httpHeader": "cf-brapi-guardrails"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    }
+  ]
+}

@@ -593,8 +593,7 @@
   },
   "scripts": {
     "build": "tsrs -b",
-    "convert": "node --conditions=bun scripts/spec-to-smithy.ts",
-    "spec-to-smithy": "node --conditions=bun scripts/spec-to-smithy.ts",
+    "convert": "node --conditions=bun scripts/convert.ts",
     "generate": "node --conditions=bun scripts/generate.ts",
     "typecheck": "tsrs -p tsconfig.json",
     "typecheck:strict": "tsrs -p tsconfig.strict.json",

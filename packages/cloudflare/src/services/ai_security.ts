@@ -84,7 +84,6 @@ export interface GetAiSecurityRequest {
   /** Defines the zone. */
   zoneId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAiSecurityResponse {
   /** Whether AI Security for Apps is enabled on the zone. */
   enabled?: boolean | null | undefined;
@@ -93,17 +92,17 @@ export interface GetCustomTopicRequest {
   /** Defines the zone. */
   zoneId: string;
 }
-export interface CustomTopicsGetResponseTopicsItem {
+export interface WadPublicCustomTopic {
   /** Unique label identifier. Must contain only lowercase letters (a-z), digits (0-9), and hyphens. */
   label: string;
   /** Description of the topic category. Must contain 2-50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed. */
   topic: string;
 }
-export type CustomTopicsGetResponseTopicsList = Array<CustomTopicsGetResponseTopicsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Custom topic categories for AI Security for Apps content detection. */
+export type GetCustomTopicResponseTopicsList = Array<WadPublicCustomTopic>;
 export interface GetCustomTopicResponse {
   /** Custom topic categories for AI Security for Apps content detection. */
-  topics?: CustomTopicsGetResponseTopicsList | null | undefined;
+  topics?: GetCustomTopicResponseTopicsList | null | undefined;
 }
 export interface PutAiSecurityRequest {
   /** Defines the zone. */
@@ -111,32 +110,30 @@ export interface PutAiSecurityRequest {
   /** Whether AI Security for Apps is enabled on the zone. */
   enabled?: boolean | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutAiSecurityResponse {
   /** Whether AI Security for Apps is enabled on the zone. */
   enabled?: boolean | null | undefined;
 }
-export type CustomTopicsUpdateRequestTopicsItem = CustomTopicsGetResponseTopicsItem;
-export type CustomTopicsUpdateRequestTopicsList = Array<CustomTopicsGetResponseTopicsItem>;
+/** Custom topic categories for AI Security for Apps content detection. */
+export type PutCustomTopicRequestTopicsList = Array<WadPublicCustomTopic>;
 export interface PutCustomTopicRequest {
   /** Defines the zone. */
   zoneId: string;
   /** Custom topic categories for AI Security for Apps content detection. */
-  topics?: CustomTopicsUpdateRequestTopicsList | undefined;
+  topics?: PutCustomTopicRequestTopicsList | undefined;
 }
-export type CustomTopicsUpdateResponseTopicsItem = CustomTopicsGetResponseTopicsItem;
-export type CustomTopicsUpdateResponseTopicsList = Array<CustomTopicsGetResponseTopicsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Custom topic categories for AI Security for Apps content detection. */
+export type PutCustomTopicResponseTopicsList = Array<WadPublicCustomTopic>;
 export interface PutCustomTopicResponse {
   /** Custom topic categories for AI Security for Apps content detection. */
-  topics?: CustomTopicsUpdateResponseTopicsList | null | undefined;
+  topics?: PutCustomTopicResponseTopicsList | null | undefined;
 }
 export type GetAiSecurityError =
   | AiSecurityNotEntitled
   | ZoneNotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Get the current AI Security for Apps status for the zone. While enabled, Cloudflare scans prompts sent to endpoints labeled `cf-llm` for personally identifiable information, unsafe topics, and prompt injection attempts. */
+/** Get the AI Security for Apps status for a zone. Get the current AI Security for Apps status for the zone. While enabled, Cloudflare scans prompts sent to endpoints labeled `cf-llm` for personally identifiable information, unsafe topics, and prompt injection attempts. */
 export const getAiSecurity: API.OperationMethod<
   GetAiSecurityRequest,
   GetAiSecurityResponse,
@@ -158,7 +155,7 @@ export type GetCustomTopicError =
   | ZoneNotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Get the custom topic categories defined for the zone. While AI Security for Apps is enabled, it scores every incoming prompt against these topics and writes the scores to the `cf.llm.prompt.custom_topic_categories` field, keyed by topic label. Topics can be configured while the detection is disabled, but no prompt is scored until you enable it. */
+/** Get the AI Security for Apps custom topics of a zone. Get the custom topic categories defined for the zone. While AI Security for Apps is enabled, it scores every incoming prompt against these topics and writes the scores to the `cf.llm.prompt.custom_topic_categories` field, keyed by topic label. Topics can be configured while the detection is disabled, but no prompt is scored until you enable it. */
 export const getCustomTopic: API.OperationMethod<
   GetCustomTopicRequest,
   GetCustomTopicResponse,
@@ -180,7 +177,7 @@ export type PutAiSecurityError =
   | ZoneNotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Update the AI Security for Apps status for the zone, enabling or disabling the detection. The detection results are exposed as `cf.llm.prompt.*` fields for use in custom rules and rate limiting rules; changes can take up to a minute to propagate. */
+/** Update the AI Security for Apps status for a zone. Update the AI Security for Apps status for the zone, enabling or disabling the detection. The detection results are exposed as `cf.llm.prompt.*` fields for use in custom rules and rate limiting rules; changes can take up to a minute to propagate. */
 export const putAiSecurity: API.OperationMethod<
   PutAiSecurityRequest,
   PutAiSecurityResponse,
@@ -202,7 +199,7 @@ export type PutCustomTopicError =
   | ZoneNotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Update the custom topic list of the zone, overwriting it entirely with the topics in the request, so include every topic you want to keep. Changes can take up to a minute to propagate. Each entry has a `label`, used to reference the topic in rule expressions and analytics, and a `topic` description, which the classifier scores prompts against while AI Security for Apps is enabled. The following rules apply: - A zone can hold at most 20 topics. - `label` must be 2-20 characters, using only lowercase letters (a-z), digits (0-9), and hyphens. - `topic` must be 2-50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed. - Labels must be unique within the zone, and so must topic descriptions. */
+/** Update the AI Security for Apps custom topics of a zone. Update the custom topic list of the zone, overwriting it entirely with the topics in the request, so include every topic you want to keep. Changes can take up to a minute to propagate. Each entry has a `label`, used to reference the topic in rule expressions and analytics, and a `topic` description, which the classifier scores prompts against while AI Security for Apps is enabled. The following rules apply: - A zone can hold at most 20 topics. - `label` must be 2-20 characters, using only lowercase letters (a-z), digits (0-9), and hyphens. - `topic` must be 2-50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed. - Labels must be unique within the zone, and so must topic descriptions. */
 export const putCustomTopic: API.OperationMethod<
   PutCustomTopicRequest,
   PutCustomTopicResponse,
@@ -260,7 +257,7 @@ function __c3(j: number): any {
           label: S.String,
           topic: S.String,
         }),
-      ).annotate({ identifier: "CustomTopicsGetResponseTopicsItem" });
+      ).annotate({ identifier: "WadPublicCustomTopic" });
     case 1:
       return S.Array(__S(12, __c3, 0));
     case 2:

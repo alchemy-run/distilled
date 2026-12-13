@@ -2,24 +2,9 @@
   "description": "Align accounts#LogsAuditList with distilled cloudflare/accounts listLogAudits",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.accounts#LogsAuditList",
-      "path": "/shapes/com.cloudflare.accounts#ListLogAudits"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.accounts#LogsAuditListRequest",
-      "path": "/shapes/com.cloudflare.accounts#ListLogAuditsRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.accounts#ListLogAudits/input/target",
       "value": "com.cloudflare.accounts#ListLogAuditsRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.accounts#LogsAuditListResponse",
-      "path": "/shapes/com.cloudflare.accounts#ListLogAuditsResponse"
     },
     {
       "op": "replace",

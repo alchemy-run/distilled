@@ -3,8 +3,10 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
+import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
+  CloudflarePaginatedProtocol,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -89,135 +91,106 @@ export class HostnameTlsSettingNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type SettingsTlsDeleteRequestSettingId = "ciphers" | "min_tls_version" | "http2";
+/** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+export type DeleteSettingTlsRequestSettingId = "ciphers" | "min_tls_version" | "http2";
 export interface DeleteSettingTlsRequest {
   /** Identifier. */
   zoneId: string;
-  /** The TLS Setting name. The value type depends on the setting: */
-  settingId: SettingsTlsDeleteRequestSettingId | (string & {});
+  /** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+  settingId: DeleteSettingTlsRequestSettingId | (string & {});
   /** The hostname for which the tls settings are set. */
   hostname: string;
 }
-export type SettingsTlsDeleteResponseValueCase0 = "1.0" | "1.1" | "1.2" | "1.3" | "on" | "off";
-export type SettingsTlsDeleteResponseValueCase1List = Array<string>;
-export type SettingsTlsDeleteResponseValue =
-  | SettingsTlsDeleteResponseValueCase0
-  | SettingsTlsDeleteResponseValueCase1List;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Used when `setting_id` is `ciphers`. An array of allowed cipher suite strings. */
+export type TlsCertificatesAndHostnamesValueCase0List = Array<string>;
+/** Used when `setting_id` is `min_tls_version`. The minimum TLS version. */
+export type TlsCertificatesAndHostnamesValueCase1 = "1.0" | "1.1" | "1.2" | "1.3";
+/** Used when `setting_id` is `http2`. Whether HTTP/2 is enabled. */
+export type TlsCertificatesAndHostnamesValueCase2 = "on" | "off";
+/** The TLS setting value. The type depends on the `setting_id` used in the request path: - `ciphers`: an array of allowed cipher suite strings in BoringSSL format (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: a string indicating the minimum TLS version -- one of `"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"` (e.g., `"1.2"`). - `http2`: a string indicating whether HTTP/2 is enabled -- `"on"` or `"off"` (e.g., `"on"`). */
+export type TlsCertificatesAndHostnamesValue =
+  | TlsCertificatesAndHostnamesValueCase0List
+  | TlsCertificatesAndHostnamesValueCase1
+  | (string & {})
+  | TlsCertificatesAndHostnamesValueCase2
+  | (string & {});
 export interface DeleteSettingTlsResponse {
-  /** This is the time the tls setting was originally created for this hostname. */
   createdAt?: string | null | undefined;
-  /** The hostname for which the tls settings are set. */
   hostname?: string | null | undefined;
-  /** Deployment status for the given tls setting. */
   status?: string | null | undefined;
-  /** This is the time the tls setting was updated. */
   updatedAt?: string | null | undefined;
-  /** The TLS setting value. The type depends on the `setting_id` used in the request path: */
-  value?: SettingsTlsDeleteResponseValue | null | undefined;
+  value?: TlsCertificatesAndHostnamesValue | null | undefined;
 }
-export type SettingsTlsGetRequestSettingId = "ciphers" | "min_tls_version" | "http2";
+/** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+export type GetSettingTlsRequestSettingId = "ciphers" | "min_tls_version" | "http2";
 export interface GetSettingTlsRequest {
   /** Identifier. */
   zoneId: string;
-  /** The TLS Setting name. The value type depends on the setting: */
-  settingId: SettingsTlsGetRequestSettingId | (string & {});
+  /** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+  settingId: GetSettingTlsRequestSettingId | (string & {});
   /** The hostname for which the tls settings are set. */
   hostname: string;
 }
-export type SettingsTlsGetResponseValueCase0 = "1.0" | "1.1" | "1.2" | "1.3" | "on" | "off";
-export type SettingsTlsGetResponseValueCase1List = Array<string>;
-export type SettingsTlsGetResponseValue =
-  | SettingsTlsGetResponseValueCase0
-  | SettingsTlsGetResponseValueCase1List;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingTlsResponse {
-  /** This is the time the tls setting was originally created for this hostname. */
   createdAt?: string | null | undefined;
-  /** The hostname for which the tls settings are set. */
   hostname?: string | null | undefined;
-  /** Deployment status for the given tls setting. */
   status?: string | null | undefined;
-  /** This is the time the tls setting was updated. */
   updatedAt?: string | null | undefined;
-  /** The TLS setting value. The type depends on the `setting_id` used in the request path: */
-  value?: SettingsTlsGetResponseValue | null | undefined;
+  value?: TlsCertificatesAndHostnamesValue | null | undefined;
 }
+/** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
 export type ListSettingsTlsRequestSettingId = "ciphers" | "min_tls_version" | "http2";
 export interface ListSettingsTlsRequest {
   /** Identifier. */
   zoneId: string;
-  /** The TLS Setting name. The value type depends on the setting: */
+  /** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
   settingId: ListSettingsTlsRequestSettingId | (string & {});
-  /** Alias for per_page. Defaults to 50 when neither per_page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000. */
-  limit?: number | undefined;
-  /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
-  offset?: number | undefined;
   /** Page number, starting at 1. Defaults to 1. Ignored when offset is provided. */
   page?: number | undefined;
   /** Number of results per page. Defaults to 50 when neither per_page nor limit is provided. Ignored when limit is provided. Values above 1000 are capped at 1000. */
   perPage?: number | undefined;
+  /** Alias for per_page. Defaults to 50 when neither per_page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000. */
+  limit?: number | undefined;
+  /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
+  offset?: number | undefined;
 }
-export type ListSettingsTlsResultItemValueCase0 = "1.0" | "1.1" | "1.2" | "1.3" | "on" | "off";
-export type ListSettingsTlsResultItemValueCase1List = Array<string>;
-export type ListSettingsTlsResultItemValue =
-  | ListSettingsTlsResultItemValueCase0
-  | ListSettingsTlsResultItemValueCase1List;
-export interface ListSettingsTlsResultItem {
-  /** This is the time the tls setting was originally created for this hostname. */
+export interface ListSettingsTlsResponseBodyItem {
   createdAt?: string | null | undefined;
-  /** The hostname for which the tls settings are set. */
   hostname?: string | null | undefined;
-  /** Deployment status for the given tls setting. */
   status?: string | null | undefined;
-  /** This is the time the tls setting was updated. */
   updatedAt?: string | null | undefined;
-  /** The TLS setting value. The type depends on the `setting_id` used in the request path: */
-  value?: ListSettingsTlsResultItemValue | null | undefined;
+  value?: TlsCertificatesAndHostnamesValue | null | undefined;
 }
-export type ListSettingsTlsResultList = Array<ListSettingsTlsResultItem>;
-export type ListSettingsTlsResponse = ListSettingsTlsResultList;
-export type SettingsTlsUpdateRequestSettingId = "ciphers" | "min_tls_version" | "http2";
-export type SettingsTlsUpdateRequestValueCase0 = "1.0" | "1.1" | "1.2" | "1.3" | "on" | "off";
-export type SettingsTlsUpdateRequestValueCase1List = Array<string>;
-export type SettingsTlsUpdateRequestValue =
-  | SettingsTlsUpdateRequestValueCase0
-  | (string & {})
-  | SettingsTlsUpdateRequestValueCase1List;
+export type ListSettingsTlsResponseBodyList = Array<ListSettingsTlsResponseBodyItem>;
+export interface ListSettingsTlsResponse {
+  result: ListSettingsTlsResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+/** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+export type PutSettingTlsRequestSettingId = "ciphers" | "min_tls_version" | "http2";
 export interface PutSettingTlsRequest {
   /** Identifier. */
   zoneId: string;
-  /** The TLS Setting name. The value type depends on the setting: */
-  settingId: SettingsTlsUpdateRequestSettingId | (string & {});
+  /** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+  settingId: PutSettingTlsRequestSettingId | (string & {});
   /** The hostname for which the tls settings are set. */
   hostname: string;
-  /** The TLS setting value. The type depends on the `setting_id` used in the request path: */
-  value: SettingsTlsUpdateRequestValue;
+  value: TlsCertificatesAndHostnamesValue;
 }
-export type SettingsTlsUpdateResponseValueCase0 = "1.0" | "1.1" | "1.2" | "1.3" | "on" | "off";
-export type SettingsTlsUpdateResponseValueCase1List = Array<string>;
-export type SettingsTlsUpdateResponseValue =
-  | SettingsTlsUpdateResponseValueCase0
-  | SettingsTlsUpdateResponseValueCase1List;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutSettingTlsResponse {
-  /** This is the time the tls setting was originally created for this hostname. */
   createdAt?: string | null | undefined;
-  /** The hostname for which the tls settings are set. */
   hostname?: string | null | undefined;
-  /** Deployment status for the given tls setting. */
   status?: string | null | undefined;
-  /** This is the time the tls setting was updated. */
   updatedAt?: string | null | undefined;
-  /** The TLS setting value. The type depends on the `setting_id` used in the request path: */
-  value?: SettingsTlsUpdateResponseValue | null | undefined;
+  value?: TlsCertificatesAndHostnamesValue | null | undefined;
 }
 export type DeleteSettingTlsError =
   | AdvancedCertificateManagerRequired
   | HostnameTlsSettingNotFound
   | Forbidden
   | CloudflareOpError;
-/** Delete the tls setting value for the hostname. */
+/** Delete TLS setting for hostname Delete the tls setting value for the hostname. */
 export const deleteSettingTls: API.OperationMethod<
   DeleteSettingTlsRequest,
   DeleteSettingTlsResponse,
@@ -235,7 +208,7 @@ export const deleteSettingTls: API.OperationMethod<
 }));
 
 export type GetSettingTlsError = AdvancedCertificateManagerRequired | Forbidden | CloudflareOpError;
-/** Get the requested TLS setting for the hostname. */
+/** Get TLS setting for hostname Get the requested TLS setting for the hostname. */
 export const getSettingTls: API.OperationMethod<
   GetSettingTlsRequest,
   GetSettingTlsResponse,
@@ -253,25 +226,36 @@ export const getSettingTls: API.OperationMethod<
 }));
 
 export type ListSettingsTlsError = CloudflareOpError;
-/** List the requested TLS setting for the hostnames under this zone. */
-export const listSettingsTls: API.OperationMethod<
+/** List TLS setting for hostnames List the requested TLS setting for the hostnames under this zone. */
+export const listSettingsTls: API.PaginatedOperationMethod<
   ListSettingsTlsRequest,
   ListSettingsTlsResponse,
   ListSettingsTlsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<ListSettingsTlsRequest>,
-  output: __S(19, __c4, 3) as any as S.Schema<ListSettingsTlsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListSettingsTls",
-}));
+  CloudflareOpContext,
+  ListSettingsTlsResponseBodyItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(16, __c4, 0) as any as S.Schema<ListSettingsTlsRequest>,
+    output: __S(19, __c4, 3) as any as S.Schema<ListSettingsTlsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSettingsTls",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type PutSettingTlsError = AdvancedCertificateManagerRequired | Forbidden | CloudflareOpError;
-/** Update the tls setting value for the hostname. */
+/** Edit TLS setting for hostname Update the tls setting value for the hostname. */
 export const putSettingTls: API.OperationMethod<
   PutSettingTlsRequest,
   PutSettingTlsResponse,
@@ -314,7 +298,7 @@ function __c1(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Union([S.String, __S(4, __c1, 0)]);
+      return S.Union([__S(4, __c1, 0), S.String, S.String]);
   }
 }
 function __c2(j: number): any {
@@ -358,10 +342,10 @@ function __c4(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           settingId: S.String.pipe(T.Label("setting_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -381,12 +365,15 @@ function __c4(j: number): any {
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           value: S.optional(S.NullOr(__S(5, __c1, 1))),
         }),
-      ).annotate({ identifier: "ListSettingsTlsResultItem" });
+      ).annotate({ identifier: "ListSettingsTlsResponseBodyItem" });
     case 2:
       return S.Array(__S(17, __c4, 1));
     case 3:
       return S.suspend(() =>
-        __S(18, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          result: __S(18, __c4, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingsTlsResponse" });
   }
 }

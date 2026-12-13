@@ -2,24 +2,9 @@
   "description": "Align hyperdrive#ConfigsDelete with distilled cloudflare/hyperdrive deleteConfig",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.hyperdrive#ConfigsDelete",
-      "path": "/shapes/com.cloudflare.hyperdrive#DeleteConfig"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.hyperdrive#ConfigsDeleteRequest",
-      "path": "/shapes/com.cloudflare.hyperdrive#DeleteConfigRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.hyperdrive#DeleteConfig/input/target",
       "value": "com.cloudflare.hyperdrive#DeleteConfigRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.hyperdrive#ConfigsDeleteResponse",
-      "path": "/shapes/com.cloudflare.hyperdrive#DeleteConfigResponse"
     },
     {
       "op": "replace",

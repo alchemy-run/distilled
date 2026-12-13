@@ -2,24 +2,9 @@
   "description": "Align zero_trust#GatewayCategoriesList with distilled cloudflare/zero-trust listGatewayCategories",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#GatewayCategoriesList",
-      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayCategories"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#GatewayCategoriesListRequest",
-      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayCategoriesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#ListGatewayCategories/input/target",
       "value": "com.cloudflare.zero_trust#ListGatewayCategoriesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#GatewayCategoriesListResponse",
-      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayCategoriesResponse"
     },
     {
       "op": "replace",

@@ -2,24 +2,9 @@
   "description": "Align ai_search#InstancesList with distilled cloudflare/aisearch listInstances",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai_search#InstancesList",
-      "path": "/shapes/com.cloudflare.ai_search#ListInstances"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai_search#InstancesListRequest",
-      "path": "/shapes/com.cloudflare.ai_search#ListInstancesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ai_search#ListInstances/input/target",
       "value": "com.cloudflare.ai_search#ListInstancesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.ai_search#InstancesListResponse",
-      "path": "/shapes/com.cloudflare.ai_search#ListInstancesResponse"
     },
     {
       "op": "replace",

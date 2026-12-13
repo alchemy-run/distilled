@@ -1,0 +1,487 @@
+{
+  "description": "The containers API reference leaves fields out of the deployment configuration. It lists image, instance_type, command, entrypoint, environment_variables, authorized_keys and observability; Wrangler's client sends and reads vcpu, memory, memory_mib, disk, secrets, labels, ports, network, checks, dns, ssh_public_key_ids, wrangler_ssh and experimental_flags too (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/UserDeploymentConfiguration.ts and ModifyUserDeploymentConfiguration.ts, read 2026-11-09). Added to CcUserDeploymentConfiguration and CcModifyUserDeploymentConfiguration, and experimental_flags to the durable_object configuration. Wrangler's InstanceType also has dev and standard (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/InstanceType.ts), and its ApplicationConstraints a placement tier. POST /accounts/{account_id}/containers/applications takes both cases of cc_ContainersCreateApplicationRequest. Both cases require name and scheduling_policy, which the flattened body leaves optional; the durable_object case has an optional configuration and no image, so the request takes the all-optional deployment configuration. PATCH …/applications/{application_id}: the reference lists only authorized_keys and wrangler_ssh for configuration and leaves out instances, scheduling_policy and affinities; Wrangler's ModifyApplicationRequestBody takes them all and the full ModifyUserDeploymentConfiguration (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts). Network keeps the shape transcribed from the live API, which rejects unknown keys (`unrecognized key: \"assignipv4\"`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#ContainerNetwork",
+      "value": {
+        "type": "structure",
+        "members": {
+          "assign_ipv4": {
+            "target": "com.cloudflare.containers#ContainerNetworkAssignIp",
+            "traits": {
+              "smithy.api#documentation": "Whether to assign an IPv4 address. `predefined` requests public reachability: the API infers `mode: public` when `mode` is omitted, and rejects it combined with `mode: private`."
+            }
+          },
+          "assign_ipv6": {
+            "target": "com.cloudflare.containers#ContainerNetworkAssignIp",
+            "traits": {
+              "smithy.api#documentation": "Whether to assign an IPv6 address. Same rules as `assign_ipv4`."
+            }
+          },
+          "mode": {
+            "target": "com.cloudflare.containers#ContainerNetworkMode",
+            "traits": {
+              "smithy.api#documentation": "Network mode. Some accounts only permit `private`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Network configuration for a container deployment. Transcribed from the live API: it rejects unknown keys (`unrecognized key: \"assignipv4\"`)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#ContainerNetworkAssignIp",
+      "value": {
+        "type": "enum",
+        "members": {
+          "NONE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "none"
+            }
+          },
+          "PREDEFINED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "predefined"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#ContainerNetworkMode",
+      "value": {
+        "type": "enum",
+        "members": {
+          "PRIVATE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "private"
+            }
+          },
+          "PUBLIC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "public"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#ContainerStringList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#ContainerDocumentList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/vcpu",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "Number of vCPUs. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/memory",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Memory as a size string (for example `4GB`). Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/memory_mib",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "Memory in MiB. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/disk",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Disk configuration. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/secrets",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerDocumentList",
+        "traits": {
+          "smithy.api#documentation": "Secrets mounted into the container. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/labels",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerDocumentList",
+        "traits": {
+          "smithy.api#documentation": "Deployment labels. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/ports",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerDocumentList",
+        "traits": {
+          "smithy.api#documentation": "Ports the container exposes. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/network",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerNetwork",
+        "traits": {
+          "smithy.api#documentation": "Network configuration. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/checks",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerDocumentList",
+        "traits": {
+          "smithy.api#documentation": "Health checks. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/dns",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "DNS configuration. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/ssh_public_key_ids",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerStringList",
+        "traits": {
+          "smithy.api#documentation": "IDs of SSH public keys to authorize. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/wrangler_ssh",
+      "value": {
+        "target": "com.cloudflare.containers#CcWranglerSSHConfig",
+        "traits": {
+          "smithy.api#documentation": "SSH access through `wrangler containers ssh`. Not in the API reference for this configuration; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcUserDeploymentConfiguration/members/experimental_flags",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerStringList",
+        "traits": {
+          "smithy.api#documentation": "Experimental feature flags. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/vcpu",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "Number of vCPUs. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/memory",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Memory as a size string (for example `4GB`). Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/memory_mib",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "Memory in MiB. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/disk",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Disk configuration. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/secrets",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerDocumentList",
+        "traits": {
+          "smithy.api#documentation": "Secrets mounted into the container. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/labels",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerDocumentList",
+        "traits": {
+          "smithy.api#documentation": "Deployment labels. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/ports",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerDocumentList",
+        "traits": {
+          "smithy.api#documentation": "Ports the container exposes. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/network",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerNetwork",
+        "traits": {
+          "smithy.api#documentation": "Network configuration. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/checks",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerDocumentList",
+        "traits": {
+          "smithy.api#documentation": "Health checks. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/dns",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "DNS configuration. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/ssh_public_key_ids",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerStringList",
+        "traits": {
+          "smithy.api#documentation": "IDs of SSH public keys to authorize. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/wrangler_ssh",
+      "value": {
+        "target": "com.cloudflare.containers#CcWranglerSSHConfig",
+        "traits": {
+          "smithy.api#documentation": "SSH access through `wrangler containers ssh`. Not in the API reference for this configuration; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcModifyUserDeploymentConfiguration/members/experimental_flags",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerStringList",
+        "traits": {
+          "smithy.api#documentation": "Experimental feature flags. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcDurableObjectApplicationConfiguration/members/experimental_flags",
+      "value": {
+        "target": "com.cloudflare.containers#ContainerStringList",
+        "traits": {
+          "smithy.api#documentation": "Experimental feature flags. Not in the API reference; Wrangler's UserDeploymentConfiguration has it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcInstanceType/members/DEV",
+      "before": "BASIC",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "dev"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcInstanceType/members/STANDARD",
+      "before": "STANDARD_1",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "standard"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcApplicationConstraints/members/tier",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "Placement tier. Not in the API reference; Wrangler's ApplicationConstraints has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ApplicationConstraints.ts)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CcScheduledApplication/members/affinities",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Placement affinities. Not in the API reference; Wrangler's Application has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/Application.ts)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CreateContainerApplicationRequest/members/name/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CreateContainerApplicationRequest/members/scheduling_policy/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.containers#CreateContainerApplicationRequest/members/configuration",
+      "value": {
+        "target": "com.cloudflare.containers#CcModifyUserDeploymentConfiguration",
+        "traits": {
+          "smithy.api#documentation": "Container configuration. Required with an `image` when `scheduling_policy` is `default`; optional for a `durable_object` application."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CreateContainerApplicationRequest/members/affinities",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Placement affinities. Not in the API reference; Wrangler's CreateApplicationRequest has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/CreateApplicationRequest.ts)."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.containers#UpdateContainerApplicationRequest/members/configuration",
+      "value": {
+        "target": "com.cloudflare.containers#CcModifyUserDeploymentConfiguration",
+        "traits": {
+          "smithy.api#documentation": "Configuration fields to change."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#UpdateContainerApplicationRequest/members/instances",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "Number of instances. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#UpdateContainerApplicationRequest/members/scheduling_policy",
+      "value": {
+        "target": "com.cloudflare.containers#CcSchedulingPolicy",
+        "traits": {
+          "smithy.api#documentation": "Scheduling policy. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#UpdateContainerApplicationRequest/members/affinities",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "Placement affinities. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts)."
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.containers#CcContainersModifyApplicationConfiguration"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.containers#CcContainersModifyApplicationConfigurationAuthorizedKeysList"
+    }
+  ]
+}

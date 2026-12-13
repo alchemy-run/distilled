@@ -39,7 +39,6 @@ export interface CreateTokenRequest {
   eyeballId: string;
   sourceIps?: CreateTokenRequestSourceIpsList | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateTokenResponse {
   token: string | Redacted.Redacted<string>;
 }
@@ -47,7 +46,6 @@ export interface GetSettingsRequest {
   /** Cloudflare account identifier. */
   accountId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingsResponse {
   enabled: boolean;
   updatedAt?: string | null | undefined;
@@ -57,13 +55,12 @@ export interface UpdateSettingsRequest {
   accountId: string;
   enabled: boolean;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateSettingsResponse {
   enabled: boolean;
   updatedAt?: string | null | undefined;
 }
 export type CreateTokenError = CloudflareOpError;
-/** Issues an authorization token for a Network Quality Test client. */
+/** Create a Network Quality Test authorization token Issues an authorization token for a Network Quality Test client. */
 export const createToken: API.OperationMethod<
   CreateTokenRequest,
   CreateTokenResponse,
@@ -81,7 +78,7 @@ export const createToken: API.OperationMethod<
 }));
 
 export type GetSettingsError = CloudflareOpError;
-/** Returns Network Quality Test settings for an account. */
+/** Get account Network Quality Test settings Returns Network Quality Test settings for an account. */
 export const getSettings: API.OperationMethod<
   GetSettingsRequest,
   GetSettingsResponse,
@@ -99,7 +96,7 @@ export const getSettings: API.OperationMethod<
 }));
 
 export type UpdateSettingsError = CloudflareOpError;
-/** Updates Network Quality Test settings for an account. */
+/** Update account Network Quality Test settings Updates Network Quality Test settings for an account. */
 export const updateSettings: API.OperationMethod<
   UpdateSettingsRequest,
   UpdateSettingsResponse,

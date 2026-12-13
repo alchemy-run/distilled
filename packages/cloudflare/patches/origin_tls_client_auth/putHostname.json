@@ -2,24 +2,9 @@
   "description": "Align origin_tls_client_auth#HostnamesUpdate with distilled cloudflare/origin-tls-client-auth putHostname",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.origin_tls_client_auth#HostnamesUpdate",
-      "path": "/shapes/com.cloudflare.origin_tls_client_auth#PutHostname"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.origin_tls_client_auth#HostnamesUpdateRequest",
-      "path": "/shapes/com.cloudflare.origin_tls_client_auth#PutHostnameRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.origin_tls_client_auth#PutHostname/input/target",
       "value": "com.cloudflare.origin_tls_client_auth#PutHostnameRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.origin_tls_client_auth#HostnamesUpdateResponse",
-      "path": "/shapes/com.cloudflare.origin_tls_client_auth#PutHostnameResponse"
     },
     {
       "op": "replace",

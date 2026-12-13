@@ -2,24 +2,9 @@
   "description": "Align rulesets#ListForZone with distilled cloudflare/rulesets listRulesetsForZone",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.rulesets#ListForZone",
-      "path": "/shapes/com.cloudflare.rulesets#ListRulesetsForZone"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.rulesets#ListForZoneRequest",
-      "path": "/shapes/com.cloudflare.rulesets#ListRulesetsForZoneRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.rulesets#ListRulesetsForZone/input/target",
       "value": "com.cloudflare.rulesets#ListRulesetsForZoneRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.rulesets#ListForZoneResponse",
-      "path": "/shapes/com.cloudflare.rulesets#ListRulesetsForZoneResponse"
     },
     {
       "op": "replace",

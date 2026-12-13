@@ -2,24 +2,9 @@
   "description": "Align resource_tagging#AccountTagsUpdate with distilled cloudflare/resource-tagging putAccountTag",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.resource_tagging#AccountTagsUpdate",
-      "path": "/shapes/com.cloudflare.resource_tagging#PutAccountTag"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.resource_tagging#AccountTagsUpdateRequest",
-      "path": "/shapes/com.cloudflare.resource_tagging#PutAccountTagRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.resource_tagging#PutAccountTag/input/target",
       "value": "com.cloudflare.resource_tagging#PutAccountTagRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.resource_tagging#AccountTagsUpdateResponse",
-      "path": "/shapes/com.cloudflare.resource_tagging#PutAccountTagResponse"
     },
     {
       "op": "replace",
@@ -40,7 +25,7 @@
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.resource_tagging#PutAccountTagRequest/members/If_Match",
+      "from": "/shapes/com.cloudflare.resource_tagging#PutAccountTagRequest/members/ifMatch",
       "path": "/shapes/com.cloudflare.resource_tagging#PutAccountTagRequest/members/ifMatch"
     }
   ]

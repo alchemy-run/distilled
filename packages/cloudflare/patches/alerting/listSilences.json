@@ -2,24 +2,9 @@
   "description": "Align alerting#SilencesList with distilled cloudflare/alerting listSilences",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.alerting#SilencesList",
-      "path": "/shapes/com.cloudflare.alerting#ListSilences"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.alerting#SilencesListRequest",
-      "path": "/shapes/com.cloudflare.alerting#ListSilencesRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.alerting#ListSilences/input/target",
       "value": "com.cloudflare.alerting#ListSilencesRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.alerting#SilencesListResponse",
-      "path": "/shapes/com.cloudflare.alerting#ListSilencesResponse"
     },
     {
       "op": "replace",

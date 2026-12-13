@@ -3,47 +3,47 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#SitesLansCreateRequestStaticAddressingDhcpServerReservationsMap/value/target",
+      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#SitesLansCreateResultItemStaticAddressingDhcpServerReservationsMap/value/target",
+      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#SitesLansDeleteResponseStaticAddressingDhcpServerReservationsMap/value/target",
+      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#SitesLansEditRequestStaticAddressingDhcpServerReservationsMap/value/target",
+      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#SitesLansEditResponseStaticAddressingDhcpServerReservationsMap/value/target",
+      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#SitesLansGetResponseStaticAddressingDhcpServerReservationsMap/value/target",
+      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#SitesLansListResultItemStaticAddressingDhcpServerReservationsMap/value/target",
+      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#SitesLansUpdateRequestStaticAddressingDhcpServerReservationsMap/value/target",
+      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#SitesLansUpdateResponseStaticAddressingDhcpServerReservationsMap/value/target",
+      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
     }
   ]

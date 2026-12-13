@@ -1,110 +1,14 @@
 {
-  "description": "A json binding's json and a service binding's props (read by the bound entrypoint as ctx.props, https://developers.cloudflare.com/workers/runtime-apis/context/#props) are the caller's own JSON, which the Worker reads back unchanged. An empty keyDictionary keeps their keys as written instead of renaming them through the fallback dictionary, on requests and responses. The docs omit props on service bindings; Wrangler sends it (packages/deploy-helpers/src/deploy/helpers/create-worker-upload-form.ts) and modeling it keeps the response decoder from dropping it. Upload metadata shapes (putScript, putDispatchNamespaceScript, createScriptEdgePreview) carry the same marks in their own manual patches. Script version resources.bindings is an untyped Document in the docs, which renamed json content on decode; it now targets the settings bindings list (same binding kinds, https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings).",
+  "description": "A json binding's json and a service binding's props (read by the bound entrypoint as ctx.props, https://developers.cloudflare.com/workers/runtime-apis/context/#props) are the caller's own JSON, which the Worker reads back unchanged. An empty keyDictionary keeps their keys as written instead of renaming them through the fallback dictionary, on requests and responses. openapi.json omits props on service bindings (workers_binding_kind_service); Wrangler sends it (packages/deploy-helpers/src/deploy/helpers/create-worker-upload-form.ts) and modeling it keeps the response decoder from dropping it. openapi.json shares one workers_binding_kind_json / workers_binding_kind_service schema across every bindings list, so one shape each changes. Upload metadata shapes (putScript, putDispatchNamespaceScript, createScriptEdgePreview) carry the same marks in their own manual patches. Script settings `bindings` is `allOf: [workers_bindings, array of workers_binding_item]` in openapi.json, two spellings of the same list, which the converter cannot merge and leaves an untyped Document that renamed json content on decode; it now targets the bindings list. Script version resources.bindings is untyped in openapi.json and now targets the same list (same binding kinds, https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings).",
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsCreateRequestBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
+      "path": "/shapes/com.cloudflare.workers#WorkersBindingKindJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsCreateRequestBindingsItemService/members/props",
-      "value": {
-        "target": "smithy.api#Document",
-        "traits": {
-          "smithy.api#documentation": "JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written.",
-          "com.cloudflare.protocols#keyDictionary": {}
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsCreateResponseBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsCreateResponseBindingsItemService/members/props",
-      "value": {
-        "target": "smithy.api#Document",
-        "traits": {
-          "smithy.api#documentation": "JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written.",
-          "com.cloudflare.protocols#keyDictionary": {}
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsGetResponseBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsGetResponseBindingsItemService/members/props",
-      "value": {
-        "target": "smithy.api#Document",
-        "traits": {
-          "smithy.api#documentation": "JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written.",
-          "com.cloudflare.protocols#keyDictionary": {}
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsListResultItemBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#BetaWorkersVersionsListResultItemBindingsItemService/members/props",
-      "value": {
-        "target": "smithy.api#Document",
-        "traits": {
-          "smithy.api#documentation": "JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written.",
-          "com.cloudflare.protocols#keyDictionary": {}
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ScriptsScriptAndVersionSettingsGetResponseBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ScriptsScriptAndVersionSettingsGetResponseBindingsItemService/members/props",
-      "value": {
-        "target": "smithy.api#Document",
-        "traits": {
-          "smithy.api#documentation": "JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written.",
-          "com.cloudflare.protocols#keyDictionary": {}
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ScriptsScriptAndVersionSettingsEditRequestSettingsBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ScriptsScriptAndVersionSettingsEditRequestSettingsBindingsItemService/members/props",
-      "value": {
-        "target": "smithy.api#Document",
-        "traits": {
-          "smithy.api#documentation": "JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written.",
-          "com.cloudflare.protocols#keyDictionary": {}
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ScriptsScriptAndVersionSettingsEditResponseBindingsItemJson/members/json/traits/com.cloudflare.protocols#keyDictionary",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ScriptsScriptAndVersionSettingsEditResponseBindingsItemService/members/props",
+      "path": "/shapes/com.cloudflare.workers#WorkersBindingKindService/members/props",
       "value": {
         "target": "smithy.api#Document",
         "traits": {
@@ -115,13 +19,28 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#ScriptsVersionsCreateResponseResources/members/bindings/target",
-      "value": "com.cloudflare.workers#ScriptsScriptAndVersionSettingsGetResponseBindingsList"
+      "path": "/shapes/com.cloudflare.workers#GetScriptScriptAndVersionSettingResponse/members/bindings/target",
+      "value": "com.cloudflare.workers#WorkersBindingsOutput"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#ScriptsVersionsGetResponseResources/members/bindings/target",
-      "value": "com.cloudflare.workers#ScriptsScriptAndVersionSettingsGetResponseBindingsList"
+      "path": "/shapes/com.cloudflare.workers#PatchScriptScriptAndVersionSettingResponse/members/bindings/target",
+      "value": "com.cloudflare.workers#WorkersBindingsOutput"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#WorkersScriptAndVersionSettingsItemInput/members/bindings/target",
+      "value": "com.cloudflare.workers#WorkersBindings"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#CreateScriptVersionResponseResources/members/bindings/target",
+      "value": "com.cloudflare.workers#WorkersBindingsOutput"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#GetScriptVersionResponseResources/members/bindings/target",
+      "value": "com.cloudflare.workers#WorkersBindingsOutput"
     }
   ]
 }

@@ -2,24 +2,9 @@
   "description": "Align queues#ConsumersList with distilled cloudflare/queues listConsumers",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#ConsumersList",
-      "path": "/shapes/com.cloudflare.queues#ListConsumers"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#ConsumersListRequest",
-      "path": "/shapes/com.cloudflare.queues#ListConsumersRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.queues#ListConsumers/input/target",
       "value": "com.cloudflare.queues#ListConsumersRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.queues#ConsumersListResponse",
-      "path": "/shapes/com.cloudflare.queues#ListConsumersResponse"
     },
     {
       "op": "replace",

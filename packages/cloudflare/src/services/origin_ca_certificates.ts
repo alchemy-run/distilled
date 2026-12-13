@@ -127,40 +127,41 @@ export class HostnameNotAuthorized
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type CreateRequestHostnamesList = Array<string>;
-export type CreateRequestRequestType = "origin-rsa" | "origin-ecc" | "keyless-certificate";
-export type CreateRequestRequestedValidity = 7 | 30 | 90 | 365 | 730 | 1095 | 5475;
+/** Array of hostnames or wildcard names bound to the certificate. Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode. */
+export type TlsCertificatesAndHostnamesHostnames = Array<string>;
+/** Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers). */
+export type TlsCertificatesAndHostnamesRequestType =
+  | "origin-rsa"
+  | "origin-ecc"
+  | "keyless-certificate";
+/** The number of days for which the certificate should be valid. */
+export type TlsCertificatesAndHostnamesRequestedValidity = 7 | 30 | 90 | 365 | 730 | 1095 | 5475;
 export interface CreateOriginCaCertificateRequest {
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr: string;
-  /** Array of hostnames or wildcard names bound to the certificate. Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode. */
-  hostnames: CreateRequestHostnamesList;
-  /** Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers). */
-  requestType: CreateRequestRequestType | (string & {});
-  /** The number of days for which the certificate should be valid. */
-  requestedValidity?: CreateRequestRequestedValidity | (number & {}) | undefined;
+  hostnames: TlsCertificatesAndHostnamesHostnames;
+  requestType: TlsCertificatesAndHostnamesRequestType | (string & {});
+  requestedValidity?: TlsCertificatesAndHostnamesRequestedValidity | (number & {}) | undefined;
   /** Identifier of the zone whose keyless servers the certificate is for. Required when `request_type` is `keyless-certificate`; ignored otherwise. */
   zoneId?: string | undefined;
 }
-export type CreateResponseHostnamesList = Array<string>;
-export type CreateResponseRequestType = "origin-rsa" | "origin-ecc" | "keyless-certificate";
-export type CreateResponseRequestedValidity = 7 | 30 | 90 | 365 | 730 | 1095 | 5475;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates. */
+export type CreateOriginCaCertificateResponseRequestedValidity =
+  | 7
+  | 30
+  | 90
+  | 365
+  | 730
+  | 1095
+  | 5475;
 export interface CreateOriginCaCertificateResponse {
-  /** The x509 serial number of the Origin CA certificate. */
-  id?: string | null | undefined;
-  /** The Origin CA certificate. Will be newline-encoded. */
   certificate?: string | null | undefined;
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr?: string | null | undefined;
-  /** When the certificate will expire. */
   expiresOn?: string | null | undefined;
-  /** Array of hostnames or wildcard names bound to the certificate. Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode. */
-  hostnames?: CreateResponseHostnamesList | null | undefined;
-  /** Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers). */
-  requestType?: CreateResponseRequestType | null | undefined;
+  hostnames?: TlsCertificatesAndHostnamesHostnames | null | undefined;
+  id?: string | null | undefined;
+  requestType?: TlsCertificatesAndHostnamesRequestType | null | undefined;
   /** The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates. */
-  requestedValidity?: CreateResponseRequestedValidity | null | undefined;
+  requestedValidity?: CreateOriginCaCertificateResponseRequestedValidity | null | undefined;
   /** When the certificate was revoked; absent while the certificate is live. */
   revokedAt?: string | null | undefined;
 }
@@ -168,36 +169,25 @@ export interface DeleteOriginCaCertificateRequest {
   /** The x509 serial number of the Origin CA certificate. */
   certificateId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteOriginCaCertificateResponse {
-  /** The x509 serial number of the Origin CA certificate. */
   id?: string | null | undefined;
-  /** When the certificate was revoked. */
   revokedAt?: string | null | undefined;
 }
 export interface GetOriginCaCertificateRequest {
   /** The x509 serial number of the Origin CA certificate. */
   certificateId: string;
 }
-export type GetResponseHostnamesList = Array<string>;
-export type GetResponseRequestType = "origin-rsa" | "origin-ecc" | "keyless-certificate";
-export type GetResponseRequestedValidity = 7 | 30 | 90 | 365 | 730 | 1095 | 5475;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates. */
+export type GetOriginCaCertificateResponseRequestedValidity = 7 | 30 | 90 | 365 | 730 | 1095 | 5475;
 export interface GetOriginCaCertificateResponse {
-  /** The x509 serial number of the Origin CA certificate. */
-  id?: string | null | undefined;
-  /** The Origin CA certificate. Will be newline-encoded. */
   certificate?: string | null | undefined;
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr?: string | null | undefined;
-  /** When the certificate will expire. */
   expiresOn?: string | null | undefined;
-  /** Array of hostnames or wildcard names bound to the certificate. Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode. */
-  hostnames?: GetResponseHostnamesList | null | undefined;
-  /** Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers). */
-  requestType?: GetResponseRequestType | null | undefined;
+  hostnames?: TlsCertificatesAndHostnamesHostnames | null | undefined;
+  id?: string | null | undefined;
+  requestType?: TlsCertificatesAndHostnamesRequestType | null | undefined;
   /** The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates. */
-  requestedValidity?: GetResponseRequestedValidity | null | undefined;
+  requestedValidity?: GetOriginCaCertificateResponseRequestedValidity | null | undefined;
   /** When the certificate was revoked; absent while the certificate is live. */
   revokedAt?: string | null | undefined;
 }
@@ -209,36 +199,36 @@ export interface ListOriginCaCertificatesRequest {
   /** Number of records per page. */
   perPage?: number | undefined;
 }
-export type ListResultItemHostnamesList = Array<string>;
-export type ListResultItemRequestType = "origin-rsa" | "origin-ecc" | "keyless-certificate";
-export type ListResultItemRequestedValidity = 7 | 30 | 90 | 365 | 730 | 1095 | 5475;
-export interface ListResultItem {
-  /** The x509 serial number of the Origin CA certificate. */
-  id?: string | null | undefined;
-  /** The Origin CA certificate. Will be newline-encoded. */
+/** The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates. */
+export type TlsCertificatesAndHostnamesCertificatesRequestedValidity =
+  | 7
+  | 30
+  | 90
+  | 365
+  | 730
+  | 1095
+  | 5475;
+export interface TlsCertificatesAndHostnamesCertificates {
   certificate?: string | null | undefined;
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr?: string | null | undefined;
-  /** When the certificate will expire. */
   expiresOn?: string | null | undefined;
-  /** Array of hostnames or wildcard names bound to the certificate. Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode. */
-  hostnames?: ListResultItemHostnamesList | null | undefined;
-  /** Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers). */
-  requestType?: ListResultItemRequestType | null | undefined;
+  hostnames?: TlsCertificatesAndHostnamesHostnames | null | undefined;
+  id?: string | null | undefined;
+  requestType?: TlsCertificatesAndHostnamesRequestType | null | undefined;
   /** The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates. */
-  requestedValidity?: ListResultItemRequestedValidity | null | undefined;
+  requestedValidity?: TlsCertificatesAndHostnamesCertificatesRequestedValidity | null | undefined;
   /** When the certificate was revoked; absent while the certificate is live. */
   revokedAt?: string | null | undefined;
 }
-export type ListResultList = Array<ListResultItem>;
+export type ListOriginCaCertificatesResponseBodyList =
+  Array<TlsCertificatesAndHostnamesCertificates>;
 export interface ListOriginCaCertificatesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+  result: ListOriginCaCertificatesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export type CreateOriginCaCertificateError = HostnameNotAuthorized | Forbidden | CloudflareOpError;
-/** Create an Origin CA certificate. For `keyless-certificate` requests, `zone_id` is required and the response contains only `id`, `certificate`, and `expires_on`. You can use an Origin CA Key as your User Service Key or an API token when calling this endpoint ([see above](#requests)). */
+/** Create Certificate Create an Origin CA certificate. For `keyless-certificate` requests, `zone_id` is required and the response contains only `id`, `certificate`, and `expires_on`. You can use an Origin CA Key as your User Service Key or an API token when calling this endpoint ([see above](#requests)). */
 export const createOriginCaCertificate: API.OperationMethod<
   CreateOriginCaCertificateRequest,
   CreateOriginCaCertificateResponse,
@@ -261,7 +251,7 @@ export type DeleteOriginCaCertificateError =
   | CertificateRevocationFailed
   | Forbidden
   | CloudflareOpError;
-/** Revoke an existing Origin CA certificate by its serial number. You can use an Origin CA Key as your User Service Key or an API token when calling this endpoint ([see above](#requests)). */
+/** Revoke Certificate Revoke an existing Origin CA certificate by its serial number. You can use an Origin CA Key as your User Service Key or an API token when calling this endpoint ([see above](#requests)). */
 export const deleteOriginCaCertificate: API.OperationMethod<
   DeleteOriginCaCertificateRequest,
   DeleteOriginCaCertificateResponse,
@@ -279,7 +269,7 @@ export const deleteOriginCaCertificate: API.OperationMethod<
 }));
 
 export type GetOriginCaCertificateError = CertificateNotFound | Forbidden | CloudflareOpError;
-/** Get an existing Origin CA certificate by its serial number. You can use an Origin CA Key as your User Service Key or an API token when calling this endpoint ([see above](#requests)). */
+/** Get Certificate Get an existing Origin CA certificate by its serial number. You can use an Origin CA Key as your User Service Key or an API token when calling this endpoint ([see above](#requests)). */
 export const getOriginCaCertificate: API.OperationMethod<
   GetOriginCaCertificateRequest,
   GetOriginCaCertificateResponse,
@@ -297,13 +287,13 @@ export const getOriginCaCertificate: API.OperationMethod<
 }));
 
 export type ListOriginCaCertificatesError = Forbidden | CloudflareOpError;
-/** List all existing Origin CA certificates for a given zone. Revoked certificates are not included. You can use an Origin CA Key as your User Service Key or an API token when calling this endpoint ([see above](#requests)). */
+/** List Certificates List all existing Origin CA certificates for a given zone. Revoked certificates are not included. You can use an Origin CA Key as your User Service Key or an API token when calling this endpoint ([see above](#requests)). */
 export const listOriginCaCertificates: API.PaginatedOperationMethod<
   ListOriginCaCertificatesRequest,
   ListOriginCaCertificatesResponse,
   ListOriginCaCertificatesError,
   CloudflareOpContext,
-  ListResultItem
+  TlsCertificatesAndHostnamesCertificates
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(20, __c5, 0) as any as S.Schema<ListOriginCaCertificatesRequest>,
@@ -347,11 +337,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           certificate: S.optional(S.NullOr(S.String)),
           csr: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           hostnames: S.optional(S.NullOr(__S(8, __c2, 0))),
+          id: S.optional(S.NullOr(S.String)),
           requestType: S.optional(S.NullOr(S.String).pipe(T.Body("request_type"))),
           requestedValidity: S.optional(S.NullOr(S.Number).pipe(T.Body("requested_validity"))),
           revokedAt: S.optional(S.NullOr(S.String).pipe(T.Body("revoked_at"))),
@@ -411,16 +401,16 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           certificate: S.optional(S.NullOr(S.String)),
           csr: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           hostnames: S.optional(S.NullOr(__S(8, __c2, 0))),
+          id: S.optional(S.NullOr(S.String)),
           requestType: S.optional(S.NullOr(S.String).pipe(T.Body("request_type"))),
           requestedValidity: S.optional(S.NullOr(S.Number).pipe(T.Body("requested_validity"))),
           revokedAt: S.optional(S.NullOr(S.String).pipe(T.Body("revoked_at"))),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesCertificates" });
     case 2:
       return S.Array(__S(21, __c5, 1));
     case 3:

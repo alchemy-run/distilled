@@ -1,5 +1,5 @@
 {
-  "description": "Docs drift: PUT /zones/{zone_id}/settings/zaraz/workflow takes the workflow as the raw, unquoted request body (`realtime` / `preview`). Verified 2026-10-09: a JSON object `{\"workflow\":\"preview\"}` and a JSON string `\"preview\"` are both rejected with 400 \"Bad Request: invalid workflow value\", while the bare body `preview` (any Content-Type) returns 200. Send the member as a verbatim text/plain payload.",
+  "description": "PUT /zones/{zone_id}/settings/zaraz/workflow takes the workflow as the raw, unquoted request body (`realtime` / `preview`). openapi.json says so (a text/plain body, zaraz_zaraz-workflow: \"Send the workflow name as plain text, without JSON quotes\"), but the converter drops a text/plain body, so the request had no workflow member. Verified 2026-10-09: a JSON object `{\"workflow\":\"preview\"}` and a JSON string `\"preview\"` are both rejected with 400 \"Bad Request: invalid workflow value\", while the bare body `preview` returns 200. Send the member as a text/plain payload.",
   "patches": [
     {
       "op": "add",
@@ -8,8 +8,15 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zaraz#PutZarazRequest/members/workflow/traits/smithy.api#httpPayload",
-      "value": {}
+      "path": "/shapes/com.cloudflare.zaraz#PutZarazRequest/members/workflow",
+      "value": {
+        "target": "com.cloudflare.zaraz#ZarazZarazWorkflow",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The workflow name, sent as plain text."
+        }
+      }
     }
   ]
 }

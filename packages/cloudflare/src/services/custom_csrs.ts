@@ -43,52 +43,54 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type CreateRequestSansList = Array<string>;
-export type CreateRequestKeyType = "rsa2048" | "p256v1";
+/** Key algorithm to use for the CSR. Defaults to rsa2048 if not specified. */
+export type CreateCustomCsrForAccountRequestKeyType = "rsa2048" | "p256v1";
+/** Subject Alternative Names for the CSR. At least one SAN is required. */
+export type CreateCustomCsrForAccountRequestSansList = Array<string>;
 export interface CreateCustomCsrForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
+  /** Identifier. */
   accountId: string;
   /** The common name (domain) for the CSR. Must be at most 64 characters. */
   commonName: string;
   /** Two-letter ISO 3166-1 alpha-2 country code. */
   country: string;
-  /** City or locality name. */
-  locality: string;
-  /** Organization name. */
-  organization: string;
-  /** Subject Alternative Names for the CSR. At least one SAN is required. */
-  sans: CreateRequestSansList;
-  /** State or province name. */
-  state: string;
   /** Optional description for the CSR. */
   description?: string | undefined;
   /** Key algorithm to use for the CSR. Defaults to rsa2048 if not specified. */
-  keyType?: CreateRequestKeyType | (string & {}) | undefined;
+  keyType?: CreateCustomCsrForAccountRequestKeyType | (string & {}) | undefined;
+  /** City or locality name. */
+  locality: string;
   /** Human-readable name for the CSR. */
   name?: string | undefined;
+  /** Organization name. */
+  organization: string;
   /** Organizational unit name. */
   organizationalUnit?: string | undefined;
+  /** Subject Alternative Names for the CSR. At least one SAN is required. */
+  sans: CreateCustomCsrForAccountRequestSansList;
+  /** State or province name. */
+  state: string;
 }
-export type CreateResponseKeyType = "rsa2048" | "p256v1";
-export type CreateResponseSansList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateCustomCsrResponse {
-  /** Custom CSR identifier tag. */
-  id: string;
-  /** When the CSR was created. */
-  createdAt: string;
-  /** The key algorithm used to generate the CSR. */
-  keyType: CreateResponseKeyType;
+/** The key algorithm used to generate the CSR. */
+export type CreateCustomCsrForAccountResponseKeyType = "rsa2048" | "p256v1";
+/** Subject Alternative Names included in the CSR. */
+export type CreateCustomCsrForAccountResponseSansList = Array<string>;
+export interface CreateCustomCsrForAccountResponse {
   /** Account identifier associated with this CSR. */
   accountTag?: string | null | undefined;
   /** The common name (domain) for the CSR. */
   commonName?: string | null | undefined;
   /** Two-letter ISO 3166-1 alpha-2 country code. */
   country?: string | null | undefined;
+  /** When the CSR was created. */
+  createdAt: string;
   /** The PEM-encoded Certificate Signing Request. */
   csr?: string | null | undefined;
   /** Optional description for the CSR. */
   description?: string | null | undefined;
+  id: string;
+  /** The key algorithm used to generate the CSR. */
+  keyType: CreateCustomCsrForAccountResponseKeyType;
   /** City or locality name. */
   locality?: string | null | undefined;
   /** Human-readable name for the CSR. */
@@ -98,77 +100,105 @@ export interface CreateCustomCsrResponse {
   /** Organizational unit name. */
   organizationalUnit?: string | null | undefined;
   /** Subject Alternative Names included in the CSR. */
-  sans?: CreateResponseSansList | null | undefined;
+  sans?: CreateCustomCsrForAccountResponseSansList | null | undefined;
   /** State or province name. */
   state?: string | null | undefined;
 }
+/** Key algorithm to use for the CSR. Defaults to rsa2048 if not specified. */
+export type CreateCustomCsrForZoneRequestKeyType = "rsa2048" | "p256v1";
+/** Subject Alternative Names for the CSR. At least one SAN is required. The list should include the common name. */
+export type CreateCustomCsrForZoneRequestSansList = Array<string>;
 export interface CreateCustomCsrForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
+  /** Identifier. */
   zoneId: string;
   /** The common name (domain) for the CSR. Must be at most 64 characters. */
   commonName: string;
   /** Two-letter ISO 3166-1 alpha-2 country code. */
   country: string;
+  /** Key algorithm to use for the CSR. Defaults to rsa2048 if not specified. */
+  keyType?: CreateCustomCsrForZoneRequestKeyType | (string & {}) | undefined;
   /** City or locality name. */
   locality: string;
   /** Organization name. */
   organization: string;
-  /** Subject Alternative Names for the CSR. At least one SAN is required. */
-  sans: CreateRequestSansList;
-  /** State or province name. */
-  state: string;
-  /** Optional description for the CSR. */
-  description?: string | undefined;
-  /** Key algorithm to use for the CSR. Defaults to rsa2048 if not specified. */
-  keyType?: CreateRequestKeyType | (string & {}) | undefined;
-  /** Human-readable name for the CSR. */
-  name?: string | undefined;
   /** Organizational unit name. */
   organizationalUnit?: string | undefined;
+  /** Subject Alternative Names for the CSR. At least one SAN is required. The list should include the common name. */
+  sans: CreateCustomCsrForZoneRequestSansList;
+  /** State or province name. */
+  state: string;
+}
+/** The key algorithm used to generate the CSR. */
+export type CreateCustomCsrForZoneResponseKeyType = "rsa2048" | "p256v1";
+/** Subject Alternative Names included in the CSR. */
+export type CreateCustomCsrForZoneResponseSansList = Array<string>;
+export interface CreateCustomCsrForZoneResponse {
+  /** The common name (domain) for the CSR. */
+  commonName?: string | null | undefined;
+  /** Two-letter ISO 3166-1 alpha-2 country code. */
+  country?: string | null | undefined;
+  /** When the CSR was created. */
+  createdAt: string;
+  /** The PEM-encoded Certificate Signing Request. */
+  csr?: string | null | undefined;
+  id: string;
+  /** The key algorithm used to generate the CSR. */
+  keyType: CreateCustomCsrForZoneResponseKeyType;
+  /** City or locality name. */
+  locality?: string | null | undefined;
+  /** Organization name. */
+  organization?: string | null | undefined;
+  /** Organizational unit for the CSR subject. */
+  organizationalUnit?: string | null | undefined;
+  /** Subject Alternative Names included in the CSR. */
+  sans?: CreateCustomCsrForZoneResponseSansList | null | undefined;
+  /** State or province name. */
+  state?: string | null | undefined;
 }
 export interface DeleteCustomCsrForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
+  /** Identifier. */
   accountId: string;
   /** Custom CSR identifier tag. */
   customCsrId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface DeleteCustomCsrResponse {
-  /** Custom CSR identifier tag. */
+export interface DeleteCustomCsrForAccountResponse {
   id?: string | null | undefined;
 }
 export interface DeleteCustomCsrForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
+  /** Identifier. */
   zoneId: string;
   /** Custom CSR identifier tag. */
   customCsrId: string;
 }
+export interface DeleteCustomCsrForZoneResponse {
+  id?: string | null | undefined;
+}
 export interface GetCustomCsrForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
+  /** Identifier. */
   accountId: string;
   /** Custom CSR identifier tag. */
   customCsrId: string;
 }
-export type GetResponseKeyType = "rsa2048" | "p256v1";
-export type GetResponseSansList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetCustomCsrResponse {
-  /** Custom CSR identifier tag. */
-  id: string;
-  /** When the CSR was created. */
-  createdAt: string;
-  /** The key algorithm used to generate the CSR. */
-  keyType: GetResponseKeyType;
+/** The key algorithm used to generate the CSR. */
+export type GetCustomCsrForAccountResponseKeyType = "rsa2048" | "p256v1";
+/** Subject Alternative Names included in the CSR. */
+export type GetCustomCsrForAccountResponseSansList = Array<string>;
+export interface GetCustomCsrForAccountResponse {
   /** Account identifier associated with this CSR. */
   accountTag?: string | null | undefined;
   /** The common name (domain) for the CSR. */
   commonName?: string | null | undefined;
   /** Two-letter ISO 3166-1 alpha-2 country code. */
   country?: string | null | undefined;
+  /** When the CSR was created. */
+  createdAt: string;
   /** The PEM-encoded Certificate Signing Request. */
   csr?: string | null | undefined;
   /** Optional description for the CSR. */
   description?: string | null | undefined;
+  id: string;
+  /** The key algorithm used to generate the CSR. */
+  keyType: GetCustomCsrForAccountResponseKeyType;
   /** City or locality name. */
   locality?: string | null | undefined;
   /** Human-readable name for the CSR. */
@@ -178,49 +208,80 @@ export interface GetCustomCsrResponse {
   /** Organizational unit name. */
   organizationalUnit?: string | null | undefined;
   /** Subject Alternative Names included in the CSR. */
-  sans?: GetResponseSansList | null | undefined;
+  sans?: GetCustomCsrForAccountResponseSansList | null | undefined;
   /** State or province name. */
   state?: string | null | undefined;
 }
 export interface GetCustomCsrForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
+  /** Identifier. */
   zoneId: string;
   /** Custom CSR identifier tag. */
   customCsrId: string;
 }
-export type ListRequestDirection = "asc" | "desc";
-export type ListRequestOrder = "name" | "account_tag" | "created_at";
+/** The key algorithm used to generate the CSR. */
+export type GetCustomCsrForZoneResponseKeyType = "rsa2048" | "p256v1";
+/** Subject Alternative Names included in the CSR. */
+export type GetCustomCsrForZoneResponseSansList = Array<string>;
+export interface GetCustomCsrForZoneResponse {
+  /** The common name (domain) for the CSR. */
+  commonName?: string | null | undefined;
+  /** Two-letter ISO 3166-1 alpha-2 country code. */
+  country?: string | null | undefined;
+  /** When the CSR was created. */
+  createdAt: string;
+  /** The PEM-encoded Certificate Signing Request. */
+  csr?: string | null | undefined;
+  id: string;
+  /** The key algorithm used to generate the CSR. */
+  keyType: GetCustomCsrForZoneResponseKeyType;
+  /** City or locality name. */
+  locality?: string | null | undefined;
+  /** Organization name. */
+  organization?: string | null | undefined;
+  /** Organizational unit for the CSR subject. */
+  organizationalUnit?: string | null | undefined;
+  /** Subject Alternative Names included in the CSR. */
+  sans?: GetCustomCsrForZoneResponseSansList | null | undefined;
+  /** State or province name. */
+  state?: string | null | undefined;
+}
+/** The field to sort the returned custom CSRs by. */
+export type ListCustomCsrsForAccountRequestOrder = "name" | "account_tag" | "created_at";
+/** The direction to sort by. */
+export type ListCustomCsrsForAccountRequestDirection = "asc" | "desc";
 export interface ListCustomCsrsForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
+  /** Identifier. */
   accountId: string;
-  /** The direction to sort by. */
-  direction?: ListRequestDirection | (string & {}) | undefined;
-  /** The field to sort the returned custom CSRs by. */
-  order?: ListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of custom CSRs per page. */
   perPage?: number | undefined;
+  /** The field to sort the returned custom CSRs by. */
+  order?: ListCustomCsrsForAccountRequestOrder | (string & {}) | undefined;
+  /** The direction to sort by. */
+  direction?: ListCustomCsrsForAccountRequestDirection | (string & {}) | undefined;
 }
-export type ListResultItemKeyType = "rsa2048" | "p256v1";
-export type ListResultItemSansList = Array<string>;
-export interface ListResultItem {
-  /** Custom CSR identifier tag. */
-  id: string;
-  /** When the CSR was created. */
-  createdAt: string;
-  /** The key algorithm used to generate the CSR. */
-  keyType: ListResultItemKeyType;
+/** The key algorithm used to generate the CSR. */
+export type TlsCertificatesAndHostnamesCustomCsr2KeyType = "rsa2048" | "p256v1";
+/** Subject Alternative Names included in the CSR. */
+export type TlsCertificatesAndHostnamesCustomCsr2SansList = Array<string>;
+/** A custom Certificate Signing Request (CSR). */
+export interface TlsCertificatesAndHostnamesCustomCsr2 {
   /** Account identifier associated with this CSR. */
   accountTag?: string | null | undefined;
   /** The common name (domain) for the CSR. */
   commonName?: string | null | undefined;
   /** Two-letter ISO 3166-1 alpha-2 country code. */
   country?: string | null | undefined;
+  /** When the CSR was created. */
+  createdAt: string;
   /** The PEM-encoded Certificate Signing Request. */
   csr?: string | null | undefined;
   /** Optional description for the CSR. */
   description?: string | null | undefined;
+  id: string;
+  /** The key algorithm used to generate the CSR. */
+  keyType: TlsCertificatesAndHostnamesCustomCsr2KeyType;
   /** City or locality name. */
   locality?: string | null | undefined;
   /** Human-readable name for the CSR. */
@@ -230,39 +291,68 @@ export interface ListResultItem {
   /** Organizational unit name. */
   organizationalUnit?: string | null | undefined;
   /** Subject Alternative Names included in the CSR. */
-  sans?: ListResultItemSansList | null | undefined;
+  sans?: TlsCertificatesAndHostnamesCustomCsr2SansList | null | undefined;
   /** State or province name. */
   state?: string | null | undefined;
 }
-export type ListResultList = Array<ListResultItem>;
-export interface ListCustomCsrsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+export type ListCustomCsrsForAccountResponseBodyList = Array<TlsCertificatesAndHostnamesCustomCsr2>;
+export interface ListCustomCsrsForAccountResponse {
+  result: ListCustomCsrsForAccountResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListCustomCsrsForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
+  /** Identifier. */
   zoneId: string;
-  /** The direction to sort by. */
-  direction?: ListRequestDirection | (string & {}) | undefined;
-  /** The field to sort the returned custom CSRs by. */
-  order?: ListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of custom CSRs per page. */
   perPage?: number | undefined;
 }
+/** The key algorithm used to generate the CSR. */
+export type TlsCertificatesAndHostnamesCustomCsrKeyType = "rsa2048" | "p256v1";
+/** Subject Alternative Names included in the CSR. */
+export type TlsCertificatesAndHostnamesCustomCsrSansList = Array<string>;
+/** A custom Certificate Signing Request (CSR). */
+export interface TlsCertificatesAndHostnamesCustomCsr {
+  /** The common name (domain) for the CSR. */
+  commonName?: string | null | undefined;
+  /** Two-letter ISO 3166-1 alpha-2 country code. */
+  country?: string | null | undefined;
+  /** When the CSR was created. */
+  createdAt: string;
+  /** The PEM-encoded Certificate Signing Request. */
+  csr?: string | null | undefined;
+  id: string;
+  /** The key algorithm used to generate the CSR. */
+  keyType: TlsCertificatesAndHostnamesCustomCsrKeyType;
+  /** City or locality name. */
+  locality?: string | null | undefined;
+  /** Organization name. */
+  organization?: string | null | undefined;
+  /** Organizational unit for the CSR subject. */
+  organizationalUnit?: string | null | undefined;
+  /** Subject Alternative Names included in the CSR. */
+  sans?: TlsCertificatesAndHostnamesCustomCsrSansList | null | undefined;
+  /** State or province name. */
+  state?: string | null | undefined;
+}
+export type ListCustomCsrsForZoneResponseBodyList = Array<TlsCertificatesAndHostnamesCustomCsr>;
+export interface ListCustomCsrsForZoneResponse {
+  result: ListCustomCsrsForZoneResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export type CreateCustomCsrForAccountError = CloudflareOpError;
-/** Generate a new custom Certificate Signing Request (CSR) for an account or zone. Cloudflare generates and securely stores the private key associated with the CSR. */
+/** Create Custom CSR Generate a new custom Certificate Signing Request (CSR) for an account. Cloudflare generates and securely stores the private key associated with the CSR. */
 export const createCustomCsrForAccount: API.OperationMethod<
   CreateCustomCsrForAccountRequest,
-  CreateCustomCsrResponse,
+  CreateCustomCsrForAccountResponse,
   CreateCustomCsrForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateCustomCsrForAccountRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CreateCustomCsrResponse>,
+  output: __S(8, __c2, 0) as any as S.Schema<CreateCustomCsrForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -272,15 +362,15 @@ export const createCustomCsrForAccount: API.OperationMethod<
 }));
 
 export type CreateCustomCsrForZoneError = CloudflareOpError;
-/** Generate a new custom Certificate Signing Request (CSR) for an account or zone. Cloudflare generates and securely stores the private key associated with the CSR. */
+/** Create Custom CSR Generate a new custom Certificate Signing Request (CSR) for a zone. Cloudflare generates and securely stores the private key associated with the CSR. The CSR can then be provided to a Certificate Authority for signing. Once signed, the certificate is uploaded via the Custom SSL endpoint using the CSR ID. */
 export const createCustomCsrForZone: API.OperationMethod<
   CreateCustomCsrForZoneRequest,
-  CreateCustomCsrResponse,
+  CreateCustomCsrForZoneResponse,
   CreateCustomCsrForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<CreateCustomCsrForZoneRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CreateCustomCsrResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<CreateCustomCsrForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -290,15 +380,15 @@ export const createCustomCsrForZone: API.OperationMethod<
 }));
 
 export type DeleteCustomCsrForAccountError = CloudflareOpError;
-/** Delete a custom Certificate Signing Request (CSR) and its associated private key. */
+/** Delete Custom CSR Delete a custom Certificate Signing Request (CSR) and its associated private key. */
 export const deleteCustomCsrForAccount: API.OperationMethod<
   DeleteCustomCsrForAccountRequest,
-  DeleteCustomCsrResponse,
+  DeleteCustomCsrForAccountResponse,
   DeleteCustomCsrForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteCustomCsrForAccountRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteCustomCsrResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteCustomCsrForAccountRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteCustomCsrForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -308,15 +398,15 @@ export const deleteCustomCsrForAccount: API.OperationMethod<
 }));
 
 export type DeleteCustomCsrForZoneError = CloudflareOpError;
-/** Delete a custom Certificate Signing Request (CSR) and its associated private key. */
+/** Delete Custom CSR Delete a custom Certificate Signing Request (CSR) and its associated private key. A CSR cannot be deleted if any custom certificates still reference it. */
 export const deleteCustomCsrForZone: API.OperationMethod<
   DeleteCustomCsrForZoneRequest,
-  DeleteCustomCsrResponse,
+  DeleteCustomCsrForZoneResponse,
   DeleteCustomCsrForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteCustomCsrForZoneRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteCustomCsrResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteCustomCsrForZoneRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteCustomCsrForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -326,15 +416,15 @@ export const deleteCustomCsrForZone: API.OperationMethod<
 }));
 
 export type GetCustomCsrForAccountError = CloudflareOpError;
-/** Retrieve details for a specific custom Certificate Signing Request (CSR). */
+/** Custom CSR Details Retrieve details for a specific custom Certificate Signing Request (CSR). */
 export const getCustomCsrForAccount: API.OperationMethod<
   GetCustomCsrForAccountRequest,
-  GetCustomCsrResponse,
+  GetCustomCsrForAccountResponse,
   GetCustomCsrForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetCustomCsrForAccountRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<GetCustomCsrResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetCustomCsrForAccountRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<GetCustomCsrForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -344,15 +434,15 @@ export const getCustomCsrForAccount: API.OperationMethod<
 }));
 
 export type GetCustomCsrForZoneError = CloudflareOpError;
-/** Retrieve details for a specific custom Certificate Signing Request (CSR). */
+/** Custom CSR Details Retrieve details for a specific custom Certificate Signing Request (CSR). */
 export const getCustomCsrForZone: API.OperationMethod<
   GetCustomCsrForZoneRequest,
-  GetCustomCsrResponse,
+  GetCustomCsrForZoneResponse,
   GetCustomCsrForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetCustomCsrForZoneRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<GetCustomCsrResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetCustomCsrForZoneRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetCustomCsrForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -362,17 +452,17 @@ export const getCustomCsrForZone: API.OperationMethod<
 }));
 
 export type ListCustomCsrsForAccountError = CloudflareOpError;
-/** List all custom Certificate Signing Requests (CSRs) for an account or zone. */
+/** List Custom CSRs List all custom Certificate Signing Requests (CSRs) for an account. */
 export const listCustomCsrsForAccount: API.PaginatedOperationMethod<
   ListCustomCsrsForAccountRequest,
-  ListCustomCsrsResponse,
+  ListCustomCsrsForAccountResponse,
   ListCustomCsrsForAccountError,
   CloudflareOpContext,
-  ListResultItem
+  TlsCertificatesAndHostnamesCustomCsr2
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<ListCustomCsrsForAccountRequest>,
-    output: __S(42, __c10, 2) as any as S.Schema<ListCustomCsrsResponse>,
+    input: __S(40, __c10, 0) as any as S.Schema<ListCustomCsrsForAccountRequest>,
+    output: __S(43, __c10, 3) as any as S.Schema<ListCustomCsrsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -391,17 +481,17 @@ export const listCustomCsrsForAccount: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListCustomCsrsForZoneError = CloudflareOpError;
-/** List all custom Certificate Signing Requests (CSRs) for an account or zone. */
+/** List Custom CSRs List all custom Certificate Signing Requests (CSRs) for a zone. */
 export const listCustomCsrsForZone: API.PaginatedOperationMethod<
   ListCustomCsrsForZoneRequest,
-  ListCustomCsrsResponse,
+  ListCustomCsrsForZoneResponse,
   ListCustomCsrsForZoneError,
   CloudflareOpContext,
-  ListResultItem
+  TlsCertificatesAndHostnamesCustomCsr
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(44, __c11, 0) as any as S.Schema<ListCustomCsrsForZoneRequest>,
-    output: __S(42, __c10, 2) as any as S.Schema<ListCustomCsrsResponse>,
+    output: __S(47, __c11, 3) as any as S.Schema<ListCustomCsrsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -428,14 +518,14 @@ function __c0(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           commonName: S.String.pipe(T.Body("common_name")),
           country: S.String,
-          locality: S.String,
-          organization: S.String,
-          sans: __S(8, __c2, 0),
-          state: S.String,
           description: S.optional(S.String),
           keyType: S.optional(S.String.pipe(T.Body("key_type"))),
+          locality: S.String,
           name: S.optional(S.String),
+          organization: S.String,
           organizationalUnit: S.optional(S.String.pipe(T.Body("organizational_unit"))),
+          sans: __S(4, __c1, 0),
+          state: S.String,
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/custom_csrs", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -445,30 +535,30 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          keyType: S.String.pipe(T.Body("key_type")),
-          accountTag: S.optional(S.NullOr(S.String).pipe(T.Body("account_tag"))),
-          commonName: S.optional(S.NullOr(S.String).pipe(T.Body("common_name"))),
-          country: S.optional(S.NullOr(S.String)),
-          csr: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          locality: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          organization: S.optional(S.NullOr(S.String)),
-          organizationalUnit: S.optional(S.NullOr(S.String).pipe(T.Body("organizational_unit"))),
-          sans: S.optional(S.NullOr(__S(8, __c2, 0))),
-          state: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateCustomCsrResponse" });
+      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          accountTag: S.optional(S.NullOr(S.String).pipe(T.Body("account_tag"))),
+          commonName: S.optional(S.NullOr(S.String).pipe(T.Body("common_name"))),
+          country: S.optional(S.NullOr(S.String)),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          csr: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          keyType: S.String.pipe(T.Body("key_type")),
+          locality: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          organization: S.optional(S.NullOr(S.String)),
+          organizationalUnit: S.optional(S.NullOr(S.String).pipe(T.Body("organizational_unit"))),
+          sans: S.optional(S.NullOr(__S(4, __c1, 0))),
+          state: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateCustomCsrForAccountResponse" });
   }
 }
 function __c3(j: number): any {
@@ -479,14 +569,12 @@ function __c3(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           commonName: S.String.pipe(T.Body("common_name")),
           country: S.String,
+          keyType: S.optional(S.String.pipe(T.Body("key_type"))),
           locality: S.String,
           organization: S.String,
-          sans: __S(8, __c2, 0),
-          state: S.String,
-          description: S.optional(S.String),
-          keyType: S.optional(S.String.pipe(T.Body("key_type"))),
-          name: S.optional(S.String),
           organizationalUnit: S.optional(S.String.pipe(T.Body("organizational_unit"))),
+          sans: __S(4, __c1, 0),
+          state: S.String,
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/custom_csrs", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -494,6 +582,26 @@ function __c3(j: number): any {
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          commonName: S.optional(S.NullOr(S.String).pipe(T.Body("common_name"))),
+          country: S.optional(S.NullOr(S.String)),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          csr: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          keyType: S.String.pipe(T.Body("key_type")),
+          locality: S.optional(S.NullOr(S.String)),
+          organization: S.optional(S.NullOr(S.String)),
+          organizationalUnit: S.optional(S.NullOr(S.String).pipe(T.Body("organizational_unit"))),
+          sans: S.optional(S.NullOr(__S(4, __c1, 0))),
+          state: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateCustomCsrForZoneResponse" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -512,17 +620,17 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteCustomCsrForAccountRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteCustomCsrResponse" });
+      ).annotate({ identifier: "DeleteCustomCsrForAccountResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -541,7 +649,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteCustomCsrForZoneRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -560,7 +668,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetCustomCsrForAccountRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -579,52 +687,48 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetCustomCsrForZoneRequest" });
   }
 }
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/custom_csrs", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCustomCsrsForAccountRequest" });
-  }
-}
 function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          keyType: S.String.pipe(T.Body("key_type")),
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/custom_csrs", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCustomCsrsForAccountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           accountTag: S.optional(S.NullOr(S.String).pipe(T.Body("account_tag"))),
           commonName: S.optional(S.NullOr(S.String).pipe(T.Body("common_name"))),
           country: S.optional(S.NullOr(S.String)),
+          createdAt: S.String.pipe(T.Body("created_at")),
           csr: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          keyType: S.String.pipe(T.Body("key_type")),
           locality: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           organization: S.optional(S.NullOr(S.String)),
           organizationalUnit: S.optional(S.NullOr(S.String).pipe(T.Body("organizational_unit"))),
-          sans: S.optional(S.NullOr(__S(8, __c2, 0))),
+          sans: S.optional(S.NullOr(__S(4, __c1, 0))),
           state: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListResultItem" });
-    case 1:
-      return S.Array(__S(40, __c10, 0));
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesCustomCsr2" });
     case 2:
+      return S.Array(__S(41, __c10, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(41, __c10, 1).pipe(T.EnvelopePayload()),
+          result: __S(42, __c10, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCustomCsrsResponse" });
+      ).annotate({ identifier: "ListCustomCsrsForAccountResponse" });
   }
 }
 function __c11(j: number): any {
@@ -633,14 +737,37 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/custom_csrs", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCustomCsrsForZoneRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          commonName: S.optional(S.NullOr(S.String).pipe(T.Body("common_name"))),
+          country: S.optional(S.NullOr(S.String)),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          csr: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          keyType: S.String.pipe(T.Body("key_type")),
+          locality: S.optional(S.NullOr(S.String)),
+          organization: S.optional(S.NullOr(S.String)),
+          organizationalUnit: S.optional(S.NullOr(S.String).pipe(T.Body("organizational_unit"))),
+          sans: S.optional(S.NullOr(__S(4, __c1, 0))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesCustomCsr" });
+    case 2:
+      return S.Array(__S(45, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(46, __c11, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCustomCsrsForZoneResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

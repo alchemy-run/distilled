@@ -57,29 +57,29 @@ export interface GetHostnameAssociationRequest {
   /** The UUID to match against for a certificate that was uploaded to the mTLS Certificate Management endpoint. If no mtls_certificate_id is given, the results will be the hostnames associated to your active Cloudflare Managed CA. */
   mtlsCertificateId?: string | undefined;
 }
-export type HostnameAssociationsGetResponseHostnamesList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Hostnames are returned in lowercase punycode, in no particular order. Null when there are no associations. */
+export type GetHostnameAssociationResponseHostnamesList = Array<string>;
 export interface GetHostnameAssociationResponse {
   /** Hostnames are returned in lowercase punycode, in no particular order. Null when there are no associations. */
-  hostnames?: HostnameAssociationsGetResponseHostnamesList | null | undefined;
+  hostnames?: GetHostnameAssociationResponseHostnamesList | null | undefined;
 }
-export type HostnameAssociationsUpdateRequestHostnamesList = Array<string>;
+/** Unordered set of hostnames. Hostnames are stored as lowercase punycode. */
+export type TlsCertificatesAndHostnamesHostnames2 = Array<string>;
 export interface PutHostnameAssociationRequest {
   /** Identifier. */
   zoneId: string;
-  /** Unordered set of hostnames. Hostnames are stored as lowercase punycode. */
-  hostnames?: HostnameAssociationsUpdateRequestHostnamesList | undefined;
+  hostnames?: TlsCertificatesAndHostnamesHostnames2 | undefined;
   /** The UUID for a certificate that was uploaded to the mTLS Certificate Management endpoint. If no mtls_certificate_id is given, the hostnames will be associated to your active Cloudflare Managed CA. */
   mtlsCertificateId?: string | undefined;
 }
-export type HostnameAssociationsUpdateResponseHostnamesList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Hostnames are returned in lowercase punycode, in no particular order. Null when there are no associations. */
+export type PutHostnameAssociationResponseHostnamesList = Array<string>;
 export interface PutHostnameAssociationResponse {
   /** Hostnames are returned in lowercase punycode, in no particular order. Null when there are no associations. */
-  hostnames?: HostnameAssociationsUpdateResponseHostnamesList | null | undefined;
+  hostnames?: PutHostnameAssociationResponseHostnamesList | null | undefined;
 }
 export type GetHostnameAssociationError = Forbidden | CloudflareOpError;
-/** List Hostname Associations. */
+/** List Hostname Associations List Hostname Associations. */
 export const getHostnameAssociation: API.OperationMethod<
   GetHostnameAssociationRequest,
   GetHostnameAssociationResponse,
@@ -97,7 +97,7 @@ export const getHostnameAssociation: API.OperationMethod<
 }));
 
 export type PutHostnameAssociationError = Forbidden | CloudflareOpError;
-/** Replace Hostname Associations. */
+/** Replace Hostname Associations Replace Hostname Associations. */
 export const putHostnameAssociation: API.OperationMethod<
   PutHostnameAssociationRequest,
   PutHostnameAssociationResponse,

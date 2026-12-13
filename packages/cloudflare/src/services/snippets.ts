@@ -134,29 +134,30 @@ export interface DeleteRuleRequest {
   /** Use this field to specify the unique ID of the zone. */
   zoneId: string;
 }
-export interface RulesDeleteResultItem {
-  /** Specify the unique ID of the rule. */
-  id: string;
-  /** Define the expression that determines which traffic matches the rule. */
-  expression: string;
-  /** Specify the timestamp of when the rule was last modified. */
-  lastUpdated: string;
-  /** Identify the snippet. */
-  snippetName: string;
+/** Define a snippet rule. */
+export interface SnippetsSnippetRulesItem {
   /** Provide an informative description of the rule. */
   description?: string | null | undefined;
   /** Indicate whether to execute the rule. */
   enabled?: boolean | null | undefined;
+  /** Define the expression that determines which traffic matches the rule. */
+  expression: string;
+  /** Specify the unique ID of the rule. */
+  id: string;
+  /** Specify the timestamp of when the rule was last modified. */
+  lastUpdated: string;
+  snippetName: string;
 }
-export type RulesDeleteResultList = Array<RulesDeleteResultItem>;
-export type DeleteRuleResponse = RulesDeleteResultList;
+/** Lists snippet rules. */
+export type SnippetsSnippetRules = Array<SnippetsSnippetRulesItem>;
+export type DeleteRuleResponse = SnippetsSnippetRules;
 export interface DeleteSnippetRequest {
   /** Use this field to specify the unique ID of the zone. */
   zoneId: string;
   /** Identify the snippet. */
   snippetName: string;
 }
-export type DeleteSnippetResponse = unknown;
+export type DeleteSnippetResponse = unknown | null;
 export interface GetContentRequest {
   /** Use this field to specify the unique ID of the zone. */
   zoneId: string;
@@ -170,22 +171,18 @@ export interface GetSnippetRequest {
   /** Identify the snippet. */
   snippetName: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSnippetResponse {
   /** Indicates when the snippet was created. */
   createdOn: string;
-  /** Identify the snippet. */
-  snippetName: string;
   /** Indicates when the snippet was last modified. */
   modifiedOn?: string | null | undefined;
+  snippetName: string;
 }
 export interface ListRulesRequest {
   /** Use this field to specify the unique ID of the zone. */
   zoneId: string;
 }
-export type RulesGetResultItem = RulesDeleteResultItem;
-export type RulesGetResultList = Array<RulesDeleteResultItem>;
-export type ListRulesResponse = RulesGetResultList;
+export type ListRulesResponse = SnippetsSnippetRules;
 export interface ListSnippetsRequest {
   /** Use this field to specify the unique ID of the zone. */
   zoneId: string;
@@ -194,41 +191,39 @@ export interface ListSnippetsRequest {
   /** Specifies how many results to return per page. */
   perPage?: number | undefined;
 }
-export interface ListResultItem {
+/** Define a snippet. */
+export interface SnippetsSnippet {
   /** Indicates when the snippet was created. */
   createdOn: string;
-  /** Identify the snippet. */
-  snippetName: string;
   /** Indicates when the snippet was last modified. */
   modifiedOn?: string | null | undefined;
+  snippetName: string;
 }
-export type ListResultList = Array<ListResultItem>;
+/** Contain snippets. */
+export type ListSnippetsResponseBodyList = Array<SnippetsSnippet>;
 export interface ListSnippetsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+  result: ListSnippetsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface RulesUpdateRequestRulesItem {
-  /** Define the expression that determines which traffic matches the rule. */
-  expression: string;
-  /** Identify the snippet. */
-  snippetName: string;
+/** Define a snippet rule. */
+export interface SnippetsSnippetRulesInputItem {
   /** Provide an informative description of the rule. */
   description?: string | undefined;
   /** Indicate whether to execute the rule. */
   enabled?: boolean | undefined;
+  /** Define the expression that determines which traffic matches the rule. */
+  expression: string;
+  snippetName: string;
 }
-export type RulesUpdateRequestRulesList = Array<RulesUpdateRequestRulesItem>;
+/** Lists snippet rules. */
+export type SnippetsSnippetRulesInput = Array<SnippetsSnippetRulesInputItem>;
 export interface PutRuleRequest {
   /** Use this field to specify the unique ID of the zone. */
   zoneId: string;
-  /** Lists snippet rules. */
-  rules: RulesUpdateRequestRulesList;
+  rules: SnippetsSnippetRulesInput;
 }
-export type RulesUpdateResultItem = RulesDeleteResultItem;
-export type RulesUpdateResultList = Array<RulesDeleteResultItem>;
-export type PutRuleResponse = RulesUpdateResultList;
+export type PutRuleResponse = SnippetsSnippetRules;
 export interface PutSnippetRequest {
   /** Use this field to specify the unique ID of the zone. */
   zoneId: string;
@@ -239,21 +234,19 @@ export interface PutSnippetRequest {
   /** Snippet module file(s), appended under their own filenames. */
   files?: File | Blob | (File | Blob)[] | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutSnippetResponse {
   /** Indicates when the snippet was created. */
   createdOn: string;
-  /** Identify the snippet. */
-  snippetName: string;
   /** Indicates when the snippet was last modified. */
   modifiedOn?: string | null | undefined;
+  snippetName: string;
 }
 export type DeleteRuleError =
   | SnippetRulesNotFound
   | Forbidden
   | SnippetZoneNotFound
   | CloudflareOpError;
-/** Deletes all snippet rules belonging to the zone. */
+/** Delete zone snippet rules Deletes all snippet rules belonging to the zone. */
 export const deleteRule: API.OperationMethod<
   DeleteRuleRequest,
   DeleteRuleResponse,
@@ -271,7 +264,7 @@ export const deleteRule: API.OperationMethod<
 }));
 
 export type DeleteSnippetError = SnippetNotFound | SnippetInUse | CloudflareOpError;
-/** Deletes a snippet belonging to the zone. Returns a 4XX response if the zone or snippet no longer exists. */
+/** Delete a zone snippet Deletes a snippet belonging to the zone. Returns a 4XX response if the zone or snippet no longer exists. */
 export const deleteSnippet: API.OperationMethod<
   DeleteSnippetRequest,
   DeleteSnippetResponse,
@@ -289,7 +282,7 @@ export const deleteSnippet: API.OperationMethod<
 }));
 
 export type GetContentError = CloudflareOpError;
-/** Fetches the content of a snippet belonging to the zone. */
+/** Get a zone snippet content Fetches the content of a snippet belonging to the zone. */
 export const getContent: API.OperationMethod<
   GetContentRequest,
   GetContentResponse,
@@ -307,7 +300,7 @@ export const getContent: API.OperationMethod<
 }));
 
 export type GetSnippetError = SnippetNotFound | CloudflareOpError;
-/** Fetches a snippet belonging to the zone. */
+/** Get a zone snippet Fetches a snippet belonging to the zone. */
 export const getSnippet: API.OperationMethod<
   GetSnippetRequest,
   GetSnippetResponse,
@@ -325,7 +318,7 @@ export const getSnippet: API.OperationMethod<
 }));
 
 export type ListRulesError = SnippetRulesNotFound | Forbidden | CloudflareOpError;
-/** Fetches all snippet rules belonging to the zone. */
+/** List zone snippet rules Fetches all snippet rules belonging to the zone. */
 export const listRules: API.OperationMethod<
   ListRulesRequest,
   ListRulesResponse,
@@ -343,13 +336,13 @@ export const listRules: API.OperationMethod<
 }));
 
 export type ListSnippetsError = Forbidden | CloudflareOpError;
-/** Fetches all snippets belonging to the zone. */
+/** List zone snippets Fetches all snippets belonging to the zone. */
 export const listSnippets: API.PaginatedOperationMethod<
   ListSnippetsRequest,
   ListSnippetsResponse,
   ListSnippetsError,
   CloudflareOpContext,
-  ListResultItem
+  SnippetsSnippet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<ListSnippetsRequest>,
@@ -372,7 +365,7 @@ export const listSnippets: API.PaginatedOperationMethod<
 ) as any;
 
 export type PutRuleError = CloudflareOpError;
-/** Updates all snippet rules belonging to the zone. */
+/** Update zone snippet rules Updates all snippet rules belonging to the zone. */
 export const putRule: API.OperationMethod<
   PutRuleRequest,
   PutRuleResponse,
@@ -390,7 +383,7 @@ export const putRule: API.OperationMethod<
 }));
 
 export type PutSnippetError = CloudflareOpError;
-/** Creates or updates a snippet belonging to the zone. */
+/** Update a zone snippet Creates or updates a snippet belonging to the zone. */
 export const putSnippet: API.OperationMethod<
   PutSnippetRequest,
   PutSnippetResponse,
@@ -424,10 +417,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdOn: S.String.pipe(T.Body("created_on")),
-          snippetName: S.String.pipe(T.Body("snippet_name")),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          snippetName: S.String.pipe(T.Body("snippet_name")),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "SnippetsSnippet" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
@@ -444,12 +437,12 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.String,
-          snippetName: S.String.pipe(T.Body("snippet_name")),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
+          expression: S.String,
+          snippetName: S.String.pipe(T.Body("snippet_name")),
         }),
-      ).annotate({ identifier: "RulesUpdateRequestRulesItem" });
+      ).annotate({ identifier: "SnippetsSnippetRulesInputItem" });
     case 1:
       return S.Array(__S(4, __c1, 0));
     case 2:
@@ -506,14 +499,14 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          expression: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          snippetName: S.String.pipe(T.Body("snippet_name")),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
+          expression: S.String,
+          id: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          snippetName: S.String.pipe(T.Body("snippet_name")),
         }),
-      ).annotate({ identifier: "RulesDeleteResultItem" });
+      ).annotate({ identifier: "SnippetsSnippetRulesItem" });
     case 1:
       return S.Array(__S(16, __c4, 0));
     case 2:
@@ -541,7 +534,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteSnippetRequest" });
     case 1:
       return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSnippetResponse" });
   }
 }
@@ -589,8 +582,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdOn: S.String.pipe(T.Body("created_on")),
-          snippetName: S.String.pipe(T.Body("snippet_name")),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          snippetName: S.String.pipe(T.Body("snippet_name")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSnippetResponse" });
   }

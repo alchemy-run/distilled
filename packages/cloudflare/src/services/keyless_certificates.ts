@@ -91,54 +91,41 @@ export class KeylessSslNotAvailable
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type CreateRequestBundleMethod = "ubiquitous" | "optimal" | "force";
-export interface CreateRequestTunnel {
-  /** Private IP of the Key Server Host. */
+/** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
+export type TlsCertificatesAndHostnamesBundleMethod = "ubiquitous" | "optimal" | "force";
+/** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
+export interface TlsCertificatesAndHostnamesKeylessTunnel {
   privateIp: string;
-  /** Cloudflare Tunnel Virtual Network ID. */
   vnetId: string;
 }
 export interface CreateKeylessCertificateRequest {
   /** Identifier. */
   zoneId: string;
-  /** The zone's SSL certificate or SSL certificate and intermediate(s). */
+  bundleMethod?: TlsCertificatesAndHostnamesBundleMethod | (string & {}) | undefined;
   certificate: string;
-  /** The keyless SSL name. */
   host: string;
-  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
-  port: number;
-  /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
-  bundleMethod?: CreateRequestBundleMethod | (string & {}) | undefined;
-  /** The keyless SSL name. */
   name?: string | undefined;
-  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
-  tunnel?: CreateRequestTunnel | undefined;
+  port: number;
+  tunnel?: TlsCertificatesAndHostnamesKeylessTunnel | undefined;
 }
-export type CreateResponsePermissionsList = Array<string>;
-export type CreateResponseStatus = "active" | "deleted";
-export type CreateResponseTunnel = CreateRequestTunnel;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Available permissions for the Keyless SSL for the current user requesting the item. */
+export type CreateKeylessCertificateResponsePermissionsList = Array<string>;
+/** Status of the Keyless SSL. */
+export type TlsCertificatesAndHostnamesStatus2 = "active" | "deleted";
 export interface CreateKeylessCertificateResponse {
-  /** Keyless certificate identifier tag. */
-  id: string;
   /** When the Keyless SSL was created. */
   createdOn: string;
-  /** Whether or not the Keyless SSL is on or off. */
   enabled: boolean;
-  /** The keyless SSL name. */
   host: string;
+  id: string;
   /** When the Keyless SSL was last modified. */
   modifiedOn: string;
-  /** The keyless SSL name. */
   name: string;
   /** Available permissions for the Keyless SSL for the current user requesting the item. */
-  permissions: CreateResponsePermissionsList;
-  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
+  permissions: CreateKeylessCertificateResponsePermissionsList;
   port: number;
-  /** Status of the Keyless SSL. */
-  status: CreateResponseStatus;
-  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
-  tunnel?: CreateRequestTunnel | null | undefined;
+  status: TlsCertificatesAndHostnamesStatus2;
+  tunnel?: TlsCertificatesAndHostnamesKeylessTunnel | null | undefined;
 }
 export interface DeleteKeylessCertificateRequest {
   /** Identifier. */
@@ -146,9 +133,7 @@ export interface DeleteKeylessCertificateRequest {
   /** Keyless certificate identifier tag. */
   keylessCertificateId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteKeylessCertificateResponse {
-  /** Keyless certificate identifier tag. */
   id?: string | null | undefined;
 }
 export interface GetKeylessCertificateRequest {
@@ -157,31 +142,22 @@ export interface GetKeylessCertificateRequest {
   /** Keyless certificate identifier tag. */
   keylessCertificateId: string;
 }
-export type GetResponsePermissionsList = Array<string>;
-export type GetResponseStatus = "active" | "deleted";
-export type GetResponseTunnel = CreateRequestTunnel;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Available permissions for the Keyless SSL for the current user requesting the item. */
+export type GetKeylessCertificateResponsePermissionsList = Array<string>;
 export interface GetKeylessCertificateResponse {
-  /** Keyless certificate identifier tag. */
-  id: string;
   /** When the Keyless SSL was created. */
   createdOn: string;
-  /** Whether or not the Keyless SSL is on or off. */
   enabled: boolean;
-  /** The keyless SSL name. */
   host: string;
+  id: string;
   /** When the Keyless SSL was last modified. */
   modifiedOn: string;
-  /** The keyless SSL name. */
   name: string;
   /** Available permissions for the Keyless SSL for the current user requesting the item. */
-  permissions: GetResponsePermissionsList;
-  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
+  permissions: GetKeylessCertificateResponsePermissionsList;
   port: number;
-  /** Status of the Keyless SSL. */
-  status: GetResponseStatus;
-  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
-  tunnel?: CreateRequestTunnel | null | undefined;
+  status: TlsCertificatesAndHostnamesStatus2;
+  tunnel?: TlsCertificatesAndHostnamesKeylessTunnel | null | undefined;
 }
 export interface ListKeylessCertificatesRequest {
   /** Identifier. */
@@ -191,83 +167,59 @@ export interface ListKeylessCertificatesRequest {
   /** Number of Keyless SSL configurations per page. */
   perPage?: number | undefined;
 }
-export type ListResultItemPermissionsList = Array<string>;
-export type ListResultItemStatus = "active" | "deleted";
-export type ListResultItemTunnel = CreateRequestTunnel;
-export interface ListResultItem {
-  /** Keyless certificate identifier tag. */
-  id: string;
+/** Available permissions for the Keyless SSL for the current user requesting the item. */
+export type TlsCertificatesAndHostnamesBasePermissionsList = Array<string>;
+export interface TlsCertificatesAndHostnamesBase {
   /** When the Keyless SSL was created. */
   createdOn: string;
-  /** Whether or not the Keyless SSL is on or off. */
   enabled: boolean;
-  /** The keyless SSL name. */
   host: string;
+  id: string;
   /** When the Keyless SSL was last modified. */
   modifiedOn: string;
-  /** The keyless SSL name. */
   name: string;
   /** Available permissions for the Keyless SSL for the current user requesting the item. */
-  permissions: ListResultItemPermissionsList;
-  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
+  permissions: TlsCertificatesAndHostnamesBasePermissionsList;
   port: number;
-  /** Status of the Keyless SSL. */
-  status: ListResultItemStatus;
-  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
-  tunnel?: CreateRequestTunnel | null | undefined;
+  status: TlsCertificatesAndHostnamesStatus2;
+  tunnel?: TlsCertificatesAndHostnamesKeylessTunnel | null | undefined;
 }
-export type ListResultList = Array<ListResultItem>;
+export type ListKeylessCertificatesResponseBodyList = Array<TlsCertificatesAndHostnamesBase>;
 export interface ListKeylessCertificatesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+  result: ListKeylessCertificatesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type EditRequestTunnel = CreateRequestTunnel;
 export interface PatchKeylessCertificateRequest {
   /** Identifier. */
   zoneId: string;
   /** Keyless certificate identifier tag. */
   keylessCertificateId: string;
-  /** Whether or not the Keyless SSL is on or off. */
   enabled?: boolean | undefined;
-  /** The keyless SSL name. */
   host?: string | undefined;
-  /** The keyless SSL name. */
   name?: string | undefined;
-  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
   port?: number | undefined;
-  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
-  tunnel?: CreateRequestTunnel | undefined;
+  tunnel?: TlsCertificatesAndHostnamesKeylessTunnel | undefined;
 }
-export type EditResponsePermissionsList = Array<string>;
-export type EditResponseStatus = "active" | "deleted";
-export type EditResponseTunnel = CreateRequestTunnel;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Available permissions for the Keyless SSL for the current user requesting the item. */
+export type PatchKeylessCertificateResponsePermissionsList = Array<string>;
 export interface PatchKeylessCertificateResponse {
-  /** Keyless certificate identifier tag. */
-  id: string;
   /** When the Keyless SSL was created. */
   createdOn: string;
-  /** Whether or not the Keyless SSL is on or off. */
   enabled: boolean;
-  /** The keyless SSL name. */
   host: string;
+  id: string;
   /** When the Keyless SSL was last modified. */
   modifiedOn: string;
-  /** The keyless SSL name. */
   name: string;
   /** Available permissions for the Keyless SSL for the current user requesting the item. */
-  permissions: EditResponsePermissionsList;
-  /** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server. */
+  permissions: PatchKeylessCertificateResponsePermissionsList;
   port: number;
-  /** Status of the Keyless SSL. */
-  status: EditResponseStatus;
-  /** Configuration for using Keyless SSL through a Cloudflare Tunnel. */
-  tunnel?: CreateRequestTunnel | null | undefined;
+  status: TlsCertificatesAndHostnamesStatus2;
+  tunnel?: TlsCertificatesAndHostnamesKeylessTunnel | null | undefined;
 }
 export type CreateKeylessCertificateError = KeylessSslNotAvailable | Forbidden | CloudflareOpError;
-/** Creates a Keyless SSL configuration that allows SSL/TLS termination without exposing private keys to Cloudflare. Keys remain on your infrastructure. */
+/** Create Keyless SSL Configuration Creates a Keyless SSL configuration that allows SSL/TLS termination without exposing private keys to Cloudflare. Keys remain on your infrastructure. */
 export const createKeylessCertificate: API.OperationMethod<
   CreateKeylessCertificateRequest,
   CreateKeylessCertificateResponse,
@@ -288,7 +240,7 @@ export type DeleteKeylessCertificateError =
   | KeylessCertificateNotFound
   | Forbidden
   | CloudflareOpError;
-/** Removes a Keyless SSL configuration. SSL connections will no longer use the keyless server for cryptographic operations. */
+/** Delete Keyless SSL Configuration Removes a Keyless SSL configuration. SSL connections will no longer use the keyless server for cryptographic operations. */
 export const deleteKeylessCertificate: API.OperationMethod<
   DeleteKeylessCertificateRequest,
   DeleteKeylessCertificateResponse,
@@ -306,7 +258,7 @@ export const deleteKeylessCertificate: API.OperationMethod<
 }));
 
 export type GetKeylessCertificateError = KeylessCertificateNotFound | Forbidden | CloudflareOpError;
-/** Get details for one Keyless SSL configuration. */
+/** Get Keyless SSL Configuration Get details for one Keyless SSL configuration. */
 export const getKeylessCertificate: API.OperationMethod<
   GetKeylessCertificateRequest,
   GetKeylessCertificateResponse,
@@ -324,13 +276,13 @@ export const getKeylessCertificate: API.OperationMethod<
 }));
 
 export type ListKeylessCertificatesError = Forbidden | CloudflareOpError;
-/** List all Keyless SSL configurations for a given zone. */
+/** List Keyless SSL Configurations List all Keyless SSL configurations for a given zone. */
 export const listKeylessCertificates: API.PaginatedOperationMethod<
   ListKeylessCertificatesRequest,
   ListKeylessCertificatesResponse,
   ListKeylessCertificatesError,
   CloudflareOpContext,
-  ListResultItem
+  TlsCertificatesAndHostnamesBase
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(20, __c5, 0) as any as S.Schema<ListKeylessCertificatesRequest>,
@@ -350,7 +302,7 @@ export type PatchKeylessCertificateError =
   | KeylessCertificateNotFound
   | Forbidden
   | CloudflareOpError;
-/** This will update attributes of a Keyless SSL. Consists of one or more of the following: host,name,port. */
+/** Edit Keyless SSL Configuration This will update attributes of a Keyless SSL. Consists of one or more of the following: host,name,port. */
 export const patchKeylessCertificate: API.OperationMethod<
   PatchKeylessCertificateRequest,
   PatchKeylessCertificateResponse,
@@ -374,11 +326,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          bundleMethod: S.optional(S.String.pipe(T.Body("bundle_method"))),
           certificate: S.String,
           host: S.String,
-          port: S.Number,
-          bundleMethod: S.optional(S.String.pipe(T.Body("bundle_method"))),
           name: S.optional(S.String),
+          port: S.Number,
           tunnel: S.optional(__S(4, __c1, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/keyless_certificates", code: 200 }))
@@ -394,7 +346,7 @@ function __c1(j: number): any {
           privateIp: S.String.pipe(T.Body("private_ip")),
           vnetId: S.String.pipe(T.Body("vnet_id")),
         }),
-      ).annotate({ identifier: "CreateRequestTunnel" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesKeylessTunnel" });
     case 1:
       return S.Array(S.String);
   }
@@ -404,10 +356,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           enabled: S.Boolean,
           host: S.String,
+          id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
           permissions: __S(5, __c1, 1),
@@ -477,10 +429,10 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           enabled: S.Boolean,
           host: S.String,
+          id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
           permissions: __S(5, __c1, 1),
@@ -488,7 +440,7 @@ function __c5(j: number): any {
           status: S.String,
           tunnel: S.optional(S.NullOr(__S(4, __c1, 0))),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesBase" });
     case 2:
       return S.Array(__S(21, __c5, 1));
     case 3:

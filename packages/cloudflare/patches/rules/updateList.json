@@ -2,24 +2,9 @@
   "description": "Align rules#ListsUpdate with distilled cloudflare/rules updateList",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.rules#ListsUpdate",
-      "path": "/shapes/com.cloudflare.rules#UpdateList"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.rules#ListsUpdateRequest",
-      "path": "/shapes/com.cloudflare.rules#UpdateListRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.rules#UpdateList/input/target",
       "value": "com.cloudflare.rules#UpdateListRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.rules#ListsUpdateResponse",
-      "path": "/shapes/com.cloudflare.rules#UpdateListResponse"
     },
     {
       "op": "replace",

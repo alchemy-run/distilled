@@ -2,24 +2,9 @@
   "description": "Align logs#LogExplorerDatasetsListForZone with distilled cloudflare/logs listLogExplorerDatasetsForZone",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.logs#LogExplorerDatasetsListForZone",
-      "path": "/shapes/com.cloudflare.logs#ListLogExplorerDatasetsForZone"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.logs#LogExplorerDatasetsListForZoneRequest",
-      "path": "/shapes/com.cloudflare.logs#ListLogExplorerDatasetsForZoneRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.logs#ListLogExplorerDatasetsForZone/input/target",
       "value": "com.cloudflare.logs#ListLogExplorerDatasetsForZoneRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.logs#LogExplorerDatasetsListForZoneResponse",
-      "path": "/shapes/com.cloudflare.logs#ListLogExplorerDatasetsForZoneResponse"
     },
     {
       "op": "replace",

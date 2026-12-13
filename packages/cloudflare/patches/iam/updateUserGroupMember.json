@@ -2,24 +2,9 @@
   "description": "Align iam#UserGroupsMembersUpdate with distilled cloudflare/iam updateUserGroupMember",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.iam#UserGroupsMembersUpdate",
-      "path": "/shapes/com.cloudflare.iam#UpdateUserGroupMember"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.iam#UserGroupsMembersUpdateRequest",
-      "path": "/shapes/com.cloudflare.iam#UpdateUserGroupMemberRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.iam#UpdateUserGroupMember/input/target",
       "value": "com.cloudflare.iam#UpdateUserGroupMemberRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.iam#UserGroupsMembersUpdateResponse",
-      "path": "/shapes/com.cloudflare.iam#UpdateUserGroupMemberResponse"
     },
     {
       "op": "replace",

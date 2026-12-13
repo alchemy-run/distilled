@@ -103,57 +103,38 @@ export class Forbidden
 export interface CreateClientCertificateRequest {
   /** Identifier. */
   zoneId: string;
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr: string;
-  /** The number of days the Client Certificate will be valid after the issued_on date. */
   validityDays: number;
 }
-export interface CreateResponseCertificateAuthority {
+/** Certificate Authority used to issue the Client Certificate. */
+export interface TlsCertificatesAndHostnamesCertificateAuthority4 {
   id?: string | null | undefined;
   name?: string | null | undefined;
 }
-export type CreateResponseStatus =
+/** Client Certificates may be active or revoked, and the pending_reactivation or pending_revocation represent in-progress asynchronous transitions. */
+export type TlsCertificatesAndHostnamesStatus11 =
   | "active"
   | "pending_reactivation"
   | "pending_revocation"
   | "revoked";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateClientCertificateResponse {
-  /** Client Certificate Tag */
-  id?: string | null | undefined;
-  /** The Client Certificate PEM. */
   certificate?: string | null | undefined;
-  /** Certificate Authority used to issue the Client Certificate. */
-  certificateAuthority?: CreateResponseCertificateAuthority | null | undefined;
-  /** Common Name of the Client Certificate. */
+  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority4 | null | undefined;
   commonName?: string | null | undefined;
-  /** Country, provided by the CSR. */
   country?: string | null | undefined;
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr?: string | null | undefined;
-  /** Date that the Client Certificate expires. */
   expiresOn?: string | null | undefined;
-  /** Unique identifier of the Client Certificate. */
   fingerprintSha256?: string | null | undefined;
-  /** Date that the Client Certificate was issued by the Certificate Authority. */
+  id?: string | null | undefined;
   issuedOn?: string | null | undefined;
-  /** Location, provided by the CSR. */
   location?: string | null | undefined;
-  /** Organization, provided by the CSR. */
   organization?: string | null | undefined;
-  /** Organizational Unit, provided by the CSR. */
   organizationalUnit?: string | null | undefined;
-  /** The serial number on the created Client Certificate. */
   serialNumber?: string | null | undefined;
-  /** The type of hash used for the Client Certificate.. */
   signature?: string | null | undefined;
-  /** Subject Key Identifier. */
   ski?: string | null | undefined;
-  /** State, provided by the CSR. */
   state?: string | null | undefined;
-  /** Client Certificates may be active or revoked, and the pending_reactivation or pending_revocation represent in-progress asynchronous transitions. */
-  status?: CreateResponseStatus | null | undefined;
-  /** The number of days the Client Certificate will be valid after the issued_on date. */
+  status?: TlsCertificatesAndHostnamesStatus11 | null | undefined;
   validityDays?: number | null | undefined;
 }
 export interface DeleteClientCertificateRequest {
@@ -162,49 +143,24 @@ export interface DeleteClientCertificateRequest {
   /** Client Certificate Tag */
   clientCertificateId: string;
 }
-export type DeleteResponseCertificateAuthority = CreateResponseCertificateAuthority;
-export type DeleteResponseStatus =
-  | "active"
-  | "pending_reactivation"
-  | "pending_revocation"
-  | "revoked";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteClientCertificateResponse {
-  /** Client Certificate Tag */
-  id?: string | null | undefined;
-  /** The Client Certificate PEM. */
   certificate?: string | null | undefined;
-  /** Certificate Authority used to issue the Client Certificate. */
-  certificateAuthority?: CreateResponseCertificateAuthority | null | undefined;
-  /** Common Name of the Client Certificate. */
+  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority4 | null | undefined;
   commonName?: string | null | undefined;
-  /** Country, provided by the CSR. */
   country?: string | null | undefined;
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr?: string | null | undefined;
-  /** Date that the Client Certificate expires. */
   expiresOn?: string | null | undefined;
-  /** Unique identifier of the Client Certificate. */
   fingerprintSha256?: string | null | undefined;
-  /** Date that the Client Certificate was issued by the Certificate Authority. */
+  id?: string | null | undefined;
   issuedOn?: string | null | undefined;
-  /** Location, provided by the CSR. */
   location?: string | null | undefined;
-  /** Organization, provided by the CSR. */
   organization?: string | null | undefined;
-  /** Organizational Unit, provided by the CSR. */
   organizationalUnit?: string | null | undefined;
-  /** The serial number on the created Client Certificate. */
   serialNumber?: string | null | undefined;
-  /** The type of hash used for the Client Certificate.. */
   signature?: string | null | undefined;
-  /** Subject Key Identifier. */
   ski?: string | null | undefined;
-  /** State, provided by the CSR. */
   state?: string | null | undefined;
-  /** Client Certificates may be active or revoked, and the pending_reactivation or pending_revocation represent in-progress asynchronous transitions. */
-  status?: DeleteResponseStatus | null | undefined;
-  /** The number of days the Client Certificate will be valid after the issued_on date. */
+  status?: TlsCertificatesAndHostnamesStatus11 | null | undefined;
   validityDays?: number | null | undefined;
 }
 export interface GetClientCertificateRequest {
@@ -213,52 +169,28 @@ export interface GetClientCertificateRequest {
   /** Client Certificate Tag */
   clientCertificateId: string;
 }
-export type GetResponseCertificateAuthority = CreateResponseCertificateAuthority;
-export type GetResponseStatus =
-  | "active"
-  | "pending_reactivation"
-  | "pending_revocation"
-  | "revoked";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetClientCertificateResponse {
-  /** Client Certificate Tag */
-  id?: string | null | undefined;
-  /** The Client Certificate PEM. */
   certificate?: string | null | undefined;
-  /** Certificate Authority used to issue the Client Certificate. */
-  certificateAuthority?: CreateResponseCertificateAuthority | null | undefined;
-  /** Common Name of the Client Certificate. */
+  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority4 | null | undefined;
   commonName?: string | null | undefined;
-  /** Country, provided by the CSR. */
   country?: string | null | undefined;
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr?: string | null | undefined;
-  /** Date that the Client Certificate expires. */
   expiresOn?: string | null | undefined;
-  /** Unique identifier of the Client Certificate. */
   fingerprintSha256?: string | null | undefined;
-  /** Date that the Client Certificate was issued by the Certificate Authority. */
+  id?: string | null | undefined;
   issuedOn?: string | null | undefined;
-  /** Location, provided by the CSR. */
   location?: string | null | undefined;
-  /** Organization, provided by the CSR. */
   organization?: string | null | undefined;
-  /** Organizational Unit, provided by the CSR. */
   organizationalUnit?: string | null | undefined;
-  /** The serial number on the created Client Certificate. */
   serialNumber?: string | null | undefined;
-  /** The type of hash used for the Client Certificate.. */
   signature?: string | null | undefined;
-  /** Subject Key Identifier. */
   ski?: string | null | undefined;
-  /** State, provided by the CSR. */
   state?: string | null | undefined;
-  /** Client Certificates may be active or revoked, and the pending_reactivation or pending_revocation represent in-progress asynchronous transitions. */
-  status?: GetResponseStatus | null | undefined;
-  /** The number of days the Client Certificate will be valid after the issued_on date. */
+  status?: TlsCertificatesAndHostnamesStatus11 | null | undefined;
   validityDays?: number | null | undefined;
 }
-export type ListRequestStatus =
+/** Client Certitifcate Status to filter results by. */
+export type ListClientCertificatesRequestStatus =
   | "all"
   | "active"
   | "pending_reactivation"
@@ -267,65 +199,41 @@ export type ListRequestStatus =
 export interface ListClientCertificatesRequest {
   /** Identifier. */
   zoneId: string;
-  /** Limit to the number of records returned. */
-  limit?: number | undefined;
-  /** Offset the results. */
-  offset?: number | undefined;
+  /** Client Certitifcate Status to filter results by. */
+  status?: ListClientCertificatesRequestStatus | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of records per page. */
   perPage?: number | undefined;
-  /** Client Certitifcate Status to filter results by. */
-  status?: ListRequestStatus | (string & {}) | undefined;
+  /** Limit to the number of records returned. */
+  limit?: number | undefined;
+  /** Offset the results. */
+  offset?: number | undefined;
 }
-export type ListResultItemCertificateAuthority = CreateResponseCertificateAuthority;
-export type ListResultItemStatus =
-  | "active"
-  | "pending_reactivation"
-  | "pending_revocation"
-  | "revoked";
-export interface ListResultItem {
-  /** Client Certificate Tag */
-  id?: string | null | undefined;
-  /** The Client Certificate PEM. */
+export interface TlsCertificatesAndHostnamesClientCertificate {
   certificate?: string | null | undefined;
-  /** Certificate Authority used to issue the Client Certificate. */
-  certificateAuthority?: CreateResponseCertificateAuthority | null | undefined;
-  /** Common Name of the Client Certificate. */
+  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority4 | null | undefined;
   commonName?: string | null | undefined;
-  /** Country, provided by the CSR. */
   country?: string | null | undefined;
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr?: string | null | undefined;
-  /** Date that the Client Certificate expires. */
   expiresOn?: string | null | undefined;
-  /** Unique identifier of the Client Certificate. */
   fingerprintSha256?: string | null | undefined;
-  /** Date that the Client Certificate was issued by the Certificate Authority. */
+  id?: string | null | undefined;
   issuedOn?: string | null | undefined;
-  /** Location, provided by the CSR. */
   location?: string | null | undefined;
-  /** Organization, provided by the CSR. */
   organization?: string | null | undefined;
-  /** Organizational Unit, provided by the CSR. */
   organizationalUnit?: string | null | undefined;
-  /** The serial number on the created Client Certificate. */
   serialNumber?: string | null | undefined;
-  /** The type of hash used for the Client Certificate.. */
   signature?: string | null | undefined;
-  /** Subject Key Identifier. */
   ski?: string | null | undefined;
-  /** State, provided by the CSR. */
   state?: string | null | undefined;
-  /** Client Certificates may be active or revoked, and the pending_reactivation or pending_revocation represent in-progress asynchronous transitions. */
-  status?: ListResultItemStatus | null | undefined;
-  /** The number of days the Client Certificate will be valid after the issued_on date. */
+  status?: TlsCertificatesAndHostnamesStatus11 | null | undefined;
   validityDays?: number | null | undefined;
 }
-export type ListResultList = Array<ListResultItem>;
+export type ListClientCertificatesResponseBodyList =
+  Array<TlsCertificatesAndHostnamesClientCertificate>;
 export interface ListClientCertificatesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+  result: ListClientCertificatesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -336,53 +244,28 @@ export interface PatchClientCertificateRequest {
   clientCertificateId: string;
   reactivate?: boolean | undefined;
 }
-export type EditResponseCertificateAuthority = CreateResponseCertificateAuthority;
-export type EditResponseStatus =
-  | "active"
-  | "pending_reactivation"
-  | "pending_revocation"
-  | "revoked";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchClientCertificateResponse {
-  /** Client Certificate Tag */
-  id?: string | null | undefined;
-  /** The Client Certificate PEM. */
   certificate?: string | null | undefined;
-  /** Certificate Authority used to issue the Client Certificate. */
-  certificateAuthority?: CreateResponseCertificateAuthority | null | undefined;
-  /** Common Name of the Client Certificate. */
+  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority4 | null | undefined;
   commonName?: string | null | undefined;
-  /** Country, provided by the CSR. */
   country?: string | null | undefined;
-  /** The Certificate Signing Request (CSR). Must be newline-encoded. */
   csr?: string | null | undefined;
-  /** Date that the Client Certificate expires. */
   expiresOn?: string | null | undefined;
-  /** Unique identifier of the Client Certificate. */
   fingerprintSha256?: string | null | undefined;
-  /** Date that the Client Certificate was issued by the Certificate Authority. */
+  id?: string | null | undefined;
   issuedOn?: string | null | undefined;
-  /** Location, provided by the CSR. */
   location?: string | null | undefined;
-  /** Organization, provided by the CSR. */
   organization?: string | null | undefined;
-  /** Organizational Unit, provided by the CSR. */
   organizationalUnit?: string | null | undefined;
-  /** The serial number on the created Client Certificate. */
   serialNumber?: string | null | undefined;
-  /** The type of hash used for the Client Certificate.. */
   signature?: string | null | undefined;
-  /** Subject Key Identifier. */
   ski?: string | null | undefined;
-  /** State, provided by the CSR. */
   state?: string | null | undefined;
-  /** Client Certificates may be active or revoked, and the pending_reactivation or pending_revocation represent in-progress asynchronous transitions. */
-  status?: EditResponseStatus | null | undefined;
-  /** The number of days the Client Certificate will be valid after the issued_on date. */
+  status?: TlsCertificatesAndHostnamesStatus11 | null | undefined;
   validityDays?: number | null | undefined;
 }
 export type CreateClientCertificateError = Forbidden | CloudflareOpError;
-/** Create a new API Shield mTLS Client Certificate. */
+/** Create Client Certificate Create a new API Shield mTLS Client Certificate. */
 export const createClientCertificate: API.OperationMethod<
   CreateClientCertificateRequest,
   CreateClientCertificateResponse,
@@ -404,7 +287,7 @@ export type DeleteClientCertificateError =
   | ClientCertificateAlreadyRevoked
   | Forbidden
   | CloudflareOpError;
-/** Set a API Shield mTLS Client Certificate to pending_revocation status for processing to revoked status. */
+/** Revoke Client Certificate Set a API Shield mTLS Client Certificate to pending_revocation status for processing to revoked status. */
 export const deleteClientCertificate: API.OperationMethod<
   DeleteClientCertificateRequest,
   DeleteClientCertificateResponse,
@@ -422,7 +305,7 @@ export const deleteClientCertificate: API.OperationMethod<
 }));
 
 export type GetClientCertificateError = ClientCertificateNotFound | Forbidden | CloudflareOpError;
-/** Get Details for a single mTLS API Shield Client Certificate. */
+/** Client Certificate Details Get Details for a single mTLS API Shield Client Certificate. */
 export const getClientCertificate: API.OperationMethod<
   GetClientCertificateRequest,
   GetClientCertificateResponse,
@@ -440,13 +323,13 @@ export const getClientCertificate: API.OperationMethod<
 }));
 
 export type ListClientCertificatesError = Forbidden | CloudflareOpError;
-/** List all of your Zone's API Shield mTLS Client Certificates by Status and/or using Pagination. */
+/** List Client Certificates List all of your Zone's API Shield mTLS Client Certificates by Status and/or using Pagination. */
 export const listClientCertificates: API.PaginatedOperationMethod<
   ListClientCertificatesRequest,
   ListClientCertificatesResponse,
   ListClientCertificatesError,
   CloudflareOpContext,
-  ListResultItem
+  TlsCertificatesAndHostnamesClientCertificate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(20, __c5, 0) as any as S.Schema<ListClientCertificatesRequest>,
@@ -469,7 +352,7 @@ export const listClientCertificates: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchClientCertificateError = ClientCertificateNotFound | Forbidden | CloudflareOpError;
-/** If a API Shield mTLS Client Certificate is in a pending_revocation state, you may reactivate it with this endpoint. */
+/** Reactivate Client Certificate If a API Shield mTLS Client Certificate is in a pending_revocation state, you may reactivate it with this endpoint. */
 export const patchClientCertificate: API.OperationMethod<
   PatchClientCertificateRequest,
   PatchClientCertificateResponse,
@@ -509,7 +392,7 @@ function __c1(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseCertificateAuthority" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesCertificateAuthority4" });
   }
 }
 function __c2(j: number): any {
@@ -517,7 +400,6 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           certificate: S.optional(S.NullOr(S.String)),
           certificateAuthority: S.optional(
             S.NullOr(__S(4, __c1, 0)).pipe(T.Body("certificate_authority")),
@@ -527,6 +409,7 @@ function __c2(j: number): any {
           csr: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           fingerprintSha256: S.optional(S.NullOr(S.String).pipe(T.Body("fingerprint_sha256"))),
+          id: S.optional(S.NullOr(S.String)),
           issuedOn: S.optional(S.NullOr(S.String).pipe(T.Body("issued_on"))),
           location: S.optional(S.NullOr(S.String)),
           organization: S.optional(S.NullOr(S.String)),
@@ -585,11 +468,11 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          status: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/client_certificates", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -597,7 +480,6 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           certificate: S.optional(S.NullOr(S.String)),
           certificateAuthority: S.optional(
             S.NullOr(__S(4, __c1, 0)).pipe(T.Body("certificate_authority")),
@@ -607,6 +489,7 @@ function __c5(j: number): any {
           csr: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           fingerprintSha256: S.optional(S.NullOr(S.String).pipe(T.Body("fingerprint_sha256"))),
+          id: S.optional(S.NullOr(S.String)),
           issuedOn: S.optional(S.NullOr(S.String).pipe(T.Body("issued_on"))),
           location: S.optional(S.NullOr(S.String)),
           organization: S.optional(S.NullOr(S.String)),
@@ -618,7 +501,7 @@ function __c5(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           validityDays: S.optional(S.NullOr(S.Number).pipe(T.Body("validity_days"))),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesClientCertificate" });
     case 2:
       return S.Array(__S(21, __c5, 1));
     case 3:

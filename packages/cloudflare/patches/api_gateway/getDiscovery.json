@@ -2,24 +2,9 @@
   "description": "Align api_gateway#DiscoveryGet with distilled cloudflare/api-gateway getDiscovery",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.api_gateway#DiscoveryGet",
-      "path": "/shapes/com.cloudflare.api_gateway#GetDiscovery"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.api_gateway#DiscoveryGetRequest",
-      "path": "/shapes/com.cloudflare.api_gateway#GetDiscoveryRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.api_gateway#GetDiscovery/input/target",
       "value": "com.cloudflare.api_gateway#GetDiscoveryRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.api_gateway#DiscoveryGetResponse",
-      "path": "/shapes/com.cloudflare.api_gateway#GetDiscoveryResponse"
     },
     {
       "op": "replace",

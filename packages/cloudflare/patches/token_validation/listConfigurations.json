@@ -2,24 +2,9 @@
   "description": "Align token_validation#ConfigurationList with distilled cloudflare/token-validation listConfigurations",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.token_validation#ConfigurationList",
-      "path": "/shapes/com.cloudflare.token_validation#ListConfigurations"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.token_validation#ConfigurationListRequest",
-      "path": "/shapes/com.cloudflare.token_validation#ListConfigurationsRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.token_validation#ListConfigurations/input/target",
       "value": "com.cloudflare.token_validation#ListConfigurationsRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.token_validation#ConfigurationListResponse",
-      "path": "/shapes/com.cloudflare.token_validation#ListConfigurationsResponse"
     },
     {
       "op": "replace",

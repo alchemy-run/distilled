@@ -2,24 +2,9 @@
   "description": "Align zero_trust#TunnelsWarpConnectorConnectionsGet with distilled cloudflare/zero-trust getTunnelWarpConnectorConnection",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#TunnelsWarpConnectorConnectionsGet",
-      "path": "/shapes/com.cloudflare.zero_trust#GetTunnelWarpConnectorConnection"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#TunnelsWarpConnectorConnectionsGetRequest",
-      "path": "/shapes/com.cloudflare.zero_trust#GetTunnelWarpConnectorConnectionRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#GetTunnelWarpConnectorConnection/input/target",
       "value": "com.cloudflare.zero_trust#GetTunnelWarpConnectorConnectionRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#TunnelsWarpConnectorConnectionsGetResponse",
-      "path": "/shapes/com.cloudflare.zero_trust#GetTunnelWarpConnectorConnectionResponse"
     },
     {
       "op": "replace",

@@ -2,24 +2,9 @@
   "description": "Align pages#ProjectsDomainsList with distilled cloudflare/pages listProjectDomains",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.pages#ProjectsDomainsList",
-      "path": "/shapes/com.cloudflare.pages#ListProjectDomains"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.pages#ProjectsDomainsListRequest",
-      "path": "/shapes/com.cloudflare.pages#ListProjectDomainsRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.pages#ListProjectDomains/input/target",
       "value": "com.cloudflare.pages#ListProjectDomainsRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.pages#ProjectsDomainsListResponse",
-      "path": "/shapes/com.cloudflare.pages#ListProjectDomainsResponse"
     },
     {
       "op": "replace",

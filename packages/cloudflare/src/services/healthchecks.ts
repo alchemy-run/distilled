@@ -101,7 +101,8 @@ export class HealthcheckNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type CreateRequestCheckRegionsItem =
+/** WNAM: Western North America, ENAM: Eastern North America, WEU: Western Europe, EEU: Eastern Europe, NSAM: Northern South America, SSAM: Southern South America, OC: Oceania, ME: Middle East, NAF: North Africa, SAF: South Africa, IN: India, SEAS: South East Asia, NEAS: North East Asia, ALL_REGIONS: all regions (BUSINESS and ENTERPRISE customers only). */
+export type HealthchecksCheckRegionsItem =
   | "WNAM"
   | "ENAM"
   | "WEU"
@@ -116,315 +117,119 @@ export type CreateRequestCheckRegionsItem =
   | "SEAS"
   | "NEAS"
   | "ALL_REGIONS";
-export type CreateRequestCheckRegionsList = Array<CreateRequestCheckRegionsItem | (string & {})>;
-export type CreateRequestHttpConfigExpectedCodesList = Array<string>;
-export type CreateRequestHttpConfigHeaderValueList = Array<string>;
-export type CreateRequestHttpConfigHeaderMap = {
-  [key: string]: CreateRequestHttpConfigHeaderValueList | undefined;
+/** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
+export type HealthchecksCheckRegions = Array<HealthchecksCheckRegionsItem | (string & {})>;
+/** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
+export type HealthchecksHttpConfigExpectedCodesList = Array<string>;
+export type HealthchecksHttpConfigHeaderValueList = Array<string>;
+/** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
+export type HealthchecksHttpConfigHeaderMap = {
+  [key: string]: HealthchecksHttpConfigHeaderValueList | undefined;
 };
-export type CreateRequestHttpConfigMethod = "GET" | "HEAD";
-export interface CreateRequestHttpConfig {
+/** The HTTP method to use for the health check. */
+export type HealthchecksHttpConfigMethod = "GET" | "HEAD";
+/** Parameters specific to an HTTP or HTTPS health check. */
+export interface HealthchecksHttpConfig {
   /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | undefined;
+  allowInsecure?: boolean | null | undefined;
   /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | undefined;
+  expectedBody?: string | null | undefined;
   /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: CreateRequestHttpConfigExpectedCodesList | undefined;
+  expectedCodes?: HealthchecksHttpConfigExpectedCodesList | null | undefined;
   /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | undefined;
+  followRedirects?: boolean | null | undefined;
   /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: CreateRequestHttpConfigHeaderMap | undefined;
+  header?: HealthchecksHttpConfigHeaderMap | null | undefined;
   /** The HTTP method to use for the health check. */
-  method?: CreateRequestHttpConfigMethod | (string & {}) | undefined;
+  method?: HealthchecksHttpConfigMethod | (string & {}) | null | undefined;
   /** The endpoint path to health check against. */
-  path?: string | undefined;
+  path?: string | null | undefined;
   /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | undefined;
+  port?: number | null | undefined;
 }
-export type CreateRequestTcpConfigMethod = "connection_established";
-export interface CreateRequestTcpConfig {
+/** The TCP connection method to use for the health check. */
+export type HealthchecksTcpConfigMethod = "connection_established";
+/** Parameters specific to TCP health check. */
+export interface HealthchecksTcpConfig {
   /** The TCP connection method to use for the health check. */
-  method?: CreateRequestTcpConfigMethod | (string & {}) | undefined;
+  method?: HealthchecksTcpConfigMethod | (string & {}) | null | undefined;
   /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | undefined;
+  port?: number | null | undefined;
 }
 export interface CreateHealthcheckRequest {
   /** Identifier */
   zoneId: string;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address: string;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
-  name: string;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: CreateRequestCheckRegionsList | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | undefined;
-  /** A human-readable description of the health check. */
   description?: string | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: CreateRequestHttpConfig | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
   interval?: number | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  name: string;
   retries?: number | undefined;
-  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: CreateRequestTcpConfig | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | undefined;
 }
-export type CreateResponseCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type CreateResponseCheckRegionsList = Array<CreateResponseCheckRegionsItem>;
-export type CreateResponseHttpConfigExpectedCodesList = Array<string>;
-export type CreateResponseHttpConfigHeaderValueList = Array<string>;
-export type CreateResponseHttpConfigHeaderMap = {
-  [key: string]: CreateResponseHttpConfigHeaderValueList | undefined;
-};
-export type CreateResponseHttpConfigMethod = "GET" | "HEAD";
-export interface CreateResponseHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | null | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | null | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: CreateResponseHttpConfigExpectedCodesList | null | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | null | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: CreateResponseHttpConfigHeaderMap | null | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: CreateResponseHttpConfigMethod | null | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | null | undefined;
-}
-export type CreateResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
-export type CreateResponseTcpConfigMethod = "connection_established";
-export interface CreateResponseTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: CreateResponseTcpConfigMethod | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The current status of the origin server according to the health check. */
+export type HealthchecksStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
 export interface CreateHealthcheckResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: CreateResponseCheckRegionsList | null | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | null | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
-  /** A human-readable description of the health check. */
   description?: string | null | undefined;
-  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: CreateResponseHttpConfig | null | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
+  id?: string | null | undefined;
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  /** The current status of the origin server according to the health check. */
-  status?: CreateResponseStatus | null | undefined;
-  /** If suspended, no health checks are sent to the origin. */
+  status?: HealthchecksStatus | null | undefined;
   suspended?: boolean | null | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: CreateResponseTcpConfig | null | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | null | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
-}
-export type PreviewsCreateRequestCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type PreviewsCreateRequestCheckRegionsList = Array<
-  PreviewsCreateRequestCheckRegionsItem | (string & {})
->;
-export type PreviewsCreateRequestHttpConfigExpectedCodesList = Array<string>;
-export type PreviewsCreateRequestHttpConfigHeaderValueList = Array<string>;
-export type PreviewsCreateRequestHttpConfigHeaderMap = {
-  [key: string]: PreviewsCreateRequestHttpConfigHeaderValueList | undefined;
-};
-export type PreviewsCreateRequestHttpConfigMethod = "GET" | "HEAD";
-export interface PreviewsCreateRequestHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: PreviewsCreateRequestHttpConfigExpectedCodesList | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: PreviewsCreateRequestHttpConfigHeaderMap | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: PreviewsCreateRequestHttpConfigMethod | (string & {}) | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | undefined;
-}
-export type PreviewsCreateRequestTcpConfigMethod = "connection_established";
-export interface PreviewsCreateRequestTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: PreviewsCreateRequestTcpConfigMethod | (string & {}) | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | undefined;
 }
 export interface CreatePreviewRequest {
   /** Identifier */
   zoneId: string;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address: string;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
-  name: string;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: PreviewsCreateRequestCheckRegionsList | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | undefined;
-  /** A human-readable description of the health check. */
   description?: string | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: PreviewsCreateRequestHttpConfig | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
   interval?: number | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  name: string;
   retries?: number | undefined;
-  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: PreviewsCreateRequestTcpConfig | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | undefined;
 }
-export type PreviewsCreateResponseCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type PreviewsCreateResponseCheckRegionsList = Array<PreviewsCreateResponseCheckRegionsItem>;
-export type PreviewsCreateResponseHttpConfigExpectedCodesList = Array<string>;
-export type PreviewsCreateResponseHttpConfigHeaderValueList = Array<string>;
-export type PreviewsCreateResponseHttpConfigHeaderMap = {
-  [key: string]: PreviewsCreateResponseHttpConfigHeaderValueList | undefined;
-};
-export type PreviewsCreateResponseHttpConfigMethod = "GET" | "HEAD";
-export interface PreviewsCreateResponseHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | null | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | null | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: PreviewsCreateResponseHttpConfigExpectedCodesList | null | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | null | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: PreviewsCreateResponseHttpConfigHeaderMap | null | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: PreviewsCreateResponseHttpConfigMethod | null | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | null | undefined;
-}
-export type PreviewsCreateResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
-export type PreviewsCreateResponseTcpConfigMethod = "connection_established";
-export interface PreviewsCreateResponseTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: PreviewsCreateResponseTcpConfigMethod | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreatePreviewResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: PreviewsCreateResponseCheckRegionsList | null | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | null | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
-  /** A human-readable description of the health check. */
   description?: string | null | undefined;
-  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: PreviewsCreateResponseHttpConfig | null | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
+  id?: string | null | undefined;
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  /** The current status of the origin server according to the health check. */
-  status?: PreviewsCreateResponseStatus | null | undefined;
-  /** If suspended, no health checks are sent to the origin. */
+  status?: HealthchecksStatus | null | undefined;
   suspended?: boolean | null | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: PreviewsCreateResponseTcpConfig | null | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | null | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
 export interface DeleteHealthcheckRequest {
@@ -433,9 +238,7 @@ export interface DeleteHealthcheckRequest {
   /** Identifier */
   healthcheckId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteHealthcheckResponse {
-  /** Identifier */
   id?: string | null | undefined;
 }
 export interface DeletePreviewRequest {
@@ -444,9 +247,7 @@ export interface DeletePreviewRequest {
   /** Identifier */
   healthcheckId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeletePreviewResponse {
-  /** Identifier */
   id?: string | null | undefined;
 }
 export interface GetHealthcheckRequest {
@@ -455,89 +256,24 @@ export interface GetHealthcheckRequest {
   /** Identifier */
   healthcheckId: string;
 }
-export type GetResponseCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type GetResponseCheckRegionsList = Array<GetResponseCheckRegionsItem>;
-export type GetResponseHttpConfigExpectedCodesList = Array<string>;
-export type GetResponseHttpConfigHeaderValueList = Array<string>;
-export type GetResponseHttpConfigHeaderMap = {
-  [key: string]: GetResponseHttpConfigHeaderValueList | undefined;
-};
-export type GetResponseHttpConfigMethod = "GET" | "HEAD";
-export interface GetResponseHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | null | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | null | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: GetResponseHttpConfigExpectedCodesList | null | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | null | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: GetResponseHttpConfigHeaderMap | null | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: GetResponseHttpConfigMethod | null | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | null | undefined;
-}
-export type GetResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
-export type GetResponseTcpConfigMethod = "connection_established";
-export interface GetResponseTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: GetResponseTcpConfigMethod | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetHealthcheckResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: GetResponseCheckRegionsList | null | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | null | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
-  /** A human-readable description of the health check. */
   description?: string | null | undefined;
-  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: GetResponseHttpConfig | null | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
+  id?: string | null | undefined;
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  /** The current status of the origin server according to the health check. */
-  status?: GetResponseStatus | null | undefined;
-  /** If suspended, no health checks are sent to the origin. */
+  status?: HealthchecksStatus | null | undefined;
   suspended?: boolean | null | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: GetResponseTcpConfig | null | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | null | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
 export interface GetPreviewRequest {
@@ -546,89 +282,24 @@ export interface GetPreviewRequest {
   /** Identifier */
   healthcheckId: string;
 }
-export type PreviewsGetResponseCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type PreviewsGetResponseCheckRegionsList = Array<PreviewsGetResponseCheckRegionsItem>;
-export type PreviewsGetResponseHttpConfigExpectedCodesList = Array<string>;
-export type PreviewsGetResponseHttpConfigHeaderValueList = Array<string>;
-export type PreviewsGetResponseHttpConfigHeaderMap = {
-  [key: string]: PreviewsGetResponseHttpConfigHeaderValueList | undefined;
-};
-export type PreviewsGetResponseHttpConfigMethod = "GET" | "HEAD";
-export interface PreviewsGetResponseHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | null | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | null | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: PreviewsGetResponseHttpConfigExpectedCodesList | null | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | null | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: PreviewsGetResponseHttpConfigHeaderMap | null | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: PreviewsGetResponseHttpConfigMethod | null | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | null | undefined;
-}
-export type PreviewsGetResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
-export type PreviewsGetResponseTcpConfigMethod = "connection_established";
-export interface PreviewsGetResponseTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: PreviewsGetResponseTcpConfigMethod | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetPreviewResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: PreviewsGetResponseCheckRegionsList | null | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | null | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
-  /** A human-readable description of the health check. */
   description?: string | null | undefined;
-  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: PreviewsGetResponseHttpConfig | null | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
+  id?: string | null | undefined;
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  /** The current status of the origin server according to the health check. */
-  status?: PreviewsGetResponseStatus | null | undefined;
-  /** If suspended, no health checks are sent to the origin. */
+  status?: HealthchecksStatus | null | undefined;
   suspended?: boolean | null | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: PreviewsGetResponseTcpConfig | null | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | null | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
 export interface ListHealthchecksRequest {
@@ -639,427 +310,112 @@ export interface ListHealthchecksRequest {
   /** Maximum number of results per page. Must be a multiple of 5. */
   perPage?: number | undefined;
 }
-export type ListResultItemCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type ListResultItemCheckRegionsList = Array<ListResultItemCheckRegionsItem>;
-export type ListResultItemHttpConfigExpectedCodesList = Array<string>;
-export type ListResultItemHttpConfigHeaderValueList = Array<string>;
-export type ListResultItemHttpConfigHeaderMap = {
-  [key: string]: ListResultItemHttpConfigHeaderValueList | undefined;
-};
-export type ListResultItemHttpConfigMethod = "GET" | "HEAD";
-export interface ListResultItemHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | null | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | null | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: ListResultItemHttpConfigExpectedCodesList | null | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | null | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: ListResultItemHttpConfigHeaderMap | null | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: ListResultItemHttpConfigMethod | null | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | null | undefined;
-}
-export type ListResultItemStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
-export type ListResultItemTcpConfigMethod = "connection_established";
-export interface ListResultItemTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: ListResultItemTcpConfigMethod | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | null | undefined;
-}
-export interface ListResultItem {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** The hostname or IP address of the origin server to run health checks on. */
+export interface HealthchecksHealthchecks {
   address?: string | null | undefined;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: ListResultItemCheckRegionsList | null | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | null | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
-  /** A human-readable description of the health check. */
   description?: string | null | undefined;
-  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: ListResultItemHttpConfig | null | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
+  id?: string | null | undefined;
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  /** The current status of the origin server according to the health check. */
-  status?: ListResultItemStatus | null | undefined;
-  /** If suspended, no health checks are sent to the origin. */
+  status?: HealthchecksStatus | null | undefined;
   suspended?: boolean | null | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: ListResultItemTcpConfig | null | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | null | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
-export type ListResultList = Array<ListResultItem>;
+export type ListHealthchecksResponseBodyList = Array<HealthchecksHealthchecks>;
 export interface ListHealthchecksResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+  result: ListHealthchecksResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
-}
-export type EditRequestCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type EditRequestCheckRegionsList = Array<EditRequestCheckRegionsItem | (string & {})>;
-export type EditRequestHttpConfigExpectedCodesList = Array<string>;
-export type EditRequestHttpConfigHeaderValueList = Array<string>;
-export type EditRequestHttpConfigHeaderMap = {
-  [key: string]: EditRequestHttpConfigHeaderValueList | undefined;
-};
-export type EditRequestHttpConfigMethod = "GET" | "HEAD";
-export interface EditRequestHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: EditRequestHttpConfigExpectedCodesList | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: EditRequestHttpConfigHeaderMap | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: EditRequestHttpConfigMethod | (string & {}) | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | undefined;
-}
-export type EditRequestTcpConfigMethod = "connection_established";
-export interface EditRequestTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: EditRequestTcpConfigMethod | (string & {}) | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | undefined;
 }
 export interface PatchHealthcheckRequest {
   /** Identifier */
   zoneId: string;
   /** Identifier */
   healthcheckId: string;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address: string;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
-  name: string;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: EditRequestCheckRegionsList | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | undefined;
-  /** A human-readable description of the health check. */
   description?: string | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: EditRequestHttpConfig | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
   interval?: number | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  name: string;
   retries?: number | undefined;
-  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: EditRequestTcpConfig | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | undefined;
 }
-export type EditResponseCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type EditResponseCheckRegionsList = Array<EditResponseCheckRegionsItem>;
-export type EditResponseHttpConfigExpectedCodesList = Array<string>;
-export type EditResponseHttpConfigHeaderValueList = Array<string>;
-export type EditResponseHttpConfigHeaderMap = {
-  [key: string]: EditResponseHttpConfigHeaderValueList | undefined;
-};
-export type EditResponseHttpConfigMethod = "GET" | "HEAD";
-export interface EditResponseHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | null | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | null | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: EditResponseHttpConfigExpectedCodesList | null | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | null | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: EditResponseHttpConfigHeaderMap | null | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: EditResponseHttpConfigMethod | null | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | null | undefined;
-}
-export type EditResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
-export type EditResponseTcpConfigMethod = "connection_established";
-export interface EditResponseTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: EditResponseTcpConfigMethod | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchHealthcheckResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: EditResponseCheckRegionsList | null | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | null | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
-  /** A human-readable description of the health check. */
   description?: string | null | undefined;
-  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: EditResponseHttpConfig | null | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
+  id?: string | null | undefined;
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  /** The current status of the origin server according to the health check. */
-  status?: EditResponseStatus | null | undefined;
-  /** If suspended, no health checks are sent to the origin. */
+  status?: HealthchecksStatus | null | undefined;
   suspended?: boolean | null | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: EditResponseTcpConfig | null | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | null | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
-}
-export type UpdateRequestCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type UpdateRequestCheckRegionsList = Array<UpdateRequestCheckRegionsItem | (string & {})>;
-export type UpdateRequestHttpConfigExpectedCodesList = Array<string>;
-export type UpdateRequestHttpConfigHeaderValueList = Array<string>;
-export type UpdateRequestHttpConfigHeaderMap = {
-  [key: string]: UpdateRequestHttpConfigHeaderValueList | undefined;
-};
-export type UpdateRequestHttpConfigMethod = "GET" | "HEAD";
-export interface UpdateRequestHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: UpdateRequestHttpConfigExpectedCodesList | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: UpdateRequestHttpConfigHeaderMap | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: UpdateRequestHttpConfigMethod | (string & {}) | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | undefined;
-}
-export type UpdateRequestTcpConfigMethod = "connection_established";
-export interface UpdateRequestTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: UpdateRequestTcpConfigMethod | (string & {}) | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | undefined;
 }
 export interface UpdateHealthcheckRequest {
   /** Identifier */
   zoneId: string;
   /** Identifier */
   healthcheckId: string;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address: string;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
-  name: string;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: UpdateRequestCheckRegionsList | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | undefined;
-  /** A human-readable description of the health check. */
   description?: string | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: UpdateRequestHttpConfig | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
   interval?: number | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  name: string;
   retries?: number | undefined;
-  /** If suspended, no health checks are sent to the origin. */
   suspended?: boolean | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: UpdateRequestTcpConfig | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | undefined;
 }
-export type UpdateResponseCheckRegionsItem =
-  | "WNAM"
-  | "ENAM"
-  | "WEU"
-  | "EEU"
-  | "NSAM"
-  | "SSAM"
-  | "OC"
-  | "ME"
-  | "NAF"
-  | "SAF"
-  | "IN"
-  | "SEAS"
-  | "NEAS"
-  | "ALL_REGIONS";
-export type UpdateResponseCheckRegionsList = Array<UpdateResponseCheckRegionsItem>;
-export type UpdateResponseHttpConfigExpectedCodesList = Array<string>;
-export type UpdateResponseHttpConfigHeaderValueList = Array<string>;
-export type UpdateResponseHttpConfigHeaderMap = {
-  [key: string]: UpdateResponseHttpConfigHeaderValueList | undefined;
-};
-export type UpdateResponseHttpConfigMethod = "GET" | "HEAD";
-export interface UpdateResponseHttpConfig {
-  /** Do not validate the certificate when the health check uses HTTPS. */
-  allowInsecure?: boolean | null | undefined;
-  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. */
-  expectedBody?: string | null | undefined;
-  /** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check. */
-  expectedCodes?: UpdateResponseHttpConfigExpectedCodesList | null | undefined;
-  /** Follow redirects if the origin returns a 3xx status code. */
-  followRedirects?: boolean | null | undefined;
-  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. */
-  header?: UpdateResponseHttpConfigHeaderMap | null | undefined;
-  /** The HTTP method to use for the health check. */
-  method?: UpdateResponseHttpConfigMethod | null | undefined;
-  /** The endpoint path to health check against. */
-  path?: string | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS. */
-  port?: number | null | undefined;
-}
-export type UpdateResponseStatus = "unknown" | "healthy" | "unhealthy" | "suspended";
-export type UpdateResponseTcpConfigMethod = "connection_established";
-export interface UpdateResponseTcpConfig {
-  /** The TCP connection method to use for the health check. */
-  method?: UpdateResponseTcpConfigMethod | null | undefined;
-  /** Port number to connect to for the health check. Defaults to 80. */
-  port?: number | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateHealthcheckResponse {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** The hostname or IP address of the origin server to run health checks on. */
   address?: string | null | undefined;
-  /** A list of regions from which to run health checks. Null means Cloudflare will pick a default region. */
-  checkRegions?: UpdateResponseCheckRegionsList | null | undefined;
-  /** The number of consecutive fails required from a health check before changing the health to unhealthy. */
+  checkRegions?: HealthchecksCheckRegions | null | undefined;
   consecutiveFails?: number | null | undefined;
-  /** The number of consecutive successes required from a health check before changing the health to healthy. */
   consecutiveSuccesses?: number | null | undefined;
   createdOn?: string | null | undefined;
-  /** A human-readable description of the health check. */
   description?: string | null | undefined;
-  /** The current failure reason if status is unhealthy. */
   failureReason?: string | null | undefined;
-  /** Parameters specific to an HTTP or HTTPS health check. */
-  httpConfig?: UpdateResponseHttpConfig | null | undefined;
-  /** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. */
+  httpConfig?: HealthchecksHttpConfig | null | undefined;
+  id?: string | null | undefined;
   interval?: number | null | undefined;
   modifiedOn?: string | null | undefined;
-  /** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
-  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
-  /** The current status of the origin server according to the health check. */
-  status?: UpdateResponseStatus | null | undefined;
-  /** If suspended, no health checks are sent to the origin. */
+  status?: HealthchecksStatus | null | undefined;
   suspended?: boolean | null | undefined;
-  /** Parameters specific to TCP health check. */
-  tcpConfig?: UpdateResponseTcpConfig | null | undefined;
-  /** The timeout (in seconds) before marking the health check as failed. */
+  tcpConfig?: HealthchecksTcpConfig | null | undefined;
   timeout?: number | null | undefined;
-  /** The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'. */
   type?: string | null | undefined;
 }
 export type CreateHealthcheckError = HealthcheckAlreadyExists | Forbidden | CloudflareOpError;
-/** Create a new health check. */
+/** Create Health Check Create a new health check. */
 export const createHealthcheck: API.OperationMethod<
   CreateHealthcheckRequest,
   CreateHealthcheckResponse,
@@ -1067,7 +423,7 @@ export const createHealthcheck: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<CreateHealthcheckRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<CreateHealthcheckResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<CreateHealthcheckResponse>,
   errors: [HealthcheckAlreadyExists, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1077,15 +433,15 @@ export const createHealthcheck: API.OperationMethod<
 }));
 
 export type CreatePreviewError = CloudflareOpError;
-/** Create a new preview health check. */
+/** Create Preview Health Check Create a new preview health check. */
 export const createPreview: API.OperationMethod<
   CreatePreviewRequest,
   CreatePreviewResponse,
   CreatePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreatePreviewRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<CreatePreviewResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<CreatePreviewRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<CreatePreviewResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1095,15 +451,15 @@ export const createPreview: API.OperationMethod<
 }));
 
 export type DeleteHealthcheckError = HealthcheckNotFound | Forbidden | CloudflareOpError;
-/** Delete a health check. */
+/** Delete Health Check Delete a health check. */
 export const deleteHealthcheck: API.OperationMethod<
   DeleteHealthcheckRequest,
   DeleteHealthcheckResponse,
   DeleteHealthcheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DeleteHealthcheckRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<DeleteHealthcheckResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<DeleteHealthcheckRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteHealthcheckResponse>,
   errors: [HealthcheckNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1113,15 +469,15 @@ export const deleteHealthcheck: API.OperationMethod<
 }));
 
 export type DeletePreviewError = CloudflareOpError;
-/** Delete a health check. */
+/** Delete Preview Health Check Delete a health check. */
 export const deletePreview: API.OperationMethod<
   DeletePreviewRequest,
   DeletePreviewResponse,
   DeletePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DeletePreviewRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<DeletePreviewResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<DeletePreviewRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeletePreviewResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1131,15 +487,15 @@ export const deletePreview: API.OperationMethod<
 }));
 
 export type GetHealthcheckError = HealthcheckNotFound | Forbidden | CloudflareOpError;
-/** Fetch a single configured health check. */
+/** Health Check Details Fetch a single configured health check. */
 export const getHealthcheck: API.OperationMethod<
   GetHealthcheckRequest,
   GetHealthcheckResponse,
   GetHealthcheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetHealthcheckRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<GetHealthcheckResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetHealthcheckRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<GetHealthcheckResponse>,
   errors: [HealthcheckNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1149,15 +505,15 @@ export const getHealthcheck: API.OperationMethod<
 }));
 
 export type GetPreviewError = CloudflareOpError;
-/** Fetch a single configured health check preview. */
+/** Health Check Preview Details Fetch a single configured health check preview. */
 export const getPreview: API.OperationMethod<
   GetPreviewRequest,
   GetPreviewResponse,
   GetPreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetPreviewRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<GetPreviewResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetPreviewRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<GetPreviewResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1167,17 +523,17 @@ export const getPreview: API.OperationMethod<
 }));
 
 export type ListHealthchecksError = Forbidden | CloudflareOpError;
-/** List configured health checks. */
+/** List Health Checks List configured health checks. */
 export const listHealthchecks: API.PaginatedOperationMethod<
   ListHealthchecksRequest,
   ListHealthchecksResponse,
   ListHealthchecksError,
   CloudflareOpContext,
-  ListResultItem
+  HealthchecksHealthchecks
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<ListHealthchecksRequest>,
-    output: __S(99, __c12, 3) as any as S.Schema<ListHealthchecksResponse>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListHealthchecksRequest>,
+    output: __S(91, __c11, 3) as any as S.Schema<ListHealthchecksResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1196,7 +552,7 @@ export const listHealthchecks: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchHealthcheckError = CloudflareOpError;
-/** Patch a configured health check. */
+/** Patch Health Check Patch a configured health check. */
 export const patchHealthcheck: API.OperationMethod<
   PatchHealthcheckRequest,
   PatchHealthcheckResponse,
@@ -1204,7 +560,7 @@ export const patchHealthcheck: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<PatchHealthcheckRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<PatchHealthcheckResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<PatchHealthcheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1214,7 +570,7 @@ export const patchHealthcheck: API.OperationMethod<
 }));
 
 export type UpdateHealthcheckError = HealthcheckNotFound | Forbidden | CloudflareOpError;
-/** Update a configured health check. */
+/** Update Health Check Update a configured health check. */
 export const updateHealthcheck: API.OperationMethod<
   UpdateHealthcheckRequest,
   UpdateHealthcheckResponse,
@@ -1222,7 +578,7 @@ export const updateHealthcheck: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<UpdateHealthcheckRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<UpdateHealthcheckResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<UpdateHealthcheckResponse>,
   errors: [HealthcheckNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1240,16 +596,16 @@ function __c0(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           healthcheckId: S.String.pipe(T.Label("healthcheck_id")),
           address: S.String,
-          name: S.String,
-          checkRegions: S.optional(__S(40, __c5, 0).pipe(T.Body("check_regions"))),
+          checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
           consecutiveFails: S.optional(S.Number.pipe(T.Body("consecutive_fails"))),
           consecutiveSuccesses: S.optional(S.Number.pipe(T.Body("consecutive_successes"))),
           description: S.optional(S.String),
-          httpConfig: S.optional(__S(24, __c3, 0).pipe(T.Body("http_config"))),
+          httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
           interval: S.optional(S.Number),
+          name: S.String,
           retries: S.optional(S.Number),
           suspended: S.optional(S.Boolean),
-          tcpConfig: S.optional(__S(25, __c3, 1).pipe(T.Body("tcp_config"))),
+          tcpConfig: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("tcp_config"))),
           timeout: S.optional(S.Number),
           type: S.optional(S.String),
         })
@@ -1272,16 +628,16 @@ function __c1(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           healthcheckId: S.String.pipe(T.Label("healthcheck_id")),
           address: S.String,
-          name: S.String,
-          checkRegions: S.optional(__S(40, __c5, 0).pipe(T.Body("check_regions"))),
+          checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
           consecutiveFails: S.optional(S.Number.pipe(T.Body("consecutive_fails"))),
           consecutiveSuccesses: S.optional(S.Number.pipe(T.Body("consecutive_successes"))),
           description: S.optional(S.String),
-          httpConfig: S.optional(__S(24, __c3, 0).pipe(T.Body("http_config"))),
+          httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
           interval: S.optional(S.Number),
+          name: S.String,
           retries: S.optional(S.Number),
           suspended: S.optional(S.Boolean),
-          tcpConfig: S.optional(__S(25, __c3, 1).pipe(T.Body("tcp_config"))),
+          tcpConfig: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("tcp_config"))),
           timeout: S.optional(S.Number),
           type: S.optional(S.String),
         })
@@ -1303,16 +659,16 @@ function __c2(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           address: S.String,
-          name: S.String,
-          checkRegions: S.optional(__S(40, __c5, 0).pipe(T.Body("check_regions"))),
+          checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
           consecutiveFails: S.optional(S.Number.pipe(T.Body("consecutive_fails"))),
           consecutiveSuccesses: S.optional(S.Number.pipe(T.Body("consecutive_successes"))),
           description: S.optional(S.String),
-          httpConfig: S.optional(__S(24, __c3, 0).pipe(T.Body("http_config"))),
+          httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
           interval: S.optional(S.Number),
+          name: S.String,
           retries: S.optional(S.Number),
           suspended: S.optional(S.Boolean),
-          tcpConfig: S.optional(__S(25, __c3, 1).pipe(T.Body("tcp_config"))),
+          tcpConfig: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("tcp_config"))),
           timeout: S.optional(S.Number),
           type: S.optional(S.String),
         })
@@ -1326,33 +682,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowInsecure: S.optional(S.Boolean.pipe(T.Body("allow_insecure"))),
-          expectedBody: S.optional(S.String.pipe(T.Body("expected_body"))),
-          expectedCodes: S.optional(__S(41, __c5, 1).pipe(T.Body("expected_codes"))),
-          followRedirects: S.optional(S.Boolean.pipe(T.Body("follow_redirects"))),
-          header: S.optional(__S(42, __c5, 2)),
-          method: S.optional(S.String),
-          path: S.optional(S.String),
-          port: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateRequestHttpConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          method: S.optional(S.String),
-          port: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateRequestTcpConfig" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           address: S.optional(S.NullOr(S.String)),
-          checkRegions: S.optional(S.NullOr(__S(40, __c5, 0)).pipe(T.Body("check_regions"))),
+          checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
           consecutiveFails: S.optional(S.NullOr(S.Number).pipe(T.Body("consecutive_fails"))),
           consecutiveSuccesses: S.optional(
             S.NullOr(S.Number).pipe(T.Body("consecutive_successes")),
@@ -1360,67 +691,68 @@ function __c4(j: number): any {
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           description: S.optional(S.NullOr(S.String)),
           failureReason: S.optional(S.NullOr(S.String).pipe(T.Body("failure_reason"))),
-          httpConfig: S.optional(S.NullOr(__S(43, __c5, 3)).pipe(T.Body("http_config"))),
+          httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
+          id: S.optional(S.NullOr(S.String)),
           interval: S.optional(S.NullOr(S.Number)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
           retries: S.optional(S.NullOr(S.Number)),
           status: S.optional(S.NullOr(S.String)),
           suspended: S.optional(S.NullOr(S.Boolean)),
-          tcpConfig: S.optional(S.NullOr(__S(44, __c5, 4)).pipe(T.Body("tcp_config"))),
+          tcpConfig: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("tcp_config"))),
           timeout: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateHealthcheckResponse" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.Array(S.String);
     case 2:
-      return S.Record(S.String, __S(41, __c5, 1));
+      return S.Record(S.String, __S(33, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           allowInsecure: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_insecure"))),
           expectedBody: S.optional(S.NullOr(S.String).pipe(T.Body("expected_body"))),
-          expectedCodes: S.optional(S.NullOr(__S(41, __c5, 1)).pipe(T.Body("expected_codes"))),
+          expectedCodes: S.optional(S.NullOr(__S(33, __c4, 1)).pipe(T.Body("expected_codes"))),
           followRedirects: S.optional(S.NullOr(S.Boolean).pipe(T.Body("follow_redirects"))),
-          header: S.optional(S.NullOr(__S(42, __c5, 2))),
+          header: S.optional(S.NullOr(__S(34, __c4, 2))),
           method: S.optional(S.NullOr(S.String)),
           path: S.optional(S.NullOr(S.String)),
           port: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "CreateResponseHttpConfig" });
+      ).annotate({ identifier: "HealthchecksHttpConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           method: S.optional(S.NullOr(S.String)),
           port: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "CreateResponseTcpConfig" });
+      ).annotate({ identifier: "HealthchecksTcpConfig" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           address: S.String,
-          name: S.String,
-          checkRegions: S.optional(__S(40, __c5, 0).pipe(T.Body("check_regions"))),
+          checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
           consecutiveFails: S.optional(S.Number.pipe(T.Body("consecutive_fails"))),
           consecutiveSuccesses: S.optional(S.Number.pipe(T.Body("consecutive_successes"))),
           description: S.optional(S.String),
-          httpConfig: S.optional(__S(24, __c3, 0).pipe(T.Body("http_config"))),
+          httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
           interval: S.optional(S.Number),
+          name: S.String,
           retries: S.optional(S.Number),
           suspended: S.optional(S.Boolean),
-          tcpConfig: S.optional(__S(25, __c3, 1).pipe(T.Body("tcp_config"))),
+          tcpConfig: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("tcp_config"))),
           timeout: S.optional(S.Number),
           type: S.optional(S.String),
         })
@@ -1429,7 +761,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreatePreviewRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1448,7 +780,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteHealthcheckRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1458,7 +790,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteHealthcheckResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1477,7 +809,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeletePreviewRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1496,7 +828,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetHealthcheckRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1515,7 +847,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetPreviewRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1530,9 +862,8 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           address: S.optional(S.NullOr(S.String)),
-          checkRegions: S.optional(S.NullOr(__S(40, __c5, 0)).pipe(T.Body("check_regions"))),
+          checkRegions: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("check_regions"))),
           consecutiveFails: S.optional(S.NullOr(S.Number).pipe(T.Body("consecutive_fails"))),
           consecutiveSuccesses: S.optional(
             S.NullOr(S.Number).pipe(T.Body("consecutive_successes")),
@@ -1540,24 +871,25 @@ function __c12(j: number): any {
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           description: S.optional(S.NullOr(S.String)),
           failureReason: S.optional(S.NullOr(S.String).pipe(T.Body("failure_reason"))),
-          httpConfig: S.optional(S.NullOr(__S(43, __c5, 3)).pipe(T.Body("http_config"))),
+          httpConfig: S.optional(S.NullOr(__S(35, __c4, 3)).pipe(T.Body("http_config"))),
+          id: S.optional(S.NullOr(S.String)),
           interval: S.optional(S.NullOr(S.Number)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
           retries: S.optional(S.NullOr(S.Number)),
           status: S.optional(S.NullOr(S.String)),
           suspended: S.optional(S.NullOr(S.Boolean)),
-          tcpConfig: S.optional(S.NullOr(__S(44, __c5, 4)).pipe(T.Body("tcp_config"))),
+          tcpConfig: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("tcp_config"))),
           timeout: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "HealthchecksHealthchecks" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(98, __c12, 2).pipe(T.EnvelopePayload()),
+          result: __S(90, __c11, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListHealthchecksResponse" });

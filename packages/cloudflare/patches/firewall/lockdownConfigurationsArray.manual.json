@@ -7,7 +7,7 @@
       "value": {
         "type": "list",
         "member": {
-          "target": "com.cloudflare.firewall#LockdownsCreateRequestConfigurations"
+          "target": "com.cloudflare.firewall#FirewallConfigurations"
         }
       }
     },
@@ -28,7 +28,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#LockdownsListResultItem/members/configurations/target",
+      "path": "/shapes/com.cloudflare.firewall#FirewallZonelockdown/members/configurations/target",
       "value": "com.cloudflare.firewall#LockdownConfigurationsList"
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.firewall#LockdownsListResultItem/members/priority",
+      "path": "/shapes/com.cloudflare.firewall#FirewallZonelockdown/members/priority",
       "value": {
         "target": "smithy.api#Integer",
         "traits": {

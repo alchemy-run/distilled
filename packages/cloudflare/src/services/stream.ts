@@ -181,21 +181,16 @@ export interface CopyAudioTrackRequest {
   accountId: string;
   /** A Cloudflare-generated unique identifier for a media item. */
   identifier: string;
-  /** A string to uniquely identify the track amongst other audio track labels for the specified video. */
   label: string;
   /** An audio track URL. The server must be publicly routable and support `HTTP HEAD` requests and `HTTP GET` range requests. The server should respond to `HTTP HEAD` requests with a `content-range` header that includes the size of the file. */
   url?: string | undefined;
 }
-export type AudioTracksCopyResponseStatus = "queued" | "ready" | "error";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Specifies the processing status of the video. */
+export type StreamAudioState = "queued" | "ready" | "error";
 export interface CopyAudioTrackResponse {
-  /** Denotes whether the audio track will be played by default in a player. */
   default?: boolean | null | undefined;
-  /** A string to uniquely identify the track amongst other audio track labels for the specified video. */
   label?: string | null | undefined;
-  /** Specifies the processing status of the video. */
-  status?: AudioTracksCopyResponseStatus | null | undefined;
-  /** A Cloudflare-generated unique identifier for a media item. */
+  status?: StreamAudioState | null | undefined;
   uid?: string | null | undefined;
 }
 export interface CreateCaptionLanguageRequest {
@@ -206,67 +201,56 @@ export interface CreateCaptionLanguageRequest {
   /** The language tag in BCP 47 format. */
   language: string;
 }
-export type CaptionsLanguageCreateResponseStatus = "ready" | "inprogress" | "error";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The status of a generated caption. */
+export type StreamCaptionStatus = "ready" | "inprogress" | "error";
 export interface CreateCaptionLanguageResponse {
-  /** Whether the caption was generated via AI. */
   generated?: boolean | null | undefined;
-  /** The language label displayed in the native language to users. */
   label?: string | null | undefined;
-  /** The language tag in BCP 47 format. */
   language?: string | null | undefined;
-  /** The status of a generated caption. */
-  status?: CaptionsLanguageCreateResponseStatus | null | undefined;
+  status?: StreamCaptionStatus | null | undefined;
 }
-export type ClipCreateRequestAllowedOriginsList = Array<string>;
-export interface ClipCreateRequestWatermark {
+/** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
+export type StreamAllowedOrigins = Array<string>;
+export interface StreamWatermarkAtUpload {
   /** The unique identifier for the watermark profile. */
   uid?: string | undefined;
 }
 export interface CreateClipRequest {
   /** The account identifier tag. */
   accountId: string;
-  /** The unique video identifier (UID). */
+  allowedOrigins?: StreamAllowedOrigins | undefined;
   clippedFromVideoUID: string;
-  /** Specifies the end time for the video clip in seconds. */
-  endTimeSeconds: number;
-  /** Specifies the start time for the video clip in seconds. */
-  startTimeSeconds: number;
-  /** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
-  allowedOrigins?: ClipCreateRequestAllowedOriginsList | undefined;
-  /** A user-defined identifier for the media creator. */
   creator?: string | undefined;
+  endTimeSeconds: number;
   /** A video's URL. Preferred over 'url'. */
   input?: string | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing videos. */
   meta?: unknown | undefined;
   /** A name for the video. */
   name?: string | undefined;
-  /** Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video. */
   requireSignedURLs?: boolean | undefined;
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
-  scheduledDeletion?: string | undefined;
-  /** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. */
+  scheduledDeletion?: string | null | undefined;
+  startTimeSeconds: number;
   thumbnailTimestampPct?: number | undefined;
   /** A video's URL (legacy field, use 'input' instead). */
   url?: string | undefined;
-  watermark?: ClipCreateRequestWatermark | undefined;
+  watermark?: StreamWatermarkAtUpload | undefined;
 }
-export type ClipCreateResponseAllowedOriginsList = Array<string>;
-export type ClipCreateResponseEncodingMode = "default" | "previewFirst";
-export interface ClipCreateResponseInput {
+/** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
+export type StreamEncodingMode = "default" | "previewFirst";
+export interface StreamInput {
   /** The video height in pixels. A value of `-1` means the height is unknown. The value becomes available after the upload and before the video is ready. */
   height?: number | null | undefined;
   /** The video width in pixels. A value of `-1` means the width is unknown. The value becomes available after the upload and before the video is ready. */
   width?: number | null | undefined;
 }
-export interface ClipCreateResponsePlayback {
+export interface StreamPlayback {
   /** DASH Media Presentation Description for the video. */
   dash?: string | null | undefined;
   /** The HLS manifest for the video. */
   hls?: string | null | undefined;
 }
-export type ClipCreateResponsePreviewStatus =
+/** Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`. */
+export type StreamPreviewStatus =
   | "pending"
   | "ready"
   | "error"
@@ -278,14 +262,16 @@ export type ClipCreateResponsePreviewStatus =
   | "not-eligible-gop"
   | "not-eligible-pixel-format"
   | "not-eligible-edit-list";
-export interface ClipCreateResponsePublicDetails {
+/** Public details for the video including title, share link, channel link, and logo. */
+export interface CreateClipResponsePublicDetails {
   channelLink?: string | null | undefined;
   logo?: string | null | undefined;
   mediaId?: number | null | undefined;
   shareLink?: string | null | undefined;
   title?: string | null | undefined;
 }
-export type ClipCreateResponseStatusState =
+/** Specifies the processing status for all quality levels for a video. */
+export type StreamMediaState =
   | "pendingupload"
   | "downloading"
   | "queued"
@@ -293,260 +279,141 @@ export type ClipCreateResponseStatusState =
   | "ready"
   | "error"
   | "live-inprogress";
-export interface ClipCreateResponseStatus {
-  /** Specifies why the video failed to encode. This field is empty if the video is not in an `error` state. Preferred for programmatic use. */
+/** Specifies a detailed status for a video. If the `state` is `inprogress` or `error`, the `step` field returns `encoding` or `manifest`. If the `state` is `inprogress`, `pctComplete` returns a number between 0 and 100 to indicate the approximate percent of completion. If the `state` is `error`, `errorReasonCode` and `errorReasonText` provide additional details. */
+export interface StreamMediaStatus {
   errorReasonCode?: string | null | undefined;
-  /** Specifies why the video failed to encode using a human readable error message in English. This field is empty if the video is not in an `error` state. */
   errorReasonText?: string | null | undefined;
-  /** Indicates the progress as a percentage between 0 and 100. */
   pctComplete?: string | null | undefined;
-  /** Specifies the processing status for all quality levels for a video. */
-  state?: ClipCreateResponseStatusState | null | undefined;
+  state?: StreamMediaState | null | undefined;
 }
-export interface ClipCreateResponseWatermark {
-  /** The date and a time a watermark profile was created. */
+export interface StreamWatermarks {
   created?: string | null | undefined;
-  /** The source URL for a downloaded image. If the watermark profile was created via direct upload, this field is null. */
   downloadedFrom?: string | null | undefined;
-  /** The height of the image in pixels. */
   height?: number | null | undefined;
-  /** A short description of the watermark profile. */
   name?: string | null | undefined;
-  /** The translucency of the image. A value of `0.0` makes the image completely transparent, and `1.0` makes the image completely opaque. Note that if the image is already semi-transparent, setting this to `1.0` will not make the image completely opaque. */
   opacity?: number | null | undefined;
-  /** The whitespace between the adjacent edges (determined by position) of the video and the image. `0.0` indicates no padding, and `1.0` indicates a fully padded video width or length, as determined by the algorithm. */
   padding?: number | null | undefined;
-  /** The location of the image. Valid positions are: `upperRight`, `upperLeft`, `lowerLeft`, `lowerRight`, and `center`. Note that `center` ignores the `padding` parameter. */
   position?: string | null | undefined;
-  /** The size of the image relative to the overall size of the video. This parameter will adapt to horizontal and vertical videos automatically. `0.0` indicates no scaling (use the size of the image as-is), and `1.0` fills the entire video. */
   scale?: number | null | undefined;
-  /** The size of the image in bytes. */
   size?: number | null | undefined;
-  /** The unique identifier for a watermark profile. */
   uid?: string | null | undefined;
-  /** The width of the image in pixels. */
   width?: number | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateClipResponse {
-  /** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
-  allowedOrigins?: ClipCreateResponseAllowedOriginsList | null | undefined;
+  allowedOrigins?: StreamAllowedOrigins | null | undefined;
   /** The unique identifier of the source video this video was clipped from. */
   clippedFrom?: string | null | undefined;
-  /** The date and time the media item was created. */
   created?: string | null | undefined;
-  /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
   /** The account's unique customer code. */
   customerCode?: string | null | undefined;
-  /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
-  /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
-  encodingMode?: ClipCreateResponseEncodingMode | null | undefined;
-  input?: ClipCreateResponseInput | null | undefined;
-  /** The live input ID used to upload a video with Stream Live. */
+  encodingMode?: StreamEncodingMode | null | undefined;
+  input?: StreamInput | null | undefined;
   liveInput?: string | null | undefined;
-  /** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown. */
   maxDurationSeconds?: number | null | undefined;
   /** The maximum size in bytes for the video upload. */
   maxSizeBytes?: number | null | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing videos. */
   meta?: unknown | null | undefined;
-  /** The date and time the media item was last modified. */
   modified?: string | null | undefined;
-  playback?: ClipCreateResponsePlayback | null | undefined;
-  /** The video's preview page URI. This field is omitted until encoding is complete. */
+  playback?: StreamPlayback | null | undefined;
   preview?: string | null | undefined;
-  /** Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`. */
-  previewStatus?: ClipCreateResponsePreviewStatus | null | undefined;
+  previewStatus?: StreamPreviewStatus | null | undefined;
   /** Public details for the video including title, share link, channel link, and logo. */
-  publicDetails?: ClipCreateResponsePublicDetails | null | undefined;
-  /** Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
+  publicDetails?: CreateClipResponsePublicDetails | null | undefined;
   readyToStream?: boolean | null | undefined;
-  /** Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
   readyToStreamAt?: string | null | undefined;
-  /** Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video. */
   requireSignedURLs?: boolean | null | undefined;
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
   scheduledDeletion?: string | null | undefined;
-  /** The size of the media item in bytes. */
   size?: number | null | undefined;
-  /** Specifies a detailed status for a video. If the `state` is `inprogress` or `error`, the `step` field returns `encoding` or `manifest`. If the `state` is `inprogress`, `pctComplete` returns a number between 0 and 100 to indicate the approximate percent of completion. If the `state` is `error`, `errorReasonCode` and `errorReasonText` provide additional details. */
-  status?: ClipCreateResponseStatus | null | undefined;
-  /** The media item's thumbnail URI. This field is omitted until encoding is complete. */
+  status?: StreamMediaStatus | null | undefined;
   thumbnail?: string | null | undefined;
-  /** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. */
   thumbnailTimestampPct?: number | null | undefined;
-  /** A Cloudflare-generated unique identifier for a media item. */
   uid?: string | null | undefined;
-  /** The date and time the media item was uploaded. */
-  uploaded?: string | null | undefined;
-  /** The date and time when the video upload URL is no longer valid for direct user uploads. */
   uploadExpiry?: string | null | undefined;
-  watermark?: ClipCreateResponseWatermark | null | undefined;
+  uploaded?: string | null | undefined;
+  watermark?: StreamWatermarks | null | undefined;
 }
-export type CopyCreateRequestAllowedOriginsList = Array<string>;
-export type CopyCreateRequestEncodingMode = "default" | "previewFirst";
-export type CopyCreateRequestWatermark = ClipCreateRequestWatermark;
 export interface CreateCopyRequest {
   /** The account identifier tag. */
   accountId: string;
-  /** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
-  allowedOrigins?: CopyCreateRequestAllowedOriginsList | undefined;
   /** A user-defined identifier for the media creator. */
+  uploadCreator?: string | undefined;
+  allowedOrigins?: StreamAllowedOrigins | undefined;
   creator?: string | undefined;
-  /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
-  encodingMode?: CopyCreateRequestEncodingMode | (string & {}) | undefined;
+  encodingMode?: StreamEncodingMode | (string & {}) | undefined;
   /** A video's URL. The server must be publicly routable and support `HTTP HEAD` requests and `HTTP GET` range requests. The server should respond to `HTTP HEAD` requests with a `content-range` header that includes the size of the file. This is the preferred field over `url`. */
   input?: string | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing videos. */
   meta?: unknown | undefined;
   /** A video's name. Used for legacy compatibility. */
   name?: string | undefined;
-  /** Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video. */
   requireSignedURLs?: boolean | undefined;
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
-  scheduledDeletion?: string | undefined;
-  /** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. */
+  scheduledDeletion?: string | null | undefined;
   thumbnailTimestampPct?: number | undefined;
   /** A video's URL. The server must be publicly routable and support `HTTP HEAD` requests and `HTTP GET` range requests. The server should respond to `HTTP HEAD` requests with a `content-range` header that includes the size of the file. This field is deprecated in favor of `input`. */
   url?: string | undefined;
-  watermark?: ClipCreateRequestWatermark | undefined;
-  /** A user-defined identifier for the media creator. */
-  uploadCreator?: string | undefined;
+  watermark?: StreamWatermarkAtUpload | undefined;
 }
-export type CopyCreateResponseAllowedOriginsList = Array<string>;
-export type CopyCreateResponseEncodingMode = "default" | "previewFirst";
-export type CopyCreateResponseInput = ClipCreateResponseInput;
-export type CopyCreateResponsePlayback = ClipCreateResponsePlayback;
-export type CopyCreateResponsePreviewStatus =
-  | "pending"
-  | "ready"
-  | "error"
-  | "not-eligible-container"
-  | "not-eligible-video-codec"
-  | "not-eligible-audio-codec"
-  | "not-eligible-resolution"
-  | "not-eligible-bitrate"
-  | "not-eligible-gop"
-  | "not-eligible-pixel-format"
-  | "not-eligible-edit-list";
-export type CopyCreateResponsePublicDetails = ClipCreateResponsePublicDetails;
-export type CopyCreateResponseStatusState =
-  | "pendingupload"
-  | "downloading"
-  | "queued"
-  | "inprogress"
-  | "ready"
-  | "error"
-  | "live-inprogress";
-export interface CopyCreateResponseStatus {
-  /** Specifies why the video failed to encode. This field is empty if the video is not in an `error` state. Preferred for programmatic use. */
-  errorReasonCode?: string | null | undefined;
-  /** Specifies why the video failed to encode using a human readable error message in English. This field is empty if the video is not in an `error` state. */
-  errorReasonText?: string | null | undefined;
-  /** Indicates the progress as a percentage between 0 and 100. */
-  pctComplete?: string | null | undefined;
-  /** Specifies the processing status for all quality levels for a video. */
-  state?: CopyCreateResponseStatusState | null | undefined;
-}
-export type CopyCreateResponseWatermark = ClipCreateResponseWatermark;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Public details for the video including title, share link, channel link, and logo. */
+export type CreateCopyResponsePublicDetails = CreateClipResponsePublicDetails;
 export interface CreateCopyResponse {
-  /** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
-  allowedOrigins?: CopyCreateResponseAllowedOriginsList | null | undefined;
+  allowedOrigins?: StreamAllowedOrigins | null | undefined;
   /** The unique identifier of the source video this video was clipped from. */
   clippedFrom?: string | null | undefined;
-  /** The date and time the media item was created. */
   created?: string | null | undefined;
-  /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
   /** The account's unique customer code. */
   customerCode?: string | null | undefined;
-  /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
-  /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
-  encodingMode?: CopyCreateResponseEncodingMode | null | undefined;
-  input?: ClipCreateResponseInput | null | undefined;
-  /** The live input ID used to upload a video with Stream Live. */
+  encodingMode?: StreamEncodingMode | null | undefined;
+  input?: StreamInput | null | undefined;
   liveInput?: string | null | undefined;
-  /** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown. */
   maxDurationSeconds?: number | null | undefined;
   /** The maximum size in bytes for the video upload. */
   maxSizeBytes?: number | null | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing videos. */
   meta?: unknown | null | undefined;
-  /** The date and time the media item was last modified. */
   modified?: string | null | undefined;
-  playback?: ClipCreateResponsePlayback | null | undefined;
-  /** The video's preview page URI. This field is omitted until encoding is complete. */
+  playback?: StreamPlayback | null | undefined;
   preview?: string | null | undefined;
-  /** Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`. */
-  previewStatus?: CopyCreateResponsePreviewStatus | null | undefined;
+  previewStatus?: StreamPreviewStatus | null | undefined;
   /** Public details for the video including title, share link, channel link, and logo. */
-  publicDetails?: ClipCreateResponsePublicDetails | null | undefined;
-  /** Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
+  publicDetails?: CreateClipResponsePublicDetails | null | undefined;
   readyToStream?: boolean | null | undefined;
-  /** Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
   readyToStreamAt?: string | null | undefined;
-  /** Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video. */
   requireSignedURLs?: boolean | null | undefined;
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
   scheduledDeletion?: string | null | undefined;
-  /** The size of the media item in bytes. */
   size?: number | null | undefined;
-  /** Specifies a detailed status for a video. If the `state` is `inprogress` or `error`, the `step` field returns `encoding` or `manifest`. If the `state` is `inprogress`, `pctComplete` returns a number between 0 and 100 to indicate the approximate percent of completion. If the `state` is `error`, `errorReasonCode` and `errorReasonText` provide additional details. */
-  status?: CopyCreateResponseStatus | null | undefined;
-  /** The media item's thumbnail URI. This field is omitted until encoding is complete. */
+  status?: StreamMediaStatus | null | undefined;
   thumbnail?: string | null | undefined;
-  /** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. */
   thumbnailTimestampPct?: number | null | undefined;
-  /** A Cloudflare-generated unique identifier for a media item. */
   uid?: string | null | undefined;
-  /** The date and time the media item was uploaded. */
-  uploaded?: string | null | undefined;
-  /** The date and time when the video upload URL is no longer valid for direct user uploads. */
   uploadExpiry?: string | null | undefined;
-  watermark?: ClipCreateResponseWatermark | null | undefined;
+  uploaded?: string | null | undefined;
+  watermark?: StreamWatermarks | null | undefined;
 }
-export type DirectUploadCreateRequestAllowedOriginsList = Array<string>;
-export type DirectUploadCreateRequestEncodingMode = "default" | "previewFirst";
-export type DirectUploadCreateRequestWatermark = ClipCreateRequestWatermark;
 export interface CreateDirectUploadRequest {
   /** The account identifier tag. */
   accountId: string;
-  /** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown. */
-  maxDurationSeconds: number;
-  /** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
-  allowedOrigins?: DirectUploadCreateRequestAllowedOriginsList | undefined;
-  /** A user-defined identifier for the media creator. */
-  creator?: string | undefined;
-  /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
-  encodingMode?: DirectUploadCreateRequestEncodingMode | (string & {}) | undefined;
-  /** The date and time after upload when videos will not be accepted. */
-  expiry?: string | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing videos. */
-  meta?: unknown | undefined;
-  /** Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video. */
-  requireSignedURLs?: boolean | undefined;
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
-  scheduledDeletion?: string | undefined;
-  /** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. */
-  thumbnailTimestampPct?: number | undefined;
-  watermark?: ClipCreateRequestWatermark | undefined;
   /** A user-defined identifier for the media creator. */
   uploadCreator?: string | undefined;
-}
-export type DirectUploadCreateResponseWatermark = ClipCreateResponseWatermark;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateDirectUploadResponse {
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
+  allowedOrigins?: StreamAllowedOrigins | undefined;
+  creator?: string | undefined;
+  encodingMode?: StreamEncodingMode | (string & {}) | undefined;
+  /** The date and time after upload when videos will not be accepted. */
+  expiry?: string | undefined;
+  maxDurationSeconds: number;
+  meta?: unknown | undefined;
+  requireSignedURLs?: boolean | undefined;
   scheduledDeletion?: string | null | undefined;
-  /** A Cloudflare-generated unique identifier for a media item. */
+  thumbnailTimestampPct?: number | undefined;
+  watermark?: StreamWatermarkAtUpload | undefined;
+}
+export interface CreateDirectUploadResponse {
+  scheduledDeletion?: string | null | undefined;
   uid?: string | null | undefined;
   /** The URL an unauthenticated upload can use for a single `HTTP POST multipart/form-data` request. */
   uploadURL?: string | null | undefined;
-  watermark?: ClipCreateResponseWatermark | null | undefined;
+  watermark?: StreamWatermarks | null | undefined;
 }
 export interface CreateDownloadRequest {
   /** Identifier. */
@@ -554,126 +421,75 @@ export interface CreateDownloadRequest {
   /** A Cloudflare-generated unique identifier for a media item. */
   identifier: string;
 }
-export type DownloadsCreateResponseAudioStatus = "ready" | "inprogress" | "error";
-export interface DownloadsCreateResponseAudio {
-  /** Indicates the progress as a percentage between 0 and 100. */
+/** The status of a generated download. */
+export type StreamDownloadStatus = "ready" | "inprogress" | "error";
+export interface StreamDownloads {
   percentComplete: number;
-  /** The status of a generated download. */
-  status: DownloadsCreateResponseAudioStatus;
-  /** The URL to access the generated download. */
+  status: StreamDownloadStatus;
   url?: string | null | undefined;
 }
-export type DownloadsCreateResponseDefaultStatus = "ready" | "inprogress" | "error";
-export interface DownloadsCreateResponseDefault {
-  /** Indicates the progress as a percentage between 0 and 100. */
-  percentComplete: number;
-  /** The status of a generated download. */
-  status: DownloadsCreateResponseDefaultStatus;
-  /** The URL to access the generated download. */
-  url?: string | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateDownloadResponse {
   /** The audio-only download. Only present if this download type has been created. */
-  audio?: DownloadsCreateResponseAudio | null | undefined;
+  audio?: StreamDownloads | null | undefined;
   /** The default video download. Only present if this download type has been created. */
-  default?: DownloadsCreateResponseDefault | null | undefined;
+  default?: StreamDownloads | null | undefined;
 }
 export interface CreateKeyRequest {
   /** Identifier. */
   accountId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateKeyResponse {
-  /** Identifier. */
-  id?: string | null | undefined;
-  /** The date and time a signing key was created. */
   created?: string | null | undefined;
-  /** The signing key in JWK format. */
-  jwk?: string | null | undefined;
-  /** The signing key in PEM format. */
-  pem?: string | null | undefined;
+  id?: string | null | undefined;
+  jwk?: string | Redacted.Redacted<string> | null | undefined;
+  pem?: string | Redacted.Redacted<string> | null | undefined;
 }
-export type LiveInputsCreateRequestRecordingAllowedOriginsList = Array<string>;
-export type LiveInputsCreateRequestRecordingMode = "off" | "automatic";
-export interface LiveInputsCreateRequestRecording {
-  /** Lists the origins allowed to display videos created with this input. Enter allowed origin domains in an array and use `*` for wildcard subdomains. An empty array allows videos to be viewed on any origin. */
-  allowedOrigins?: LiveInputsCreateRequestRecordingAllowedOriginsList | undefined;
-  /** Disables reporting the number of live viewers when this property is set to `true`. */
-  hideLiveViewerCount?: boolean | undefined;
-  /** Specifies the recording behavior for the live input. Set this value to `off` to prevent a recording. Set the value to `automatic` to begin a recording and transition to on-demand after Stream Live stops receiving input. */
-  mode?: LiveInputsCreateRequestRecordingMode | (string & {}) | undefined;
-  /** Indicates if a video using the live input has the `requireSignedURLs` property set. Also enforces access controls on any video recording of the livestream with the live input. */
-  requireSignedURLs?: boolean | undefined;
-  /** Determines the amount of time a live input configured in `automatic` mode should wait before a recording transitions from live to on-demand. `0` is recommended for most use cases and indicates the platform default should be used. */
-  timeoutSeconds?: number | undefined;
+/** Lists the origins allowed to display videos created with this input. Enter allowed origin domains in an array and use `*` for wildcard subdomains. An empty array allows videos to be viewed on any origin. */
+export type StreamLiveInputRecordingAllowedOrigins = Array<string>;
+/** Specifies the recording behavior for the live input. Set this value to `off` to prevent a recording. Set the value to `automatic` to begin a recording and transition to on-demand after Stream Live stops receiving input. */
+export type StreamLiveInputRecordingMode = "off" | "automatic";
+/** Records the input to a Cloudflare Stream video. Behavior depends on the mode. In most cases, the video will initially be viewable as a live video and transition to on-demand after a condition is satisfied. */
+export interface StreamLiveInputRecordingSettings {
+  allowedOrigins?: StreamLiveInputRecordingAllowedOrigins | null | undefined;
+  hideLiveViewerCount?: boolean | null | undefined;
+  mode?: StreamLiveInputRecordingMode | (string & {}) | null | undefined;
+  requireSignedURLs?: boolean | null | undefined;
+  timeoutSeconds?: number | null | undefined;
 }
 export interface CreateLiveInputRequest {
   /** Identifier. */
   accountId: string;
+  /** Prevents duplicate live inputs from being created when retrying this request. The key is scoped to the account, may contain up to 255 bytes, and expires six hours after the live input is created. Reusing a key for a deleted input before expiry returns a 409 Conflict response. */
   idempotencyKey?: string | undefined;
-  /** Sets the creator ID asssociated with this live input. */
-  defaultCreator?: string | undefined;
-  /** Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. */
-  deleteRecordingAfterDays?: number | undefined;
-  /** Indicates whether the live input is enabled and can accept streams. */
+  defaultCreator?: string | null | undefined;
+  deleteRecordingAfterDays?: number | null | undefined;
   enabled?: boolean | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing live inputs. */
   meta?: unknown | undefined;
-  /** When enabled, the live stream is delivered using Low-Latency HLS (LL-HLS), reducing glass-to-glass latency for viewers at the cost of reduced player compatibility. */
   preferLowLatency?: boolean | undefined;
-  /** Records the input to a Cloudflare Stream video. Behavior depends on the mode. In most cases, the video will initially be viewable as a live video and transition to on-demand after a condition is satisfied. */
-  recording?: LiveInputsCreateRequestRecording | undefined;
+  recording?: StreamLiveInputRecordingSettings | undefined;
 }
-export interface LiveInputsCreateResponsePlayback {
-  /** The DASH manifest URL used to play live video, referencing the live input ID. */
+/** Details for playing a live input's broadcast using the HLS or DASH manifests. URLs reference the live input ID. */
+export interface StreamLiveInputPlayback {
   dash: string;
-  /** The HLS manifest URL used to play live video, referencing the live input ID. */
   hls: string;
 }
-export type LiveInputsCreateResponseRecordingAllowedOriginsList = Array<string>;
-export type LiveInputsCreateResponseRecordingMode = "off" | "automatic";
-export interface LiveInputsCreateResponseRecording {
-  /** Lists the origins allowed to display videos created with this input. Enter allowed origin domains in an array and use `*` for wildcard subdomains. An empty array allows videos to be viewed on any origin. */
-  allowedOrigins?: LiveInputsCreateResponseRecordingAllowedOriginsList | null | undefined;
-  /** Disables reporting the number of live viewers when this property is set to `true`. */
-  hideLiveViewerCount?: boolean | null | undefined;
-  /** Specifies the recording behavior for the live input. Set this value to `off` to prevent a recording. Set the value to `automatic` to begin a recording and transition to on-demand after Stream Live stops receiving input. */
-  mode?: LiveInputsCreateResponseRecordingMode | null | undefined;
-  /** Indicates if a video using the live input has the `requireSignedURLs` property set. Also enforces access controls on any video recording of the livestream with the live input. */
-  requireSignedURLs?: boolean | null | undefined;
-  /** Determines the amount of time a live input configured in `automatic` mode should wait before a recording transitions from live to on-demand. `0` is recommended for most use cases and indicates the platform default should be used. */
-  timeoutSeconds?: number | null | undefined;
+/** Details for streaming to an live input using RTMPS. */
+export interface StreamInputRtmps {
+  streamKey?: string | Redacted.Redacted<string> | null | undefined;
+  url?: string | Redacted.Redacted<string> | null | undefined;
 }
-export interface LiveInputsCreateResponseRtmps {
-  /** The secret key to use when streaming via RTMPS to a live input. */
-  streamKey?: string | null | undefined;
-  /** The RTMPS URL you provide to the broadcaster, which they stream live video to. */
-  url?: string | null | undefined;
-}
-export interface LiveInputsCreateResponseRtmpsPlayback {
-  /** The secret key to use for playback via RTMPS. */
-  streamKey?: string | null | undefined;
-  /** The URL used to play live video over RTMPS. */
-  url?: string | null | undefined;
-}
-export interface LiveInputsCreateResponseSrt {
-  /** The secret key to use when streaming via SRT to a live input. */
+/** Details for playback from an live input using RTMPS. */
+export type StreamPlaybackRtmps = StreamInputRtmps;
+/** Details for streaming to a live input using SRT. */
+export interface StreamInputSrt {
   passphrase?: string | Redacted.Redacted<string> | null | undefined;
-  /** The identifier of the live input to use when streaming via SRT. */
   streamId?: string | null | undefined;
-  /** The SRT URL you provide to the broadcaster, which they stream live video to. */
-  url?: string | null | undefined;
+  url?: string | Redacted.Redacted<string> | null | undefined;
 }
-export interface LiveInputsCreateResponseSrtPlayback {
-  /** The secret key to use for playback via SRT. */
-  passphrase?: string | Redacted.Redacted<string> | null | undefined;
-  /** The identifier of the live input to use for playback via SRT. */
-  streamId?: string | null | undefined;
-  /** The URL used to play live video over SRT. */
-  url?: string | null | undefined;
-}
-export type LiveInputsCreateResponseStatus =
+/** Details for playback from an live input using SRT. */
+export type StreamPlaybackSrt = StreamInputSrt;
+/** The connection status of a live input. */
+export type StreamLiveInputStatus =
   | "connected"
   | "reconnected"
   | "reconnecting"
@@ -682,106 +498,86 @@ export type LiveInputsCreateResponseStatus =
   | "failed_to_connect"
   | "failed_to_reconnect"
   | "new_configuration_accepted";
-export interface LiveInputsCreateResponseWebRTC {
-  /** The WebRTC URL you provide to the broadcaster, which they stream live video to. */
-  url?: string | null | undefined;
+/** Details for streaming to a live input using WebRTC. */
+export interface StreamInputWebrtc {
+  url?: string | Redacted.Redacted<string> | null | undefined;
 }
-export interface LiveInputsCreateResponseWebRTCPlayback {
-  /** The URL used to play live video over WebRTC. */
-  url?: string | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Details for playback from a live input using WebRTC. */
+export type StreamPlaybackWebrtc = StreamInputWebrtc;
 export interface CreateLiveInputResponse {
-  /** The date and time the live input was created. */
   created?: string | null | undefined;
-  /** Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. */
   deleteRecordingAfterDays?: number | null | undefined;
-  /** Indicates whether the live input is enabled and can accept streams. */
   enabled?: boolean | null | undefined;
-  /** The date and time the live input keys were last rotated. Omitted for live inputs that have never had their keys rotated. */
   keysRotatedAt?: string | null | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing live inputs. */
   meta?: unknown | null | undefined;
-  /** The date and time the live input was last modified. */
   modified?: string | null | undefined;
-  /** Details for playing a live input's broadcast using the HLS or DASH manifests. URLs reference the live input ID. */
-  playback?: LiveInputsCreateResponsePlayback | null | undefined;
-  /** When enabled, the live stream is delivered using Low-Latency HLS (LL-HLS), reducing glass-to-glass latency for viewers at the cost of reduced player compatibility. */
+  playback?: StreamLiveInputPlayback | null | undefined;
   preferLowLatency?: boolean | null | undefined;
-  /** Records the input to a Cloudflare Stream video. Behavior depends on the mode. In most cases, the video will initially be viewable as a live video and transition to on-demand after a condition is satisfied. */
-  recording?: LiveInputsCreateResponseRecording | null | undefined;
-  /** Details for streaming to an live input using RTMPS. */
-  rtmps?: LiveInputsCreateResponseRtmps | null | undefined;
-  /** Details for playback from an live input using RTMPS. */
-  rtmpsPlayback?: LiveInputsCreateResponseRtmpsPlayback | null | undefined;
-  /** Details for streaming to a live input using SRT. */
-  srt?: LiveInputsCreateResponseSrt | null | undefined;
-  /** Details for playback from an live input using SRT. */
-  srtPlayback?: LiveInputsCreateResponseSrtPlayback | null | undefined;
-  /** The connection status of a live input. */
-  status?: LiveInputsCreateResponseStatus | null | undefined;
-  /** A unique identifier for a live input. */
+  recording?: StreamLiveInputRecordingSettings | null | undefined;
+  rtmps?: StreamInputRtmps | null | undefined;
+  rtmpsPlayback?: StreamInputRtmps | null | undefined;
+  srt?: StreamInputSrt | null | undefined;
+  srtPlayback?: StreamInputSrt | null | undefined;
+  status?: StreamLiveInputStatus | null | undefined;
   uid?: string | null | undefined;
-  /** Details for streaming to a live input using WebRTC. */
-  webRTC?: LiveInputsCreateResponseWebRTC | null | undefined;
-  /** Details for playback from a live input using WebRTC. */
-  webRTCPlayback?: LiveInputsCreateResponseWebRTCPlayback | null | undefined;
+  webRTC?: StreamInputWebrtc | null | undefined;
+  webRTCPlayback?: StreamInputWebrtc | null | undefined;
 }
 export interface CreateLiveInputOutputRequest {
   /** Identifier. */
   accountId: string;
   /** A unique identifier for a live input. */
   liveInputIdentifier: string;
-  /** The streamKey used to authenticate against an output's target. */
-  streamKey: string;
-  /** The URL an output uses to restream. */
-  url: string;
-  /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
   enabled?: boolean | undefined;
+  streamKey: string | Redacted.Redacted<string>;
+  url: string | Redacted.Redacted<string>;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateLiveInputOutputResponse {
-  /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
   enabled?: boolean | null | undefined;
-  /** The streamKey used to authenticate against an output's target. */
-  streamKey?: string | null | undefined;
-  /** A unique identifier for the output. */
+  streamKey?: string | Redacted.Redacted<string> | null | undefined;
   uid?: string | null | undefined;
-  /** The URL an output uses to restream. */
-  url?: string | null | undefined;
+  url?: string | Redacted.Redacted<string> | null | undefined;
 }
-export type CreateRequestTusResumable = "1.0.0";
+/** Specifies the TUS protocol version. This value must be included in every upload request. Notes: The only supported version of TUS protocol is 1.0.0. */
+export type StreamTusResumable = "1.0.0";
 export interface CreateStreamRequest {
   /** The account identifier tag. */
   accountId: string;
   /** Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients. */
   directUser?: boolean | undefined;
   /** Specifies the TUS protocol version. This value must be included in every upload request. Notes: The only supported version of TUS protocol is 1.0.0. */
-  tusResumable: CreateRequestTusResumable | (string & {});
-  /** Indicates the size of the entire upload in bytes. The value must be a non-negative integer. */
-  uploadLength: number;
+  tusResumable: StreamTusResumable | (string & {});
   /** A user-defined identifier for the media creator. */
   uploadCreator?: string | undefined;
+  /** Indicates the size of the entire upload in bytes. The value must be a non-negative integer. */
+  uploadLength: number;
   /** Comma-separated key-value pairs following the TUS protocol specification. Values are Base-64 encoded. Supported keys: `name`, `requiresignedurls`, `allowedorigins`, `thumbnailtimestamppct`, `watermark`, `scheduleddeletion`, `maxdurationseconds`, `encodingmode`. `encodingmode` accepts `default` or `previewFirst`. */
   uploadMetadata?: string | undefined;
 }
 export interface CreateStreamResponse {}
-export type TokenCreateRequestAccessRulesItemAction = "allow" | "block";
-export type TokenCreateRequestAccessRulesItemCountryList = Array<string>;
-export type TokenCreateRequestAccessRulesItemIpList = Array<string>;
-export type TokenCreateRequestAccessRulesItemType = "any" | "ip.src" | "ip.geoip.country";
-export interface TokenCreateRequestAccessRulesItem {
+/** The action to take when a request matches a rule. If the action is `block`, the signed token blocks views for viewers matching the rule. */
+export type StreamAccessRulesAction = "allow" | "block";
+/** An array of 2-letter country codes in ISO 3166-1 Alpha-2 format used to match requests. */
+export type StreamAccessRulesCountryList = Array<string>;
+/** An array of IPv4 or IPV6 addresses or CIDRs used to match requests. */
+export type StreamAccessRulesIpList = Array<string>;
+/** Lists available rule types to match for requests. An `any` type matches all requests and can be used as a wildcard to apply default actions after other rules. */
+export type StreamAccessRulesType = "any" | "ip.src" | "ip.geoip.country";
+/** Defines rules for fine-grained control over content than signed URL tokens alone. Access rules primarily make tokens conditionally valid based on user information. Access Rules are specified on token payloads as the `accessRules` property containing an array of Rule objects. */
+export interface StreamAccessRules {
   /** The action to take when a request matches a rule. If the action is `block`, the signed token blocks views for viewers matching the rule. */
-  action?: TokenCreateRequestAccessRulesItemAction | (string & {}) | undefined;
+  action?: StreamAccessRulesAction | (string & {}) | undefined;
   /** An array of 2-letter country codes in ISO 3166-1 Alpha-2 format used to match requests. */
-  country?: TokenCreateRequestAccessRulesItemCountryList | undefined;
+  country?: StreamAccessRulesCountryList | undefined;
   /** An array of IPv4 or IPV6 addresses or CIDRs used to match requests. */
-  ip?: TokenCreateRequestAccessRulesItemIpList | undefined;
+  ip?: StreamAccessRulesIpList | undefined;
   /** Lists available rule types to match for requests. An `any` type matches all requests and can be used as a wildcard to apply default actions after other rules. */
-  type?: TokenCreateRequestAccessRulesItemType | (string & {}) | undefined;
+  type?: StreamAccessRulesType | (string & {}) | undefined;
 }
-export type TokenCreateRequestAccessRulesList = Array<TokenCreateRequestAccessRulesItem>;
-export interface TokenCreateRequestFlags {
+/** The optional list of access rule constraints on the token. Access can be blocked or allowed based on an IP, IP range, or by country. Access rules are evaluated from first to last. If a rule matches, the associated action is applied and no further rules are evaluated. */
+export type CreateTokenRequestAccessRulesList = Array<StreamAccessRules>;
+/** Optional flags for the signed token. */
+export interface CreateTokenRequestFlags {
   /** Whether to return the original video without transformations. */
   original?: boolean | undefined;
 }
@@ -790,65 +586,63 @@ export interface CreateTokenRequest {
   accountId: string;
   /** A Cloudflare-generated unique identifier for a media item. */
   identifier: string;
-  /** The optional ID of a Stream signing key. If present, the `pem` field is also required. */
-  id?: string | undefined;
   /** The optional list of access rule constraints on the token. Access can be blocked or allowed based on an IP, IP range, or by country. Access rules are evaluated from first to last. If a rule matches, the associated action is applied and no further rules are evaluated. */
-  accessRules?: TokenCreateRequestAccessRulesList | undefined;
+  accessRules?: CreateTokenRequestAccessRulesList | undefined;
   /** The optional boolean value that enables using signed tokens to access MP4 download links for a video. */
   downloadable?: boolean | undefined;
   /** The optional unix epoch timestamp that specficies the time after a token is not accepted. The maximum time specification is 24 hours from issuing time. If this field is not set, the default is one hour after issuing. */
   exp?: number | undefined;
   /** Optional flags for the signed token. */
-  flags?: TokenCreateRequestFlags | undefined;
+  flags?: CreateTokenRequestFlags | undefined;
+  /** The optional ID of a Stream signing key. If present, the `pem` field is also required. */
+  id?: string | undefined;
   /** The optional unix epoch timestamp that specifies the time before a the token is not accepted. If this field is not set, the default is one hour before issuing. */
   nbf?: number | undefined;
   /** The optional base64 encoded private key in PEM format associated with a Stream signing key. If present, the `id` field is also required. */
-  pem?: string | undefined;
+  pem?: string | Redacted.Redacted<string> | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateTokenResponse {
   /** The signed token used with the signed URLs feature. */
   token?: string | Redacted.Redacted<string> | null | undefined;
 }
+/** The type of downloads available are: `default`, `audio`. */
+export type CreateVideosDownloadRequestDownloadType = "default" | "audio";
+export interface CreateVideosDownloadRequest {
+  /** Identifier. */
+  accountId: string;
+  /** A Cloudflare-generated unique identifier for a media item. */
+  identifier: string;
+  /** The type of downloads available are: `default`, `audio`. */
+  downloadType: CreateVideosDownloadRequestDownloadType | (string & {});
+}
+export interface CreateVideosDownloadResponse {
+  /** The audio-only download. Only present if this download type has been created. */
+  audio?: StreamDownloads | null | undefined;
+  /** The default video download. Only present if this download type has been created. */
+  default?: StreamDownloads | null | undefined;
+}
 export interface CreateWatermarkRequest {
   /** The account identifier tag. */
   accountId: string;
-  /** A short description of the watermark profile. */
   name?: string | undefined;
-  /** The translucency of the image. A value of `0.0` makes the image completely transparent, and `1.0` makes the image completely opaque. Note that if the image is already semi-transparent, setting this to `1.0` will not make the image completely opaque. */
   opacity?: number | undefined;
-  /** The whitespace between the adjacent edges (determined by position) of the video and the image. `0.0` indicates no padding, and `1.0` indicates a fully padded video width or length, as determined by the algorithm. */
   padding?: number | undefined;
-  /** The location of the image. Valid positions are: `upperRight`, `upperLeft`, `lowerLeft`, `lowerRight`, and `center`. Note that `center` ignores the `padding` parameter. */
   position?: string | undefined;
-  /** The size of the image relative to the overall size of the video. This parameter will adapt to horizontal and vertical videos automatically. `0.0` indicates no scaling (use the size of the image as-is), and `1.0` fills the entire video. */
   scale?: number | undefined;
   /** URL of the watermark image to copy. */
   url?: string | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateWatermarkResponse {
-  /** The date and a time a watermark profile was created. */
   created?: string | null | undefined;
-  /** The source URL for a downloaded image. If the watermark profile was created via direct upload, this field is null. */
   downloadedFrom?: string | null | undefined;
-  /** The height of the image in pixels. */
   height?: number | null | undefined;
-  /** A short description of the watermark profile. */
   name?: string | null | undefined;
-  /** The translucency of the image. A value of `0.0` makes the image completely transparent, and `1.0` makes the image completely opaque. Note that if the image is already semi-transparent, setting this to `1.0` will not make the image completely opaque. */
   opacity?: number | null | undefined;
-  /** The whitespace between the adjacent edges (determined by position) of the video and the image. `0.0` indicates no padding, and `1.0` indicates a fully padded video width or length, as determined by the algorithm. */
   padding?: number | null | undefined;
-  /** The location of the image. Valid positions are: `upperRight`, `upperLeft`, `lowerLeft`, `lowerRight`, and `center`. Note that `center` ignores the `padding` parameter. */
   position?: string | null | undefined;
-  /** The size of the image relative to the overall size of the video. This parameter will adapt to horizontal and vertical videos automatically. `0.0` indicates no scaling (use the size of the image as-is), and `1.0` fills the entire video. */
   scale?: number | null | undefined;
-  /** The size of the image in bytes. */
   size?: number | null | undefined;
-  /** The unique identifier for a watermark profile. */
   uid?: string | null | undefined;
-  /** The width of the image in pixels. */
   width?: number | null | undefined;
 }
 export interface DeleteAudioTrackRequest {
@@ -906,6 +700,17 @@ export interface DeleteStreamRequest {
   identifier: string;
 }
 export interface DeleteStreamResponse {}
+/** The type of downloads available are: `default`, `audio`. */
+export type DeleteVideosDownloadRequestDownloadType = "default" | "audio";
+export interface DeleteVideosDownloadRequest {
+  /** Identifier. */
+  accountId: string;
+  /** A Cloudflare-generated unique identifier for a media item. */
+  identifier: string;
+  /** The type of downloads available are: `default`, `audio`. */
+  downloadType: DeleteVideosDownloadRequestDownloadType | (string & {});
+}
+export type DeleteVideosDownloadResponse = string;
 export interface DeleteWatermarkRequest {
   /** The account identifier tag. */
   accountId: string;
@@ -918,132 +723,117 @@ export interface DeleteWebhookRequest {
   accountId: string;
 }
 export type DeleteWebhookResponse = string;
-export type EditRequestAllowedOriginsList = Array<string>;
-export interface EditRequestPublicDetails {
-  channelLink?: string | undefined;
-  logo?: string | undefined;
-  shareLink?: string | undefined;
-  title?: string | undefined;
+export interface DisableLiveInputRequest {
+  /** Identifier. */
+  accountId: string;
+  /** A unique identifier for a live input. */
+  liveInputIdentifier: string;
+}
+export interface DisableLiveInputResponse {
+  created?: string | null | undefined;
+  deleteRecordingAfterDays?: number | null | undefined;
+  enabled?: boolean | null | undefined;
+  keysRotatedAt?: string | null | undefined;
+  meta?: unknown | null | undefined;
+  modified?: string | null | undefined;
+  playback?: StreamLiveInputPlayback | null | undefined;
+  preferLowLatency?: boolean | null | undefined;
+  recording?: StreamLiveInputRecordingSettings | null | undefined;
+  rtmps?: StreamInputRtmps | null | undefined;
+  rtmpsPlayback?: StreamInputRtmps | null | undefined;
+  srt?: StreamInputSrt | null | undefined;
+  srtPlayback?: StreamInputSrt | null | undefined;
+  status?: StreamLiveInputStatus | null | undefined;
+  uid?: string | null | undefined;
+  webRTC?: StreamInputWebrtc | null | undefined;
+  webRTCPlayback?: StreamInputWebrtc | null | undefined;
+}
+/** Public details for the video including title, share link, channel link, and logo. */
+export interface EditStreamRequestPublicDetails {
+  channelLink?: string | null | undefined;
+  logo?: string | null | undefined;
+  shareLink?: string | null | undefined;
+  title?: string | null | undefined;
 }
 export interface EditStreamRequest {
   /** The account identifier tag. */
   accountId: string;
   /** A Cloudflare-generated unique identifier for a media item. */
   identifier: string;
-  /** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
-  allowedOrigins?: EditRequestAllowedOriginsList | undefined;
-  /** A user-defined identifier for the media creator. */
+  allowedOrigins?: StreamAllowedOrigins | undefined;
   creator?: string | undefined;
-  /** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown. */
   maxDurationSeconds?: number | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing videos. */
   meta?: unknown | undefined;
   /** Public details for the video including title, share link, channel link, and logo. */
-  publicDetails?: EditRequestPublicDetails | undefined;
-  /** Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video. */
+  publicDetails?: EditStreamRequestPublicDetails | undefined;
   requireSignedURLs?: boolean | undefined;
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
-  scheduledDeletion?: string | undefined;
-  /** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. */
+  scheduledDeletion?: string | null | undefined;
   thumbnailTimestampPct?: number | undefined;
   /** The unique identifier for the video. Can be used to verify the video being updated. */
   uid?: string | undefined;
-  /** The date and time when the video upload URL is no longer valid for direct user uploads. */
   uploadExpiry?: string | undefined;
 }
-export type EditResponseAllowedOriginsList = Array<string>;
-export type EditResponseEncodingMode = "default" | "previewFirst";
-export type EditResponseInput = ClipCreateResponseInput;
-export type EditResponsePlayback = ClipCreateResponsePlayback;
-export type EditResponsePreviewStatus =
-  | "pending"
-  | "ready"
-  | "error"
-  | "not-eligible-container"
-  | "not-eligible-video-codec"
-  | "not-eligible-audio-codec"
-  | "not-eligible-resolution"
-  | "not-eligible-bitrate"
-  | "not-eligible-gop"
-  | "not-eligible-pixel-format"
-  | "not-eligible-edit-list";
-export type EditResponsePublicDetails = ClipCreateResponsePublicDetails;
-export type EditResponseStatusState =
-  | "pendingupload"
-  | "downloading"
-  | "queued"
-  | "inprogress"
-  | "ready"
-  | "error"
-  | "live-inprogress";
-export interface EditResponseStatus {
-  /** Specifies why the video failed to encode. This field is empty if the video is not in an `error` state. Preferred for programmatic use. */
-  errorReasonCode?: string | null | undefined;
-  /** Specifies why the video failed to encode using a human readable error message in English. This field is empty if the video is not in an `error` state. */
-  errorReasonText?: string | null | undefined;
-  /** Indicates the progress as a percentage between 0 and 100. */
-  pctComplete?: string | null | undefined;
-  /** Specifies the processing status for all quality levels for a video. */
-  state?: EditResponseStatusState | null | undefined;
-}
-export type EditResponseWatermark = ClipCreateResponseWatermark;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Public details for the video including title, share link, channel link, and logo. */
+export type EditStreamResponsePublicDetails = CreateClipResponsePublicDetails;
 export interface EditStreamResponse {
-  /** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
-  allowedOrigins?: EditResponseAllowedOriginsList | null | undefined;
+  allowedOrigins?: StreamAllowedOrigins | null | undefined;
   /** The unique identifier of the source video this video was clipped from. */
   clippedFrom?: string | null | undefined;
-  /** The date and time the media item was created. */
   created?: string | null | undefined;
-  /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
   /** The account's unique customer code. */
   customerCode?: string | null | undefined;
-  /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
-  /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
-  encodingMode?: EditResponseEncodingMode | null | undefined;
-  input?: ClipCreateResponseInput | null | undefined;
-  /** The live input ID used to upload a video with Stream Live. */
+  encodingMode?: StreamEncodingMode | null | undefined;
+  input?: StreamInput | null | undefined;
   liveInput?: string | null | undefined;
-  /** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown. */
   maxDurationSeconds?: number | null | undefined;
   /** The maximum size in bytes for the video upload. */
   maxSizeBytes?: number | null | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing videos. */
   meta?: unknown | null | undefined;
-  /** The date and time the media item was last modified. */
   modified?: string | null | undefined;
-  playback?: ClipCreateResponsePlayback | null | undefined;
-  /** The video's preview page URI. This field is omitted until encoding is complete. */
+  playback?: StreamPlayback | null | undefined;
   preview?: string | null | undefined;
-  /** Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`. */
-  previewStatus?: EditResponsePreviewStatus | null | undefined;
+  previewStatus?: StreamPreviewStatus | null | undefined;
   /** Public details for the video including title, share link, channel link, and logo. */
-  publicDetails?: ClipCreateResponsePublicDetails | null | undefined;
-  /** Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
+  publicDetails?: CreateClipResponsePublicDetails | null | undefined;
   readyToStream?: boolean | null | undefined;
-  /** Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
   readyToStreamAt?: string | null | undefined;
-  /** Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video. */
   requireSignedURLs?: boolean | null | undefined;
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
   scheduledDeletion?: string | null | undefined;
-  /** The size of the media item in bytes. */
   size?: number | null | undefined;
-  /** Specifies a detailed status for a video. If the `state` is `inprogress` or `error`, the `step` field returns `encoding` or `manifest`. If the `state` is `inprogress`, `pctComplete` returns a number between 0 and 100 to indicate the approximate percent of completion. If the `state` is `error`, `errorReasonCode` and `errorReasonText` provide additional details. */
-  status?: EditResponseStatus | null | undefined;
-  /** The media item's thumbnail URI. This field is omitted until encoding is complete. */
+  status?: StreamMediaStatus | null | undefined;
   thumbnail?: string | null | undefined;
-  /** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. */
   thumbnailTimestampPct?: number | null | undefined;
-  /** A Cloudflare-generated unique identifier for a media item. */
   uid?: string | null | undefined;
-  /** The date and time the media item was uploaded. */
-  uploaded?: string | null | undefined;
-  /** The date and time when the video upload URL is no longer valid for direct user uploads. */
   uploadExpiry?: string | null | undefined;
-  watermark?: ClipCreateResponseWatermark | null | undefined;
+  uploaded?: string | null | undefined;
+  watermark?: StreamWatermarks | null | undefined;
+}
+export interface EnableLiveInputRequest {
+  /** Identifier. */
+  accountId: string;
+  /** A unique identifier for a live input. */
+  liveInputIdentifier: string;
+}
+export interface EnableLiveInputResponse {
+  created?: string | null | undefined;
+  deleteRecordingAfterDays?: number | null | undefined;
+  enabled?: boolean | null | undefined;
+  keysRotatedAt?: string | null | undefined;
+  meta?: unknown | null | undefined;
+  modified?: string | null | undefined;
+  playback?: StreamLiveInputPlayback | null | undefined;
+  preferLowLatency?: boolean | null | undefined;
+  recording?: StreamLiveInputRecordingSettings | null | undefined;
+  rtmps?: StreamInputRtmps | null | undefined;
+  rtmpsPlayback?: StreamInputRtmps | null | undefined;
+  srt?: StreamInputSrt | null | undefined;
+  srtPlayback?: StreamInputSrt | null | undefined;
+  status?: StreamLiveInputStatus | null | undefined;
+  uid?: string | null | undefined;
+  webRTC?: StreamInputWebrtc | null | undefined;
+  webRTCPlayback?: StreamInputWebrtc | null | undefined;
 }
 export interface GetAudioTrackRequest {
   /** The account identifier tag. */
@@ -1051,22 +841,17 @@ export interface GetAudioTrackRequest {
   /** A Cloudflare-generated unique identifier for a media item. */
   identifier: string;
 }
-export type AudioTracksGetResponseAudioItemStatus = "queued" | "ready" | "error";
-export interface AudioTracksGetResponseAudioItem {
-  /** Denotes whether the audio track will be played by default in a player. */
+export interface StreamAdditionalAudio {
   default?: boolean | null | undefined;
-  /** A string to uniquely identify the track amongst other audio track labels for the specified video. */
   label?: string | null | undefined;
-  /** Specifies the processing status of the video. */
-  status?: AudioTracksGetResponseAudioItemStatus | null | undefined;
-  /** A Cloudflare-generated unique identifier for a media item. */
+  status?: StreamAudioState | null | undefined;
   uid?: string | null | undefined;
 }
-export type AudioTracksGetResponseAudioList = Array<AudioTracksGetResponseAudioItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Array of audio tracks for the video. */
+export type GetAudioTrackResponseAudioList = Array<StreamAdditionalAudio>;
 export interface GetAudioTrackResponse {
   /** Array of audio tracks for the video. */
-  audio?: AudioTracksGetResponseAudioList | null | undefined;
+  audio?: GetAudioTrackResponseAudioList | null | undefined;
 }
 export interface GetCaptionRequest {
   /** Identifier. */
@@ -1074,21 +859,15 @@ export interface GetCaptionRequest {
   /** A Cloudflare-generated unique identifier for a media item. */
   identifier: string;
 }
-export type CaptionsGetResultItemStatus = "ready" | "inprogress" | "error";
-export interface CaptionsGetResultItem {
-  /** Whether the caption was generated via AI. */
+export interface StreamCaptions {
   generated?: boolean | null | undefined;
-  /** The language label displayed in the native language to users. */
   label?: string | null | undefined;
-  /** The language tag in BCP 47 format. */
   language?: string | null | undefined;
-  /** The status of a generated caption. */
-  status?: CaptionsGetResultItemStatus | null | undefined;
+  status?: StreamCaptionStatus | null | undefined;
 }
-export type CaptionsGetResultList = Array<CaptionsGetResultItem>;
+export type GetCaptionResponseBodyList = Array<StreamCaptions>;
 export interface GetCaptionResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: CaptionsGetResultList;
+  result: GetCaptionResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1100,17 +879,11 @@ export interface GetCaptionLanguageRequest {
   /** The language tag in BCP 47 format. */
   language: string;
 }
-export type CaptionsLanguageGetResponseStatus = "ready" | "inprogress" | "error";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCaptionLanguageResponse {
-  /** Whether the caption was generated via AI. */
   generated?: boolean | null | undefined;
-  /** The language label displayed in the native language to users. */
   label?: string | null | undefined;
-  /** The language tag in BCP 47 format. */
   language?: string | null | undefined;
-  /** The status of a generated caption. */
-  status?: CaptionsLanguageGetResponseStatus | null | undefined;
+  status?: StreamCaptionStatus | null | undefined;
 }
 export interface GetCaptionLanguageVttRequest {
   /** Identifier. */
@@ -1127,30 +900,11 @@ export interface GetDownloadRequest {
   /** A Cloudflare-generated unique identifier for a media item. */
   identifier: string;
 }
-export type DownloadsGetResponseAudioStatus = "ready" | "inprogress" | "error";
-export interface DownloadsGetResponseAudio {
-  /** Indicates the progress as a percentage between 0 and 100. */
-  percentComplete: number;
-  /** The status of a generated download. */
-  status: DownloadsGetResponseAudioStatus;
-  /** The URL to access the generated download. */
-  url?: string | null | undefined;
-}
-export type DownloadsGetResponseDefaultStatus = "ready" | "inprogress" | "error";
-export interface DownloadsGetResponseDefault {
-  /** Indicates the progress as a percentage between 0 and 100. */
-  percentComplete: number;
-  /** The status of a generated download. */
-  status: DownloadsGetResponseDefaultStatus;
-  /** The URL to access the generated download. */
-  url?: string | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetDownloadResponse {
   /** The audio-only download. Only present if this download type has been created. */
-  audio?: DownloadsGetResponseAudio | null | undefined;
+  audio?: StreamDownloads | null | undefined;
   /** The default video download. Only present if this download type has been created. */
-  default?: DownloadsGetResponseDefault | null | undefined;
+  default?: StreamDownloads | null | undefined;
 }
 export interface GetEmbedRequest {
   /** The account identifier tag. */
@@ -1163,18 +917,15 @@ export interface GetKeyRequest {
   /** Identifier. */
   accountId: string;
 }
-export interface KeysGetResultItem {
-  /** Identifier. */
-  id?: string | null | undefined;
-  /** The date and time a signing key was created. */
+export interface GetKeyResponseBodyItem {
   created?: string | null | undefined;
+  id?: string | null | undefined;
   /** The unique identifier for the signing key. */
   keyId?: string | null | undefined;
 }
-export type KeysGetResultList = Array<KeysGetResultItem>;
+export type GetKeyResponseBodyList = Array<GetKeyResponseBodyItem>;
 export interface GetKeyResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: KeysGetResultList;
+  result: GetKeyResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1184,72 +935,24 @@ export interface GetLiveInputRequest {
   /** A unique identifier for a live input. */
   liveInputIdentifier: string;
 }
-export type LiveInputsGetResponsePlayback = LiveInputsCreateResponsePlayback;
-export type LiveInputsGetResponseRecordingAllowedOriginsList = Array<string>;
-export type LiveInputsGetResponseRecordingMode = "off" | "automatic";
-export interface LiveInputsGetResponseRecording {
-  /** Lists the origins allowed to display videos created with this input. Enter allowed origin domains in an array and use `*` for wildcard subdomains. An empty array allows videos to be viewed on any origin. */
-  allowedOrigins?: LiveInputsGetResponseRecordingAllowedOriginsList | null | undefined;
-  /** Disables reporting the number of live viewers when this property is set to `true`. */
-  hideLiveViewerCount?: boolean | null | undefined;
-  /** Specifies the recording behavior for the live input. Set this value to `off` to prevent a recording. Set the value to `automatic` to begin a recording and transition to on-demand after Stream Live stops receiving input. */
-  mode?: LiveInputsGetResponseRecordingMode | null | undefined;
-  /** Indicates if a video using the live input has the `requireSignedURLs` property set. Also enforces access controls on any video recording of the livestream with the live input. */
-  requireSignedURLs?: boolean | null | undefined;
-  /** Determines the amount of time a live input configured in `automatic` mode should wait before a recording transitions from live to on-demand. `0` is recommended for most use cases and indicates the platform default should be used. */
-  timeoutSeconds?: number | null | undefined;
-}
-export type LiveInputsGetResponseRtmps = LiveInputsCreateResponseRtmps;
-export type LiveInputsGetResponseRtmpsPlayback = LiveInputsCreateResponseRtmpsPlayback;
-export type LiveInputsGetResponseSrt = LiveInputsCreateResponseSrt;
-export type LiveInputsGetResponseSrtPlayback = LiveInputsCreateResponseSrtPlayback;
-export type LiveInputsGetResponseStatus =
-  | "connected"
-  | "reconnected"
-  | "reconnecting"
-  | "client_disconnect"
-  | "ttl_exceeded"
-  | "failed_to_connect"
-  | "failed_to_reconnect"
-  | "new_configuration_accepted";
-export type LiveInputsGetResponseWebRTC = LiveInputsCreateResponseWebRTC;
-export type LiveInputsGetResponseWebRTCPlayback = LiveInputsCreateResponseWebRTCPlayback;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetLiveInputResponse {
-  /** The date and time the live input was created. */
   created?: string | null | undefined;
-  /** Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. */
   deleteRecordingAfterDays?: number | null | undefined;
-  /** Indicates whether the live input is enabled and can accept streams. */
   enabled?: boolean | null | undefined;
-  /** The date and time the live input keys were last rotated. Omitted for live inputs that have never had their keys rotated. */
   keysRotatedAt?: string | null | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing live inputs. */
   meta?: unknown | null | undefined;
-  /** The date and time the live input was last modified. */
   modified?: string | null | undefined;
-  /** Details for playing a live input's broadcast using the HLS or DASH manifests. URLs reference the live input ID. */
-  playback?: LiveInputsCreateResponsePlayback | null | undefined;
-  /** When enabled, the live stream is delivered using Low-Latency HLS (LL-HLS), reducing glass-to-glass latency for viewers at the cost of reduced player compatibility. */
+  playback?: StreamLiveInputPlayback | null | undefined;
   preferLowLatency?: boolean | null | undefined;
-  /** Records the input to a Cloudflare Stream video. Behavior depends on the mode. In most cases, the video will initially be viewable as a live video and transition to on-demand after a condition is satisfied. */
-  recording?: LiveInputsGetResponseRecording | null | undefined;
-  /** Details for streaming to an live input using RTMPS. */
-  rtmps?: LiveInputsCreateResponseRtmps | null | undefined;
-  /** Details for playback from an live input using RTMPS. */
-  rtmpsPlayback?: LiveInputsCreateResponseRtmpsPlayback | null | undefined;
-  /** Details for streaming to a live input using SRT. */
-  srt?: LiveInputsCreateResponseSrt | null | undefined;
-  /** Details for playback from an live input using SRT. */
-  srtPlayback?: LiveInputsCreateResponseSrtPlayback | null | undefined;
-  /** The connection status of a live input. */
-  status?: LiveInputsGetResponseStatus | null | undefined;
-  /** A unique identifier for a live input. */
+  recording?: StreamLiveInputRecordingSettings | null | undefined;
+  rtmps?: StreamInputRtmps | null | undefined;
+  rtmpsPlayback?: StreamInputRtmps | null | undefined;
+  srt?: StreamInputSrt | null | undefined;
+  srtPlayback?: StreamInputSrt | null | undefined;
+  status?: StreamLiveInputStatus | null | undefined;
   uid?: string | null | undefined;
-  /** Details for streaming to a live input using WebRTC. */
-  webRTC?: LiveInputsCreateResponseWebRTC | null | undefined;
-  /** Details for playback from a live input using WebRTC. */
-  webRTCPlayback?: LiveInputsCreateResponseWebRTCPlayback | null | undefined;
+  webRTC?: StreamInputWebrtc | null | undefined;
+  webRTCPlayback?: StreamInputWebrtc | null | undefined;
 }
 export interface GetStreamRequest {
   /** The account identifier tag. */
@@ -1257,99 +960,42 @@ export interface GetStreamRequest {
   /** A Cloudflare-generated unique identifier for a media item. */
   identifier: string;
 }
-export type GetResponseAllowedOriginsList = Array<string>;
-export type GetResponseEncodingMode = "default" | "previewFirst";
-export type GetResponseInput = ClipCreateResponseInput;
-export type GetResponsePlayback = ClipCreateResponsePlayback;
-export type GetResponsePreviewStatus =
-  | "pending"
-  | "ready"
-  | "error"
-  | "not-eligible-container"
-  | "not-eligible-video-codec"
-  | "not-eligible-audio-codec"
-  | "not-eligible-resolution"
-  | "not-eligible-bitrate"
-  | "not-eligible-gop"
-  | "not-eligible-pixel-format"
-  | "not-eligible-edit-list";
-export type GetResponsePublicDetails = ClipCreateResponsePublicDetails;
-export type GetResponseStatusState =
-  | "pendingupload"
-  | "downloading"
-  | "queued"
-  | "inprogress"
-  | "ready"
-  | "error"
-  | "live-inprogress";
-export interface GetResponseStatus {
-  /** Specifies why the video failed to encode. This field is empty if the video is not in an `error` state. Preferred for programmatic use. */
-  errorReasonCode?: string | null | undefined;
-  /** Specifies why the video failed to encode using a human readable error message in English. This field is empty if the video is not in an `error` state. */
-  errorReasonText?: string | null | undefined;
-  /** Indicates the progress as a percentage between 0 and 100. */
-  pctComplete?: string | null | undefined;
-  /** Specifies the processing status for all quality levels for a video. */
-  state?: GetResponseStatusState | null | undefined;
-}
-export type GetResponseWatermark = ClipCreateResponseWatermark;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Public details for the video including title, share link, channel link, and logo. */
+export type GetStreamResponsePublicDetails = CreateClipResponsePublicDetails;
 export interface GetStreamResponse {
-  /** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
-  allowedOrigins?: GetResponseAllowedOriginsList | null | undefined;
+  allowedOrigins?: StreamAllowedOrigins | null | undefined;
   /** The unique identifier of the source video this video was clipped from. */
   clippedFrom?: string | null | undefined;
-  /** The date and time the media item was created. */
   created?: string | null | undefined;
-  /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
   /** The account's unique customer code. */
   customerCode?: string | null | undefined;
-  /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
-  /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
-  encodingMode?: GetResponseEncodingMode | null | undefined;
-  input?: ClipCreateResponseInput | null | undefined;
-  /** The live input ID used to upload a video with Stream Live. */
+  encodingMode?: StreamEncodingMode | null | undefined;
+  input?: StreamInput | null | undefined;
   liveInput?: string | null | undefined;
-  /** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown. */
   maxDurationSeconds?: number | null | undefined;
   /** The maximum size in bytes for the video upload. */
   maxSizeBytes?: number | null | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing videos. */
   meta?: unknown | null | undefined;
-  /** The date and time the media item was last modified. */
   modified?: string | null | undefined;
-  playback?: ClipCreateResponsePlayback | null | undefined;
-  /** The video's preview page URI. This field is omitted until encoding is complete. */
+  playback?: StreamPlayback | null | undefined;
   preview?: string | null | undefined;
-  /** Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`. */
-  previewStatus?: GetResponsePreviewStatus | null | undefined;
+  previewStatus?: StreamPreviewStatus | null | undefined;
   /** Public details for the video including title, share link, channel link, and logo. */
-  publicDetails?: ClipCreateResponsePublicDetails | null | undefined;
-  /** Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
+  publicDetails?: CreateClipResponsePublicDetails | null | undefined;
   readyToStream?: boolean | null | undefined;
-  /** Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
   readyToStreamAt?: string | null | undefined;
-  /** Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video. */
   requireSignedURLs?: boolean | null | undefined;
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
   scheduledDeletion?: string | null | undefined;
-  /** The size of the media item in bytes. */
   size?: number | null | undefined;
-  /** Specifies a detailed status for a video. If the `state` is `inprogress` or `error`, the `step` field returns `encoding` or `manifest`. If the `state` is `inprogress`, `pctComplete` returns a number between 0 and 100 to indicate the approximate percent of completion. If the `state` is `error`, `errorReasonCode` and `errorReasonText` provide additional details. */
-  status?: GetResponseStatus | null | undefined;
-  /** The media item's thumbnail URI. This field is omitted until encoding is complete. */
+  status?: StreamMediaStatus | null | undefined;
   thumbnail?: string | null | undefined;
-  /** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. */
   thumbnailTimestampPct?: number | null | undefined;
-  /** A Cloudflare-generated unique identifier for a media item. */
   uid?: string | null | undefined;
-  /** The date and time the media item was uploaded. */
-  uploaded?: string | null | undefined;
-  /** The date and time when the video upload URL is no longer valid for direct user uploads. */
   uploadExpiry?: string | null | undefined;
-  watermark?: ClipCreateResponseWatermark | null | undefined;
+  uploaded?: string | null | undefined;
+  watermark?: StreamWatermarks | null | undefined;
 }
 export interface GetWatermarkRequest {
   /** The account identifier tag. */
@@ -1357,41 +1003,30 @@ export interface GetWatermarkRequest {
   /** The unique identifier for a watermark profile. */
   identifier: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetWatermarkResponse {
-  /** The date and a time a watermark profile was created. */
   created?: string | null | undefined;
-  /** The source URL for a downloaded image. If the watermark profile was created via direct upload, this field is null. */
   downloadedFrom?: string | null | undefined;
-  /** The height of the image in pixels. */
   height?: number | null | undefined;
-  /** A short description of the watermark profile. */
   name?: string | null | undefined;
-  /** The translucency of the image. A value of `0.0` makes the image completely transparent, and `1.0` makes the image completely opaque. Note that if the image is already semi-transparent, setting this to `1.0` will not make the image completely opaque. */
   opacity?: number | null | undefined;
-  /** The whitespace between the adjacent edges (determined by position) of the video and the image. `0.0` indicates no padding, and `1.0` indicates a fully padded video width or length, as determined by the algorithm. */
   padding?: number | null | undefined;
-  /** The location of the image. Valid positions are: `upperRight`, `upperLeft`, `lowerLeft`, `lowerRight`, and `center`. Note that `center` ignores the `padding` parameter. */
   position?: string | null | undefined;
-  /** The size of the image relative to the overall size of the video. This parameter will adapt to horizontal and vertical videos automatically. `0.0` indicates no scaling (use the size of the image as-is), and `1.0` fills the entire video. */
   scale?: number | null | undefined;
-  /** The size of the image in bytes. */
   size?: number | null | undefined;
-  /** The unique identifier for a watermark profile. */
   uid?: string | null | undefined;
-  /** The width of the image in pixels. */
   width?: number | null | undefined;
 }
 export interface GetWebhookRequest {
   /** The account identifier tag. */
   accountId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetWebhookResponse {
   /** The date and time the webhook was last modified. */
   modified?: string | null | undefined;
   /** The URL where webhooks will be sent. */
   notificationUrl?: string | null | undefined;
+  /** The URL where webhooks will be sent. */
+  notification_url?: string | null | undefined;
   /** The secret used to verify webhook signatures. */
   secret?: string | Redacted.Redacted<string> | null | undefined;
 }
@@ -1401,20 +1036,15 @@ export interface ListLiveInputOutputsRequest {
   /** A unique identifier for a live input. */
   liveInputIdentifier: string;
 }
-export interface LiveInputsOutputsListResultItem {
-  /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
+export interface StreamOutput {
   enabled?: boolean | null | undefined;
-  /** The streamKey used to authenticate against an output's target. */
-  streamKey?: string | null | undefined;
-  /** A unique identifier for the output. */
+  streamKey?: string | Redacted.Redacted<string> | null | undefined;
   uid?: string | null | undefined;
-  /** The URL an output uses to restream. */
-  url?: string | null | undefined;
+  url?: string | Redacted.Redacted<string> | null | undefined;
 }
-export type LiveInputsOutputsListResultList = Array<LiveInputsOutputsListResultItem>;
+export type ListLiveInputOutputsResponseBodyList = Array<StreamOutput>;
 export interface ListLiveInputOutputsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: LiveInputsOutputsListResultList;
+  result: ListLiveInputOutputsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1424,162 +1054,90 @@ export interface ListLiveInputsRequest {
   /** Includes the total number of videos associated with the submitted query parameters. */
   includeCounts?: boolean | undefined;
 }
-export interface LiveInputsListResponseLiveInputsItem {
-  /** The date and time the live input was created. */
+export interface StreamLiveInputObjectWithoutUrl {
   created?: string | null | undefined;
-  /** Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. */
   deleteRecordingAfterDays?: number | null | undefined;
-  /** Indicates whether the live input is enabled and can accept streams. */
   enabled?: boolean | null | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing live inputs. */
   meta?: unknown | null | undefined;
-  /** The date and time the live input was last modified. */
   modified?: string | null | undefined;
-  /** A unique identifier for a live input. */
   uid?: string | null | undefined;
 }
-export type LiveInputsListResponseLiveInputsList = Array<LiveInputsListResponseLiveInputsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export type ListLiveInputsResponse = LiveInputsListResponseLiveInputsList;
-export type ListRequestStatus =
-  | "pendingupload"
-  | "downloading"
-  | "queued"
-  | "inprogress"
-  | "ready"
-  | "error"
-  | "live-inprogress";
+export type ListLiveInputsResponseLiveInputsList = Array<StreamLiveInputObjectWithoutUrl>;
+export type ListLiveInputsResponse = ListLiveInputsResponseLiveInputsList;
 export interface ListStreamsRequest {
   /** The account identifier tag. */
   accountId: string;
-  /** Filter by video ID(s). Can be a single ID or a comma-separated list of IDs. */
-  id?: string | undefined;
-  /** Alias for 'start'. Returns videos created after this date/time (RFC 3339 format). */
-  after?: string | undefined;
-  /** Lists videos in ascending order of creation. */
-  asc?: boolean | undefined;
-  /** Alias for 'end'. Returns videos created before this date/time (RFC 3339 format). */
-  before?: string | undefined;
+  /** Specifies the processing status for all quality levels for a video. */
+  status?: StreamMediaState | (string & {}) | undefined;
   /** A user-defined identifier for the media creator. */
   creator?: string | undefined;
-  /** Lists videos created before the specified date. */
-  end?: string | undefined;
-  /** Includes the total number of videos associated with the submitted query parameters. */
-  includeCounts?: boolean | undefined;
-  /** Maximum number of videos to return (default 1000, max 1000). */
-  limit?: number | undefined;
-  /** Filter by live input ID to find videos associated with a specific live stream. */
-  liveInputId?: string | undefined;
-  /** Filter by video name/UID(s). Can be a single name or a comma-separated list. */
-  name?: string | undefined;
+  /** Specifies whether the video is `vod` or `live`. */
+  type?: string | undefined;
+  /** Lists videos in ascending order of creation. */
+  asc?: boolean | undefined;
+  /** Provides a fast, exact string match on the `name` key in the `meta` field. */
+  videoName?: string | undefined;
   /** Provides a partial word match of the `name` key in the `meta` field. Slow for medium to large video libraries. May be unavailable for very large libraries. */
   search?: string | undefined;
   /** Lists videos created after the specified date. */
   start?: string | undefined;
-  /** Specifies the processing status for all quality levels for a video. */
-  status?: ListRequestStatus | (string & {}) | undefined;
-  /** Specifies whether the video is `vod` or `live`. */
-  type?: string | undefined;
-  /** Provides a fast, exact string match on the `name` key in the `meta` field. */
-  videoName?: string | undefined;
+  /** Lists videos created before the specified date. */
+  end?: string | undefined;
+  /** Includes the total number of videos associated with the submitted query parameters. */
+  includeCounts?: boolean | undefined;
+  /** Filter by video ID(s). Can be a single ID or a comma-separated list of IDs. */
+  id?: string | undefined;
+  /** Filter by video name/UID(s). Can be a single name or a comma-separated list. */
+  name?: string | undefined;
+  /** Filter by live input ID to find videos associated with a specific live stream. */
+  liveInputId?: string | undefined;
+  /** Alias for 'end'. Returns videos created before this date/time (RFC 3339 format). */
+  before?: string | undefined;
+  /** Alias for 'start'. Returns videos created after this date/time (RFC 3339 format). */
+  after?: string | undefined;
+  /** Maximum number of videos to return (default 1000, max 1000). */
+  limit?: number | undefined;
 }
-export type ListResultItemAllowedOriginsList = Array<string>;
-export type ListResultItemEncodingMode = "default" | "previewFirst";
-export type ListResultItemInput = ClipCreateResponseInput;
-export type ListResultItemPlayback = ClipCreateResponsePlayback;
-export type ListResultItemPreviewStatus =
-  | "pending"
-  | "ready"
-  | "error"
-  | "not-eligible-container"
-  | "not-eligible-video-codec"
-  | "not-eligible-audio-codec"
-  | "not-eligible-resolution"
-  | "not-eligible-bitrate"
-  | "not-eligible-gop"
-  | "not-eligible-pixel-format"
-  | "not-eligible-edit-list";
-export type ListResultItemPublicDetails = ClipCreateResponsePublicDetails;
-export type ListResultItemStatusState =
-  | "pendingupload"
-  | "downloading"
-  | "queued"
-  | "inprogress"
-  | "ready"
-  | "error"
-  | "live-inprogress";
-export interface ListResultItemStatus {
-  /** Specifies why the video failed to encode. This field is empty if the video is not in an `error` state. Preferred for programmatic use. */
-  errorReasonCode?: string | null | undefined;
-  /** Specifies why the video failed to encode using a human readable error message in English. This field is empty if the video is not in an `error` state. */
-  errorReasonText?: string | null | undefined;
-  /** Indicates the progress as a percentage between 0 and 100. */
-  pctComplete?: string | null | undefined;
-  /** Specifies the processing status for all quality levels for a video. */
-  state?: ListResultItemStatusState | null | undefined;
-}
-export type ListResultItemWatermark = ClipCreateResponseWatermark;
-export interface ListResultItem {
-  /** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use `*` for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. */
-  allowedOrigins?: ListResultItemAllowedOriginsList | null | undefined;
+/** Public details for the video including title, share link, channel link, and logo. */
+export type StreamVideosPublicDetails = CreateClipResponsePublicDetails;
+export interface StreamVideos {
+  allowedOrigins?: StreamAllowedOrigins | null | undefined;
   /** The unique identifier of the source video this video was clipped from. */
   clippedFrom?: string | null | undefined;
-  /** The date and time the media item was created. */
   created?: string | null | undefined;
-  /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
   /** The account's unique customer code. */
   customerCode?: string | null | undefined;
-  /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
-  /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
-  encodingMode?: ListResultItemEncodingMode | null | undefined;
-  input?: ClipCreateResponseInput | null | undefined;
-  /** The live input ID used to upload a video with Stream Live. */
+  encodingMode?: StreamEncodingMode | null | undefined;
+  input?: StreamInput | null | undefined;
   liveInput?: string | null | undefined;
-  /** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown. */
   maxDurationSeconds?: number | null | undefined;
   /** The maximum size in bytes for the video upload. */
   maxSizeBytes?: number | null | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing videos. */
   meta?: unknown | null | undefined;
-  /** The date and time the media item was last modified. */
   modified?: string | null | undefined;
-  playback?: ClipCreateResponsePlayback | null | undefined;
-  /** The video's preview page URI. This field is omitted until encoding is complete. */
+  playback?: StreamPlayback | null | undefined;
   preview?: string | null | undefined;
-  /** Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`. */
-  previewStatus?: ListResultItemPreviewStatus | null | undefined;
+  previewStatus?: StreamPreviewStatus | null | undefined;
   /** Public details for the video including title, share link, channel link, and logo. */
-  publicDetails?: ClipCreateResponsePublicDetails | null | undefined;
-  /** Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
+  publicDetails?: CreateClipResponsePublicDetails | null | undefined;
   readyToStream?: boolean | null | undefined;
-  /** Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress. */
   readyToStreamAt?: string | null | undefined;
-  /** Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video. */
   requireSignedURLs?: boolean | null | undefined;
-  /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
   scheduledDeletion?: string | null | undefined;
-  /** The size of the media item in bytes. */
   size?: number | null | undefined;
-  /** Specifies a detailed status for a video. If the `state` is `inprogress` or `error`, the `step` field returns `encoding` or `manifest`. If the `state` is `inprogress`, `pctComplete` returns a number between 0 and 100 to indicate the approximate percent of completion. If the `state` is `error`, `errorReasonCode` and `errorReasonText` provide additional details. */
-  status?: ListResultItemStatus | null | undefined;
-  /** The media item's thumbnail URI. This field is omitted until encoding is complete. */
+  status?: StreamMediaStatus | null | undefined;
   thumbnail?: string | null | undefined;
-  /** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. */
   thumbnailTimestampPct?: number | null | undefined;
-  /** A Cloudflare-generated unique identifier for a media item. */
   uid?: string | null | undefined;
-  /** The date and time the media item was uploaded. */
-  uploaded?: string | null | undefined;
-  /** The date and time when the video upload URL is no longer valid for direct user uploads. */
   uploadExpiry?: string | null | undefined;
-  watermark?: ClipCreateResponseWatermark | null | undefined;
+  uploaded?: string | null | undefined;
+  watermark?: StreamWatermarks | null | undefined;
 }
-export type ListResultList = Array<ListResultItem>;
+export type ListStreamsResponseBodyList = Array<StreamVideos>;
 export interface ListStreamsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
+  result: ListStreamsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1587,13 +1145,36 @@ export interface ListWatermarksRequest {
   /** The account identifier tag. */
   accountId: string;
 }
-export type WatermarksListResultItem = ClipCreateResponseWatermark;
-export type WatermarksListResultList = Array<ClipCreateResponseWatermark>;
+export type ListWatermarksResponseBodyList = Array<StreamWatermarks>;
 export interface ListWatermarksResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: WatermarksListResultList;
+  result: ListWatermarksResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
+}
+export interface LiveInputsRotateKeysRequest {
+  /** Identifier. */
+  accountId: string;
+  /** A unique identifier for a live input. */
+  liveInputIdentifier: string;
+}
+export interface LiveInputsRotateKeysResponse {
+  created?: string | null | undefined;
+  deleteRecordingAfterDays?: number | null | undefined;
+  enabled?: boolean | null | undefined;
+  keysRotatedAt?: string | null | undefined;
+  meta?: unknown | null | undefined;
+  modified?: string | null | undefined;
+  playback?: StreamLiveInputPlayback | null | undefined;
+  preferLowLatency?: boolean | null | undefined;
+  recording?: StreamLiveInputRecordingSettings | null | undefined;
+  rtmps?: StreamInputRtmps | null | undefined;
+  rtmpsPlayback?: StreamInputRtmps | null | undefined;
+  srt?: StreamInputSrt | null | undefined;
+  srtPlayback?: StreamInputSrt | null | undefined;
+  status?: StreamLiveInputStatus | null | undefined;
+  uid?: string | null | undefined;
+  webRTC?: StreamInputWebrtc | null | undefined;
+  webRTCPlayback?: StreamInputWebrtc | null | undefined;
 }
 export interface PatchAudioTrackRequest {
   /** The account identifier tag. */
@@ -1602,35 +1183,29 @@ export interface PatchAudioTrackRequest {
   identifier: string;
   /** The unique identifier for an additional audio track. */
   audioIdentifier: string;
-  /** Denotes whether the audio track will be played by default in a player. */
   default?: boolean | undefined;
-  /** A string to uniquely identify the track amongst other audio track labels for the specified video. */
   label?: string | undefined;
 }
-export type AudioTracksEditResponseStatus = "queued" | "ready" | "error";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAudioTrackResponse {
-  /** Denotes whether the audio track will be played by default in a player. */
   default?: boolean | null | undefined;
-  /** A string to uniquely identify the track amongst other audio track labels for the specified video. */
   label?: string | null | undefined;
-  /** Specifies the processing status of the video. */
-  status?: AudioTracksEditResponseStatus | null | undefined;
-  /** A Cloudflare-generated unique identifier for a media item. */
+  status?: StreamAudioState | null | undefined;
   uid?: string | null | undefined;
 }
 export interface PutWebhookRequest {
   /** The account identifier tag. */
   accountId: string;
-  /** The URL where webhooks will be sent. */
   notificationUrl?: string | undefined;
+  /** The URL where webhooks will be sent. */
+  notification_url?: string | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutWebhookResponse {
   /** The date and time the webhook was last modified. */
   modified?: string | null | undefined;
   /** The URL where webhooks will be sent. */
   notificationUrl?: string | null | undefined;
+  /** The URL where webhooks will be sent. */
+  notification_url?: string | null | undefined;
   /** The secret used to verify webhook signatures. */
   secret?: string | Redacted.Redacted<string> | null | undefined;
 }
@@ -1640,9 +1215,7 @@ export interface StorageUsageVideoRequest {
   /** A user-defined identifier for the media creator. */
   creator?: string | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface StorageUsageVideoResponse {
-  /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
   /** The total minutes of video content stored in the account. May contain decimal values. */
   totalStorageMinutes?: number | null | undefined;
@@ -1661,116 +1234,42 @@ export interface UpdateCaptionLanguageRequest {
   /** The WebVTT file containing the caption or subtitle content. */
   file: string;
 }
-export type CaptionsLanguageUpdateResponseStatus = "ready" | "inprogress" | "error";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateCaptionLanguageResponse {
-  /** Whether the caption was generated via AI. */
   generated?: boolean | null | undefined;
-  /** The language label displayed in the native language to users. */
   label?: string | null | undefined;
-  /** The language tag in BCP 47 format. */
   language?: string | null | undefined;
-  /** The status of a generated caption. */
-  status?: CaptionsLanguageUpdateResponseStatus | null | undefined;
-}
-export type LiveInputsUpdateRequestRecordingAllowedOriginsList = Array<string>;
-export type LiveInputsUpdateRequestRecordingMode = "off" | "automatic";
-export interface LiveInputsUpdateRequestRecording {
-  /** Lists the origins allowed to display videos created with this input. Enter allowed origin domains in an array and use `*` for wildcard subdomains. An empty array allows videos to be viewed on any origin. */
-  allowedOrigins?: LiveInputsUpdateRequestRecordingAllowedOriginsList | undefined;
-  /** Disables reporting the number of live viewers when this property is set to `true`. */
-  hideLiveViewerCount?: boolean | undefined;
-  /** Specifies the recording behavior for the live input. Set this value to `off` to prevent a recording. Set the value to `automatic` to begin a recording and transition to on-demand after Stream Live stops receiving input. */
-  mode?: LiveInputsUpdateRequestRecordingMode | (string & {}) | undefined;
-  /** Indicates if a video using the live input has the `requireSignedURLs` property set. Also enforces access controls on any video recording of the livestream with the live input. */
-  requireSignedURLs?: boolean | undefined;
-  /** Determines the amount of time a live input configured in `automatic` mode should wait before a recording transitions from live to on-demand. `0` is recommended for most use cases and indicates the platform default should be used. */
-  timeoutSeconds?: number | undefined;
+  status?: StreamCaptionStatus | null | undefined;
 }
 export interface UpdateLiveInputRequest {
   /** Identifier. */
   accountId: string;
   /** A unique identifier for a live input. */
   liveInputIdentifier: string;
-  /** Sets the creator ID asssociated with this live input. */
-  defaultCreator?: string | undefined;
-  /** Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. */
-  deleteRecordingAfterDays?: number | undefined;
-  /** Indicates whether the live input is enabled and can accept streams. */
-  enabled?: boolean | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing live inputs. */
-  meta?: unknown | undefined;
-  /** When enabled, the live stream is delivered using Low-Latency HLS (LL-HLS), reducing glass-to-glass latency for viewers at the cost of reduced player compatibility. */
-  preferLowLatency?: boolean | undefined;
-  /** Records the input to a Cloudflare Stream video. Behavior depends on the mode. In most cases, the video will initially be viewable as a live video and transition to on-demand after a condition is satisfied. */
-  recording?: LiveInputsUpdateRequestRecording | undefined;
-}
-export type LiveInputsUpdateResponsePlayback = LiveInputsCreateResponsePlayback;
-export type LiveInputsUpdateResponseRecordingAllowedOriginsList = Array<string>;
-export type LiveInputsUpdateResponseRecordingMode = "off" | "automatic";
-export interface LiveInputsUpdateResponseRecording {
-  /** Lists the origins allowed to display videos created with this input. Enter allowed origin domains in an array and use `*` for wildcard subdomains. An empty array allows videos to be viewed on any origin. */
-  allowedOrigins?: LiveInputsUpdateResponseRecordingAllowedOriginsList | null | undefined;
-  /** Disables reporting the number of live viewers when this property is set to `true`. */
-  hideLiveViewerCount?: boolean | null | undefined;
-  /** Specifies the recording behavior for the live input. Set this value to `off` to prevent a recording. Set the value to `automatic` to begin a recording and transition to on-demand after Stream Live stops receiving input. */
-  mode?: LiveInputsUpdateResponseRecordingMode | null | undefined;
-  /** Indicates if a video using the live input has the `requireSignedURLs` property set. Also enforces access controls on any video recording of the livestream with the live input. */
-  requireSignedURLs?: boolean | null | undefined;
-  /** Determines the amount of time a live input configured in `automatic` mode should wait before a recording transitions from live to on-demand. `0` is recommended for most use cases and indicates the platform default should be used. */
-  timeoutSeconds?: number | null | undefined;
-}
-export type LiveInputsUpdateResponseRtmps = LiveInputsCreateResponseRtmps;
-export type LiveInputsUpdateResponseRtmpsPlayback = LiveInputsCreateResponseRtmpsPlayback;
-export type LiveInputsUpdateResponseSrt = LiveInputsCreateResponseSrt;
-export type LiveInputsUpdateResponseSrtPlayback = LiveInputsCreateResponseSrtPlayback;
-export type LiveInputsUpdateResponseStatus =
-  | "connected"
-  | "reconnected"
-  | "reconnecting"
-  | "client_disconnect"
-  | "ttl_exceeded"
-  | "failed_to_connect"
-  | "failed_to_reconnect"
-  | "new_configuration_accepted";
-export type LiveInputsUpdateResponseWebRTC = LiveInputsCreateResponseWebRTC;
-export type LiveInputsUpdateResponseWebRTCPlayback = LiveInputsCreateResponseWebRTCPlayback;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface UpdateLiveInputResponse {
-  /** The date and time the live input was created. */
-  created?: string | null | undefined;
-  /** Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. */
+  defaultCreator?: string | null | undefined;
   deleteRecordingAfterDays?: number | null | undefined;
-  /** Indicates whether the live input is enabled and can accept streams. */
+  enabled?: boolean | undefined;
+  meta?: unknown | undefined;
+  preferLowLatency?: boolean | undefined;
+  recording?: StreamLiveInputRecordingSettings | undefined;
+}
+export interface UpdateLiveInputResponse {
+  created?: string | null | undefined;
+  deleteRecordingAfterDays?: number | null | undefined;
   enabled?: boolean | null | undefined;
-  /** The date and time the live input keys were last rotated. Omitted for live inputs that have never had their keys rotated. */
   keysRotatedAt?: string | null | undefined;
-  /** A user modifiable key-value store used to reference other systems of record for managing live inputs. */
   meta?: unknown | null | undefined;
-  /** The date and time the live input was last modified. */
   modified?: string | null | undefined;
-  /** Details for playing a live input's broadcast using the HLS or DASH manifests. URLs reference the live input ID. */
-  playback?: LiveInputsCreateResponsePlayback | null | undefined;
-  /** When enabled, the live stream is delivered using Low-Latency HLS (LL-HLS), reducing glass-to-glass latency for viewers at the cost of reduced player compatibility. */
+  playback?: StreamLiveInputPlayback | null | undefined;
   preferLowLatency?: boolean | null | undefined;
-  /** Records the input to a Cloudflare Stream video. Behavior depends on the mode. In most cases, the video will initially be viewable as a live video and transition to on-demand after a condition is satisfied. */
-  recording?: LiveInputsUpdateResponseRecording | null | undefined;
-  /** Details for streaming to an live input using RTMPS. */
-  rtmps?: LiveInputsCreateResponseRtmps | null | undefined;
-  /** Details for playback from an live input using RTMPS. */
-  rtmpsPlayback?: LiveInputsCreateResponseRtmpsPlayback | null | undefined;
-  /** Details for streaming to a live input using SRT. */
-  srt?: LiveInputsCreateResponseSrt | null | undefined;
-  /** Details for playback from an live input using SRT. */
-  srtPlayback?: LiveInputsCreateResponseSrtPlayback | null | undefined;
-  /** The connection status of a live input. */
-  status?: LiveInputsUpdateResponseStatus | null | undefined;
-  /** A unique identifier for a live input. */
+  recording?: StreamLiveInputRecordingSettings | null | undefined;
+  rtmps?: StreamInputRtmps | null | undefined;
+  rtmpsPlayback?: StreamInputRtmps | null | undefined;
+  srt?: StreamInputSrt | null | undefined;
+  srtPlayback?: StreamInputSrt | null | undefined;
+  status?: StreamLiveInputStatus | null | undefined;
   uid?: string | null | undefined;
-  /** Details for streaming to a live input using WebRTC. */
-  webRTC?: LiveInputsCreateResponseWebRTC | null | undefined;
-  /** Details for playback from a live input using WebRTC. */
-  webRTCPlayback?: LiveInputsCreateResponseWebRTCPlayback | null | undefined;
+  webRTC?: StreamInputWebrtc | null | undefined;
+  webRTCPlayback?: StreamInputWebrtc | null | undefined;
 }
 export interface UpdateLiveInputOutputRequest {
   /** Identifier. */
@@ -1779,30 +1278,24 @@ export interface UpdateLiveInputOutputRequest {
   liveInputIdentifier: string;
   /** A unique identifier for the output. */
   outputIdentifier: string;
-  /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
   enabled: boolean;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateLiveInputOutputResponse {
-  /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
   enabled?: boolean | null | undefined;
-  /** The streamKey used to authenticate against an output's target. */
-  streamKey?: string | null | undefined;
-  /** A unique identifier for the output. */
+  streamKey?: string | Redacted.Redacted<string> | null | undefined;
   uid?: string | null | undefined;
-  /** The URL an output uses to restream. */
-  url?: string | null | undefined;
+  url?: string | Redacted.Redacted<string> | null | undefined;
 }
 export type CopyAudioTrackError = CloudflareOpError;
-/** Adds an additional audio track to a video using the provided audio track URL. */
+/** Add audio tracks to a video Adds an additional audio track to a video using the provided audio track URL. */
 export const copyAudioTrack: API.OperationMethod<
   CopyAudioTrackRequest,
   CopyAudioTrackResponse,
   CopyAudioTrackError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<CopyAudioTrackRequest>,
-  output: __S(440, __c55, 0) as any as S.Schema<CopyAudioTrackResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<CopyAudioTrackRequest>,
+  output: __S(472, __c59, 0) as any as S.Schema<CopyAudioTrackResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1812,15 +1305,15 @@ export const copyAudioTrack: API.OperationMethod<
 }));
 
 export type CreateCaptionLanguageError = CloudflareOpError;
-/** Generate captions or subtitles for provided language via AI. */
+/** Generate captions or subtitles for a provided language via AI Generate captions or subtitles for provided language via AI. */
 export const createCaptionLanguage: API.OperationMethod<
   CreateCaptionLanguageRequest,
   CreateCaptionLanguageResponse,
   CreateCaptionLanguageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<CreateCaptionLanguageRequest>,
-  output: __S(456, __c57, 0) as any as S.Schema<CreateCaptionLanguageResponse>,
+  input: __S(480, __c60, 0) as any as S.Schema<CreateCaptionLanguageRequest>,
+  output: __S(488, __c61, 0) as any as S.Schema<CreateCaptionLanguageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1830,7 +1323,7 @@ export const createCaptionLanguage: API.OperationMethod<
 }));
 
 export type CreateClipError = CloudflareOpError;
-/** Clips a video based on the specified start and end times provided in seconds. */
+/** Clip videos given a start and end time Clips a video based on the specified start and end times provided in seconds. */
 export const createClip: API.OperationMethod<
   CreateClipRequest,
   CreateClipResponse,
@@ -1848,7 +1341,7 @@ export const createClip: API.OperationMethod<
 }));
 
 export type CreateCopyError = CloudflareOpError;
-/** Uploads a video to Stream from a provided URL. */
+/** Upload videos from a URL Uploads a video to Stream from a provided URL. */
 export const createCopy: API.OperationMethod<
   CreateCopyRequest,
   CreateCopyResponse,
@@ -1866,7 +1359,7 @@ export const createCopy: API.OperationMethod<
 }));
 
 export type CreateDirectUploadError = CloudflareOpError;
-/** Creates a direct upload endpoint that allows an end-user to upload a video without an API key. `encodingMode` is fixed when the upload URL is created and cannot be changed when the generated URL is used. */
+/** Upload videos via direct upload URLs Creates a direct upload endpoint that allows an end-user to upload a video without an API key. `encodingMode` is fixed when the upload URL is created and cannot be changed when the generated URL is used. */
 export const createDirectUpload: API.OperationMethod<
   CreateDirectUploadRequest,
   CreateDirectUploadResponse,
@@ -1884,7 +1377,7 @@ export const createDirectUpload: API.OperationMethod<
 }));
 
 export type CreateDownloadError = CloudflareOpError;
-/** Creates a download for a video when a video is ready to view. Use `/downloads/{download_type}` instead for type-specific downloads. Available types are `default` and `audio`. */
+/** Create downloads Creates a download for a video when a video is ready to view. Use `/downloads/{download_type}` instead for type-specific downloads. Available types are `default` and `audio`. */
 export const createDownload: API.OperationMethod<
   CreateDownloadRequest,
   CreateDownloadResponse,
@@ -1902,7 +1395,7 @@ export const createDownload: API.OperationMethod<
 }));
 
 export type CreateKeyError = CloudflareOpError;
-/** Creates an RSA private key in PEM and JWK formats. Key files are only displayed once after creation. Keys are created, used, and deleted independently of videos, and every key can sign any video. */
+/** Create signing keys Creates an RSA private key in PEM and JWK formats. Key files are only displayed once after creation. Keys are created, used, and deleted independently of videos, and every key can sign any video. */
 export const createKey: API.OperationMethod<
   CreateKeyRequest,
   CreateKeyResponse,
@@ -1920,7 +1413,7 @@ export const createKey: API.OperationMethod<
 }));
 
 export type CreateLiveInputError = CloudflareOpError;
-/** Creates a live input, and returns credentials that you or your users can use to stream live video to Cloudflare Stream. */
+/** Create a live input Creates a live input, and returns credentials that you or your users can use to stream live video to Cloudflare Stream. */
 export const createLiveInput: API.OperationMethod<
   CreateLiveInputRequest,
   CreateLiveInputResponse,
@@ -1938,15 +1431,15 @@ export const createLiveInput: API.OperationMethod<
 }));
 
 export type CreateLiveInputOutputError = LiveInputNotFound | Forbidden | CloudflareOpError;
-/** Creates a new output that can be used to simulcast or restream live video to other RTMP or SRT destinations. Outputs are always linked to a specific live input -- one live input can have many outputs. */
+/** Create a new output, connected to a live input Creates a new output that can be used to simulcast or restream live video to other RTMP or SRT destinations. Outputs are always linked to a specific live input -- one live input can have many outputs. */
 export const createLiveInputOutput: API.OperationMethod<
   CreateLiveInputOutputRequest,
   CreateLiveInputOutputResponse,
   CreateLiveInputOutputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<CreateLiveInputOutputRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<CreateLiveInputOutputResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<CreateLiveInputOutputRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<CreateLiveInputOutputResponse>,
   errors: [LiveInputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1956,15 +1449,15 @@ export const createLiveInputOutput: API.OperationMethod<
 }));
 
 export type CreateStreamError = CloudflareOpError;
-/** Initiates a video upload using the TUS protocol. On success, the server responds with a status code 201 (created) and includes a `location` header to indicate where the content should be uploaded. Refer to https://tus.io for protocol details. */
+/** Initiate video uploads using TUS Initiates a video upload using the TUS protocol. On success, the server responds with a status code 201 (created) and includes a `location` header to indicate where the content should be uploaded. Refer to https://tus.io for protocol details. */
 export const createStream: API.OperationMethod<
   CreateStreamRequest,
   CreateStreamResponse,
   CreateStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreateStreamRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<CreateStreamResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<CreateStreamRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<CreateStreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1974,15 +1467,15 @@ export const createStream: API.OperationMethod<
 }));
 
 export type CreateTokenError = CloudflareOpError;
-/** Creates a signed URL token for a video. If a body is not provided in the request, a token is created with default values. */
+/** Create signed URL tokens for videos Creates a signed URL token for a video. If a body is not provided in the request, a token is created with default values. */
 export const createToken: API.OperationMethod<
   CreateTokenRequest,
   CreateTokenResponse,
   CreateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(147, __c18, 3) as any as S.Schema<CreateTokenRequest>,
-  output: __S(148, __c18, 4) as any as S.Schema<CreateTokenResponse>,
+  input: __S(139, __c17, 3) as any as S.Schema<CreateTokenRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<CreateTokenResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1991,8 +1484,26 @@ export const createToken: API.OperationMethod<
   span: "CreateToken",
 }));
 
+export type CreateVideosDownloadError = CloudflareOpError;
+/** Create download Creates a download for a video of specified type. For backwards-compatibility, POST requests to /downloads will enable the default download. */
+export const createVideosDownload: API.OperationMethod<
+  CreateVideosDownloadRequest,
+  CreateVideosDownloadResponse,
+  CreateVideosDownloadError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c18, 0) as any as S.Schema<CreateVideosDownloadRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<CreateVideosDownloadResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateVideosDownload",
+}));
+
 export type CreateWatermarkError = WatermarkImageInvalid | Forbidden | CloudflareOpError;
-/** Creates watermark profiles using a single `HTTP POST multipart/form-data` request. */
+/** Create watermark profiles via basic upload Creates watermark profiles using a single `HTTP POST multipart/form-data` request. */
 export const createWatermark: API.OperationMethod<
   CreateWatermarkRequest,
   CreateWatermarkResponse,
@@ -2010,7 +1521,7 @@ export const createWatermark: API.OperationMethod<
 }));
 
 export type DeleteAudioTrackError = CloudflareOpError;
-/** Deletes additional audio tracks on a video. Deleting a default audio track is not allowed. You must assign another audio track as default prior to deletion. */
+/** Delete additional audio tracks on a video Deletes additional audio tracks on a video. Deleting a default audio track is not allowed. You must assign another audio track as default prior to deletion. */
 export const deleteAudioTrack: API.OperationMethod<
   DeleteAudioTrackRequest,
   DeleteAudioTrackResponse,
@@ -2028,7 +1539,7 @@ export const deleteAudioTrack: API.OperationMethod<
 }));
 
 export type DeleteCaptionLanguageError = CloudflareOpError;
-/** Removes the captions or subtitles from a video. */
+/** Delete captions or subtitles Removes the captions or subtitles from a video. */
 export const deleteCaptionLanguage: API.OperationMethod<
   DeleteCaptionLanguageRequest,
   DeleteCaptionLanguageResponse,
@@ -2046,7 +1557,7 @@ export const deleteCaptionLanguage: API.OperationMethod<
 }));
 
 export type DeleteDownloadError = CloudflareOpError;
-/** Delete the downloads for a video. Use `/downloads/{download_type}` instead for type-specific downloads. Available types are `default` and `audio`. */
+/** Delete downloads Delete the downloads for a video. Use `/downloads/{download_type}` instead for type-specific downloads. Available types are `default` and `audio`. */
 export const deleteDownload: API.OperationMethod<
   DeleteDownloadRequest,
   DeleteDownloadResponse,
@@ -2064,7 +1575,7 @@ export const deleteDownload: API.OperationMethod<
 }));
 
 export type DeleteKeyError = SigningKeyNotFound | Forbidden | CloudflareOpError;
-/** Deletes signing keys and revokes all signed URLs generated with the key. */
+/** Delete signing keys Deletes signing keys and revokes all signed URLs generated with the key. */
 export const deleteKey: API.OperationMethod<
   DeleteKeyRequest,
   DeleteKeyResponse,
@@ -2082,7 +1593,7 @@ export const deleteKey: API.OperationMethod<
 }));
 
 export type DeleteLiveInputError = LiveInputNotFound | Forbidden | CloudflareOpError;
-/** Permanently delete a live input, making it inaccessible and blocking current and future broadcasts to it. Existing recordings will be retained. */
+/** Delete a live input Permanently delete a live input, making it inaccessible and blocking current and future broadcasts to it. Existing recordings will be retained. */
 export const deleteLiveInput: API.OperationMethod<
   DeleteLiveInputRequest,
   DeleteLiveInputResponse,
@@ -2090,7 +1601,7 @@ export const deleteLiveInput: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c26, 0) as any as S.Schema<DeleteLiveInputRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteLiveInputResponse>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteLiveInputResponse>,
   errors: [LiveInputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2100,7 +1611,7 @@ export const deleteLiveInput: API.OperationMethod<
 }));
 
 export type DeleteLiveInputOutputError = OutputNotFound | Forbidden | CloudflareOpError;
-/** Deletes an output and removes it from the associated live input. */
+/** Delete an output Deletes an output and removes it from the associated live input. */
 export const deleteLiveInputOutput: API.OperationMethod<
   DeleteLiveInputOutputRequest,
   DeleteLiveInputOutputResponse,
@@ -2108,7 +1619,7 @@ export const deleteLiveInputOutput: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<DeleteLiveInputOutputRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteLiveInputOutputResponse>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteLiveInputOutputResponse>,
   errors: [OutputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2118,7 +1629,7 @@ export const deleteLiveInputOutput: API.OperationMethod<
 }));
 
 export type DeleteStreamError = StreamVideoNotFound | CloudflareOpError;
-/** Deletes a video and its copies from Cloudflare Stream. */
+/** Delete video Deletes a video and its copies from Cloudflare Stream. */
 export const deleteStream: API.OperationMethod<
   DeleteStreamRequest,
   DeleteStreamResponse,
@@ -2126,7 +1637,7 @@ export const deleteStream: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<DeleteStreamRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteStreamResponse>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteStreamResponse>,
   errors: [StreamVideoNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2135,15 +1646,33 @@ export const deleteStream: API.OperationMethod<
   span: "DeleteStream",
 }));
 
+export type DeleteVideosDownloadError = CloudflareOpError;
+/** Delete download Delete specific type of download. For backwards-compatibility, DELETE requests to /downloads will delete the default download. */
+export const deleteVideosDownload: API.OperationMethod<
+  DeleteVideosDownloadRequest,
+  DeleteVideosDownloadResponse,
+  DeleteVideosDownloadError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(232, __c29, 0) as any as S.Schema<DeleteVideosDownloadRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<DeleteVideosDownloadResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteVideosDownload",
+}));
+
 export type DeleteWatermarkError = WatermarkNotFound | Forbidden | CloudflareOpError;
-/** Deletes a watermark profile. */
+/** Delete watermark profiles Deletes a watermark profile. */
 export const deleteWatermark: API.OperationMethod<
   DeleteWatermarkRequest,
   DeleteWatermarkResponse,
   DeleteWatermarkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DeleteWatermarkRequest>,
+  input: __S(240, __c30, 0) as any as S.Schema<DeleteWatermarkRequest>,
   output: __S(176, __c22, 0) as any as S.Schema<DeleteWatermarkResponse>,
   errors: [WatermarkNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2154,14 +1683,14 @@ export const deleteWatermark: API.OperationMethod<
 }));
 
 export type DeleteWebhookError = WebhookNotFound | Forbidden | CloudflareOpError;
-/** Deletes the on-demand video webhook. */
+/** Delete webhooks Deletes the on-demand video webhook. */
 export const deleteWebhook: API.OperationMethod<
   DeleteWebhookRequest,
   DeleteWebhookResponse,
   DeleteWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<DeleteWebhookRequest>,
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteWebhookRequest>,
   output: __S(176, __c22, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [WebhookNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2171,15 +1700,33 @@ export const deleteWebhook: API.OperationMethod<
   span: "DeleteWebhook",
 }));
 
+export type DisableLiveInputError = CloudflareOpError;
+/** Disable a live input Prevents a live input from being streamed to and terminates any active broadcasts until re-enabled. */
+export const disableLiveInput: API.OperationMethod<
+  DisableLiveInputRequest,
+  DisableLiveInputResponse,
+  DisableLiveInputError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c32, 0) as any as S.Schema<DisableLiveInputRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<DisableLiveInputResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DisableLiveInput",
+}));
+
 export type EditStreamError = CloudflareOpError;
-/** Edit details for a single video. */
+/** Edit video details Edit details for a single video. */
 export const editStream: API.OperationMethod<
   EditStreamRequest,
   EditStreamResponse,
   EditStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(249, __c31, 1) as any as S.Schema<EditStreamRequest>,
+  input: __S(265, __c33, 1) as any as S.Schema<EditStreamRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<EditStreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -2189,16 +1736,34 @@ export const editStream: API.OperationMethod<
   span: "EditStream",
 }));
 
+export type EnableLiveInputError = CloudflareOpError;
+/** Enable a live input Allows a disabled live input to start receiving broadcasts again. */
+export const enableLiveInput: API.OperationMethod<
+  EnableLiveInputRequest,
+  EnableLiveInputResponse,
+  EnableLiveInputError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c34, 0) as any as S.Schema<EnableLiveInputRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<EnableLiveInputResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EnableLiveInput",
+}));
+
 export type GetAudioTrackError = CloudflareOpError;
-/** Lists additional audio tracks on a video. Note this API will not return information for audio attached to the video upload. */
+/** List additional audio tracks on a video Lists additional audio tracks on a video. Note this API will not return information for audio attached to the video upload. */
 export const getAudioTrack: API.OperationMethod<
   GetAudioTrackRequest,
   GetAudioTrackResponse,
   GetAudioTrackError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetAudioTrackRequest>,
-  output: __S(259, __c32, 3) as any as S.Schema<GetAudioTrackResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<GetAudioTrackRequest>,
+  output: __S(283, __c35, 3) as any as S.Schema<GetAudioTrackResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2208,17 +1773,17 @@ export const getAudioTrack: API.OperationMethod<
 }));
 
 export type GetCaptionError = CloudflareOpError;
-/** Lists the available captions or subtitles for a specific video. */
+/** List captions or subtitles Lists the available captions or subtitles for a specific video. */
 export const getCaption: API.PaginatedOperationMethod<
   GetCaptionRequest,
   GetCaptionResponse,
   GetCaptionError,
   CloudflareOpContext,
-  CaptionsGetResultItem
+  StreamCaptions
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(264, __c33, 0) as any as S.Schema<GetCaptionRequest>,
-    output: __S(267, __c33, 3) as any as S.Schema<GetCaptionResponse>,
+    input: __S(288, __c36, 0) as any as S.Schema<GetCaptionRequest>,
+    output: __S(291, __c36, 3) as any as S.Schema<GetCaptionResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2231,15 +1796,15 @@ export const getCaption: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetCaptionLanguageError = CloudflareOpError;
-/** Lists the captions or subtitles for provided language. */
+/** List captions or subtitles for a provided language Lists the captions or subtitles for provided language. */
 export const getCaptionLanguage: API.OperationMethod<
   GetCaptionLanguageRequest,
   GetCaptionLanguageResponse,
   GetCaptionLanguageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetCaptionLanguageRequest>,
-  output: __S(456, __c57, 0) as any as S.Schema<GetCaptionLanguageResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<GetCaptionLanguageRequest>,
+  output: __S(488, __c61, 0) as any as S.Schema<GetCaptionLanguageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2249,15 +1814,15 @@ export const getCaptionLanguage: API.OperationMethod<
 }));
 
 export type GetCaptionLanguageVttError = CloudflareOpError;
-/** Return WebVTT captions for a provided language. */
+/** Return WebVTT captions for a provided language Return WebVTT captions for a provided language. */
 export const getCaptionLanguageVtt: API.OperationMethod<
   GetCaptionLanguageVttRequest,
   GetCaptionLanguageVttResponse,
   GetCaptionLanguageVttError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetCaptionLanguageVttRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<GetCaptionLanguageVttResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetCaptionLanguageVttRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<GetCaptionLanguageVttResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2267,14 +1832,14 @@ export const getCaptionLanguageVtt: API.OperationMethod<
 }));
 
 export type GetDownloadError = CloudflareOpError;
-/** Lists the downloads created for a video. */
+/** List downloads Lists the downloads created for a video. */
 export const getDownload: API.OperationMethod<
   GetDownloadRequest,
   GetDownloadResponse,
   GetDownloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<GetDownloadRequest>,
+  input: __S(312, __c39, 0) as any as S.Schema<GetDownloadRequest>,
   output: __S(73, __c9, 1) as any as S.Schema<GetDownloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -2285,15 +1850,15 @@ export const getDownload: API.OperationMethod<
 }));
 
 export type GetEmbedError = CloudflareOpError;
-/** Fetches the legacy HTML code snippet to embed a video in a web page delivered through Cloudflare. On success, returns an HTML fragment for use on web pages to display a video. On failure, returns a JSON response body. */
+/** Deprecated: Retrieve legacy embed code HTML Fetches the legacy HTML code snippet to embed a video in a web page delivered through Cloudflare. On success, returns an HTML fragment for use on web pages to display a video. On failure, returns a JSON response body. */
 export const getEmbed: API.OperationMethod<
   GetEmbedRequest,
   GetEmbedResponse,
   GetEmbedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetEmbedRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<GetEmbedResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<GetEmbedRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<GetEmbedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2303,17 +1868,17 @@ export const getEmbed: API.OperationMethod<
 }));
 
 export type GetKeyError = Forbidden | CloudflareOpError;
-/** Lists the video ID and creation date and time when a signing key was created. */
+/** List signing keys Lists the video ID and creation date and time when a signing key was created. */
 export const getKey: API.PaginatedOperationMethod<
   GetKeyRequest,
   GetKeyResponse,
   GetKeyError,
   CloudflareOpContext,
-  KeysGetResultItem
+  GetKeyResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c38, 0) as any as S.Schema<GetKeyRequest>,
-    output: __S(307, __c38, 3) as any as S.Schema<GetKeyResponse>,
+    input: __S(328, __c41, 0) as any as S.Schema<GetKeyRequest>,
+    output: __S(331, __c41, 3) as any as S.Schema<GetKeyResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2326,14 +1891,14 @@ export const getKey: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetLiveInputError = LiveInputNotFound | Forbidden | CloudflareOpError;
-/** Retrieves details of an existing live input. */
+/** Retrieve a live input Retrieves details of an existing live input. */
 export const getLiveInput: API.OperationMethod<
   GetLiveInputRequest,
   GetLiveInputResponse,
   GetLiveInputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<GetLiveInputRequest>,
+  input: __S(336, __c42, 0) as any as S.Schema<GetLiveInputRequest>,
   output: __S(101, __c12, 5) as any as S.Schema<GetLiveInputResponse>,
   errors: [LiveInputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2344,14 +1909,14 @@ export const getLiveInput: API.OperationMethod<
 }));
 
 export type GetStreamError = StreamVideoNotFound | CloudflareOpError;
-/** Fetches details for a single video. */
+/** Retrieve video details Fetches details for a single video. */
 export const getStream: API.OperationMethod<
   GetStreamRequest,
   GetStreamResponse,
   GetStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<GetStreamRequest>,
+  input: __S(344, __c43, 0) as any as S.Schema<GetStreamRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<GetStreamResponse>,
   errors: [StreamVideoNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -2362,14 +1927,14 @@ export const getStream: API.OperationMethod<
 }));
 
 export type GetWatermarkError = WatermarkNotFound | Forbidden | CloudflareOpError;
-/** Retrieves details for a single watermark profile. */
+/** Watermark profile details Retrieves details for a single watermark profile. */
 export const getWatermark: API.OperationMethod<
   GetWatermarkRequest,
   GetWatermarkResponse,
   GetWatermarkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<GetWatermarkRequest>,
+  input: __S(352, __c44, 0) as any as S.Schema<GetWatermarkRequest>,
   output: __S(160, __c20, 0) as any as S.Schema<GetWatermarkResponse>,
   errors: [WatermarkNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2380,15 +1945,15 @@ export const getWatermark: API.OperationMethod<
 }));
 
 export type GetWebhookError = WebhookNotFound | Forbidden | CloudflareOpError;
-/** Retrieve current on-demand webhook information. */
+/** View webhook Retrieve current on-demand webhook information. */
 export const getWebhook: API.OperationMethod<
   GetWebhookRequest,
   GetWebhookResponse,
   GetWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<GetWebhookResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(368, __c46, 0) as any as S.Schema<GetWebhookResponse>,
   errors: [WebhookNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2398,17 +1963,17 @@ export const getWebhook: API.OperationMethod<
 }));
 
 export type ListLiveInputOutputsError = LiveInputNotFound | Forbidden | CloudflareOpError;
-/** Retrieves all outputs associated with a specified live input. */
+/** List all outputs associated with a specified live input Retrieves all outputs associated with a specified live input. */
 export const listLiveInputOutputs: API.PaginatedOperationMethod<
   ListLiveInputOutputsRequest,
   ListLiveInputOutputsResponse,
   ListLiveInputOutputsError,
   CloudflareOpContext,
-  LiveInputsOutputsListResultItem
+  StreamOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c44, 0) as any as S.Schema<ListLiveInputOutputsRequest>,
-    output: __S(355, __c44, 3) as any as S.Schema<ListLiveInputOutputsResponse>,
+    input: __S(376, __c47, 0) as any as S.Schema<ListLiveInputOutputsRequest>,
+    output: __S(379, __c47, 3) as any as S.Schema<ListLiveInputOutputsResponse>,
     errors: [LiveInputNotFound, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2421,15 +1986,15 @@ export const listLiveInputOutputs: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListLiveInputsError = CloudflareOpError;
-/** Lists the live inputs created for an account. To get the credentials needed to stream to a specific live input, request a single live input. */
+/** List live inputs Lists the live inputs created for an account. To get the credentials needed to stream to a specific live input, request a single live input. */
 export const listLiveInputs: API.OperationMethod<
   ListLiveInputsRequest,
   ListLiveInputsResponse,
   ListLiveInputsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<ListLiveInputsRequest>,
-  output: __S(363, __c45, 3) as any as S.Schema<ListLiveInputsResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<ListLiveInputsRequest>,
+  output: __S(387, __c48, 3) as any as S.Schema<ListLiveInputsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2439,17 +2004,17 @@ export const listLiveInputs: API.OperationMethod<
 }));
 
 export type ListStreamsError = CloudflareOpError;
-/** Lists up to 1000 videos from a single request. For a specific range, refer to the optional parameters. */
+/** List videos Lists up to 1000 videos from a single request. For a specific range, refer to the optional parameters. */
 export const listStreams: API.PaginatedOperationMethod<
   ListStreamsRequest,
   ListStreamsResponse,
   ListStreamsError,
   CloudflareOpContext,
-  ListResultItem
+  StreamVideos
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(368, __c46, 0) as any as S.Schema<ListStreamsRequest>,
-    output: __S(371, __c46, 3) as any as S.Schema<ListStreamsResponse>,
+    input: __S(392, __c49, 0) as any as S.Schema<ListStreamsRequest>,
+    output: __S(395, __c49, 3) as any as S.Schema<ListStreamsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2462,17 +2027,17 @@ export const listStreams: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListWatermarksError = CloudflareOpError;
-/** Lists all watermark profiles for an account. */
+/** List watermark profiles Lists all watermark profiles for an account. */
 export const listWatermarks: API.PaginatedOperationMethod<
   ListWatermarksRequest,
   ListWatermarksResponse,
   ListWatermarksError,
   CloudflareOpContext,
-  ClipCreateResponseWatermark
+  StreamWatermarks
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(376, __c47, 0) as any as S.Schema<ListWatermarksRequest>,
-    output: __S(378, __c47, 2) as any as S.Schema<ListWatermarksResponse>,
+    input: __S(400, __c50, 0) as any as S.Schema<ListWatermarksRequest>,
+    output: __S(402, __c50, 2) as any as S.Schema<ListWatermarksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2484,16 +2049,34 @@ export const listWatermarks: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type LiveInputsRotateKeysError = CloudflareOpError;
+/** Rotate keys for a live input Rotates the credentials for a live input without changing its identifier. Old credentials are revoked, broadcasts using stale credentials are automatically disconnected shortly after rotation, and the response returns refreshed credentials. */
+export const liveInputsRotateKeys: API.OperationMethod<
+  LiveInputsRotateKeysRequest,
+  LiveInputsRotateKeysResponse,
+  LiveInputsRotateKeysError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(408, __c51, 0) as any as S.Schema<LiveInputsRotateKeysRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<LiveInputsRotateKeysResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "LiveInputsRotateKeys",
+}));
+
 export type PatchAudioTrackError = CloudflareOpError;
-/** Edits additional audio tracks on a video. Editing the default status of an audio track to `true` will mark all other audio tracks on the video default status to `false`. */
+/** Edit additional audio tracks on a video Edits additional audio tracks on a video. Editing the default status of an audio track to `true` will mark all other audio tracks on the video default status to `false`. */
 export const patchAudioTrack: API.OperationMethod<
   PatchAudioTrackRequest,
   PatchAudioTrackResponse,
   PatchAudioTrackError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<PatchAudioTrackRequest>,
-  output: __S(440, __c55, 0) as any as S.Schema<PatchAudioTrackResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<PatchAudioTrackRequest>,
+  output: __S(472, __c59, 0) as any as S.Schema<PatchAudioTrackResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2503,15 +2086,15 @@ export const patchAudioTrack: API.OperationMethod<
 }));
 
 export type PutWebhookError = CloudflareOpError;
-/** Create a webhook for notifications about on-demand video uploads. */
+/** Create VOD webhooks Create a webhook for notifications about on-demand video uploads. */
 export const putWebhook: API.OperationMethod<
   PutWebhookRequest,
   PutWebhookResponse,
   PutWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<PutWebhookRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<PutWebhookResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<PutWebhookRequest>,
+  output: __S(368, __c46, 0) as any as S.Schema<PutWebhookResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2521,15 +2104,15 @@ export const putWebhook: API.OperationMethod<
 }));
 
 export type StorageUsageVideoError = CloudflareOpError;
-/** Returns information about an account's storage use. */
+/** Storage use Returns information about an account's storage use. */
 export const storageUsageVideo: API.OperationMethod<
   StorageUsageVideoRequest,
   StorageUsageVideoResponse,
   StorageUsageVideoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<StorageUsageVideoRequest>,
-  output: __S(401, __c50, 1) as any as S.Schema<StorageUsageVideoResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<StorageUsageVideoRequest>,
+  output: __S(433, __c54, 1) as any as S.Schema<StorageUsageVideoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2539,15 +2122,15 @@ export const storageUsageVideo: API.OperationMethod<
 }));
 
 export type UpdateCaptionLanguageError = CloudflareOpError;
-/** Uploads the caption or subtitle file to the endpoint for a specific BCP47 language. One caption or subtitle file per language is allowed. */
+/** Upload captions or subtitles Uploads the caption or subtitle file to the endpoint for a specific BCP47 language. One caption or subtitle file per language is allowed. */
 export const updateCaptionLanguage: API.OperationMethod<
   UpdateCaptionLanguageRequest,
   UpdateCaptionLanguageResponse,
   UpdateCaptionLanguageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<UpdateCaptionLanguageRequest>,
-  output: __S(456, __c57, 0) as any as S.Schema<UpdateCaptionLanguageResponse>,
+  input: __S(440, __c55, 0) as any as S.Schema<UpdateCaptionLanguageRequest>,
+  output: __S(488, __c61, 0) as any as S.Schema<UpdateCaptionLanguageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2557,14 +2140,14 @@ export const updateCaptionLanguage: API.OperationMethod<
 }));
 
 export type UpdateLiveInputError = CloudflareOpError;
-/** Updates a specified live input. */
+/** Update a live input Updates a specified live input. */
 export const updateLiveInput: API.OperationMethod<
   UpdateLiveInputRequest,
   UpdateLiveInputResponse,
   UpdateLiveInputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<UpdateLiveInputRequest>,
+  input: __S(448, __c56, 0) as any as S.Schema<UpdateLiveInputRequest>,
   output: __S(101, __c12, 5) as any as S.Schema<UpdateLiveInputResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -2575,15 +2158,15 @@ export const updateLiveInput: API.OperationMethod<
 }));
 
 export type UpdateLiveInputOutputError = OutputNotFound | Forbidden | CloudflareOpError;
-/** Updates the state of an output. */
+/** Update an output Updates the state of an output. */
 export const updateLiveInputOutput: API.OperationMethod<
   UpdateLiveInputOutputRequest,
   UpdateLiveInputOutputResponse,
   UpdateLiveInputOutputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<UpdateLiveInputOutputRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<UpdateLiveInputOutputResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<UpdateLiveInputOutputRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<UpdateLiveInputOutputResponse>,
   errors: [OutputNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2599,16 +2182,16 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          clippedFromVideoUID: S.String,
-          endTimeSeconds: S.Number,
-          startTimeSeconds: S.Number,
           allowedOrigins: S.optional(__S(16, __c2, 0)),
+          clippedFromVideoUID: S.String,
           creator: S.optional(S.String),
+          endTimeSeconds: S.Number,
           input: S.optional(S.String),
           meta: S.optional(S.Unknown),
           name: S.optional(S.String),
           requireSignedURLs: S.optional(S.Boolean),
-          scheduledDeletion: S.optional(S.String),
+          scheduledDeletion: S.optional(S.NullOr(S.String)),
+          startTimeSeconds: S.Number,
           thumbnailTimestampPct: S.optional(S.Number),
           url: S.optional(S.String),
           watermark: S.optional(__S(8, __c1, 0)),
@@ -2625,7 +2208,7 @@ function __c1(j: number): any {
         S.Struct({
           uid: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ClipCreateRequestWatermark" });
+      ).annotate({ identifier: "StreamWatermarkAtUpload" });
   }
 }
 function __c2(j: number): any {
@@ -2651,7 +2234,7 @@ function __c3(j: number): any {
           uid: S.optional(S.NullOr(S.String)),
           width: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ClipCreateResponseWatermark" });
+      ).annotate({ identifier: "StreamWatermarks" });
   }
 }
 function __c4(j: number): any {
@@ -2685,8 +2268,8 @@ function __c4(j: number): any {
           thumbnail: S.optional(S.NullOr(S.String)),
           thumbnailTimestampPct: S.optional(S.NullOr(S.Number)),
           uid: S.optional(S.NullOr(S.String)),
-          uploaded: S.optional(S.NullOr(S.String)),
           uploadExpiry: S.optional(S.NullOr(S.String)),
+          uploaded: S.optional(S.NullOr(S.String)),
           watermark: S.optional(S.NullOr(__S(24, __c3, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateClipResponse" });
@@ -2700,14 +2283,14 @@ function __c5(j: number): any {
           height: S.optional(S.NullOr(S.Number)),
           width: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ClipCreateResponseInput" });
+      ).annotate({ identifier: "StreamInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           dash: S.optional(S.NullOr(S.String)),
           hls: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ClipCreateResponsePlayback" });
+      ).annotate({ identifier: "StreamPlayback" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2717,7 +2300,7 @@ function __c5(j: number): any {
           shareLink: S.optional(S.NullOr(S.String).pipe(T.Body("share_link"))),
           title: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ClipCreateResponsePublicDetails" });
+      ).annotate({ identifier: "CreateClipResponsePublicDetails" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2726,7 +2309,7 @@ function __c5(j: number): any {
           pctComplete: S.optional(S.NullOr(S.String)),
           state: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ClipCreateResponseStatus" });
+      ).annotate({ identifier: "StreamMediaStatus" });
   }
 }
 function __c6(j: number): any {
@@ -2735,6 +2318,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          uploadCreator: S.optional(S.String.pipe(T.Header("Upload-Creator"))),
           allowedOrigins: S.optional(__S(16, __c2, 0)),
           creator: S.optional(S.String),
           encodingMode: S.optional(S.String),
@@ -2742,11 +2326,10 @@ function __c6(j: number): any {
           meta: S.optional(S.Unknown),
           name: S.optional(S.String),
           requireSignedURLs: S.optional(S.Boolean),
-          scheduledDeletion: S.optional(S.String),
+          scheduledDeletion: S.optional(S.NullOr(S.String)),
           thumbnailTimestampPct: S.optional(S.Number),
           url: S.optional(S.String),
           watermark: S.optional(__S(8, __c1, 0)),
-          uploadCreator: S.optional(S.String.pipe(T.Header("Upload-Creator"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/stream/copy", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -2759,17 +2342,17 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          maxDurationSeconds: S.Number,
+          uploadCreator: S.optional(S.String.pipe(T.Header("Upload-Creator"))),
           allowedOrigins: S.optional(__S(16, __c2, 0)),
           creator: S.optional(S.String),
           encodingMode: S.optional(S.String),
           expiry: S.optional(S.String),
+          maxDurationSeconds: S.Number,
           meta: S.optional(S.Unknown),
           requireSignedURLs: S.optional(S.Boolean),
-          scheduledDeletion: S.optional(S.String),
+          scheduledDeletion: S.optional(S.NullOr(S.String)),
           thumbnailTimestampPct: S.optional(S.Number),
           watermark: S.optional(__S(8, __c1, 0)),
-          uploadCreator: S.optional(S.String.pipe(T.Header("Upload-Creator"))),
         })
           .pipe(
             T.Http({
@@ -2819,7 +2402,7 @@ function __c9(j: number): any {
           status: S.String,
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DownloadsCreateResponseAudio" });
+      ).annotate({ identifier: "StreamDownloads" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2842,10 +2425,10 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
-          jwk: S.optional(S.NullOr(S.String)),
-          pem: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          jwk: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          pem: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateKeyResponse" });
   }
@@ -2859,12 +2442,12 @@ function __c11(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          defaultCreator: S.optional(S.String),
-          deleteRecordingAfterDays: S.optional(S.Number),
+          defaultCreator: S.optional(S.NullOr(S.String)),
+          deleteRecordingAfterDays: S.optional(S.NullOr(S.Number)),
           enabled: S.optional(S.Boolean),
           meta: S.optional(S.Unknown),
           preferLowLatency: S.optional(S.Boolean),
-          recording: S.optional(__S(104, __c13, 0)),
+          recording: S.optional(__S(96, __c12, 0)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/stream/live_inputs", code: 200 }),
@@ -2878,41 +2461,41 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dash: S.String,
-          hls: S.String,
-        }),
-      ).annotate({ identifier: "LiveInputsCreateResponsePlayback" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           allowedOrigins: S.optional(S.NullOr(__S(16, __c2, 0))),
           hideLiveViewerCount: S.optional(S.NullOr(S.Boolean)),
           mode: S.optional(S.NullOr(S.String)),
           requireSignedURLs: S.optional(S.NullOr(S.Boolean)),
           timeoutSeconds: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "LiveInputsCreateResponseRecording" });
+      ).annotate({ identifier: "StreamLiveInputRecordingSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dash: S.String,
+          hls: S.String,
+        }),
+      ).annotate({ identifier: "StreamLiveInputPlayback" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          streamKey: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
+          streamKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "LiveInputsCreateResponseRtmps" });
+      ).annotate({ identifier: "StreamInputRtmps" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           passphrase: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           streamId: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "LiveInputsCreateResponseSrt" });
+      ).annotate({ identifier: "StreamInputSrt" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "LiveInputsCreateResponseWebRTC" });
+      ).annotate({ identifier: "StreamInputWebrtc" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2922,9 +2505,9 @@ function __c12(j: number): any {
           keysRotatedAt: S.optional(S.NullOr(S.String)),
           meta: S.optional(S.NullOr(S.Unknown)),
           modified: S.optional(S.NullOr(S.String)),
-          playback: S.optional(S.NullOr(__S(96, __c12, 0))),
+          playback: S.optional(S.NullOr(__S(97, __c12, 1))),
           preferLowLatency: S.optional(S.NullOr(S.Boolean)),
-          recording: S.optional(S.NullOr(__S(97, __c12, 1))),
+          recording: S.optional(S.NullOr(__S(96, __c12, 0))),
           rtmps: S.optional(S.NullOr(__S(98, __c12, 2))),
           rtmpsPlayback: S.optional(S.NullOr(__S(98, __c12, 2))),
           srt: S.optional(S.NullOr(__S(99, __c12, 3))),
@@ -2942,25 +2525,11 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedOrigins: S.optional(__S(16, __c2, 0)),
-          hideLiveViewerCount: S.optional(S.Boolean),
-          mode: S.optional(S.String),
-          requireSignedURLs: S.optional(S.Boolean),
-          timeoutSeconds: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "LiveInputsCreateRequestRecording" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           liveInputIdentifier: S.String.pipe(T.Label("live_input_identifier")),
-          streamKey: S.String,
-          url: S.String,
           enabled: S.optional(S.Boolean),
+          streamKey: S.String.pipe(T.SensitiveValue({})),
+          url: S.String.pipe(T.SensitiveValue({})),
         })
           .pipe(
             T.Http({
@@ -2973,20 +2542,20 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateLiveInputOutputRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
-          streamKey: S.optional(S.NullOr(S.String)),
+          streamKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           uid: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateLiveInputOutputResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2994,8 +2563,8 @@ function __c16(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           directUser: S.optional(S.Boolean.pipe(T.Query("direct_user"))),
           tusResumable: S.String.pipe(T.Header("Tus-Resumable")),
-          uploadLength: S.Number.pipe(T.Header("Upload-Length")),
           uploadCreator: S.optional(S.String.pipe(T.Header("Upload-Creator"))),
+          uploadLength: S.Number.pipe(T.Header("Upload-Length")),
           uploadMetadata: S.optional(S.String.pipe(T.Header("Upload-Metadata"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/stream", code: 200 }))
@@ -3003,7 +2572,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateStreamRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -3011,7 +2580,7 @@ function __c17(j: number): any {
       });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3021,27 +2590,27 @@ function __c18(j: number): any {
           ip: S.optional(__S(16, __c2, 0)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TokenCreateRequestAccessRulesItem" });
+      ).annotate({ identifier: "StreamAccessRules" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(136, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           original: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "TokenCreateRequestFlags" });
+      ).annotate({ identifier: "CreateTokenRequestFlags" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           identifier: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          accessRules: S.optional(__S(145, __c18, 1)),
+          accessRules: S.optional(__S(137, __c17, 1)),
           downloadable: S.optional(S.Boolean),
           exp: S.optional(S.Number),
-          flags: S.optional(__S(146, __c18, 2)),
+          flags: S.optional(__S(138, __c17, 2)),
+          id: S.optional(S.String),
           nbf: S.optional(S.Number),
-          pem: S.optional(S.String),
+          pem: S.optional(S.String.pipe(T.SensitiveValue({}))),
         })
           .pipe(
             T.Http({
@@ -3058,6 +2627,26 @@ function __c18(j: number): any {
           token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateTokenResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          identifier: S.String.pipe(T.Label()),
+          downloadType: S.String.pipe(T.Label("download_type")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/stream/{identifier}/downloads/{download_type}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateVideosDownloadRequest" });
   }
 }
 function __c19(j: number): any {
@@ -3251,6 +2840,26 @@ function __c29(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           identifier: S.String.pipe(T.Label()),
+          downloadType: S.String.pipe(T.Label("download_type")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/stream/{identifier}/downloads/{download_type}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteVideosDownloadRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          identifier: S.String.pipe(T.Label()),
         })
           .pipe(
             T.Http({
@@ -3263,7 +2872,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteWatermarkRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3277,17 +2886,36 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          channelLink: S.optional(S.String.pipe(T.Body("channel_link"))),
-          logo: S.optional(S.String),
-          shareLink: S.optional(S.String.pipe(T.Body("share_link"))),
-          title: S.optional(S.String),
+          accountId: S.String.pipe(T.Label("account_id")),
+          liveInputIdentifier: S.String.pipe(T.Label("live_input_identifier")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/disable",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DisableLiveInputRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channelLink: S.optional(S.NullOr(S.String).pipe(T.Body("channel_link"))),
+          logo: S.optional(S.NullOr(S.String)),
+          shareLink: S.optional(S.NullOr(S.String).pipe(T.Body("share_link"))),
+          title: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EditRequestPublicDetails" });
+      ).annotate({ identifier: "EditStreamRequestPublicDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3297,9 +2925,9 @@ function __c31(j: number): any {
           creator: S.optional(S.String),
           maxDurationSeconds: S.optional(S.Number),
           meta: S.optional(S.Unknown),
-          publicDetails: S.optional(__S(248, __c31, 0)),
+          publicDetails: S.optional(__S(264, __c33, 0)),
           requireSignedURLs: S.optional(S.Boolean),
-          scheduledDeletion: S.optional(S.String),
+          scheduledDeletion: S.optional(S.NullOr(S.String)),
           thumbnailTimestampPct: S.optional(S.Number),
           uid: S.optional(S.String),
           uploadExpiry: S.optional(S.String),
@@ -3315,7 +2943,26 @@ function __c31(j: number): any {
       ).annotate({ identifier: "EditStreamRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          liveInputIdentifier: S.String.pipe(T.Label("live_input_identifier")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/enable",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EnableLiveInputRequest" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3340,18 +2987,18 @@ function __c32(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           uid: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AudioTracksGetResponseAudioItem" });
+      ).annotate({ identifier: "StreamAdditionalAudio" });
     case 2:
-      return S.Array(__S(257, __c32, 1));
+      return S.Array(__S(281, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          audio: S.optional(S.NullOr(__S(258, __c32, 2))),
+          audio: S.optional(S.NullOr(__S(282, __c35, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAudioTrackResponse" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3376,19 +3023,19 @@ function __c33(j: number): any {
           language: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CaptionsGetResultItem" });
+      ).annotate({ identifier: "StreamCaptions" });
     case 2:
-      return S.Array(__S(265, __c33, 1));
+      return S.Array(__S(289, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(266, __c33, 2).pipe(T.EnvelopePayload()),
+          result: __S(290, __c36, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCaptionResponse" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3408,7 +3055,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetCaptionLanguageRequest" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3428,7 +3075,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetCaptionLanguageVttRequest" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3447,7 +3094,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetDownloadRequest" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3466,7 +3113,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetEmbedRequest" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3479,23 +3126,23 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
           keyId: S.optional(S.NullOr(S.String).pipe(T.Body("key_id"))),
         }),
-      ).annotate({ identifier: "KeysGetResultItem" });
+      ).annotate({ identifier: "GetKeyResponseBodyItem" });
     case 2:
-      return S.Array(__S(305, __c38, 1));
+      return S.Array(__S(329, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(306, __c38, 2).pipe(T.EnvelopePayload()),
+          result: __S(330, __c41, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetKeyResponse" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3514,7 +3161,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetLiveInputRequest" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3529,7 +3176,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetStreamRequest" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3548,7 +3195,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetWatermarkRequest" });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3560,19 +3207,20 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c43(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           modified: S.optional(S.NullOr(S.String)),
           notificationUrl: S.optional(S.NullOr(S.String)),
+          notification_url: S.optional(S.NullOr(S.String)),
           secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetWebhookResponse" });
   }
 }
-function __c44(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3593,23 +3241,23 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
-          streamKey: S.optional(S.NullOr(S.String)),
+          streamKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           uid: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "LiveInputsOutputsListResultItem" });
+      ).annotate({ identifier: "StreamOutput" });
     case 2:
-      return S.Array(__S(353, __c44, 1));
+      return S.Array(__S(377, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(354, __c44, 2).pipe(T.EnvelopePayload()),
+          result: __S(378, __c47, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLiveInputOutputsResponse" });
   }
 }
-function __c45(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3632,36 +3280,36 @@ function __c45(j: number): any {
           modified: S.optional(S.NullOr(S.String)),
           uid: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "LiveInputsListResponseLiveInputsItem" });
+      ).annotate({ identifier: "StreamLiveInputObjectWithoutUrl" });
     case 2:
-      return S.Array(__S(361, __c45, 1));
+      return S.Array(__S(385, __c48, 1));
     case 3:
       return S.suspend(() =>
-        __S(362, __c45, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(386, __c48, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLiveInputsResponse" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          id: S.optional(S.String.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          asc: S.optional(S.Boolean.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
           creator: S.optional(S.String.pipe(T.Query())),
-          end: S.optional(S.String.pipe(T.Query())),
-          includeCounts: S.optional(S.Boolean.pipe(T.Query("include_counts"))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          liveInputId: S.optional(S.String.pipe(T.Query("live_input_id"))),
-          name: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          asc: S.optional(S.Boolean.pipe(T.Query())),
+          videoName: S.optional(S.String.pipe(T.Query("video_name"))),
           search: S.optional(S.String.pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-          videoName: S.optional(S.String.pipe(T.Query("video_name"))),
+          end: S.optional(S.String.pipe(T.Query())),
+          includeCounts: S.optional(S.Boolean.pipe(T.Query("include_counts"))),
+          id: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          liveInputId: S.optional(S.String.pipe(T.Query("live_input_id"))),
+          before: S.optional(S.String.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/stream", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -3695,23 +3343,23 @@ function __c46(j: number): any {
           thumbnail: S.optional(S.NullOr(S.String)),
           thumbnailTimestampPct: S.optional(S.NullOr(S.Number)),
           uid: S.optional(S.NullOr(S.String)),
-          uploaded: S.optional(S.NullOr(S.String)),
           uploadExpiry: S.optional(S.NullOr(S.String)),
+          uploaded: S.optional(S.NullOr(S.String)),
           watermark: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "StreamVideos" });
     case 2:
-      return S.Array(__S(369, __c46, 1));
+      return S.Array(__S(393, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(370, __c46, 2).pipe(T.EnvelopePayload()),
+          result: __S(394, __c49, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListStreamsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3728,13 +3376,32 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(377, __c47, 1).pipe(T.EnvelopePayload()),
+          result: __S(401, __c50, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWatermarksResponse" });
   }
 }
-function __c48(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          liveInputIdentifier: S.String.pipe(T.Label("live_input_identifier")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/rotate_keys",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "LiveInputsRotateKeysRequest" });
+  }
+}
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3756,20 +3423,21 @@ function __c48(j: number): any {
       ).annotate({ identifier: "PatchAudioTrackRequest" });
   }
 }
-function __c49(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           notificationUrl: S.optional(S.String),
+          notification_url: S.optional(S.String),
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/stream/webhook", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutWebhookRequest" });
   }
 }
-function __c50(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3797,7 +3465,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "StorageUsageVideoResponse" });
   }
 }
-function __c51(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3812,25 +3480,26 @@ function __c51(j: number): any {
               method: "PUT",
               uri: "/accounts/{account_id}/stream/{identifier}/captions/{language}",
               code: 200,
+              contentType: "multipart",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateCaptionLanguageRequest" });
   }
 }
-function __c52(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           liveInputIdentifier: S.String.pipe(T.Label("live_input_identifier")),
-          defaultCreator: S.optional(S.String),
-          deleteRecordingAfterDays: S.optional(S.Number),
+          defaultCreator: S.optional(S.NullOr(S.String)),
+          deleteRecordingAfterDays: S.optional(S.NullOr(S.Number)),
           enabled: S.optional(S.Boolean),
           meta: S.optional(S.Unknown),
           preferLowLatency: S.optional(S.Boolean),
-          recording: S.optional(__S(104, __c13, 0)),
+          recording: S.optional(__S(96, __c12, 0)),
         })
           .pipe(
             T.Http({
@@ -3843,7 +3512,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdateLiveInputRequest" });
   }
 }
-function __c53(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3864,7 +3533,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdateLiveInputOutputRequest" });
   }
 }
-function __c54(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3885,7 +3554,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CopyAudioTrackRequest" });
   }
 }
-function __c55(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3898,7 +3567,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CopyAudioTrackResponse" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3918,7 +3587,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "CreateCaptionLanguageRequest" });
   }
 }
-function __c57(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

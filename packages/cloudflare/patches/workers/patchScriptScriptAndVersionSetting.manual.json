@@ -5,7 +5,7 @@
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#PatchScriptScriptAndVersionSettingRequest/members/settings",
       "value": {
-        "target": "com.cloudflare.workers#ScriptsScriptAndVersionSettingsEditRequestSettings",
+        "target": "com.cloudflare.workers#WorkersScriptAndVersionSettingsItemInput",
         "traits": {
           "smithy.api#documentation": "Worker settings to patch (bindings, tags, tail consumers, ...), JSON-encoded as the multipart `settings` part."
         }

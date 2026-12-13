@@ -41,81 +41,79 @@ const TELEMETRY = {
 
 export interface CreateTenantCustomNameserverRequest {
   /** Tenant identifier tag. */
-  tenantTag: string;
-  /** The FQDN of the name server. */
+  tenantId: string;
   nsName: string;
-  /** The number of the set that this name server belongs to. */
   nsSet?: number | undefined;
 }
-export type CreateResponseDnsRecordsItemType = "A" | "AAAA";
-export interface CreateResponseDnsRecordsItem {
+/** DNS record type. */
+export type CreateTenantCustomNameserverResponseDnsRecordsItemType = "A" | "AAAA";
+export interface CreateTenantCustomNameserverResponseDnsRecordsItem {
   /** DNS record type. */
-  type?: CreateResponseDnsRecordsItemType | null | undefined;
+  type?: CreateTenantCustomNameserverResponseDnsRecordsItemType | null | undefined;
   /** DNS record contents (an IPv4 or IPv6 address). */
   value?: string | null | undefined;
 }
-export type CreateResponseDnsRecordsList = Array<CreateResponseDnsRecordsItem>;
-export type CreateResponseStatus = "moved" | "pending" | "verified";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** A and AAAA records associated with the nameserver. */
+export type CreateTenantCustomNameserverResponseDnsRecordsList =
+  Array<CreateTenantCustomNameserverResponseDnsRecordsItem>;
+/** Verification status of the nameserver. */
+export type CreateTenantCustomNameserverResponseStatus = "moved" | "pending" | "verified";
 export interface CreateTenantCustomNameserverResponse {
   /** A and AAAA records associated with the nameserver. */
-  dnsRecords: CreateResponseDnsRecordsList;
-  /** The FQDN of the name server. */
+  dnsRecords: CreateTenantCustomNameserverResponseDnsRecordsList;
   nsName: string;
-  /** Verification status of the nameserver. */
-  status: CreateResponseStatus;
-  /** Identifier. */
-  zoneTag: string;
-  /** The number of the set that this name server belongs to. */
   nsSet?: number | null | undefined;
+  /** Verification status of the nameserver. */
+  status: CreateTenantCustomNameserverResponseStatus;
+  zoneTag: string;
 }
 export interface DeleteTenantCustomNameserverRequest {
   /** Tenant identifier tag. */
-  tenantTag: string;
+  tenantId: string;
   /** The FQDN of the name server. */
   customNsId: string;
 }
-export type DeleteResultList = Array<string>;
+export type DeleteTenantCustomNameserverResponseBodyList = Array<string>;
 export interface DeleteTenantCustomNameserverResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: DeleteResultList;
+  result: DeleteTenantCustomNameserverResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface GetTenantCustomNameserverRequest {
   /** Tenant identifier tag. */
-  tenantTag: string;
+  tenantId: string;
 }
-export type GetResultItemDnsRecordsItemType = "A" | "AAAA";
-export interface GetResultItemDnsRecordsItem {
+/** DNS record type. */
+export type DnsCustomNameserversCustomNS2DnsRecordsItemType = "A" | "AAAA";
+export interface DnsCustomNameserversCustomNS2DnsRecordsItem {
   /** DNS record type. */
-  type?: GetResultItemDnsRecordsItemType | null | undefined;
+  type?: DnsCustomNameserversCustomNS2DnsRecordsItemType | null | undefined;
   /** DNS record contents (an IPv4 or IPv6 address). */
   value?: string | null | undefined;
 }
-export type GetResultItemDnsRecordsList = Array<GetResultItemDnsRecordsItem>;
-export type GetResultItemStatus = "moved" | "pending" | "verified";
-export interface GetResultItem {
+/** A and AAAA records associated with the nameserver. */
+export type DnsCustomNameserversCustomNS2DnsRecordsList =
+  Array<DnsCustomNameserversCustomNS2DnsRecordsItem>;
+/** Verification status of the nameserver. */
+export type DnsCustomNameserversCustomNS2Status = "moved" | "pending" | "verified";
+/** A single tenant custom nameserver. */
+export interface DnsCustomNameserversCustomNS2 {
   /** A and AAAA records associated with the nameserver. */
-  dnsRecords: GetResultItemDnsRecordsList;
-  /** The FQDN of the name server. */
+  dnsRecords: DnsCustomNameserversCustomNS2DnsRecordsList;
   nsName: string;
-  /** Verification status of the nameserver. */
-  status: GetResultItemStatus;
-  /** Identifier. */
-  zoneTag: string;
-  /** The number of the set that this name server belongs to. */
   nsSet?: number | null | undefined;
+  /** Verification status of the nameserver. */
+  status: DnsCustomNameserversCustomNS2Status;
+  zoneTag: string;
 }
-export type GetResultList = Array<GetResultItem>;
+export type GetTenantCustomNameserverResponseBodyList = Array<DnsCustomNameserversCustomNS2>;
 export interface GetTenantCustomNameserverResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: GetResultList;
+  result: GetTenantCustomNameserverResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export type CreateTenantCustomNameserverError = CloudflareOpError;
-/** Adds a custom nameserver for a tenant. */
+/** Add Tenant Custom Nameserver Adds a custom nameserver for a tenant. */
 export const createTenantCustomNameserver: API.OperationMethod<
   CreateTenantCustomNameserverRequest,
   CreateTenantCustomNameserverResponse,
@@ -133,7 +131,7 @@ export const createTenantCustomNameserver: API.OperationMethod<
 }));
 
 export type DeleteTenantCustomNameserverError = CloudflareOpError;
-/** Deletes a tenant's custom nameserver. */
+/** Delete Tenant Custom Nameserver Deletes a tenant's custom nameserver. */
 export const deleteTenantCustomNameserver: API.PaginatedOperationMethod<
   DeleteTenantCustomNameserverRequest,
   DeleteTenantCustomNameserverResponse,
@@ -156,13 +154,13 @@ export const deleteTenantCustomNameserver: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetTenantCustomNameserverError = CloudflareOpError;
-/** Lists a tenant's custom nameservers. */
+/** List Tenant Custom Nameservers Lists a tenant's custom nameservers. */
 export const getTenantCustomNameserver: API.PaginatedOperationMethod<
   GetTenantCustomNameserverRequest,
   GetTenantCustomNameserverResponse,
   GetTenantCustomNameserverError,
   CloudflareOpContext,
-  GetResultItem
+  DnsCustomNameserversCustomNS2
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(12, __c3, 0) as any as S.Schema<GetTenantCustomNameserverRequest>,
@@ -184,11 +182,11 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tenantTag: S.String.pipe(T.Label("tenant_tag")),
+          tenantId: S.String.pipe(T.Label("tenant_id")),
           nsName: S.String.pipe(T.Body("ns_name")),
           nsSet: S.optional(S.Number.pipe(T.Body("ns_set"))),
         })
-          .pipe(T.Http({ method: "POST", uri: "/tenants/{tenant_tag}/custom_ns", code: 200 }))
+          .pipe(T.Http({ method: "POST", uri: "/tenants/{tenant_id}/custom_ns", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateTenantCustomNameserverRequest" });
     case 1:
@@ -196,9 +194,9 @@ function __c0(j: number): any {
         S.Struct({
           dnsRecords: __S(5, __c1, 1).pipe(T.Body("dns_records")),
           nsName: S.String.pipe(T.Body("ns_name")),
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
           status: S.String,
           zoneTag: S.String.pipe(T.Body("zone_tag")),
-          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateTenantCustomNameserverResponse" });
   }
@@ -211,7 +209,7 @@ function __c1(j: number): any {
           type: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseDnsRecordsItem" });
+      ).annotate({ identifier: "CreateTenantCustomNameserverResponseDnsRecordsItem" });
     case 1:
       return S.Array(__S(4, __c1, 0));
   }
@@ -221,13 +219,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tenantTag: S.String.pipe(T.Label("tenant_tag")),
+          tenantId: S.String.pipe(T.Label("tenant_id")),
           customNsId: S.String.pipe(T.Label("custom_ns_id")),
         })
           .pipe(
             T.Http({
               method: "DELETE",
-              uri: "/tenants/{tenant_tag}/custom_ns/{custom_ns_id}",
+              uri: "/tenants/{tenant_id}/custom_ns/{custom_ns_id}",
               code: 200,
             }),
           )
@@ -249,9 +247,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tenantTag: S.String.pipe(T.Label("tenant_tag")),
+          tenantId: S.String.pipe(T.Label("tenant_id")),
         })
-          .pipe(T.Http({ method: "GET", uri: "/tenants/{tenant_tag}/custom_ns", code: 200 }))
+          .pipe(T.Http({ method: "GET", uri: "/tenants/{tenant_id}/custom_ns", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetTenantCustomNameserverRequest" });
     case 1:
@@ -259,11 +257,11 @@ function __c3(j: number): any {
         S.Struct({
           dnsRecords: __S(5, __c1, 1).pipe(T.Body("dns_records")),
           nsName: S.String.pipe(T.Body("ns_name")),
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
           status: S.String,
           zoneTag: S.String.pipe(T.Body("zone_tag")),
-          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
         }),
-      ).annotate({ identifier: "GetResultItem" });
+      ).annotate({ identifier: "DnsCustomNameserversCustomNS2" });
     case 2:
       return S.Array(__S(13, __c3, 1));
     case 3:

@@ -51,7 +51,6 @@ export interface ActivateDevtoolBrowserTargetRequest {
   /** Target ID to activate. */
   targetId: string;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface ActivateDevtoolBrowserTargetResponse {
   /** Target activated. */
   message: string;
@@ -64,7 +63,6 @@ export interface CloseDevtoolBrowserTargetRequest {
   /** Target ID to close. */
   targetId: string;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface CloseDevtoolBrowserTargetResponse {
   /** Target is closing. */
   message: string;
@@ -83,151 +81,268 @@ export interface ConnectDevtoolBrowserRequest {
   cfBrapiGuardrails?: string | undefined;
 }
 export interface ConnectDevtoolBrowserResponse {}
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
 export type CreateAccessibilityTreeRequestBrowser = "kitesurf";
 export interface CreateAccessibilityTreeRequestAddScriptTagItem {
-  id?: string | undefined;
   content?: string | undefined;
+  id?: string | undefined;
   type?: string | undefined;
   url?: string | undefined;
 }
+/** Adds a script element into the page with the desired URL or content. */
 export type CreateAccessibilityTreeRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
 export interface CreateAccessibilityTreeRequestAddStyleTagItem {
   content?: string | undefined;
   url?: string | undefined;
 }
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
 export type CreateAccessibilityTreeRequestAddStyleTagList =
   Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateAccessibilityTreeRequestAllowRequestPatternList = Array<string>;
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase0 = "document";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase2 = "image";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase3 = "media";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase4 = "font";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase5 = "script";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase14 = "ping";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreateAccessibilityTreeRequestAllowResourceTypesItemCase17 = "other";
 export type CreateAccessibilityTreeRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type CreateAccessibilityTreeRequestAllowResourceTypesList = Array<
-  CreateAccessibilityTreeRequestAllowResourceTypesItem | (string & {})
->;
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreateAccessibilityTreeRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateAccessibilityTreeRequestAllowResourceTypesList =
+  Array<CreateAccessibilityTreeRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
 export interface CreateAccessibilityTreeRequestAuthenticate {
   password: string | Redacted.Redacted<string>;
   username: string;
 }
-export type CreateAccessibilityTreeRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type CreateAccessibilityTreeRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
+export type CreateAccessibilityTreeRequestCookiesItemPriorityCase0 = "Low";
+export type CreateAccessibilityTreeRequestCookiesItemPriorityCase1 = "Medium";
+export type CreateAccessibilityTreeRequestCookiesItemPriorityCase2 = "High";
+export type CreateAccessibilityTreeRequestCookiesItemPriority =
+  | CreateAccessibilityTreeRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreateAccessibilityTreeRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreateAccessibilityTreeRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreateAccessibilityTreeRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreateAccessibilityTreeRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreateAccessibilityTreeRequestCookiesItemSameSiteCase2 = "None";
+export type CreateAccessibilityTreeRequestCookiesItemSameSite =
+  | CreateAccessibilityTreeRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreateAccessibilityTreeRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreateAccessibilityTreeRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreateAccessibilityTreeRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreateAccessibilityTreeRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreateAccessibilityTreeRequestCookiesItemSourceSchemeCase2 = "Secure";
 export type CreateAccessibilityTreeRequestCookiesItemSourceScheme =
-  | "Unset"
-  | "NonSecure"
-  | "Secure";
+  | CreateAccessibilityTreeRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreateAccessibilityTreeRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreateAccessibilityTreeRequestCookiesItemSourceSchemeCase2
+  | (string & {});
 export interface CreateAccessibilityTreeRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: CreateAccessibilityTreeRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreateAccessibilityTreeRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: CreateAccessibilityTreeRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreateAccessibilityTreeRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: CreateAccessibilityTreeRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreateAccessibilityTreeRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
 export type CreateAccessibilityTreeRequestCookiesList =
   Array<CreateAccessibilityTreeRequestCookiesItem>;
-export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase1List = Array<
-  CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4Item =
+  | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4ItemCase0
+  | (string & {})
+  | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4List =
+  Array<CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4Item>;
 export type CreateAccessibilityTreeRequestGotoOptionsWaitUntil =
   | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase0
   | (string & {})
-  | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase1List;
+  | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreateAccessibilityTreeRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
 export interface CreateAccessibilityTreeRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
   waitUntil?: CreateAccessibilityTreeRequestGotoOptionsWaitUntil | undefined;
 }
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
 export type CreateAccessibilityTreeRequestRejectRequestPatternList = Array<string>;
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase0 = "document";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase2 = "image";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase3 = "media";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase4 = "font";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase5 = "script";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase14 = "ping";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreateAccessibilityTreeRequestRejectResourceTypesItemCase17 = "other";
 export type CreateAccessibilityTreeRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type CreateAccessibilityTreeRequestRejectResourceTypesList = Array<
-  CreateAccessibilityTreeRequestRejectResourceTypesItem | (string & {})
->;
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreateAccessibilityTreeRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateAccessibilityTreeRequestRejectResourceTypesList =
+  Array<CreateAccessibilityTreeRequestRejectResourceTypesItem>;
 export type CreateAccessibilityTreeRequestSetExtraHTTPHeadersMap = {
   [key: string]: string | undefined;
 };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
 export interface CreateAccessibilityTreeRequestViewport {
-  height: number;
-  width: number;
   deviceScaleFactor?: number | undefined;
   hasTouch?: boolean | undefined;
+  height: number;
   isLandscape?: boolean | undefined;
   isMobile?: boolean | undefined;
+  width: number;
 }
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
 export interface CreateAccessibilityTreeRequestWaitForSelector {
-  selector: string;
   hidden?: boolean | undefined;
+  selector: string;
   timeout?: number | undefined;
   visible?: boolean | undefined;
 }
 export interface CreateAccessibilityTreeRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-  browser?: CreateAccessibilityTreeRequestBrowser | (string & {}) | undefined;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  url?: string | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateAccessibilityTreeRequestBrowser | (string & {}) | undefined;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
   addScriptTag?: CreateAccessibilityTreeRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
   addStyleTag?: CreateAccessibilityTreeRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
   allowRequestPattern?: CreateAccessibilityTreeRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateAccessibilityTreeRequestAllowResourceTypesList | undefined;
@@ -240,37 +355,75 @@ export interface CreateAccessibilityTreeRequest {
   emulateMediaType?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
   gotoOptions?: CreateAccessibilityTreeRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
   html?: string | undefined;
   interestingOnly?: boolean | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
   rejectRequestPattern?: CreateAccessibilityTreeRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
   rejectResourceTypes?: CreateAccessibilityTreeRequestRejectResourceTypesList | undefined;
   root?: string | undefined;
   setExtraHTTPHeaders?: CreateAccessibilityTreeRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
-export type CreateAccessibilityTreeResponseAccessibilityTreeChecked = "mixed";
-export type CreateAccessibilityTreeResponseAccessibilityTreeChecked2 =
-  | CreateAccessibilityTreeResponseAccessibilityTreeChecked
-  | boolean;
-export type CreateAccessibilityTreeResponseAccessibilityTreeChildrenList = Array<unknown>;
-export type CreateAccessibilityTreeResponseAccessibilityTreePressed = "mixed";
-export type CreateAccessibilityTreeResponseAccessibilityTreePressed2 =
-  | CreateAccessibilityTreeResponseAccessibilityTreePressed
-  | boolean;
+export type CreateAccessibilityTreeResponseAccessibilityTreeCheckedCase1 = "mixed";
+export type CreateAccessibilityTreeResponseAccessibilityTreeChecked =
+  | boolean
+  | CreateAccessibilityTreeResponseAccessibilityTreeCheckedCase1;
+export type BrapiSerializedAXNodeCheckedCase1 = "mixed";
+export type BrapiSerializedAXNodeChecked = boolean | BrapiSerializedAXNodeCheckedCase1;
+export type BrapiSerializedAXNodeChildrenList = Array<BrapiSerializedAXNode>;
+export type BrapiSerializedAXNodePressedCase1 = "mixed";
+export type BrapiSerializedAXNodePressed = boolean | BrapiSerializedAXNodePressedCase1;
+export type BrapiSerializedAXNodeValue = string | number;
+/** Accessibility tree node */
+export interface BrapiSerializedAXNode {
+  autocomplete?: string | null | undefined;
+  checked?: BrapiSerializedAXNodeChecked | null | undefined;
+  children?: BrapiSerializedAXNodeChildrenList | null | undefined;
+  description?: string | null | undefined;
+  disabled?: boolean | null | undefined;
+  expanded?: boolean | null | undefined;
+  focused?: boolean | null | undefined;
+  haspopup?: string | null | undefined;
+  invalid?: string | null | undefined;
+  keyshortcuts?: string | null | undefined;
+  level?: number | null | undefined;
+  modal?: boolean | null | undefined;
+  multiline?: boolean | null | undefined;
+  multiselectable?: boolean | null | undefined;
+  name?: string | null | undefined;
+  orientation?: string | null | undefined;
+  pressed?: BrapiSerializedAXNodePressed | null | undefined;
+  readonly?: boolean | null | undefined;
+  required?: boolean | null | undefined;
+  role: string;
+  roledescription?: string | null | undefined;
+  selected?: boolean | null | undefined;
+  value?: BrapiSerializedAXNodeValue | null | undefined;
+  valuemax?: number | null | undefined;
+  valuemin?: number | null | undefined;
+  valuetext?: string | null | undefined;
+}
+export type CreateAccessibilityTreeResponseAccessibilityTreeChildrenList =
+  Array<BrapiSerializedAXNode>;
+export type CreateAccessibilityTreeResponseAccessibilityTreePressedCase1 = "mixed";
+export type CreateAccessibilityTreeResponseAccessibilityTreePressed =
+  | boolean
+  | CreateAccessibilityTreeResponseAccessibilityTreePressedCase1;
 export type CreateAccessibilityTreeResponseAccessibilityTreeValue = string | number;
 export interface CreateAccessibilityTreeResponseAccessibilityTree {
-  role: string;
   autocomplete?: string | null | undefined;
-  checked?: CreateAccessibilityTreeResponseAccessibilityTreeChecked2 | null | undefined;
+  checked?: CreateAccessibilityTreeResponseAccessibilityTreeChecked | null | undefined;
   children?: CreateAccessibilityTreeResponseAccessibilityTreeChildrenList | null | undefined;
   description?: string | null | undefined;
   disabled?: boolean | null | undefined;
@@ -285,9 +438,10 @@ export interface CreateAccessibilityTreeResponseAccessibilityTree {
   multiselectable?: boolean | null | undefined;
   name?: string | null | undefined;
   orientation?: string | null | undefined;
-  pressed?: CreateAccessibilityTreeResponseAccessibilityTreePressed2 | null | undefined;
+  pressed?: CreateAccessibilityTreeResponseAccessibilityTreePressed | null | undefined;
   readonly?: boolean | null | undefined;
   required?: boolean | null | undefined;
+  role: string;
   roledescription?: string | null | undefined;
   selected?: boolean | null | undefined;
   value?: CreateAccessibilityTreeResponseAccessibilityTreeValue | null | undefined;
@@ -295,336 +449,617 @@ export interface CreateAccessibilityTreeResponseAccessibilityTree {
   valuemin?: number | null | undefined;
   valuetext?: string | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAccessibilityTreeResponse {
-  /** Accessibility tree node */
   accessibilityTree: CreateAccessibilityTreeResponseAccessibilityTree;
 }
-export type ContentCreateRequestBrowser = "kitesurf";
-export type ContentCreateRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
-export type ContentCreateRequestAddScriptTagList =
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateContentRequestBrowser = "kitesurf";
+export type CreateContentRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateContentRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
-export type ContentCreateRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
-export type ContentCreateRequestAddStyleTagList =
+export type CreateContentRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateContentRequestAddStyleTagList =
   Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
-export type ContentCreateRequestAllowRequestPatternList = Array<string>;
-export type ContentCreateRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type ContentCreateRequestAllowResourceTypesList = Array<
-  ContentCreateRequestAllowResourceTypesItem | (string & {})
->;
-export type ContentCreateRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
-export type ContentCreateRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type ContentCreateRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
-export type ContentCreateRequestCookiesItemSourceScheme = "Unset" | "NonSecure" | "Secure";
-export interface ContentCreateRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateContentRequestAllowRequestPatternList = Array<string>;
+export type CreateContentRequestAllowResourceTypesItemCase0 = "document";
+export type CreateContentRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreateContentRequestAllowResourceTypesItemCase2 = "image";
+export type CreateContentRequestAllowResourceTypesItemCase3 = "media";
+export type CreateContentRequestAllowResourceTypesItemCase4 = "font";
+export type CreateContentRequestAllowResourceTypesItemCase5 = "script";
+export type CreateContentRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreateContentRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreateContentRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreateContentRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreateContentRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreateContentRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreateContentRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreateContentRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreateContentRequestAllowResourceTypesItemCase14 = "ping";
+export type CreateContentRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreateContentRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreateContentRequestAllowResourceTypesItemCase17 = "other";
+export type CreateContentRequestAllowResourceTypesItem =
+  | CreateContentRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreateContentRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateContentRequestAllowResourceTypesList =
+  Array<CreateContentRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
+export type CreateContentRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
+export type CreateContentRequestCookiesItemPriorityCase0 = "Low";
+export type CreateContentRequestCookiesItemPriorityCase1 = "Medium";
+export type CreateContentRequestCookiesItemPriorityCase2 = "High";
+export type CreateContentRequestCookiesItemPriority =
+  | CreateContentRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreateContentRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreateContentRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreateContentRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreateContentRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreateContentRequestCookiesItemSameSiteCase2 = "None";
+export type CreateContentRequestCookiesItemSameSite =
+  | CreateContentRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreateContentRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreateContentRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreateContentRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreateContentRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreateContentRequestCookiesItemSourceSchemeCase2 = "Secure";
+export type CreateContentRequestCookiesItemSourceScheme =
+  | CreateContentRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreateContentRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreateContentRequestCookiesItemSourceSchemeCase2
+  | (string & {});
+export interface CreateContentRequestCookiesItem {
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: ContentCreateRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreateContentRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: ContentCreateRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreateContentRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: ContentCreateRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreateContentRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
-export type ContentCreateRequestCookiesList = Array<ContentCreateRequestCookiesItem>;
-export type ContentCreateRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type ContentCreateRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type ContentCreateRequestGotoOptionsWaitUntilCase1List = Array<
-  ContentCreateRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
-export type ContentCreateRequestGotoOptionsWaitUntil =
-  | ContentCreateRequestGotoOptionsWaitUntilCase0
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateContentRequestCookiesList = Array<CreateContentRequestCookiesItem>;
+export type CreateContentRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreateContentRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreateContentRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreateContentRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreateContentRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreateContentRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreateContentRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreateContentRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreateContentRequestGotoOptionsWaitUntilCase4Item =
+  | CreateContentRequestGotoOptionsWaitUntilCase4ItemCase0
   | (string & {})
-  | ContentCreateRequestGotoOptionsWaitUntilCase1List;
-export interface ContentCreateRequestGotoOptions {
+  | CreateContentRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreateContentRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreateContentRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreateContentRequestGotoOptionsWaitUntilCase4List =
+  Array<CreateContentRequestGotoOptionsWaitUntilCase4Item>;
+export type CreateContentRequestGotoOptionsWaitUntil =
+  | CreateContentRequestGotoOptionsWaitUntilCase0
+  | (string & {})
+  | CreateContentRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreateContentRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreateContentRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreateContentRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateContentRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
-  waitUntil?: ContentCreateRequestGotoOptionsWaitUntil | undefined;
+  waitUntil?: CreateContentRequestGotoOptionsWaitUntil | undefined;
 }
-export type ContentCreateRequestRejectRequestPatternList = Array<string>;
-export type ContentCreateRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type ContentCreateRequestRejectResourceTypesList = Array<
-  ContentCreateRequestRejectResourceTypesItem | (string & {})
->;
-export type ContentCreateRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
-export type ContentCreateRequestViewport = CreateAccessibilityTreeRequestViewport;
-export type ContentCreateRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateContentRequestRejectRequestPatternList = Array<string>;
+export type CreateContentRequestRejectResourceTypesItemCase0 = "document";
+export type CreateContentRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreateContentRequestRejectResourceTypesItemCase2 = "image";
+export type CreateContentRequestRejectResourceTypesItemCase3 = "media";
+export type CreateContentRequestRejectResourceTypesItemCase4 = "font";
+export type CreateContentRequestRejectResourceTypesItemCase5 = "script";
+export type CreateContentRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreateContentRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreateContentRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreateContentRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreateContentRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreateContentRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreateContentRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreateContentRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreateContentRequestRejectResourceTypesItemCase14 = "ping";
+export type CreateContentRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreateContentRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreateContentRequestRejectResourceTypesItemCase17 = "other";
+export type CreateContentRequestRejectResourceTypesItem =
+  | CreateContentRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreateContentRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateContentRequestRejectResourceTypesList =
+  Array<CreateContentRequestRejectResourceTypesItem>;
+export type CreateContentRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateContentRequestViewport = CreateAccessibilityTreeRequestViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateContentRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
 export interface CreateContentRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-  browser?: ContentCreateRequestBrowser | (string & {}) | undefined;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  url?: string | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateContentRequestBrowser | (string & {}) | undefined;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
-  addScriptTag?: ContentCreateRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
-  addStyleTag?: ContentCreateRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
-  allowRequestPattern?: ContentCreateRequestAllowRequestPatternList | undefined;
+  addScriptTag?: CreateContentRequestAddScriptTagList | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateContentRequestAddStyleTagList | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateContentRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
-  allowResourceTypes?: ContentCreateRequestAllowResourceTypesList | undefined;
+  allowResourceTypes?: CreateContentRequestAllowResourceTypesList | undefined;
   /** Provide credentials for HTTP authentication. */
   authenticate?: CreateAccessibilityTreeRequestAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
-  cookies?: ContentCreateRequestCookiesList | undefined;
+  cookies?: CreateContentRequestCookiesList | undefined;
   emulateMediaType?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
-  gotoOptions?: ContentCreateRequestGotoOptions | undefined;
+  gotoOptions?: CreateContentRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
   html?: string | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
-  rejectRequestPattern?: ContentCreateRequestRejectRequestPatternList | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateContentRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
-  rejectResourceTypes?: ContentCreateRequestRejectResourceTypesList | undefined;
-  setExtraHTTPHeaders?: ContentCreateRequestSetExtraHTTPHeadersMap | undefined;
+  rejectResourceTypes?: CreateContentRequestRejectResourceTypesList | undefined;
+  setExtraHTTPHeaders?: CreateContentRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export type CreateContentResponse = string;
-export type CrawlCreateRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
-export type CrawlCreateRequestAddScriptTagList =
+export type CreateCrawlRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateCrawlRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
-export type CrawlCreateRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
-export type CrawlCreateRequestAddStyleTagList =
+export type CreateCrawlRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateCrawlRequestAddStyleTagList =
   Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
-export type CrawlCreateRequestAllowRequestPatternList = Array<string>;
-export type CrawlCreateRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type CrawlCreateRequestAllowResourceTypesList = Array<
-  CrawlCreateRequestAllowResourceTypesItem | (string & {})
->;
-export type CrawlCreateRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
-export type CrawlCreateRequestBrowser = "kitesurf";
-export type CrawlCreateRequestContentUse = "reference" | "full";
-export type CrawlCreateRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type CrawlCreateRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
-export type CrawlCreateRequestCookiesItemSourceScheme = "Unset" | "NonSecure" | "Secure";
-export interface CrawlCreateRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateCrawlRequestAllowRequestPatternList = Array<string>;
+export type CreateCrawlRequestAllowResourceTypesItemCase0 = "document";
+export type CreateCrawlRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreateCrawlRequestAllowResourceTypesItemCase2 = "image";
+export type CreateCrawlRequestAllowResourceTypesItemCase3 = "media";
+export type CreateCrawlRequestAllowResourceTypesItemCase4 = "font";
+export type CreateCrawlRequestAllowResourceTypesItemCase5 = "script";
+export type CreateCrawlRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreateCrawlRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreateCrawlRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreateCrawlRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreateCrawlRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreateCrawlRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreateCrawlRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreateCrawlRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreateCrawlRequestAllowResourceTypesItemCase14 = "ping";
+export type CreateCrawlRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreateCrawlRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreateCrawlRequestAllowResourceTypesItemCase17 = "other";
+export type CreateCrawlRequestAllowResourceTypesItem =
+  | CreateCrawlRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreateCrawlRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateCrawlRequestAllowResourceTypesList =
+  Array<CreateCrawlRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
+export type CreateCrawlRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
+/** Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`. */
+export type CreateCrawlRequestBrowser = "kitesurf";
+export type CreateCrawlRequestContentUseCase0 = "reference";
+export type CreateCrawlRequestContentUseCase1 = "full";
+/** Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. */
+export type CreateCrawlRequestContentUse =
+  | CreateCrawlRequestContentUseCase0
+  | (string & {})
+  | CreateCrawlRequestContentUseCase1
+  | (string & {});
+export type CreateCrawlRequestCookiesItemPriorityCase0 = "Low";
+export type CreateCrawlRequestCookiesItemPriorityCase1 = "Medium";
+export type CreateCrawlRequestCookiesItemPriorityCase2 = "High";
+export type CreateCrawlRequestCookiesItemPriority =
+  | CreateCrawlRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreateCrawlRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreateCrawlRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreateCrawlRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreateCrawlRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreateCrawlRequestCookiesItemSameSiteCase2 = "None";
+export type CreateCrawlRequestCookiesItemSameSite =
+  | CreateCrawlRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreateCrawlRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreateCrawlRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreateCrawlRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreateCrawlRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreateCrawlRequestCookiesItemSourceSchemeCase2 = "Secure";
+export type CreateCrawlRequestCookiesItemSourceScheme =
+  | CreateCrawlRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreateCrawlRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreateCrawlRequestCookiesItemSourceSchemeCase2
+  | (string & {});
+export interface CreateCrawlRequestCookiesItem {
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: CrawlCreateRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreateCrawlRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: CrawlCreateRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreateCrawlRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: CrawlCreateRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreateCrawlRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
-export type CrawlCreateRequestCookiesList = Array<CrawlCreateRequestCookiesItem>;
-export type CrawlCreateRequestCrawlPurposesItem = "search" | "ai-input" | "ai-train";
-export type CrawlCreateRequestCrawlPurposesList = Array<
-  CrawlCreateRequestCrawlPurposesItem | (string & {})
->;
-export type CrawlCreateRequestFormatsItem = "html" | "markdown" | "json";
-export type CrawlCreateRequestFormatsList = Array<CrawlCreateRequestFormatsItem | (string & {})>;
-export type CrawlCreateRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type CrawlCreateRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type CrawlCreateRequestGotoOptionsWaitUntilCase1List = Array<
-  CrawlCreateRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
-export type CrawlCreateRequestGotoOptionsWaitUntil =
-  | CrawlCreateRequestGotoOptionsWaitUntilCase0
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateCrawlRequestCookiesList = Array<CreateCrawlRequestCookiesItem>;
+export type CreateCrawlRequestCrawlPurposesItemCase0 = "search";
+export type CreateCrawlRequestCrawlPurposesItemCase1 = "ai-input";
+export type CreateCrawlRequestCrawlPurposesItemCase2 = "ai-train";
+export type CreateCrawlRequestCrawlPurposesItem =
+  | CreateCrawlRequestCrawlPurposesItemCase0
   | (string & {})
-  | CrawlCreateRequestGotoOptionsWaitUntilCase1List;
-export interface CrawlCreateRequestGotoOptions {
+  | CreateCrawlRequestCrawlPurposesItemCase1
+  | (string & {})
+  | CreateCrawlRequestCrawlPurposesItemCase2
+  | (string & {});
+/** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train']. */
+export type CreateCrawlRequestCrawlPurposesList = Array<CreateCrawlRequestCrawlPurposesItem>;
+export type CreateCrawlRequestFormatsItemCase0 = "html";
+export type CreateCrawlRequestFormatsItemCase1 = "markdown";
+export type CreateCrawlRequestFormatsItemCase2 = "json";
+export type CreateCrawlRequestFormatsItem =
+  | CreateCrawlRequestFormatsItemCase0
+  | (string & {})
+  | CreateCrawlRequestFormatsItemCase1
+  | (string & {})
+  | CreateCrawlRequestFormatsItemCase2
+  | (string & {});
+/** Formats to return. Default is `html`. */
+export type CreateCrawlRequestFormatsList = Array<CreateCrawlRequestFormatsItem>;
+export type CreateCrawlRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreateCrawlRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreateCrawlRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreateCrawlRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreateCrawlRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreateCrawlRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreateCrawlRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreateCrawlRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreateCrawlRequestGotoOptionsWaitUntilCase4Item =
+  | CreateCrawlRequestGotoOptionsWaitUntilCase4ItemCase0
+  | (string & {})
+  | CreateCrawlRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreateCrawlRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreateCrawlRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreateCrawlRequestGotoOptionsWaitUntilCase4List =
+  Array<CreateCrawlRequestGotoOptionsWaitUntilCase4Item>;
+export type CreateCrawlRequestGotoOptionsWaitUntil =
+  | CreateCrawlRequestGotoOptionsWaitUntilCase0
+  | (string & {})
+  | CreateCrawlRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreateCrawlRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreateCrawlRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreateCrawlRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateCrawlRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
-  waitUntil?: CrawlCreateRequestGotoOptionsWaitUntil | undefined;
+  waitUntil?: CreateCrawlRequestGotoOptionsWaitUntil | undefined;
 }
-export interface CrawlCreateRequestJsonOptionsCustomAiItem {
-  /** AI model to use for the request. Must be formed as `&lt;provider&gt;/&lt;model_name&gt;`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`. */
-  model: string;
-  /** Authorization token for the AI model: `Bearer &lt;token&gt;`. Not needed for workers-ai models. */
+export interface CreateCrawlRequestJsonOptionsCustomAiItem {
+  /** Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models. */
   authorization?: string | undefined;
+  /** AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`. */
+  model: string;
 }
-export type CrawlCreateRequestJsonOptionsCustomAiList =
-  Array<CrawlCreateRequestJsonOptionsCustomAiItem>;
-export type CrawlCreateRequestJsonOptionsResponseFormatJsonSchemaMap = {
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateCrawlRequestJsonOptionsCustomAiList =
+  Array<CreateCrawlRequestJsonOptionsCustomAiItem>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateCrawlRequestJsonOptionsResponseFormatJsonSchemaMap = {
   [key: string]: unknown | undefined;
 };
-export interface CrawlCreateRequestJsonOptionsResponseFormat {
-  type: string;
+export interface CreateCrawlRequestJsonOptionsResponseFormat {
   /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
-  jsonSchema?: CrawlCreateRequestJsonOptionsResponseFormatJsonSchemaMap | undefined;
+  jsonSchema?: CreateCrawlRequestJsonOptionsResponseFormatJsonSchemaMap | null | undefined;
+  type: string;
 }
-export interface CrawlCreateRequestJsonOptions {
+/** Options for JSON extraction. */
+export interface CreateCrawlRequestJsonOptions {
   /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
-  customAi?: CrawlCreateRequestJsonOptionsCustomAiList | undefined;
+  customAi?: CreateCrawlRequestJsonOptionsCustomAiList | undefined;
   prompt?: string | undefined;
-  responseFormat?: CrawlCreateRequestJsonOptionsResponseFormat | undefined;
+  responseFormat?: CreateCrawlRequestJsonOptionsResponseFormat | undefined;
 }
-export type CrawlCreateRequestOptionsExcludePatternsList = Array<string>;
-export type CrawlCreateRequestOptionsIncludePatternsList = Array<string>;
-export interface CrawlCreateRequestOptions {
+/** Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'. */
+export type CreateCrawlRequestOptionsExcludePatternsList = Array<string>;
+/** Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: 'https://example.com/blog/**'. */
+export type CreateCrawlRequestOptionsIncludePatternsList = Array<string>;
+/** Additional options for the crawler. */
+export interface CreateCrawlRequestOptions {
   /** Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'. */
-  excludePatterns?: CrawlCreateRequestOptionsExcludePatternsList | undefined;
+  excludePatterns?: CreateCrawlRequestOptionsExcludePatternsList | undefined;
   /** Include external links in the crawl job. If set to true, includeSubdomains is ignored. */
   includeExternalLinks?: boolean | undefined;
   /** Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: 'https://example.com/blog/**'. */
-  includePatterns?: CrawlCreateRequestOptionsIncludePatternsList | undefined;
+  includePatterns?: CreateCrawlRequestOptionsIncludePatternsList | undefined;
   /** Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true. */
   includeSubdomains?: boolean | undefined;
 }
-export type CrawlCreateRequestRejectRequestPatternList = Array<string>;
-export type CrawlCreateRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type CrawlCreateRequestRejectResourceTypesList = Array<
-  CrawlCreateRequestRejectResourceTypesItem | (string & {})
->;
-export type CrawlCreateRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
-export type CrawlCreateRequestSource = "sitemaps" | "links" | "all";
-export type CrawlCreateRequestViewport = CreateAccessibilityTreeRequestViewport;
-export type CrawlCreateRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateCrawlRequestRejectRequestPatternList = Array<string>;
+export type CreateCrawlRequestRejectResourceTypesItemCase0 = "document";
+export type CreateCrawlRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreateCrawlRequestRejectResourceTypesItemCase2 = "image";
+export type CreateCrawlRequestRejectResourceTypesItemCase3 = "media";
+export type CreateCrawlRequestRejectResourceTypesItemCase4 = "font";
+export type CreateCrawlRequestRejectResourceTypesItemCase5 = "script";
+export type CreateCrawlRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreateCrawlRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreateCrawlRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreateCrawlRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreateCrawlRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreateCrawlRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreateCrawlRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreateCrawlRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreateCrawlRequestRejectResourceTypesItemCase14 = "ping";
+export type CreateCrawlRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreateCrawlRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreateCrawlRequestRejectResourceTypesItemCase17 = "other";
+export type CreateCrawlRequestRejectResourceTypesItem =
+  | CreateCrawlRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreateCrawlRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateCrawlRequestRejectResourceTypesList =
+  Array<CreateCrawlRequestRejectResourceTypesItem>;
+export type CreateCrawlRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
+export type CreateCrawlRequestSourceCase0 = "sitemaps";
+export type CreateCrawlRequestSourceCase1 = "links";
+export type CreateCrawlRequestSourceCase2 = "all";
+/** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). */
+export type CreateCrawlRequestSource =
+  | CreateCrawlRequestSourceCase0
+  | (string & {})
+  | CreateCrawlRequestSourceCase1
+  | (string & {})
+  | CreateCrawlRequestSourceCase2
+  | (string & {});
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateCrawlRequestViewport = CreateAccessibilityTreeRequestViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateCrawlRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
 export interface CreateCrawlRequest {
   /** Account ID. */
   accountId: string;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  /** URL to navigate to, eg. `https://example.com`. */
-  url: string;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
-  addScriptTag?: CrawlCreateRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
-  addStyleTag?: CrawlCreateRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
-  allowRequestPattern?: CrawlCreateRequestAllowRequestPatternList | undefined;
+  addScriptTag?: CreateCrawlRequestAddScriptTagList | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateCrawlRequestAddStyleTagList | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateCrawlRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
-  allowResourceTypes?: CrawlCreateRequestAllowResourceTypesList | undefined;
+  allowResourceTypes?: CreateCrawlRequestAllowResourceTypesList | undefined;
   /** Provide credentials for HTTP authentication. */
   authenticate?: CreateAccessibilityTreeRequestAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`. */
-  browser?: CrawlCreateRequestBrowser | (string & {}) | undefined;
+  browser?: CreateCrawlRequestBrowser | (string & {}) | undefined;
   /** Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. */
-  contentUse?: CrawlCreateRequestContentUse | (string & {}) | undefined;
+  contentUse?: CreateCrawlRequestContentUse | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
-  cookies?: CrawlCreateRequestCookiesList | undefined;
+  cookies?: CreateCrawlRequestCookiesList | undefined;
   /** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train']. */
-  crawlPurposes?: CrawlCreateRequestCrawlPurposesList | undefined;
+  crawlPurposes?: CreateCrawlRequestCrawlPurposesList | undefined;
   /** Maximum number of levels deep the crawler will traverse from the starting URL. */
   depth?: number | undefined;
   emulateMediaType?: string | undefined;
   /** Formats to return. Default is `html`. */
-  formats?: CrawlCreateRequestFormatsList | undefined;
+  formats?: CreateCrawlRequestFormatsList | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
-  gotoOptions?: CrawlCreateRequestGotoOptions | undefined;
+  gotoOptions?: CreateCrawlRequestGotoOptions | undefined;
   /** Options for JSON extraction. */
-  jsonOptions?: CrawlCreateRequestJsonOptions | undefined;
+  jsonOptions?: CreateCrawlRequestJsonOptions | undefined;
   /** Maximum number of URLs to crawl. */
   limit?: number | undefined;
   /** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. */
@@ -632,32 +1067,36 @@ export interface CreateCrawlRequest {
   /** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. */
   modifiedSince?: number | undefined;
   /** Additional options for the crawler. */
-  options?: CrawlCreateRequestOptions | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
-  rejectRequestPattern?: CrawlCreateRequestRejectRequestPatternList | undefined;
+  options?: CreateCrawlRequestOptions | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateCrawlRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
-  rejectResourceTypes?: CrawlCreateRequestRejectResourceTypesList | undefined;
+  rejectResourceTypes?: CreateCrawlRequestRejectResourceTypesList | undefined;
   /** Whether to render the page or fetch static content. True by default. */
   render?: boolean | undefined;
-  setExtraHTTPHeaders?: CrawlCreateRequestSetExtraHTTPHeadersMap | undefined;
+  setExtraHTTPHeaders?: CreateCrawlRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
   /** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). */
-  source?: CrawlCreateRequestSource | (string & {}) | undefined;
+  source?: CreateCrawlRequestSource | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export type CreateCrawlResponse = string;
-export type DevtoolsBrowserCreateRequestGuardrailsAllowedDomainsList = Array<string>;
-export type DevtoolsBrowserCreateRequestGuardrailsAllowedDomainSetsList = Array<string>;
-export interface DevtoolsBrowserCreateRequestGuardrails {
-  /** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. */
-  allowedDomains?: DevtoolsBrowserCreateRequestGuardrailsAllowedDomainsList | undefined;
+/** Max 4 entries: curated preset names (common-cdns) and/or https URLs of newline-separated hostname lists. */
+export type CreateDevtoolBrowserRequestGuardrailsAllowedDomainSetsList = Array<string>;
+/** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. */
+export type CreateDevtoolBrowserRequestGuardrailsAllowedDomainsList = Array<string>;
+export interface CreateDevtoolBrowserRequestGuardrails {
   /** Max 4 entries: curated preset names (common-cdns) and/or https URLs of newline-separated hostname lists. */
-  allowedDomainSets?: DevtoolsBrowserCreateRequestGuardrailsAllowedDomainSetsList | undefined;
+  allowedDomainSets?: CreateDevtoolBrowserRequestGuardrailsAllowedDomainSetsList | undefined;
+  /** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. */
+  allowedDomains?: CreateDevtoolBrowserRequestGuardrailsAllowedDomainsList | undefined;
 }
 export interface CreateDevtoolBrowserRequest {
   /** Account ID. */
@@ -666,14 +1105,13 @@ export interface CreateDevtoolBrowserRequest {
   keepAlive?: number | undefined;
   /** Use experimental browser. */
   lab?: boolean | undefined;
+  /** Include browser targets in response. */
+  targets?: boolean | undefined;
   /** How long the live view URL remains valid, in milliseconds (max 60 minutes). Only used when targets is true. */
   liveViewUrlExpiresInMs?: number | undefined;
   recording?: boolean | undefined;
-  /** Include browser targets in response. */
-  targets?: boolean | undefined;
-  guardrails?: DevtoolsBrowserCreateRequestGuardrails | undefined;
+  guardrails?: CreateDevtoolBrowserRequestGuardrails | undefined;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface CreateDevtoolBrowserResponse {
   /** Browser session ID. */
   sessionId: string;
@@ -685,31 +1123,32 @@ export interface CreateDevtoolBrowserTargetRequest {
   accountId: string;
   /** Browser session ID. */
   sessionId: string;
+  url?: string | undefined;
   /** How long the live view URL remains valid, in milliseconds (max 60 minutes) */
   liveViewUrlExpiresInMs?: number | undefined;
-  url?: string | undefined;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface CreateDevtoolBrowserTargetResponse {
-  /** Target ID. */
-  id: string;
-  /** Target type (page, background_page, worker, etc.). */
-  type: string;
-  /** URL of the target. */
-  url: string;
   /** Target description. */
   description?: string | null | undefined;
   /** DevTools frontend URL. */
   devtoolsFrontendUrl?: string | null | undefined;
+  /** Target ID. */
+  id: string;
   /** Title of the target. */
   title?: string | null | undefined;
+  /** Target type (page, background_page, worker, etc.). */
+  type: string;
+  /** URL of the target. */
+  url: string;
   /** WebSocket URL for debugging this target. */
   webSocketDebuggerUrl?: string | null | undefined;
 }
 export type CreateDevtoolsBrowserLiveViewRequestGuardrailsMode = "readonly";
+/** Connection guardrails. Use `{ mode: 'readonly' }` to generate a view-only link. */
 export interface CreateDevtoolsBrowserLiveViewRequestGuardrails {
   mode: CreateDevtoolsBrowserLiveViewRequestGuardrailsMode | (string & {});
 }
+/** UI mode: 'devtools' (Chrome DevTools), 'tab' (single tab view), 'full' (multi-tab browser) */
 export type CreateDevtoolsBrowserLiveViewRequestMode = "devtools" | "tab" | "full";
 export interface CreateDevtoolsBrowserLiveViewRequest {
   /** Account ID. */
@@ -725,549 +1164,1002 @@ export interface CreateDevtoolsBrowserLiveViewRequest {
   /** Target ID (page) to connect to. If omitted, auto-resolves to the first active page. */
   targetId?: string | undefined;
 }
-export type CreateDevtoolsBrowserLiveViewResponseOptionsMode = "devtools" | "tab" | "full";
 export type CreateDevtoolsBrowserLiveViewResponseOptionsGuardrailsMode = "readonly";
+/** Connection guardrails applied to this link */
 export interface CreateDevtoolsBrowserLiveViewResponseOptionsGuardrails {
   mode: CreateDevtoolsBrowserLiveViewResponseOptionsGuardrailsMode;
 }
+/** UI mode for the live view */
+export type CreateDevtoolsBrowserLiveViewResponseOptionsMode = "devtools" | "tab" | "full";
 export interface CreateDevtoolsBrowserLiveViewResponseOptions {
-  /** UI mode for the live view */
-  mode: CreateDevtoolsBrowserLiveViewResponseOptionsMode;
   /** Connection guardrails applied to this link */
   guardrails?: CreateDevtoolsBrowserLiveViewResponseOptionsGuardrails | null | undefined;
+  /** UI mode for the live view */
+  mode: CreateDevtoolsBrowserLiveViewResponseOptionsMode;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface CreateDevtoolsBrowserLiveViewResponse {
-  /** Target ID */
-  id: string;
   /** URL to open the live view in a browser */
   devtoolsFrontendUrl: string;
+  /** Target ID */
+  id: string;
   options: CreateDevtoolsBrowserLiveViewResponseOptions;
   /** WebSocket URL for CDP connection */
   webSocketDebuggerUrl: string;
 }
-export type JsonCreateRequestBrowser = "kitesurf";
-export type JsonCreateRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
-export type JsonCreateRequestAddScriptTagList =
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateJsonRequestBrowser = "kitesurf";
+export type CreateJsonRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateJsonRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
-export type JsonCreateRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
-export type JsonCreateRequestAddStyleTagList = Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
-export type JsonCreateRequestAllowRequestPatternList = Array<string>;
-export type JsonCreateRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type JsonCreateRequestAllowResourceTypesList = Array<
-  JsonCreateRequestAllowResourceTypesItem | (string & {})
->;
-export type JsonCreateRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
-export type JsonCreateRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type JsonCreateRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
-export type JsonCreateRequestCookiesItemSourceScheme = "Unset" | "NonSecure" | "Secure";
-export interface JsonCreateRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
+export type CreateJsonRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateJsonRequestAddStyleTagList = Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateJsonRequestAllowRequestPatternList = Array<string>;
+export type CreateJsonRequestAllowResourceTypesItemCase0 = "document";
+export type CreateJsonRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreateJsonRequestAllowResourceTypesItemCase2 = "image";
+export type CreateJsonRequestAllowResourceTypesItemCase3 = "media";
+export type CreateJsonRequestAllowResourceTypesItemCase4 = "font";
+export type CreateJsonRequestAllowResourceTypesItemCase5 = "script";
+export type CreateJsonRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreateJsonRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreateJsonRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreateJsonRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreateJsonRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreateJsonRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreateJsonRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreateJsonRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreateJsonRequestAllowResourceTypesItemCase14 = "ping";
+export type CreateJsonRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreateJsonRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreateJsonRequestAllowResourceTypesItemCase17 = "other";
+export type CreateJsonRequestAllowResourceTypesItem =
+  | CreateJsonRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreateJsonRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateJsonRequestAllowResourceTypesList =
+  Array<CreateJsonRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
+export type CreateJsonRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
+export type CreateJsonRequestCookiesItemPriorityCase0 = "Low";
+export type CreateJsonRequestCookiesItemPriorityCase1 = "Medium";
+export type CreateJsonRequestCookiesItemPriorityCase2 = "High";
+export type CreateJsonRequestCookiesItemPriority =
+  | CreateJsonRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreateJsonRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreateJsonRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreateJsonRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreateJsonRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreateJsonRequestCookiesItemSameSiteCase2 = "None";
+export type CreateJsonRequestCookiesItemSameSite =
+  | CreateJsonRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreateJsonRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreateJsonRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreateJsonRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreateJsonRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreateJsonRequestCookiesItemSourceSchemeCase2 = "Secure";
+export type CreateJsonRequestCookiesItemSourceScheme =
+  | CreateJsonRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreateJsonRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreateJsonRequestCookiesItemSourceSchemeCase2
+  | (string & {});
+export interface CreateJsonRequestCookiesItem {
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: JsonCreateRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreateJsonRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: JsonCreateRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreateJsonRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: JsonCreateRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreateJsonRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
-export type JsonCreateRequestCookiesList = Array<JsonCreateRequestCookiesItem>;
-export type JsonCreateRequestCustomAiItem = CrawlCreateRequestJsonOptionsCustomAiItem;
-export type JsonCreateRequestCustomAiList = Array<CrawlCreateRequestJsonOptionsCustomAiItem>;
-export type JsonCreateRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type JsonCreateRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type JsonCreateRequestGotoOptionsWaitUntilCase1List = Array<
-  JsonCreateRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
-export type JsonCreateRequestGotoOptionsWaitUntil =
-  | JsonCreateRequestGotoOptionsWaitUntilCase0
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateJsonRequestCookiesList = Array<CreateJsonRequestCookiesItem>;
+export type CreateJsonRequestCustomAiItem = CreateCrawlRequestJsonOptionsCustomAiItem;
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateJsonRequestCustomAiList = Array<CreateCrawlRequestJsonOptionsCustomAiItem>;
+export type CreateJsonRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreateJsonRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreateJsonRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreateJsonRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreateJsonRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreateJsonRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreateJsonRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreateJsonRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreateJsonRequestGotoOptionsWaitUntilCase4Item =
+  | CreateJsonRequestGotoOptionsWaitUntilCase4ItemCase0
   | (string & {})
-  | JsonCreateRequestGotoOptionsWaitUntilCase1List;
-export interface JsonCreateRequestGotoOptions {
+  | CreateJsonRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreateJsonRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreateJsonRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreateJsonRequestGotoOptionsWaitUntilCase4List =
+  Array<CreateJsonRequestGotoOptionsWaitUntilCase4Item>;
+export type CreateJsonRequestGotoOptionsWaitUntil =
+  | CreateJsonRequestGotoOptionsWaitUntilCase0
+  | (string & {})
+  | CreateJsonRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreateJsonRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreateJsonRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreateJsonRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateJsonRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
-  waitUntil?: JsonCreateRequestGotoOptionsWaitUntil | undefined;
+  waitUntil?: CreateJsonRequestGotoOptionsWaitUntil | undefined;
 }
-export type JsonCreateRequestRejectRequestPatternList = Array<string>;
-export type JsonCreateRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type JsonCreateRequestRejectResourceTypesList = Array<
-  JsonCreateRequestRejectResourceTypesItem | (string & {})
->;
-export type JsonCreateRequestResponseFormatJsonSchemaMap = { [key: string]: unknown | undefined };
-export interface JsonCreateRequestResponseFormat {
-  type: string;
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateJsonRequestRejectRequestPatternList = Array<string>;
+export type CreateJsonRequestRejectResourceTypesItemCase0 = "document";
+export type CreateJsonRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreateJsonRequestRejectResourceTypesItemCase2 = "image";
+export type CreateJsonRequestRejectResourceTypesItemCase3 = "media";
+export type CreateJsonRequestRejectResourceTypesItemCase4 = "font";
+export type CreateJsonRequestRejectResourceTypesItemCase5 = "script";
+export type CreateJsonRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreateJsonRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreateJsonRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreateJsonRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreateJsonRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreateJsonRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreateJsonRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreateJsonRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreateJsonRequestRejectResourceTypesItemCase14 = "ping";
+export type CreateJsonRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreateJsonRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreateJsonRequestRejectResourceTypesItemCase17 = "other";
+export type CreateJsonRequestRejectResourceTypesItem =
+  | CreateJsonRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreateJsonRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateJsonRequestRejectResourceTypesList =
+  Array<CreateJsonRequestRejectResourceTypesItem>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateJsonRequestResponseFormatJsonSchemaMap = { [key: string]: unknown | undefined };
+export interface CreateJsonRequestResponseFormat {
   /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
-  jsonSchema?: JsonCreateRequestResponseFormatJsonSchemaMap | undefined;
+  jsonSchema?: CreateJsonRequestResponseFormatJsonSchemaMap | null | undefined;
+  type: string;
 }
-export type JsonCreateRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
-export type JsonCreateRequestViewport = CreateAccessibilityTreeRequestViewport;
-export type JsonCreateRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
+export type CreateJsonRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateJsonRequestViewport = CreateAccessibilityTreeRequestViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateJsonRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
 export interface CreateJsonRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-  browser?: JsonCreateRequestBrowser | (string & {}) | undefined;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  url?: string | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateJsonRequestBrowser | (string & {}) | undefined;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
-  addScriptTag?: JsonCreateRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
-  addStyleTag?: JsonCreateRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
-  allowRequestPattern?: JsonCreateRequestAllowRequestPatternList | undefined;
+  addScriptTag?: CreateJsonRequestAddScriptTagList | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateJsonRequestAddStyleTagList | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateJsonRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
-  allowResourceTypes?: JsonCreateRequestAllowResourceTypesList | undefined;
+  allowResourceTypes?: CreateJsonRequestAllowResourceTypesList | undefined;
   /** Provide credentials for HTTP authentication. */
   authenticate?: CreateAccessibilityTreeRequestAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
-  cookies?: JsonCreateRequestCookiesList | undefined;
+  cookies?: CreateJsonRequestCookiesList | undefined;
   /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
-  customAi?: JsonCreateRequestCustomAiList | undefined;
+  customAi?: CreateJsonRequestCustomAiList | undefined;
   emulateMediaType?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
-  gotoOptions?: JsonCreateRequestGotoOptions | undefined;
+  gotoOptions?: CreateJsonRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
   html?: string | undefined;
   prompt?: string | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
-  rejectRequestPattern?: JsonCreateRequestRejectRequestPatternList | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateJsonRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
-  rejectResourceTypes?: JsonCreateRequestRejectResourceTypesList | undefined;
-  responseFormat?: JsonCreateRequestResponseFormat | undefined;
-  setExtraHTTPHeaders?: JsonCreateRequestSetExtraHTTPHeadersMap | undefined;
+  rejectResourceTypes?: CreateJsonRequestRejectResourceTypesList | undefined;
+  responseFormat?: CreateJsonRequestResponseFormat | undefined;
+  setExtraHTTPHeaders?: CreateJsonRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
-export type JsonCreateResultMap = { [key: string]: unknown | undefined };
-export type CreateJsonResponse = JsonCreateResultMap;
-export type LinksCreateRequestBrowser = "kitesurf";
-export type LinksCreateRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
-export type LinksCreateRequestAddScriptTagList =
+export type CreateJsonResponseBodyMap = { [key: string]: unknown | null | undefined };
+export type CreateJsonResponse = CreateJsonResponseBodyMap;
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateLinkRequestBrowser = "kitesurf";
+export type CreateLinkRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateLinkRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
-export type LinksCreateRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
-export type LinksCreateRequestAddStyleTagList =
-  Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
-export type LinksCreateRequestAllowRequestPatternList = Array<string>;
-export type LinksCreateRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type LinksCreateRequestAllowResourceTypesList = Array<
-  LinksCreateRequestAllowResourceTypesItem | (string & {})
->;
-export type LinksCreateRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
-export type LinksCreateRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type LinksCreateRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
-export type LinksCreateRequestCookiesItemSourceScheme = "Unset" | "NonSecure" | "Secure";
-export interface LinksCreateRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
+export type CreateLinkRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateLinkRequestAddStyleTagList = Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateLinkRequestAllowRequestPatternList = Array<string>;
+export type CreateLinkRequestAllowResourceTypesItemCase0 = "document";
+export type CreateLinkRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreateLinkRequestAllowResourceTypesItemCase2 = "image";
+export type CreateLinkRequestAllowResourceTypesItemCase3 = "media";
+export type CreateLinkRequestAllowResourceTypesItemCase4 = "font";
+export type CreateLinkRequestAllowResourceTypesItemCase5 = "script";
+export type CreateLinkRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreateLinkRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreateLinkRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreateLinkRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreateLinkRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreateLinkRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreateLinkRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreateLinkRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreateLinkRequestAllowResourceTypesItemCase14 = "ping";
+export type CreateLinkRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreateLinkRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreateLinkRequestAllowResourceTypesItemCase17 = "other";
+export type CreateLinkRequestAllowResourceTypesItem =
+  | CreateLinkRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreateLinkRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateLinkRequestAllowResourceTypesList =
+  Array<CreateLinkRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
+export type CreateLinkRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
+export type CreateLinkRequestCookiesItemPriorityCase0 = "Low";
+export type CreateLinkRequestCookiesItemPriorityCase1 = "Medium";
+export type CreateLinkRequestCookiesItemPriorityCase2 = "High";
+export type CreateLinkRequestCookiesItemPriority =
+  | CreateLinkRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreateLinkRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreateLinkRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreateLinkRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreateLinkRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreateLinkRequestCookiesItemSameSiteCase2 = "None";
+export type CreateLinkRequestCookiesItemSameSite =
+  | CreateLinkRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreateLinkRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreateLinkRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreateLinkRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreateLinkRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreateLinkRequestCookiesItemSourceSchemeCase2 = "Secure";
+export type CreateLinkRequestCookiesItemSourceScheme =
+  | CreateLinkRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreateLinkRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreateLinkRequestCookiesItemSourceSchemeCase2
+  | (string & {});
+export interface CreateLinkRequestCookiesItem {
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: LinksCreateRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreateLinkRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: LinksCreateRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreateLinkRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: LinksCreateRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreateLinkRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
-export type LinksCreateRequestCookiesList = Array<LinksCreateRequestCookiesItem>;
-export type LinksCreateRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type LinksCreateRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type LinksCreateRequestGotoOptionsWaitUntilCase1List = Array<
-  LinksCreateRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
-export type LinksCreateRequestGotoOptionsWaitUntil =
-  | LinksCreateRequestGotoOptionsWaitUntilCase0
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateLinkRequestCookiesList = Array<CreateLinkRequestCookiesItem>;
+export type CreateLinkRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreateLinkRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreateLinkRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreateLinkRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreateLinkRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreateLinkRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreateLinkRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreateLinkRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreateLinkRequestGotoOptionsWaitUntilCase4Item =
+  | CreateLinkRequestGotoOptionsWaitUntilCase4ItemCase0
   | (string & {})
-  | LinksCreateRequestGotoOptionsWaitUntilCase1List;
-export interface LinksCreateRequestGotoOptions {
+  | CreateLinkRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreateLinkRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreateLinkRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreateLinkRequestGotoOptionsWaitUntilCase4List =
+  Array<CreateLinkRequestGotoOptionsWaitUntilCase4Item>;
+export type CreateLinkRequestGotoOptionsWaitUntil =
+  | CreateLinkRequestGotoOptionsWaitUntilCase0
+  | (string & {})
+  | CreateLinkRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreateLinkRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreateLinkRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreateLinkRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateLinkRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
-  waitUntil?: LinksCreateRequestGotoOptionsWaitUntil | undefined;
+  waitUntil?: CreateLinkRequestGotoOptionsWaitUntil | undefined;
 }
-export type LinksCreateRequestRejectRequestPatternList = Array<string>;
-export type LinksCreateRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type LinksCreateRequestRejectResourceTypesList = Array<
-  LinksCreateRequestRejectResourceTypesItem | (string & {})
->;
-export type LinksCreateRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
-export type LinksCreateRequestViewport = CreateAccessibilityTreeRequestViewport;
-export type LinksCreateRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateLinkRequestRejectRequestPatternList = Array<string>;
+export type CreateLinkRequestRejectResourceTypesItemCase0 = "document";
+export type CreateLinkRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreateLinkRequestRejectResourceTypesItemCase2 = "image";
+export type CreateLinkRequestRejectResourceTypesItemCase3 = "media";
+export type CreateLinkRequestRejectResourceTypesItemCase4 = "font";
+export type CreateLinkRequestRejectResourceTypesItemCase5 = "script";
+export type CreateLinkRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreateLinkRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreateLinkRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreateLinkRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreateLinkRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreateLinkRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreateLinkRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreateLinkRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreateLinkRequestRejectResourceTypesItemCase14 = "ping";
+export type CreateLinkRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreateLinkRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreateLinkRequestRejectResourceTypesItemCase17 = "other";
+export type CreateLinkRequestRejectResourceTypesItem =
+  | CreateLinkRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreateLinkRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateLinkRequestRejectResourceTypesList =
+  Array<CreateLinkRequestRejectResourceTypesItem>;
+export type CreateLinkRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateLinkRequestViewport = CreateAccessibilityTreeRequestViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateLinkRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
 export interface CreateLinkRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-  browser?: LinksCreateRequestBrowser | (string & {}) | undefined;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  url?: string | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateLinkRequestBrowser | (string & {}) | undefined;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
-  addScriptTag?: LinksCreateRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
-  addStyleTag?: LinksCreateRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
-  allowRequestPattern?: LinksCreateRequestAllowRequestPatternList | undefined;
+  addScriptTag?: CreateLinkRequestAddScriptTagList | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateLinkRequestAddStyleTagList | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateLinkRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
-  allowResourceTypes?: LinksCreateRequestAllowResourceTypesList | undefined;
+  allowResourceTypes?: CreateLinkRequestAllowResourceTypesList | undefined;
   /** Provide credentials for HTTP authentication. */
   authenticate?: CreateAccessibilityTreeRequestAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
-  cookies?: LinksCreateRequestCookiesList | undefined;
+  cookies?: CreateLinkRequestCookiesList | undefined;
   emulateMediaType?: string | undefined;
   excludeExternalLinks?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
-  gotoOptions?: LinksCreateRequestGotoOptions | undefined;
+  gotoOptions?: CreateLinkRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
   html?: string | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
-  rejectRequestPattern?: LinksCreateRequestRejectRequestPatternList | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateLinkRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
-  rejectResourceTypes?: LinksCreateRequestRejectResourceTypesList | undefined;
-  setExtraHTTPHeaders?: LinksCreateRequestSetExtraHTTPHeadersMap | undefined;
+  rejectResourceTypes?: CreateLinkRequestRejectResourceTypesList | undefined;
+  setExtraHTTPHeaders?: CreateLinkRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   visibleLinksOnly?: boolean | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
-export type LinksCreateResultList = Array<string>;
-export type CreateLinkResponse = LinksCreateResultList;
-export type MarkdownCreateRequestBrowser = "kitesurf";
-export type MarkdownCreateRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
-export type MarkdownCreateRequestAddScriptTagList =
+export type CreateLinkResponseBodyList = Array<string>;
+export type CreateLinkResponse = CreateLinkResponseBodyList;
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateMarkdownRequestBrowser = "kitesurf";
+export type CreateMarkdownRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateMarkdownRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
-export type MarkdownCreateRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
-export type MarkdownCreateRequestAddStyleTagList =
+export type CreateMarkdownRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateMarkdownRequestAddStyleTagList =
   Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
-export type MarkdownCreateRequestAllowRequestPatternList = Array<string>;
-export type MarkdownCreateRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type MarkdownCreateRequestAllowResourceTypesList = Array<
-  MarkdownCreateRequestAllowResourceTypesItem | (string & {})
->;
-export type MarkdownCreateRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
-export type MarkdownCreateRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type MarkdownCreateRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
-export type MarkdownCreateRequestCookiesItemSourceScheme = "Unset" | "NonSecure" | "Secure";
-export interface MarkdownCreateRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateMarkdownRequestAllowRequestPatternList = Array<string>;
+export type CreateMarkdownRequestAllowResourceTypesItemCase0 = "document";
+export type CreateMarkdownRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreateMarkdownRequestAllowResourceTypesItemCase2 = "image";
+export type CreateMarkdownRequestAllowResourceTypesItemCase3 = "media";
+export type CreateMarkdownRequestAllowResourceTypesItemCase4 = "font";
+export type CreateMarkdownRequestAllowResourceTypesItemCase5 = "script";
+export type CreateMarkdownRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreateMarkdownRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreateMarkdownRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreateMarkdownRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreateMarkdownRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreateMarkdownRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreateMarkdownRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreateMarkdownRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreateMarkdownRequestAllowResourceTypesItemCase14 = "ping";
+export type CreateMarkdownRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreateMarkdownRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreateMarkdownRequestAllowResourceTypesItemCase17 = "other";
+export type CreateMarkdownRequestAllowResourceTypesItem =
+  | CreateMarkdownRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreateMarkdownRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateMarkdownRequestAllowResourceTypesList =
+  Array<CreateMarkdownRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
+export type CreateMarkdownRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
+export type CreateMarkdownRequestCookiesItemPriorityCase0 = "Low";
+export type CreateMarkdownRequestCookiesItemPriorityCase1 = "Medium";
+export type CreateMarkdownRequestCookiesItemPriorityCase2 = "High";
+export type CreateMarkdownRequestCookiesItemPriority =
+  | CreateMarkdownRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreateMarkdownRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreateMarkdownRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreateMarkdownRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreateMarkdownRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreateMarkdownRequestCookiesItemSameSiteCase2 = "None";
+export type CreateMarkdownRequestCookiesItemSameSite =
+  | CreateMarkdownRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreateMarkdownRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreateMarkdownRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreateMarkdownRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreateMarkdownRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreateMarkdownRequestCookiesItemSourceSchemeCase2 = "Secure";
+export type CreateMarkdownRequestCookiesItemSourceScheme =
+  | CreateMarkdownRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreateMarkdownRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreateMarkdownRequestCookiesItemSourceSchemeCase2
+  | (string & {});
+export interface CreateMarkdownRequestCookiesItem {
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: MarkdownCreateRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreateMarkdownRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: MarkdownCreateRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreateMarkdownRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: MarkdownCreateRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreateMarkdownRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
-export type MarkdownCreateRequestCookiesList = Array<MarkdownCreateRequestCookiesItem>;
-export type MarkdownCreateRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type MarkdownCreateRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type MarkdownCreateRequestGotoOptionsWaitUntilCase1List = Array<
-  MarkdownCreateRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
-export type MarkdownCreateRequestGotoOptionsWaitUntil =
-  | MarkdownCreateRequestGotoOptionsWaitUntilCase0
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateMarkdownRequestCookiesList = Array<CreateMarkdownRequestCookiesItem>;
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase4Item =
+  | CreateMarkdownRequestGotoOptionsWaitUntilCase4ItemCase0
   | (string & {})
-  | MarkdownCreateRequestGotoOptionsWaitUntilCase1List;
-export interface MarkdownCreateRequestGotoOptions {
+  | CreateMarkdownRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreateMarkdownRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreateMarkdownRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreateMarkdownRequestGotoOptionsWaitUntilCase4List =
+  Array<CreateMarkdownRequestGotoOptionsWaitUntilCase4Item>;
+export type CreateMarkdownRequestGotoOptionsWaitUntil =
+  | CreateMarkdownRequestGotoOptionsWaitUntilCase0
+  | (string & {})
+  | CreateMarkdownRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreateMarkdownRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreateMarkdownRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreateMarkdownRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateMarkdownRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
-  waitUntil?: MarkdownCreateRequestGotoOptionsWaitUntil | undefined;
+  waitUntil?: CreateMarkdownRequestGotoOptionsWaitUntil | undefined;
 }
-export type MarkdownCreateRequestRejectRequestPatternList = Array<string>;
-export type MarkdownCreateRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type MarkdownCreateRequestRejectResourceTypesList = Array<
-  MarkdownCreateRequestRejectResourceTypesItem | (string & {})
->;
-export type MarkdownCreateRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
-export type MarkdownCreateRequestViewport = CreateAccessibilityTreeRequestViewport;
-export type MarkdownCreateRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateMarkdownRequestRejectRequestPatternList = Array<string>;
+export type CreateMarkdownRequestRejectResourceTypesItemCase0 = "document";
+export type CreateMarkdownRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreateMarkdownRequestRejectResourceTypesItemCase2 = "image";
+export type CreateMarkdownRequestRejectResourceTypesItemCase3 = "media";
+export type CreateMarkdownRequestRejectResourceTypesItemCase4 = "font";
+export type CreateMarkdownRequestRejectResourceTypesItemCase5 = "script";
+export type CreateMarkdownRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreateMarkdownRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreateMarkdownRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreateMarkdownRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreateMarkdownRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreateMarkdownRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreateMarkdownRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreateMarkdownRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreateMarkdownRequestRejectResourceTypesItemCase14 = "ping";
+export type CreateMarkdownRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreateMarkdownRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreateMarkdownRequestRejectResourceTypesItemCase17 = "other";
+export type CreateMarkdownRequestRejectResourceTypesItem =
+  | CreateMarkdownRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreateMarkdownRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateMarkdownRequestRejectResourceTypesList =
+  Array<CreateMarkdownRequestRejectResourceTypesItem>;
+export type CreateMarkdownRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateMarkdownRequestViewport = CreateAccessibilityTreeRequestViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateMarkdownRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
 export interface CreateMarkdownRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-  browser?: MarkdownCreateRequestBrowser | (string & {}) | undefined;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  url?: string | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateMarkdownRequestBrowser | (string & {}) | undefined;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
-  addScriptTag?: MarkdownCreateRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
-  addStyleTag?: MarkdownCreateRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
-  allowRequestPattern?: MarkdownCreateRequestAllowRequestPatternList | undefined;
+  addScriptTag?: CreateMarkdownRequestAddScriptTagList | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateMarkdownRequestAddStyleTagList | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateMarkdownRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
-  allowResourceTypes?: MarkdownCreateRequestAllowResourceTypesList | undefined;
+  allowResourceTypes?: CreateMarkdownRequestAllowResourceTypesList | undefined;
   /** Provide credentials for HTTP authentication. */
   authenticate?: CreateAccessibilityTreeRequestAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
-  cookies?: MarkdownCreateRequestCookiesList | undefined;
+  cookies?: CreateMarkdownRequestCookiesList | undefined;
   emulateMediaType?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
-  gotoOptions?: MarkdownCreateRequestGotoOptions | undefined;
+  gotoOptions?: CreateMarkdownRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
   html?: string | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
-  rejectRequestPattern?: MarkdownCreateRequestRejectRequestPatternList | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateMarkdownRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
-  rejectResourceTypes?: MarkdownCreateRequestRejectResourceTypesList | undefined;
-  setExtraHTTPHeaders?: MarkdownCreateRequestSetExtraHTTPHeadersMap | undefined;
+  rejectResourceTypes?: CreateMarkdownRequestRejectResourceTypesList | undefined;
+  setExtraHTTPHeaders?: CreateMarkdownRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export type CreateMarkdownResponse = string;
-export type PdfCreateRequestBrowser = "kitesurf";
-export type PdfCreateRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
-export type PdfCreateRequestAddScriptTagList =
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreatePdfRequestBrowser = "kitesurf";
+export type CreatePdfRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreatePdfRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
-export type PdfCreateRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
-export type PdfCreateRequestAddStyleTagList = Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
-export type PdfCreateRequestAllowRequestPatternList = Array<string>;
-export type PdfCreateRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type PdfCreateRequestAllowResourceTypesList = Array<
-  PdfCreateRequestAllowResourceTypesItem | (string & {})
->;
-export type PdfCreateRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
-export type PdfCreateRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type PdfCreateRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
-export type PdfCreateRequestCookiesItemSourceScheme = "Unset" | "NonSecure" | "Secure";
-export interface PdfCreateRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
+export type CreatePdfRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreatePdfRequestAddStyleTagList = Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreatePdfRequestAllowRequestPatternList = Array<string>;
+export type CreatePdfRequestAllowResourceTypesItemCase0 = "document";
+export type CreatePdfRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreatePdfRequestAllowResourceTypesItemCase2 = "image";
+export type CreatePdfRequestAllowResourceTypesItemCase3 = "media";
+export type CreatePdfRequestAllowResourceTypesItemCase4 = "font";
+export type CreatePdfRequestAllowResourceTypesItemCase5 = "script";
+export type CreatePdfRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreatePdfRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreatePdfRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreatePdfRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreatePdfRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreatePdfRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreatePdfRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreatePdfRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreatePdfRequestAllowResourceTypesItemCase14 = "ping";
+export type CreatePdfRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreatePdfRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreatePdfRequestAllowResourceTypesItemCase17 = "other";
+export type CreatePdfRequestAllowResourceTypesItem =
+  | CreatePdfRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreatePdfRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreatePdfRequestAllowResourceTypesList = Array<CreatePdfRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
+export type CreatePdfRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
+export type CreatePdfRequestCookiesItemPriorityCase0 = "Low";
+export type CreatePdfRequestCookiesItemPriorityCase1 = "Medium";
+export type CreatePdfRequestCookiesItemPriorityCase2 = "High";
+export type CreatePdfRequestCookiesItemPriority =
+  | CreatePdfRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreatePdfRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreatePdfRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreatePdfRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreatePdfRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreatePdfRequestCookiesItemSameSiteCase2 = "None";
+export type CreatePdfRequestCookiesItemSameSite =
+  | CreatePdfRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreatePdfRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreatePdfRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreatePdfRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreatePdfRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreatePdfRequestCookiesItemSourceSchemeCase2 = "Secure";
+export type CreatePdfRequestCookiesItemSourceScheme =
+  | CreatePdfRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreatePdfRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreatePdfRequestCookiesItemSourceSchemeCase2
+  | (string & {});
+export interface CreatePdfRequestCookiesItem {
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: PdfCreateRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreatePdfRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: PdfCreateRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreatePdfRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: PdfCreateRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreatePdfRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
-export type PdfCreateRequestCookiesList = Array<PdfCreateRequestCookiesItem>;
-export type PdfCreateRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type PdfCreateRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type PdfCreateRequestGotoOptionsWaitUntilCase1List = Array<
-  PdfCreateRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
-export type PdfCreateRequestGotoOptionsWaitUntil =
-  | PdfCreateRequestGotoOptionsWaitUntilCase0
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreatePdfRequestCookiesList = Array<CreatePdfRequestCookiesItem>;
+export type CreatePdfRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreatePdfRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreatePdfRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreatePdfRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreatePdfRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreatePdfRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreatePdfRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreatePdfRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreatePdfRequestGotoOptionsWaitUntilCase4Item =
+  | CreatePdfRequestGotoOptionsWaitUntilCase4ItemCase0
   | (string & {})
-  | PdfCreateRequestGotoOptionsWaitUntilCase1List;
-export interface PdfCreateRequestGotoOptions {
+  | CreatePdfRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreatePdfRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreatePdfRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreatePdfRequestGotoOptionsWaitUntilCase4List =
+  Array<CreatePdfRequestGotoOptionsWaitUntilCase4Item>;
+export type CreatePdfRequestGotoOptionsWaitUntil =
+  | CreatePdfRequestGotoOptionsWaitUntilCase0
+  | (string & {})
+  | CreatePdfRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreatePdfRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreatePdfRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreatePdfRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreatePdfRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
-  waitUntil?: PdfCreateRequestGotoOptionsWaitUntil | undefined;
+  waitUntil?: CreatePdfRequestGotoOptionsWaitUntil | undefined;
 }
-export type PdfCreateRequestPdfOptionsFormat =
+/** Paper format. Takes priority over width and height if set. */
+export type CreatePdfRequestPdfOptionsFormat =
   | "letter"
   | "legal"
   | "tabloid"
@@ -1279,33 +2171,37 @@ export type PdfCreateRequestPdfOptionsFormat =
   | "a4"
   | "a5"
   | "a6";
-export type PdfCreateRequestPdfOptionsHeight = string | number;
-export type PdfCreateRequestPdfOptionsMarginBottom = string | number;
-export type PdfCreateRequestPdfOptionsMarginLeft = string | number;
-export type PdfCreateRequestPdfOptionsMarginRight = string | number;
-export type PdfCreateRequestPdfOptionsMarginTop = string | number;
-export interface PdfCreateRequestPdfOptionsMargin {
-  bottom?: PdfCreateRequestPdfOptionsMarginBottom | undefined;
-  left?: PdfCreateRequestPdfOptionsMarginLeft | undefined;
-  right?: PdfCreateRequestPdfOptionsMarginRight | undefined;
-  top?: PdfCreateRequestPdfOptionsMarginTop | undefined;
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreatePdfRequestPdfOptionsHeight = string | number;
+export type CreatePdfRequestPdfOptionsMarginBottom = string | number;
+export type CreatePdfRequestPdfOptionsMarginLeft = string | number;
+export type CreatePdfRequestPdfOptionsMarginRight = string | number;
+export type CreatePdfRequestPdfOptionsMarginTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreatePdfRequestPdfOptionsMargin {
+  bottom?: CreatePdfRequestPdfOptionsMarginBottom | undefined;
+  left?: CreatePdfRequestPdfOptionsMarginLeft | undefined;
+  right?: CreatePdfRequestPdfOptionsMarginRight | undefined;
+  top?: CreatePdfRequestPdfOptionsMarginTop | undefined;
 }
-export type PdfCreateRequestPdfOptionsWidth = string | number;
-export interface PdfCreateRequestPdfOptions {
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreatePdfRequestPdfOptionsWidth = string | number;
+/** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
+export interface CreatePdfRequestPdfOptions {
   /** Whether to show the header and footer. */
   displayHeaderFooter?: boolean | undefined;
   /** HTML template for the print footer. */
   footerTemplate?: string | undefined;
   /** Paper format. Takes priority over width and height if set. */
-  format?: PdfCreateRequestPdfOptionsFormat | (string & {}) | undefined;
+  format?: CreatePdfRequestPdfOptionsFormat | (string & {}) | undefined;
   /** HTML template for the print header. */
   headerTemplate?: string | undefined;
   /** Sets the height of paper. Can be a number or string with unit. */
-  height?: PdfCreateRequestPdfOptionsHeight | undefined;
+  height?: CreatePdfRequestPdfOptionsHeight | undefined;
   /** Whether to print in landscape orientation. */
   landscape?: boolean | undefined;
   /** Set the PDF margins. Useful when setting header and footer. */
-  margin?: PdfCreateRequestPdfOptionsMargin | undefined;
+  margin?: CreatePdfRequestPdfOptionsMargin | undefined;
   /** Hides default white background and allows generating pdfs with transparency. */
   omitBackground?: boolean | undefined;
   /** Generate document outline. */
@@ -1323,237 +2219,401 @@ export interface PdfCreateRequestPdfOptions {
   /** Timeout in milliseconds. */
   timeout?: number | undefined;
   /** Sets the width of paper. Can be a number or string with unit. */
-  width?: PdfCreateRequestPdfOptionsWidth | undefined;
+  width?: CreatePdfRequestPdfOptionsWidth | undefined;
 }
-export type PdfCreateRequestRejectRequestPatternList = Array<string>;
-export type PdfCreateRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type PdfCreateRequestRejectResourceTypesList = Array<
-  PdfCreateRequestRejectResourceTypesItem | (string & {})
->;
-export type PdfCreateRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
-export type PdfCreateRequestViewport = CreateAccessibilityTreeRequestViewport;
-export type PdfCreateRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreatePdfRequestRejectRequestPatternList = Array<string>;
+export type CreatePdfRequestRejectResourceTypesItemCase0 = "document";
+export type CreatePdfRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreatePdfRequestRejectResourceTypesItemCase2 = "image";
+export type CreatePdfRequestRejectResourceTypesItemCase3 = "media";
+export type CreatePdfRequestRejectResourceTypesItemCase4 = "font";
+export type CreatePdfRequestRejectResourceTypesItemCase5 = "script";
+export type CreatePdfRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreatePdfRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreatePdfRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreatePdfRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreatePdfRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreatePdfRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreatePdfRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreatePdfRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreatePdfRequestRejectResourceTypesItemCase14 = "ping";
+export type CreatePdfRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreatePdfRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreatePdfRequestRejectResourceTypesItemCase17 = "other";
+export type CreatePdfRequestRejectResourceTypesItem =
+  | CreatePdfRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreatePdfRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreatePdfRequestRejectResourceTypesList =
+  Array<CreatePdfRequestRejectResourceTypesItem>;
+export type CreatePdfRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreatePdfRequestViewport = CreateAccessibilityTreeRequestViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreatePdfRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
 export interface CreatePdfRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-  browser?: PdfCreateRequestBrowser | (string & {}) | undefined;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  url?: string | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreatePdfRequestBrowser | (string & {}) | undefined;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
-  addScriptTag?: PdfCreateRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
-  addStyleTag?: PdfCreateRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
-  allowRequestPattern?: PdfCreateRequestAllowRequestPatternList | undefined;
+  addScriptTag?: CreatePdfRequestAddScriptTagList | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreatePdfRequestAddStyleTagList | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreatePdfRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
-  allowResourceTypes?: PdfCreateRequestAllowResourceTypesList | undefined;
+  allowResourceTypes?: CreatePdfRequestAllowResourceTypesList | undefined;
   /** Provide credentials for HTTP authentication. */
   authenticate?: CreateAccessibilityTreeRequestAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
-  cookies?: PdfCreateRequestCookiesList | undefined;
+  cookies?: CreatePdfRequestCookiesList | undefined;
   emulateMediaType?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
-  gotoOptions?: PdfCreateRequestGotoOptions | undefined;
+  gotoOptions?: CreatePdfRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
   html?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
-  pdfOptions?: PdfCreateRequestPdfOptions | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
-  rejectRequestPattern?: PdfCreateRequestRejectRequestPatternList | undefined;
+  pdfOptions?: CreatePdfRequestPdfOptions | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreatePdfRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
-  rejectResourceTypes?: PdfCreateRequestRejectResourceTypesList | undefined;
-  setExtraHTTPHeaders?: PdfCreateRequestSetExtraHTTPHeadersMap | undefined;
+  rejectResourceTypes?: CreatePdfRequestRejectResourceTypesList | undefined;
+  setExtraHTTPHeaders?: CreatePdfRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export interface CreatePdfResponse {}
-export type ScrapeCreateRequestBrowser = "kitesurf";
-export type ScrapeCreateRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
-export type ScrapeCreateRequestAddScriptTagList =
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateScrapeRequestBrowser = "kitesurf";
+export type CreateScrapeRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateScrapeRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
-export type ScrapeCreateRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
-export type ScrapeCreateRequestAddStyleTagList =
+export type CreateScrapeRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateScrapeRequestAddStyleTagList =
   Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
-export type ScrapeCreateRequestAllowRequestPatternList = Array<string>;
-export type ScrapeCreateRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type ScrapeCreateRequestAllowResourceTypesList = Array<
-  ScrapeCreateRequestAllowResourceTypesItem | (string & {})
->;
-export type ScrapeCreateRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
-export type ScrapeCreateRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type ScrapeCreateRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
-export type ScrapeCreateRequestCookiesItemSourceScheme = "Unset" | "NonSecure" | "Secure";
-export interface ScrapeCreateRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateScrapeRequestAllowRequestPatternList = Array<string>;
+export type CreateScrapeRequestAllowResourceTypesItemCase0 = "document";
+export type CreateScrapeRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreateScrapeRequestAllowResourceTypesItemCase2 = "image";
+export type CreateScrapeRequestAllowResourceTypesItemCase3 = "media";
+export type CreateScrapeRequestAllowResourceTypesItemCase4 = "font";
+export type CreateScrapeRequestAllowResourceTypesItemCase5 = "script";
+export type CreateScrapeRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreateScrapeRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreateScrapeRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreateScrapeRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreateScrapeRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreateScrapeRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreateScrapeRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreateScrapeRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreateScrapeRequestAllowResourceTypesItemCase14 = "ping";
+export type CreateScrapeRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreateScrapeRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreateScrapeRequestAllowResourceTypesItemCase17 = "other";
+export type CreateScrapeRequestAllowResourceTypesItem =
+  | CreateScrapeRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreateScrapeRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateScrapeRequestAllowResourceTypesList =
+  Array<CreateScrapeRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
+export type CreateScrapeRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
+export type CreateScrapeRequestCookiesItemPriorityCase0 = "Low";
+export type CreateScrapeRequestCookiesItemPriorityCase1 = "Medium";
+export type CreateScrapeRequestCookiesItemPriorityCase2 = "High";
+export type CreateScrapeRequestCookiesItemPriority =
+  | CreateScrapeRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreateScrapeRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreateScrapeRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreateScrapeRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreateScrapeRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreateScrapeRequestCookiesItemSameSiteCase2 = "None";
+export type CreateScrapeRequestCookiesItemSameSite =
+  | CreateScrapeRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreateScrapeRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreateScrapeRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreateScrapeRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreateScrapeRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreateScrapeRequestCookiesItemSourceSchemeCase2 = "Secure";
+export type CreateScrapeRequestCookiesItemSourceScheme =
+  | CreateScrapeRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreateScrapeRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreateScrapeRequestCookiesItemSourceSchemeCase2
+  | (string & {});
+export interface CreateScrapeRequestCookiesItem {
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: ScrapeCreateRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreateScrapeRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: ScrapeCreateRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreateScrapeRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: ScrapeCreateRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreateScrapeRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
-export type ScrapeCreateRequestCookiesList = Array<ScrapeCreateRequestCookiesItem>;
-export interface ScrapeCreateRequestElementsItem {
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateScrapeRequestCookiesList = Array<CreateScrapeRequestCookiesItem>;
+export interface CreateScrapeRequestElementsItem {
   selector: string;
 }
-export type ScrapeCreateRequestElementsList = Array<ScrapeCreateRequestElementsItem>;
-export type ScrapeCreateRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type ScrapeCreateRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type ScrapeCreateRequestGotoOptionsWaitUntilCase1List = Array<
-  ScrapeCreateRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
-export type ScrapeCreateRequestGotoOptionsWaitUntil =
-  | ScrapeCreateRequestGotoOptionsWaitUntilCase0
+export type CreateScrapeRequestElementsList = Array<CreateScrapeRequestElementsItem>;
+export type CreateScrapeRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreateScrapeRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreateScrapeRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreateScrapeRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreateScrapeRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreateScrapeRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreateScrapeRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreateScrapeRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreateScrapeRequestGotoOptionsWaitUntilCase4Item =
+  | CreateScrapeRequestGotoOptionsWaitUntilCase4ItemCase0
   | (string & {})
-  | ScrapeCreateRequestGotoOptionsWaitUntilCase1List;
-export interface ScrapeCreateRequestGotoOptions {
+  | CreateScrapeRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreateScrapeRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreateScrapeRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreateScrapeRequestGotoOptionsWaitUntilCase4List =
+  Array<CreateScrapeRequestGotoOptionsWaitUntilCase4Item>;
+export type CreateScrapeRequestGotoOptionsWaitUntil =
+  | CreateScrapeRequestGotoOptionsWaitUntilCase0
+  | (string & {})
+  | CreateScrapeRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreateScrapeRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreateScrapeRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreateScrapeRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateScrapeRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
-  waitUntil?: ScrapeCreateRequestGotoOptionsWaitUntil | undefined;
+  waitUntil?: CreateScrapeRequestGotoOptionsWaitUntil | undefined;
 }
-export type ScrapeCreateRequestRejectRequestPatternList = Array<string>;
-export type ScrapeCreateRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type ScrapeCreateRequestRejectResourceTypesList = Array<
-  ScrapeCreateRequestRejectResourceTypesItem | (string & {})
->;
-export type ScrapeCreateRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
-export type ScrapeCreateRequestViewport = CreateAccessibilityTreeRequestViewport;
-export type ScrapeCreateRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateScrapeRequestRejectRequestPatternList = Array<string>;
+export type CreateScrapeRequestRejectResourceTypesItemCase0 = "document";
+export type CreateScrapeRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreateScrapeRequestRejectResourceTypesItemCase2 = "image";
+export type CreateScrapeRequestRejectResourceTypesItemCase3 = "media";
+export type CreateScrapeRequestRejectResourceTypesItemCase4 = "font";
+export type CreateScrapeRequestRejectResourceTypesItemCase5 = "script";
+export type CreateScrapeRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreateScrapeRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreateScrapeRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreateScrapeRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreateScrapeRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreateScrapeRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreateScrapeRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreateScrapeRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreateScrapeRequestRejectResourceTypesItemCase14 = "ping";
+export type CreateScrapeRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreateScrapeRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreateScrapeRequestRejectResourceTypesItemCase17 = "other";
+export type CreateScrapeRequestRejectResourceTypesItem =
+  | CreateScrapeRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreateScrapeRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateScrapeRequestRejectResourceTypesList =
+  Array<CreateScrapeRequestRejectResourceTypesItem>;
+export type CreateScrapeRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateScrapeRequestViewport = CreateAccessibilityTreeRequestViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateScrapeRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
 export interface CreateScrapeRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-  browser?: ScrapeCreateRequestBrowser | (string & {}) | undefined;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  url?: string | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateScrapeRequestBrowser | (string & {}) | undefined;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
-  addScriptTag?: ScrapeCreateRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
-  addStyleTag?: ScrapeCreateRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
-  allowRequestPattern?: ScrapeCreateRequestAllowRequestPatternList | undefined;
+  addScriptTag?: CreateScrapeRequestAddScriptTagList | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateScrapeRequestAddStyleTagList | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateScrapeRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
-  allowResourceTypes?: ScrapeCreateRequestAllowResourceTypesList | undefined;
+  allowResourceTypes?: CreateScrapeRequestAllowResourceTypesList | undefined;
   /** Provide credentials for HTTP authentication. */
   authenticate?: CreateAccessibilityTreeRequestAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
-  cookies?: ScrapeCreateRequestCookiesList | undefined;
-  elements?: ScrapeCreateRequestElementsList | undefined;
+  cookies?: CreateScrapeRequestCookiesList | undefined;
+  elements: CreateScrapeRequestElementsList;
   emulateMediaType?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
-  gotoOptions?: ScrapeCreateRequestGotoOptions | undefined;
+  gotoOptions?: CreateScrapeRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
   html?: string | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
-  rejectRequestPattern?: ScrapeCreateRequestRejectRequestPatternList | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateScrapeRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
-  rejectResourceTypes?: ScrapeCreateRequestRejectResourceTypesList | undefined;
-  setExtraHTTPHeaders?: ScrapeCreateRequestSetExtraHTTPHeadersMap | undefined;
+  rejectResourceTypes?: CreateScrapeRequestRejectResourceTypesList | undefined;
+  setExtraHTTPHeaders?: CreateScrapeRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
-export interface ScrapeCreateResultItemResultsAttributesItem {
+export interface CreateScrapeResponseBodyItemResultsAttributesItem {
   /** Attribute name. */
   name: string;
   /** Attribute value. */
   value: string;
 }
-export type ScrapeCreateResultItemResultsAttributesList =
-  Array<ScrapeCreateResultItemResultsAttributesItem>;
-export interface ScrapeCreateResultItemResults {
-  attributes: ScrapeCreateResultItemResultsAttributesList;
+export type CreateScrapeResponseBodyItemResultsAttributesList =
+  Array<CreateScrapeResponseBodyItemResultsAttributesItem>;
+export interface CreateScrapeResponseBodyItemResults {
+  attributes: CreateScrapeResponseBodyItemResultsAttributesList;
   /** Element height. */
   height: number;
   /** HTML content. */
@@ -1567,274 +2627,497 @@ export interface ScrapeCreateResultItemResults {
   /** Element width. */
   width: number;
 }
-export interface ScrapeCreateResultItem {
-  results: ScrapeCreateResultItemResults;
+export interface CreateScrapeResponseBodyItem {
+  results: CreateScrapeResponseBodyItemResults;
   /** Selector. */
   selector: string;
 }
-export type ScrapeCreateResultList = Array<ScrapeCreateResultItem>;
-export type CreateScrapeResponse = ScrapeCreateResultList;
-export type ScreenshotCreateRequestBrowser = "kitesurf";
-export type ScreenshotCreateRequestAddScriptTagItem =
+export type CreateScrapeResponseBodyList = Array<CreateScrapeResponseBodyItem>;
+export type CreateScrapeResponse = CreateScrapeResponseBodyList;
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateScreenshotRequestBrowser = "kitesurf";
+export type CreateScreenshotRequestAddScriptTagItem =
   CreateAccessibilityTreeRequestAddScriptTagItem;
-export type ScreenshotCreateRequestAddScriptTagList =
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateScreenshotRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
-export type ScreenshotCreateRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
-export type ScreenshotCreateRequestAddStyleTagList =
+export type CreateScreenshotRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateScreenshotRequestAddStyleTagList =
   Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
-export type ScreenshotCreateRequestAllowRequestPatternList = Array<string>;
-export type ScreenshotCreateRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type ScreenshotCreateRequestAllowResourceTypesList = Array<
-  ScreenshotCreateRequestAllowResourceTypesItem | (string & {})
->;
-export type ScreenshotCreateRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
-export type ScreenshotCreateRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type ScreenshotCreateRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
-export type ScreenshotCreateRequestCookiesItemSourceScheme = "Unset" | "NonSecure" | "Secure";
-export interface ScreenshotCreateRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateScreenshotRequestAllowRequestPatternList = Array<string>;
+export type CreateScreenshotRequestAllowResourceTypesItemCase0 = "document";
+export type CreateScreenshotRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreateScreenshotRequestAllowResourceTypesItemCase2 = "image";
+export type CreateScreenshotRequestAllowResourceTypesItemCase3 = "media";
+export type CreateScreenshotRequestAllowResourceTypesItemCase4 = "font";
+export type CreateScreenshotRequestAllowResourceTypesItemCase5 = "script";
+export type CreateScreenshotRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreateScreenshotRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreateScreenshotRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreateScreenshotRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreateScreenshotRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreateScreenshotRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreateScreenshotRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreateScreenshotRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreateScreenshotRequestAllowResourceTypesItemCase14 = "ping";
+export type CreateScreenshotRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreateScreenshotRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreateScreenshotRequestAllowResourceTypesItemCase17 = "other";
+export type CreateScreenshotRequestAllowResourceTypesItem =
+  | CreateScreenshotRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreateScreenshotRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateScreenshotRequestAllowResourceTypesList =
+  Array<CreateScreenshotRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
+export type CreateScreenshotRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
+export type CreateScreenshotRequestCookiesItemPriorityCase0 = "Low";
+export type CreateScreenshotRequestCookiesItemPriorityCase1 = "Medium";
+export type CreateScreenshotRequestCookiesItemPriorityCase2 = "High";
+export type CreateScreenshotRequestCookiesItemPriority =
+  | CreateScreenshotRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreateScreenshotRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreateScreenshotRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreateScreenshotRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreateScreenshotRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreateScreenshotRequestCookiesItemSameSiteCase2 = "None";
+export type CreateScreenshotRequestCookiesItemSameSite =
+  | CreateScreenshotRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreateScreenshotRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreateScreenshotRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreateScreenshotRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreateScreenshotRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreateScreenshotRequestCookiesItemSourceSchemeCase2 = "Secure";
+export type CreateScreenshotRequestCookiesItemSourceScheme =
+  | CreateScreenshotRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreateScreenshotRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreateScreenshotRequestCookiesItemSourceSchemeCase2
+  | (string & {});
+export interface CreateScreenshotRequestCookiesItem {
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: ScreenshotCreateRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreateScreenshotRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: ScreenshotCreateRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreateScreenshotRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: ScreenshotCreateRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreateScreenshotRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
-export type ScreenshotCreateRequestCookiesList = Array<ScreenshotCreateRequestCookiesItem>;
-export type ScreenshotCreateRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type ScreenshotCreateRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type ScreenshotCreateRequestGotoOptionsWaitUntilCase1List = Array<
-  ScreenshotCreateRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
-export type ScreenshotCreateRequestGotoOptionsWaitUntil =
-  | ScreenshotCreateRequestGotoOptionsWaitUntilCase0
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateScreenshotRequestCookiesList = Array<CreateScreenshotRequestCookiesItem>;
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase4Item =
+  | CreateScreenshotRequestGotoOptionsWaitUntilCase4ItemCase0
   | (string & {})
-  | ScreenshotCreateRequestGotoOptionsWaitUntilCase1List;
-export interface ScreenshotCreateRequestGotoOptions {
+  | CreateScreenshotRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreateScreenshotRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreateScreenshotRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreateScreenshotRequestGotoOptionsWaitUntilCase4List =
+  Array<CreateScreenshotRequestGotoOptionsWaitUntilCase4Item>;
+export type CreateScreenshotRequestGotoOptionsWaitUntil =
+  | CreateScreenshotRequestGotoOptionsWaitUntilCase0
+  | (string & {})
+  | CreateScreenshotRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreateScreenshotRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreateScreenshotRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreateScreenshotRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateScreenshotRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
-  waitUntil?: ScreenshotCreateRequestGotoOptionsWaitUntil | undefined;
+  waitUntil?: CreateScreenshotRequestGotoOptionsWaitUntil | undefined;
 }
-export type ScreenshotCreateRequestRejectRequestPatternList = Array<string>;
-export type ScreenshotCreateRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type ScreenshotCreateRequestRejectResourceTypesList = Array<
-  ScreenshotCreateRequestRejectResourceTypesItem | (string & {})
->;
-export interface ScreenshotCreateRequestScreenshotOptionsClip {
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateScreenshotRequestRejectRequestPatternList = Array<string>;
+export type CreateScreenshotRequestRejectResourceTypesItemCase0 = "document";
+export type CreateScreenshotRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreateScreenshotRequestRejectResourceTypesItemCase2 = "image";
+export type CreateScreenshotRequestRejectResourceTypesItemCase3 = "media";
+export type CreateScreenshotRequestRejectResourceTypesItemCase4 = "font";
+export type CreateScreenshotRequestRejectResourceTypesItemCase5 = "script";
+export type CreateScreenshotRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreateScreenshotRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreateScreenshotRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreateScreenshotRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreateScreenshotRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreateScreenshotRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreateScreenshotRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreateScreenshotRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreateScreenshotRequestRejectResourceTypesItemCase14 = "ping";
+export type CreateScreenshotRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreateScreenshotRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreateScreenshotRequestRejectResourceTypesItemCase17 = "other";
+export type CreateScreenshotRequestRejectResourceTypesItem =
+  | CreateScreenshotRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreateScreenshotRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateScreenshotRequestRejectResourceTypesList =
+  Array<CreateScreenshotRequestRejectResourceTypesItem>;
+export interface CreateScreenshotRequestScreenshotOptionsClip {
   height: number;
+  scale?: number | undefined;
   width: number;
   x: number;
   y: number;
-  scale?: number | undefined;
 }
-export type ScreenshotCreateRequestScreenshotOptionsEncoding = "binary" | "base64";
-export type ScreenshotCreateRequestScreenshotOptionsType = "png" | "jpeg" | "webp";
-export interface ScreenshotCreateRequestScreenshotOptions {
+export type CreateScreenshotRequestScreenshotOptionsEncodingCase0 = "binary";
+export type CreateScreenshotRequestScreenshotOptionsEncodingCase1 = "base64";
+export type CreateScreenshotRequestScreenshotOptionsEncoding =
+  | CreateScreenshotRequestScreenshotOptionsEncodingCase0
+  | (string & {})
+  | CreateScreenshotRequestScreenshotOptionsEncodingCase1
+  | (string & {});
+export type CreateScreenshotRequestScreenshotOptionsTypeCase0 = "png";
+export type CreateScreenshotRequestScreenshotOptionsTypeCase1 = "jpeg";
+export type CreateScreenshotRequestScreenshotOptionsTypeCase2 = "webp";
+export type CreateScreenshotRequestScreenshotOptionsType =
+  | CreateScreenshotRequestScreenshotOptionsTypeCase0
+  | (string & {})
+  | CreateScreenshotRequestScreenshotOptionsTypeCase1
+  | (string & {})
+  | CreateScreenshotRequestScreenshotOptionsTypeCase2
+  | (string & {});
+/** Check [options](https://pptr.dev/api/puppeteer.screenshotoptions). */
+export interface CreateScreenshotRequestScreenshotOptions {
   captureBeyondViewport?: boolean | undefined;
-  clip?: ScreenshotCreateRequestScreenshotOptionsClip | undefined;
-  encoding?: ScreenshotCreateRequestScreenshotOptionsEncoding | (string & {}) | undefined;
+  clip?: CreateScreenshotRequestScreenshotOptionsClip | undefined;
+  encoding?: CreateScreenshotRequestScreenshotOptionsEncoding | undefined;
   fromSurface?: boolean | undefined;
   fullPage?: boolean | undefined;
   omitBackground?: boolean | undefined;
   optimizeForSpeed?: boolean | undefined;
   quality?: number | undefined;
-  type?: ScreenshotCreateRequestScreenshotOptionsType | (string & {}) | undefined;
+  type?: CreateScreenshotRequestScreenshotOptionsType | undefined;
 }
-export type ScreenshotCreateRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
-export type ScreenshotCreateRequestViewport = CreateAccessibilityTreeRequestViewport;
-export type ScreenshotCreateRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
+export type CreateScreenshotRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateScreenshotRequestViewport = CreateAccessibilityTreeRequestViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateScreenshotRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
 export interface CreateScreenshotRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-  browser?: ScreenshotCreateRequestBrowser | (string & {}) | undefined;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  url?: string | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateScreenshotRequestBrowser | (string & {}) | undefined;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
-  addScriptTag?: ScreenshotCreateRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
-  addStyleTag?: ScreenshotCreateRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
-  allowRequestPattern?: ScreenshotCreateRequestAllowRequestPatternList | undefined;
+  addScriptTag?: CreateScreenshotRequestAddScriptTagList | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateScreenshotRequestAddStyleTagList | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateScreenshotRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
-  allowResourceTypes?: ScreenshotCreateRequestAllowResourceTypesList | undefined;
+  allowResourceTypes?: CreateScreenshotRequestAllowResourceTypesList | undefined;
   /** Provide credentials for HTTP authentication. */
   authenticate?: CreateAccessibilityTreeRequestAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
-  cookies?: ScreenshotCreateRequestCookiesList | undefined;
+  cookies?: CreateScreenshotRequestCookiesList | undefined;
   emulateMediaType?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
-  gotoOptions?: ScreenshotCreateRequestGotoOptions | undefined;
+  gotoOptions?: CreateScreenshotRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
   html?: string | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
-  rejectRequestPattern?: ScreenshotCreateRequestRejectRequestPatternList | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateScreenshotRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
-  rejectResourceTypes?: ScreenshotCreateRequestRejectResourceTypesList | undefined;
+  rejectResourceTypes?: CreateScreenshotRequestRejectResourceTypesList | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.screenshotoptions). */
-  screenshotOptions?: ScreenshotCreateRequestScreenshotOptions | undefined;
+  screenshotOptions?: CreateScreenshotRequestScreenshotOptions | undefined;
   scrollPage?: boolean | undefined;
   selector?: string | undefined;
-  setExtraHTTPHeaders?: ScreenshotCreateRequestSetExtraHTTPHeadersMap | undefined;
+  setExtraHTTPHeaders?: CreateScreenshotRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
-export interface CreateScreenshotResponse {}
+export interface CreateScreenshotResponseErrorsItem {
+  /** Error code. */
+  code: number;
+  /** Error message. */
+  message: string;
+}
+export type CreateScreenshotResponseErrorsList = Array<CreateScreenshotResponseErrorsItem>;
+export interface CreateScreenshotResponse {
+  errors?: CreateScreenshotResponseErrorsList | null | undefined;
+  /** Response status. */
+  success: boolean;
+}
+/** Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`. */
 export type CreateScriptRequestBrowser = "kitesurf";
+/** Library the script runs with. Defaults to raw CDP when omitted. */
 export type CreateScriptRequestLibrary = "playwright" | "puppeteer";
 export interface CreateScriptRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`. */
-  browser?: CreateScriptRequestBrowser | (string & {}) | undefined;
   /** Keep-alive time in milliseconds */
   keepAlive?: number | undefined;
   /** Use experimental browser. */
   lab?: boolean | undefined;
   /** Record the browser session. Retrieve it with `GET /recording/:session_id`. */
   recording?: boolean | undefined;
-  /** Function body executed against the selected library's runner. */
+  /** Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`. */
+  browser?: CreateScriptRequestBrowser | (string & {}) | undefined;
+  /** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. */
   code: string;
   /** Library the script runs with. Defaults to raw CDP when omitted. */
   library?: CreateScriptRequestLibrary | (string & {}) | undefined;
   /** Maximum script run time in milliseconds. */
   timeout?: number | undefined;
 }
-export type CreateScriptResultCase3Map = { [key: string]: unknown | undefined };
-export type CreateScriptResultCase4ItemCase3Map = { [key: string]: unknown | undefined };
-export type CreateScriptResultCase4Item =
+export type CreateScriptResponseBodyCase3Map = { [key: string]: unknown | undefined };
+export type CreateScriptResponseBodyCase4ItemCase3Map = { [key: string]: unknown | undefined };
+export type CreateScriptResponseBodyCase4Item =
   | string
   | number
   | boolean
-  | CreateScriptResultCase4ItemCase3Map;
-export type CreateScriptResultCase4List = Array<CreateScriptResultCase4Item>;
-export type CreateScriptResult =
+  | CreateScriptResponseBodyCase4ItemCase3Map;
+export type CreateScriptResponseBodyCase4List = Array<CreateScriptResponseBodyCase4Item>;
+/** The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them. */
+export type CreateScriptResponseBody =
   | string
   | number
   | boolean
-  | CreateScriptResultCase3Map
-  | CreateScriptResultCase4List;
-export type CreateScriptResponse = CreateScriptResult;
-export type SnapshotCreateRequestBrowser = "kitesurf";
-export type SnapshotCreateRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
-export type SnapshotCreateRequestAddScriptTagList =
+  | CreateScriptResponseBodyCase3Map
+  | CreateScriptResponseBodyCase4List;
+export type CreateScriptResponse = CreateScriptResponseBody;
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateSnapshotRequestBrowser = "kitesurf";
+export type CreateSnapshotRequestAddScriptTagItem = CreateAccessibilityTreeRequestAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateSnapshotRequestAddScriptTagList =
   Array<CreateAccessibilityTreeRequestAddScriptTagItem>;
-export type SnapshotCreateRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
-export type SnapshotCreateRequestAddStyleTagList =
+export type CreateSnapshotRequestAddStyleTagItem = CreateAccessibilityTreeRequestAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateSnapshotRequestAddStyleTagList =
   Array<CreateAccessibilityTreeRequestAddStyleTagItem>;
-export type SnapshotCreateRequestAllowRequestPatternList = Array<string>;
-export type SnapshotCreateRequestAllowResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type SnapshotCreateRequestAllowResourceTypesList = Array<
-  SnapshotCreateRequestAllowResourceTypesItem | (string & {})
->;
-export type SnapshotCreateRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
-export type SnapshotCreateRequestCookiesItemPriority = "Low" | "Medium" | "High";
-export type SnapshotCreateRequestCookiesItemSameSite = "Strict" | "Lax" | "None";
-export type SnapshotCreateRequestCookiesItemSourceScheme = "Unset" | "NonSecure" | "Secure";
-export interface SnapshotCreateRequestCookiesItem {
-  /** Cookie name. */
-  name: string;
-  value: string;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateSnapshotRequestAllowRequestPatternList = Array<string>;
+export type CreateSnapshotRequestAllowResourceTypesItemCase0 = "document";
+export type CreateSnapshotRequestAllowResourceTypesItemCase1 = "stylesheet";
+export type CreateSnapshotRequestAllowResourceTypesItemCase2 = "image";
+export type CreateSnapshotRequestAllowResourceTypesItemCase3 = "media";
+export type CreateSnapshotRequestAllowResourceTypesItemCase4 = "font";
+export type CreateSnapshotRequestAllowResourceTypesItemCase5 = "script";
+export type CreateSnapshotRequestAllowResourceTypesItemCase6 = "texttrack";
+export type CreateSnapshotRequestAllowResourceTypesItemCase7 = "xhr";
+export type CreateSnapshotRequestAllowResourceTypesItemCase8 = "fetch";
+export type CreateSnapshotRequestAllowResourceTypesItemCase9 = "prefetch";
+export type CreateSnapshotRequestAllowResourceTypesItemCase10 = "eventsource";
+export type CreateSnapshotRequestAllowResourceTypesItemCase11 = "websocket";
+export type CreateSnapshotRequestAllowResourceTypesItemCase12 = "manifest";
+export type CreateSnapshotRequestAllowResourceTypesItemCase13 = "signedexchange";
+export type CreateSnapshotRequestAllowResourceTypesItemCase14 = "ping";
+export type CreateSnapshotRequestAllowResourceTypesItemCase15 = "cspviolationreport";
+export type CreateSnapshotRequestAllowResourceTypesItemCase16 = "preflight";
+export type CreateSnapshotRequestAllowResourceTypesItemCase17 = "other";
+export type CreateSnapshotRequestAllowResourceTypesItem =
+  | CreateSnapshotRequestAllowResourceTypesItemCase0
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase1
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase2
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase3
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase4
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase5
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase6
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase7
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase8
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase9
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase10
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase11
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase12
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase13
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase14
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase15
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase16
+  | (string & {})
+  | CreateSnapshotRequestAllowResourceTypesItemCase17
+  | (string & {});
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateSnapshotRequestAllowResourceTypesList =
+  Array<CreateSnapshotRequestAllowResourceTypesItem>;
+/** Provide credentials for HTTP authentication. */
+export type CreateSnapshotRequestAuthenticate = CreateAccessibilityTreeRequestAuthenticate;
+export type CreateSnapshotRequestCookiesItemPriorityCase0 = "Low";
+export type CreateSnapshotRequestCookiesItemPriorityCase1 = "Medium";
+export type CreateSnapshotRequestCookiesItemPriorityCase2 = "High";
+export type CreateSnapshotRequestCookiesItemPriority =
+  | CreateSnapshotRequestCookiesItemPriorityCase0
+  | (string & {})
+  | CreateSnapshotRequestCookiesItemPriorityCase1
+  | (string & {})
+  | CreateSnapshotRequestCookiesItemPriorityCase2
+  | (string & {});
+export type CreateSnapshotRequestCookiesItemSameSiteCase0 = "Strict";
+export type CreateSnapshotRequestCookiesItemSameSiteCase1 = "Lax";
+export type CreateSnapshotRequestCookiesItemSameSiteCase2 = "None";
+export type CreateSnapshotRequestCookiesItemSameSite =
+  | CreateSnapshotRequestCookiesItemSameSiteCase0
+  | (string & {})
+  | CreateSnapshotRequestCookiesItemSameSiteCase1
+  | (string & {})
+  | CreateSnapshotRequestCookiesItemSameSiteCase2
+  | (string & {});
+export type CreateSnapshotRequestCookiesItemSourceSchemeCase0 = "Unset";
+export type CreateSnapshotRequestCookiesItemSourceSchemeCase1 = "NonSecure";
+export type CreateSnapshotRequestCookiesItemSourceSchemeCase2 = "Secure";
+export type CreateSnapshotRequestCookiesItemSourceScheme =
+  | CreateSnapshotRequestCookiesItemSourceSchemeCase0
+  | (string & {})
+  | CreateSnapshotRequestCookiesItemSourceSchemeCase1
+  | (string & {})
+  | CreateSnapshotRequestCookiesItemSourceSchemeCase2
+  | (string & {});
+export interface CreateSnapshotRequestCookiesItem {
   domain?: string | undefined;
   expires?: number | undefined;
   httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
   partitionKey?: string | undefined;
   path?: string | undefined;
-  priority?: SnapshotCreateRequestCookiesItemPriority | (string & {}) | undefined;
+  priority?: CreateSnapshotRequestCookiesItemPriority | undefined;
   sameParty?: boolean | undefined;
-  sameSite?: SnapshotCreateRequestCookiesItemSameSite | (string & {}) | undefined;
+  sameSite?: CreateSnapshotRequestCookiesItemSameSite | undefined;
   secure?: boolean | undefined;
   sourcePort?: number | undefined;
-  sourceScheme?: SnapshotCreateRequestCookiesItemSourceScheme | (string & {}) | undefined;
+  sourceScheme?: CreateSnapshotRequestCookiesItemSourceScheme | undefined;
   url?: string | undefined;
+  value: string;
 }
-export type SnapshotCreateRequestCookiesList = Array<SnapshotCreateRequestCookiesItem>;
-export type SnapshotCreateRequestCustomAiItem = CrawlCreateRequestJsonOptionsCustomAiItem;
-export type SnapshotCreateRequestCustomAiList = Array<CrawlCreateRequestJsonOptionsCustomAiItem>;
-export type SnapshotCreateRequestElementsItem = ScrapeCreateRequestElementsItem;
-export type SnapshotCreateRequestElementsList = Array<ScrapeCreateRequestElementsItem>;
-export type SnapshotCreateRequestFormatsItem =
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateSnapshotRequestCookiesList = Array<CreateSnapshotRequestCookiesItem>;
+export type CreateSnapshotRequestCustomAiItem = CreateCrawlRequestJsonOptionsCustomAiItem;
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateSnapshotRequestCustomAiList = Array<CreateCrawlRequestJsonOptionsCustomAiItem>;
+export type CreateSnapshotRequestElementsItem = CreateScrapeRequestElementsItem;
+export type CreateSnapshotRequestElementsList = Array<CreateScrapeRequestElementsItem>;
+export type CreateSnapshotRequestFormatsItem =
   | "content"
   | "screenshot"
   | "markdown"
@@ -1843,33 +3126,47 @@ export type SnapshotCreateRequestFormatsItem =
   | "links"
   | "scrape"
   | "json";
-export type SnapshotCreateRequestFormatsList = Array<
-  SnapshotCreateRequestFormatsItem | (string & {})
+export type CreateSnapshotRequestFormatsList = Array<
+  CreateSnapshotRequestFormatsItem | (string & {})
 >;
-export type SnapshotCreateRequestGotoOptionsWaitUntilCase0 =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type SnapshotCreateRequestGotoOptionsWaitUntilCase1Item =
-  | "load"
-  | "domcontentloaded"
-  | "networkidle0"
-  | "networkidle2";
-export type SnapshotCreateRequestGotoOptionsWaitUntilCase1List = Array<
-  SnapshotCreateRequestGotoOptionsWaitUntilCase1Item | (string & {})
->;
-export type SnapshotCreateRequestGotoOptionsWaitUntil =
-  | SnapshotCreateRequestGotoOptionsWaitUntilCase0
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase0 = "load";
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase1 = "domcontentloaded";
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase2 = "networkidle0";
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase3 = "networkidle2";
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase4ItemCase0 = "load";
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase4ItemCase1 = "domcontentloaded";
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase4ItemCase2 = "networkidle0";
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase4ItemCase3 = "networkidle2";
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase4Item =
+  | CreateSnapshotRequestGotoOptionsWaitUntilCase4ItemCase0
   | (string & {})
-  | SnapshotCreateRequestGotoOptionsWaitUntilCase1List;
-export interface SnapshotCreateRequestGotoOptions {
+  | CreateSnapshotRequestGotoOptionsWaitUntilCase4ItemCase1
+  | (string & {})
+  | CreateSnapshotRequestGotoOptionsWaitUntilCase4ItemCase2
+  | (string & {})
+  | CreateSnapshotRequestGotoOptionsWaitUntilCase4ItemCase3
+  | (string & {});
+export type CreateSnapshotRequestGotoOptionsWaitUntilCase4List =
+  Array<CreateSnapshotRequestGotoOptionsWaitUntilCase4Item>;
+export type CreateSnapshotRequestGotoOptionsWaitUntil =
+  | CreateSnapshotRequestGotoOptionsWaitUntilCase0
+  | (string & {})
+  | CreateSnapshotRequestGotoOptionsWaitUntilCase1
+  | (string & {})
+  | CreateSnapshotRequestGotoOptionsWaitUntilCase2
+  | (string & {})
+  | CreateSnapshotRequestGotoOptionsWaitUntilCase3
+  | (string & {})
+  | CreateSnapshotRequestGotoOptionsWaitUntilCase4List;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateSnapshotRequestGotoOptions {
   referer?: string | undefined;
   referrerPolicy?: string | undefined;
   timeout?: number | undefined;
-  waitUntil?: SnapshotCreateRequestGotoOptionsWaitUntil | undefined;
+  waitUntil?: CreateSnapshotRequestGotoOptionsWaitUntil | undefined;
 }
-export type SnapshotCreateRequestPdfOptionsFormat =
+/** Paper format. Takes priority over width and height if set. */
+export type CreateSnapshotRequestPdfOptionsFormat =
   | "letter"
   | "legal"
   | "tabloid"
@@ -1881,33 +3178,37 @@ export type SnapshotCreateRequestPdfOptionsFormat =
   | "a4"
   | "a5"
   | "a6";
-export type SnapshotCreateRequestPdfOptionsHeight = string | number;
-export type SnapshotCreateRequestPdfOptionsMarginBottom = string | number;
-export type SnapshotCreateRequestPdfOptionsMarginLeft = string | number;
-export type SnapshotCreateRequestPdfOptionsMarginRight = string | number;
-export type SnapshotCreateRequestPdfOptionsMarginTop = string | number;
-export interface SnapshotCreateRequestPdfOptionsMargin {
-  bottom?: SnapshotCreateRequestPdfOptionsMarginBottom | undefined;
-  left?: SnapshotCreateRequestPdfOptionsMarginLeft | undefined;
-  right?: SnapshotCreateRequestPdfOptionsMarginRight | undefined;
-  top?: SnapshotCreateRequestPdfOptionsMarginTop | undefined;
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreateSnapshotRequestPdfOptionsHeight = string | number;
+export type CreateSnapshotRequestPdfOptionsMarginBottom = string | number;
+export type CreateSnapshotRequestPdfOptionsMarginLeft = string | number;
+export type CreateSnapshotRequestPdfOptionsMarginRight = string | number;
+export type CreateSnapshotRequestPdfOptionsMarginTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreateSnapshotRequestPdfOptionsMargin {
+  bottom?: CreateSnapshotRequestPdfOptionsMarginBottom | undefined;
+  left?: CreateSnapshotRequestPdfOptionsMarginLeft | undefined;
+  right?: CreateSnapshotRequestPdfOptionsMarginRight | undefined;
+  top?: CreateSnapshotRequestPdfOptionsMarginTop | undefined;
 }
-export type SnapshotCreateRequestPdfOptionsWidth = string | number;
-export interface SnapshotCreateRequestPdfOptions {
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreateSnapshotRequestPdfOptionsWidth = string | number;
+/** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
+export interface CreateSnapshotRequestPdfOptions {
   /** Whether to show the header and footer. */
   displayHeaderFooter?: boolean | undefined;
   /** HTML template for the print footer. */
   footerTemplate?: string | undefined;
   /** Paper format. Takes priority over width and height if set. */
-  format?: SnapshotCreateRequestPdfOptionsFormat | (string & {}) | undefined;
+  format?: CreateSnapshotRequestPdfOptionsFormat | (string & {}) | undefined;
   /** HTML template for the print header. */
   headerTemplate?: string | undefined;
   /** Sets the height of paper. Can be a number or string with unit. */
-  height?: SnapshotCreateRequestPdfOptionsHeight | undefined;
+  height?: CreateSnapshotRequestPdfOptionsHeight | undefined;
   /** Whether to print in landscape orientation. */
   landscape?: boolean | undefined;
   /** Set the PDF margins. Useful when setting header and footer. */
-  margin?: SnapshotCreateRequestPdfOptionsMargin | undefined;
+  margin?: CreateSnapshotRequestPdfOptionsMargin | undefined;
   /** Hides default white background and allows generating pdfs with transparency. */
   omitBackground?: boolean | undefined;
   /** Generate document outline. */
@@ -1925,194 +3226,208 @@ export interface SnapshotCreateRequestPdfOptions {
   /** Timeout in milliseconds. */
   timeout?: number | undefined;
   /** Sets the width of paper. Can be a number or string with unit. */
-  width?: SnapshotCreateRequestPdfOptionsWidth | undefined;
+  width?: CreateSnapshotRequestPdfOptionsWidth | undefined;
 }
-export type SnapshotCreateRequestRejectRequestPatternList = Array<string>;
-export type SnapshotCreateRequestRejectResourceTypesItem =
-  | "document"
-  | "stylesheet"
-  | "image"
-  | "media"
-  | "font"
-  | "script"
-  | "texttrack"
-  | "xhr"
-  | "fetch"
-  | "prefetch"
-  | "eventsource"
-  | "websocket"
-  | "manifest"
-  | "signedexchange"
-  | "ping"
-  | "cspviolationreport"
-  | "preflight"
-  | "other";
-export type SnapshotCreateRequestRejectResourceTypesList = Array<
-  SnapshotCreateRequestRejectResourceTypesItem | (string & {})
->;
-export type SnapshotCreateRequestResponseFormatJsonSchemaMap = {
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateSnapshotRequestRejectRequestPatternList = Array<string>;
+export type CreateSnapshotRequestRejectResourceTypesItemCase0 = "document";
+export type CreateSnapshotRequestRejectResourceTypesItemCase1 = "stylesheet";
+export type CreateSnapshotRequestRejectResourceTypesItemCase2 = "image";
+export type CreateSnapshotRequestRejectResourceTypesItemCase3 = "media";
+export type CreateSnapshotRequestRejectResourceTypesItemCase4 = "font";
+export type CreateSnapshotRequestRejectResourceTypesItemCase5 = "script";
+export type CreateSnapshotRequestRejectResourceTypesItemCase6 = "texttrack";
+export type CreateSnapshotRequestRejectResourceTypesItemCase7 = "xhr";
+export type CreateSnapshotRequestRejectResourceTypesItemCase8 = "fetch";
+export type CreateSnapshotRequestRejectResourceTypesItemCase9 = "prefetch";
+export type CreateSnapshotRequestRejectResourceTypesItemCase10 = "eventsource";
+export type CreateSnapshotRequestRejectResourceTypesItemCase11 = "websocket";
+export type CreateSnapshotRequestRejectResourceTypesItemCase12 = "manifest";
+export type CreateSnapshotRequestRejectResourceTypesItemCase13 = "signedexchange";
+export type CreateSnapshotRequestRejectResourceTypesItemCase14 = "ping";
+export type CreateSnapshotRequestRejectResourceTypesItemCase15 = "cspviolationreport";
+export type CreateSnapshotRequestRejectResourceTypesItemCase16 = "preflight";
+export type CreateSnapshotRequestRejectResourceTypesItemCase17 = "other";
+export type CreateSnapshotRequestRejectResourceTypesItem =
+  | CreateSnapshotRequestRejectResourceTypesItemCase0
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase1
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase2
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase3
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase4
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase5
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase6
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase7
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase8
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase9
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase10
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase11
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase12
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase13
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase14
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase15
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase16
+  | (string & {})
+  | CreateSnapshotRequestRejectResourceTypesItemCase17
+  | (string & {});
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateSnapshotRequestRejectResourceTypesList =
+  Array<CreateSnapshotRequestRejectResourceTypesItem>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateSnapshotRequestResponseFormatJsonSchemaMap = {
   [key: string]: unknown | undefined;
 };
-export interface SnapshotCreateRequestResponseFormat {
-  type: string;
+export interface CreateSnapshotRequestResponseFormat {
   /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
-  jsonSchema?: SnapshotCreateRequestResponseFormatJsonSchemaMap | undefined;
+  jsonSchema?: CreateSnapshotRequestResponseFormatJsonSchemaMap | null | undefined;
+  type: string;
 }
-export type SnapshotCreateRequestScreenshotOptionsClip =
-  ScreenshotCreateRequestScreenshotOptionsClip;
-export type SnapshotCreateRequestScreenshotOptionsType = "png" | "jpeg" | "webp";
-export interface SnapshotCreateRequestScreenshotOptions {
+export type CreateSnapshotRequestScreenshotOptionsClip =
+  CreateScreenshotRequestScreenshotOptionsClip;
+export type CreateSnapshotRequestScreenshotOptionsTypeCase0 = "png";
+export type CreateSnapshotRequestScreenshotOptionsTypeCase1 = "jpeg";
+export type CreateSnapshotRequestScreenshotOptionsTypeCase2 = "webp";
+export type CreateSnapshotRequestScreenshotOptionsType =
+  | CreateSnapshotRequestScreenshotOptionsTypeCase0
+  | (string & {})
+  | CreateSnapshotRequestScreenshotOptionsTypeCase1
+  | (string & {})
+  | CreateSnapshotRequestScreenshotOptionsTypeCase2
+  | (string & {});
+export interface CreateSnapshotRequestScreenshotOptions {
   captureBeyondViewport?: boolean | undefined;
-  clip?: ScreenshotCreateRequestScreenshotOptionsClip | undefined;
+  clip?: CreateScreenshotRequestScreenshotOptionsClip | undefined;
   fromSurface?: boolean | undefined;
   fullPage?: boolean | undefined;
   omitBackground?: boolean | undefined;
   optimizeForSpeed?: boolean | undefined;
   quality?: number | undefined;
-  type?: SnapshotCreateRequestScreenshotOptionsType | (string & {}) | undefined;
+  type?: CreateSnapshotRequestScreenshotOptionsType | undefined;
 }
-export type SnapshotCreateRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
-export type SnapshotCreateRequestViewport = CreateAccessibilityTreeRequestViewport;
-export type SnapshotCreateRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
+export type CreateSnapshotRequestSetExtraHTTPHeadersMap = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateSnapshotRequestViewport = CreateAccessibilityTreeRequestViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateSnapshotRequestWaitForSelector = CreateAccessibilityTreeRequestWaitForSelector;
 export interface CreateSnapshotRequest {
   /** Account ID. */
   accountId: string;
-  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-  browser?: SnapshotCreateRequestBrowser | (string & {}) | undefined;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
-  url?: string | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateSnapshotRequestBrowser | (string & {}) | undefined;
   /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
   actionTimeout?: number | undefined;
   /** Adds a script element into the page with the desired URL or content. */
-  addScriptTag?: SnapshotCreateRequestAddScriptTagList | undefined;
-  /** Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. */
-  addStyleTag?: SnapshotCreateRequestAddStyleTagList | undefined;
-  /** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. */
-  allowRequestPattern?: SnapshotCreateRequestAllowRequestPatternList | undefined;
+  addScriptTag?: CreateSnapshotRequestAddScriptTagList | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateSnapshotRequestAddStyleTagList | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateSnapshotRequestAllowRequestPatternList | undefined;
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
-  allowResourceTypes?: SnapshotCreateRequestAllowResourceTypesList | undefined;
+  allowResourceTypes?: CreateSnapshotRequestAllowResourceTypesList | undefined;
   /** Provide credentials for HTTP authentication. */
   authenticate?: CreateAccessibilityTreeRequestAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
-  cookies?: SnapshotCreateRequestCookiesList | undefined;
+  cookies?: CreateSnapshotRequestCookiesList | undefined;
   /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
-  customAi?: SnapshotCreateRequestCustomAiList | undefined;
-  elements?: SnapshotCreateRequestElementsList | undefined;
+  customAi?: CreateSnapshotRequestCustomAiList | undefined;
+  elements?: CreateSnapshotRequestElementsList | undefined;
   emulateMediaType?: string | undefined;
   excludeExternalLinks?: boolean | undefined;
-  formats?: SnapshotCreateRequestFormatsList | undefined;
+  formats?: CreateSnapshotRequestFormatsList | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
-  gotoOptions?: SnapshotCreateRequestGotoOptions | undefined;
+  gotoOptions?: CreateSnapshotRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
   html?: string | undefined;
   interestingOnly?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
-  pdfOptions?: SnapshotCreateRequestPdfOptions | undefined;
+  pdfOptions?: CreateSnapshotRequestPdfOptions | undefined;
   prompt?: string | undefined;
-  /** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. */
-  rejectRequestPattern?: SnapshotCreateRequestRejectRequestPatternList | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateSnapshotRequestRejectRequestPatternList | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
-  rejectResourceTypes?: SnapshotCreateRequestRejectResourceTypesList | undefined;
-  responseFormat?: SnapshotCreateRequestResponseFormat | undefined;
+  rejectResourceTypes?: CreateSnapshotRequestRejectResourceTypesList | undefined;
+  responseFormat?: CreateSnapshotRequestResponseFormat | undefined;
   root?: string | undefined;
-  screenshotOptions?: SnapshotCreateRequestScreenshotOptions | undefined;
+  screenshotOptions?: CreateSnapshotRequestScreenshotOptions | undefined;
   scrollPage?: boolean | undefined;
   selector?: string | undefined;
-  setExtraHTTPHeaders?: SnapshotCreateRequestSetExtraHTTPHeadersMap | undefined;
+  setExtraHTTPHeaders?: CreateSnapshotRequestSetExtraHTTPHeadersMap | undefined;
   setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
   viewport?: CreateAccessibilityTreeRequestViewport | undefined;
   visibleLinksOnly?: boolean | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
   waitForSelector?: CreateAccessibilityTreeRequestWaitForSelector | undefined;
-  /** Waits for a specified timeout before continuing. */
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
-export type SnapshotCreateResponseAccessibilityTreeChecked = "mixed";
-export type SnapshotCreateResponseAccessibilityTreeChecked2 =
-  | SnapshotCreateResponseAccessibilityTreeChecked
-  | boolean;
-export type SnapshotCreateResponseAccessibilityTreeChildrenList = Array<unknown>;
-export type SnapshotCreateResponseAccessibilityTreePressed = "mixed";
-export type SnapshotCreateResponseAccessibilityTreePressed2 =
-  | SnapshotCreateResponseAccessibilityTreePressed
-  | boolean;
-export type SnapshotCreateResponseAccessibilityTreeValue = string | number;
-export interface SnapshotCreateResponseAccessibilityTree {
-  role: string;
-  autocomplete?: string | null | undefined;
-  checked?: SnapshotCreateResponseAccessibilityTreeChecked2 | null | undefined;
-  children?: SnapshotCreateResponseAccessibilityTreeChildrenList | null | undefined;
-  description?: string | null | undefined;
-  disabled?: boolean | null | undefined;
-  expanded?: boolean | null | undefined;
-  focused?: boolean | null | undefined;
-  haspopup?: string | null | undefined;
-  invalid?: string | null | undefined;
-  keyshortcuts?: string | null | undefined;
-  level?: number | null | undefined;
-  modal?: boolean | null | undefined;
-  multiline?: boolean | null | undefined;
-  multiselectable?: boolean | null | undefined;
-  name?: string | null | undefined;
-  orientation?: string | null | undefined;
-  pressed?: SnapshotCreateResponseAccessibilityTreePressed2 | null | undefined;
-  readonly?: boolean | null | undefined;
-  required?: boolean | null | undefined;
-  roledescription?: string | null | undefined;
-  selected?: boolean | null | undefined;
-  value?: SnapshotCreateResponseAccessibilityTreeValue | null | undefined;
-  valuemax?: number | null | undefined;
-  valuemin?: number | null | undefined;
-  valuetext?: string | null | undefined;
-}
-export type SnapshotCreateResponseJsonCase0Map = { [key: string]: unknown | undefined };
-export type SnapshotCreateResponseJsonCase1List = Array<unknown>;
-export type SnapshotCreateResponseJson =
-  | SnapshotCreateResponseJsonCase0Map
-  | SnapshotCreateResponseJsonCase1List;
-export type SnapshotCreateResponseLinksList = Array<string>;
-export interface SnapshotCreateResponseScrapeItemResultsItemAttributesItem {
+export type CreateSnapshotResponseJsonCase0Map = { [key: string]: unknown | undefined };
+export type CreateSnapshotResponseJsonCase1List = Array<unknown | null>;
+/** Data extracted from the page HTML by the requested prompt. */
+export type CreateSnapshotResponseJson =
+  | CreateSnapshotResponseJsonCase0Map
+  | CreateSnapshotResponseJsonCase1List;
+/** Links found on the page. */
+export type CreateSnapshotResponseLinksList = Array<string>;
+export interface CreateSnapshotResponseScrapeItemResultsItemAttributesItem {
   name: string;
   value: string;
 }
-export type SnapshotCreateResponseScrapeItemResultsItemAttributesList =
-  Array<SnapshotCreateResponseScrapeItemResultsItemAttributesItem>;
-export interface SnapshotCreateResponseScrapeItemResultsItem {
-  attributes: SnapshotCreateResponseScrapeItemResultsItemAttributesList;
+export type CreateSnapshotResponseScrapeItemResultsItemAttributesList =
+  Array<CreateSnapshotResponseScrapeItemResultsItemAttributesItem>;
+export interface CreateSnapshotResponseScrapeItemResultsItem {
+  attributes: CreateSnapshotResponseScrapeItemResultsItemAttributesList;
+  height?: number | null | undefined;
   html: string;
   left: number;
-  top: number;
-  height?: number | null | undefined;
   text?: string | null | undefined;
+  top: number;
   width?: number | null | undefined;
 }
-export type SnapshotCreateResponseScrapeItemResultsList =
-  Array<SnapshotCreateResponseScrapeItemResultsItem>;
-export interface SnapshotCreateResponseScrapeItem {
-  results: SnapshotCreateResponseScrapeItemResultsList;
+export type CreateSnapshotResponseScrapeItemResultsList =
+  Array<CreateSnapshotResponseScrapeItemResultsItem>;
+export interface CreateSnapshotResponseScrapeItem {
+  results: CreateSnapshotResponseScrapeItemResultsList;
   selector: string;
 }
-export type SnapshotCreateResponseScrapeList = Array<SnapshotCreateResponseScrapeItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Elements matched by the requested selectors. */
+export type CreateSnapshotResponseScrapeList = Array<CreateSnapshotResponseScrapeItem>;
 export interface CreateSnapshotResponse {
-  /** Accessibility tree node */
-  accessibilityTree?: SnapshotCreateResponseAccessibilityTree | null | undefined;
+  accessibilityTree?: BrapiSerializedAXNode | null | undefined;
   /** HTML content. */
   content?: string | null | undefined;
   /** Data extracted from the page HTML by the requested prompt. */
-  json?: SnapshotCreateResponseJson | null | undefined;
+  json?: CreateSnapshotResponseJson | null | undefined;
   /** Links found on the page. */
-  links?: SnapshotCreateResponseLinksList | null | undefined;
+  links?: CreateSnapshotResponseLinksList | null | undefined;
   /** Markdown content. Prefixed with YAML frontmatter (e.g. `title`) when the page provides that metadata. */
   markdown?: string | null | undefined;
   /** Base64 encoded PDF. */
   pdf?: string | null | undefined;
   /** Elements matched by the requested selectors. */
-  scrape?: SnapshotCreateResponseScrapeList | null | undefined;
+  scrape?: CreateSnapshotResponseScrapeList | null | undefined;
   /** Base64 encoded image. */
   screenshot?: string | null | undefined;
 }
@@ -2122,7 +3437,6 @@ export interface DeleteCrawlRequest {
   /** The ID of the crawl job to cancel. */
   jobId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteCrawlResponse {
   /** The ID of the cancelled job. */
   jobId: string;
@@ -2135,18 +3449,18 @@ export interface DeleteDevtoolBrowserRequest {
   /** Browser session ID to close. */
   sessionId: string;
 }
-export type DevtoolsBrowserDeleteResponseStatus = "closing" | "closed";
-/** Raw response payload (operation does not use the standard v4 result envelope). */
+export type DeleteDevtoolBrowserResponseStatus = "closing" | "closed";
 export interface DeleteDevtoolBrowserResponse {
-  status: DevtoolsBrowserDeleteResponseStatus;
+  status: DeleteDevtoolBrowserResponseStatus;
 }
+/** Library the script runs with. Defaults to raw CDP when omitted. */
 export type ExecuteScriptRequestLibrary = "playwright" | "puppeteer";
 export interface ExecuteScriptRequest {
   /** Account ID. */
   accountId: string;
   /** Browser session ID */
   sessionId: string;
-  /** Function body executed against the selected library's runner. */
+  /** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. */
   code: string;
   /** Library the script runs with. Defaults to raw CDP when omitted. */
   library?: ExecuteScriptRequestLibrary | (string & {}) | undefined;
@@ -2155,22 +3469,24 @@ export interface ExecuteScriptRequest {
   /** Maximum script run time in milliseconds. */
   timeout?: number | undefined;
 }
-export type ExecuteScriptResultCase3Map = { [key: string]: unknown | undefined };
-export type ExecuteScriptResultCase4ItemCase3Map = { [key: string]: unknown | undefined };
-export type ExecuteScriptResultCase4Item =
+export type ExecuteScriptResponseBodyCase3Map = { [key: string]: unknown | undefined };
+export type ExecuteScriptResponseBodyCase4ItemCase3Map = { [key: string]: unknown | undefined };
+export type ExecuteScriptResponseBodyCase4Item =
   | string
   | number
   | boolean
-  | ExecuteScriptResultCase4ItemCase3Map;
-export type ExecuteScriptResultCase4List = Array<ExecuteScriptResultCase4Item>;
-export type ExecuteScriptResult =
+  | ExecuteScriptResponseBodyCase4ItemCase3Map;
+export type ExecuteScriptResponseBodyCase4List = Array<ExecuteScriptResponseBodyCase4Item>;
+/** The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them. */
+export type ExecuteScriptResponseBody =
   | string
   | number
   | boolean
-  | ExecuteScriptResultCase3Map
-  | ExecuteScriptResultCase4List;
-export type ExecuteScriptResponse = ExecuteScriptResult;
-export type CrawlGetRequestStatus =
+  | ExecuteScriptResponseBodyCase3Map
+  | ExecuteScriptResponseBodyCase4List;
+export type ExecuteScriptResponse = ExecuteScriptResponseBody;
+/** Filter by URL status. */
+export type GetCrawlRequestStatus =
   | "queued"
   | "errored"
   | "completed"
@@ -2184,45 +3500,32 @@ export interface GetCrawlRequest {
   jobId: string;
   /** Cache TTL default is 5s. Set to 0 to disable. */
   cacheTTL?: number | undefined;
+  /** Filter by URL status. */
+  status?: GetCrawlRequestStatus | (string & {}) | undefined;
   /** Cursor for pagination. */
   cursor?: number | undefined;
   /** Limit for pagination. */
   limit?: number | undefined;
-  /** Filter by URL status. */
-  status?: CrawlGetRequestStatus | (string & {}) | undefined;
 }
-export type CrawlGetResponseRecordsItemStatus =
-  | "queued"
-  | "errored"
-  | "completed"
-  | "disallowed"
-  | "skipped"
-  | "cancelled";
-export type CrawlGetResponseRecordsItemJsonCase0Case3List = Array<unknown>;
-export type CrawlGetResponseRecordsItemJsonCase0Case4Map = { [key: string]: unknown | undefined };
-export type CrawlGetResponseRecordsItemJsonCase0 =
+export type BrapiCrawlJsonValueCase3List = Array<BrapiCrawlJsonValue>;
+export type BrapiCrawlJsonValueCase4Map = { [key: string]: BrapiCrawlJsonValue | undefined };
+export type BrapiCrawlJsonValue =
   | string
   | number
   | boolean
-  | CrawlGetResponseRecordsItemJsonCase0Case3List
-  | CrawlGetResponseRecordsItemJsonCase0Case4Map;
-export type CrawlGetResponseRecordsItemJsonCase1Case3List = Array<unknown>;
-export type CrawlGetResponseRecordsItemJsonCase1Case4Map = { [key: string]: unknown | undefined };
-export type CrawlGetResponseRecordsItemJsonCase1 =
-  | string
-  | number
-  | boolean
-  | CrawlGetResponseRecordsItemJsonCase1Case3List
-  | CrawlGetResponseRecordsItemJsonCase1Case4Map;
-export type CrawlGetResponseRecordsItemJson =
-  | string
-  | CrawlGetResponseRecordsItemJsonCase0
-  | CrawlGetResponseRecordsItemJsonCase1;
-export interface CrawlGetResponseRecordsItemMetadata {
-  /** HTTP status code of the crawled page. */
-  status: number;
-  /** Final URL of the crawled page. */
-  url: string;
+  | BrapiCrawlJsonValueCase3List
+  | BrapiCrawlJsonValueCase4Map;
+export type GetCrawlResponseRecordsItemJsonCase0Map = {
+  [key: string]: BrapiCrawlJsonValue | undefined;
+};
+export type GetCrawlResponseRecordsItemJsonCase1List = Array<BrapiCrawlJsonValue>;
+/** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
+export type GetCrawlResponseRecordsItemJson =
+  | GetCrawlResponseRecordsItemJsonCase0Map
+  | GetCrawlResponseRecordsItemJsonCase1List
+  | string;
+/** Absent for urls that never reached a fetch. */
+export interface GetCrawlResponseRecordsItemMetadata {
   /** Value of the Last-Modified response header, when provided by the origin. */
   lastModified?: string | null | undefined;
   /** Open Graph description of the crawled page. */
@@ -2235,10 +3538,15 @@ export interface CrawlGetResponseRecordsItemMetadata {
   ogTitle?: string | null | undefined;
   /** Open Graph type of the crawled page. */
   ogType?: string | null | undefined;
+  /** HTTP status code of the crawled page. */
+  status: number;
   /** Title of the crawled page. */
   title?: string | null | undefined;
+  /** Final URL of the crawled page. */
+  url: string;
 }
-export type CrawlGetResponseRecordsItemOutcome =
+/** Result of processing the URL. Absent for older records. */
+export type GetCrawlResponseRecordsItemOutcome =
   | "success"
   | "robots_disallowed"
   | "crawl_purpose_disallowed"
@@ -2251,54 +3559,79 @@ export type CrawlGetResponseRecordsItemOutcome =
   | "unclassified_error"
   | "page_error"
   | "too_large";
-export interface CrawlGetResponseRecordsItem {
-  /** Current status of the crawled URL. */
-  status: CrawlGetResponseRecordsItemStatus;
-  /** Crawled URL. */
-  url: string;
-  /** HTML content of the crawled URL. Null if unreadable. */
+/** Current status of the crawled URL. */
+export type GetCrawlResponseRecordsItemStatus =
+  | "queued"
+  | "errored"
+  | "completed"
+  | "disallowed"
+  | "skipped"
+  | "cancelled";
+export interface GetCrawlResponseRecordsItem {
+  /** HTML content of the crawled URL. Null if unreadable or too large to inline. */
   html?: string | null | undefined;
-  /** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable. */
-  json?: CrawlGetResponseRecordsItemJson | null | undefined;
-  /** Markdown of the content of the crawled URL. Null if unreadable. */
+  /** Record ID within the crawl job. */
+  id: number;
+  /** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
+  json?: GetCrawlResponseRecordsItemJson | null | undefined;
+  /** Markdown of the content of the crawled URL. Null if unreadable or too large to inline. */
   markdown?: string | null | undefined;
   /** Absent for urls that never reached a fetch. */
-  metadata?: CrawlGetResponseRecordsItemMetadata | null | undefined;
+  metadata?: GetCrawlResponseRecordsItemMetadata | null | undefined;
   /** Result of processing the URL. Absent for older records. */
-  outcome?: CrawlGetResponseRecordsItemOutcome | null | undefined;
+  outcome?: GetCrawlResponseRecordsItemOutcome | null | undefined;
+  /** Current status of the crawled URL. */
+  status: GetCrawlResponseRecordsItemStatus;
+  /** Crawled URL. */
+  url: string;
 }
-export type CrawlGetResponseRecordsList = Array<CrawlGetResponseRecordsItem>;
-export type CrawlGetResponseRobotsItemState = "available" | "absent" | "fetch_failed";
-export interface CrawlGetResponseRobotsItem {
+/** List of crawl job records. */
+export type GetCrawlResponseRecordsList = Array<GetCrawlResponseRecordsItem>;
+/** Whether usable robots.txt rules were available. */
+export type GetCrawlResponseRobotsItemState = "available" | "absent" | "fetch_failed";
+export interface GetCrawlResponseRobotsItem {
   /** Origin whose robots.txt was checked. */
   origin: string;
   /** Whether usable robots.txt rules were available. */
-  state: CrawlGetResponseRobotsItemState;
+  state: GetCrawlResponseRobotsItemState;
   /** HTTP status that established the current robots.txt state. Absent when no HTTP response was received. */
   status?: number | null | undefined;
 }
-export type CrawlGetResponseRobotsList = Array<CrawlGetResponseRobotsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Robots.txt state for the first 50 origins encountered by the crawl. */
+export type GetCrawlResponseRobotsList = Array<GetCrawlResponseRobotsItem>;
 export interface GetCrawlResponse {
-  /** Crawl job ID. */
-  id: string;
   /** Total seconds spent in browser so far. */
   browserSecondsUsed: number;
+  /** Cursor for pagination. */
+  cursor?: number | null | undefined;
   /** Total number of URLs that have been crawled so far. */
   finished: number;
+  /** Crawl job ID. */
+  id: string;
   /** List of crawl job records. */
-  records: CrawlGetResponseRecordsList;
+  records: GetCrawlResponseRecordsList;
   /** Robots.txt state for the first 50 origins encountered by the crawl. */
-  robots: CrawlGetResponseRobotsList;
+  robots: GetCrawlResponseRobotsList;
   /** Total number of URLs that were skipped due to include/exclude/subdomain filters. Skipped URLs are included in records but are not counted toward total/finished. */
   skipped: number;
   /** Current crawl job status. */
   status: string;
   /** Total current number of URLs in the crawl job. */
   total: number;
-  /** Cursor for pagination. */
-  cursor?: number | null | undefined;
 }
+/** Crawl output format to download. */
+export type GetCrawlRecordRequestFormat = "html" | "markdown" | "json";
+export interface GetCrawlRecordRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Crawl job ID. */
+  jobId: string;
+  /** Crawl record ID. */
+  recordId: number;
+  /** Crawl output format to download. */
+  format: GetCrawlRecordRequestFormat | (string & {});
+}
+export type GetCrawlRecordResponse = string;
 export interface GetDevtoolBrowserPageRequest {
   /** Account ID. */
   accountId: string;
@@ -2318,20 +3651,19 @@ export interface GetDevtoolBrowserTargetRequest {
   /** Target ID. */
   targetId: string;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface GetDevtoolBrowserTargetResponse {
-  /** Target ID. */
-  id: string;
-  /** Target type (page, background_page, worker, etc.). */
-  type: string;
-  /** URL of the target. */
-  url: string;
   /** Target description. */
   description?: string | null | undefined;
   /** DevTools frontend URL. */
   devtoolsFrontendUrl?: string | null | undefined;
+  /** Target ID. */
+  id: string;
   /** Title of the target. */
   title?: string | null | undefined;
+  /** Target type (page, background_page, worker, etc.). */
+  type: string;
+  /** URL of the target. */
+  url: string;
   /** WebSocket URL for debugging this target. */
   webSocketDebuggerUrl?: string | null | undefined;
 }
@@ -2341,10 +3673,7 @@ export interface GetDevtoolSessionRequest {
   /** Session ID. */
   sessionId: string;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface GetDevtoolSessionResponse {
-  /** Session ID. */
-  sessionId: string;
   /** Reason code for session closure. */
   closeReason?: number | null | undefined;
   /** Human-readable close reason. */
@@ -2361,11 +3690,71 @@ export interface GetDevtoolSessionResponse {
   endTime?: number | null | undefined;
   /** Last updated timestamp. */
   lastUpdated?: number | null | undefined;
+  /** Session ID. */
+  sessionId: string;
   /** Session start time. */
   startTime?: number | null | undefined;
   /** WebSocket URL for debugging this target. */
   webSocketDebuggerUrl?: string | null | undefined;
 }
+export interface GetDevtoolsJsonRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID. */
+  sessionId: string;
+  /** How long the live view URLs remain valid, in milliseconds (max 60 minutes) */
+  liveViewUrlExpiresInMs?: number | undefined;
+}
+export interface GetDevtoolsJsonResponseBodyItem {
+  /** Target description. */
+  description?: string | null | undefined;
+  /** DevTools frontend URL. */
+  devtoolsFrontendUrl?: string | null | undefined;
+  /** Target ID. */
+  id: string;
+  /** Title of the target. */
+  title?: string | null | undefined;
+  /** Target type (page, background_page, worker, etc.). */
+  type: string;
+  /** URL of the target. */
+  url: string;
+  /** WebSocket URL for debugging this target. */
+  webSocketDebuggerUrl?: string | null | undefined;
+}
+export type GetDevtoolsJsonResponseBodyList = Array<GetDevtoolsJsonResponseBodyItem>;
+export type GetDevtoolsJsonResponse = GetDevtoolsJsonResponseBodyList;
+export interface GetRecordingRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Session ID. */
+  sessionId: string;
+}
+export type GetRecordingResponseEventsValueItemMap = { [key: string]: unknown | null | undefined };
+export type GetRecordingResponseEventsValueList = Array<GetRecordingResponseEventsValueItemMap>;
+/** Recording events by target ID. */
+export type GetRecordingResponseEventsMap = {
+  [key: string]: GetRecordingResponseEventsValueList | undefined;
+};
+export interface GetRecordingResponse {
+  /** Recording duration in milliseconds. */
+  duration: number;
+  /** Recording events by target ID. */
+  events: GetRecordingResponseEventsMap;
+  /** Session ID. */
+  sessionId: string;
+}
+export interface GetRecordingNetworkRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Session ID. */
+  sessionId: string;
+  /** Set to `har` to return a HAR JSON document. */
+  format?: string | undefined;
+  /** Target ID to include in the response. */
+  target: string;
+}
+export type GetRecordingNetworkResponseBodyMap = { [key: string]: unknown | null | undefined };
+export type GetRecordingNetworkResponse = GetRecordingNetworkResponseBodyMap;
 export interface LaunchDevtoolBrowserRequest {
   /** Account ID. */
   accountId: string;
@@ -2386,33 +3775,16 @@ export interface ListDevtoolBrowserTargetsRequest {
   /** How long the live view URLs remain valid, in milliseconds (max 60 minutes) */
   liveViewUrlExpiresInMs?: number | undefined;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
-export interface ListDevtoolBrowserTargetsResponse {
-  /** Target ID. */
-  id: string;
-  /** Target type (page, background_page, worker, etc.). */
-  type: string;
-  /** URL of the target. */
-  url: string;
-  /** Target description. */
-  description?: string | null | undefined;
-  /** DevTools frontend URL. */
-  devtoolsFrontendUrl?: string | null | undefined;
-  /** Title of the target. */
-  title?: string | null | undefined;
-  /** WebSocket URL for debugging this target. */
-  webSocketDebuggerUrl?: string | null | undefined;
-}
+export type ListDevtoolBrowserTargetsResponseBodyItem = GetDevtoolsJsonResponseBodyItem;
+export type ListDevtoolBrowserTargetsResponseBodyList = Array<GetDevtoolsJsonResponseBodyItem>;
+export type ListDevtoolBrowserTargetsResponse = ListDevtoolBrowserTargetsResponseBodyList;
 export interface ListDevtoolSessionsRequest {
   /** Account ID. */
   accountId: string;
   limit?: number | undefined;
   offset?: number | undefined;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
-export interface ListDevtoolSessionsResponse {
-  /** Session ID. */
-  sessionId: string;
+export interface ListDevtoolSessionsResponseBodyItem {
   /** Reason code for session closure. */
   closeReason?: number | null | undefined;
   /** Human-readable close reason. */
@@ -2429,61 +3801,70 @@ export interface ListDevtoolSessionsResponse {
   endTime?: number | null | undefined;
   /** Last updated timestamp. */
   lastUpdated?: number | null | undefined;
+  /** Session ID. */
+  sessionId: string;
   /** Session start time. */
   startTime?: number | null | undefined;
   /** WebSocket URL for debugging this target. */
   webSocketDebuggerUrl?: string | null | undefined;
 }
+export type ListDevtoolSessionsResponseBodyList = Array<ListDevtoolSessionsResponseBodyItem>;
+export type ListDevtoolSessionsResponse = ListDevtoolSessionsResponseBodyList;
 export interface ProtocolDevtoolBrowserRequest {
   /** Account ID. */
   accountId: string;
   /** Browser session ID. */
   sessionId: string;
 }
-export type DevtoolsBrowserProtocolResponseDomainsItemCommandsItemMap = {
-  [key: string]: unknown | undefined;
+export type ProtocolDevtoolBrowserResponseDomainsItemCommandsItemMap = {
+  [key: string]: unknown | null | undefined;
 };
-export type DevtoolsBrowserProtocolResponseDomainsItemCommandsList =
-  Array<DevtoolsBrowserProtocolResponseDomainsItemCommandsItemMap>;
-export type DevtoolsBrowserProtocolResponseDomainsItemDependenciesList = Array<string>;
-export type DevtoolsBrowserProtocolResponseDomainsItemEventsItemMap = {
-  [key: string]: unknown | undefined;
+/** Available commands. */
+export type ProtocolDevtoolBrowserResponseDomainsItemCommandsList =
+  Array<ProtocolDevtoolBrowserResponseDomainsItemCommandsItemMap>;
+/** Domain dependencies. */
+export type ProtocolDevtoolBrowserResponseDomainsItemDependenciesList = Array<string>;
+export type ProtocolDevtoolBrowserResponseDomainsItemEventsItemMap = {
+  [key: string]: unknown | null | undefined;
 };
-export type DevtoolsBrowserProtocolResponseDomainsItemEventsList =
-  Array<DevtoolsBrowserProtocolResponseDomainsItemEventsItemMap>;
-export type DevtoolsBrowserProtocolResponseDomainsItemTypesItemMap = {
-  [key: string]: unknown | undefined;
+/** Available events. */
+export type ProtocolDevtoolBrowserResponseDomainsItemEventsList =
+  Array<ProtocolDevtoolBrowserResponseDomainsItemEventsItemMap>;
+export type ProtocolDevtoolBrowserResponseDomainsItemTypesItemMap = {
+  [key: string]: unknown | null | undefined;
 };
-export type DevtoolsBrowserProtocolResponseDomainsItemTypesList =
-  Array<DevtoolsBrowserProtocolResponseDomainsItemTypesItemMap>;
-export interface DevtoolsBrowserProtocolResponseDomainsItem {
+/** Type definitions. */
+export type ProtocolDevtoolBrowserResponseDomainsItemTypesList =
+  Array<ProtocolDevtoolBrowserResponseDomainsItemTypesItemMap>;
+export interface ProtocolDevtoolBrowserResponseDomainsItem {
+  /** Available commands. */
+  commands?: ProtocolDevtoolBrowserResponseDomainsItemCommandsList | null | undefined;
+  /** Domain dependencies. */
+  dependencies?: ProtocolDevtoolBrowserResponseDomainsItemDependenciesList | null | undefined;
   /** Domain name. */
   domain: string;
-  /** Available commands. */
-  commands?: DevtoolsBrowserProtocolResponseDomainsItemCommandsList | null | undefined;
-  /** Domain dependencies. */
-  dependencies?: DevtoolsBrowserProtocolResponseDomainsItemDependenciesList | null | undefined;
   /** Available events. */
-  events?: DevtoolsBrowserProtocolResponseDomainsItemEventsList | null | undefined;
+  events?: ProtocolDevtoolBrowserResponseDomainsItemEventsList | null | undefined;
   /** Whether this domain is experimental. */
   experimental?: boolean | null | undefined;
   /** Type definitions. */
-  types?: DevtoolsBrowserProtocolResponseDomainsItemTypesList | null | undefined;
+  types?: ProtocolDevtoolBrowserResponseDomainsItemTypesList | null | undefined;
 }
-export type DevtoolsBrowserProtocolResponseDomainsList =
-  Array<DevtoolsBrowserProtocolResponseDomainsItem>;
-export interface DevtoolsBrowserProtocolResponseVersion {
+/** List of protocol domains. */
+export type ProtocolDevtoolBrowserResponseDomainsList =
+  Array<ProtocolDevtoolBrowserResponseDomainsItem>;
+/** Protocol version. */
+export interface ProtocolDevtoolBrowserResponseVersion {
   /** Major version. */
   major: string;
   /** Minor version. */
   minor: string;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface ProtocolDevtoolBrowserResponse {
   /** List of protocol domains. */
-  domains: DevtoolsBrowserProtocolResponseDomainsList;
+  domains: ProtocolDevtoolBrowserResponseDomainsList;
   /** Protocol version. */
-  version?: DevtoolsBrowserProtocolResponseVersion | null | undefined;
+  version?: ProtocolDevtoolBrowserResponseVersion | null | undefined;
 }
 export interface VersionDevtoolBrowserRequest {
   /** Account ID. */
@@ -2491,7 +3872,6 @@ export interface VersionDevtoolBrowserRequest {
   /** Browser session ID. */
   sessionId: string;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface VersionDevtoolBrowserResponse {
   /** Browser name and version. */
   browser: string;
@@ -2507,7 +3887,7 @@ export interface VersionDevtoolBrowserResponse {
   webSocketDebuggerUrl: string;
 }
 export type ActivateDevtoolBrowserTargetError = CloudflareOpError;
-/** Activates (brings to front) a specific browser target by its ID. */
+/** Activate a browser target. Activates (brings to front) a specific browser target by its ID. */
 export const activateDevtoolBrowserTarget: API.OperationMethod<
   ActivateDevtoolBrowserTargetRequest,
   ActivateDevtoolBrowserTargetResponse,
@@ -2515,7 +3895,7 @@ export const activateDevtoolBrowserTarget: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ActivateDevtoolBrowserTargetRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<ActivateDevtoolBrowserTargetResponse>,
+  output: __S(32, __c1, 0) as any as S.Schema<ActivateDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2525,15 +3905,15 @@ export const activateDevtoolBrowserTarget: API.OperationMethod<
 }));
 
 export type CloseDevtoolBrowserTargetError = CloudflareOpError;
-/** Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is closing' on success or an error if the target is not found. */
+/** Close a browser target. Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is closing' on success or an error if the target is not found. */
 export const closeDevtoolBrowserTarget: API.OperationMethod<
   CloseDevtoolBrowserTargetRequest,
   CloseDevtoolBrowserTargetResponse,
   CloseDevtoolBrowserTargetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<CloseDevtoolBrowserTargetRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<CloseDevtoolBrowserTargetResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<CloseDevtoolBrowserTargetRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CloseDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2550,8 +3930,8 @@ export const connectDevtoolBrowser: API.OperationMethod<
   ConnectDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<ConnectDevtoolBrowserRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<ConnectDevtoolBrowserResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<ConnectDevtoolBrowserRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<ConnectDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2561,15 +3941,15 @@ export const connectDevtoolBrowser: API.OperationMethod<
 }));
 
 export type CreateAccessibilityTreeError = CloudflareOpError;
-/** Returns the page's accessibility tree. Use `interestingOnly` to only return semantically meaningful nodes; use `root` to scope the tree to a CSS-selector-anchored subtree. Control page loading with `gotoOptions` and `waitFor*` options. */
+/** Get accessibility tree page Returns the page's accessibility tree. Use `interestingOnly` to only return semantically meaningful nodes; use `root` to scope the tree to a CSS-selector-anchored subtree. Control page loading with `gotoOptions` and `waitFor*` options. */
 export const createAccessibilityTree: API.OperationMethod<
   CreateAccessibilityTreeRequest,
   CreateAccessibilityTreeResponse,
   CreateAccessibilityTreeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<CreateAccessibilityTreeRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<CreateAccessibilityTreeResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<CreateAccessibilityTreeRequest>,
+  output: __S(995, __c31, 3) as any as S.Schema<CreateAccessibilityTreeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2579,15 +3959,15 @@ export const createAccessibilityTree: API.OperationMethod<
 }));
 
 export type CreateContentError = CloudflareOpError;
-/** Fetches rendered HTML content from provided URL or HTML. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour. */
+/** Get HTML content. Fetches rendered HTML content from provided URL or HTML. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour. */
 export const createContent: API.OperationMethod<
   CreateContentRequest,
   CreateContentResponse,
   CreateContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<CreateContentRequest>,
-  output: __S(576, __c36, 0) as any as S.Schema<CreateContentResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<CreateContentRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<CreateContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2597,15 +3977,15 @@ export const createContent: API.OperationMethod<
 }));
 
 export type CreateCrawlError = CloudflareOpError;
-/** Starts a crawl job for the provided URL and its children. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour. */
+/** Crawl websites. Starts a crawl job for the provided URL and its children. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour. */
 export const createCrawl: API.OperationMethod<
   CreateCrawlRequest,
   CreateCrawlResponse,
   CreateCrawlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(594, __c37, 2) as any as S.Schema<CreateCrawlRequest>,
-  output: __S(576, __c36, 0) as any as S.Schema<CreateCrawlResponse>,
+  input: __S(1315, __c41, 3) as any as S.Schema<CreateCrawlRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<CreateCrawlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2615,15 +3995,15 @@ export const createCrawl: API.OperationMethod<
 }));
 
 export type CreateDevtoolBrowserError = CloudflareOpError;
-/** Acquires a browser and returns its session ID and websocket URL. Optionally accepts a JSON body with session guardrails to restrict outbound HTTP/S traffic. */
+/** Get a browser session ID. Acquires a browser and returns its session ID and websocket URL. Optionally accepts a JSON body with session guardrails to restrict outbound HTTP/S traffic. */
 export const createDevtoolBrowser: API.OperationMethod<
   CreateDevtoolBrowserRequest,
   CreateDevtoolBrowserResponse,
   CreateDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(641, __c40, 1) as any as S.Schema<CreateDevtoolBrowserRequest>,
-  output: __S(642, __c40, 2) as any as S.Schema<CreateDevtoolBrowserResponse>,
+  input: __S(1441, __c45, 1) as any as S.Schema<CreateDevtoolBrowserRequest>,
+  output: __S(1442, __c45, 2) as any as S.Schema<CreateDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2633,15 +4013,15 @@ export const createDevtoolBrowser: API.OperationMethod<
 }));
 
 export type CreateDevtoolBrowserTargetError = CloudflareOpError;
-/** Opens a new tab in the browser. Optionally specify a URL to navigate to. */
+/** Open a new browser tab. Opens a new tab in the browser. Optionally specify a URL to navigate to. */
 export const createDevtoolBrowserTarget: API.OperationMethod<
   CreateDevtoolBrowserTargetRequest,
   CreateDevtoolBrowserTargetResponse,
   CreateDevtoolBrowserTargetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<CreateDevtoolBrowserTargetRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<CreateDevtoolBrowserTargetResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<CreateDevtoolBrowserTargetRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<CreateDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2651,15 +4031,15 @@ export const createDevtoolBrowserTarget: API.OperationMethod<
 }));
 
 export type CreateDevtoolsBrowserLiveViewError = CloudflareOpError;
-/** Generates time-limited URLs to view a remote browser session. Set `guardrails: { mode: 'readonly' }` to create a view-only link. */
+/** Mint live view URLs for a browser session Generates time-limited URLs to view a remote browser session. Set `guardrails: { mode: 'readonly' }` to create a view-only link. */
 export const createDevtoolsBrowserLiveView: API.OperationMethod<
   CreateDevtoolsBrowserLiveViewRequest,
   CreateDevtoolsBrowserLiveViewResponse,
   CreateDevtoolsBrowserLiveViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(689, __c43, 1) as any as S.Schema<CreateDevtoolsBrowserLiveViewRequest>,
-  output: __S(691, __c43, 3) as any as S.Schema<CreateDevtoolsBrowserLiveViewResponse>,
+  input: __S(1537, __c48, 1) as any as S.Schema<CreateDevtoolsBrowserLiveViewRequest>,
+  output: __S(1539, __c48, 3) as any as S.Schema<CreateDevtoolsBrowserLiveViewResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2669,15 +4049,15 @@ export const createDevtoolsBrowserLiveView: API.OperationMethod<
 }));
 
 export type CreateJsonError = CloudflareOpError;
-/** Gets json from a webpage from a provided URL or HTML. Pass `prompt` or `schema` in the body. Control page loading with `gotoOptions` and `waitFor*` options. */
+/** Get json. Gets json from a webpage from a provided URL or HTML. Pass `prompt` or `schema` in the body. Control page loading with `gotoOptions` and `waitFor*` options. */
 export const createJson: API.OperationMethod<
   CreateJsonRequest,
   CreateJsonResponse,
   CreateJsonError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<CreateJsonRequest>,
-  output: __S(705, __c44, 1) as any as S.Schema<CreateJsonResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<CreateJsonRequest>,
+  output: __S(1632, __c51, 0) as any as S.Schema<CreateJsonResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2687,15 +4067,15 @@ export const createJson: API.OperationMethod<
 }));
 
 export type CreateLinkError = CloudflareOpError;
-/** Get links from a web page. */
+/** Get Links. Get links from a web page. */
 export const createLink: API.OperationMethod<
   CreateLinkRequest,
   CreateLinkResponse,
   CreateLinkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CreateLinkRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<CreateLinkResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateLinkRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<CreateLinkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2705,15 +4085,15 @@ export const createLink: API.OperationMethod<
 }));
 
 export type CreateMarkdownError = CloudflareOpError;
-/** Gets markdown of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. */
+/** Get markdown. Gets markdown of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. */
 export const createMarkdown: API.OperationMethod<
   CreateMarkdownRequest,
   CreateMarkdownResponse,
   CreateMarkdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CreateMarkdownRequest>,
-  output: __S(576, __c36, 0) as any as S.Schema<CreateMarkdownResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<CreateMarkdownRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<CreateMarkdownResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2723,15 +4103,15 @@ export const createMarkdown: API.OperationMethod<
 }));
 
 export type CreatePdfError = CloudflareOpError;
-/** Fetches rendered PDF from provided URL or HTML. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour. */
+/** Get PDF. Fetches rendered PDF from provided URL or HTML. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour. */
 export const createPdf: API.OperationMethod<
   CreatePdfRequest,
   CreatePdfResponse,
   CreatePdfError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreatePdfRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<CreatePdfResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<CreatePdfRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<CreatePdfResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2741,15 +4121,15 @@ export const createPdf: API.OperationMethod<
 }));
 
 export type CreateScrapeError = CloudflareOpError;
-/** Get meta attributes like height, width, text and others of selected elements. */
+/** Scrape elements. Get meta attributes like height, width, text and others of selected elements. */
 export const createScrape: API.OperationMethod<
   CreateScrapeRequest,
   CreateScrapeResponse,
   CreateScrapeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<CreateScrapeRequest>,
-  output: __S(116, __c7, 4) as any as S.Schema<CreateScrapeResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateScrapeRequest>,
+  output: __S(228, __c7, 4) as any as S.Schema<CreateScrapeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2759,15 +4139,15 @@ export const createScrape: API.OperationMethod<
 }));
 
 export type CreateScreenshotError = CloudflareOpError;
-/** Takes a screenshot of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`, `fullPage`, `clip` and others. */
+/** Get screenshot. Takes a screenshot of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`, `fullPage`, `clip` and others. */
 export const createScreenshot: API.OperationMethod<
   CreateScreenshotRequest,
   CreateScreenshotResponse,
   CreateScreenshotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c9, 1) as any as S.Schema<CreateScreenshotRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<CreateScreenshotResponse>,
+  input: __S(289, __c9, 1) as any as S.Schema<CreateScreenshotRequest>,
+  output: __S(292, __c9, 4) as any as S.Schema<CreateScreenshotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2777,15 +4157,15 @@ export const createScreenshot: API.OperationMethod<
 }));
 
 export type CreateScriptError = CloudflareOpError;
-/** Acquires a browser session and runs the provided code in it. The session stays open for reuse; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout. */
+/** Dynamic Script - execute code and return browser session details. Acquires a browser session and runs the provided code in it. The session stays open for reuse; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout. */
 export const createScript: API.OperationMethod<
   CreateScriptRequest,
   CreateScriptResponse,
   CreateScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CreateScriptRequest>,
-  output: __S(195, __c12, 3) as any as S.Schema<CreateScriptResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateScriptRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<CreateScriptResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2795,15 +4175,15 @@ export const createScript: API.OperationMethod<
 }));
 
 export type CreateSnapshotError = CloudflareOpError;
-/** Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request. */
+/** Capture multiple page formats. Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request. */
 export const createSnapshot: API.OperationMethod<
   CreateSnapshotRequest,
   CreateSnapshotResponse,
   CreateSnapshotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(209, __c13, 1) as any as S.Schema<CreateSnapshotRequest>,
-  output: __S(215, __c13, 7) as any as S.Schema<CreateSnapshotResponse>,
+  input: __S(418, __c13, 2) as any as S.Schema<CreateSnapshotRequest>,
+  output: __S(425, __c13, 9) as any as S.Schema<CreateSnapshotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2813,15 +4193,15 @@ export const createSnapshot: API.OperationMethod<
 }));
 
 export type DeleteCrawlError = CloudflareOpError;
-/** Cancels an ongoing crawl job by setting its status to cancelled and stopping all queued URLs. */
+/** Cancel a crawl job. Cancels an ongoing crawl job by setting its status to cancelled and stopping all queued URLs. */
 export const deleteCrawl: API.OperationMethod<
   DeleteCrawlRequest,
   DeleteCrawlResponse,
   DeleteCrawlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DeleteCrawlRequest>,
-  output: __S(225, __c14, 1) as any as S.Schema<DeleteCrawlResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteCrawlRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<DeleteCrawlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2831,15 +4211,15 @@ export const deleteCrawl: API.OperationMethod<
 }));
 
 export type DeleteDevtoolBrowserError = CloudflareOpError;
-/** Closes an existing browser session. */
+/** Close browser session. Closes an existing browser session. */
 export const deleteDevtoolBrowser: API.OperationMethod<
   DeleteDevtoolBrowserRequest,
   DeleteDevtoolBrowserResponse,
   DeleteDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteDevtoolBrowserRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<DeleteDevtoolBrowserResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteDevtoolBrowserRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<DeleteDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2849,15 +4229,15 @@ export const deleteDevtoolBrowser: API.OperationMethod<
 }));
 
 export type ExecuteScriptError = CloudflareOpError;
-/** Runs the provided code in an existing browser session. The session stays open; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout. */
+/** Dynamic Script - execute code in an existing browser session. Runs the provided code in an existing browser session. The session stays open; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout. */
 export const executeScript: API.OperationMethod<
   ExecuteScriptRequest,
   ExecuteScriptResponse,
   ExecuteScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<ExecuteScriptRequest>,
-  output: __S(195, __c12, 3) as any as S.Schema<ExecuteScriptResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<ExecuteScriptRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<ExecuteScriptResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2867,21 +4247,39 @@ export const executeScript: API.OperationMethod<
 }));
 
 export type GetCrawlError = CloudflareOpError;
-/** Returns the result of a crawl job. */
+/** Get crawl result. Returns the result of a crawl job. */
 export const getCrawl: API.OperationMethod<
   GetCrawlRequest,
   GetCrawlResponse,
   GetCrawlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetCrawlRequest>,
-  output: __S(312, __c19, 8) as any as S.Schema<GetCrawlResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetCrawlRequest>,
+  output: __S(620, __c19, 12) as any as S.Schema<GetCrawlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCrawl",
+}));
+
+export type GetCrawlRecordError = CloudflareOpError;
+/** Get crawl record asset. Streams the raw stored output for a single format of a crawl record. */
+export const getCrawlRecord: API.OperationMethod<
+  GetCrawlRecordRequest,
+  GetCrawlRecordResponse,
+  GetCrawlRecordError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<GetCrawlRecordRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<GetCrawlRecordResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCrawlRecord",
 }));
 
 export type GetDevtoolBrowserPageError = CloudflareOpError;
@@ -2892,8 +4290,8 @@ export const getDevtoolBrowserPage: API.OperationMethod<
   GetDevtoolBrowserPageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetDevtoolBrowserPageRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<GetDevtoolBrowserPageResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetDevtoolBrowserPageRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<GetDevtoolBrowserPageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2903,15 +4301,15 @@ export const getDevtoolBrowserPage: API.OperationMethod<
 }));
 
 export type GetDevtoolBrowserTargetError = CloudflareOpError;
-/** Returns the debuggable target with the given ID. */
+/** Get a target by ID. Returns the debuggable target with the given ID. */
 export const getDevtoolBrowserTarget: API.OperationMethod<
   GetDevtoolBrowserTargetRequest,
   GetDevtoolBrowserTargetResponse,
   GetDevtoolBrowserTargetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetDevtoolBrowserTargetRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<GetDevtoolBrowserTargetResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetDevtoolBrowserTargetRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<GetDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2921,21 +4319,75 @@ export const getDevtoolBrowserTarget: API.OperationMethod<
 }));
 
 export type GetDevtoolSessionError = CloudflareOpError;
-/** Get details for a specific browser session. */
+/** Get session details. Get details for a specific browser session. */
 export const getDevtoolSession: API.OperationMethod<
   GetDevtoolSessionRequest,
   GetDevtoolSessionResponse,
   GetDevtoolSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetDevtoolSessionRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<GetDevtoolSessionResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetDevtoolSessionRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<GetDevtoolSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDevtoolSession",
+}));
+
+export type GetDevtoolsJsonError = CloudflareOpError;
+/** List targets. Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts. */
+export const getDevtoolsJson: API.OperationMethod<
+  GetDevtoolsJsonRequest,
+  GetDevtoolsJsonResponse,
+  GetDevtoolsJsonError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c24, 0) as any as S.Schema<GetDevtoolsJsonRequest>,
+  output: __S(802, __c25, 2) as any as S.Schema<GetDevtoolsJsonResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDevtoolsJson",
+}));
+
+export type GetRecordingError = CloudflareOpError;
+/** Get recording data. Returns the recording data for a given session as a dictionary of events per targetId. */
+export const getRecording: API.OperationMethod<
+  GetRecordingRequest,
+  GetRecordingResponse,
+  GetRecordingError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(832, __c26, 0) as any as S.Schema<GetRecordingRequest>,
+  output: __S(834, __c26, 2) as any as S.Schema<GetRecordingResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRecording",
+}));
+
+export type GetRecordingNetworkError = CloudflareOpError;
+/** Get network recording data. Returns network recording events for the requested target ID. Use ?format=har for a HAR JSON document. */
+export const getRecordingNetwork: API.OperationMethod<
+  GetRecordingNetworkRequest,
+  GetRecordingNetworkResponse,
+  GetRecordingNetworkError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<GetRecordingNetworkRequest>,
+  output: __S(1632, __c51, 0) as any as S.Schema<GetRecordingNetworkResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRecordingNetwork",
 }));
 
 export type LaunchDevtoolBrowserError = CloudflareOpError;
@@ -2946,8 +4398,8 @@ export const launchDevtoolBrowser: API.OperationMethod<
   LaunchDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<LaunchDevtoolBrowserRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<LaunchDevtoolBrowserResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<LaunchDevtoolBrowserRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<LaunchDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2957,15 +4409,15 @@ export const launchDevtoolBrowser: API.OperationMethod<
 }));
 
 export type ListDevtoolBrowserTargetsError = CloudflareOpError;
-/** Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts. */
+/** List targets. Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts. */
 export const listDevtoolBrowserTargets: API.OperationMethod<
   ListDevtoolBrowserTargetsRequest,
   ListDevtoolBrowserTargetsResponse,
   ListDevtoolBrowserTargetsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ListDevtoolBrowserTargetsRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<ListDevtoolBrowserTargetsResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<ListDevtoolBrowserTargetsRequest>,
+  output: __S(802, __c25, 2) as any as S.Schema<ListDevtoolBrowserTargetsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2975,15 +4427,15 @@ export const listDevtoolBrowserTargets: API.OperationMethod<
 }));
 
 export type ListDevtoolSessionsError = CloudflareOpError;
-/** List active browser sessions. */
+/** List sessions. List active browser sessions. */
 export const listDevtoolSessions: API.OperationMethod<
   ListDevtoolSessionsRequest,
   ListDevtoolSessionsResponse,
   ListDevtoolSessionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<ListDevtoolSessionsRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<ListDevtoolSessionsResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<ListDevtoolSessionsRequest>,
+  output: __S(1155, __c36, 3) as any as S.Schema<ListDevtoolSessionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2993,15 +4445,15 @@ export const listDevtoolSessions: API.OperationMethod<
 }));
 
 export type ProtocolDevtoolBrowserError = CloudflareOpError;
-/** Returns the complete Chrome DevTools Protocol schema including all domains, commands, events, and types. This schema describes the entire CDP API surface. */
+/** Get Chrome DevTools Protocol schema. Returns the complete Chrome DevTools Protocol schema including all domains, commands, events, and types. This schema describes the entire CDP API surface. */
 export const protocolDevtoolBrowser: API.OperationMethod<
   ProtocolDevtoolBrowserRequest,
   ProtocolDevtoolBrowserResponse,
   ProtocolDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<ProtocolDevtoolBrowserRequest>,
-  output: __S(437, __c27, 5) as any as S.Schema<ProtocolDevtoolBrowserResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<ProtocolDevtoolBrowserRequest>,
+  output: __S(1188, __c37, 4) as any as S.Schema<ProtocolDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3011,15 +4463,15 @@ export const protocolDevtoolBrowser: API.OperationMethod<
 }));
 
 export type VersionDevtoolBrowserError = CloudflareOpError;
-/** Get browser version metadata. */
+/** Get browser version metadata. Get browser version metadata. */
 export const versionDevtoolBrowser: API.OperationMethod<
   VersionDevtoolBrowserRequest,
   VersionDevtoolBrowserResponse,
   VersionDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<VersionDevtoolBrowserRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<VersionDevtoolBrowserResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<VersionDevtoolBrowserRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<VersionDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3085,29 +4537,29 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          browser: S.optional(S.String.pipe(T.Query())),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.optional(S.String),
+          browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(551, __c34, 7)),
+          cookies: S.optional(__S(1129, __c35, 9)),
           emulateMediaType: S.optional(S.String),
           excludeExternalLinks: S.optional(S.Boolean),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
           setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
+          viewport: S.optional(__S(1135, __c35, 15)),
           visibleLinksOnly: S.optional(S.Boolean),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3121,7 +4573,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateLinkRequest" });
     case 1:
       return S.suspend(() =>
-        __S(528, __c33, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1088, __c34, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateLinkResponse" });
   }
 }
@@ -3131,27 +4583,27 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          browser: S.optional(S.String.pipe(T.Query())),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.optional(S.String),
+          browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(551, __c34, 7)),
+          cookies: S.optional(__S(1129, __c35, 9)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
           setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
+          viewport: S.optional(__S(1135, __c35, 15)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3171,28 +4623,28 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          browser: S.optional(S.String.pipe(T.Query())),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.optional(S.String),
+          browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(551, __c34, 7)),
+          cookies: S.optional(__S(1129, __c35, 9)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
           html: S.optional(S.String),
-          pdfOptions: S.optional(__S(97, __c6, 1)),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
+          pdfOptions: S.optional(__S(193, __c6, 1)),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
           setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
+          viewport: S.optional(__S(1135, __c35, 15)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3211,12 +4663,12 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bottom: S.optional(__S(480, __c30, 0)),
-          left: S.optional(__S(480, __c30, 0)),
-          right: S.optional(__S(480, __c30, 0)),
-          top: S.optional(__S(480, __c30, 0)),
+          bottom: S.optional(__S(1024, __c32, 0)),
+          left: S.optional(__S(1024, __c32, 0)),
+          right: S.optional(__S(1024, __c32, 0)),
+          top: S.optional(__S(1024, __c32, 0)),
         }),
-      ).annotate({ identifier: "PdfCreateRequestPdfOptionsMargin" });
+      ).annotate({ identifier: "CreatePdfRequestPdfOptionsMargin" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3224,9 +4676,9 @@ function __c6(j: number): any {
           footerTemplate: S.optional(S.String),
           format: S.optional(S.String),
           headerTemplate: S.optional(S.String),
-          height: S.optional(__S(480, __c30, 0)),
+          height: S.optional(__S(1024, __c32, 0)),
           landscape: S.optional(S.Boolean),
-          margin: S.optional(__S(96, __c6, 0)),
+          margin: S.optional(__S(192, __c6, 0)),
           omitBackground: S.optional(S.Boolean),
           outline: S.optional(S.Boolean),
           pageRanges: S.optional(S.String),
@@ -3235,9 +4687,9 @@ function __c6(j: number): any {
           scale: S.optional(S.Number),
           tagged: S.optional(S.Boolean),
           timeout: S.optional(S.Number),
-          width: S.optional(__S(480, __c30, 0)),
+          width: S.optional(__S(1024, __c32, 0)),
         }),
-      ).annotate({ identifier: "PdfCreateRequestPdfOptions" });
+      ).annotate({ identifier: "CreatePdfRequestPdfOptions" });
   }
 }
 function __c7(j: number): any {
@@ -3246,28 +4698,28 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          browser: S.optional(S.String.pipe(T.Query())),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.optional(S.String),
+          browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(551, __c34, 7)),
-          elements: S.optional(__S(129, __c8, 1)),
+          cookies: S.optional(__S(1129, __c35, 9)),
+          elements: __S(257, __c8, 1),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
           setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
+          viewport: S.optional(__S(1135, __c35, 15)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3282,7 +4734,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(131, __c8, 3),
+          attributes: __S(259, __c8, 3),
           height: S.Number,
           html: S.String,
           left: S.Number,
@@ -3290,19 +4742,19 @@ function __c7(j: number): any {
           top: S.Number,
           width: S.Number,
         }),
-      ).annotate({ identifier: "ScrapeCreateResultItemResults" });
+      ).annotate({ identifier: "CreateScrapeResponseBodyItemResults" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(113, __c7, 1),
+          results: __S(225, __c7, 1),
           selector: S.String,
         }),
-      ).annotate({ identifier: "ScrapeCreateResultItem" });
+      ).annotate({ identifier: "CreateScrapeResponseBodyItem" });
     case 3:
-      return S.Array(__S(114, __c7, 2));
+      return S.Array(__S(226, __c7, 2));
     case 4:
       return S.suspend(() =>
-        __S(115, __c7, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(227, __c7, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScrapeResponse" });
   }
 }
@@ -3313,18 +4765,18 @@ function __c8(j: number): any {
         S.Struct({
           selector: S.String,
         }),
-      ).annotate({ identifier: "ScrapeCreateRequestElementsItem" });
+      ).annotate({ identifier: "CreateScrapeRequestElementsItem" });
     case 1:
-      return S.Array(__S(128, __c8, 0));
+      return S.Array(__S(256, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "ScrapeCreateResultItemResultsAttributesItem" });
+      ).annotate({ identifier: "CreateScrapeResponseBodyItemResultsAttributesItem" });
     case 3:
-      return S.Array(__S(130, __c8, 2));
+      return S.Array(__S(258, __c8, 2));
   }
 }
 function __c9(j: number): any {
@@ -3333,44 +4785,44 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           captureBeyondViewport: S.optional(S.Boolean),
-          clip: S.optional(__S(160, __c10, 0)),
-          encoding: S.optional(S.String),
+          clip: S.optional(__S(320, __c10, 0)),
+          encoding: S.optional(__S(1344, __c42, 0)),
           fromSurface: S.optional(S.Boolean),
           fullPage: S.optional(S.Boolean),
           omitBackground: S.optional(S.Boolean),
           optimizeForSpeed: S.optional(S.Boolean),
           quality: S.optional(S.Number),
-          type: S.optional(S.String),
+          type: S.optional(__S(1127, __c35, 7)),
         }),
-      ).annotate({ identifier: "ScreenshotCreateRequestScreenshotOptions" });
+      ).annotate({ identifier: "CreateScreenshotRequestScreenshotOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          browser: S.optional(S.String.pipe(T.Query())),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.optional(S.String),
+          browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(551, __c34, 7)),
+          cookies: S.optional(__S(1129, __c35, 9)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
-          screenshotOptions: S.optional(__S(144, __c9, 0)),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
+          screenshotOptions: S.optional(__S(288, __c9, 0)),
           scrollPage: S.optional(S.Boolean),
           selector: S.optional(S.String),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
           setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
+          viewport: S.optional(__S(1135, __c35, 15)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3382,6 +4834,22 @@ function __c9(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScreenshotRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "CreateScreenshotResponseErrorsItem" });
+    case 3:
+      return S.Array(__S(290, __c9, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(291, __c9, 3))),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateScreenshotResponse" });
   }
 }
 function __c10(j: number): any {
@@ -3390,12 +4858,12 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           height: S.Number,
+          scale: S.optional(S.Number),
           width: S.Number,
           x: S.Number,
           y: S.Number,
-          scale: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ScreenshotCreateRequestScreenshotOptionsClip" });
+      ).annotate({ identifier: "CreateScreenshotRequestScreenshotOptionsClip" });
   }
 }
 function __c11(j: number): any {
@@ -3404,10 +4872,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          browser: S.optional(S.String.pipe(T.Query())),
           keepAlive: S.optional(S.Number.pipe(T.Query("keep_alive"))),
           lab: S.optional(S.Boolean.pipe(T.Query())),
           recording: S.optional(S.Boolean.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
           code: S.String,
           library: S.optional(S.String),
           timeout: S.optional(S.Number),
@@ -3426,70 +4894,72 @@ function __c11(j: number): any {
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.Number, S.Boolean, __S(608, __c38, 0)]);
+      return S.Union([S.String, S.Number, S.Boolean, __S(1376, __c43, 0)]);
     case 1:
-      return S.Array(__S(192, __c12, 0));
+      return S.Array(__S(384, __c12, 0));
     case 2:
-      return S.Union([S.String, S.Number, S.Boolean, __S(608, __c38, 0), __S(193, __c12, 1)]);
+      return S.Union([S.String, S.Number, S.Boolean, __S(1376, __c43, 0), __S(385, __c12, 1)]);
     case 3:
       return S.suspend(() =>
-        __S(194, __c12, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(386, __c12, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScriptResponse" });
   }
 }
 function __c13(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           captureBeyondViewport: S.optional(S.Boolean),
-          clip: S.optional(__S(160, __c10, 0)),
+          clip: S.optional(__S(320, __c10, 0)),
           fromSurface: S.optional(S.Boolean),
           fullPage: S.optional(S.Boolean),
           omitBackground: S.optional(S.Boolean),
           optimizeForSpeed: S.optional(S.Boolean),
           quality: S.optional(S.Number),
-          type: S.optional(S.String),
+          type: S.optional(__S(1127, __c35, 7)),
         }),
-      ).annotate({ identifier: "SnapshotCreateRequestScreenshotOptions" });
-    case 1:
+      ).annotate({ identifier: "CreateSnapshotRequestScreenshotOptions" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          browser: S.optional(S.String.pipe(T.Query())),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.optional(S.String),
+          browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(551, __c34, 7)),
-          customAi: S.optional(__S(625, __c39, 1).pipe(T.Body("custom_ai"))),
-          elements: S.optional(__S(129, __c8, 1)),
+          cookies: S.optional(__S(1129, __c35, 9)),
+          customAi: S.optional(__S(1409, __c44, 1).pipe(T.Body("custom_ai"))),
+          elements: S.optional(__S(257, __c8, 1)),
           emulateMediaType: S.optional(S.String),
           excludeExternalLinks: S.optional(S.Boolean),
-          formats: S.optional(__S(548, __c34, 4)),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
+          formats: S.optional(__S(416, __c13, 0)),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
           html: S.optional(S.String),
           interestingOnly: S.optional(S.Boolean),
-          pdfOptions: S.optional(__S(97, __c6, 1)),
+          pdfOptions: S.optional(__S(193, __c6, 1)),
           prompt: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
-          responseFormat: S.optional(__S(626, __c39, 2).pipe(T.Body("response_format"))),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
+          responseFormat: S.optional(__S(1410, __c44, 2).pipe(T.Body("response_format"))),
           root: S.optional(S.String),
-          screenshotOptions: S.optional(__S(208, __c13, 0)),
+          screenshotOptions: S.optional(__S(417, __c13, 1)),
           scrollPage: S.optional(S.Boolean),
           selector: S.optional(S.String),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
           setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
+          viewport: S.optional(__S(1135, __c35, 15)),
           visibleLinksOnly: S.optional(S.Boolean),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3501,41 +4971,43 @@ function __c13(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSnapshotRequest" });
-    case 2:
-      return S.Union([__S(608, __c38, 0), __S(512, __c32, 0)]);
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: __S(131, __c8, 3),
-          html: S.String,
-          left: S.Number,
-          top: S.Number,
-          height: S.optional(S.NullOr(S.Number)),
-          text: S.optional(S.NullOr(S.String)),
-          width: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "SnapshotCreateResponseScrapeItemResultsItem" });
+      return S.Array(/*@__PURE__*/ S.NullOr(S.Unknown));
     case 4:
-      return S.Array(__S(211, __c13, 3));
+      return S.Union([__S(1376, __c43, 0), __S(419, __c13, 3)]);
     case 5:
       return S.suspend(() =>
         S.Struct({
-          results: __S(212, __c13, 4),
-          selector: S.String,
+          attributes: __S(259, __c8, 3),
+          height: S.optional(S.NullOr(S.Number)),
+          html: S.String,
+          left: S.Number,
+          text: S.optional(S.NullOr(S.String)),
+          top: S.Number,
+          width: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "SnapshotCreateResponseScrapeItem" });
+      ).annotate({ identifier: "CreateSnapshotResponseScrapeItemResultsItem" });
     case 6:
-      return S.Array(__S(213, __c13, 5));
+      return S.Array(__S(421, __c13, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          accessibilityTree: S.optional(S.NullOr(__S(497, __c31, 1))),
+          results: __S(422, __c13, 6),
+          selector: S.String,
+        }),
+      ).annotate({ identifier: "CreateSnapshotResponseScrapeItem" });
+    case 8:
+      return S.Array(__S(423, __c13, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityTree: S.optional(S.NullOr(__S(1058, __c33, 2))),
           content: S.optional(S.NullOr(S.String)),
-          json: S.optional(S.NullOr(__S(210, __c13, 2))),
-          links: S.optional(S.NullOr(__S(528, __c33, 0))),
+          json: S.optional(S.NullOr(__S(420, __c13, 4))),
+          links: S.optional(S.NullOr(__S(1088, __c34, 0))),
           markdown: S.optional(S.NullOr(S.String)),
           pdf: S.optional(S.NullOr(S.String)),
-          scrape: S.optional(S.NullOr(__S(214, __c13, 6))),
+          scrape: S.optional(S.NullOr(__S(424, __c13, 8))),
           screenshot: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSnapshotResponse" });
@@ -3654,9 +5126,9 @@ function __c19(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           jobId: S.String.pipe(T.Label("job_id")),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -3668,64 +5140,97 @@ function __c19(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCrawlRequest" });
     case 1:
-      return S.Union([S.String, S.Number, S.Boolean, __S(512, __c32, 0), __S(608, __c38, 0)]);
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(611, __c19, 3)));
     case 2:
-      return S.Union([S.String, __S(305, __c19, 1), __S(305, __c19, 1)]);
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.suspend(() => __S(611, __c19, 3)),
+      );
     case 3:
+      return S.Union([S.String, S.Number, S.Boolean, __S(609, __c19, 1), __S(610, __c19, 2)]);
+    case 4:
+      return S.Record(S.String, __S(611, __c19, 3));
+    case 5:
+      return S.Array(__S(611, __c19, 3));
+    case 6:
+      return S.Union([__S(612, __c19, 4), __S(613, __c19, 5), S.String]);
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          status: S.Number,
-          url: S.String,
           lastModified: S.optional(S.NullOr(S.String)),
           ogDescription: S.optional(S.NullOr(S.String).pipe(T.Body("og:description"))),
           ogImage: S.optional(S.NullOr(S.String).pipe(T.Body("og:image"))),
           ogSiteName: S.optional(S.NullOr(S.String).pipe(T.Body("og:site_name"))),
           ogTitle: S.optional(S.NullOr(S.String).pipe(T.Body("og:title"))),
           ogType: S.optional(S.NullOr(S.String).pipe(T.Body("og:type"))),
+          status: S.Number,
           title: S.optional(S.NullOr(S.String)),
+          url: S.String,
         }),
-      ).annotate({ identifier: "CrawlGetResponseRecordsItemMetadata" });
-    case 4:
+      ).annotate({ identifier: "GetCrawlResponseRecordsItemMetadata" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
+          html: S.optional(S.NullOr(S.String)),
+          id: S.Number,
+          json: S.optional(S.NullOr(__S(614, __c19, 6))),
+          markdown: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(__S(615, __c19, 7))),
+          outcome: S.optional(S.NullOr(S.String)),
           status: S.String,
           url: S.String,
-          html: S.optional(S.NullOr(S.String)),
-          json: S.optional(S.NullOr(__S(306, __c19, 2))),
-          markdown: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(307, __c19, 3))),
-          outcome: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CrawlGetResponseRecordsItem" });
-    case 5:
-      return S.Array(__S(308, __c19, 4));
-    case 6:
+      ).annotate({ identifier: "GetCrawlResponseRecordsItem" });
+    case 9:
+      return S.Array(__S(616, __c19, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           origin: S.String,
           state: S.String,
           status: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "CrawlGetResponseRobotsItem" });
-    case 7:
-      return S.Array(__S(310, __c19, 6));
-    case 8:
+      ).annotate({ identifier: "GetCrawlResponseRobotsItem" });
+    case 11:
+      return S.Array(__S(618, __c19, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           browserSecondsUsed: S.Number,
+          cursor: S.optional(S.NullOr(S.Number)),
           finished: S.Number,
-          records: __S(309, __c19, 5),
-          robots: __S(311, __c19, 7),
+          id: S.String,
+          records: __S(617, __c19, 9),
+          robots: __S(619, __c19, 11),
           skipped: S.Number,
           status: S.String,
           total: S.Number,
-          cursor: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCrawlResponse" });
   }
 }
 function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+          recordId: S.Number.pipe(T.Label("record_id")),
+          format: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCrawlRecordRequest" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3746,7 +5251,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetDevtoolBrowserPageRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3766,7 +5271,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetDevtoolBrowserTargetRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3783,14 +5288,9 @@ function __c22(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDevtoolSessionRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.String,
           closeReason: S.optional(S.NullOr(S.Number)),
           closeReasonText: S.optional(S.NullOr(S.String)),
           connectionEndTime: S.optional(S.NullOr(S.Number)),
@@ -3799,6 +5299,7 @@ function __c23(j: number): any {
           devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
           endTime: S.optional(S.NullOr(S.Number)),
           lastUpdated: S.optional(S.NullOr(S.Number)),
+          sessionId: S.String,
           startTime: S.optional(S.NullOr(S.Number)),
           webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -3806,6 +5307,104 @@ function __c23(j: number): any {
   }
 }
 function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolsJsonRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          title: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
+          webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetDevtoolsJsonResponseBodyItem" });
+    case 1:
+      return S.Array(__S(800, __c25, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(801, __c25, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolsJsonResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-rendering/recording/{session_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordingRequest" });
+    case 1:
+      return S.Record(S.String, __S(864, __c27, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          duration: S.Number,
+          events: __S(833, __c26, 1),
+          sessionId: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordingResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1600, __c50, 0));
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          format: S.optional(S.String.pipe(T.Query())),
+          target: S.String.pipe(T.Query()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-rendering/recording/{session_id}/network",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordingNetworkRequest" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3827,7 +5426,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "LaunchDevtoolBrowserRequest" });
   }
 }
-function __c25(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3847,7 +5446,253 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ListDevtoolBrowserTargetsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1129, __c35, 9)),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
+          html: S.optional(S.String),
+          interestingOnly: S.optional(S.Boolean),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
+          root: S.optional(S.String),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1135, __c35, 15)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-rendering/accessibilityTree",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAccessibilityTreeRequest" });
+    case 1:
+      return S.Array(__S(1058, __c33, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          autocomplete: S.optional(S.NullOr(S.String)),
+          checked: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          children: S.optional(S.NullOr(__S(993, __c31, 1))),
+          description: S.optional(S.NullOr(S.String)),
+          disabled: S.optional(S.NullOr(S.Boolean)),
+          expanded: S.optional(S.NullOr(S.Boolean)),
+          focused: S.optional(S.NullOr(S.Boolean)),
+          haspopup: S.optional(S.NullOr(S.String)),
+          invalid: S.optional(S.NullOr(S.String)),
+          keyshortcuts: S.optional(S.NullOr(S.String)),
+          level: S.optional(S.NullOr(S.Number)),
+          modal: S.optional(S.NullOr(S.Boolean)),
+          multiline: S.optional(S.NullOr(S.Boolean)),
+          multiselectable: S.optional(S.NullOr(S.Boolean)),
+          name: S.optional(S.NullOr(S.String)),
+          orientation: S.optional(S.NullOr(S.String)),
+          pressed: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          readonly: S.optional(S.NullOr(S.Boolean)),
+          required: S.optional(S.NullOr(S.Boolean)),
+          role: S.String,
+          roledescription: S.optional(S.NullOr(S.String)),
+          selected: S.optional(S.NullOr(S.Boolean)),
+          value: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          valuemax: S.optional(S.NullOr(S.Number)),
+          valuemin: S.optional(S.NullOr(S.Number)),
+          valuetext: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateAccessibilityTreeResponseAccessibilityTree" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityTree: __S(994, __c31, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAccessibilityTreeResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Boolean, S.String]);
+    case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1058, __c33, 2)));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          autocomplete: S.optional(S.NullOr(S.String)),
+          checked: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          children: S.optional(S.NullOr(__S(1057, __c33, 1))),
+          description: S.optional(S.NullOr(S.String)),
+          disabled: S.optional(S.NullOr(S.Boolean)),
+          expanded: S.optional(S.NullOr(S.Boolean)),
+          focused: S.optional(S.NullOr(S.Boolean)),
+          haspopup: S.optional(S.NullOr(S.String)),
+          invalid: S.optional(S.NullOr(S.String)),
+          keyshortcuts: S.optional(S.NullOr(S.String)),
+          level: S.optional(S.NullOr(S.Number)),
+          modal: S.optional(S.NullOr(S.Boolean)),
+          multiline: S.optional(S.NullOr(S.Boolean)),
+          multiselectable: S.optional(S.NullOr(S.Boolean)),
+          name: S.optional(S.NullOr(S.String)),
+          orientation: S.optional(S.NullOr(S.String)),
+          pressed: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          readonly: S.optional(S.NullOr(S.Boolean)),
+          required: S.optional(S.NullOr(S.Boolean)),
+          role: S.String,
+          roledescription: S.optional(S.NullOr(S.String)),
+          selected: S.optional(S.NullOr(S.Boolean)),
+          value: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          valuemax: S.optional(S.NullOr(S.Number)),
+          valuemin: S.optional(S.NullOr(S.Number)),
+          valuetext: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BrapiSerializedAXNode" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.String),
+          id: S.optional(S.String),
+          type: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAccessibilityTreeRequestAddScriptTagItem" });
+    case 1:
+      return S.Array(__S(1120, __c35, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAccessibilityTreeRequestAddStyleTagItem" });
+    case 3:
+      return S.Array(__S(1122, __c35, 2));
+    case 4:
+      return S.Union([
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+      ]);
+    case 5:
+      return S.Array(__S(1124, __c35, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.String.pipe(T.SensitiveValue({})),
+          username: S.String,
+        }),
+      ).annotate({ identifier: "CreateAccessibilityTreeRequestAuthenticate" });
+    case 7:
+      return S.Union([S.String, S.String, S.String]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+          expires: S.optional(S.Number),
+          httpOnly: S.optional(S.Boolean),
+          name: S.String,
+          partitionKey: S.optional(S.String),
+          path: S.optional(S.String),
+          priority: S.optional(__S(1127, __c35, 7)),
+          sameParty: S.optional(S.Boolean),
+          sameSite: S.optional(__S(1127, __c35, 7)),
+          secure: S.optional(S.Boolean),
+          sourcePort: S.optional(S.Number),
+          sourceScheme: S.optional(__S(1127, __c35, 7)),
+          url: S.optional(S.String),
+          value: S.String,
+        }),
+      ).annotate({ identifier: "CreateAccessibilityTreeRequestCookiesItem" });
+    case 9:
+      return S.Array(__S(1128, __c35, 8));
+    case 10:
+      return S.Union([S.String, S.String, S.String, S.String]);
+    case 11:
+      return S.Array(__S(1130, __c35, 10));
+    case 12:
+      return S.Union([S.String, S.String, S.String, S.String, __S(1131, __c35, 11)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          referer: S.optional(S.String),
+          referrerPolicy: S.optional(S.String),
+          timeout: S.optional(S.Number),
+          waitUntil: S.optional(__S(1132, __c35, 12)),
+        }),
+      ).annotate({ identifier: "CreateAccessibilityTreeRequestGotoOptions" });
+    case 14:
+      return S.Record(S.String, S.String);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          deviceScaleFactor: S.optional(S.Number),
+          hasTouch: S.optional(S.Boolean),
+          height: S.Number,
+          isLandscape: S.optional(S.Boolean),
+          isMobile: S.optional(S.Boolean),
+          width: S.Number,
+        }),
+      ).annotate({ identifier: "CreateAccessibilityTreeRequestViewport" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          hidden: S.optional(S.Boolean),
+          selector: S.String,
+          timeout: S.optional(S.Number),
+          visible: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateAccessibilityTreeRequestWaitForSelector" });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3865,9 +5710,31 @@ function __c26(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDevtoolSessionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          closeReason: S.optional(S.NullOr(S.Number)),
+          closeReasonText: S.optional(S.NullOr(S.String)),
+          connectionEndTime: S.optional(S.NullOr(S.Number)),
+          connectionId: S.optional(S.NullOr(S.String)),
+          connectionStartTime: S.optional(S.NullOr(S.Number)),
+          devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
+          endTime: S.optional(S.NullOr(S.Number)),
+          lastUpdated: S.optional(S.NullOr(S.Number)),
+          sessionId: S.String,
+          startTime: S.optional(S.NullOr(S.Number)),
+          webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListDevtoolSessionsResponseBodyItem" });
+    case 2:
+      return S.Array(__S(1153, __c36, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(1154, __c36, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDevtoolSessionsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3885,37 +5752,35 @@ function __c27(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolDevtoolBrowserRequest" });
     case 1:
-      return S.Array(__S(608, __c38, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
+          commands: S.optional(S.NullOr(__S(864, __c27, 0))),
+          dependencies: S.optional(S.NullOr(__S(1088, __c34, 0))),
           domain: S.String,
-          commands: S.optional(S.NullOr(__S(433, __c27, 1))),
-          dependencies: S.optional(S.NullOr(__S(528, __c33, 0))),
-          events: S.optional(S.NullOr(__S(433, __c27, 1))),
+          events: S.optional(S.NullOr(__S(864, __c27, 0))),
           experimental: S.optional(S.NullOr(S.Boolean)),
-          types: S.optional(S.NullOr(__S(433, __c27, 1))),
+          types: S.optional(S.NullOr(__S(864, __c27, 0))),
         }),
-      ).annotate({ identifier: "DevtoolsBrowserProtocolResponseDomainsItem" });
+      ).annotate({ identifier: "ProtocolDevtoolBrowserResponseDomainsItem" });
+    case 2:
+      return S.Array(__S(1185, __c37, 1));
     case 3:
-      return S.Array(__S(434, __c27, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           major: S.String,
           minor: S.String,
         }),
-      ).annotate({ identifier: "DevtoolsBrowserProtocolResponseVersion" });
-    case 5:
+      ).annotate({ identifier: "ProtocolDevtoolBrowserResponseVersion" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(435, __c27, 3),
-          version: S.optional(S.NullOr(__S(436, __c27, 4))),
+          domains: __S(1186, __c37, 2),
+          version: S.optional(S.NullOr(__S(1187, __c37, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolDevtoolBrowserResponse" });
   }
 }
-function __c28(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3945,223 +5810,33 @@ function __c28(j: number): any {
       ).annotate({ identifier: "VersionDevtoolBrowserResponse" });
   }
 }
-function __c29(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          browser: S.optional(S.String.pipe(T.Query())),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.optional(S.String),
-          actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
-          bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(551, __c34, 7)),
-          emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
-          html: S.optional(S.String),
-          interestingOnly: S.optional(S.Boolean),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
-          root: S.optional(S.String),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
-          setJavaScriptEnabled: S.optional(S.Boolean),
-          userAgent: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
-          waitForTimeout: S.optional(S.Number),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/browser-rendering/accessibilityTree",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAccessibilityTreeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accessibilityTree: __S(497, __c31, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAccessibilityTreeResponse" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([S.String, S.Number]);
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([S.String, S.Boolean]);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.String,
-          autocomplete: S.optional(S.NullOr(S.String)),
-          checked: S.optional(S.NullOr(__S(496, __c31, 0))),
-          children: S.optional(S.NullOr(__S(512, __c32, 0))),
-          description: S.optional(S.NullOr(S.String)),
-          disabled: S.optional(S.NullOr(S.Boolean)),
-          expanded: S.optional(S.NullOr(S.Boolean)),
-          focused: S.optional(S.NullOr(S.Boolean)),
-          haspopup: S.optional(S.NullOr(S.String)),
-          invalid: S.optional(S.NullOr(S.String)),
-          keyshortcuts: S.optional(S.NullOr(S.String)),
-          level: S.optional(S.NullOr(S.Number)),
-          modal: S.optional(S.NullOr(S.Boolean)),
-          multiline: S.optional(S.NullOr(S.Boolean)),
-          multiselectable: S.optional(S.NullOr(S.Boolean)),
-          name: S.optional(S.NullOr(S.String)),
-          orientation: S.optional(S.NullOr(S.String)),
-          pressed: S.optional(S.NullOr(__S(496, __c31, 0))),
-          readonly: S.optional(S.NullOr(S.Boolean)),
-          required: S.optional(S.NullOr(S.Boolean)),
-          roledescription: S.optional(S.NullOr(S.String)),
-          selected: S.optional(S.NullOr(S.Boolean)),
-          value: S.optional(S.NullOr(__S(480, __c30, 0))),
-          valuemax: S.optional(S.NullOr(S.Number)),
-          valuemin: S.optional(S.NullOr(S.Number)),
-          valuetext: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateAccessibilityTreeResponseAccessibilityTree" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          content: S.optional(S.String),
-          type: S.optional(S.String),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAccessibilityTreeRequestAddScriptTagItem" });
-    case 1:
-      return S.Array(__S(544, __c34, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.String),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAccessibilityTreeRequestAddStyleTagItem" });
-    case 3:
-      return S.Array(__S(546, __c34, 2));
-    case 4:
-      return S.Array(S.String);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          password: S.String.pipe(T.SensitiveValue({})),
-          username: S.String,
-        }),
-      ).annotate({ identifier: "CreateAccessibilityTreeRequestAuthenticate" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          value: S.String,
-          domain: S.optional(S.String),
-          expires: S.optional(S.Number),
-          httpOnly: S.optional(S.Boolean),
-          partitionKey: S.optional(S.String),
-          path: S.optional(S.String),
-          priority: S.optional(S.String),
-          sameParty: S.optional(S.Boolean),
-          sameSite: S.optional(S.String),
-          secure: S.optional(S.Boolean),
-          sourcePort: S.optional(S.Number),
-          sourceScheme: S.optional(S.String),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAccessibilityTreeRequestCookiesItem" });
-    case 7:
-      return S.Array(__S(550, __c34, 6));
-    case 8:
-      return S.Union([S.String, __S(548, __c34, 4)]);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(552, __c34, 8)),
-        }),
-      ).annotate({ identifier: "CreateAccessibilityTreeRequestGotoOptions" });
-    case 10:
-      return S.Record(S.String, S.String);
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          height: S.Number,
-          width: S.Number,
-          deviceScaleFactor: S.optional(S.Number),
-          hasTouch: S.optional(S.Boolean),
-          isLandscape: S.optional(S.Boolean),
-          isMobile: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateAccessibilityTreeRequestViewport" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          selector: S.String,
-          hidden: S.optional(S.Boolean),
-          timeout: S.optional(S.Number),
-          visible: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateAccessibilityTreeRequestWaitForSelector" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
           browser: S.optional(S.String.pipe(T.Query())),
-          cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(551, __c34, 7)),
+          cookies: S.optional(__S(1129, __c35, 9)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
           setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
+          viewport: S.optional(__S(1135, __c35, 15)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -4175,7 +5850,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "CreateContentRequest" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4183,59 +5858,61 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreateContentResponse" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          customAi: S.optional(__S(625, __c39, 1).pipe(T.Body("custom_ai"))),
-          prompt: S.optional(S.String),
-          responseFormat: S.optional(__S(626, __c39, 2).pipe(T.Body("response_format"))),
-        }),
-      ).annotate({ identifier: "CrawlCreateRequestJsonOptions" });
+      return S.Array(__S(1127, __c35, 7));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          excludePatterns: S.optional(__S(528, __c33, 0)),
+          customAi: S.optional(__S(1409, __c44, 1).pipe(T.Body("custom_ai"))),
+          prompt: S.optional(S.String),
+          responseFormat: S.optional(__S(1410, __c44, 2).pipe(T.Body("response_format"))),
+        }),
+      ).annotate({ identifier: "CreateCrawlRequestJsonOptions" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          excludePatterns: S.optional(__S(1088, __c34, 0)),
           includeExternalLinks: S.optional(S.Boolean),
-          includePatterns: S.optional(__S(528, __c33, 0)),
+          includePatterns: S.optional(__S(1088, __c34, 0)),
           includeSubdomains: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "CrawlCreateRequestOptions" });
-    case 2:
+      ).annotate({ identifier: "CreateCrawlRequestOptions" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.String,
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
           bestAttempt: S.optional(S.Boolean),
           browser: S.optional(S.String),
-          contentUse: S.optional(S.String),
-          cookies: S.optional(__S(551, __c34, 7)),
-          crawlPurposes: S.optional(__S(548, __c34, 4)),
+          contentUse: S.optional(__S(1344, __c42, 0)),
+          cookies: S.optional(__S(1129, __c35, 9)),
+          crawlPurposes: S.optional(__S(1312, __c41, 0)),
           depth: S.optional(S.Number),
           emulateMediaType: S.optional(S.String),
-          formats: S.optional(__S(548, __c34, 4)),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
-          jsonOptions: S.optional(__S(592, __c37, 0)),
+          formats: S.optional(__S(1312, __c41, 0)),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
+          jsonOptions: S.optional(__S(1313, __c41, 1)),
           limit: S.optional(S.Number),
           maxAge: S.optional(S.Number),
           modifiedSince: S.optional(S.Number),
-          options: S.optional(__S(593, __c37, 1)),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
+          options: S.optional(__S(1314, __c41, 2)),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
           render: S.optional(S.Boolean),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
           setJavaScriptEnabled: S.optional(S.Boolean),
-          source: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
+          source: S.optional(__S(1127, __c35, 7)),
+          url: S.optional(S.String),
+          viewport: S.optional(__S(1135, __c35, 15)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -4249,51 +5926,57 @@ function __c37(j: number): any {
       ).annotate({ identifier: "CreateCrawlRequest" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.String]);
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c39(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          model: S.String,
           authorization: S.optional(S.String),
+          model: S.String,
         }),
-      ).annotate({ identifier: "CrawlCreateRequestJsonOptionsCustomAiItem" });
+      ).annotate({ identifier: "CreateCrawlRequestJsonOptionsCustomAiItem" });
     case 1:
-      return S.Array(__S(624, __c39, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          jsonSchema: S.optional(S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("json_schema"))),
           type: S.String,
-          jsonSchema: S.optional(__S(608, __c38, 0).pipe(T.Body("json_schema"))),
         }),
-      ).annotate({ identifier: "CrawlCreateRequestJsonOptionsResponseFormat" });
+      ).annotate({ identifier: "CreateCrawlRequestJsonOptionsResponseFormat" });
   }
 }
-function __c40(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedDomains: S.optional(__S(528, __c33, 0)),
-          allowedDomainSets: S.optional(__S(528, __c33, 0)),
+          allowedDomainSets: S.optional(__S(1088, __c34, 0)),
+          allowedDomains: S.optional(__S(1088, __c34, 0)),
         }),
-      ).annotate({ identifier: "DevtoolsBrowserCreateRequestGuardrails" });
+      ).annotate({ identifier: "CreateDevtoolBrowserRequestGuardrails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           keepAlive: S.optional(S.Number.pipe(T.Query("keep_alive"))),
           lab: S.optional(S.Boolean.pipe(T.Query())),
+          targets: S.optional(S.Boolean.pipe(T.Query())),
           liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
           recording: S.optional(S.Boolean.pipe(T.Query())),
-          targets: S.optional(S.Boolean.pipe(T.Query())),
-          guardrails: S.optional(__S(640, __c40, 0)),
+          guardrails: S.optional(__S(1440, __c45, 0)),
         })
           .pipe(
             T.Http({
@@ -4313,15 +5996,15 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CreateDevtoolBrowserResponse" });
   }
 }
-function __c41(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           sessionId: S.String.pipe(T.Label("session_id")),
-          liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
+          liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -4334,23 +6017,23 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CreateDevtoolBrowserTargetRequest" });
   }
 }
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
-          url: S.String,
           description: S.optional(S.NullOr(S.String)),
           devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
+          id: S.String,
           title: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
           webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDevtoolBrowserTargetResponse" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4364,7 +6047,7 @@ function __c43(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           sessionId: S.String.pipe(T.Label("session_id")),
           expiresInMs: S.optional(S.Number),
-          guardrails: S.optional(__S(688, __c43, 0)),
+          guardrails: S.optional(__S(1536, __c48, 0)),
           mode: S.optional(S.String),
           targetId: S.optional(S.String),
         })
@@ -4380,51 +6063,51 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          guardrails: S.optional(S.NullOr(__S(1536, __c48, 0))),
           mode: S.String,
-          guardrails: S.optional(S.NullOr(__S(688, __c43, 0))),
         }),
       ).annotate({ identifier: "CreateDevtoolsBrowserLiveViewResponseOptions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           devtoolsFrontendUrl: S.String,
-          options: __S(690, __c43, 2),
+          id: S.String,
+          options: __S(1538, __c48, 2),
           webSocketDebuggerUrl: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDevtoolsBrowserLiveViewResponse" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          browser: S.optional(S.String.pipe(T.Query())),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          url: S.optional(S.String),
+          browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(545, __c34, 1)),
-          addStyleTag: S.optional(__S(547, __c34, 3)),
-          allowRequestPattern: S.optional(__S(528, __c33, 0)),
-          allowResourceTypes: S.optional(__S(548, __c34, 4)),
-          authenticate: S.optional(__S(549, __c34, 5)),
+          addScriptTag: S.optional(__S(1121, __c35, 1)),
+          addStyleTag: S.optional(__S(1123, __c35, 3)),
+          allowRequestPattern: S.optional(__S(1088, __c34, 0)),
+          allowResourceTypes: S.optional(__S(1125, __c35, 5)),
+          authenticate: S.optional(__S(1126, __c35, 6)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(551, __c34, 7)),
-          customAi: S.optional(__S(625, __c39, 1).pipe(T.Body("custom_ai"))),
+          cookies: S.optional(__S(1129, __c35, 9)),
+          customAi: S.optional(__S(1409, __c44, 1).pipe(T.Body("custom_ai"))),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(553, __c34, 9)),
+          gotoOptions: S.optional(__S(1133, __c35, 13)),
           html: S.optional(S.String),
           prompt: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
-          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
-          responseFormat: S.optional(__S(626, __c39, 2).pipe(T.Body("response_format"))),
-          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
+          rejectRequestPattern: S.optional(__S(1088, __c34, 0)),
+          rejectResourceTypes: S.optional(__S(1125, __c35, 5)),
+          responseFormat: S.optional(__S(1410, __c44, 2).pipe(T.Body("response_format"))),
+          setExtraHTTPHeaders: S.optional(__S(1134, __c35, 14)),
           setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(555, __c34, 11)),
-          waitForSelector: S.optional(__S(556, __c34, 12)),
+          viewport: S.optional(__S(1135, __c35, 15)),
+          waitForSelector: S.optional(__S(1136, __c35, 16)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -4436,9 +6119,19 @@ function __c44(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateJsonRequest" });
-    case 1:
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
-        __S(608, __c38, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1600, __c50, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateJsonResponse" });
   }
 }

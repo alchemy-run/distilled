@@ -8,7 +8,7 @@
         "type": "structure",
         "members": {
           "mode": {
-            "target": "com.cloudflare.workers#ScriptsUpdateResponsePlacementCase7Mode",
+            "target": "com.cloudflare.workers#WorkersPlacementInfoCase7Mode",
             "traits": {
               "smithy.api#documentation": "Targeted placement mode (no target echoed).",
               "smithy.api#required": {}
@@ -19,7 +19,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#ScriptsUpdateResponsePlacement/members/case8",
+      "path": "/shapes/com.cloudflare.workers#WorkersPlacementInfo/members/case8",
       "value": {
         "target": "com.cloudflare.workers#ScriptsUpdateResponsePlacementCase8"
       }

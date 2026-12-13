@@ -2,24 +2,9 @@
   "description": "Align addressing#PrefixesServiceBindingsList with distilled cloudflare/addressing listPrefixServiceBindings",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.addressing#PrefixesServiceBindingsList",
-      "path": "/shapes/com.cloudflare.addressing#ListPrefixServiceBindings"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.addressing#PrefixesServiceBindingsListRequest",
-      "path": "/shapes/com.cloudflare.addressing#ListPrefixServiceBindingsRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.addressing#ListPrefixServiceBindings/input/target",
       "value": "com.cloudflare.addressing#ListPrefixServiceBindingsRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.addressing#PrefixesServiceBindingsListResponse",
-      "path": "/shapes/com.cloudflare.addressing#ListPrefixServiceBindingsResponse"
     },
     {
       "op": "replace",

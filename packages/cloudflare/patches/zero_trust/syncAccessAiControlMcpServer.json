@@ -2,24 +2,9 @@
   "description": "Align MCP server sync operation and its API errors",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#AccessAiControlsMcpServersSync",
-      "path": "/shapes/com.cloudflare.zero_trust#SyncAccessAiControlMcpServer"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#AccessAiControlsMcpServersSyncRequest",
-      "path": "/shapes/com.cloudflare.zero_trust#SyncAccessAiControlMcpServerRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#SyncAccessAiControlMcpServer/input/target",
       "value": "com.cloudflare.zero_trust#SyncAccessAiControlMcpServerRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zero_trust#AccessAiControlsMcpServersSyncResponse",
-      "path": "/shapes/com.cloudflare.zero_trust#SyncAccessAiControlMcpServerResponse"
     },
     {
       "op": "replace",

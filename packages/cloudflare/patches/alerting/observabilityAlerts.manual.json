@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestAlertType/members/WORKERS_OBSERVABILITY_ALERT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/WORKERS_OBSERVABILITY_ALERT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -13,7 +13,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestAlertType/members/WORKERS_OBSERVABILITY_ALERT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/WORKERS_OBSERVABILITY_ALERT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -23,7 +23,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseAlertType/members/WORKERS_OBSERVABILITY_ALERT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/WORKERS_OBSERVABILITY_ALERT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -33,7 +33,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemAlertType/members/WORKERS_OBSERVABILITY_ALERT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/WORKERS_OBSERVABILITY_ALERT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -43,7 +43,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestAlertType/members/WORKERS_OBSERVABILITY_REAL_TIME_ISSUE",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/WORKERS_OBSERVABILITY_REAL_TIME_ISSUE",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -53,7 +53,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestAlertType/members/WORKERS_OBSERVABILITY_REAL_TIME_ISSUE",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/WORKERS_OBSERVABILITY_REAL_TIME_ISSUE",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -63,7 +63,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseAlertType/members/WORKERS_OBSERVABILITY_REAL_TIME_ISSUE",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/WORKERS_OBSERVABILITY_REAL_TIME_ISSUE",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -73,7 +73,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemAlertType/members/WORKERS_OBSERVABILITY_REAL_TIME_ISSUE",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/WORKERS_OBSERVABILITY_REAL_TIME_ISSUE",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -83,7 +83,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestAlertType/members/LOG_EXPLORER_SCHEDULED_QUERY_RESULTS_ALERT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/LOG_EXPLORER_SCHEDULED_QUERY_RESULTS_ALERT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -93,7 +93,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestAlertType/members/LOG_EXPLORER_SCHEDULED_QUERY_RESULTS_ALERT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/LOG_EXPLORER_SCHEDULED_QUERY_RESULTS_ALERT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -103,7 +103,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseAlertType/members/LOG_EXPLORER_SCHEDULED_QUERY_RESULTS_ALERT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/LOG_EXPLORER_SCHEDULED_QUERY_RESULTS_ALERT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -113,7 +113,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemAlertType/members/LOG_EXPLORER_SCHEDULED_QUERY_RESULTS_ALERT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/LOG_EXPLORER_SCHEDULED_QUERY_RESULTS_ALERT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -123,7 +123,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestAlertType/members/LOG_EXPLORER_INGEST_RATE_LIMIT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/LOG_EXPLORER_INGEST_RATE_LIMIT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -133,7 +133,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestAlertType/members/LOG_EXPLORER_INGEST_RATE_LIMIT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/LOG_EXPLORER_INGEST_RATE_LIMIT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -143,7 +143,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseAlertType/members/LOG_EXPLORER_INGEST_RATE_LIMIT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/LOG_EXPLORER_INGEST_RATE_LIMIT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -153,7 +153,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemAlertType/members/LOG_EXPLORER_INGEST_RATE_LIMIT",
+      "path": "/shapes/com.cloudflare.alerting#AaaAlertType/members/LOG_EXPLORER_INGEST_RATE_LIMIT",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {
@@ -173,7 +173,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestFilters/members/alert_trigger_preferences_operator",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_operator",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesCreateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -183,7 +183,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestFilters/members/alert_trigger_preferences_short_window",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_short_window",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesCreateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -193,7 +193,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestFilters/members/alert_trigger_preferences_long_window",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_long_window",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesCreateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -203,7 +203,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestFilters/members/alert_trigger_preferences_minimum_threshold",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_minimum_threshold",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesCreateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -213,7 +213,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestFilters/members/source",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/source",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesCreateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -223,7 +223,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesCreateRequestFilters/members/execution_interval",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/execution_interval",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesCreateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -243,7 +243,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestFilters/members/alert_trigger_preferences_operator",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_operator",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesUpdateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -253,7 +253,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestFilters/members/alert_trigger_preferences_short_window",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_short_window",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesUpdateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -263,7 +263,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestFilters/members/alert_trigger_preferences_long_window",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_long_window",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesUpdateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -273,7 +273,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestFilters/members/alert_trigger_preferences_minimum_threshold",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_minimum_threshold",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesUpdateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -283,7 +283,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestFilters/members/source",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/source",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesUpdateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -293,7 +293,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesUpdateRequestFilters/members/execution_interval",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/execution_interval",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesUpdateRequestFiltersCustomAnalyticsList",
         "traits": {
@@ -313,7 +313,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseFilters/members/alert_trigger_preferences_operator",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_operator",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesGetResponseFiltersCustomAnalyticsList",
         "traits": {
@@ -323,7 +323,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseFilters/members/alert_trigger_preferences_short_window",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_short_window",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesGetResponseFiltersCustomAnalyticsList",
         "traits": {
@@ -333,7 +333,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseFilters/members/alert_trigger_preferences_long_window",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_long_window",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesGetResponseFiltersCustomAnalyticsList",
         "traits": {
@@ -343,7 +343,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseFilters/members/alert_trigger_preferences_minimum_threshold",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_minimum_threshold",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesGetResponseFiltersCustomAnalyticsList",
         "traits": {
@@ -353,7 +353,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseFilters/members/source",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/source",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesGetResponseFiltersCustomAnalyticsList",
         "traits": {
@@ -363,7 +363,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesGetResponseFilters/members/execution_interval",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/execution_interval",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesGetResponseFiltersCustomAnalyticsList",
         "traits": {
@@ -383,7 +383,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemFilters/members/alert_trigger_preferences_operator",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_operator",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesListResultItemFiltersCustomAnalyticsList",
         "traits": {
@@ -393,7 +393,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemFilters/members/alert_trigger_preferences_short_window",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_short_window",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesListResultItemFiltersCustomAnalyticsList",
         "traits": {
@@ -403,7 +403,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemFilters/members/alert_trigger_preferences_long_window",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_long_window",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesListResultItemFiltersCustomAnalyticsList",
         "traits": {
@@ -413,7 +413,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemFilters/members/alert_trigger_preferences_minimum_threshold",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/alert_trigger_preferences_minimum_threshold",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesListResultItemFiltersCustomAnalyticsList",
         "traits": {
@@ -423,7 +423,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemFilters/members/source",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/source",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesListResultItemFiltersCustomAnalyticsList",
         "traits": {
@@ -433,7 +433,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.alerting#PoliciesListResultItemFilters/members/execution_interval",
+      "path": "/shapes/com.cloudflare.alerting#AaaFilters/members/execution_interval",
       "value": {
         "target": "com.cloudflare.alerting#PoliciesListResultItemFiltersCustomAnalyticsList",
         "traits": {

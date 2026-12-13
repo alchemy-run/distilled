@@ -13,24 +13,6 @@
         "totalCount": "total_count",
         "unsuccessfulKeys": "unsuccessful_keys"
       }
-    },
-    {
-      "op": "add",
-      "path": "/metadata/opAliases",
-      "value": [
-        {
-          "alias": "bulkDeleteNamespaceKeys",
-          "target": "bulkDeleteNamespaces"
-        },
-        {
-          "alias": "bulkGetNamespaceKeys",
-          "target": "bulkGetNamespaces"
-        },
-        {
-          "alias": "bulkPutNamespaceKeys",
-          "target": "bulkPutNamespaces"
-        }
-      ]
     }
   ]
 }

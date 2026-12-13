@@ -5,6 +5,7 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
 import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
+  CloudflareProtocol,
   CloudflarePaginatedProtocol,
   type CloudflareOpError,
   type CloudflareOpContext,
@@ -94,21 +95,20 @@ export interface ListNamespaceObjectsRequest {
   accountId: string;
   /** ID of the namespace. */
   id: string;
-  /** Opaque token indicating the position from which to continue when requesting the next set of records. A valid value for the cursor can be obtained from the cursors object in the result_info structure. */
-  cursor?: string | undefined;
   /** The number of objects to return. The cursor attribute may be used to iterate over the next batch of objects if there are more than the limit. */
   limit?: number | undefined;
+  /** Opaque token indicating the position from which to continue when requesting the next set of records. A valid value for the cursor can be obtained from the cursors object in the result_info structure. */
+  cursor?: string | undefined;
 }
-export interface NamespacesObjectsListResultItem {
-  /** ID of the Durable Object. */
-  id?: string | null | undefined;
+export interface WorkersObject {
   /** Whether the Durable Object has stored data. */
   hasStoredData?: boolean | null | undefined;
+  /** ID of the Durable Object. */
+  id?: string | null | undefined;
 }
-export type NamespacesObjectsListResultList = Array<NamespacesObjectsListResultItem>;
+export type ListNamespaceObjectsResponseBodyList = Array<WorkersObject>;
 export interface ListNamespaceObjectsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: NamespacesObjectsListResultList;
+  result: ListNamespaceObjectsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -128,9 +128,9 @@ export interface NamespacesListResultItemPreview {
   /** The Preview's name. */
   name?: string | null | undefined;
 }
-export interface NamespacesListResultItem {
-  id?: string | null | undefined;
+export interface WorkersNamespace {
   class?: string | null | undefined;
+  id?: string | null | undefined;
   name?: string | null | undefined;
   script?: string | null | undefined;
   useSqlite?: boolean | null | undefined;
@@ -139,25 +139,70 @@ export interface NamespacesListResultItem {
   /** The Worker Preview this namespace belongs to; absent for the script's own namespaces. `script` names the Preview's parent Worker. */
   preview?: NamespacesListResultItemPreview | null | undefined;
 }
-export type NamespacesListResultList = Array<NamespacesListResultItem>;
+export type ListNamespacesResponseBodyList = Array<WorkersNamespace>;
 export interface ListNamespacesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: NamespacesListResultList;
+  result: ListNamespacesResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
+}
+export type WorkersQueryParam = string | number;
+/** Values bound to the `?` placeholders in `sql`, in order. */
+export type WorkersQueryParamsList = Array<WorkersQueryParam>;
+export interface WorkersQuery {
+  /** Values bound to the `?` placeholders in `sql`, in order. */
+  params?: WorkersQueryParamsList | undefined;
+  sql: string;
+}
+export type NamespacesQueryRequestQueriesList = Array<WorkersQuery>;
+export type NamespacesQueryRequestJurisdiction = "fedramp" | "eu" | "none";
+export interface NamespacesQueryRequest {
+  /** Identifier. */
+  accountId: string;
+  /** ID of the namespace. */
+  id: string;
+  durableObjectId?: string | undefined;
+  queries?: NamespacesQueryRequestQueriesList | undefined;
+  durableObjectName?: string | undefined;
+  jurisdiction?: NamespacesQueryRequestJurisdiction | (string & {}) | undefined;
+}
+export type NamespacesQueryResponseResultsItemColumnsList = Array<string>;
+export interface NamespacesQueryResponseResultsItemMeta {
+  rowsRead?: number | null | undefined;
+  rowsWritten?: number | null | undefined;
+}
+export type WorkersQueryValueCase2List = Array<number>;
+/** A SQLite value. Blobs are returned as arrays of byte values. */
+export type WorkersQueryValue = string | number | WorkersQueryValueCase2List;
+export type NamespacesQueryResponseResultsItemRowsItemList = Array<WorkersQueryValue>;
+/** Each row lists its values in column order. */
+export type NamespacesQueryResponseResultsItemRowsList =
+  Array<NamespacesQueryResponseResultsItemRowsItemList>;
+export interface NamespacesQueryResponseResultsItem {
+  columns: NamespacesQueryResponseResultsItemColumnsList;
+  meta: NamespacesQueryResponseResultsItemMeta;
+  /** Each row lists its values in column order. */
+  rows: NamespacesQueryResponseResultsItemRowsList;
+}
+/** One entry per query, in request order. */
+export type NamespacesQueryResponseResultsList = Array<NamespacesQueryResponseResultsItem>;
+export interface NamespacesQueryResponse {
+  /** The error that stopped the queries. Omitted when every query succeeds. */
+  error?: string | null | undefined;
+  /** One entry per query, in request order. */
+  results: NamespacesQueryResponseResultsList;
 }
 export type ListNamespaceObjectsError =
   | NamespaceNotFound
   | InvalidIdentifier
   | MalformedParameter
   | CloudflareOpError;
-/** Returns the Durable Objects in a given Durable Object namespace. */
+/** List Objects in a Durable Object namespace Returns the Durable Objects in a given Durable Object namespace. */
 export const listNamespaceObjects: API.PaginatedOperationMethod<
   ListNamespaceObjectsRequest,
   ListNamespaceObjectsResponse,
   ListNamespaceObjectsError,
   CloudflareOpContext,
-  NamespacesObjectsListResultItem
+  WorkersObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<ListNamespaceObjectsRequest>,
@@ -179,17 +224,17 @@ export const listNamespaceObjects: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListNamespacesError = InvalidIdentifier | CloudflareOpError;
-/** Returns the Durable Object namespaces owned by an account. */
+/** List Durable Object Namespaces Returns the Durable Object namespaces owned by an account. */
 export const listNamespaces: API.PaginatedOperationMethod<
   ListNamespacesRequest,
   ListNamespacesResponse,
   ListNamespacesError,
   CloudflareOpContext,
-  NamespacesListResultItem
+  WorkersNamespace
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c1, 0) as any as S.Schema<ListNamespacesRequest>,
-    output: __S(12, __c1, 4) as any as S.Schema<ListNamespacesResponse>,
+    input: __S(16, __c1, 0) as any as S.Schema<ListNamespacesRequest>,
+    output: __S(20, __c1, 4) as any as S.Schema<ListNamespacesResponse>,
     errors: [InvalidIdentifier],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -207,6 +252,24 @@ export const listNamespaces: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type NamespacesQueryError = CloudflareOpError;
+/** Query a Durable Object Executes one or more SQL queries against a Durable Object. */
+export const namespacesQuery: API.OperationMethod<
+  NamespacesQueryRequest,
+  NamespacesQueryResponse,
+  NamespacesQueryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(36, __c2, 4) as any as S.Schema<NamespacesQueryRequest>,
+  output: __S(45, __c2, 13) as any as S.Schema<NamespacesQueryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "NamespacesQuery",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -215,8 +278,8 @@ function __c0(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -230,10 +293,10 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           hasStoredData: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "NamespacesObjectsListResultItem" });
+      ).annotate({ identifier: "WorkersObject" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
@@ -274,24 +337,94 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           class: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           script: S.optional(S.NullOr(S.String)),
           useSqlite: S.optional(S.NullOr(S.Boolean).pipe(T.Body("use_sqlite"))),
           dispatchNamespace: S.optional(S.NullOr(S.String).pipe(T.Body("dispatch_namespace"))),
-          preview: S.optional(S.NullOr(__S(9, __c1, 1))),
+          preview: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
-      ).annotate({ identifier: "NamespacesListResultItem" });
+      ).annotate({ identifier: "WorkersNamespace" });
     case 3:
-      return S.Array(__S(10, __c1, 2));
+      return S.Array(__S(18, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(11, __c1, 3).pipe(T.EnvelopePayload()),
+          result: __S(19, __c1, 3).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespacesResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+    case 1:
+      return S.Array(__S(32, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          params: S.optional(__S(33, __c2, 1)),
+          sql: S.String,
+        }),
+      ).annotate({ identifier: "WorkersQuery" });
+    case 3:
+      return S.Array(__S(34, __c2, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          id: S.String.pipe(T.Label()),
+          durableObjectId: S.optional(S.String.pipe(T.Body("durable_object_id"))),
+          queries: S.optional(__S(35, __c2, 3)),
+          durableObjectName: S.optional(S.String.pipe(T.Body("durable_object_name"))),
+          jurisdiction: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/workers/durable_objects/namespaces/{id}/query/v2",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "NamespacesQueryRequest" });
+    case 5:
+      return S.Array(S.String);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          rowsRead: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_read"))),
+          rowsWritten: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_written"))),
+        }),
+      ).annotate({ identifier: "NamespacesQueryResponseResultsItemMeta" });
+    case 7:
+      return S.Array(S.Number);
+    case 8:
+      return S.Union([S.String, S.Number, __S(39, __c2, 7)]);
+    case 9:
+      return S.Array(__S(40, __c2, 8));
+    case 10:
+      return S.Array(__S(41, __c2, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          columns: __S(37, __c2, 5),
+          meta: __S(38, __c2, 6),
+          rows: __S(42, __c2, 10),
+        }),
+      ).annotate({ identifier: "NamespacesQueryResponseResultsItem" });
+    case 12:
+      return S.Array(__S(43, __c2, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(S.NullOr(S.String)),
+          results: __S(44, __c2, 12),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "NamespacesQueryResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

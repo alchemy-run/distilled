@@ -2,24 +2,9 @@
   "description": "Align flagship#AppsFlagsList with distilled cloudflare/flagship listAppFlags",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.flagship#AppsFlagsList",
-      "path": "/shapes/com.cloudflare.flagship#ListAppFlags"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.flagship#AppsFlagsListRequest",
-      "path": "/shapes/com.cloudflare.flagship#ListAppFlagsRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.flagship#ListAppFlags/input/target",
       "value": "com.cloudflare.flagship#ListAppFlagsRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.flagship#AppsFlagsListResponse",
-      "path": "/shapes/com.cloudflare.flagship#ListAppFlagsResponse"
     },
     {
       "op": "replace",

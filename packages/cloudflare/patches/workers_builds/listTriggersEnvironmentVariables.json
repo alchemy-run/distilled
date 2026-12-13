@@ -44,7 +44,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers_builds#TriggersEnvironmentVariablesListResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.workers_builds#ListTriggersEnvironmentVariablesResponse/members/result/target",
       "value": "com.cloudflare.workers_builds#ListTriggersEnvironmentVariablesResultMap"
     }
   ]

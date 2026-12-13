@@ -2,24 +2,9 @@
   "description": "Align r2#SuperSlurperJobsList with distilled cloudflare/r2 listSuperSlurperJobs",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2#SuperSlurperJobsList",
-      "path": "/shapes/com.cloudflare.r2#ListSuperSlurperJobs"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2#SuperSlurperJobsListRequest",
-      "path": "/shapes/com.cloudflare.r2#ListSuperSlurperJobsRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.r2#ListSuperSlurperJobs/input/target",
       "value": "com.cloudflare.r2#ListSuperSlurperJobsRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.r2#SuperSlurperJobsListResponse",
-      "path": "/shapes/com.cloudflare.r2#ListSuperSlurperJobsResponse"
     },
     {
       "op": "replace",

@@ -54,471 +54,573 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface DismissInsightForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
-  accountId: string;
-  issueId: string;
-  dismiss?: boolean | undefined;
-}
-export interface DismissInsightForAccountResponse {}
-export interface DismissInsightForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
-  zoneId: string;
-  issueId: string;
-  dismiss?: boolean | undefined;
-}
-export interface DismissInsightForZoneResponse {}
-export type InsightsClassGetRequestIssueClassList = Array<string>;
-export type InsightsClassGetRequestIssueClassNeqList = Array<string>;
-export type InsightsClassGetRequestIssueTypeList = Array<string>;
-export type InsightsClassGetRequestIssueTypeNeqList = Array<string>;
-export type InsightsClassGetRequestProductList = Array<string>;
-export type InsightsClassGetRequestProductNeqList = Array<string>;
-export type InsightsClassGetRequestSeverityList = Array<string>;
-export type InsightsClassGetRequestSeverityNeqList = Array<string>;
-export type InsightsClassGetRequestSource = "cloudflare" | "riskrecon";
-export type InsightsClassGetRequestSourceList = Array<
-  InsightsClassGetRequestSource | (string & {})
->;
-export type InsightsClassGetRequestSubjectList = Array<string>;
-export type InsightsClassGetRequestSubjectNeqList = Array<string>;
-export interface GetInsightClassForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
-  accountId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: InsightsClassGetRequestIssueClassList | undefined;
-  issueClassNeq?: InsightsClassGetRequestIssueClassNeqList | undefined;
-  issueType?: InsightsClassGetRequestIssueTypeList | undefined;
-  issueTypeNeq?: InsightsClassGetRequestIssueTypeNeqList | undefined;
-  product?: InsightsClassGetRequestProductList | undefined;
-  productNeq?: InsightsClassGetRequestProductNeqList | undefined;
-  severity?: InsightsClassGetRequestSeverityList | undefined;
-  severityNeq?: InsightsClassGetRequestSeverityNeqList | undefined;
-  source?: InsightsClassGetRequestSourceList | undefined;
-  subject?: InsightsClassGetRequestSubjectList | undefined;
-  subjectNeq?: InsightsClassGetRequestSubjectNeqList | undefined;
-}
-export interface InsightsClassGetResultItem {
-  count?: number | null | undefined;
-  value?: string | null | undefined;
-}
-export type InsightsClassGetResultList = Array<InsightsClassGetResultItem>;
-export type GetInsightClassResponse = InsightsClassGetResultList;
-export interface GetInsightClassForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
-  zoneId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: InsightsClassGetRequestIssueClassList | undefined;
-  issueClassNeq?: InsightsClassGetRequestIssueClassNeqList | undefined;
-  issueType?: InsightsClassGetRequestIssueTypeList | undefined;
-  issueTypeNeq?: InsightsClassGetRequestIssueTypeNeqList | undefined;
-  product?: InsightsClassGetRequestProductList | undefined;
-  productNeq?: InsightsClassGetRequestProductNeqList | undefined;
-  severity?: InsightsClassGetRequestSeverityList | undefined;
-  severityNeq?: InsightsClassGetRequestSeverityNeqList | undefined;
-  source?: InsightsClassGetRequestSourceList | undefined;
-  subject?: InsightsClassGetRequestSubjectList | undefined;
-  subjectNeq?: InsightsClassGetRequestSubjectNeqList | undefined;
-}
-export interface GetInsightContextRequest {
-  /** Identifier. */
-  accountId: string;
-  issueId: string;
-}
-export type InsightsContextGetResultMap = { [key: string]: unknown | undefined };
-export type GetInsightContextResponse = InsightsContextGetResultMap;
-export type InsightsSeverityGetRequestIssueClassList = Array<string>;
-export type InsightsSeverityGetRequestIssueClassNeqList = Array<string>;
-export type InsightsSeverityGetRequestIssueTypeList = Array<string>;
-export type InsightsSeverityGetRequestIssueTypeNeqList = Array<string>;
-export type InsightsSeverityGetRequestProductList = Array<string>;
-export type InsightsSeverityGetRequestProductNeqList = Array<string>;
-export type InsightsSeverityGetRequestSeverityList = Array<string>;
-export type InsightsSeverityGetRequestSeverityNeqList = Array<string>;
-export type InsightsSeverityGetRequestSource = "cloudflare" | "riskrecon";
-export type InsightsSeverityGetRequestSourceList = Array<
-  InsightsSeverityGetRequestSource | (string & {})
->;
-export type InsightsSeverityGetRequestSubjectList = Array<string>;
-export type InsightsSeverityGetRequestSubjectNeqList = Array<string>;
-export interface GetInsightSeverityForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
-  accountId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: InsightsSeverityGetRequestIssueClassList | undefined;
-  issueClassNeq?: InsightsSeverityGetRequestIssueClassNeqList | undefined;
-  issueType?: InsightsSeverityGetRequestIssueTypeList | undefined;
-  issueTypeNeq?: InsightsSeverityGetRequestIssueTypeNeqList | undefined;
-  product?: InsightsSeverityGetRequestProductList | undefined;
-  productNeq?: InsightsSeverityGetRequestProductNeqList | undefined;
-  severity?: InsightsSeverityGetRequestSeverityList | undefined;
-  severityNeq?: InsightsSeverityGetRequestSeverityNeqList | undefined;
-  source?: InsightsSeverityGetRequestSourceList | undefined;
-  subject?: InsightsSeverityGetRequestSubjectList | undefined;
-  subjectNeq?: InsightsSeverityGetRequestSubjectNeqList | undefined;
-}
-export type InsightsSeverityGetResultItem = InsightsClassGetResultItem;
-export type InsightsSeverityGetResultList = Array<InsightsClassGetResultItem>;
-export type GetInsightSeverityResponse = InsightsSeverityGetResultList;
-export interface GetInsightSeverityForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
-  zoneId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: InsightsSeverityGetRequestIssueClassList | undefined;
-  issueClassNeq?: InsightsSeverityGetRequestIssueClassNeqList | undefined;
-  issueType?: InsightsSeverityGetRequestIssueTypeList | undefined;
-  issueTypeNeq?: InsightsSeverityGetRequestIssueTypeNeqList | undefined;
-  product?: InsightsSeverityGetRequestProductList | undefined;
-  productNeq?: InsightsSeverityGetRequestProductNeqList | undefined;
-  severity?: InsightsSeverityGetRequestSeverityList | undefined;
-  severityNeq?: InsightsSeverityGetRequestSeverityNeqList | undefined;
-  source?: InsightsSeverityGetRequestSourceList | undefined;
-  subject?: InsightsSeverityGetRequestSubjectList | undefined;
-  subjectNeq?: InsightsSeverityGetRequestSubjectNeqList | undefined;
-}
-export type InsightsTypeGetRequestIssueClassList = Array<string>;
-export type InsightsTypeGetRequestIssueClassNeqList = Array<string>;
-export type InsightsTypeGetRequestIssueTypeList = Array<string>;
-export type InsightsTypeGetRequestIssueTypeNeqList = Array<string>;
-export type InsightsTypeGetRequestProductList = Array<string>;
-export type InsightsTypeGetRequestProductNeqList = Array<string>;
-export type InsightsTypeGetRequestSeverityList = Array<string>;
-export type InsightsTypeGetRequestSeverityNeqList = Array<string>;
-export type InsightsTypeGetRequestSource = "cloudflare" | "riskrecon";
-export type InsightsTypeGetRequestSourceList = Array<InsightsTypeGetRequestSource | (string & {})>;
-export type InsightsTypeGetRequestSubjectList = Array<string>;
-export type InsightsTypeGetRequestSubjectNeqList = Array<string>;
-export interface GetInsightTypeForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
-  accountId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: InsightsTypeGetRequestIssueClassList | undefined;
-  issueClassNeq?: InsightsTypeGetRequestIssueClassNeqList | undefined;
-  issueType?: InsightsTypeGetRequestIssueTypeList | undefined;
-  issueTypeNeq?: InsightsTypeGetRequestIssueTypeNeqList | undefined;
-  product?: InsightsTypeGetRequestProductList | undefined;
-  productNeq?: InsightsTypeGetRequestProductNeqList | undefined;
-  severity?: InsightsTypeGetRequestSeverityList | undefined;
-  severityNeq?: InsightsTypeGetRequestSeverityNeqList | undefined;
-  source?: InsightsTypeGetRequestSourceList | undefined;
-  subject?: InsightsTypeGetRequestSubjectList | undefined;
-  subjectNeq?: InsightsTypeGetRequestSubjectNeqList | undefined;
-}
-export type InsightsTypeGetResultItem = InsightsClassGetResultItem;
-export type InsightsTypeGetResultList = Array<InsightsClassGetResultItem>;
-export type GetInsightTypeResponse = InsightsTypeGetResultList;
-export interface GetInsightTypeForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
-  zoneId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: InsightsTypeGetRequestIssueClassList | undefined;
-  issueClassNeq?: InsightsTypeGetRequestIssueClassNeqList | undefined;
-  issueType?: InsightsTypeGetRequestIssueTypeList | undefined;
-  issueTypeNeq?: InsightsTypeGetRequestIssueTypeNeqList | undefined;
-  product?: InsightsTypeGetRequestProductList | undefined;
-  productNeq?: InsightsTypeGetRequestProductNeqList | undefined;
-  severity?: InsightsTypeGetRequestSeverityList | undefined;
-  severityNeq?: InsightsTypeGetRequestSeverityNeqList | undefined;
-  source?: InsightsTypeGetRequestSourceList | undefined;
-  subject?: InsightsTypeGetRequestSubjectList | undefined;
-  subjectNeq?: InsightsTypeGetRequestSubjectNeqList | undefined;
-}
-export interface GetStateRequest {
-  /** Identifier. */
-  accountId: string;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetStateResponse {
-  /** Whether the account was recently reactivated from a dormant state (used to show the reactivation banner). */
-  recentDormantReactivation: boolean;
-  /** Whether on-demand and scheduled scans are enabled for the account. */
-  scansEnabled: boolean;
-}
-export type InsightsAuditLogsListByInsightRequestFieldChanged = "status" | "user_classification";
-export type InsightsAuditLogsListByInsightRequestOrder = "asc" | "desc";
-export interface ListByInsightInsightAuditLogForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
-  accountId: string;
-  issueId: string;
-  /** Filter entries changed before this timestamp (RFC 3339). */
-  before?: string | undefined;
-  /** Filter by the actor that made the change. */
-  changedBy?: string | undefined;
-  /** Opaque cursor for pagination. Use the cursor value from result_info of the previous response. */
-  cursor?: string | undefined;
-  /** Filter by the field that was changed. */
-  fieldChanged?: InsightsAuditLogsListByInsightRequestFieldChanged | (string & {}) | undefined;
-  /** Sort order for results. Use 'asc' for oldest first or 'desc' for newest first. */
-  order?: InsightsAuditLogsListByInsightRequestOrder | (string & {}) | undefined;
-  /** Number of results per page. */
-  perPage?: number | undefined;
-  /** Filter entries changed at or after this timestamp (RFC 3339). */
-  since?: string | undefined;
-}
-export type InsightsAuditLogsListByInsightResultItemFieldChanged = "status" | "user_classification";
-export interface InsightsAuditLogsListByInsightResultItem {
-  /** UUIDv7 identifier for the audit log entry, time-ordered. */
-  id?: string | null | undefined;
-  /** The timestamp when the change occurred. */
-  changedAt?: string | null | undefined;
-  /** The actor that made the change. 'system' for automated changes, or a user identifier. */
-  changedBy?: string | null | undefined;
-  /** The value of the field after the change. Null if the field was cleared. */
-  currentValue?: string | null | undefined;
-  /** The field that was changed. */
-  fieldChanged?: InsightsAuditLogsListByInsightResultItemFieldChanged | null | undefined;
-  /** The ID of the insight this audit log entry relates to. */
-  issueId?: string | null | undefined;
-  /** The value of the field before the change. Null if the field was not previously set. */
-  previousValue?: string | null | undefined;
-  /** Optional rationale provided for the change. */
-  rationale?: string | null | undefined;
-  /** The zone ID associated with the insight. Only present for zone-level insights. */
-  zoneId?: number | null | undefined;
-}
-export type InsightsAuditLogsListByInsightResultList =
-  Array<InsightsAuditLogsListByInsightResultItem>;
-export interface ListByInsightInsightAuditLogResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InsightsAuditLogsListByInsightResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListByInsightInsightAuditLogForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
-  zoneId: string;
-  issueId: string;
-  /** Filter entries changed before this timestamp (RFC 3339). */
-  before?: string | undefined;
-  /** Filter by the actor that made the change. */
-  changedBy?: string | undefined;
-  /** Opaque cursor for pagination. Use the cursor value from result_info of the previous response. */
-  cursor?: string | undefined;
-  /** Filter by the field that was changed. */
-  fieldChanged?: InsightsAuditLogsListByInsightRequestFieldChanged | (string & {}) | undefined;
-  /** Sort order for results. Use 'asc' for oldest first or 'desc' for newest first. */
-  order?: InsightsAuditLogsListByInsightRequestOrder | (string & {}) | undefined;
-  /** Number of results per page. */
-  perPage?: number | undefined;
-  /** Filter entries changed at or after this timestamp (RFC 3339). */
-  since?: string | undefined;
-}
-export type InsightsAuditLogsListRequestFieldChanged = "status" | "user_classification";
-export type InsightsAuditLogsListRequestOrder = "asc" | "desc";
-export interface ListInsightAuditLogsForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
-  accountId: string;
-  /** Filter entries changed before this timestamp (RFC 3339). */
-  before?: string | undefined;
-  /** Filter by the actor that made the change. */
-  changedBy?: string | undefined;
-  /** Opaque cursor for pagination. Use the cursor value from result_info of the previous response. */
-  cursor?: string | undefined;
-  /** Filter by the field that was changed. */
-  fieldChanged?: InsightsAuditLogsListRequestFieldChanged | (string & {}) | undefined;
-  /** Sort order for results. Use 'asc' for oldest first or 'desc' for newest first. */
-  order?: InsightsAuditLogsListRequestOrder | (string & {}) | undefined;
-  /** Number of results per page. */
-  perPage?: number | undefined;
-  /** Filter entries changed at or after this timestamp (RFC 3339). */
-  since?: string | undefined;
-}
-export type InsightsAuditLogsListResultItemFieldChanged = "status" | "user_classification";
-export interface InsightsAuditLogsListResultItem {
-  /** UUIDv7 identifier for the audit log entry, time-ordered. */
-  id?: string | null | undefined;
-  /** The timestamp when the change occurred. */
-  changedAt?: string | null | undefined;
-  /** The actor that made the change. 'system' for automated changes, or a user identifier. */
-  changedBy?: string | null | undefined;
-  /** The value of the field after the change. Null if the field was cleared. */
-  currentValue?: string | null | undefined;
-  /** The field that was changed. */
-  fieldChanged?: InsightsAuditLogsListResultItemFieldChanged | null | undefined;
-  /** The ID of the insight this audit log entry relates to. */
-  issueId?: string | null | undefined;
-  /** The value of the field before the change. Null if the field was not previously set. */
-  previousValue?: string | null | undefined;
-  /** Optional rationale provided for the change. */
-  rationale?: string | null | undefined;
-  /** The zone ID associated with the insight. Only present for zone-level insights. */
-  zoneId?: number | null | undefined;
-}
-export type InsightsAuditLogsListResultList = Array<InsightsAuditLogsListResultItem>;
-export interface ListInsightAuditLogsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InsightsAuditLogsListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListInsightAuditLogsForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
-  zoneId: string;
-  /** Filter entries changed before this timestamp (RFC 3339). */
-  before?: string | undefined;
-  /** Filter by the actor that made the change. */
-  changedBy?: string | undefined;
-  /** Opaque cursor for pagination. Use the cursor value from result_info of the previous response. */
-  cursor?: string | undefined;
-  /** Filter by the field that was changed. */
-  fieldChanged?: InsightsAuditLogsListRequestFieldChanged | (string & {}) | undefined;
-  /** Sort order for results. Use 'asc' for oldest first or 'desc' for newest first. */
-  order?: InsightsAuditLogsListRequestOrder | (string & {}) | undefined;
-  /** Number of results per page. */
-  perPage?: number | undefined;
-  /** Filter entries changed at or after this timestamp (RFC 3339). */
-  since?: string | undefined;
-}
-export type InsightsListRequestIssueClassList = Array<string>;
-export type InsightsListRequestIssueClassNeqList = Array<string>;
-export type InsightsListRequestIssueTypeList = Array<string>;
-export type InsightsListRequestIssueTypeNeqList = Array<string>;
-export type InsightsListRequestProductList = Array<string>;
-export type InsightsListRequestProductNeqList = Array<string>;
-export type InsightsListRequestSeverityList = Array<string>;
-export type InsightsListRequestSeverityNeqList = Array<string>;
-export type InsightsListRequestSource = "cloudflare" | "riskrecon";
-export type InsightsListRequestSourceList = Array<InsightsListRequestSource | (string & {})>;
-export type InsightsListRequestSubjectList = Array<string>;
-export type InsightsListRequestSubjectNeqList = Array<string>;
-export interface ListInsightsForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
-  accountId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: InsightsListRequestIssueClassList | undefined;
-  issueClassNeq?: InsightsListRequestIssueClassNeqList | undefined;
-  issueType?: InsightsListRequestIssueTypeList | undefined;
-  issueTypeNeq?: InsightsListRequestIssueTypeNeqList | undefined;
-  /** Specifies the current page within paginated list of results. */
-  page?: number | undefined;
-  /** Sets the number of results per page of results. */
-  perPage?: number | undefined;
-  product?: InsightsListRequestProductList | undefined;
-  productNeq?: InsightsListRequestProductNeqList | undefined;
-  severity?: InsightsListRequestSeverityList | undefined;
-  severityNeq?: InsightsListRequestSeverityNeqList | undefined;
-  source?: InsightsListRequestSourceList | undefined;
-  subject?: InsightsListRequestSubjectList | undefined;
-  subjectNeq?: InsightsListRequestSubjectNeqList | undefined;
-}
-export type InsightsListResponseIssuesItemIssueType =
+export type SecurityCenterIssueType =
   | "compliance_violation"
   | "email_security"
   | "exposed_infrastructure"
   | "insecure_configuration"
   | "weak_authentication"
   | "configuration_suggestion";
-export interface InsightsListResponseIssuesItemPayload {
-  /** Describes the method used to detect insight. */
-  detectionMethod?: string | null | undefined;
-  zoneTag?: string | null | undefined;
+export interface SecurityCenterNewScanRequestCase0 {
+  issueType: SecurityCenterIssueType | (string & {});
 }
-export type InsightsListResponseIssuesItemSeverity = "Low" | "Moderate" | "Critical";
-export type InsightsListResponseIssuesItemSource = "cloudflare" | "riskrecon";
-export type InsightsListResponseIssuesItemStatus = "active" | "resolved";
-export type InsightsListResponseIssuesItemUserClassification =
-  | "false_positive"
-  | "accept_risk"
-  | "other";
-export interface InsightsListResponseIssuesItem {
-  id?: string | null | undefined;
-  dismissed?: boolean | null | undefined;
-  /** Indicates whether the insight has a large payload that requires fetching via the context endpoint. */
-  hasExtendedContext?: boolean | null | undefined;
-  issueClass?: string | null | undefined;
-  issueType?: InsightsListResponseIssuesItemIssueType | null | undefined;
-  payload?: InsightsListResponseIssuesItemPayload | null | undefined;
-  resolveLink?: string | null | undefined;
-  resolveText?: string | null | undefined;
-  severity?: InsightsListResponseIssuesItemSeverity | null | undefined;
-  since?: string | null | undefined;
-  /** Who generated the insight. `cloudflare` for Cloudflare-generated insights, otherwise the partner. */
-  source?: InsightsListResponseIssuesItemSource | null | undefined;
-  /** The current status of the insight. */
-  status?: InsightsListResponseIssuesItemStatus | null | undefined;
-  subject?: string | null | undefined;
-  timestamp?: string | null | undefined;
-  /** User-defined classification for the insight. Can be 'false_positive', 'accept_risk', 'other', or null. */
-  userClassification?: InsightsListResponseIssuesItemUserClassification | null | undefined;
+export interface SecurityCenterNewScanRequestCase1 {
+  issueClass: string;
 }
-export type InsightsListResponseIssuesList = Array<InsightsListResponseIssuesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ListInsightsResponse {
-  /** Indicates the total number of results. */
+/** Request body for starting an on-demand scan. Specify issue_type or issue_class to scope the scan, or provide an empty object to scan all issue types. */
+export type SecurityCenterNewScanRequest =
+  | SecurityCenterNewScanRequestCase0
+  | SecurityCenterNewScanRequestCase1
+  | unknown;
+export interface CreateSecurityCenterInsightScanRequest {
+  /** Identifier. */
+  accountId: string;
+  body: SecurityCenterNewScanRequest;
+}
+export interface CreateSecurityCenterInsightScanResponse {
+  /** An opaque identifier for the initiated scan. */
+  scanId?: string | null | undefined;
+}
+export interface CreateSecurityCenterInsightScanForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  body: SecurityCenterNewScanRequest;
+}
+export interface CreateSecurityCenterInsightScanForZoneResponse {
+  /** An opaque identifier for the initiated scan. */
+  scanId?: string | null | undefined;
+}
+export interface DismissInsightForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  issueId: string;
+  dismiss?: boolean | undefined;
+}
+export interface SecurityCenterMessagesItemSource {
+  pointer?: string | null | undefined;
+}
+export interface SecurityCenterMessagesItem {
+  code: number;
+  documentationUrl?: string | null | undefined;
+  message: string;
+  source?: SecurityCenterMessagesItemSource | null | undefined;
+}
+export type SecurityCenterMessages = Array<SecurityCenterMessagesItem>;
+export interface DismissInsightForAccountResponse {
+  errors: SecurityCenterMessages;
+  messages: SecurityCenterMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
+export interface DismissInsightForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  issueId: string;
+  dismiss?: boolean | undefined;
+}
+export interface DismissInsightForZoneResponse {
+  errors: SecurityCenterMessages;
+  messages: SecurityCenterMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
+export type SecurityCenterIssueClasses = Array<string>;
+export type SecurityCenterIssueTypes = Array<SecurityCenterIssueType | (string & {})>;
+export type SecurityCenterProducts = Array<string>;
+/** Who generated the insight. `cloudflare` for Cloudflare-generated insights, otherwise the partner. */
+export type SecurityCenterSource = "cloudflare" | "riskrecon";
+export type SecurityCenterSources = Array<SecurityCenterSource | (string & {})>;
+export type SecurityCenterSeverityQueryParamItem = "low" | "moderate" | "critical";
+export type SecurityCenterSeverityQueryParam = Array<
+  SecurityCenterSeverityQueryParamItem | (string & {})
+>;
+export type SecurityCenterSubjects = Array<string>;
+export interface GetInsightClassForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  dismissed?: boolean | undefined;
+  issueClass?: SecurityCenterIssueClasses | undefined;
+  issueType?: SecurityCenterIssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SecurityCenterSeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: SecurityCenterIssueClasses | undefined;
+  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
+}
+export interface GetInsightClassForAccountResponseBodyItem {
   count?: number | null | undefined;
-  issues?: InsightsListResponseIssuesList | null | undefined;
-  /** Specifies the current page within paginated list of results. */
-  page?: number | null | undefined;
-  /** Sets the number of results per page of results. */
-  perPage?: number | null | undefined;
+  value?: string | null | undefined;
 }
-export interface ListInsightsForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
+export type GetInsightClassForAccountResponseBodyList =
+  Array<GetInsightClassForAccountResponseBodyItem>;
+export type GetInsightClassForAccountResponse = GetInsightClassForAccountResponseBodyList;
+export interface GetInsightClassForZoneRequest {
+  /** Identifier. */
   zoneId: string;
   dismissed?: boolean | undefined;
-  issueClass?: InsightsListRequestIssueClassList | undefined;
-  issueClassNeq?: InsightsListRequestIssueClassNeqList | undefined;
-  issueType?: InsightsListRequestIssueTypeList | undefined;
-  issueTypeNeq?: InsightsListRequestIssueTypeNeqList | undefined;
+  issueClass?: SecurityCenterIssueClasses | undefined;
+  issueType?: SecurityCenterIssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SecurityCenterSeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: SecurityCenterIssueClasses | undefined;
+  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
+}
+export type GetInsightClassForZoneResponseBodyItem = GetInsightClassForAccountResponseBodyItem;
+export type GetInsightClassForZoneResponseBodyList =
+  Array<GetInsightClassForAccountResponseBodyItem>;
+export type GetInsightClassForZoneResponse = GetInsightClassForZoneResponseBodyList;
+export interface GetInsightContextRequest {
+  /** Identifier. */
+  accountId: string;
+  issueId: string;
+}
+export type GetInsightContextResponseBodyMap = { [key: string]: unknown | undefined };
+export type GetInsightContextResponse = GetInsightContextResponseBodyMap;
+export interface GetInsightSeverityForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  dismissed?: boolean | undefined;
+  issueClass?: SecurityCenterIssueClasses | undefined;
+  issueType?: SecurityCenterIssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SecurityCenterSeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: SecurityCenterIssueClasses | undefined;
+  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
+}
+export type GetInsightSeverityForAccountResponseBodyItem =
+  GetInsightClassForAccountResponseBodyItem;
+export type GetInsightSeverityForAccountResponseBodyList =
+  Array<GetInsightClassForAccountResponseBodyItem>;
+export type GetInsightSeverityForAccountResponse = GetInsightSeverityForAccountResponseBodyList;
+export interface GetInsightSeverityForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  dismissed?: boolean | undefined;
+  issueClass?: SecurityCenterIssueClasses | undefined;
+  issueType?: SecurityCenterIssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SecurityCenterSeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: SecurityCenterIssueClasses | undefined;
+  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
+}
+export type GetInsightSeverityForZoneResponseBodyItem = GetInsightClassForAccountResponseBodyItem;
+export type GetInsightSeverityForZoneResponseBodyList =
+  Array<GetInsightClassForAccountResponseBodyItem>;
+export type GetInsightSeverityForZoneResponse = GetInsightSeverityForZoneResponseBodyList;
+export interface GetInsightTypeForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  dismissed?: boolean | undefined;
+  issueClass?: SecurityCenterIssueClasses | undefined;
+  issueType?: SecurityCenterIssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SecurityCenterSeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: SecurityCenterIssueClasses | undefined;
+  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
+}
+export type GetInsightTypeForAccountResponseBodyItem = GetInsightClassForAccountResponseBodyItem;
+export type GetInsightTypeForAccountResponseBodyList =
+  Array<GetInsightClassForAccountResponseBodyItem>;
+export type GetInsightTypeForAccountResponse = GetInsightTypeForAccountResponseBodyList;
+export interface GetInsightTypeForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  dismissed?: boolean | undefined;
+  issueClass?: SecurityCenterIssueClasses | undefined;
+  issueType?: SecurityCenterIssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SecurityCenterSeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: SecurityCenterIssueClasses | undefined;
+  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
+}
+export type GetInsightTypeForZoneResponseBodyItem = GetInsightClassForAccountResponseBodyItem;
+export type GetInsightTypeForZoneResponseBodyList =
+  Array<GetInsightClassForAccountResponseBodyItem>;
+export type GetInsightTypeForZoneResponse = GetInsightTypeForZoneResponseBodyList;
+export interface GetSecurityCenterInsightScansRequest {
+  /** Identifier. */
+  accountId: string;
+}
+/** Quota information for on-demand scans. Scans are rate limited per account per 24-hour rolling window. */
+export interface SecurityCenterScanQuota {
+  /** The number of on-demand scans remaining in the current 24-hour window. */
+  available: number;
+  /** The number of on-demand scans initiated in the current 24-hour window. */
+  used: number;
+}
+/** The current status of the scan. */
+export type SecurityCenterScanStatusResponseStatus = "in_progress" | "completed";
+export interface SecurityCenterScanStatusResponse {
+  /** An opaque identifier for the scan. */
+  scanId: string;
+  /** The time at which the scan was started, in RFC 3339 format. */
+  startedAt: string;
+  /** The current status of the scan. */
+  status: SecurityCenterScanStatusResponseStatus;
+}
+/** List of on-demand scans. */
+export type GetSecurityCenterInsightScansResponseScansList =
+  Array<SecurityCenterScanStatusResponse>;
+export interface GetSecurityCenterInsightScansResponse {
+  quota: SecurityCenterScanQuota;
+  /** List of on-demand scans. */
+  scans: GetSecurityCenterInsightScansResponseScansList;
+}
+export interface GetSecurityCenterInsightScansForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** List of on-demand scans. */
+export type GetSecurityCenterInsightScansForZoneResponseScansList =
+  Array<SecurityCenterScanStatusResponse>;
+export interface GetSecurityCenterInsightScansForZoneResponse {
+  quota: SecurityCenterScanQuota;
+  /** List of on-demand scans. */
+  scans: GetSecurityCenterInsightScansForZoneResponseScansList;
+}
+export interface GetStateRequest {
+  /** Identifier. */
+  accountId: string;
+}
+export interface GetStateResponse {
+  /** Whether the account was recently reactivated from a dormant state (used to show the reactivation banner). */
+  recentDormantReactivation: boolean;
+  /** Whether on-demand and scheduled scans are enabled for the account. */
+  scansEnabled: boolean;
+}
+export type ListByInsightInsightAuditLogForAccountRequestFieldChanged =
+  | "status"
+  | "user_classification";
+export type ListByInsightInsightAuditLogForAccountRequestOrder = "asc" | "desc";
+export interface ListByInsightInsightAuditLogForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  issueId: string;
+  /** Number of results per page. */
+  perPage?: number | undefined;
+  /** Opaque cursor for pagination. Use the cursor value from result_info of the previous response. */
+  cursor?: string | undefined;
+  /** Filter by the field that was changed. */
+  fieldChanged?:
+    | ListByInsightInsightAuditLogForAccountRequestFieldChanged
+    | (string & {})
+    | undefined;
+  /** Filter by the actor that made the change. */
+  changedBy?: string | undefined;
+  /** Filter entries changed at or after this timestamp (RFC 3339). */
+  since?: string | undefined;
+  /** Filter entries changed before this timestamp (RFC 3339). */
+  before?: string | undefined;
+  /** Sort order for results. Use 'asc' for oldest first or 'desc' for newest first. */
+  order?: ListByInsightInsightAuditLogForAccountRequestOrder | (string & {}) | undefined;
+}
+/** The field that was changed. */
+export type SecurityCenterAuditLogFieldChanged = "status" | "user_classification";
+export interface SecurityCenterAuditLog {
+  /** The timestamp when the change occurred. */
+  changedAt?: string | null | undefined;
+  /** The actor that made the change. 'system' for automated changes, or a user identifier. */
+  changedBy?: string | null | undefined;
+  /** The value of the field after the change. Null if the field was cleared. */
+  currentValue?: string | null | undefined;
+  /** The field that was changed. */
+  fieldChanged?: SecurityCenterAuditLogFieldChanged | null | undefined;
+  /** UUIDv7 identifier for the audit log entry, time-ordered. */
+  id?: string | null | undefined;
+  /** The ID of the insight this audit log entry relates to. */
+  issueId?: string | null | undefined;
+  /** The value of the field before the change. Null if the field was not previously set. */
+  previousValue?: string | null | undefined;
+  /** Optional rationale provided for the change. */
+  rationale?: string | null | undefined;
+  /** The zone ID associated with the insight. Only present for zone-level insights. */
+  zoneId?: number | null | undefined;
+}
+export type ListByInsightInsightAuditLogForAccountResponseBodyList = Array<SecurityCenterAuditLog>;
+export interface ListByInsightInsightAuditLogForAccountResponse {
+  result: ListByInsightInsightAuditLogForAccountResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ListByInsightInsightAuditLogForZoneRequestFieldChanged =
+  | "status"
+  | "user_classification";
+export type ListByInsightInsightAuditLogForZoneRequestOrder = "asc" | "desc";
+export interface ListByInsightInsightAuditLogForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  issueId: string;
+  /** Number of results per page. */
+  perPage?: number | undefined;
+  /** Opaque cursor for pagination. Use the cursor value from result_info of the previous response. */
+  cursor?: string | undefined;
+  /** Filter by the field that was changed. */
+  fieldChanged?: ListByInsightInsightAuditLogForZoneRequestFieldChanged | (string & {}) | undefined;
+  /** Filter by the actor that made the change. */
+  changedBy?: string | undefined;
+  /** Filter entries changed at or after this timestamp (RFC 3339). */
+  since?: string | undefined;
+  /** Filter entries changed before this timestamp (RFC 3339). */
+  before?: string | undefined;
+  /** Sort order for results. Use 'asc' for oldest first or 'desc' for newest first. */
+  order?: ListByInsightInsightAuditLogForZoneRequestOrder | (string & {}) | undefined;
+}
+export type ListByInsightInsightAuditLogForZoneResponseBodyList = Array<SecurityCenterAuditLog>;
+export interface ListByInsightInsightAuditLogForZoneResponse {
+  result: ListByInsightInsightAuditLogForZoneResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ListInsightAuditLogsForAccountRequestFieldChanged = "status" | "user_classification";
+export type ListInsightAuditLogsForAccountRequestOrder = "asc" | "desc";
+export interface ListInsightAuditLogsForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Number of results per page. */
+  perPage?: number | undefined;
+  /** Opaque cursor for pagination. Use the cursor value from result_info of the previous response. */
+  cursor?: string | undefined;
+  /** Filter by the field that was changed. */
+  fieldChanged?: ListInsightAuditLogsForAccountRequestFieldChanged | (string & {}) | undefined;
+  /** Filter by the actor that made the change. */
+  changedBy?: string | undefined;
+  /** Filter entries changed at or after this timestamp (RFC 3339). */
+  since?: string | undefined;
+  /** Filter entries changed before this timestamp (RFC 3339). */
+  before?: string | undefined;
+  /** Sort order for results. Use 'asc' for oldest first or 'desc' for newest first. */
+  order?: ListInsightAuditLogsForAccountRequestOrder | (string & {}) | undefined;
+}
+export type ListInsightAuditLogsForAccountResponseBodyList = Array<SecurityCenterAuditLog>;
+export interface ListInsightAuditLogsForAccountResponse {
+  result: ListInsightAuditLogsForAccountResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ListInsightAuditLogsForZoneRequestFieldChanged = "status" | "user_classification";
+export type ListInsightAuditLogsForZoneRequestOrder = "asc" | "desc";
+export interface ListInsightAuditLogsForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Number of results per page. */
+  perPage?: number | undefined;
+  /** Opaque cursor for pagination. Use the cursor value from result_info of the previous response. */
+  cursor?: string | undefined;
+  /** Filter by the field that was changed. */
+  fieldChanged?: ListInsightAuditLogsForZoneRequestFieldChanged | (string & {}) | undefined;
+  /** Filter by the actor that made the change. */
+  changedBy?: string | undefined;
+  /** Filter entries changed at or after this timestamp (RFC 3339). */
+  since?: string | undefined;
+  /** Filter entries changed before this timestamp (RFC 3339). */
+  before?: string | undefined;
+  /** Sort order for results. Use 'asc' for oldest first or 'desc' for newest first. */
+  order?: ListInsightAuditLogsForZoneRequestOrder | (string & {}) | undefined;
+}
+export type ListInsightAuditLogsForZoneResponseBodyList = Array<SecurityCenterAuditLog>;
+export interface ListInsightAuditLogsForZoneResponse {
+  result: ListInsightAuditLogsForZoneResponseBodyList;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListInsightsForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  dismissed?: boolean | undefined;
+  issueClass?: SecurityCenterIssueClasses | undefined;
+  issueType?: SecurityCenterIssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SecurityCenterSeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: SecurityCenterIssueClasses | undefined;
+  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
   /** Specifies the current page within paginated list of results. */
   page?: number | undefined;
   /** Sets the number of results per page of results. */
   perPage?: number | undefined;
-  product?: InsightsListRequestProductList | undefined;
-  productNeq?: InsightsListRequestProductNeqList | undefined;
-  severity?: InsightsListRequestSeverityList | undefined;
-  severityNeq?: InsightsListRequestSeverityNeqList | undefined;
-  source?: InsightsListRequestSourceList | undefined;
-  subject?: InsightsListRequestSubjectList | undefined;
-  subjectNeq?: InsightsListRequestSubjectNeqList | undefined;
 }
-export type InsightsClassificationUpdateRequestClassification =
-  | "false_positive"
-  | "accept_risk"
-  | "other";
+export interface SecurityCenterIssuePayload {
+  /** Describes the method used to detect insight. */
+  detectionMethod?: string | null | undefined;
+  zoneTag?: string | null | undefined;
+}
+export type SecurityCenterIssueSeverity = "Low" | "Moderate" | "Critical";
+/** The current status of the insight. */
+export type SecurityCenterIssueStatus = "active" | "resolved";
+/** User-defined classification for the insight. Can be 'false_positive', 'accept_risk', 'other', or null. */
+export type SecurityCenterUserClassification = "false_positive" | "accept_risk" | "other";
+export interface SecurityCenterIssue {
+  dismissed?: boolean | null | undefined;
+  /** Indicates whether the insight has a large payload that requires fetching via the context endpoint. */
+  hasExtendedContext?: boolean | null | undefined;
+  id?: string | null | undefined;
+  issueClass?: string | null | undefined;
+  issueType?: SecurityCenterIssueType | null | undefined;
+  payload?: SecurityCenterIssuePayload | null | undefined;
+  resolveLink?: string | null | undefined;
+  resolveText?: string | null | undefined;
+  severity?: SecurityCenterIssueSeverity | null | undefined;
+  since?: string | null | undefined;
+  source?: SecurityCenterSource | null | undefined;
+  /** The current status of the insight. */
+  status?: SecurityCenterIssueStatus | null | undefined;
+  subject?: string | null | undefined;
+  timestamp?: string | null | undefined;
+  userClassification?: SecurityCenterUserClassification | null | undefined;
+}
+export type ListInsightsForAccountResponseIssuesList = Array<SecurityCenterIssue>;
+export interface ListInsightsForAccountResponse {
+  count?: number | null | undefined;
+  issues?: ListInsightsForAccountResponseIssuesList | null | undefined;
+  page?: number | null | undefined;
+  perPage?: number | null | undefined;
+}
+export interface ListInsightsForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  dismissed?: boolean | undefined;
+  issueClass?: SecurityCenterIssueClasses | undefined;
+  issueType?: SecurityCenterIssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SecurityCenterSeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: SecurityCenterIssueClasses | undefined;
+  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
+  /** Specifies the current page within paginated list of results. */
+  page?: number | undefined;
+  /** Sets the number of results per page of results. */
+  perPage?: number | undefined;
+}
+export type ListInsightsForZoneResponseIssuesList = Array<SecurityCenterIssue>;
+export interface ListInsightsForZoneResponse {
+  count?: number | null | undefined;
+  issues?: ListInsightsForZoneResponseIssuesList | null | undefined;
+  page?: number | null | undefined;
+  perPage?: number | null | undefined;
+}
 export interface PatchInsightClassificationForAccountRequest {
-  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
+  /** Identifier. */
   accountId: string;
   issueId: string;
-  /** User-defined classification for the insight. Can be 'false_positive', 'accept_risk', 'other', or null. */
-  classification?: InsightsClassificationUpdateRequestClassification | (string & {}) | undefined;
+  classification?: SecurityCenterUserClassification | (string & {}) | null | undefined;
   /** Rationale for the classification change. Required when classification is 'accept_risk' or 'other'. */
   rationale?: string | undefined;
 }
-export interface PatchInsightClassificationForAccountResponse {}
+export interface PatchInsightClassificationForAccountResponse {
+  errors: SecurityCenterMessages;
+  messages: SecurityCenterMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
 export interface PatchInsightClassificationForZoneRequest {
-  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
+  /** Identifier. */
   zoneId: string;
   issueId: string;
-  /** User-defined classification for the insight. Can be 'false_positive', 'accept_risk', 'other', or null. */
-  classification?: InsightsClassificationUpdateRequestClassification | (string & {}) | undefined;
+  classification?: SecurityCenterUserClassification | (string & {}) | null | undefined;
   /** Rationale for the classification change. Required when classification is 'accept_risk' or 'other'. */
   rationale?: string | undefined;
 }
-export interface PatchInsightClassificationForZoneResponse {}
+export interface PatchInsightClassificationForZoneResponse {
+  errors: SecurityCenterMessages;
+  messages: SecurityCenterMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
 export interface UpdateStateRequest {
   /** Identifier. */
   accountId: string;
   /** Enable or disable scans for the account. */
   scansEnabled: boolean;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateStateResponse {
   /** Whether the account was recently reactivated from a dormant state (used to show the reactivation banner). */
   recentDormantReactivation: boolean;
   /** Whether on-demand and scheduled scans are enabled for the account. */
   scansEnabled: boolean;
 }
+export type CreateSecurityCenterInsightScanError = CloudflareOpError;
+/** Start On-Demand Account Scan Initiates an on-demand security scan for the entire account, scanning all zones associated with the account. Rate limited to 5 scans per account per 24-hour window. */
+export const createSecurityCenterInsightScan: API.OperationMethod<
+  CreateSecurityCenterInsightScanRequest,
+  CreateSecurityCenterInsightScanResponse,
+  CreateSecurityCenterInsightScanError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CreateSecurityCenterInsightScanRequest>,
+  output: __S(7, __c1, 3) as any as S.Schema<CreateSecurityCenterInsightScanResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSecurityCenterInsightScan",
+}));
+
+export type CreateSecurityCenterInsightScanForZoneError = CloudflareOpError;
+/** Start On-Demand Zone Scan Initiates an on-demand security scan for a specific zone. Rate limited to 5 scans per account per 24-hour window (shared with account-level scans). */
+export const createSecurityCenterInsightScanForZone: API.OperationMethod<
+  CreateSecurityCenterInsightScanForZoneRequest,
+  CreateSecurityCenterInsightScanForZoneResponse,
+  CreateSecurityCenterInsightScanForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c2, 0) as any as S.Schema<CreateSecurityCenterInsightScanForZoneRequest>,
+  output: __S(7, __c1, 3) as any as S.Schema<CreateSecurityCenterInsightScanForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSecurityCenterInsightScanForZone",
+}));
+
 export type DismissInsightForAccountError = CloudflareOpError;
-/** Archives a Security Center insight for an account or zone, removing it from the active insights list while preserving historical data. */
+/** Archives Security Center Insight Archives a Security Center insight for an account, removing it from the active insights list while preserving historical data. */
 export const dismissInsightForAccount: API.OperationMethod<
   DismissInsightForAccountRequest,
   DismissInsightForAccountResponse,
   DismissInsightForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DismissInsightForAccountRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<DismissInsightForAccountResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<DismissInsightForAccountRequest>,
+  output: __S(75, __c18, 3) as any as S.Schema<DismissInsightForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -528,15 +630,15 @@ export const dismissInsightForAccount: API.OperationMethod<
 }));
 
 export type DismissInsightForZoneError = CloudflareOpError;
-/** Archives a Security Center insight for an account or zone, removing it from the active insights list while preserving historical data. */
+/** Archives Zone Security Center Insight Archives a zone-specific Security Center insight, removing it from the active zone insights while preserving historical data. */
 export const dismissInsightForZone: API.OperationMethod<
   DismissInsightForZoneRequest,
   DismissInsightForZoneResponse,
   DismissInsightForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DismissInsightForZoneRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<DismissInsightForZoneResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<DismissInsightForZoneRequest>,
+  output: __S(75, __c18, 3) as any as S.Schema<DismissInsightForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -546,15 +648,15 @@ export const dismissInsightForZone: API.OperationMethod<
 }));
 
 export type GetInsightClassForAccountError = CloudflareOpError;
-/** Retrieves Security Center insight counts aggregated by classification class. */
+/** Retrieves Security Center Insight Counts by Class Retrieves Security Center insight counts aggregated by classification class. */
 export const getInsightClassForAccount: API.OperationMethod<
   GetInsightClassForAccountRequest,
-  GetInsightClassResponse,
+  GetInsightClassForAccountResponse,
   GetInsightClassForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<GetInsightClassForAccountRequest>,
-  output: __S(62, __c15, 2) as any as S.Schema<GetInsightClassResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<GetInsightClassForAccountRequest>,
+  output: __S(98, __c24, 2) as any as S.Schema<GetInsightClassForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -564,15 +666,15 @@ export const getInsightClassForAccount: API.OperationMethod<
 }));
 
 export type GetInsightClassForZoneError = CloudflareOpError;
-/** Retrieves Security Center insight counts aggregated by classification class. */
+/** Retrieves Zone Security Center Insight Counts by Class Retrieves zone-specific Security Center insight counts aggregated by classification class. */
 export const getInsightClassForZone: API.OperationMethod<
   GetInsightClassForZoneRequest,
-  GetInsightClassResponse,
+  GetInsightClassForZoneResponse,
   GetInsightClassForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<GetInsightClassForZoneRequest>,
-  output: __S(62, __c15, 2) as any as S.Schema<GetInsightClassResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<GetInsightClassForZoneRequest>,
+  output: __S(98, __c24, 2) as any as S.Schema<GetInsightClassForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -582,15 +684,15 @@ export const getInsightClassForZone: API.OperationMethod<
 }));
 
 export type GetInsightContextError = CloudflareOpError;
-/** Returns the full context payload for an insight. This endpoint is used for insights with large payloads that are not included inline in the list response. */
+/** Retrieves Security Center Insight Context Returns the full context payload for an insight. This endpoint is used for insights with large payloads that are not included inline in the list response. */
 export const getInsightContext: API.OperationMethod<
   GetInsightContextRequest,
   GetInsightContextResponse,
   GetInsightContextError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetInsightContextRequest>,
-  output: __S(74, __c18, 2) as any as S.Schema<GetInsightContextResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<GetInsightContextRequest>,
+  output: __S(110, __c27, 2) as any as S.Schema<GetInsightContextResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -600,15 +702,15 @@ export const getInsightContext: API.OperationMethod<
 }));
 
 export type GetInsightSeverityForAccountError = CloudflareOpError;
-/** Retrieves Security Center insight counts aggregated by severity level (critical, high, medium, low). */
+/** Retrieves Security Center Insight Counts by Severity Retrieves Security Center insight counts aggregated by severity level (critical, high, medium, low). */
 export const getInsightSeverityForAccount: API.OperationMethod<
   GetInsightSeverityForAccountRequest,
-  GetInsightSeverityResponse,
+  GetInsightSeverityForAccountResponse,
   GetInsightSeverityForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetInsightSeverityForAccountRequest>,
-  output: __S(62, __c15, 2) as any as S.Schema<GetInsightSeverityResponse>,
+  input: __S(112, __c28, 0) as any as S.Schema<GetInsightSeverityForAccountRequest>,
+  output: __S(98, __c24, 2) as any as S.Schema<GetInsightSeverityForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -618,15 +720,15 @@ export const getInsightSeverityForAccount: API.OperationMethod<
 }));
 
 export type GetInsightSeverityForZoneError = CloudflareOpError;
-/** Retrieves Security Center insight counts aggregated by severity level (critical, high, medium, low). */
+/** Retrieves Zone Security Center Insight Counts by Severity Retrieves zone-specific Security Center insight counts aggregated by severity level. */
 export const getInsightSeverityForZone: API.OperationMethod<
   GetInsightSeverityForZoneRequest,
-  GetInsightSeverityResponse,
+  GetInsightSeverityForZoneResponse,
   GetInsightSeverityForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<GetInsightSeverityForZoneRequest>,
-  output: __S(62, __c15, 2) as any as S.Schema<GetInsightSeverityResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<GetInsightSeverityForZoneRequest>,
+  output: __S(98, __c24, 2) as any as S.Schema<GetInsightSeverityForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -636,15 +738,15 @@ export const getInsightSeverityForZone: API.OperationMethod<
 }));
 
 export type GetInsightTypeForAccountError = CloudflareOpError;
-/** Retrieves Security Center insight counts aggregated by insight type. */
+/** Retrieves Security Center Insight Counts by Type Retrieves Security Center insight counts aggregated by insight type. */
 export const getInsightTypeForAccount: API.OperationMethod<
   GetInsightTypeForAccountRequest,
-  GetInsightTypeResponse,
+  GetInsightTypeForAccountResponse,
   GetInsightTypeForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<GetInsightTypeForAccountRequest>,
-  output: __S(62, __c15, 2) as any as S.Schema<GetInsightTypeResponse>,
+  input: __S(120, __c30, 0) as any as S.Schema<GetInsightTypeForAccountRequest>,
+  output: __S(98, __c24, 2) as any as S.Schema<GetInsightTypeForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -654,15 +756,15 @@ export const getInsightTypeForAccount: API.OperationMethod<
 }));
 
 export type GetInsightTypeForZoneError = CloudflareOpError;
-/** Retrieves Security Center insight counts aggregated by insight type. */
+/** Retrieves Zone Security Center Insight Counts by Type Retrieves zone-specific Security Center insight counts aggregated by insight type. */
 export const getInsightTypeForZone: API.OperationMethod<
   GetInsightTypeForZoneRequest,
-  GetInsightTypeResponse,
+  GetInsightTypeForZoneResponse,
   GetInsightTypeForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<GetInsightTypeForZoneRequest>,
-  output: __S(62, __c15, 2) as any as S.Schema<GetInsightTypeResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<GetInsightTypeForZoneRequest>,
+  output: __S(98, __c24, 2) as any as S.Schema<GetInsightTypeForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -671,16 +773,52 @@ export const getInsightTypeForZone: API.OperationMethod<
   span: "GetInsightTypeForZone",
 }));
 
+export type GetSecurityCenterInsightScansError = CloudflareOpError;
+/** Get Recent Account Scans Returns the most recent on-demand scans for the account, up to a maximum of 5. Each scan includes its ID, start time, and current status. This includes both account-wide and zone-scoped scans. Also returns quota information showing how many scans have been used and how many remain in the current 24-hour window. */
+export const getSecurityCenterInsightScans: API.OperationMethod<
+  GetSecurityCenterInsightScansRequest,
+  GetSecurityCenterInsightScansResponse,
+  GetSecurityCenterInsightScansError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<GetSecurityCenterInsightScansRequest>,
+  output: __S(23, __c5, 3) as any as S.Schema<GetSecurityCenterInsightScansResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSecurityCenterInsightScans",
+}));
+
+export type GetSecurityCenterInsightScansForZoneError = CloudflareOpError;
+/** Get Recent Zone Scans Returns the most recent on-demand scans for a specific zone, up to a maximum of 5. Each scan includes its ID, start time, and current status. Results include both zone-specific scans and account-wide scans (which cover all zones). Also returns quota information showing how many scans have been used and how many remain in the current 24-hour window. */
+export const getSecurityCenterInsightScansForZone: API.OperationMethod<
+  GetSecurityCenterInsightScansForZoneRequest,
+  GetSecurityCenterInsightScansForZoneResponse,
+  GetSecurityCenterInsightScansForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c6, 0) as any as S.Schema<GetSecurityCenterInsightScansForZoneRequest>,
+  output: __S(23, __c5, 3) as any as S.Schema<GetSecurityCenterInsightScansForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSecurityCenterInsightScansForZone",
+}));
+
 export type GetStateError = CloudflareOpError;
-/** Returns account-level Security Center state: whether scans are enabled for the account and whether the account was recently reactivated from a dormant state. */
+/** Retrieves Account State Returns account-level Security Center state: whether scans are enabled for the account and whether the account was recently reactivated from a dormant state. */
 export const getState: API.OperationMethod<
   GetStateRequest,
   GetStateResponse,
   GetStateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<GetStateRequest>,
-  output: __S(96, __c24, 0) as any as S.Schema<GetStateResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetStateRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetStateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -690,17 +828,17 @@ export const getState: API.OperationMethod<
 }));
 
 export type ListByInsightInsightAuditLogForAccountError = CloudflareOpError;
-/** Lists audit log entries for a specific Security Center insight, showing changes to its status and classification over time. */
+/** Retrieves Issue Audit Log Lists audit log entries for a specific Security Center insight, showing changes to its status and classification over time. */
 export const listByInsightInsightAuditLogForAccount: API.PaginatedOperationMethod<
   ListByInsightInsightAuditLogForAccountRequest,
-  ListByInsightInsightAuditLogResponse,
+  ListByInsightInsightAuditLogForAccountResponse,
   ListByInsightInsightAuditLogForAccountError,
   CloudflareOpContext,
-  InsightsAuditLogsListByInsightResultItem
+  SecurityCenterAuditLog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<ListByInsightInsightAuditLogForAccountRequest>,
-    output: __S(18, __c4, 2) as any as S.Schema<ListByInsightInsightAuditLogResponse>,
+    input: __S(36, __c9, 0) as any as S.Schema<ListByInsightInsightAuditLogForAccountRequest>,
+    output: __S(42, __c10, 2) as any as S.Schema<ListByInsightInsightAuditLogForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -719,17 +857,17 @@ export const listByInsightInsightAuditLogForAccount: API.PaginatedOperationMetho
 ) as any;
 
 export type ListByInsightInsightAuditLogForZoneError = CloudflareOpError;
-/** Lists audit log entries for a specific Security Center insight, showing changes to its status and classification over time. */
+/** Retrieves Zone Issue Audit Log Lists audit log entries for a specific Security Center insight within a zone, showing changes to its status and classification over time. */
 export const listByInsightInsightAuditLogForZone: API.PaginatedOperationMethod<
   ListByInsightInsightAuditLogForZoneRequest,
-  ListByInsightInsightAuditLogResponse,
+  ListByInsightInsightAuditLogForZoneResponse,
   ListByInsightInsightAuditLogForZoneError,
   CloudflareOpContext,
-  InsightsAuditLogsListByInsightResultItem
+  SecurityCenterAuditLog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(20, __c5, 0) as any as S.Schema<ListByInsightInsightAuditLogForZoneRequest>,
-    output: __S(18, __c4, 2) as any as S.Schema<ListByInsightInsightAuditLogResponse>,
+    input: __S(44, __c11, 0) as any as S.Schema<ListByInsightInsightAuditLogForZoneRequest>,
+    output: __S(42, __c10, 2) as any as S.Schema<ListByInsightInsightAuditLogForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -748,17 +886,17 @@ export const listByInsightInsightAuditLogForZone: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListInsightAuditLogsForAccountError = CloudflareOpError;
-/** Lists audit log entries for all Security Center insights in the account or zone, showing changes to insight status and classification. */
+/** Retrieves Account Audit Log Lists audit log entries for all Security Center insights in the account, showing changes to insight status and classification. */
 export const listInsightAuditLogsForAccount: API.PaginatedOperationMethod<
   ListInsightAuditLogsForAccountRequest,
-  ListInsightAuditLogsResponse,
+  ListInsightAuditLogsForAccountResponse,
   ListInsightAuditLogsForAccountError,
   CloudflareOpContext,
-  InsightsAuditLogsListResultItem
+  SecurityCenterAuditLog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c6, 0) as any as S.Schema<ListInsightAuditLogsForAccountRequest>,
-    output: __S(18, __c4, 2) as any as S.Schema<ListInsightAuditLogsResponse>,
+    input: __S(48, __c12, 0) as any as S.Schema<ListInsightAuditLogsForAccountRequest>,
+    output: __S(42, __c10, 2) as any as S.Schema<ListInsightAuditLogsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -777,17 +915,17 @@ export const listInsightAuditLogsForAccount: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListInsightAuditLogsForZoneError = CloudflareOpError;
-/** Lists audit log entries for all Security Center insights in the account or zone, showing changes to insight status and classification. */
+/** Retrieves Zone Audit Log Lists audit log entries for all Security Center insights in a specific zone, showing changes to insight status and classification. */
 export const listInsightAuditLogsForZone: API.PaginatedOperationMethod<
   ListInsightAuditLogsForZoneRequest,
-  ListInsightAuditLogsResponse,
+  ListInsightAuditLogsForZoneResponse,
   ListInsightAuditLogsForZoneError,
   CloudflareOpContext,
-  InsightsAuditLogsListResultItem
+  SecurityCenterAuditLog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<ListInsightAuditLogsForZoneRequest>,
-    output: __S(18, __c4, 2) as any as S.Schema<ListInsightAuditLogsResponse>,
+    input: __S(52, __c13, 0) as any as S.Schema<ListInsightAuditLogsForZoneRequest>,
+    output: __S(42, __c10, 2) as any as S.Schema<ListInsightAuditLogsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -806,15 +944,15 @@ export const listInsightAuditLogsForZone: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListInsightsForAccountError = CloudflareOpError;
-/** Lists all Security Center insights for the account or zone, showing security findings and recommendations. */
+/** Retrieves Security Center Insights Lists all Security Center insights for the account, showing security findings and recommendations. */
 export const listInsightsForAccount: API.OperationMethod<
   ListInsightsForAccountRequest,
-  ListInsightsResponse,
+  ListInsightsForAccountResponse,
   ListInsightsForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<ListInsightsForAccountRequest>,
-  output: __S(39, __c9, 3) as any as S.Schema<ListInsightsResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<ListInsightsForAccountRequest>,
+  output: __S(63, __c15, 3) as any as S.Schema<ListInsightsForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -824,15 +962,15 @@ export const listInsightsForAccount: API.OperationMethod<
 }));
 
 export type ListInsightsForZoneError = CloudflareOpError;
-/** Lists all Security Center insights for the account or zone, showing security findings and recommendations. */
+/** Retrieves Zone Security Center Insights Lists Security Center insights for a specific zone, showing zone-level security findings. */
 export const listInsightsForZone: API.OperationMethod<
   ListInsightsForZoneRequest,
-  ListInsightsResponse,
+  ListInsightsForZoneResponse,
   ListInsightsForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ListInsightsForZoneRequest>,
-  output: __S(39, __c9, 3) as any as S.Schema<ListInsightsResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<ListInsightsForZoneRequest>,
+  output: __S(63, __c15, 3) as any as S.Schema<ListInsightsForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -842,15 +980,15 @@ export const listInsightsForZone: API.OperationMethod<
 }));
 
 export type PatchInsightClassificationForAccountError = CloudflareOpError;
-/** Updates the user classification for a Security Center insight. Valid values are 'false_positive' or 'accept_risk'. To reset, set classification to null. Cannot change directly between classification values - must reset to null first. */
+/** Updates Security Center Insight Classification Updates the user classification for a Security Center insight. Valid values are 'false_positive' or 'accept_risk'. To reset, set classification to null. Cannot change directly between classification values - must reset to null first. */
 export const patchInsightClassificationForAccount: API.OperationMethod<
   PatchInsightClassificationForAccountRequest,
   PatchInsightClassificationForAccountResponse,
   PatchInsightClassificationForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<PatchInsightClassificationForAccountRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<PatchInsightClassificationForAccountResponse>,
+  input: __S(76, __c19, 0) as any as S.Schema<PatchInsightClassificationForAccountRequest>,
+  output: __S(75, __c18, 3) as any as S.Schema<PatchInsightClassificationForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -860,15 +998,15 @@ export const patchInsightClassificationForAccount: API.OperationMethod<
 }));
 
 export type PatchInsightClassificationForZoneError = CloudflareOpError;
-/** Updates the user classification for a Security Center insight. Valid values are 'false_positive' or 'accept_risk'. To reset, set classification to null. Cannot change directly between classification values - must reset to null first. */
+/** Updates Zone Security Center Insight Classification Updates the user classification for a zone-specific Security Center insight. Valid values are 'false_positive' or 'accept_risk'. To reset, set classification to null. Cannot change directly between classification values - must reset to null first. */
 export const patchInsightClassificationForZone: API.OperationMethod<
   PatchInsightClassificationForZoneRequest,
   PatchInsightClassificationForZoneResponse,
   PatchInsightClassificationForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<PatchInsightClassificationForZoneRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<PatchInsightClassificationForZoneResponse>,
+  input: __S(80, __c20, 0) as any as S.Schema<PatchInsightClassificationForZoneRequest>,
+  output: __S(75, __c18, 3) as any as S.Schema<PatchInsightClassificationForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -878,15 +1016,15 @@ export const patchInsightClassificationForZone: API.OperationMethod<
 }));
 
 export type UpdateStateError = CloudflareOpError;
-/** Updates account-level Security Center state. Currently supports enabling or disabling scans for the account. Returns the account's state after the update. */
+/** Updates Account State Updates account-level Security Center state. Currently supports enabling or disabling scans for the account. Returns the account's state after the update. */
 export const updateState: API.OperationMethod<
   UpdateStateRequest,
   UpdateStateResponse,
   UpdateStateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<UpdateStateRequest>,
-  output: __S(96, __c24, 0) as any as S.Schema<UpdateStateResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<UpdateStateRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<UpdateStateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -897,6 +1035,422 @@ export const updateState: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          body: __S(6, __c1, 2).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/security-center/insights/scans",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSecurityCenterInsightScanRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          issueType: S.String.pipe(T.Body("issue_type")),
+        }),
+      ).annotate({ identifier: "SecurityCenterNewScanRequestCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          issueClass: S.String.pipe(T.Body("issue_class")),
+        }),
+      ).annotate({ identifier: "SecurityCenterNewScanRequestCase1" });
+    case 2:
+      return S.Union([__S(4, __c1, 0), __S(5, __c1, 1), S.Unknown]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          scanId: S.optional(S.NullOr(S.String).pipe(T.Body("scan_id"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSecurityCenterInsightScanResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          body: __S(6, __c1, 2).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/zones/{zone_id}/security-center/insights/scans",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSecurityCenterInsightScanForZoneRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          dismissed: S.optional(S.Boolean.pipe(T.Query())),
+          issueClass: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          source: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          severity: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          subject: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("subject~neq"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/security-center/insights/type",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInsightTypeForZoneRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/security-center/insights/scans",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSecurityCenterInsightScansRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          available: S.Number,
+          used: S.Number,
+        }),
+      ).annotate({ identifier: "SecurityCenterScanQuota" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          scanId: S.String.pipe(T.Body("scan_id")),
+          startedAt: S.String.pipe(T.Body("started_at")),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "SecurityCenterScanStatusResponse" });
+    case 2:
+      return S.Array(__S(21, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          quota: __S(20, __c5, 0),
+          scans: __S(22, __c5, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSecurityCenterInsightScansResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/security-center/insights/scans",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSecurityCenterInsightScansForZoneRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/security-center/state",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetStateRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          recentDormantReactivation: S.Boolean.pipe(T.Body("recent_dormant_reactivation")),
+          scansEnabled: S.Boolean.pipe(T.Body("scans_enabled")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetStateResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          issueId: S.String.pipe(T.Label("issue_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          fieldChanged: S.optional(S.String.pipe(T.Query("field_changed"))),
+          changedBy: S.optional(S.String.pipe(T.Query("changed_by"))),
+          since: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/security-center/insights/{issue_id}/audit-log",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListByInsightInsightAuditLogForAccountRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          changedAt: S.optional(S.NullOr(S.String).pipe(T.Body("changed_at"))),
+          changedBy: S.optional(S.NullOr(S.String).pipe(T.Body("changed_by"))),
+          currentValue: S.optional(S.NullOr(S.String).pipe(T.Body("current_value"))),
+          fieldChanged: S.optional(S.NullOr(S.String).pipe(T.Body("field_changed"))),
+          id: S.optional(S.NullOr(S.String)),
+          issueId: S.optional(S.NullOr(S.String).pipe(T.Body("issue_id"))),
+          previousValue: S.optional(S.NullOr(S.String).pipe(T.Body("previous_value"))),
+          rationale: S.optional(S.NullOr(S.String)),
+          zoneId: S.optional(S.NullOr(S.Number).pipe(T.Body("zone_id"))),
+        }),
+      ).annotate({ identifier: "SecurityCenterAuditLog" });
+    case 1:
+      return S.Array(__S(40, __c10, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(41, __c10, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListByInsightInsightAuditLogForAccountResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          issueId: S.String.pipe(T.Label("issue_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          fieldChanged: S.optional(S.String.pipe(T.Query("field_changed"))),
+          changedBy: S.optional(S.String.pipe(T.Query("changed_by"))),
+          since: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/security-center/insights/{issue_id}/audit-log",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListByInsightInsightAuditLogForZoneRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          fieldChanged: S.optional(S.String.pipe(T.Query("field_changed"))),
+          changedBy: S.optional(S.String.pipe(T.Query("changed_by"))),
+          since: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/security-center/insights/audit-log",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListInsightAuditLogsForAccountRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          fieldChanged: S.optional(S.String.pipe(T.Query("field_changed"))),
+          changedBy: S.optional(S.String.pipe(T.Query("changed_by"))),
+          since: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/security-center/insights/audit-log",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListInsightAuditLogsForZoneRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          dismissed: S.optional(S.Boolean.pipe(T.Query())),
+          issueClass: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          source: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          severity: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          subject: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("subject~neq"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/security-center/insights",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListInsightsForAccountRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          detectionMethod: S.optional(S.NullOr(S.String).pipe(T.Body("detection_method"))),
+          zoneTag: S.optional(S.NullOr(S.String).pipe(T.Body("zone_tag"))),
+        }),
+      ).annotate({ identifier: "SecurityCenterIssuePayload" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dismissed: S.optional(S.NullOr(S.Boolean)),
+          hasExtendedContext: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_extended_context"))),
+          id: S.optional(S.NullOr(S.String)),
+          issueClass: S.optional(S.NullOr(S.String).pipe(T.Body("issue_class"))),
+          issueType: S.optional(S.NullOr(S.String).pipe(T.Body("issue_type"))),
+          payload: S.optional(S.NullOr(__S(60, __c15, 0))),
+          resolveLink: S.optional(S.NullOr(S.String).pipe(T.Body("resolve_link"))),
+          resolveText: S.optional(S.NullOr(S.String).pipe(T.Body("resolve_text"))),
+          severity: S.optional(S.NullOr(S.String)),
+          since: S.optional(S.NullOr(S.String)),
+          source: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          subject: S.optional(S.NullOr(S.String)),
+          timestamp: S.optional(S.NullOr(S.String)),
+          userClassification: S.optional(S.NullOr(S.String).pipe(T.Body("user_classification"))),
+        }),
+      ).annotate({ identifier: "SecurityCenterIssue" });
+    case 2:
+      return S.Array(__S(61, __c15, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.NullOr(S.Number)),
+          issues: S.optional(S.NullOr(__S(62, __c15, 2))),
+          page: S.optional(S.NullOr(S.Number)),
+          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListInsightsForAccountResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          dismissed: S.optional(S.Boolean.pipe(T.Query())),
+          issueClass: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          source: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          severity: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          subject: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("subject~neq"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/zones/{zone_id}/security-center/insights", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListInsightsForZoneRequest" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -916,15 +1470,97 @@ function __c0(j: number): any {
       ).annotate({ identifier: "DismissInsightForAccountRequest" });
   }
 }
-function __c1(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DismissInsightForAccountResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          pointer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SecurityCenterMessagesItemSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(72, __c18, 0))),
+        }),
+      ).annotate({ identifier: "SecurityCenterMessagesItem" });
+    case 2:
+      return S.Array(__S(73, __c18, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(74, __c18, 2),
+          messages: __S(74, __c18, 2),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DismissInsightForAccountResponse" });
   }
 }
-function __c2(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          issueId: S.String.pipe(T.Label("issue_id")),
+          classification: S.optional(S.NullOr(S.String)),
+          rationale: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/security-center/insights/{issue_id}/classification",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PatchInsightClassificationForAccountRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          issueId: S.String.pipe(T.Label("issue_id")),
+          classification: S.optional(S.NullOr(S.String)),
+          rationale: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/security-center/insights/{issue_id}/classification",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PatchInsightClassificationForZoneRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          scansEnabled: S.Boolean.pipe(T.Body("scans_enabled")),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/security-center/state",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateStateRequest" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -944,316 +1580,24 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DismissInsightForZoneRequest" });
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          issueId: S.String.pipe(T.Label("issue_id")),
-          before: S.optional(S.String.pipe(T.Query())),
-          changedBy: S.optional(S.String.pipe(T.Query("changed_by"))),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          fieldChanged: S.optional(S.String.pipe(T.Query("field_changed"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          since: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/security-center/insights/{issue_id}/audit-log",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListByInsightInsightAuditLogForAccountRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          changedAt: S.optional(S.NullOr(S.String).pipe(T.Body("changed_at"))),
-          changedBy: S.optional(S.NullOr(S.String).pipe(T.Body("changed_by"))),
-          currentValue: S.optional(S.NullOr(S.String).pipe(T.Body("current_value"))),
-          fieldChanged: S.optional(S.NullOr(S.String).pipe(T.Body("field_changed"))),
-          issueId: S.optional(S.NullOr(S.String).pipe(T.Body("issue_id"))),
-          previousValue: S.optional(S.NullOr(S.String).pipe(T.Body("previous_value"))),
-          rationale: S.optional(S.NullOr(S.String)),
-          zoneId: S.optional(S.NullOr(S.Number).pipe(T.Body("zone_id"))),
-        }),
-      ).annotate({ identifier: "InsightsAuditLogsListByInsightResultItem" });
-    case 1:
-      return S.Array(__S(16, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(17, __c4, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListByInsightInsightAuditLogResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          issueId: S.String.pipe(T.Label("issue_id")),
-          before: S.optional(S.String.pipe(T.Query())),
-          changedBy: S.optional(S.String.pipe(T.Query("changed_by"))),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          fieldChanged: S.optional(S.String.pipe(T.Query("field_changed"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          since: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/security-center/insights/{issue_id}/audit-log",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListByInsightInsightAuditLogForZoneRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          before: S.optional(S.String.pipe(T.Query())),
-          changedBy: S.optional(S.String.pipe(T.Query("changed_by"))),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          fieldChanged: S.optional(S.String.pipe(T.Query("field_changed"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          since: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/security-center/insights/audit-log",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListInsightAuditLogsForAccountRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          before: S.optional(S.String.pipe(T.Query())),
-          changedBy: S.optional(S.String.pipe(T.Query("changed_by"))),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          fieldChanged: S.optional(S.String.pipe(T.Query("field_changed"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          since: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/security-center/insights/audit-log",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListInsightAuditLogsForZoneRequest" });
-  }
-}
-function __c8(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class"))),
-          issueClassNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class~neq"))),
-          issueType: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type"))),
-          issueTypeNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type~neq"))),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          product: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          productNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("product~neq"))),
-          severity: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          severityNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("severity~neq"))),
-          source: S.optional(__S(65, __c16, 1).pipe(T.Query())),
-          subject: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          subjectNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("subject~neq"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/security-center/insights",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListInsightsForAccountRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          detectionMethod: S.optional(S.NullOr(S.String).pipe(T.Body("detection_method"))),
-          zoneTag: S.optional(S.NullOr(S.String).pipe(T.Body("zone_tag"))),
-        }),
-      ).annotate({ identifier: "InsightsListResponseIssuesItemPayload" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          dismissed: S.optional(S.NullOr(S.Boolean)),
-          hasExtendedContext: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_extended_context"))),
-          issueClass: S.optional(S.NullOr(S.String).pipe(T.Body("issue_class"))),
-          issueType: S.optional(S.NullOr(S.String).pipe(T.Body("issue_type"))),
-          payload: S.optional(S.NullOr(__S(36, __c9, 0))),
-          resolveLink: S.optional(S.NullOr(S.String).pipe(T.Body("resolve_link"))),
-          resolveText: S.optional(S.NullOr(S.String).pipe(T.Body("resolve_text"))),
-          severity: S.optional(S.NullOr(S.String)),
-          since: S.optional(S.NullOr(S.String)),
-          source: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.NullOr(S.String)),
-          subject: S.optional(S.NullOr(S.String)),
-          timestamp: S.optional(S.NullOr(S.String)),
-          userClassification: S.optional(S.NullOr(S.String).pipe(T.Body("user_classification"))),
-        }),
-      ).annotate({ identifier: "InsightsListResponseIssuesItem" });
-    case 2:
-      return S.Array(__S(37, __c9, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.NullOr(S.Number)),
-          issues: S.optional(S.NullOr(__S(38, __c9, 2))),
-          page: S.optional(S.NullOr(S.Number)),
-          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListInsightsResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class"))),
-          issueClassNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class~neq"))),
-          issueType: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type"))),
-          issueTypeNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type~neq"))),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          product: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          productNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("product~neq"))),
-          severity: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          severityNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("severity~neq"))),
-          source: S.optional(__S(65, __c16, 1).pipe(T.Query())),
-          subject: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          subjectNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("subject~neq"))),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/zones/{zone_id}/security-center/insights", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListInsightsForZoneRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          issueId: S.String.pipe(T.Label("issue_id")),
-          classification: S.optional(S.String),
-          rationale: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/security-center/insights/{issue_id}/classification",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchInsightClassificationForAccountRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          issueId: S.String.pipe(T.Label("issue_id")),
-          classification: S.optional(S.String),
-          rationale: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/security-center/insights/{issue_id}/classification",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchInsightClassificationForZoneRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          scansEnabled: S.Boolean.pipe(T.Body("scans_enabled")),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/security-center/state",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateStateRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class"))),
-          issueClassNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class~neq"))),
-          issueType: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type"))),
-          issueTypeNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type~neq"))),
-          product: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          productNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("product~neq"))),
-          severity: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          severityNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("severity~neq"))),
-          source: S.optional(__S(65, __c16, 1).pipe(T.Query())),
-          subject: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          subjectNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("subject~neq"))),
+          issueClass: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          source: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          severity: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          subject: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("subject~neq"))),
         })
           .pipe(
             T.Http({
@@ -1266,7 +1610,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetInsightClassForAccountRequest" });
   }
 }
-function __c15(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1274,16 +1618,16 @@ function __c15(j: number): any {
           count: S.optional(S.NullOr(S.Number)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InsightsClassGetResultItem" });
+      ).annotate({ identifier: "GetInsightClassForAccountResponseBodyItem" });
     case 1:
-      return S.Array(__S(60, __c15, 0));
+      return S.Array(__S(96, __c24, 0));
     case 2:
       return S.suspend(() =>
-        __S(61, __c15, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetInsightClassResponse" });
+        __S(97, __c24, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInsightClassForAccountResponse" });
   }
 }
-function __c16(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1291,24 +1635,24 @@ function __c16(j: number): any {
       return S.Array(S.String);
   }
 }
-function __c17(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class"))),
-          issueClassNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class~neq"))),
-          issueType: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type"))),
-          issueTypeNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type~neq"))),
-          product: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          productNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("product~neq"))),
-          severity: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          severityNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("severity~neq"))),
-          source: S.optional(__S(65, __c16, 1).pipe(T.Query())),
-          subject: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          subjectNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("subject~neq"))),
+          issueClass: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          source: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          severity: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          subject: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("subject~neq"))),
         })
           .pipe(
             T.Http({
@@ -1321,7 +1665,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetInsightClassForZoneRequest" });
   }
 }
-function __c18(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1342,28 +1686,28 @@ function __c18(j: number): any {
       return S.Record(S.String, S.Unknown);
     case 2:
       return S.suspend(() =>
-        __S(73, __c18, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(109, __c27, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetInsightContextResponse" });
   }
 }
-function __c19(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class"))),
-          issueClassNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class~neq"))),
-          issueType: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type"))),
-          issueTypeNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type~neq"))),
-          product: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          productNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("product~neq"))),
-          severity: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          severityNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("severity~neq"))),
-          source: S.optional(__S(65, __c16, 1).pipe(T.Query())),
-          subject: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          subjectNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("subject~neq"))),
+          issueClass: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          source: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          severity: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          subject: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("subject~neq"))),
         })
           .pipe(
             T.Http({
@@ -1376,24 +1720,24 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetInsightSeverityForAccountRequest" });
   }
 }
-function __c20(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class"))),
-          issueClassNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class~neq"))),
-          issueType: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type"))),
-          issueTypeNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type~neq"))),
-          product: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          productNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("product~neq"))),
-          severity: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          severityNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("severity~neq"))),
-          source: S.optional(__S(65, __c16, 1).pipe(T.Query())),
-          subject: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          subjectNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("subject~neq"))),
+          issueClass: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          source: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          severity: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          subject: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("subject~neq"))),
         })
           .pipe(
             T.Http({
@@ -1406,24 +1750,24 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetInsightSeverityForZoneRequest" });
   }
 }
-function __c21(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class"))),
-          issueClassNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class~neq"))),
-          issueType: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type"))),
-          issueTypeNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type~neq"))),
-          product: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          productNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("product~neq"))),
-          severity: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          severityNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("severity~neq"))),
-          source: S.optional(__S(65, __c16, 1).pipe(T.Query())),
-          subject: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          subjectNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("subject~neq"))),
+          issueClass: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          source: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          severity: S.optional(__S(101, __c25, 1).pipe(T.Query())),
+          subject: S.optional(__S(100, __c25, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(101, __c25, 1).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(100, __c25, 0).pipe(T.Query("subject~neq"))),
         })
           .pipe(
             T.Http({
@@ -1434,65 +1778,6 @@ function __c21(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetInsightTypeForAccountRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class"))),
-          issueClassNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_class~neq"))),
-          issueType: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type"))),
-          issueTypeNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("issue_type~neq"))),
-          product: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          productNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("product~neq"))),
-          severity: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          severityNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("severity~neq"))),
-          source: S.optional(__S(65, __c16, 1).pipe(T.Query())),
-          subject: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          subjectNeq: S.optional(__S(64, __c16, 0).pipe(T.Query("subject~neq"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/security-center/insights/type",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetInsightTypeForZoneRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/security-center/state",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetStateRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          recentDormantReactivation: S.Boolean.pipe(T.Body("recent_dormant_reactivation")),
-          scansEnabled: S.Boolean.pipe(T.Body("scans_enabled")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetStateResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

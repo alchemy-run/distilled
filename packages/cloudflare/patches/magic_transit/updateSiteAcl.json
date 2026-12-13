@@ -2,24 +2,9 @@
   "description": "Align magic_transit#SitesAclsUpdate with distilled cloudflare/magic-transit updateSiteAcl",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#SitesAclsUpdate",
-      "path": "/shapes/com.cloudflare.magic_transit#UpdateSiteAcl"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#SitesAclsUpdateRequest",
-      "path": "/shapes/com.cloudflare.magic_transit#UpdateSiteAclRequest"
-    },
-    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.magic_transit#UpdateSiteAcl/input/target",
       "value": "com.cloudflare.magic_transit#UpdateSiteAclRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#SitesAclsUpdateResponse",
-      "path": "/shapes/com.cloudflare.magic_transit#UpdateSiteAclResponse"
     },
     {
       "op": "replace",

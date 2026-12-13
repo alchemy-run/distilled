@@ -3,8 +3,8 @@
   "patches": [
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.r2#BucketsJobsGetRequest/members/cf_r2_jurisdiction",
-      "path": "/shapes/com.cloudflare.r2#BucketsJobsGetRequest/members/jurisdiction"
+      "from": "/shapes/com.cloudflare.r2#GetBucketsJobRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#GetBucketsJobRequest/members/jurisdiction"
     }
   ]
 }

@@ -100,32 +100,30 @@ export interface CreateSubdomainRequest {
   /** The domain name within the zone. A wildcard is allowed only as the complete leftmost label (`*.example.com`) and requires the account wildcard Email Sending entitlement. The derived Return-Path hostname, including its bounce prefix, must be at most 201 characters after ASCII conversion; wildcards use the base hostname. */
   name: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSubdomainResponse {
-  /** Whether Email Sending is enabled on this subdomain. */
-  enabled: boolean;
-  /** The exact domain name or a leftmost wildcard such as `*.example.com`. */
-  name: string;
-  /** Sending subdomain identifier. */
-  tag: string;
-  /** The date and time the destination address has been created. */
   created?: string | null | undefined;
-  /** The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=&lt;base&gt;`. */
+  /** The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=<base>`. */
   dkimSelector?: string | null | undefined;
   /** Whether a send request that includes a recipient suppressed on this subdomain drops that recipient and still delivers to the rest, instead of failing the entire request. */
   dropSuppressedRecipients?: boolean | null | undefined;
-  /** The date and time the destination address was last modified. */
+  /** Whether Email Sending is enabled on this subdomain. */
+  enabled: boolean;
   modified?: string | null | undefined;
+  /** The exact domain name or a leftmost wildcard such as `*.example.com`. */
+  name: string;
   /** Whether sent messages from this subdomain can be previewed in the activity log. */
   previewEnabled?: boolean | null | undefined;
-  /** The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.&lt;base&gt;`. */
+  /** The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.<base>`. */
   returnPathDomain?: string | null | undefined;
+  tag: string;
 }
-export type CreateSuppressionRequestScopeTypeType = "account";
-export interface CreateSuppressionRequestScopeType {
+/** Blocks the recipient for every sending domain of the account. */
+export type CreateSuppressionRequestScopeCase0Type = "account";
+export interface CreateSuppressionRequestScopeCase0 {
   /** Blocks the recipient for every sending domain of the account. */
-  type: CreateSuppressionRequestScopeTypeType;
+  type: CreateSuppressionRequestScopeCase0Type;
 }
+/** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
 export type CreateSuppressionRequestScopeCase1Type = "sending_domain";
 export interface CreateSuppressionRequestScopeCase1 {
   /** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
@@ -133,8 +131,9 @@ export interface CreateSuppressionRequestScopeCase1 {
   /** The sending domain to suppress for: the domain part of the envelope MAIL FROM. It is lowercased and trailing dots are removed. Internationalized domains must use the ASCII (punycode) form. Ownership is not checked; a domain the account does not send from never matches. */
   value: string;
 }
+/** Where the suppression applies. Omit for `{ "type": "account" }`, which blocks the recipient for every sending domain of the account. */
 export type CreateSuppressionRequestScope =
-  | CreateSuppressionRequestScopeType
+  | CreateSuppressionRequestScopeCase0
   | CreateSuppressionRequestScopeCase1;
 export interface CreateSuppressionRequest {
   /** Cloudflare account ID. */
@@ -142,17 +141,19 @@ export interface CreateSuppressionRequest {
   /** The email address to suppress. */
   email: string;
   /** Expiration timestamp for the suppression. Omit or set to null for a permanent suppression that never expires. */
-  expiresAt?: string | undefined;
+  expiresAt?: string | null | undefined;
   /** Advisory note for this suppression. Not enforced or validated beyond length. */
   note?: string | undefined;
   /** Where the suppression applies. Omit for `{ "type": "account" }`, which blocks the recipient for every sending domain of the account. */
   scope?: CreateSuppressionRequestScope | undefined;
 }
-export type CreateSuppressionResponseScopeTypeType = "account";
-export interface CreateSuppressionResponseScopeType {
+/** Blocks the recipient for every sending domain of the account. */
+export type CreateSuppressionResponseScopeCase0Type = "account";
+export interface CreateSuppressionResponseScopeCase0 {
   /** Blocks the recipient for every sending domain of the account. */
-  type: CreateSuppressionResponseScopeTypeType;
+  type: CreateSuppressionResponseScopeCase0Type;
 }
+/** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
 export type CreateSuppressionResponseScopeCase1Type = "sending_domain";
 export interface CreateSuppressionResponseScopeCase1 {
   /** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
@@ -160,10 +161,10 @@ export interface CreateSuppressionResponseScopeCase1 {
   /** The sending domain: the domain part of the envelope MAIL FROM, lowercase, without a trailing dot. */
   value: string;
 }
+/** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
 export type CreateSuppressionResponseScope =
-  | CreateSuppressionResponseScopeType
+  | CreateSuppressionResponseScopeCase0
   | CreateSuppressionResponseScopeCase1;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSuppressionResponse {
   /** The suppression's identifier. */
   id: string;
@@ -176,18 +177,35 @@ export interface DeleteSubdomainRequest {
   /** Sending subdomain identifier. */
   subdomainId: string;
 }
-export interface DeleteSubdomainResponse {}
+export interface EmailMessagesItemSource {
+  pointer?: string | null | undefined;
+}
+export interface EmailMessagesItem {
+  code: number;
+  documentationUrl?: string | null | undefined;
+  message: string;
+  source?: EmailMessagesItemSource | null | undefined;
+}
+export type EmailMessages = Array<EmailMessagesItem>;
+export interface DeleteSubdomainResponse {
+  errors: EmailMessages;
+  messages: EmailMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
 export interface DeleteSuppressionRequest {
   /** Cloudflare account ID. */
   accountId: string;
   /** The suppression's identifier. */
   suppressionId: string;
 }
-export type DeleteSuppressionResponseScopeTypeType = "account";
-export interface DeleteSuppressionResponseScopeType {
+/** Blocks the recipient for every sending domain of the account. */
+export type DeleteSuppressionResponseScopeCase0Type = "account";
+export interface DeleteSuppressionResponseScopeCase0 {
   /** Blocks the recipient for every sending domain of the account. */
-  type: DeleteSuppressionResponseScopeTypeType;
+  type: DeleteSuppressionResponseScopeCase0Type;
 }
+/** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
 export type DeleteSuppressionResponseScopeCase1Type = "sending_domain";
 export interface DeleteSuppressionResponseScopeCase1 {
   /** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
@@ -195,10 +213,10 @@ export interface DeleteSuppressionResponseScopeCase1 {
   /** The sending domain: the domain part of the envelope MAIL FROM, lowercase, without a trailing dot. */
   value: string;
 }
+/** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
 export type DeleteSuppressionResponseScope =
-  | DeleteSuppressionResponseScopeType
+  | DeleteSuppressionResponseScopeCase0
   | DeleteSuppressionResponseScopeCase1;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSuppressionResponse {
   /** The suppression's identifier. */
   id: string;
@@ -215,26 +233,22 @@ export interface EditSubdomainRequest {
   /** Whether sent messages from this subdomain can be previewed in the activity log. */
   previewEnabled?: boolean | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface EditSubdomainResponse {
-  /** Whether Email Sending is enabled on this subdomain. */
-  enabled: boolean;
-  /** The exact domain name or a leftmost wildcard such as `*.example.com`. */
-  name: string;
-  /** Sending subdomain identifier. */
-  tag: string;
-  /** The date and time the destination address has been created. */
   created?: string | null | undefined;
-  /** The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=&lt;base&gt;`. */
+  /** The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=<base>`. */
   dkimSelector?: string | null | undefined;
   /** Whether a send request that includes a recipient suppressed on this subdomain drops that recipient and still delivers to the rest, instead of failing the entire request. */
   dropSuppressedRecipients?: boolean | null | undefined;
-  /** The date and time the destination address was last modified. */
+  /** Whether Email Sending is enabled on this subdomain. */
+  enabled: boolean;
   modified?: string | null | undefined;
+  /** The exact domain name or a leftmost wildcard such as `*.example.com`. */
+  name: string;
   /** Whether sent messages from this subdomain can be previewed in the activity log. */
   previewEnabled?: boolean | null | undefined;
-  /** The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.&lt;base&gt;`. */
+  /** The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.<base>`. */
   returnPathDomain?: string | null | undefined;
+  tag: string;
 }
 export interface EditSuppressionRequest {
   /** Cloudflare account ID. */
@@ -242,17 +256,19 @@ export interface EditSuppressionRequest {
   /** The suppression's identifier. */
   suppressionId: string;
   /** New expiry. Send `null` to make the suppression permanent; omit to leave it unchanged. */
-  expiresAt?: string | undefined;
+  expiresAt?: string | null | undefined;
   /** Replacement advisory note. Send an empty string to clear it; omit to leave it unchanged. */
   note?: string | undefined;
   /** Not editable. Scope is fixed when the suppression is created; any value returns 400 with code `scope_immutable`. Delete and recreate the suppression to change it. */
   scope?: unknown | undefined;
 }
-export type EditSuppressionResponseScopeTypeType = "account";
-export interface EditSuppressionResponseScopeType {
+/** Blocks the recipient for every sending domain of the account. */
+export type EditSuppressionResponseScopeCase0Type = "account";
+export interface EditSuppressionResponseScopeCase0 {
   /** Blocks the recipient for every sending domain of the account. */
-  type: EditSuppressionResponseScopeTypeType;
+  type: EditSuppressionResponseScopeCase0Type;
 }
+/** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
 export type EditSuppressionResponseScopeCase1Type = "sending_domain";
 export interface EditSuppressionResponseScopeCase1 {
   /** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
@@ -260,27 +276,102 @@ export interface EditSuppressionResponseScopeCase1 {
   /** The sending domain: the domain part of the envelope MAIL FROM, lowercase, without a trailing dot. */
   value: string;
 }
+/** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
 export type EditSuppressionResponseScope =
-  | EditSuppressionResponseScopeType
+  | EditSuppressionResponseScopeCase0
   | EditSuppressionResponseScopeCase1;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface EditSuppressionResponse {
-  /** Unique identifier for this suppression. */
-  id: string;
   /** When the suppression was created. */
   createdAt: string;
   /** The suppressed email address. */
   email: string;
   /** When the suppression expires. Null for a permanent suppression. */
-  expiresAt: string;
+  expiresAt: string | null;
+  /** Unique identifier for this suppression. */
+  id: string;
+  /** Advisory note for this suppression, if any. */
+  note?: string | null | undefined;
   /** Whether clients may mutate this suppression. This is determined by the server and must not be inferred from `reason`. */
   readOnly: boolean;
   /** Why the address is suppressed: `manual`, `complaint`, `hard_bounce`, `soft_bounce`, or `policy`. */
   reason: string;
-  /** Advisory note for this suppression, if any. */
-  note?: string | null | undefined;
   /** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
   scope?: EditSuppressionResponseScope | null | undefined;
+}
+export interface GetRequest {
+  accountId: string;
+  messageId: string;
+}
+export interface GetResponse {
+  result?: string | File | Blob | undefined;
+}
+export interface GetLimitRequest {
+  /** Identifier. */
+  accountId: string;
+}
+/** The time period for the quota. */
+export type GetLimitResponseQuotaUnit = "day" | "hour";
+/** The resolved daily sending quota for the account. Null when the quota is not yet available. */
+export interface GetLimitResponseQuota {
+  /** The time period for the quota. */
+  unit?: GetLimitResponseQuotaUnit | null | undefined;
+  /** The quota limit. */
+  value?: number | null | undefined;
+}
+/** Which recipients the account can send to, derived from the account's Email Sending entitlement. arbitrary: any recipient. verified_only: only the account's verified destination addresses. */
+export type GetLimitResponseRecipientMode = "arbitrary" | "verified_only";
+/** The account's current daily sending usage. Null when there is no resolved quota or usage is temporarily unavailable. */
+export interface GetLimitResponseUsage {
+  /** Whether the account has exceeded its daily sending quota. */
+  overQuota?: boolean | null | undefined;
+  /** When the current daily quota window resets. Null when there is no active window. */
+  resetsAt?: string | null | undefined;
+  /** Emails sent against the daily quota in the current window. */
+  sent?: number | null | undefined;
+}
+export interface GetLimitResponse {
+  /** The resolved daily sending quota for the account. Null when the quota is not yet available. */
+  quota?: GetLimitResponseQuota | null | undefined;
+  /** Which recipients the account can send to, derived from the account's Email Sending entitlement. arbitrary: any recipient. verified_only: only the account's verified destination addresses. */
+  recipientMode?: GetLimitResponseRecipientMode | null | undefined;
+  /** The account's current daily sending usage. Null when there is no resolved quota or usage is temporarily unavailable. */
+  usage?: GetLimitResponseUsage | null | undefined;
+}
+export interface GetReputationRequest {
+  /** Identifier. */
+  accountId: string;
+}
+export interface EmailReputationThreshold {
+  /** The rate at or above which the metric enters the at-risk band. A fraction between 0 and 1. */
+  atRiskAt: number;
+  /** The smallest eligible event count for this metric. Below this, the metric is skipped and cannot affect the account's status. */
+  minimumDenominator: number;
+  /** The rate at or above which the metric enters the warning band. A fraction between 0 and 1. */
+  warningAt: number;
+}
+export interface EmailReputationPolicy {
+  /** Complaint-rate thresholds used to evaluate reputation status. */
+  complaint: EmailReputationThreshold;
+  /** Bounce-rate thresholds used to evaluate reputation status. */
+  customerBounce: EmailReputationThreshold;
+  /** Spam-rejection-rate thresholds used to evaluate reputation status. */
+  spamRejection: EmailReputationThreshold;
+  /** The grace period before suspension. The value must be a whole number of days. It applies only while grace_started_at is set; when grace_started_at is null, the account is not counting down to an automatic suspension. */
+  suspensionAfterHours: number;
+}
+/** The account's current reputation status. */
+export type GetReputationResponseStatus = "healthy" | "warning" | "at_risk" | "suspended";
+export interface GetReputationResponse {
+  /** The reputation policy thresholds currently applied to the account. */
+  activePolicy: EmailReputationPolicy;
+  /** When the account's reputation was last evaluated. Null when the account has never been evaluated. */
+  evaluatedAt: string | null;
+  /** When the current At Risk suspension grace period started. This can be later than status_since if the grace period was restarted. Null outside At Risk, and null when the account cannot be suspended automatically. */
+  graceStartedAt: string | null;
+  /** The account's current reputation status. */
+  status: GetReputationResponseStatus;
+  /** When the account most recently transitioned into its current status. Null if the account has been Healthy since it was first tracked and has never changed status. */
+  statusSince: string | null;
 }
 export interface GetSubdomainRequest {
   /** Identifier. */
@@ -288,26 +379,22 @@ export interface GetSubdomainRequest {
   /** Sending subdomain identifier. */
   subdomainId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSubdomainResponse {
-  /** Whether Email Sending is enabled on this subdomain. */
-  enabled: boolean;
-  /** The exact domain name or a leftmost wildcard such as `*.example.com`. */
-  name: string;
-  /** Sending subdomain identifier. */
-  tag: string;
-  /** The date and time the destination address has been created. */
   created?: string | null | undefined;
-  /** The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=&lt;base&gt;`. */
+  /** The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=<base>`. */
   dkimSelector?: string | null | undefined;
   /** Whether a send request that includes a recipient suppressed on this subdomain drops that recipient and still delivers to the rest, instead of failing the entire request. */
   dropSuppressedRecipients?: boolean | null | undefined;
-  /** The date and time the destination address was last modified. */
+  /** Whether Email Sending is enabled on this subdomain. */
+  enabled: boolean;
   modified?: string | null | undefined;
+  /** The exact domain name or a leftmost wildcard such as `*.example.com`. */
+  name: string;
   /** Whether sent messages from this subdomain can be previewed in the activity log. */
   previewEnabled?: boolean | null | undefined;
-  /** The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.&lt;base&gt;`. */
+  /** The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.<base>`. */
   returnPathDomain?: string | null | undefined;
+  tag: string;
 }
 export interface GetSubdomainDnsRequest {
   /** Identifier. */
@@ -315,7 +402,11 @@ export interface GetSubdomainDnsRequest {
   /** Sending subdomain identifier. */
   subdomainId: string;
 }
-export type SubdomainsDnsGetResultItemType =
+export type EmailDnsRecordTtlCase1 = 1;
+/** Time to live, in seconds, of the DNS record. Must be between 60 and 86400, or 1 for 'automatic'. */
+export type EmailDnsRecordTtl = number | EmailDnsRecordTtlCase1;
+/** DNS record type. */
+export type EmailDnsRecordType =
   | "A"
   | "AAAA"
   | "CNAME"
@@ -334,7 +425,8 @@ export type SubdomainsDnsGetResultItemType =
   | "SVCB"
   | "TLSA"
   | "URI";
-export interface SubdomainsDnsGetResultItem {
+/** List of records needed to enable an Email Routing zone. */
+export interface EmailDnsRecord {
   /** DNS record content. */
   content?: string | null | undefined;
   /** DNS record name (or @ for the zone apex). */
@@ -342,14 +434,13 @@ export interface SubdomainsDnsGetResultItem {
   /** Required for MX, SRV and URI records. Unused by other record types. Records with lower priorities are preferred. */
   priority?: number | null | undefined;
   /** Time to live, in seconds, of the DNS record. Must be between 60 and 86400, or 1 for 'automatic'. */
-  ttl?: number | null | undefined;
+  ttl?: EmailDnsRecordTtl | null | undefined;
   /** DNS record type. */
-  type?: SubdomainsDnsGetResultItemType | null | undefined;
+  type?: EmailDnsRecordType | null | undefined;
 }
-export type SubdomainsDnsGetResultList = Array<SubdomainsDnsGetResultItem>;
+export type GetSubdomainDnsResponseBodyList = Array<EmailDnsRecord>;
 export interface GetSubdomainDnsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SubdomainsDnsGetResultList;
+  result: GetSubdomainDnsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -359,11 +450,13 @@ export interface GetSuppressionRequest {
   /** The suppression's identifier. */
   suppressionId: string;
 }
-export type GetSuppressionResponseScopeTypeType = "account";
-export interface GetSuppressionResponseScopeType {
+/** Blocks the recipient for every sending domain of the account. */
+export type GetSuppressionResponseScopeCase0Type = "account";
+export interface GetSuppressionResponseScopeCase0 {
   /** Blocks the recipient for every sending domain of the account. */
-  type: GetSuppressionResponseScopeTypeType;
+  type: GetSuppressionResponseScopeCase0Type;
 }
+/** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
 export type GetSuppressionResponseScopeCase1Type = "sending_domain";
 export interface GetSuppressionResponseScopeCase1 {
   /** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
@@ -371,33 +464,35 @@ export interface GetSuppressionResponseScopeCase1 {
   /** The sending domain: the domain part of the envelope MAIL FROM, lowercase, without a trailing dot. */
   value: string;
 }
+/** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
 export type GetSuppressionResponseScope =
-  | GetSuppressionResponseScopeType
+  | GetSuppressionResponseScopeCase0
   | GetSuppressionResponseScopeCase1;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSuppressionResponse {
-  /** Unique identifier for this suppression. */
-  id: string;
   /** When the suppression was created. */
   createdAt: string;
   /** The suppressed email address. */
   email: string;
   /** When the suppression expires. Null for a permanent suppression. */
-  expiresAt: string;
+  expiresAt: string | null;
+  /** Unique identifier for this suppression. */
+  id: string;
+  /** Advisory note for this suppression, if any. */
+  note?: string | null | undefined;
   /** Whether clients may mutate this suppression. This is determined by the server and must not be inferred from `reason`. */
   readOnly: boolean;
   /** Why the address is suppressed: `manual`, `complaint`, `hard_bounce`, `soft_bounce`, or `policy`. */
   reason: string;
-  /** Advisory note for this suppression, if any. */
-  note?: string | null | undefined;
   /** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
   scope?: GetSuppressionResponseScope | null | undefined;
 }
-export type ImportSuppressionRequestItemsItemScopeTypeType = "account";
-export interface ImportSuppressionRequestItemsItemScopeType {
+/** Blocks the recipient for every sending domain of the account. */
+export type ImportSuppressionRequestItemsItemScopeCase0Type = "account";
+export interface ImportSuppressionRequestItemsItemScopeCase0 {
   /** Blocks the recipient for every sending domain of the account. */
-  type: ImportSuppressionRequestItemsItemScopeTypeType;
+  type: ImportSuppressionRequestItemsItemScopeCase0Type;
 }
+/** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
 export type ImportSuppressionRequestItemsItemScopeCase1Type = "sending_domain";
 export interface ImportSuppressionRequestItemsItemScopeCase1 {
   /** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
@@ -405,19 +500,21 @@ export interface ImportSuppressionRequestItemsItemScopeCase1 {
   /** The sending domain to suppress for: the domain part of the envelope MAIL FROM. It is lowercased and trailing dots are removed. Internationalized domains must use the ASCII (punycode) form. Ownership is not checked; a domain the account does not send from never matches. */
   value: string;
 }
+/** Where the suppression applies. Omit for `{ "type": "account" }`, which blocks the recipient for every sending domain of the account. */
 export type ImportSuppressionRequestItemsItemScope =
-  | ImportSuppressionRequestItemsItemScopeType
+  | ImportSuppressionRequestItemsItemScopeCase0
   | ImportSuppressionRequestItemsItemScopeCase1;
 export interface ImportSuppressionRequestItemsItem {
   /** The email address to suppress. */
   email: string;
   /** Expiration timestamp for the suppression. Omit or set to null for a permanent suppression that never expires. */
-  expiresAt?: string | undefined;
+  expiresAt?: string | null | undefined;
   /** Advisory note for this suppression. Not enforced or validated beyond length. */
   note?: string | undefined;
   /** Where the suppression applies. Omit for `{ "type": "account" }`, which blocks the recipient for every sending domain of the account. */
   scope?: ImportSuppressionRequestItemsItemScope | undefined;
 }
+/** Suppressions to import. Items with the same email address and scope are deduplicated before processing. */
 export type ImportSuppressionRequestItemsList = Array<ImportSuppressionRequestItemsItem>;
 export interface ImportSuppressionRequest {
   /** Cloudflare account ID. */
@@ -425,16 +522,13 @@ export interface ImportSuppressionRequest {
   /** Suppressions to import. Items with the same email address and scope are deduplicated before processing. */
   items: ImportSuppressionRequestItemsList;
 }
-export type ImportSuppressionResponseItemsItemStatus =
-  | "processed"
-  | "invalid"
-  | "error"
-  | "skipped";
-export type ImportSuppressionResponseItemsItemScopeTypeType = "account";
-export interface ImportSuppressionResponseItemsItemScopeType {
+/** Blocks the recipient for every sending domain of the account. */
+export type ImportSuppressionResponseItemsItemScopeCase0Type = "account";
+export interface ImportSuppressionResponseItemsItemScopeCase0 {
   /** Blocks the recipient for every sending domain of the account. */
-  type: ImportSuppressionResponseItemsItemScopeTypeType;
+  type: ImportSuppressionResponseItemsItemScopeCase0Type;
 }
+/** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
 export type ImportSuppressionResponseItemsItemScopeCase1Type = "sending_domain";
 export interface ImportSuppressionResponseItemsItemScopeCase1 {
   /** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
@@ -442,25 +536,32 @@ export interface ImportSuppressionResponseItemsItemScopeCase1 {
   /** The sending domain: the domain part of the envelope MAIL FROM, lowercase, without a trailing dot. */
   value: string;
 }
+/** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
 export type ImportSuppressionResponseItemsItemScope =
-  | ImportSuppressionResponseItemsItemScopeType
+  | ImportSuppressionResponseItemsItemScopeCase0
   | ImportSuppressionResponseItemsItemScopeCase1;
+/** Outcome for this item. */
+export type ImportSuppressionResponseItemsItemStatus =
+  | "processed"
+  | "invalid"
+  | "error"
+  | "skipped";
 export interface ImportSuppressionResponseItemsItem {
-  /** Zero-based index of this item in the request body. */
-  index: number;
-  /** Outcome for this item. */
-  status: ImportSuppressionResponseItemsItemStatus;
-  /** The created or updated suppression's identifier. Present when `status` is `processed`. */
-  id?: string | null | undefined;
   /** The submitted email address for this item. */
   email?: string | null | undefined;
   /** Human-readable error message. Present when `status` is `invalid`, `error`, or `skipped`. */
   error?: string | null | undefined;
+  /** The created or updated suppression's identifier. Present when `status` is `processed`. */
+  id?: string | null | undefined;
+  /** Zero-based index of this item in the request body. */
+  index: number;
   /** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
   scope?: ImportSuppressionResponseItemsItemScope | null | undefined;
+  /** Outcome for this item. */
+  status: ImportSuppressionResponseItemsItemStatus;
 }
+/** Per-item results, in the same order as the request body. */
 export type ImportSuppressionResponseItemsList = Array<ImportSuppressionResponseItemsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ImportSuppressionResponse {
   /** Number of items dropped because their email address and scope repeated an earlier item in this request. Counted once and excluded from `items`. */
   deduplicated: number;
@@ -481,93 +582,153 @@ export interface ListSubdomainsRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface SubdomainsListResultItem {
-  /** Whether Email Sending is enabled on this subdomain. */
-  enabled: boolean;
-  /** The exact domain name or a leftmost wildcard such as `*.example.com`. */
-  name: string;
-  /** Sending subdomain identifier. */
-  tag: string;
-  /** The date and time the destination address has been created. */
+export interface EmailSendingSubdomainProperties {
   created?: string | null | undefined;
-  /** The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=&lt;base&gt;`. */
+  /** The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=<base>`. */
   dkimSelector?: string | null | undefined;
   /** Whether a send request that includes a recipient suppressed on this subdomain drops that recipient and still delivers to the rest, instead of failing the entire request. */
   dropSuppressedRecipients?: boolean | null | undefined;
-  /** The date and time the destination address was last modified. */
+  /** Whether Email Sending is enabled on this subdomain. */
+  enabled: boolean;
   modified?: string | null | undefined;
+  /** The exact domain name or a leftmost wildcard such as `*.example.com`. */
+  name: string;
   /** Whether sent messages from this subdomain can be previewed in the activity log. */
   previewEnabled?: boolean | null | undefined;
-  /** The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.&lt;base&gt;`. */
+  /** The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.<base>`. */
   returnPathDomain?: string | null | undefined;
+  tag: string;
 }
-export type SubdomainsListResultList = Array<SubdomainsListResultItem>;
+export type ListSubdomainsResponseBodyList = Array<EmailSendingSubdomainProperties>;
 export interface ListSubdomainsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SubdomainsListResultList;
+  result: ListSubdomainsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+/** Filter to suppressions with this reason. */
 export type ListSuppressionsRequestReason =
   | "manual"
   | "complaint"
   | "hard_bounce"
   | "soft_bounce"
   | "policy";
+/** Filter by scope: `account` returns only account-wide suppressions, `sending_domain` only sending-domain suppressions. Omit to list both; the order between the two scopes is not fixed. */
 export type ListSuppressionsRequestScopeType = "account" | "sending_domain";
 export interface ListSuppressionsRequest {
   /** Cloudflare account ID. */
   accountId: string;
+  /** Maximum number of suppressions to return per page. */
+  perPage?: number | undefined;
   /** Opaque pagination cursor returned as `result_info.next_cursor`. It carries the filters that produced it. */
   cursor?: string | undefined;
   /** Exact email-address filter. */
   email?: string | undefined;
-  /** Maximum number of suppressions to return per page. */
-  perPage?: number | undefined;
+  /** A complete address is an exact match; a value ending in `@` matches that username across every domain. Prefix searches may return short intermediate pages while the bounded account scan advances. */
+  search?: string | undefined;
   /** Filter to suppressions with this reason. */
   reason?: ListSuppressionsRequestReason | (string & {}) | undefined;
   /** Filter by scope: `account` returns only account-wide suppressions, `sending_domain` only sending-domain suppressions. Omit to list both; the order between the two scopes is not fixed. */
   scopeType?: ListSuppressionsRequestScopeType | (string & {}) | undefined;
   /** Exact sending-domain filter. Requires `scope_type=sending_domain`. */
   scopeValue?: string | undefined;
-  /** A complete address is an exact match; a value ending in `@` matches that username across every domain. Prefix searches may return short intermediate pages while the bounded account scan advances. */
-  search?: string | undefined;
 }
-export type ListSuppressionsResultItemScopeTypeType = "account";
-export interface ListSuppressionsResultItemScopeType {
+/** Blocks the recipient for every sending domain of the account. */
+export type ListSuppressionsResponseBodyItemScopeCase0Type = "account";
+export interface ListSuppressionsResponseBodyItemScopeCase0 {
   /** Blocks the recipient for every sending domain of the account. */
-  type: ListSuppressionsResultItemScopeTypeType;
+  type: ListSuppressionsResponseBodyItemScopeCase0Type;
 }
-export type ListSuppressionsResultItemScopeCase1Type = "sending_domain";
-export interface ListSuppressionsResultItemScopeCase1 {
+/** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
+export type ListSuppressionsResponseBodyItemScopeCase1Type = "sending_domain";
+export interface ListSuppressionsResponseBodyItemScopeCase1 {
   /** Blocks the recipient only for mail whose envelope MAIL FROM uses `value`. */
-  type: ListSuppressionsResultItemScopeCase1Type;
+  type: ListSuppressionsResponseBodyItemScopeCase1Type;
   /** The sending domain: the domain part of the envelope MAIL FROM, lowercase, without a trailing dot. */
   value: string;
 }
-export type ListSuppressionsResultItemScope =
-  | ListSuppressionsResultItemScopeType
-  | ListSuppressionsResultItemScopeCase1;
-export interface ListSuppressionsResultItem {
-  /** Unique identifier for this suppression. */
-  id: string;
+/** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
+export type ListSuppressionsResponseBodyItemScope =
+  | ListSuppressionsResponseBodyItemScopeCase0
+  | ListSuppressionsResponseBodyItemScopeCase1;
+export interface ListSuppressionsResponseBodyItem {
   /** When the suppression was created. */
   createdAt: string;
   /** The suppressed email address. */
   email: string;
   /** When the suppression expires. Null for a permanent suppression. */
-  expiresAt: string;
+  expiresAt: string | null;
+  /** Unique identifier for this suppression. */
+  id: string;
+  /** Advisory note for this suppression, if any. */
+  note?: string | null | undefined;
   /** Whether clients may mutate this suppression. This is determined by the server and must not be inferred from `reason`. */
   readOnly: boolean;
   /** Why the address is suppressed: `manual`, `complaint`, `hard_bounce`, `soft_bounce`, or `policy`. */
   reason: string;
-  /** Advisory note for this suppression, if any. */
-  note?: string | null | undefined;
   /** Where the suppression applies: `account` for every sending domain of the account, or `sending_domain` for one envelope MAIL FROM domain. */
-  scope?: ListSuppressionsResultItemScope | null | undefined;
+  scope?: ListSuppressionsResponseBodyItemScope | null | undefined;
 }
-export type ListSuppressionsResultList = Array<ListSuppressionsResultItem>;
-export type ListSuppressionsResponse = ListSuppressionsResultList;
+export type ListSuppressionsResponseBodyList = Array<ListSuppressionsResponseBodyItem>;
+export type ListSuppressionsResponse = ListSuppressionsResponseBodyList;
+export interface PreviewSubdomainRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** The domain name within the zone. A wildcard is allowed only as the complete leftmost label (`*.example.com`) and requires the account wildcard Email Sending entitlement. The derived Return-Path hostname, including its bounce prefix, must be at most 201 characters after ASCII conversion; wildcards use the base hostname. */
+  name: string;
+}
+/** Error code identifying the type of issue. `dkim.conflict` is reported whenever 2+ TXT records exist at the DKIM selector, even if one matches the canonical Cloudflare content -- multi-record DKIM can permerror at recipient verification regardless of which entry is correct. `domainkey.delegated` indicates that `_domainkey.<subdomain>` has NS records in the Cloudflare zone, creating a zone cut that shadows the DKIM TXT record we publish; the customer must remove the NS delegation for DKIM to verify. `dmarc.incompatible` indicates that a wildcard sending row no longer satisfies its DMARC safety requirements, such as relaxed alignment, a valid governing policy, and the organizational-domain constraint. The customer must correct the zone or policy configuration manually; DNS Fix cannot resolve this error. `sending_subdomain.conflict` is reported by preview when an enabled explicit or wildcard sending row would give some senders a different signing identity. */
+export type EmailSendingSubdomainConfigErrorCode =
+  | "mx.missing"
+  | "mx.foreign"
+  | "spf.missing"
+  | "spf.foreign"
+  | "spf.multiple"
+  | "dkim.missing"
+  | "dkim.conflict"
+  | "dmarc.missing"
+  | "dmarc.multiple"
+  | "dmarc.incompatible"
+  | "domainkey.delegated"
+  | "sending_subdomain.conflict";
+/** Multiple conflicting DNS records found, for example more than one SPF or DMARC TXT record. */
+export type EmailSendingSubdomainConfigErrorMultipleList = Array<EmailDnsRecord>;
+/** A DNS record, sending-configuration, or policy issue detected during preview, status, or fix. */
+export interface EmailSendingSubdomainConfigError {
+  /** Error code identifying the type of issue. `dkim.conflict` is reported whenever 2+ TXT records exist at the DKIM selector, even if one matches the canonical Cloudflare content -- multi-record DKIM can permerror at recipient verification regardless of which entry is correct. `domainkey.delegated` indicates that `_domainkey.<subdomain>` has NS records in the Cloudflare zone, creating a zone cut that shadows the DKIM TXT record we publish; the customer must remove the NS delegation for DKIM to verify. `dmarc.incompatible` indicates that a wildcard sending row no longer satisfies its DMARC safety requirements, such as relaxed alignment, a valid governing policy, and the organizational-domain constraint. The customer must correct the zone or policy configuration manually; DNS Fix cannot resolve this error. `sending_subdomain.conflict` is reported by preview when an enabled explicit or wildcard sending row would give some senders a different signing identity. */
+  code: EmailSendingSubdomainConfigErrorCode;
+  /** The enabled sending-subdomain row that conflicts with the requested name. */
+  conflictingSubdomain?: string | null | undefined;
+  /** The conflicting DNS record found in the zone. */
+  existing?: EmailDnsRecord | null | undefined;
+  /** The DNS record that must be added to resolve this error. */
+  missing?: EmailDnsRecord | null | undefined;
+  /** Multiple conflicting DNS records found, for example more than one SPF or DMARC TXT record. */
+  multiple?: EmailSendingSubdomainConfigErrorMultipleList | null | undefined;
+}
+/** DNS or sending-configuration issues detected during the preview. */
+export type PreviewSubdomainResponseErrorsList = Array<EmailSendingSubdomainConfigError>;
+/** DNS records that would be created for the subdomain. */
+export type PreviewSubdomainResponseRecordsList = Array<EmailDnsRecord>;
+export interface PreviewSubdomainResponse {
+  /** DNS or sending-configuration issues detected during the preview. */
+  errors?: PreviewSubdomainResponseErrorsList | null | undefined;
+  /** DNS records that would be created for the subdomain. */
+  records?: PreviewSubdomainResponseRecordsList | null | undefined;
+}
+export type SendEmailSendingAttachmentDisposition = "attachment" | "inline";
+export interface SendEmailSendingAttachment {
+  /** The file content, base64-encoded. */
+  content: string;
+  /** `attachment` for a file, `inline` for an image the HTML body references by `content_id`. */
+  disposition: SendEmailSendingAttachmentDisposition | (string & {});
+  /** The file name. */
+  filename: string;
+  /** The MIME type. */
+  type: string;
+  /** The Content-ID an inline image is referenced by. */
+  contentId?: string | undefined;
+}
+export type SendEmailSendingAttachmentList = Array<SendEmailSendingAttachment>;
 export interface SendEmailSendingAddress {
   /** The email address. */
   address: string;
@@ -583,62 +744,52 @@ export type SendEmailSendingRecipients =
   | SendEmailSendingAddress
   | SendEmailSendingMailboxList;
 export type SendEmailSendingHeaders = { [key: string]: string | undefined };
-export type SendEmailSendingAttachmentDisposition = "attachment" | "inline";
-export interface SendEmailSendingAttachment {
-  /** The file content, base64-encoded. */
-  content: string;
-  /** `attachment` for a file, `inline` for an image the HTML body references by `content_id`. */
-  disposition: SendEmailSendingAttachmentDisposition | (string & {});
-  /** The file name. */
-  filename: string;
-  /** The MIME type. */
-  type: string;
-  /** The Content-ID an inline image is referenced by. */
-  contentId?: string | undefined;
-}
-export type SendEmailSendingAttachmentList = Array<SendEmailSendingAttachment>;
 export interface SendEmailSendingRequest {
   /** Identifier of the account. */
   accountId: string;
-  /** The sender: an email address, or `{ address, name }`. */
-  from: SendEmailSendingMailbox;
-  /** The subject line. */
-  subject: string;
-  /** Recipients. Optional when `cc` or `bcc` is set. */
-  to?: SendEmailSendingRecipients | undefined;
-  /** Carbon copy recipients. */
-  cc?: SendEmailSendingRecipients | undefined;
-  /** Blind carbon copy recipients. */
-  bcc?: SendEmailSendingRecipients | undefined;
-  /** The reply-to address. */
-  replyTo?: SendEmailSendingMailbox | undefined;
-  /** The plain-text body. Provide at least one of `text` or `html`. */
-  text?: string | undefined;
-  /** The HTML body. Provide at least one of `text` or `html`. */
-  html?: string | undefined;
-  /** Custom headers, by name. */
-  headers?: SendEmailSendingHeaders | undefined;
   /** Files and inline images. */
   attachments?: SendEmailSendingAttachmentList | undefined;
+  /** Blind carbon copy recipients. */
+  bcc?: SendEmailSendingRecipients | undefined;
+  /** Carbon copy recipients. */
+  cc?: SendEmailSendingRecipients | undefined;
+  /** The sender: an email address, or `{ address, name }`. */
+  from: SendEmailSendingMailbox;
+  /** Custom headers, by name. */
+  headers?: SendEmailSendingHeaders | undefined;
+  /** The HTML body. Provide at least one of `text` or `html`. */
+  html?: string | undefined;
+  /** The reply-to address. */
+  replyTo?: SendEmailSendingMailbox | undefined;
+  /** The subject line. */
+  subject: string;
+  /** The plain-text body. Provide at least one of `text` or `html`. */
+  text?: string | undefined;
+  /** Recipients. Optional when `cc` or `bcc` is set. */
+  to?: SendEmailSendingRecipients | undefined;
 }
-export type SendResponseDeliveredList = Array<string>;
-export type SendResponsePermanentBouncesList = Array<string>;
-export type SendResponseQueuedList = Array<string>;
-export type SendResponseSuppressedRecipientsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Email addresses to which the message was delivered immediately. */
+export type SendEmailSendingResponseDeliveredList = Array<string>;
+/** Email addresses that permanently bounced. */
+export type SendEmailSendingResponsePermanentBouncesList = Array<string>;
+/** Email addresses for which delivery was queued for later. */
+export type SendEmailSendingResponseQueuedList = Array<string>;
+/** Email addresses dropped because they are on the suppression list. Returned when suppressed-recipient dropping is enabled for the sending subdomain; otherwise the request fails instead. */
+export type SendEmailSendingResponseSuppressedRecipientsList = Array<string>;
 export interface SendEmailSendingResponse {
   /** Email addresses to which the message was delivered immediately. */
-  delivered: SendResponseDeliveredList;
+  delivered: SendEmailSendingResponseDeliveredList;
   /** Message ID of the sent email. */
   messageId: string;
   /** Email addresses that permanently bounced. */
-  permanentBounces: SendResponsePermanentBouncesList;
+  permanentBounces: SendEmailSendingResponsePermanentBouncesList;
   /** Email addresses for which delivery was queued for later. */
-  queued: SendResponseQueuedList;
+  queued: SendEmailSendingResponseQueuedList;
   /** Email addresses dropped because they are on the suppression list. Returned when suppressed-recipient dropping is enabled for the sending subdomain; otherwise the request fails instead. */
-  suppressedRecipients: SendResponseSuppressedRecipientsList;
+  suppressedRecipients: SendEmailSendingResponseSuppressedRecipientsList;
 }
-export type SendRawRequestRecipientsList = Array<string>;
+/** List of recipient email addresses. */
+export type SendRawEmailSendingRequestRecipientsList = Array<string>;
 export interface SendRawEmailSendingRequest {
   /** Identifier of the account. */
   accountId: string;
@@ -647,35 +798,98 @@ export interface SendRawEmailSendingRequest {
   /** The full MIME-encoded email message. Should include standard RFC 5322 headers such as From, To, Subject, and Content-Type. The from and recipients fields in the request body control SMTP envelope routing; the From and To headers in the MIME message control what the recipient's email client displays. */
   mimeMessage: string;
   /** List of recipient email addresses. */
-  recipients: SendRawRequestRecipientsList;
+  recipients: SendRawEmailSendingRequestRecipientsList;
 }
-export type SendRawResponseDeliveredList = Array<string>;
-export type SendRawResponsePermanentBouncesList = Array<string>;
-export type SendRawResponseQueuedList = Array<string>;
-export type SendRawResponseSuppressedRecipientsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Email addresses to which the message was delivered immediately. */
+export type SendRawEmailSendingResponseDeliveredList = Array<string>;
+/** Email addresses that permanently bounced. */
+export type SendRawEmailSendingResponsePermanentBouncesList = Array<string>;
+/** Email addresses for which delivery was queued for later. */
+export type SendRawEmailSendingResponseQueuedList = Array<string>;
+/** Email addresses dropped because they are on the suppression list. Returned when suppressed-recipient dropping is enabled for the sending subdomain; otherwise the request fails instead. */
+export type SendRawEmailSendingResponseSuppressedRecipientsList = Array<string>;
 export interface SendRawEmailSendingResponse {
   /** Email addresses to which the message was delivered immediately. */
-  delivered: SendRawResponseDeliveredList;
+  delivered: SendRawEmailSendingResponseDeliveredList;
   /** Message ID of the sent email. */
   messageId: string;
   /** Email addresses that permanently bounced. */
-  permanentBounces: SendRawResponsePermanentBouncesList;
+  permanentBounces: SendRawEmailSendingResponsePermanentBouncesList;
   /** Email addresses for which delivery was queued for later. */
-  queued: SendRawResponseQueuedList;
+  queued: SendRawEmailSendingResponseQueuedList;
   /** Email addresses dropped because they are on the suppression list. Returned when suppressed-recipient dropping is enabled for the sending subdomain; otherwise the request fails instead. */
-  suppressedRecipients: SendRawResponseSuppressedRecipientsList;
+  suppressedRecipients: SendRawEmailSendingResponseSuppressedRecipientsList;
+}
+export interface SubdomainsDnsFixRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Sending subdomain identifier. */
+  subdomainId: string;
+}
+/** DNS issues detected against the current zone state. */
+export type SubdomainsDnsFixResponseErrorsList = Array<EmailSendingSubdomainConfigError>;
+/** Desired DNS records for the subdomain. */
+export type SubdomainsDnsFixResponseRecordsList = Array<EmailDnsRecord>;
+/** Aggregated DNS state for the subdomain. `unlocked` means desired records exist with correct content but at least one has had its email_routing/read_only lock cleared. */
+export type SubdomainsDnsFixResponseStatus =
+  | "ready"
+  | "unconfigured"
+  | "unlocked"
+  | "misconfigured";
+export interface SubdomainsDnsFixResponse {
+  /** DNS issues detected against the current zone state. */
+  errors?: SubdomainsDnsFixResponseErrorsList | null | undefined;
+  /** Desired DNS records for the subdomain. */
+  records?: SubdomainsDnsFixResponseRecordsList | null | undefined;
+  /** Aggregated DNS state for the subdomain. `unlocked` means desired records exist with correct content but at least one has had its email_routing/read_only lock cleared. */
+  status?: SubdomainsDnsFixResponseStatus | null | undefined;
+}
+export interface SubdomainsDnsStatusRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Sending subdomain identifier. */
+  subdomainId: string;
+}
+/** DNS issues detected against the current zone state. */
+export type SubdomainsDnsStatusResponseErrorsList = Array<EmailSendingSubdomainConfigError>;
+/** Desired DNS records for the subdomain. */
+export type SubdomainsDnsStatusResponseRecordsList = Array<EmailDnsRecord>;
+/** Aggregated DNS state for the subdomain. `unlocked` means desired records exist with correct content but at least one has had its email_routing/read_only lock cleared. */
+export type SubdomainsDnsStatusResponseStatus =
+  | "ready"
+  | "unconfigured"
+  | "unlocked"
+  | "misconfigured";
+export interface SubdomainsDnsStatusResponse {
+  /** DNS issues detected against the current zone state. */
+  errors?: SubdomainsDnsStatusResponseErrorsList | null | undefined;
+  /** Desired DNS records for the subdomain. */
+  records?: SubdomainsDnsStatusResponseRecordsList | null | undefined;
+  /** Aggregated DNS state for the subdomain. `unlocked` means desired records exist with correct content but at least one has had its email_routing/read_only lock cleared. */
+  status?: SubdomainsDnsStatusResponseStatus | null | undefined;
+}
+export interface SubdomainsReputationGetComplaintsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Sending subdomain identifier. */
+  subdomainId: string;
+  startAt: string;
+  endAt: string;
+}
+export interface SubdomainsReputationGetComplaintsResponse {
+  /** The number of matched complaints for the sending subdomain in the requested time window. */
+  complaints: number;
 }
 export type CreateSubdomainError = Forbidden | SendingSubdomainAlreadyExists | CloudflareOpError;
-/** Creates a new sending subdomain or re-enables sending on an existing subdomain that had it disabled. If zone-level Email Sending has not been enabled yet, the zone flag is automatically set when the entitlement is present. A leftmost wildcard such as `*.example.com` is accepted only for accounts with wildcard Email Sending enabled. Wildcard senders share the base domain's DKIM signing identity and `cf-bounce.<base>` return path. */
+/** Create a sending subdomain Creates a new sending subdomain or re-enables sending on an existing subdomain that had it disabled. If zone-level Email Sending has not been enabled yet, the zone flag is automatically set when the entitlement is present. A leftmost wildcard such as `*.example.com` is accepted only for accounts with wildcard Email Sending enabled. Wildcard senders share the base domain's DKIM signing identity and `cf-bounce.<base>` return path. */
 export const createSubdomain: API.OperationMethod<
   CreateSubdomainRequest,
   CreateSubdomainResponse,
   CreateSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<CreateSubdomainRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<CreateSubdomainResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<CreateSubdomainRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<CreateSubdomainResponse>,
   errors: [Forbidden, SendingSubdomainAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -685,15 +899,15 @@ export const createSubdomain: API.OperationMethod<
 }));
 
 export type CreateSuppressionError = CloudflareOpError;
-/** Creates a suppression for every sending domain of the account (default) or for one sending domain (`scope.type = sending_domain`). Creating an existing active suppression returns its identifier. */
+/** Create account Email Sending suppression Creates a suppression for every sending domain of the account (default) or for one sending domain (`scope.type = sending_domain`). Creating an existing active suppression returns its identifier. */
 export const createSuppression: API.OperationMethod<
   CreateSuppressionRequest,
   CreateSuppressionResponse,
   CreateSuppressionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateSuppressionRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<CreateSuppressionResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<CreateSuppressionRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<CreateSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -703,15 +917,15 @@ export const createSuppression: API.OperationMethod<
 }));
 
 export type DeleteSubdomainError = Forbidden | SendingSubdomainNotFound | CloudflareOpError;
-/** Disables sending on a subdomain and removes its DNS records. If routing is still active on the subdomain, only sending is disabled. */
+/** Delete a sending subdomain Disables sending on a subdomain and removes its DNS records. If routing is still active on the subdomain, only sending is disabled. */
 export const deleteSubdomain: API.OperationMethod<
   DeleteSubdomainRequest,
   DeleteSubdomainResponse,
   DeleteSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DeleteSubdomainRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<DeleteSubdomainResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DeleteSubdomainRequest>,
+  output: __S(188, __c23, 4) as any as S.Schema<DeleteSubdomainResponse>,
   errors: [Forbidden, SendingSubdomainNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -721,15 +935,15 @@ export const deleteSubdomain: API.OperationMethod<
 }));
 
 export type DeleteSuppressionError = CloudflareOpError;
-/** Deletes the suppression and its note, allowing future delivery attempts to the address. */
+/** Delete account Email Sending suppression Deletes the suppression and its note, allowing future delivery attempts to the address. */
 export const deleteSuppression: API.OperationMethod<
   DeleteSuppressionRequest,
   DeleteSuppressionResponse,
   DeleteSuppressionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteSuppressionRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<DeleteSuppressionResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteSuppressionRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<DeleteSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -739,15 +953,15 @@ export const deleteSuppression: API.OperationMethod<
 }));
 
 export type EditSubdomainError = CloudflareOpError;
-/** Updates the activity-log preview preference for a sending subdomain. */
+/** Update a sending subdomain Updates the activity-log preview preference for a sending subdomain. */
 export const editSubdomain: API.OperationMethod<
   EditSubdomainRequest,
   EditSubdomainResponse,
   EditSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<EditSubdomainRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<EditSubdomainResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<EditSubdomainRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<EditSubdomainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -757,15 +971,15 @@ export const editSubdomain: API.OperationMethod<
 }));
 
 export type EditSuppressionError = CloudflareOpError;
-/** Updates expiry or advisory note fields. Scope cannot be changed. */
+/** Update account Email Sending suppression Updates expiry or advisory note fields. Scope cannot be changed. */
 export const editSuppression: API.OperationMethod<
   EditSuppressionRequest,
   EditSuppressionResponse,
   EditSuppressionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<EditSuppressionRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<EditSuppressionResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<EditSuppressionRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<EditSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -774,16 +988,66 @@ export const editSuppression: API.OperationMethod<
   span: "EditSuppression",
 }));
 
+export type GetError = CloudflareOpError;
+/** Fetch an email message Returns the raw RFC 5322 MIME message for the given account and message id. */
+export const get: API.OperationMethod<GetRequest, GetResponse, GetError, CloudflareOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(224, __c28, 0) as any as S.Schema<GetRequest>,
+    output: __S(225, __c28, 1) as any as S.Schema<GetResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflareProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "Get",
+  }));
+
+export type GetLimitError = CloudflareOpError;
+/** Get sending limits Returns the current daily sending quota for the account and, when a quota is resolved, the account's current usage against it. Quota is null when not yet available; usage is null when there is no resolved quota or usage is temporarily unavailable. */
+export const getLimit: API.OperationMethod<
+  GetLimitRequest,
+  GetLimitResponse,
+  GetLimitError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<GetLimitRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<GetLimitResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetLimit",
+}));
+
+export type GetReputationError = CloudflareOpError;
+/** Get account reputation Returns the authoritative Email Sending reputation state and active evaluation policy. Accounts without an evaluation are Healthy with null evaluation timestamps. */
+export const getReputation: API.OperationMethod<
+  GetReputationRequest,
+  GetReputationResponse,
+  GetReputationError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c1, 0) as any as S.Schema<GetReputationRequest>,
+  output: __S(11, __c1, 3) as any as S.Schema<GetReputationResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetReputation",
+}));
+
 export type GetSubdomainError = Forbidden | SendingSubdomainNotFound | CloudflareOpError;
-/** Gets information for a specific sending subdomain. */
+/** Get a sending subdomain Gets information for a specific sending subdomain. */
 export const getSubdomain: API.OperationMethod<
   GetSubdomainRequest,
   GetSubdomainResponse,
   GetSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetSubdomainRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<GetSubdomainResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetSubdomainRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<GetSubdomainResponse>,
   errors: [Forbidden, SendingSubdomainNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -793,17 +1057,17 @@ export const getSubdomain: API.OperationMethod<
 }));
 
 export type GetSubdomainDnsError = CloudflareOpError;
-/** Returns the expected DNS records for a sending subdomain. */
+/** Get sending subdomain DNS records Returns the expected DNS records for a sending subdomain. */
 export const getSubdomainDns: API.PaginatedOperationMethod<
   GetSubdomainDnsRequest,
   GetSubdomainDnsResponse,
   GetSubdomainDnsError,
   CloudflareOpContext,
-  SubdomainsDnsGetResultItem
+  EmailDnsRecord
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<GetSubdomainDnsRequest>,
-    output: __S(3, __c0, 3) as any as S.Schema<GetSubdomainDnsResponse>,
+    input: __S(24, __c3, 0) as any as S.Schema<GetSubdomainDnsRequest>,
+    output: __S(25, __c3, 1) as any as S.Schema<GetSubdomainDnsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -816,15 +1080,15 @@ export const getSubdomainDns: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetSuppressionError = CloudflareOpError;
-/** Gets an Email Sending suppression owned by the account. */
+/** Get account Email Sending suppression Gets an Email Sending suppression owned by the account. */
 export const getSuppression: API.OperationMethod<
   GetSuppressionRequest,
   GetSuppressionResponse,
   GetSuppressionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetSuppressionRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<GetSuppressionResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetSuppressionRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<GetSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -834,15 +1098,15 @@ export const getSuppression: API.OperationMethod<
 }));
 
 export type ImportSuppressionError = CloudflareOpError;
-/** Imports up to 1,000 Email Sending suppressions in one request. Each item applies to every sending domain of the account (default) or to one sending domain. */
+/** Bulk import account Email Sending suppressions Imports up to 1,000 Email Sending suppressions in one request. Each item applies to every sending domain of the account (default) or to one sending domain. */
 export const importSuppression: API.OperationMethod<
   ImportSuppressionRequest,
   ImportSuppressionResponse,
   ImportSuppressionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c2, 2) as any as S.Schema<ImportSuppressionRequest>,
-  output: __S(21, __c2, 5) as any as S.Schema<ImportSuppressionResponse>,
+  input: __S(50, __c6, 2) as any as S.Schema<ImportSuppressionRequest>,
+  output: __S(53, __c6, 5) as any as S.Schema<ImportSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -852,17 +1116,17 @@ export const importSuppression: API.OperationMethod<
 }));
 
 export type ListSubdomainsError = Forbidden | CloudflareOpError;
-/** Lists all sending-enabled subdomains for the zone. */
+/** List sending subdomains Lists all sending-enabled subdomains for the zone. */
 export const listSubdomains: API.PaginatedOperationMethod<
   ListSubdomainsRequest,
   ListSubdomainsResponse,
   ListSubdomainsError,
   CloudflareOpContext,
-  SubdomainsListResultItem
+  EmailSendingSubdomainProperties
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<ListSubdomainsRequest>,
-    output: __S(27, __c3, 3) as any as S.Schema<ListSubdomainsResponse>,
+    input: __S(56, __c7, 0) as any as S.Schema<ListSubdomainsRequest>,
+    output: __S(59, __c7, 3) as any as S.Schema<ListSubdomainsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -875,15 +1139,15 @@ export const listSubdomains: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSuppressionsError = CloudflareOpError;
-/** Lists every active Email Sending suppression owned by the account: sending-domain suppressions and account-wide suppressions. Each scope is listed newest first. The order between sending-domain and account-wide suppressions is not fixed; use `scope_type` to list one scope. */
+/** List account Email Sending suppressions Lists every active Email Sending suppression owned by the account: sending-domain suppressions and account-wide suppressions. Each scope is listed newest first. The order between sending-domain and account-wide suppressions is not fixed; use `scope_type` to list one scope. */
 export const listSuppressions: API.OperationMethod<
   ListSuppressionsRequest,
   ListSuppressionsResponse,
   ListSuppressionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ListSuppressionsRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<ListSuppressionsResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<ListSuppressionsRequest>,
+  output: __S(67, __c8, 3) as any as S.Schema<ListSuppressionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -892,16 +1156,34 @@ export const listSuppressions: API.OperationMethod<
   span: "ListSuppressions",
 }));
 
+export type PreviewSubdomainError = CloudflareOpError;
+/** Preview sending subdomain DNS Returns the DNS records that would be created for a sending subdomain, flags which records are missing, and reports any conflicts with existing DNS records. This is a read-only dry-run -- no records are created or modified. Use before or after creating a subdomain to check DNS status. A leftmost wildcard requires wildcard Email Sending to be enabled for the account and previews base-scoped DKIM and return-path records. */
+export const previewSubdomain: API.OperationMethod<
+  PreviewSubdomainRequest,
+  PreviewSubdomainResponse,
+  PreviewSubdomainError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<PreviewSubdomainRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<PreviewSubdomainResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PreviewSubdomain",
+}));
+
 export type SendEmailSendingError = CloudflareOpError;
-/** Send an email for the specified account using the structured builder. Provide the sender, recipients, subject, and at least one of text or html; attachments are optional. */
+/** Send an email Send an email for the specified account using the structured builder. Provide the sender, recipients, subject, and at least one of text or html; attachments are optional. */
 export const sendEmailSending: API.OperationMethod<
   SendEmailSendingRequest,
   SendEmailSendingResponse,
   SendEmailSendingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(47, __c5, 7) as any as S.Schema<SendEmailSendingRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<SendEmailSendingResponse>,
+  input: __S(95, __c11, 7) as any as S.Schema<SendEmailSendingRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<SendEmailSendingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -911,15 +1193,15 @@ export const sendEmailSending: API.OperationMethod<
 }));
 
 export type SendRawEmailSendingError = CloudflareOpError;
-/** Send a raw RFC 5322 (MIME) email for the specified account. Provide the full MIME message plus the SMTP envelope (from and recipients). */
+/** Send a raw MIME email Send a raw RFC 5322 (MIME) email for the specified account. Provide the full MIME message plus the SMTP envelope (from and recipients). */
 export const sendRawEmailSending: API.OperationMethod<
   SendRawEmailSendingRequest,
   SendRawEmailSendingResponse,
   SendRawEmailSendingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<SendRawEmailSendingRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<SendRawEmailSendingResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<SendRawEmailSendingRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<SendRawEmailSendingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -928,8 +1210,167 @@ export const sendRawEmailSending: API.OperationMethod<
   span: "SendRawEmailSending",
 }));
 
+export type SubdomainsDnsFixError = CloudflareOpError;
+/** Fix sending subdomain DNS records Idempotently re-applies the sending DNS records (creates missing records, re-applies the email_routing lock on records whose lock has been cleared). Refuses with a 409 if foreign MX, multiple SPF, multiple DMARC, or multiple DKIM records exist at the relevant DNS names -- those require manual cleanup. */
+export const subdomainsDnsFix: API.OperationMethod<
+  SubdomainsDnsFixRequest,
+  SubdomainsDnsFixResponse,
+  SubdomainsDnsFixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c14, 0) as any as S.Schema<SubdomainsDnsFixRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<SubdomainsDnsFixResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SubdomainsDnsFix",
+}));
+
+export type SubdomainsDnsStatusError = CloudflareOpError;
+/** Get sending subdomain DNS status Returns the desired DNS records for a sending subdomain along with a live diff against actual DNS state. Use this to detect missing, unlocked, foreign, or multi-record conflicts before deciding whether to call the fix endpoint. For wildcard sending rows, each call also rechecks the governing organizational-domain DMARC policy and reports policy drift that DNS Fix cannot repair. */
+export const subdomainsDnsStatus: API.OperationMethod<
+  SubdomainsDnsStatusRequest,
+  SubdomainsDnsStatusResponse,
+  SubdomainsDnsStatusError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c16, 0) as any as S.Schema<SubdomainsDnsStatusRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<SubdomainsDnsStatusResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SubdomainsDnsStatus",
+}));
+
+export type SubdomainsReputationGetComplaintsError = CloudflareOpError;
+/** Get sending subdomain complaint count Returns the matched complaint count for a sending subdomain in a half-open time window of up to seven days. */
+export const subdomainsReputationGetComplaints: API.OperationMethod<
+  SubdomainsReputationGetComplaintsRequest,
+  SubdomainsReputationGetComplaintsResponse,
+  SubdomainsReputationGetComplaintsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(136, __c17, 0) as any as S.Schema<SubdomainsReputationGetComplaintsRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<SubdomainsReputationGetComplaintsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SubdomainsReputationGetComplaints",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/email/sending/limits",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLimitRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "GetLimitResponseQuota" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          overQuota: S.optional(S.NullOr(S.Boolean).pipe(T.Body("over_quota"))),
+          resetsAt: S.optional(S.NullOr(S.String).pipe(T.Body("resets_at"))),
+          sent: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "GetLimitResponseUsage" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          quota: S.optional(S.NullOr(__S(1, __c0, 1))),
+          recipientMode: S.optional(S.NullOr(S.String).pipe(T.Body("recipient_mode"))),
+          usage: S.optional(S.NullOr(__S(2, __c0, 2))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLimitResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/email/sending/reputation",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetReputationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          atRiskAt: S.Number.pipe(T.Body("at_risk_at")),
+          minimumDenominator: S.Number.pipe(T.Body("minimum_denominator")),
+          warningAt: S.Number.pipe(T.Body("warning_at")),
+        }),
+      ).annotate({ identifier: "EmailReputationThreshold" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          complaint: __S(9, __c1, 1),
+          customerBounce: __S(9, __c1, 1).pipe(T.Body("customer_bounce")),
+          spamRejection: __S(9, __c1, 1).pipe(T.Body("spam_rejection")),
+          suspensionAfterHours: S.Number.pipe(T.Body("suspension_after_hours")),
+        }),
+      ).annotate({ identifier: "EmailReputationPolicy" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          activePolicy: __S(10, __c1, 2).pipe(T.Body("active_policy")),
+          evaluatedAt: S.NullOr(S.String).pipe(T.Body("evaluated_at")),
+          graceStartedAt: S.NullOr(S.String).pipe(T.Body("grace_started_at")),
+          status: S.String,
+          statusSince: S.NullOr(S.String).pipe(T.Body("status_since")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetReputationResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          subdomainId: S.String.pipe(T.Label("subdomain_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/email/sending/subdomains/{subdomain_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSubdomainRequest" });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -949,25 +1390,31 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          priority: S.optional(S.NullOr(S.Number)),
-          ttl: S.optional(S.NullOr(S.Number)),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SubdomainsDnsGetResultItem" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(2, __c0, 2).pipe(T.EnvelopePayload()),
+          result: __S(34, __c4, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSubdomainDnsResponse" });
   }
 }
-function __c1(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Number, S.Number]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          priority: S.optional(S.NullOr(S.Number)),
+          ttl: S.optional(S.NullOr(__S(32, __c4, 0))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "EmailDnsRecord" });
+    case 2:
+      return S.Array(__S(33, __c4, 1));
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -986,24 +1433,24 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetSuppressionRequest" });
   }
 }
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           note: S.optional(S.String),
-          scope: S.optional(__S(98, __c12, 2)),
+          scope: S.optional(__S(178, __c22, 2)),
         }),
       ).annotate({ identifier: "ImportSuppressionRequestItemsItem" });
     case 1:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(48, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          items: __S(17, __c2, 1),
+          items: __S(49, __c6, 1),
         })
           .pipe(
             T.Http({
@@ -1017,23 +1464,23 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          index: S.Number,
-          status: S.String,
-          id: S.optional(S.NullOr(S.String)),
           email: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(98, __c12, 2))),
+          id: S.optional(S.NullOr(S.String)),
+          index: S.Number,
+          scope: S.optional(S.NullOr(__S(178, __c22, 2))),
+          status: S.String,
         }),
       ).annotate({ identifier: "ImportSuppressionResponseItemsItem" });
     case 4:
-      return S.Array(__S(19, __c2, 3));
+      return S.Array(__S(51, __c6, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           deduplicated: S.Number,
           errors: S.Number,
           invalid: S.Number,
-          items: __S(20, __c2, 4),
+          items: __S(52, __c6, 4),
           processed: S.Number,
           skipped: S.Number,
           total: S.Number,
@@ -1041,7 +1488,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ImportSuppressionResponse" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1056,43 +1503,43 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
-          name: S.String,
-          tag: S.String,
           created: S.optional(S.NullOr(S.String)),
           dkimSelector: S.optional(S.NullOr(S.String).pipe(T.Body("dkim_selector"))),
           dropSuppressedRecipients: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("drop_suppressed_recipients")),
           ),
+          enabled: S.Boolean,
           modified: S.optional(S.NullOr(S.String)),
+          name: S.String,
           previewEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("preview_enabled"))),
           returnPathDomain: S.optional(S.NullOr(S.String).pipe(T.Body("return_path_domain"))),
+          tag: S.String,
         }),
-      ).annotate({ identifier: "SubdomainsListResultItem" });
+      ).annotate({ identifier: "EmailSendingSubdomainProperties" });
     case 2:
-      return S.Array(__S(25, __c3, 1));
+      return S.Array(__S(57, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(26, __c3, 2).pipe(T.EnvelopePayload()),
+          result: __S(58, __c7, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSubdomainsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           cursor: S.optional(S.String.pipe(T.Query())),
           email: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          search: S.optional(S.String.pipe(T.Query())),
           reason: S.optional(S.String.pipe(T.Query())),
           scopeType: S.optional(S.String.pipe(T.Query("scope_type"))),
           scopeValue: S.optional(S.String.pipe(T.Query("scope_value"))),
-          search: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -1106,42 +1553,71 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
           email: S.String,
-          expiresAt: S.String.pipe(T.Body("expires_at")),
+          expiresAt: S.NullOr(S.String).pipe(T.Body("expires_at")),
+          id: S.String,
+          note: S.optional(S.NullOr(S.String)),
           readOnly: S.Boolean.pipe(T.Body("read_only")),
           reason: S.String,
-          note: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(98, __c12, 2))),
+          scope: S.optional(S.NullOr(__S(178, __c22, 2))),
         }),
-      ).annotate({ identifier: "ListSuppressionsResultItem" });
+      ).annotate({ identifier: "ListSuppressionsResponseBodyItem" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(65, __c8, 1));
     case 3:
       return S.suspend(() =>
-        __S(34, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(66, __c8, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSuppressionsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.String,
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SendEmailSendingAddress" });
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/zones/{zone_id}/email/sending/subdomains/preview",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PreviewSubdomainRequest" });
     case 1:
-      return S.Union([S.String, __S(40, __c5, 0)]);
-    case 2:
-      return S.Array(__S(41, __c5, 1));
-    case 3:
-      return S.Union([S.String, __S(40, __c5, 0), __S(42, __c5, 2)]);
-    case 4:
-      return S.Record(S.String, S.String);
-    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(81, __c10, 1))),
+          records: S.optional(S.NullOr(__S(34, __c4, 2))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PreviewSubdomainResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          conflictingSubdomain: S.optional(
+            S.NullOr(S.String).pipe(T.Body("conflicting_subdomain")),
+          ),
+          existing: S.optional(S.NullOr(__S(33, __c4, 1))),
+          missing: S.optional(S.NullOr(__S(33, __c4, 1))),
+          multiple: S.optional(S.NullOr(__S(34, __c4, 2))),
+        }),
+      ).annotate({ identifier: "EmailSendingSubdomainConfigError" });
+    case 1:
+      return S.Array(__S(80, __c10, 0));
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           content: S.String,
@@ -1151,22 +1627,37 @@ function __c5(j: number): any {
           contentId: S.optional(S.String.pipe(T.Body("content_id"))),
         }),
       ).annotate({ identifier: "SendEmailSendingAttachment" });
+    case 1:
+      return S.Array(__S(88, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SendEmailSendingAddress" });
+    case 3:
+      return S.Union([S.String, __S(90, __c11, 2)]);
+    case 4:
+      return S.Array(__S(91, __c11, 3));
+    case 5:
+      return S.Union([S.String, __S(90, __c11, 2), __S(92, __c11, 4)]);
     case 6:
-      return S.Array(__S(45, __c5, 5));
+      return S.Record(S.String, S.String);
     case 7:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          from: __S(41, __c5, 1),
-          subject: S.String,
-          to: S.optional(__S(43, __c5, 3)),
-          cc: S.optional(__S(43, __c5, 3)),
-          bcc: S.optional(__S(43, __c5, 3)),
-          replyTo: S.optional(__S(41, __c5, 1).pipe(T.Body("reply_to"))),
-          text: S.optional(S.String),
+          attachments: S.optional(__S(89, __c11, 1)),
+          bcc: S.optional(__S(93, __c11, 5)),
+          cc: S.optional(__S(93, __c11, 5)),
+          from: __S(91, __c11, 3),
+          headers: S.optional(__S(94, __c11, 6)),
           html: S.optional(S.String),
-          headers: S.optional(__S(44, __c5, 4)),
-          attachments: S.optional(__S(46, __c5, 6)),
+          replyTo: S.optional(__S(91, __c11, 3).pipe(T.Body("reply_to"))),
+          subject: S.String,
+          text: S.optional(S.String),
+          to: S.optional(__S(93, __c11, 5)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/email/sending/send", code: 200 }),
@@ -1175,23 +1666,23 @@ function __c5(j: number): any {
       ).annotate({ identifier: "SendEmailSendingRequest" });
   }
 }
-function __c6(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          delivered: __S(48, __c6, 0),
+          delivered: __S(96, __c12, 0),
           messageId: S.String.pipe(T.Body("message_id")),
-          permanentBounces: __S(48, __c6, 0).pipe(T.Body("permanent_bounces")),
-          queued: __S(48, __c6, 0),
-          suppressedRecipients: __S(48, __c6, 0).pipe(T.Body("suppressed_recipients")),
+          permanentBounces: __S(96, __c12, 0).pipe(T.Body("permanent_bounces")),
+          queued: __S(96, __c12, 0),
+          suppressedRecipients: __S(96, __c12, 0).pipe(T.Body("suppressed_recipients")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SendEmailSendingResponse" });
   }
 }
-function __c7(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1199,7 +1690,7 @@ function __c7(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           from: S.String,
           mimeMessage: S.String.pipe(T.Body("mime_message")),
-          recipients: __S(48, __c6, 0),
+          recipients: __S(96, __c12, 0),
         })
           .pipe(
             T.Http({
@@ -1212,7 +1703,84 @@ function __c7(j: number): any {
       ).annotate({ identifier: "SendRawEmailSendingRequest" });
   }
 }
-function __c8(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          subdomainId: S.String.pipe(T.Label("subdomain_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/zones/{zone_id}/email/sending/subdomains/{subdomain_id}/dns",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubdomainsDnsFixRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(81, __c10, 1))),
+          records: S.optional(S.NullOr(__S(34, __c4, 2))),
+          status: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubdomainsDnsFixResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          subdomainId: S.String.pipe(T.Label("subdomain_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/email/sending/subdomains/{subdomain_id}/dns/status",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubdomainsDnsStatusRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          subdomainId: S.String.pipe(T.Label("subdomain_id")),
+          startAt: S.String.pipe(T.Query("start_at")),
+          endAt: S.String.pipe(T.Query("end_at")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/email/sending/subdomains/{subdomain_id}/reputation/complaints",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubdomainsReputationGetComplaintsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          complaints: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubdomainsReputationGetComplaintsResponse" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1227,36 +1795,36 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateSubdomainRequest" });
   }
 }
-function __c9(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
-          name: S.String,
-          tag: S.String,
           created: S.optional(S.NullOr(S.String)),
           dkimSelector: S.optional(S.NullOr(S.String).pipe(T.Body("dkim_selector"))),
           dropSuppressedRecipients: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("drop_suppressed_recipients")),
           ),
+          enabled: S.Boolean,
           modified: S.optional(S.NullOr(S.String)),
+          name: S.String,
           previewEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("preview_enabled"))),
           returnPathDomain: S.optional(S.NullOr(S.String).pipe(T.Body("return_path_domain"))),
+          tag: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubdomainResponse" });
   }
 }
-function __c10(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           email: S.String,
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           note: S.optional(S.String),
-          scope: S.optional(__S(98, __c12, 2)),
+          scope: S.optional(__S(178, __c22, 2)),
         })
           .pipe(
             T.Http({
@@ -1269,25 +1837,25 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateSuppressionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          scope: S.optional(S.NullOr(__S(98, __c12, 2))),
+          scope: S.optional(S.NullOr(__S(178, __c22, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSuppressionResponse" });
   }
 }
-function __c12(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
         }),
-      ).annotate({ identifier: "CreateSuppressionRequestScopeType" });
+      ).annotate({ identifier: "CreateSuppressionRequestScopeCase0" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1296,10 +1864,10 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "CreateSuppressionRequestScopeCase1" });
     case 2:
-      return S.Union([__S(96, __c12, 0), __S(97, __c12, 1)]);
+      return S.Union([__S(176, __c22, 0), __S(177, __c22, 1)]);
   }
 }
-function __c13(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1317,12 +1885,33 @@ function __c13(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSubdomainRequest" });
     case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DeleteSubdomainResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          pointer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "EmailMessagesItemSource" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(185, __c23, 1))),
+        }),
+      ).annotate({ identifier: "EmailMessagesItem" });
+    case 3:
+      return S.Array(__S(186, __c23, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(187, __c23, 3),
+          messages: __S(187, __c23, 3),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSubdomainResponse" });
   }
 }
-function __c14(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1341,7 +1930,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteSuppressionRequest" });
   }
 }
-function __c15(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1364,14 +1953,14 @@ function __c15(j: number): any {
       ).annotate({ identifier: "EditSubdomainRequest" });
   }
 }
-function __c16(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           suppressionId: S.String.pipe(T.Label("suppression_id")),
-          expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
           note: S.optional(S.String),
           scope: S.optional(S.Unknown),
         })
@@ -1386,40 +1975,46 @@ function __c16(j: number): any {
       ).annotate({ identifier: "EditSuppressionRequest" });
   }
 }
-function __c17(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
           email: S.String,
-          expiresAt: S.String.pipe(T.Body("expires_at")),
+          expiresAt: S.NullOr(S.String).pipe(T.Body("expires_at")),
+          id: S.String,
+          note: S.optional(S.NullOr(S.String)),
           readOnly: S.Boolean.pipe(T.Body("read_only")),
           reason: S.String,
-          note: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(98, __c12, 2))),
+          scope: S.optional(S.NullOr(__S(178, __c22, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditSuppressionResponse" });
   }
 }
-function __c18(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          subdomainId: S.String.pipe(T.Label("subdomain_id")),
+          accountId: S.String.pipe(T.Label("account_id")),
+          messageId: S.String.pipe(T.Label("message_id")),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/zones/{zone_id}/email/sending/subdomains/{subdomain_id}",
+              uri: "/accounts/{account_id}/email/sending/messages/{message_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSubdomainRequest" });
+      ).annotate({ identifier: "GetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.optional(S.String.pipe(T.BinaryResponseBody())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
