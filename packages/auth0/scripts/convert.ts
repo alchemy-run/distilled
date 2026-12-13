@@ -38,5 +38,8 @@ await runOpenApiConvert({
     serviceName: "Auth0",
     skipDeprecated: true,
     unstableOperation: isEarlyAccess,
+    // 17 operations answer only `202 Accepted`, some with a body (the
+    // users-import job, the deployed action version).
+    successStatuses: ["200", "201", "202", "204"],
   },
 });
