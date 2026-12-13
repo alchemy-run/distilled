@@ -407,6 +407,12 @@
       "path": "./packages/chronosphere/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/circleci/tsconfig.json"
+    },
+    {
+      "path": "./packages/circleci/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/clawhub/tsconfig.json"
     },
     {
