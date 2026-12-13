@@ -2855,6 +2855,8 @@ export interface CommonAggregationsCompositeHistogramAggregationSource {
   order?: CommonSortOrder | (string & {}) | undefined;
   interval: number;
 }
+/** Deprecated. Parsed as a calendar interval if possible, otherwise as a fixed interval. A number is interpreted as a fixed interval in milliseconds. */
+export type CommonAggregationsCompositeDateHistogramAggregationSourceInterval = string | number;
 export interface CommonAggregationsCompositeDateHistogramAggregationSource {
   field?: string | undefined;
   missing_bucket?: boolean | undefined;
@@ -2865,6 +2867,8 @@ export interface CommonAggregationsCompositeDateHistogramAggregationSource {
   format?: string | undefined;
   calendar_interval?: string | undefined;
   fixed_interval?: string | undefined;
+  /** Deprecated. Parsed as a calendar interval if possible, otherwise as a fixed interval. A number is interpreted as a fixed interval in milliseconds. */
+  interval?: CommonAggregationsCompositeDateHistogramAggregationSourceInterval | undefined;
   offset?: string | undefined;
   time_zone?: string | undefined;
 }
@@ -20159,6 +20163,37 @@ export interface KnnWarmupRequest {
   source?: string | undefined;
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
+}
+/** Shard counts for one index's warmup. `skipped` is a subset of `successful`. */
+export interface KnnCommonKnnWarmupShardCounts {
+  total: number;
+  successful: number;
+  skipped: number;
+  failed: number;
+}
+/** Why a shard's warmup was skipped. - `warm_tier_index`: the shard belongs to a warm-tier index. Loading graphs into native memory is skipped because the data is fetched on demand from remote storage. - `no_off_heap_warmup`: no k-NN field uses an engine that creates custom segment files, so there is nothing to load off-heap. Currently this means every field uses the Lucene engine. - `unknown`: the reason was not recognized, for example a reason written by a newer node during a rolling upgrade. */
+export type KnnCommonKnnWarmupSkipReason = "no_off_heap_warmup" | "unknown" | "warm_tier_index";
+/** Distinct reasons this index's shards were skipped. */
+export type KnnCommonKnnWarmupIndexStatsSkipReasonsList = Array<KnnCommonKnnWarmupSkipReason>;
+/** Names of the k-NN fields that were not loaded. An engine that does not create custom segment files, currently Lucene, has nothing to load off-heap. */
+export type KnnCommonKnnWarmupIndexStatsSkippedFieldsList = Array<string>;
+/** Warmup result for one index. `skip_reasons` is returned only when at least one of the index's shards was skipped. `skipped_fields` lists the k-NN fields that were not loaded, including on a mixed-engine index whose warmup itself ran. */
+export interface KnnCommonKnnWarmupIndexStats {
+  /** Shard counts for this index. `skipped` is a subset of `successful`. */
+  _shards?: KnnCommonKnnWarmupShardCounts | undefined;
+  /** Distinct reasons this index's shards were skipped. */
+  skip_reasons?: KnnCommonKnnWarmupIndexStatsSkipReasonsList | undefined;
+  /** Names of the k-NN fields that were not loaded. An engine that does not create custom segment files, currently Lucene, has nothing to load off-heap. */
+  skipped_fields?: KnnCommonKnnWarmupIndexStatsSkippedFieldsList | undefined;
+}
+/** Per-index warmup details, keyed by index name. Present when at least one targeted index produced a shard result. */
+export type KnnWarmupResponseIndicesMap = {
+  [key: string]: KnnCommonKnnWarmupIndexStats | undefined;
+};
+export interface KnnWarmupResponse {
+  _shards: CommonShardStatistics;
+  /** Per-index warmup details, keyed by index name. Present when at least one targeted index produced a shard result. */
+  indices?: KnnWarmupResponseIndicesMap | undefined;
 }
 export interface ListHelpRequest {
   /** Whether to pretty-format the returned JSON response. */
@@ -41180,12 +41215,12 @@ export type KnnWarmupError = OpenSearchOpError;
 /** Preloads native library files into memory, reducing initial search latency for specified indexes. */
 export const knnWarmup: API.OperationMethod<
   KnnWarmupRequest,
-  CommonShardsOperationResponseBase,
+  KnnWarmupResponse,
   KnnWarmupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7488, __c234, 0) as any as S.Schema<KnnWarmupRequest>,
-  output: __S(1408, __c44, 0) as any as S.Schema<CommonShardsOperationResponseBase>,
+  output: __S(7492, __c234, 4) as any as S.Schema<KnnWarmupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -56251,6 +56286,32 @@ function __c234(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_plugins/_knn/warmup/{index}", code: 200 })),
       ).annotate({ identifier: "KnnWarmupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.Number,
+          successful: S.Number,
+          skipped: S.Number,
+          failed: S.Number,
+        }),
+      ).annotate({ identifier: "KnnCommonKnnWarmupShardCounts" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          _shards: S.optional(__S(7489, __c234, 1)),
+          skip_reasons: S.optional(__S(5696, __c178, 0)),
+          skipped_fields: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "KnnCommonKnnWarmupIndexStats" });
+    case 3:
+      return S.Record(S.String, __S(7490, __c234, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          _shards: __S(19041, __c595, 1),
+          indices: S.optional(__S(7491, __c234, 3)),
+        }),
+      ).annotate({ identifier: "KnnWarmupResponse" });
   }
 }
 function __c235(j: number): any {
@@ -72095,6 +72156,7 @@ function __c744(j: number): any {
           format: S.optional(S.String),
           calendar_interval: S.optional(S.String),
           fixed_interval: S.optional(S.String),
+          interval: S.optional(S.Unknown),
           offset: S.optional(S.String),
           time_zone: S.optional(S.String),
         }),
