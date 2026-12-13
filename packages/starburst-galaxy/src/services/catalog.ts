@@ -145,6 +145,8 @@ export interface CreateCassandraCatalogRequestApacheCassandraConnection {
   username: string;
   /** Cassandra password */
   password: string | Redacted.Redacted<string>;
+  /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
+  tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
 }
@@ -208,6 +210,8 @@ export interface CassandraCatalogApacheCassandraConnection {
   username: string;
   /** Cassandra password */
   password: string | Redacted.Redacted<string>;
+  /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
+  tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
 }
@@ -803,12 +807,14 @@ export interface CreateOpenSearchCatalogRequestOpenSearchBasicAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: CreateOpenSearchCatalogRequestOpenSearchBasicAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** Password */
@@ -826,12 +832,14 @@ export interface CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
@@ -851,12 +859,14 @@ export interface CreateOpenSearchCatalogRequestOpenSearchCrossAccountRoleAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: CreateOpenSearchCatalogRequestOpenSearchCrossAccountRoleAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS cross account role ARN */
   roleArn: string;
   /** AWS region */
@@ -888,12 +898,14 @@ export interface OpenSearchCatalogOpenSearchBasicAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogOpenSearchBasicAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: OpenSearchCatalogOpenSearchBasicAuthTagsList | undefined;
   /** Username */
@@ -919,12 +931,14 @@ export interface OpenSearchCatalogOpenSearchAccessKeyAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogOpenSearchAccessKeyAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: OpenSearchCatalogOpenSearchAccessKeyAuthTagsList | undefined;
   /** AWS access key */
@@ -952,12 +966,14 @@ export interface OpenSearchCatalogOpenSearchCrossAccountRoleAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogOpenSearchCrossAccountRoleAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: OpenSearchCatalogOpenSearchCrossAccountRoleAuthTagsList | undefined;
   /** AWS cross account role ARN */
@@ -1047,11 +1063,13 @@ export interface CreateRedshiftCatalogRequestBasic {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: CreateRedshiftCatalogRequestBasicAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** Password */
@@ -1068,11 +1086,13 @@ export interface CreateRedshiftCatalogRequestAccessKey {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: CreateRedshiftCatalogRequestAccessKeyAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** AWS access key */
@@ -1093,11 +1113,13 @@ export interface CreateRedshiftCatalogRequestRedshiftCrossAccountRoleAuth {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: CreateRedshiftCatalogRequestRedshiftCrossAccountRoleAuthAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** AWS cross account role ARN */
@@ -1130,11 +1152,13 @@ export interface RedshiftCatalogBasic {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: RedshiftCatalogBasicAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: RedshiftCatalogBasicTagsList | undefined;
   /** Username */
@@ -1159,11 +1183,13 @@ export interface RedshiftCatalogAccessKey {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: RedshiftCatalogAccessKeyAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: RedshiftCatalogAccessKeyTagsList | undefined;
   /** Username */
@@ -1192,11 +1218,13 @@ export interface RedshiftCatalogRedshiftCrossAccountRoleAuth {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: RedshiftCatalogRedshiftCrossAccountRoleAuthAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: RedshiftCatalogRedshiftCrossAccountRoleAuthTagsList | undefined;
   /** Username */
@@ -1912,6 +1940,8 @@ export interface CassandraCatalogPatchApacheCassandraConnection {
   username?: string | undefined;
   /** Cassandra password */
   password?: string | Redacted.Redacted<string> | undefined;
+  /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
+  tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
 }
@@ -2210,12 +2240,14 @@ export interface OpenSearchCatalogPatchOpenSearchBasicAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogPatchOpenSearchBasicAuthAuthType;
-  /** OpenSearch cluster endpoint */
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** Password */
@@ -2233,12 +2265,14 @@ export interface OpenSearchCatalogPatchOpenSearchAccessKeyAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogPatchOpenSearchAccessKeyAuthAuthType;
-  /** OpenSearch cluster endpoint */
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
@@ -2258,12 +2292,14 @@ export interface OpenSearchCatalogPatchOpenSearchCrossAccountRoleAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogPatchOpenSearchCrossAccountRoleAuthAuthType;
-  /** OpenSearch cluster endpoint */
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   /** AWS region */
@@ -2321,11 +2357,13 @@ export interface RedshiftCatalogPatchBasic {
   readOnly?: boolean | undefined;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   authType: RedshiftCatalogPatchBasicAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** Password */
@@ -2342,11 +2380,13 @@ export interface RedshiftCatalogPatchAccessKey {
   readOnly?: boolean | undefined;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   authType: RedshiftCatalogPatchAccessKeyAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** AWS access key */
@@ -2367,11 +2407,13 @@ export interface RedshiftCatalogPatchRedshiftCrossAccountRoleAuth {
   readOnly?: boolean | undefined;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   authType: RedshiftCatalogPatchRedshiftCrossAccountRoleAuthAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** AWS cross account role ARN */
@@ -4187,9 +4229,10 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -4201,9 +4244,10 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
@@ -4217,9 +4261,10 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           roleArn: S.String,
           region: S.String,
@@ -4248,9 +4293,10 @@ function __c3(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
@@ -4265,9 +4311,10 @@ function __c3(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           accessKey: S.String,
@@ -4284,9 +4331,10 @@ function __c3(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           roleArn: S.String,
@@ -5298,6 +5346,7 @@ function __c51(j: number): any {
           port: S.optional(S.Number),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
+          tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateCassandraCatalogRequestApacheCassandraConnection" });
@@ -5350,6 +5399,7 @@ function __c52(j: number): any {
           port: S.optional(S.Number),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
+          tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CassandraCatalogApacheCassandraConnection" });
@@ -5398,6 +5448,7 @@ function __c54(j: number): any {
           port: S.optional(S.Number),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CassandraCatalogPatchApacheCassandraConnection" });
@@ -5638,6 +5689,7 @@ function __c58(j: number): any {
           endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -5653,6 +5705,7 @@ function __c58(j: number): any {
           endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           accessKey: S.optional(S.String),
           secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           region: S.optional(S.String),
@@ -5669,6 +5722,7 @@ function __c58(j: number): any {
           endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           roleArn: S.optional(S.String),
           region: S.optional(S.String),
         }),
@@ -5731,6 +5785,7 @@ function __c60(j: number): any {
           endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -5745,6 +5800,7 @@ function __c60(j: number): any {
           endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           accessKey: S.optional(S.String),
           secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -5761,6 +5817,7 @@ function __c60(j: number): any {
           endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           roleArn: S.optional(S.String),
           region: S.optional(S.String),
@@ -6507,9 +6564,10 @@ function __c86(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -6522,9 +6580,10 @@ function __c86(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
           region: S.String,
@@ -6538,9 +6597,10 @@ function __c86(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           roleArn: S.String,
           region: S.String,
         }),
@@ -6573,9 +6633,10 @@ function __c87(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
@@ -6591,9 +6652,10 @@ function __c87(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
@@ -6610,9 +6672,10 @@ function __c87(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           roleArn: S.String,
           region: S.String,
