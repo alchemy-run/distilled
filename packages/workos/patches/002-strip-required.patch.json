@@ -1591,10 +1591,6 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.workos.api#WebhookEndpointJson/members/secret/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
       "path": "/shapes/com.workos.api#WebhookEndpointJson/members/status/traits/smithy.api#required"
     },
     {
