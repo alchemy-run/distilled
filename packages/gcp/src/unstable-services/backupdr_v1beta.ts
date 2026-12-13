@@ -90,6 +90,8 @@ export interface AbandonBackupRequest {
   requestId?: string | undefined;
 }
 export interface AbandonBackupProjectsLocationsBackupVaultsDataSourcesRequest extends AbandonBackupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the instance, in the format 'projects/*\/locations/*\/backupVaults/*\/dataSources/'. */
   dataSource: string;
 }
@@ -120,6 +122,8 @@ export interface Operation {
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -198,6 +202,8 @@ export interface AutoProtectionPolicy {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAutoProtectionPoliciesRequest extends AutoProtectionPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The ID to use for the policy. This will become the final component of the policy's resource name. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. */
@@ -232,6 +238,8 @@ export interface AutoProtectionPolicyBinding {
   description?: string | undefined;
 }
 export interface CreateProjectsLocationsAutoProtectionPoliciesBindingsRequest extends AutoProtectionPolicyBinding {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The ID to use for the binding. This will become the final component of the binding's resource name. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. */
@@ -329,6 +337,8 @@ export interface BackupPlanAssociation {
   backupPlanRevisionId?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupPlanAssociationsRequest extends BackupPlanAssociation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the backup plan association to create. The name must be unique for the specified project and location. */
   backupPlanAssociationId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -511,6 +521,8 @@ export interface BackupPlan {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupPlansRequest extends BackupPlan {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The `BackupPlan` project and location in the format `projects/{project}/locations/{location}`. In Google Cloud Backup and DR locations map to Google Cloud regions, for example **us-central1**. */
@@ -583,6 +595,8 @@ export interface BackupVault {
   encryptionConfig?: EncryptionConfig | undefined;
 }
 export interface CreateProjectsLocationsBackupVaultsRequest extends BackupVault {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. ID of the requesting object If auto-generating ID server-side, remove this field and backup_vault_id from the method_signature of Create RPC */
@@ -668,6 +682,8 @@ export interface ManagementServer {
   workforceIdentityBasedManagementUri?: WorkforceIdentityBasedManagementURI | undefined;
 }
 export interface CreateProjectsLocationsManagementServersRequest extends ManagementServer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the management server to create. The name must be unique for the specified project and location. */
   managementServerId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -742,6 +758,8 @@ export interface RestoreTemplate {
   labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsRestoreTemplatesRequest extends RestoreTemplate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the restore template to create. The ID must be unique for the specified project and location. */
   restoreTemplateId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -788,6 +806,8 @@ export interface RestoreVerificationPlan {
   description?: string | undefined;
 }
 export interface CreateProjectsLocationsRestoreVerificationPlansRequest extends RestoreVerificationPlan {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `RestoreVerificationPlan` to create. The name must be unique for the specified project and location. The name must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens. Pattern, `^[a-z]([-a-z0-9]*[a-z0-9])?$`. */
   restoreVerificationPlanId?: string | undefined;
   /** Required. The `RestoreVerificationPlan` project and location in the format `projects/{project}/locations/{location}`. In Google Cloud Backup and DR locations map to Google Cloud regions, for example **us-central1**. */
@@ -836,6 +856,8 @@ export interface RestoreVerificationPlanAssociation {
   state?: RestoreVerificationPlanAssociationStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsRestoreVerificationPlansAssociationsRequest extends RestoreVerificationPlanAssociation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know that the server has already received the duplicate request and can avoid responding with an error. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The parent resource where this association will be created. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}` */
@@ -844,6 +866,8 @@ export interface CreateProjectsLocationsRestoreVerificationPlansAssociationsRequ
   restoreVerificationPlanAssociationId?: string | undefined;
 }
 export interface DeleteProjectsLocationsAutoProtectionPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The current etag of the AutoProtectionPolicy. If an etag is provided and does not match the current etag of the connection, the request will be rejected with an ABORTED error. */
   etag?: string | undefined;
   /** Required. The name of the policy to delete. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy} */
@@ -852,6 +876,8 @@ export interface DeleteProjectsLocationsAutoProtectionPoliciesRequest {
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsBackupPlanAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. This field is exclusively used by Backup and DR's auto-protection feature. The resource name of the `AutoProtectionPolicyBinding` that triggered the deletion of this association. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{policy}/bindings/{binding}`. */
   autoProtectionPolicyBinding?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -860,12 +886,16 @@ export interface DeleteProjectsLocationsBackupPlanAssociationsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsBackupPlansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the `BackupPlan` to delete. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}` */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsBackupVaultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -882,22 +912,30 @@ export interface DeleteProjectsLocationsBackupVaultsRequest {
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsBackupVaultsDataSourcesBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsManagementServersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. Name of the resource */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsRestoreTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, any child RestoreTemplateExecutions will also be deleted. If false and the RestoreTemplate has any child executions, the request will fail. */
   force?: boolean | undefined;
   /** Required. The name of the restore template to delete. Format: 'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}' */
@@ -906,6 +944,8 @@ export interface DeleteProjectsLocationsRestoreTemplatesRequest {
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsRestoreVerificationPlansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. If set to true, any RestoreVerificationPlanAssociations linked to this RestoreVerificationPlan will also be deleted. */
@@ -914,6 +954,8 @@ export interface DeleteProjectsLocationsRestoreVerificationPlansRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsRestoreVerificationPlansAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know that the server has already received the duplicate request and can avoid responding with an error. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The resource name of the RestoreVerificationPlanAssociation to delete. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}` */
@@ -929,6 +971,8 @@ export interface EndTrialRequest {
   endReason?: EndTrialRequestEndReasonEnum | (string & {}) | undefined;
 }
 export interface EndProjectsLocationsTrialRequest extends EndTrialRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where the trial has been created. Format: projects/{project}/locations/{location} */
   parent: string;
 }
@@ -959,6 +1003,8 @@ export interface FetchAccessTokenRequest {
   generationId?: number | undefined;
 }
 export interface FetchAccessTokenProjectsLocationsBackupVaultsDataSourcesRequest extends FetchAccessTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name for the location for which static IPs should be returned. Must be in the format 'projects/*\/locations/*\/backupVaults/*\/dataSources'. */
   name: string;
 }
@@ -974,6 +1020,8 @@ export interface FetchAccessTokenResponse {
   writeLocation?: string | undefined;
 }
 export interface FetchFoldersLocationsResourceBackupConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
@@ -1089,6 +1137,8 @@ export interface FetchResourceBackupConfigsResponse {
   resourceBackupConfigs?: ResourceBackupConfigList | undefined;
 }
 export interface FetchForResourceTypeProjectsLocationsBackupPlanAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of BackupPlanAssociations to return. The service may return fewer than this value. If unspecified, at most 50 BackupPlanAssociations will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Required. The type of the Google Cloud resource. Ex: sql.googleapis.com/Instance */
@@ -1115,6 +1165,8 @@ export type FetchForResourceTypeProjectsLocationsBackupVaultsDataSourcesBackupsV
   | "BACKUP_VIEW_BASIC"
   | "BACKUP_VIEW_FULL";
 export interface FetchForResourceTypeProjectsLocationsBackupVaultsDataSourcesBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The type of the GCP resource. Ex: sqladmin.googleapis.com/Instance */
   resourceType?: string | undefined;
   /** Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * name */
@@ -1650,6 +1702,8 @@ export interface FetchBackupsForResourceTypeResponse {
   nextPageToken?: string | undefined;
 }
 export interface FetchForResourceTypeProjectsLocationsDataSourceReferencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of DataSourceReferences to return. The service may return fewer than this value. If unspecified, at most 50 DataSourceReferences will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * name */
@@ -1756,6 +1810,8 @@ export interface FetchDataSourceReferencesForResourceTypeResponse {
   dataSourceReferences?: DataSourceReferenceList | undefined;
 }
 export interface FetchOrganizationsLocationsResourceBackupConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will use 100 as default. Maximum value is 500 and values above 500 will be coerced to 500. */
   pageSize?: number | undefined;
   /** Optional. Hint for how to order the results. */
@@ -1768,6 +1824,8 @@ export interface FetchOrganizationsLocationsResourceBackupConfigsRequest {
   pageToken?: string | undefined;
 }
 export interface FetchProjectsLocationsResourceBackupConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
@@ -1780,6 +1838,8 @@ export interface FetchProjectsLocationsResourceBackupConfigsRequest {
   pageSize?: number | undefined;
 }
 export interface FetchUsableProjectsLocationsBackupVaultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Optional. Hint for how to order the results. */
@@ -1819,10 +1879,14 @@ export interface FinalizeBackupRequest {
   retentionDuration?: string | undefined;
 }
 export interface FinalizeBackupProjectsLocationsBackupVaultsDataSourcesRequest extends FinalizeBackupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the instance, in the format 'projects/*\/locations/*\/backupVaults/*\/dataSources/'. */
   dataSource: string;
 }
 export interface GetIamPolicyProjectsLocationsManagementServersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -1882,6 +1946,8 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -1899,14 +1965,20 @@ export interface Location {
   name?: string | undefined;
 }
 export interface GetProjectsLocationsAutoProtectionPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the policy to retrieve. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy} */
   name: string;
 }
 export interface GetProjectsLocationsAutoProtectionPoliciesBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the binding to retrieve. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding} */
   name: string;
 }
 export interface GetProjectsLocationsAutoProtectionPoliciesBindingsMatchingResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the matching resource to retrieve. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}/matchingResources/{matching_resource} */
   name: string;
 }
@@ -1939,14 +2011,20 @@ export interface BindingMatchingResource {
   autoProtectionDetails?: AutoProtectionDetails | undefined;
 }
 export interface GetProjectsLocationsBackupPlanAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the backup plan association resource, in the format `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}` */
   name: string;
 }
 export interface GetProjectsLocationsBackupPlansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the `BackupPlan` to retrieve. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}` */
   name: string;
 }
 export interface GetProjectsLocationsBackupPlansRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the `BackupPlanRevision` to retrieve. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}/revisions/{revision}` */
   name: string;
 }
@@ -1974,12 +2052,16 @@ export type GetProjectsLocationsBackupVaultsViewEnum =
   | "BACKUP_VAULT_VIEW_BASIC"
   | "BACKUP_VAULT_VIEW_FULL";
 export interface GetProjectsLocationsBackupVaultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Reserved for future use to provide a BASIC & FULL view of Backup Vault */
   view?: GetProjectsLocationsBackupVaultsViewEnum | (string & {}) | undefined;
   /** Required. Name of the backupvault store resource name, in the format 'projects/{project_id}/locations/{location}/backupVaults/{resource_name}' */
   name: string;
 }
 export interface GetProjectsLocationsBackupVaultsDataSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the data source resource name, in the format 'projects/{project_id}/locations/{location}/backupVaults/{resource_name}/dataSource/{resource_name}' */
   name: string;
 }
@@ -2187,28 +2269,40 @@ export type GetProjectsLocationsBackupVaultsDataSourcesBackupsViewEnum =
   | "BACKUP_VIEW_BASIC"
   | "BACKUP_VIEW_FULL";
 export interface GetProjectsLocationsBackupVaultsDataSourcesBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Reserved for future use to provide a BASIC & FULL view of Backup resource. */
   view?: GetProjectsLocationsBackupVaultsDataSourcesBackupsViewEnum | (string & {}) | undefined;
   /** Required. Name of the data source resource name, in the format 'projects/{project_id}/locations/{location}/backupVaults/{backupVault}/dataSources/{datasource}/backups/{backup}' */
   name: string;
 }
 export interface GetProjectsLocationsDataSourceReferencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DataSourceReference to retrieve. Format: projects/{project}/locations/{location}/dataSourceReferences/{data_source_reference} */
   name: string;
 }
 export interface GetProjectsLocationsManagementServersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the management server resource name, in the format 'projects/{project_id}/locations/{location}/managementServers/{resource_name}' */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsRestoreTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the restore template to retrieve. Format: 'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}' */
   name: string;
 }
 export interface GetProjectsLocationsRestoreTemplatesExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the restore template execution to retrieve. Format: 'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}/executions/{execution_id}' */
   name: string;
 }
@@ -2415,14 +2509,20 @@ export interface RestoreTemplateExecution {
   createTime?: string | undefined;
 }
 export interface GetProjectsLocationsRestoreVerificationPlansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the `RestoreVerificationPlan` to retrieve. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restoreVerificationPlan}` */
   name: string;
 }
 export interface GetProjectsLocationsRestoreVerificationPlansAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the RestoreVerificationPlanAssociation to retrieve. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}` */
   name: string;
 }
 export interface GetTrialProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project for which trial details need to be retrieved. Format: projects/{project}/locations/{location} Supported Locations are - us, eu and asia. */
   name: string;
 }
@@ -2451,6 +2551,8 @@ export interface InitializeServiceRequest {
   cloudSqlInstanceInitializationConfig?: CloudSqlInstanceInitializationConfig | undefined;
 }
 export interface InitializeProjectsLocationsServiceConfigRequest extends InitializeServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the serviceConfig used to initialize the service. The location must be the location of the BackupVault. Format: `projects/{project_id}/locations/{location}/serviceConfig`. */
   name: string;
 }
@@ -2462,6 +2564,8 @@ export interface InitiateBackupRequest {
   backupId?: string | undefined;
 }
 export interface InitiateBackupProjectsLocationsBackupVaultsDataSourcesRequest extends InitiateBackupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the instance, in the format 'projects/*\/locations/*\/backupVaults/*\/dataSources/'. */
   dataSource: string;
 }
@@ -2482,10 +2586,14 @@ export interface InitiateDeleteAutoProtectionPolicyBindingRequest {
   etag?: string | undefined;
 }
 export interface InitiateDeleteProjectsLocationsAutoProtectionPoliciesBindingsRequest extends InitiateDeleteAutoProtectionPolicyBindingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the binding to delete. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding} */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
@@ -2506,6 +2614,8 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAppliedAutoProtectionPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location for which to retrieve the list of applied policies. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Optional. A filter expression that filters resources listed in the response. */
@@ -2552,6 +2662,8 @@ export interface ListAppliedAutoProtectionPoliciesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsAutoProtectionPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListAutoProtectionPolicies` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. The project and location for which to retrieve the list of policies. Format: projects/{project}/locations/{location} */
@@ -2574,6 +2686,8 @@ export interface ListAutoProtectionPoliciesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAutoProtectionPoliciesBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListAutoProtectionPolicies` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. An expression that sorts the results in the response. The following fields are sortable: */
@@ -2596,6 +2710,8 @@ export interface ListAutoProtectionPolicyBindingsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAutoProtectionPoliciesBindingsMatchingResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project, location, auto protection policy and binding for which to retrieve `BindingMatchingResources` information. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}`. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. */
   parent: string;
   /** Optional. Field match expression used to filter the results. */
@@ -2616,6 +2732,8 @@ export interface ListBindingMatchingResourcesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsBackupPlanAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location for which to retrieve backup Plan Associations information, in the format `projects/{project_id}/locations/{location}`. In Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve backup plan associations for all locations, use "-" for the `{location}` value. */
   parent: string;
   /** Optional. Filtering results */
@@ -2635,6 +2753,8 @@ export interface ListBackupPlanAssociationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackupPlansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of `BackupPlans` to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
   /** Optional. Field by which to sort the results. */
@@ -2657,6 +2777,8 @@ export interface ListBackupPlansResponse {
   backupPlans?: BackupPlanList | undefined;
 }
 export interface ListProjectsLocationsBackupPlansRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The value of next_page_token received from a previous `ListBackupPlans` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupPlans` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of `BackupPlans` to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
@@ -2679,6 +2801,8 @@ export type ListProjectsLocationsBackupVaultsViewEnum =
   | "BACKUP_VAULT_VIEW_BASIC"
   | "BACKUP_VAULT_VIEW_FULL";
 export interface ListProjectsLocationsBackupVaultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Hint for how to order the results. */
@@ -2702,6 +2826,8 @@ export interface ListBackupVaultsResponse {
   backupVaults?: BackupVaultList | undefined;
 }
 export interface ListProjectsLocationsBackupVaultsDataSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
@@ -2728,6 +2854,8 @@ export type ListProjectsLocationsBackupVaultsDataSourcesBackupsViewEnum =
   | "BACKUP_VIEW_BASIC"
   | "BACKUP_VIEW_FULL";
 export interface ListProjectsLocationsBackupVaultsDataSourcesBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Reserved for future use to provide a BASIC & FULL view of Backup resource. */
@@ -2751,6 +2879,8 @@ export interface ListBackupsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsDataSourceReferencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of DataSourceReferences to return. The service may return fewer than this value. If unspecified, at most 50 DataSourceReferences will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * data_source * data_source_gcp_resource_info.gcp_resourcename */
@@ -2772,6 +2902,8 @@ export interface ListDataSourceReferencesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsManagementServersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location for which to retrieve management servers information, in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve management servers for all locations, use "-" for the '{location}' value. */
   parent: string;
   /** Optional. Filtering results. */
@@ -2794,6 +2926,8 @@ export interface ListManagementServersResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -2816,6 +2950,8 @@ export interface ListOperationsResponse {
   operations?: OperationList | undefined;
 }
 export interface ListProjectsLocationsResourceBackupConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will use 100 as default. Maximum value is 500 and values above 500 will be coerced to 500. */
   pageSize?: number | undefined;
   /** Optional. Hint for how to order the results. */
@@ -2835,6 +2971,8 @@ export interface ListResourceBackupConfigsResponse {
   resourceBackupConfigs?: ResourceBackupConfigList | undefined;
 }
 export interface ListProjectsLocationsRestoreTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of items to return. */
   pageSize?: number | undefined;
   /** Required. The project and location from which to list the restore templates. Format: `projects/{project}/locations/{location}`. */
@@ -2857,6 +2995,8 @@ export interface ListRestoreTemplatesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRestoreTemplatesExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token identifying a page of results. */
   pageToken?: string | undefined;
   /** Optional. Requested page size. */
@@ -2879,6 +3019,8 @@ export interface ListRestoreTemplateExecutionsResponse {
   restoreTemplateExecutions?: RestoreTemplateExecutionList | undefined;
 }
 export interface ListProjectsLocationsRestoreVerificationPlansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location for which to retrieve `RestoreVerificationPlans` information. Format: `projects/{project}/locations/{location}`. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve restore verification plans for all locations, use "-" for the `{location}` value. */
   parent: string;
   /** Optional. Field match expression used to filter the results. */
@@ -2901,6 +3043,8 @@ export interface ListRestoreVerificationPlansResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRestoreVerificationPlansAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
   /** Optional. A page token, received from a previous `ListRestoreVerificationPlanAssociations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRestoreVerificationPlanAssociations` must match the call that provided the page token. */
@@ -2928,6 +3072,8 @@ export interface FetchMsComplianceMetadataRequest {
   projectId?: string | undefined;
 }
 export interface MsComplianceMetadataProjectsLocationsManagementServersRequest extends FetchMsComplianceMetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location to be used to check CSS metadata for target project information, in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. */
   parent: string;
 }
@@ -2940,6 +3086,8 @@ export interface PatchProjectsLocationsAutoProtectionPoliciesRequest extends Omi
   AutoProtectionPolicy,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the AutoProtectionPolicy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
@@ -2951,6 +3099,8 @@ export interface PatchProjectsLocationsBackupPlanAssociationsRequest extends Omi
   BackupPlanAssociation,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The list of fields to update. Field mask is used to specify the fields to be overwritten in the BackupPlanAssociation resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. Currently backup_plan_association.backup_plan is the only supported field. */
@@ -2959,6 +3109,8 @@ export interface PatchProjectsLocationsBackupPlanAssociationsRequest extends Omi
   name: string;
 }
 export interface PatchProjectsLocationsBackupPlansRequest extends Omit<BackupPlan, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Identifier. The resource name of the `BackupPlan`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}` */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -2967,6 +3119,8 @@ export interface PatchProjectsLocationsBackupPlansRequest extends Omit<BackupPla
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsBackupVaultsRequest extends Omit<BackupVault, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Only validate the request, but do not perform mutations. The default is 'false'. */
   validateOnly?: boolean | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the BackupVault resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. */
@@ -2984,6 +3138,8 @@ export interface PatchProjectsLocationsBackupVaultsDataSourcesRequest extends Om
   DataSource,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the DataSource resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. */
   updateMask?: string | undefined;
   /** Optional. Enable upsert. */
@@ -2997,6 +3153,8 @@ export interface PatchProjectsLocationsBackupVaultsDataSourcesBackupsRequest ext
   Backup,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Identifier. Name of the backup to create. It must have the format`"projects//locations//backupVaults//dataSources/{datasource}/backups/{backup}"`. `{backup}` cannot be changed after creation. It must be between 3-63 characters long and must be unique within the datasource. */
   name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the Backup resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. */
@@ -3008,6 +3166,8 @@ export interface PatchProjectsLocationsRestoreTemplatesRequest extends Omit<
   RestoreTemplate,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Identifier. The resource name of the RestoreTemplate. */
@@ -3023,6 +3183,8 @@ export interface RemoveDataSourceRequest {
   requestId?: string | undefined;
 }
 export interface RemoveProjectsLocationsBackupVaultsDataSourcesRequest extends RemoveDataSourceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
@@ -3244,6 +3406,8 @@ export interface RestoreBackupRequest {
   diskTargetEnvironment?: DiskTargetEnvironment | undefined;
 }
 export interface RestoreProjectsLocationsBackupVaultsDataSourcesBackupsRequest extends RestoreBackupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Backup instance, in the format 'projects/*\/locations/*\/backupVaults/*\/dataSources/*\/backups/'. */
   name: string;
 }
@@ -3255,6 +3419,8 @@ export interface RunRestoreTemplateRequest {
   requestId?: string | undefined;
 }
 export interface RunProjectsLocationsRestoreTemplatesRequest extends RunRestoreTemplateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the restore template to run. Format: 'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}' */
   name: string;
 }
@@ -3266,6 +3432,8 @@ export interface SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsManagementServersRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -3284,12 +3452,16 @@ export interface SetInternalStatusRequest {
   value?: string | undefined;
 }
 export interface SetInternalStatusProjectsLocationsBackupVaultsDataSourcesRequest extends SetInternalStatusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the instance, in the format 'projects/*\/locations/*\/backupVaults/*\/dataSources/'. */
   dataSource: string;
 }
 /** Request message for subscribing to a trial. */
 export type SubscribeTrialRequest = CancelOperationRequest;
 export interface SubscribeProjectsLocationsTrialRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project where this trial will be created. Format: projects/{project}/locations/{location} Supported Locations are - us, eu and asia. */
   parent: string;
   /** Request body */
@@ -3301,6 +3473,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsBackupVaultsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -3310,6 +3484,8 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsManagementServersRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -3325,6 +3501,8 @@ export interface TriggerBackupRequest {
   requestId?: string | undefined;
 }
 export interface TriggerBackupProjectsLocationsBackupPlanAssociationsRequest extends TriggerBackupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the backup plan association resource, in the format `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}` */
   name: string;
 }
@@ -3334,6 +3512,8 @@ export interface TriggerRestoreCleanupRequest {
   requestId?: string | undefined;
 }
 export interface TriggerRestoreCleanupProjectsLocationsRestoreTemplatesExecutionsRequest extends TriggerRestoreCleanupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the restore template execution. Format: 'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}/executions/{execution_id}' */
   name: string;
 }
@@ -3343,6 +3523,8 @@ export interface TriggerRestoreVerificationRequest {
   requestId?: string | undefined;
 }
 export interface TriggerRestoreVerificationProjectsLocationsRestoreVerificationPlansAssociationsRequest extends TriggerRestoreVerificationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the RestoreVerificationPlanAssociation to trigger. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}` */
   name: string;
 }
@@ -5529,6 +5711,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(33, __c1, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             backupVaultId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -5584,6 +5767,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(101, __c3, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             managementServerId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5660,6 +5844,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(193, __c6, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             restoreTemplateId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5728,6 +5913,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             restoreVerificationPlanId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -5779,6 +5965,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(353, __c11, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             restoreVerificationPlanAssociationId: S.optional(S.String.pipe(T.Query())),
@@ -5827,6 +6014,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
@@ -5845,6 +6033,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           autoProtectionPolicyBinding: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -5863,6 +6052,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5880,6 +6070,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
           ignoreBackupPlanReferences: S.optional(S.Boolean.pipe(T.Query())),
@@ -5902,6 +6093,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5919,6 +6111,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5936,6 +6129,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5952,6 +6146,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
@@ -5970,6 +6165,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -5988,6 +6184,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -6015,6 +6212,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6054,6 +6252,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(768, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6080,6 +6279,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -6182,6 +6382,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           resourceType: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6218,6 +6419,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceType: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6587,6 +6789,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6692,6 +6895,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -6712,6 +6916,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -6732,6 +6937,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -6780,6 +6986,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1312, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataSource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6797,6 +7004,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -6864,6 +7072,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6894,6 +7103,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6910,6 +7120,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6926,6 +7137,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6968,6 +7180,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(1728, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataSource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7029,6 +7242,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7045,6 +7259,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7061,6 +7276,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7091,6 +7307,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -7108,6 +7325,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7252,6 +7470,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -7269,6 +7488,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7285,6 +7505,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7301,6 +7522,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7317,6 +7539,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7333,6 +7556,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2176, __c68, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7356,6 +7580,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7465,6 +7690,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7481,6 +7707,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7497,6 +7724,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7532,6 +7760,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(2369, __c74, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7558,6 +7787,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(2400, __c75, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataSource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7592,6 +7822,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2432, __c76, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7611,6 +7842,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(2688, __c84, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7640,6 +7872,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7683,6 +7916,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7715,6 +7949,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(2625, __c82, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             autoProtectionPolicyId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -7811,6 +8046,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7841,6 +8077,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -7872,6 +8109,7 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7899,6 +8137,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7929,6 +8168,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7957,6 +8197,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -7986,6 +8227,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -8016,6 +8258,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8045,6 +8288,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8073,6 +8317,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -8105,6 +8350,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(3072, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             autoProtectionPolicyBindingId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8141,6 +8387,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8171,6 +8418,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -8191,6 +8439,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -8221,6 +8470,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -8251,6 +8501,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -8281,6 +8532,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -8321,6 +8573,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(3296, __c103, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8346,6 +8599,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(2625, __c82, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8367,6 +8621,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(3461, __c108, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8388,6 +8643,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(3914, __c122, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -8409,6 +8665,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(3461, __c108, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             backupPlanAssociationId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8485,6 +8742,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(33, __c1, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             forceUpdateAccessRestriction: S.optional(S.Boolean.pipe(T.Query())),
@@ -8509,6 +8767,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(1963, __c61, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8531,6 +8790,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(974, __c30, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -8552,6 +8812,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(193, __c6, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -8574,6 +8835,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(1728, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8731,6 +8993,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(3660, __c114, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8757,6 +9020,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(3680, __c115, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8783,6 +9047,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8810,6 +9075,7 @@ function __c117(j: number): any {
         S.Extend(
           __S(3744, __c117, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataSource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8829,6 +9095,7 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(2176, __c68, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8848,6 +9115,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(3914, __c122, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             backupPlanId: S.optional(S.String.pipe(T.Query())),
@@ -8978,6 +9246,7 @@ function __c123(j: number): any {
         S.Extend(
           __S(3968, __c124, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9007,6 +9276,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(3968, __c124, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9035,6 +9305,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(4032, __c126, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9054,6 +9325,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(1728, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9075,6 +9347,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(1728, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

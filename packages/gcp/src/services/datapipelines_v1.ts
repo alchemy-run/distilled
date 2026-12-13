@@ -283,20 +283,28 @@ export interface GoogleCloudDatapipelinesV1Pipeline {
   state?: GoogleCloudDatapipelinesV1PipelineStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsPipelinesRequest extends GoogleCloudDatapipelinesV1Pipeline {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location name. For example: `projects/PROJECT_ID/locations/LOCATION_ID`. */
   parent: string;
 }
 export interface DeleteProjectsLocationsPipelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface GetProjectsLocationsPipelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
   name: string;
 }
 export interface ListProjectsLocationsPipelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of entities to return. The service may return fewer than this value, even if there are additional pages. If unspecified, the max limit is yet to be determined by the backend implementation. */
   pageSize?: number | undefined;
   /** Required. The location name. For example: `projects/PROJECT_ID/locations/LOCATION_ID`. */
@@ -315,6 +323,8 @@ export interface GoogleCloudDatapipelinesV1ListPipelinesResponse {
   pipelines?: GoogleCloudDatapipelinesV1PipelineList | undefined;
 }
 export interface ListProjectsLocationsPipelinesJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListJobs` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of entities to return. The service may return fewer than this value, even if there are additional pages. If unspecified, the max limit will be determined by the backend implementation. */
@@ -394,6 +404,8 @@ export interface PatchProjectsLocationsPipelinesRequest extends Omit<
   GoogleCloudDatapipelinesV1Pipeline,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to be updated. */
   updateMask?: string | undefined;
   /** The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. * `PROJECT_ID` can contain letters ([A-Za-z]), numbers ([0-9]), hyphens (-), colons (:), and periods (.). For more information, see [Identifying projects](https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects). * `LOCATION_ID` is the canonical ID for the pipeline's location. The list of available locations can be obtained by calling `google.cloud.location.Locations.ListLocations`. Note that the Data Pipelines service is not available in all regions. It depends on Cloud Scheduler, an App Engine application, so it's only available in [App Engine regions](https://cloud.google.com/about/locations#region). * `PIPELINE_ID` is the ID of the pipeline. Must be unique for the selected project and location. */
@@ -402,6 +414,8 @@ export interface PatchProjectsLocationsPipelinesRequest extends Omit<
 /** Request message for RunPipeline */
 export interface GoogleCloudDatapipelinesV1RunPipelineRequest {}
 export interface RunProjectsLocationsPipelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
   name: string;
   /** Request body */
@@ -416,6 +430,8 @@ export interface GoogleCloudDatapipelinesV1RunPipelineResponse {
 export type GoogleCloudDatapipelinesV1StopPipelineRequest =
   GoogleCloudDatapipelinesV1RunPipelineRequest;
 export interface StopProjectsLocationsPipelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
   name: string;
   /** Request body */
@@ -600,6 +616,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(80, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -623,6 +640,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(80, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -642,6 +660,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(58, __c3, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -781,6 +800,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -803,6 +823,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -819,6 +840,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -847,6 +869,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -922,6 +945,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(58, __c3, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),

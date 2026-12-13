@@ -116,6 +116,8 @@ export interface Principal {
   groupResourceName?: string | undefined;
 }
 export interface CheckAccessDebugDatasourcesItemsRequest extends Principal {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
   /** Item name, format: datasources/{source_id}/items/{item_id} */
@@ -148,7 +150,10 @@ export interface DataSource {
   /** A short name or alias for the source. This value will be used to match the 'source' operator. For example, if the short name is *<value>* then queries like *source:<value>* will only return results for this source. The value must be unique across all datasources. The value must only contain alphanumeric characters (a-zA-Z0-9). The value cannot start with 'google' and cannot be one of the following: mail, gmail, docs, drive, groups, sites, calendar, hangouts, gplus, keep, people, teams. Its maximum length is 32 characters. */
   shortName?: string | undefined;
 }
-export interface CreateSettingsDatasourcesRequest extends DataSource {}
+export interface CreateSettingsDatasourcesRequest extends DataSource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
@@ -331,9 +336,14 @@ export interface SearchApplication {
   /** Indicates whether audit logging is on/off for requests made for the search application in query APIs. */
   enableAuditLog?: boolean | undefined;
 }
-export interface CreateSettingsSearchapplicationsRequest extends SearchApplication {}
+export interface CreateSettingsSearchapplicationsRequest extends SearchApplication {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DeleteIndexingDatasourcesItemsModeEnum = "UNSPECIFIED" | "SYNCHRONOUS" | "ASYNCHRONOUS";
 export interface DeleteIndexingDatasourcesItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
   /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
@@ -359,28 +369,39 @@ export interface DeleteQueueItemsRequest {
   connectorName?: string | undefined;
 }
 export interface DeleteQueueItemsIndexingDatasourcesItemsRequest extends DeleteQueueItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the Data Source to delete items in a queue. Format: datasources/{source_id} */
   name: string;
 }
 export interface DeleteSchemaIndexingDatasourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
   /** The name of the data source to delete Schema. Format: datasources/{source_id} */
   name: string;
 }
 export interface DeleteSettingsDatasourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the datasource. Format: datasources/{source_id}. */
   name: string;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
 }
 export interface DeleteSettingsSearchapplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the search application to be deleted. Format: applications/{application_id}. */
   name: string;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
 }
-export interface GetCustomerSettingsRequest {}
+export interface GetCustomerSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface VPCSettings {
   /** The resource name of the GCP Project to be used for VPC SC policy check. VPC security settings on this project will be honored for Cloud Search APIs after project_name has been updated through CustomerService. Format: projects/{project_id} */
   project?: string | undefined;
@@ -404,6 +425,8 @@ export interface CustomerSettings {
   auditLoggingSettings?: AuditLoggingSettings | undefined;
 }
 export interface GetIndexingDatasourcesItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
   connectorName?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
@@ -648,6 +671,8 @@ export interface Item {
   status?: ItemStatus | undefined;
 }
 export interface GetIndexStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Month of date. Must be from 1 to 12. */
   "toDate.month"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
@@ -691,10 +716,14 @@ export interface GetCustomerIndexStatsResponse {
   averageIndexedItemCount?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetQueryStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Month of date. Must be from 1 to 12. */
   "toDate.month"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
@@ -726,6 +755,8 @@ export interface GetCustomerQueryStatsResponse {
   stats?: CustomerQueryStatsList | undefined;
 }
 export interface GetSchemaIndexingDatasourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the data source to get Schema. Format: datasources/{source_id} */
   name: string;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
@@ -948,6 +979,8 @@ export interface Cloudsearch_Schema {
   objectDefinitions?: ObjectDefinitionList | undefined;
 }
 export interface GetSearchapplicationStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "endDate.day"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
@@ -977,6 +1010,8 @@ export interface GetCustomerSearchApplicationStatsResponse {
   averageSearchApplicationCount?: string | undefined;
 }
 export interface GetSessionStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "fromDate.day"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
@@ -1001,18 +1036,24 @@ export interface GetCustomerSessionStatsResponse {
   stats?: CustomerSessionStatsList | undefined;
 }
 export interface GetSettingsDatasourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the datasource resource. Format: datasources/{source_id}. */
   name: string;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
 }
 export interface GetSettingsSearchapplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the search application. Format: searchapplications/{application_id}. */
   name: string;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
 }
 export interface GetStatsIndexDatasourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "toDate.day"?: number | undefined;
   /** The resource id of the data source to retrieve statistics for, in the following format: "datasources/{source_id}" */
@@ -1043,6 +1084,8 @@ export interface GetDataSourceIndexStatsResponse {
   averageIndexedItemCount?: string | undefined;
 }
 export interface GetStatsQuerySearchapplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Month of date. Must be from 1 to 12. */
   "toDate.month"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
@@ -1069,6 +1112,8 @@ export interface GetSearchApplicationQueryStatsResponse {
   stats?: SearchApplicationQueryStatsList | undefined;
 }
 export interface GetStatsSessionSearchapplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "toDate.day"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
@@ -1095,6 +1140,8 @@ export interface GetSearchApplicationSessionStatsResponse {
   stats?: SearchApplicationSessionStatsList | undefined;
 }
 export interface GetStatsUserSearchapplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "toDate.day"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
@@ -1125,6 +1172,8 @@ export interface GetSearchApplicationUserStatsResponse {
   stats?: SearchApplicationUserStatsList | undefined;
 }
 export interface GetUserStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "fromDate.day"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
@@ -1169,16 +1218,22 @@ export interface IndexItemRequest {
   mode?: IndexItemRequestModeEnum | (string & {}) | undefined;
 }
 export interface IndexIndexingDatasourcesItemsRequest extends IndexItemRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the Item. Format: datasources/{source_id}/items/{item_id} This is a required field. The maximum length is 1536 characters. */
   name: string;
 }
 /** Request message for `InitializeCustomer` method. */
 export interface InitializeCustomerRequest {}
 export interface InitializeCustomerV1Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Request body */
   body?: InitializeCustomerRequest | undefined;
 }
 export interface ListDebugDatasourcesItemsUnmappedidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
   /** Maximum number of items to fetch in a request. Defaults to 100. */
@@ -1215,6 +1270,8 @@ export type ListDebugIdentitysourcesUnmappedidsResolutionStatusCodeEnum =
   | "TOO_MANY_MAPPINGS_FOUND"
   | "INTERNAL_ERROR";
 export interface ListDebugIdentitysourcesUnmappedidsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of items to fetch in a request. Defaults to 100. */
   pageSize?: number | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
@@ -1230,6 +1287,8 @@ export interface ListDebugIdentitysourcesUnmappedidsRequest {
     | undefined;
 }
 export interface ListForunmappedidentityDebugIdentitysourcesItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   userResourceName?: string | undefined;
   /** The name of the identity source, in the following format: identitysources/{source_id}} */
   parent: string;
@@ -1247,6 +1306,8 @@ export interface ListItemNamesForUnmappedIdentityResponse {
   itemNames?: StringList | undefined;
 }
 export interface ListIndexingDatasourcesItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
   /** The name of the Data Source to list Items. Format: datasources/{source_id} */
@@ -1267,6 +1328,8 @@ export interface ListItemsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOperationsLroRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page size. */
@@ -1289,6 +1352,8 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListQuerySourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the country/region where the query originated, as a lowercase ISO 3166-1 alpha-2 region code (using 'uk' instead of 'gb' for the United Kingdom). */
   "requestOptions.countryCode"?: string | undefined;
   /** The ID generated when you create a search application using the [admin console](https://support.google.com/a/answer/9043922). */
@@ -1362,6 +1427,8 @@ export interface ListQuerySourcesResponse {
   sources?: QuerySourceList | undefined;
 }
 export interface ListSettingsDatasourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Starting index of the results. */
   pageToken?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
@@ -1376,6 +1443,8 @@ export interface ListDataSourceResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSettingsSearchapplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. The default value is 10 */
   pageToken?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
@@ -1390,6 +1459,8 @@ export interface ListSearchApplicationsResponse {
   searchApplications?: SearchApplicationList | undefined;
 }
 export interface PatchSettingsDatasourcesRequest extends Omit<DataSource, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
   /** The name of the datasource resource. Format: datasources/{source_id}. The name is ignored when creating a datasource. */
@@ -1398,6 +1469,8 @@ export interface PatchSettingsDatasourcesRequest extends Omit<DataSource, "name"
   updateMask?: string | undefined;
 }
 export interface PatchSettingsSearchapplicationsRequest extends Omit<SearchApplication, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Only applies to [`settings.searchapplications.patch`](https://developers.google.com/workspace/cloud-search/docs/reference/rest/v1/settings.searchapplications/patch). Update mask to control which fields to update. Example field paths: `search_application.name`, `search_application.displayName`. * If `update_mask` is non-empty, then only the fields specified in the `update_mask` are updated. * If you specify a field in the `update_mask`, but don't specify its value in the `search_application`, then that field is cleared. * If the `update_mask` is not present or empty or has the value `*`, then all fields are updated. */
   updateMask?: string | undefined;
   /** The name of the Search Application. Format: searchapplications/{application_id}. */
@@ -1425,6 +1498,8 @@ export interface PollItemsRequest {
   connectorName?: string | undefined;
 }
 export interface PollIndexingDatasourcesItemsRequest extends PollItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the Data Source to poll items. Format: datasources/{source_id} */
   name: string;
 }
@@ -1464,6 +1539,8 @@ export interface PushItemRequest {
   item?: PushItem | undefined;
 }
 export interface PushIndexingDatasourcesItemsRequest extends PushItemRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the item to push into the indexing queue. Format: datasources/{source_id}/items/{ID} This is a required field. The maximum length is 1536 characters. */
   name: string;
 }
@@ -1501,7 +1578,10 @@ export interface RemoveActivityRequest {
   /** Request options, such as the search application and clientId. */
   requestOptions?: RequestOptions | undefined;
 }
-export interface RemoveActivityQueryRequest extends RemoveActivityRequest {}
+export interface RemoveActivityQueryRequest extends RemoveActivityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Remove Logged Activity Response. will return an empty response for now. Will be revisited in later phases. */
 export interface RemoveActivityResponse {}
 export interface ResetSearchApplicationRequest {
@@ -1509,6 +1589,8 @@ export interface ResetSearchApplicationRequest {
   debugOptions?: DebugOptions | undefined;
 }
 export interface ResetSettingsSearchapplicationsRequest extends ResetSearchApplicationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the search application to be reset. Format: applications/{application_id}. */
   name: string;
 }
@@ -1521,6 +1603,8 @@ export interface SearchItemsByViewUrlRequest {
   debugOptions?: DebugOptions | undefined;
 }
 export interface SearchByViewUrlDebugDatasourcesItemsRequest extends SearchItemsByViewUrlRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Source name, format: datasources/{source_id} */
   name: string;
 }
@@ -1558,7 +1642,10 @@ export interface SearchRequest {
   /** The options for sorting the search results */
   sortOptions?: SortOptions | undefined;
 }
-export interface SearchQueryRequest extends SearchRequest {}
+export interface SearchQueryRequest extends SearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Per source result count information. */
 export interface SourceResultCount {
   /** Whether there are more search results for this source. */
@@ -1812,7 +1899,10 @@ export interface SuggestRequest {
   /** Partial query for which autocomplete suggestions will be shown. For example, if the query is "sea", then the server might return "season", "search", "seagull" and so on. */
   query?: string | undefined;
 }
-export interface SuggestQueryRequest extends SuggestRequest {}
+export interface SuggestQueryRequest extends SuggestRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type QuerySuggestionSourceCorpusEnum =
   | "SOURCE_CORPUS_UNSPECIFIED"
   | "GMAIL"
@@ -1856,10 +1946,14 @@ export interface UnreserveItemsRequest {
   debugOptions?: DebugOptions | undefined;
 }
 export interface UnreserveIndexingDatasourcesItemsRequest extends UnreserveItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the Data Source to unreserve all items. Format: datasources/{source_id} */
   name: string;
 }
 export interface UpdateCustomerSettingsRequest extends CustomerSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Update mask to control which fields get updated. If you specify a field in the update_mask but don't specify its value here, that field will be cleared. If the mask is not present or empty, all fields will be updated. Currently supported field paths: vpc_settings and audit_logging_settings */
   updateMask?: string | undefined;
 }
@@ -1872,6 +1966,8 @@ export interface UpdateSchemaRequest {
   validateOnly?: boolean | undefined;
 }
 export interface UpdateSchemaIndexingDatasourcesRequest extends UpdateSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the data source to update Schema. Format: datasources/{source_id} */
   name: string;
 }
@@ -1883,10 +1979,14 @@ export interface UpdateDataSourceRequest {
   debugOptions?: DebugOptions | undefined;
 }
 export interface UpdateSettingsDatasourcesRequest extends UpdateDataSourceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the datasource resource. Format: datasources/{source_id}. The name is ignored when creating a datasource. */
   name: string;
 }
 export interface UpdateSettingsSearchapplicationsRequest extends Omit<SearchApplication, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the Search Application. Format: searchapplications/{application_id}. */
   name: string;
   /** Only applies to [`settings.searchapplications.patch`](https://developers.google.com/workspace/cloud-search/docs/reference/rest/v1/settings.searchapplications/patch). Update mask to control which fields to update. Example field paths: `search_application.name`, `search_application.displayName`. * If `update_mask` is non-empty, then only the fields specified in the `update_mask` are updated. * If you specify a field in the `update_mask`, but don't specify its value in the `search_application`, then that field is cleared. * If the `update_mask` is not present or empty or has the value `*`, then all fields are updated. */
@@ -1900,6 +2000,8 @@ export interface StartUploadItemRequest {
   debugOptions?: DebugOptions | undefined;
 }
 export interface UploadIndexingDatasourcesItemsRequest extends StartUploadItemRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the Item to start a resumable upload. Format: datasources/{source_id}/items/{item_id}. The maximum length is 1536 bytes. */
   name: string;
 }
@@ -1909,6 +2011,8 @@ export interface Media {
   resourceName?: string | undefined;
 }
 export interface UploadMediaRequest extends Omit<Media, "resourceName"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the media that is being downloaded. See ReadRequest.resource_name. */
   resourceName: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. The other members of the input are its metadata. */
@@ -3024,6 +3128,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -3041,6 +3146,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3058,6 +3164,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3074,7 +3181,9 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1/settings/customer",
@@ -3115,6 +3224,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           connectorName: S.optional(S.String.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3327,6 +3437,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "toDate.month": S.optional(S.Number.pipe(T.Query())),
           "fromDate.month": S.optional(S.Number.pipe(T.Query())),
           "toDate.year": S.optional(S.Number.pipe(T.Query())),
@@ -3378,6 +3489,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3394,6 +3506,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "toDate.month": S.optional(S.Number.pipe(T.Query())),
           "toDate.year": S.optional(S.Number.pipe(T.Query())),
           "fromDate.month": S.optional(S.Number.pipe(T.Query())),
@@ -3444,6 +3557,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3650,6 +3764,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "endDate.day": S.optional(S.Number.pipe(T.Query())),
           "startDate.day": S.optional(S.Number.pipe(T.Query())),
           "endDate.month": S.optional(S.Number.pipe(T.Query())),
@@ -3687,6 +3802,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "fromDate.day": S.optional(S.Number.pipe(T.Query())),
           "toDate.year": S.optional(S.Number.pipe(T.Query())),
           "toDate.month": S.optional(S.Number.pipe(T.Query())),
@@ -3723,6 +3839,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3740,6 +3857,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3757,6 +3875,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "toDate.day": S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "fromDate.year": S.optional(S.Number.pipe(T.Query())),
@@ -3779,6 +3898,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "toDate.month": S.optional(S.Number.pipe(T.Query())),
           "fromDate.year": S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3801,6 +3921,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "toDate.day": S.optional(S.Number.pipe(T.Query())),
           "fromDate.year": S.optional(S.Number.pipe(T.Query())),
           "toDate.month": S.optional(S.Number.pipe(T.Query())),
@@ -3838,6 +3959,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "toDate.day": S.optional(S.Number.pipe(T.Query())),
           "fromDate.month": S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3877,6 +3999,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "fromDate.day": S.optional(S.Number.pipe(T.Query())),
           "fromDate.month": S.optional(S.Number.pipe(T.Query())),
           "toDate.day": S.optional(S.Number.pipe(T.Query())),
@@ -3933,6 +4056,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(801, __c25, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3950,6 +4074,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           body: S.optional(__S(864, __c27, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -3972,6 +4097,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4011,6 +4137,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4031,6 +4158,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userResourceName: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4059,6 +4187,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           connectorName: S.optional(S.String.pipe(T.Query())),
@@ -4093,6 +4222,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4123,6 +4253,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "requestOptions.countryCode": S.optional(S.String.pipe(T.Query())),
           "requestOptions.searchApplicationId": S.optional(S.String.pipe(T.Query())),
           "requestOptions.debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
@@ -4183,6 +4314,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4210,6 +4342,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4239,6 +4372,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(1921, __c60, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -4260,6 +4394,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(2214, __c69, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -4292,6 +4427,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1281, __c40, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4337,6 +4473,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1313, __c41, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4372,7 +4509,12 @@ function __c42(j: number): any {
       ).annotate({ identifier: "RemoveActivityRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(1346, __c42, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(1346, __c42, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/query:removeActivity",
@@ -4411,6 +4553,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1408, __c44, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4438,6 +4581,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(1440, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4483,7 +4627,12 @@ function __c46(j: number): any {
       ).annotate({ identifier: "SearchRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(1473, __c46, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(1473, __c46, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/query/search",
@@ -4735,7 +4884,12 @@ function __c48(j: number): any {
       ).annotate({ identifier: "SuggestRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1536, __c48, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1536, __c48, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/query/suggest",
@@ -4784,6 +4938,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4803,6 +4958,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(130, __c4, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -4830,6 +4986,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1632, __c51, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4849,6 +5006,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -4907,6 +5065,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4926,6 +5085,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(2214, __c69, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4953,6 +5113,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(1824, __c57, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4978,6 +5139,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(1856, __c58, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -5001,7 +5163,12 @@ function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(1921, __c60, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(1921, __c60, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/settings/datasources",
@@ -5067,7 +5234,12 @@ function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(2214, __c69, 6), S.Struct({})).pipe(
+        S.Extend(
+          __S(2214, __c69, 6),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/settings/searchapplications",
@@ -5251,6 +5423,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           connectorName: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
@@ -5281,6 +5454,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(2272, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

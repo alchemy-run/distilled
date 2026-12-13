@@ -89,6 +89,8 @@ export interface GoogleCloudDialogflowCxV3BatchDeleteTestCasesRequest {
   names?: StringList | undefined;
 }
 export interface BatchDeleteProjectsLocationsAgentsTestCasesRequest extends GoogleCloudDialogflowCxV3BatchDeleteTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleProtobufEmpty {}
@@ -97,6 +99,8 @@ export interface GoogleCloudDialogflowCxV3BatchRunTestCasesRequest {
   environment?: string | undefined;
 }
 export interface BatchRunProjectsLocationsAgentsTestCasesRequest extends GoogleCloudDialogflowCxV3BatchRunTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
@@ -119,6 +123,8 @@ export type CalculateCoverageProjectsLocationsAgentsTestCasesTypeEnum =
   | "PAGE_TRANSITION"
   | "TRANSITION_ROUTE_GROUP";
 export interface CalculateCoverageProjectsLocationsAgentsTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   agent: string;
   type?: CalculateCoverageProjectsLocationsAgentsTestCasesTypeEnum | (string & {}) | undefined;
 }
@@ -465,9 +471,13 @@ export interface GoogleCloudDialogflowCxV3CalculateCoverageResponse {
   agent?: string | undefined;
 }
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface CancelProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GoogleCloudDialogflowCxV3CompareVersionsRequest {
@@ -475,6 +485,8 @@ export interface GoogleCloudDialogflowCxV3CompareVersionsRequest {
   targetVersion?: string | undefined;
 }
 export interface CompareVersionsProjectsLocationsAgentsFlowsVersionsRequest extends GoogleCloudDialogflowCxV3CompareVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   baseVersion: string;
 }
 export interface GoogleCloudDialogflowCxV3CompareVersionsResponse {
@@ -561,6 +573,8 @@ export interface GoogleCloudDialogflowCxV3Agent {
   personalizationSettings?: GoogleCloudDialogflowCxV3AgentPersonalizationSettings | undefined;
 }
 export interface CreateProjectsLocationsAgentsRequest extends GoogleCloudDialogflowCxV3Agent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowCxV3EntityTypeAutoExpansionModeEnum =
@@ -596,6 +610,8 @@ export interface GoogleCloudDialogflowCxV3EntityType {
   redact?: boolean | undefined;
 }
 export interface CreateProjectsLocationsAgentsEntityTypesRequest extends GoogleCloudDialogflowCxV3EntityType {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   languageCode?: string | undefined;
 }
@@ -700,6 +716,8 @@ export interface GoogleCloudDialogflowCxV3Environment {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsAgentsEnvironmentsRequest extends GoogleCloudDialogflowCxV3Environment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowCxV3VersionVariantsVariant {
@@ -804,6 +822,8 @@ export interface GoogleCloudDialogflowCxV3Experiment {
   result?: GoogleCloudDialogflowCxV3ExperimentResult | undefined;
 }
 export interface CreateProjectsLocationsAgentsEnvironmentsExperimentsRequest extends GoogleCloudDialogflowCxV3Experiment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowCxV3SessionEntityTypeEntityOverrideModeEnum =
@@ -819,17 +839,25 @@ export interface GoogleCloudDialogflowCxV3SessionEntityType {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsAgentsEnvironmentsSessionsEntityTypesRequest extends GoogleCloudDialogflowCxV3SessionEntityType {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface CreateProjectsLocationsAgentsFlowsRequest extends GoogleCloudDialogflowCxV3Flow {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   languageCode?: string | undefined;
 }
 export interface CreateProjectsLocationsAgentsFlowsPagesRequest extends GoogleCloudDialogflowCxV3Page {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   parent: string;
 }
 export interface CreateProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest extends GoogleCloudDialogflowCxV3TransitionRouteGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   parent: string;
 }
@@ -847,6 +875,8 @@ export interface GoogleCloudDialogflowCxV3Version {
   state?: GoogleCloudDialogflowCxV3VersionStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsAgentsFlowsVersionsRequest extends GoogleCloudDialogflowCxV3Version {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowCxV3LlmModelSettings {
@@ -877,6 +907,8 @@ export interface GoogleCloudDialogflowCxV3Generator {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsAgentsGeneratorsRequest extends GoogleCloudDialogflowCxV3Generator {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   languageCode?: string | undefined;
 }
@@ -913,6 +945,8 @@ export interface GoogleCloudDialogflowCxV3Intent {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsAgentsIntentsRequest extends GoogleCloudDialogflowCxV3Intent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   parent: string;
 }
@@ -968,6 +1002,8 @@ export interface GoogleCloudDialogflowCxV3Playbook {
   referencedTools?: StringList | undefined;
 }
 export interface CreateProjectsLocationsAgentsPlaybooksRequest extends GoogleCloudDialogflowCxV3Playbook {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowCxV3PlaybookOutput {
@@ -1056,6 +1092,8 @@ export interface GoogleCloudDialogflowCxV3Example {
     | undefined;
 }
 export interface CreateProjectsLocationsAgentsPlaybooksExamplesRequest extends GoogleCloudDialogflowCxV3Example {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowCxV3ExampleList = Array<GoogleCloudDialogflowCxV3Example>;
@@ -1067,9 +1105,13 @@ export interface GoogleCloudDialogflowCxV3PlaybookVersion {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsAgentsPlaybooksVersionsRequest extends GoogleCloudDialogflowCxV3PlaybookVersion {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface CreateProjectsLocationsAgentsSessionsEntityTypesRequest extends GoogleCloudDialogflowCxV3SessionEntityType {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowCxV3TestConfig {
@@ -1204,6 +1246,8 @@ export interface GoogleCloudDialogflowCxV3TestCase {
   lastTestResult?: GoogleCloudDialogflowCxV3TestCaseResult | undefined;
 }
 export interface CreateProjectsLocationsAgentsTestCasesRequest extends GoogleCloudDialogflowCxV3TestCase {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowCxV3ToolServiceDirectoryConfig {
@@ -1302,6 +1346,8 @@ export interface GoogleCloudDialogflowCxV3Tool {
   functionSpec?: GoogleCloudDialogflowCxV3ToolFunctionTool | undefined;
 }
 export interface CreateProjectsLocationsAgentsToolsRequest extends GoogleCloudDialogflowCxV3Tool {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowCxV3ToolVersion {
@@ -1312,13 +1358,19 @@ export interface GoogleCloudDialogflowCxV3ToolVersion {
   tool?: GoogleCloudDialogflowCxV3Tool | undefined;
 }
 export interface CreateProjectsLocationsAgentsToolsVersionsRequest extends GoogleCloudDialogflowCxV3ToolVersion {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface CreateProjectsLocationsAgentsTransitionRouteGroupsRequest extends GoogleCloudDialogflowCxV3TransitionRouteGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   parent: string;
 }
 export interface CreateProjectsLocationsAgentsWebhooksRequest extends GoogleCloudDialogflowCxV3Webhook {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowCxV3SecuritySettingsRedactionScopeEnum =
@@ -1379,81 +1431,125 @@ export interface GoogleCloudDialogflowCxV3SecuritySettings {
   audioExportSettings?: GoogleCloudDialogflowCxV3SecuritySettingsAudioExportSettings | undefined;
 }
 export interface CreateProjectsLocationsSecuritySettingsRequest extends GoogleCloudDialogflowCxV3SecuritySettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface DeleteProjectsLocationsAgentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   force?: boolean | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsEnvironmentsExperimentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsEnvironmentsSessionsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsFlowsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   force?: boolean | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsFlowsPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   force?: boolean | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsAgentsFlowsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsGeneratorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsAgentsIntentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsPlaybooksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsPlaybooksExamplesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsPlaybooksVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsSessionsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsAgentsToolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsAgentsToolsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsAgentsTransitionRouteGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsAgentsWebhooksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   force?: boolean | undefined;
   name: string;
 }
 export interface DeleteProjectsLocationsSecuritySettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GoogleCloudDialogflowCxV3DeployFlowRequest {
   flowVersion?: string | undefined;
 }
 export interface DeployFlowProjectsLocationsAgentsEnvironmentsRequest extends GoogleCloudDialogflowCxV3DeployFlowRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   environment: string;
 }
 export type GoogleCloudDialogflowCxV3OutputAudioConfigAudioEncodingEnum =
@@ -1567,6 +1663,8 @@ export interface GoogleCloudDialogflowCxV3DetectIntentRequest {
   queryParams?: GoogleCloudDialogflowCxV3QueryParameters | undefined;
 }
 export interface DetectIntentProjectsLocationsAgentsEnvironmentsSessionsRequest extends GoogleCloudDialogflowCxV3DetectIntentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   session: string;
 }
 export interface GoogleCloudDialogflowCxV3DataStoreConnectionSignalsRewriterModelCallSignals {
@@ -1736,6 +1834,8 @@ export interface GoogleCloudDialogflowCxV3DetectIntentResponse {
   allowCancellation?: boolean | undefined;
 }
 export interface DetectIntentProjectsLocationsAgentsSessionsRequest extends GoogleCloudDialogflowCxV3DetectIntentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   session: string;
 }
 export interface GoogleCloudDialogflowCxV3ExportAgentRequestGitDestination {
@@ -1757,6 +1857,8 @@ export interface GoogleCloudDialogflowCxV3ExportAgentRequest {
     | undefined;
 }
 export interface ExportProjectsLocationsAgentsRequest extends GoogleCloudDialogflowCxV3ExportAgentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export type GoogleCloudDialogflowCxV3ExportEntityTypesRequestDataFormatEnum =
@@ -1774,6 +1876,8 @@ export interface GoogleCloudDialogflowCxV3ExportEntityTypesRequest {
   entityTypes?: StringList | undefined;
 }
 export interface ExportProjectsLocationsAgentsEntityTypesRequest extends GoogleCloudDialogflowCxV3ExportEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowCxV3ExportFlowRequest {
@@ -1781,6 +1885,8 @@ export interface GoogleCloudDialogflowCxV3ExportFlowRequest {
   includeReferencedFlows?: boolean | undefined;
 }
 export interface ExportProjectsLocationsAgentsFlowsRequest extends GoogleCloudDialogflowCxV3ExportFlowRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export type GoogleCloudDialogflowCxV3ExportIntentsRequestDataFormatEnum =
@@ -1798,6 +1904,8 @@ export interface GoogleCloudDialogflowCxV3ExportIntentsRequest {
   intentsContentInline?: boolean | undefined;
 }
 export interface ExportProjectsLocationsAgentsIntentsRequest extends GoogleCloudDialogflowCxV3ExportIntentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowCxV3ExportPlaybookRequestDataFormatEnum =
@@ -1812,6 +1920,8 @@ export interface GoogleCloudDialogflowCxV3ExportPlaybookRequest {
   playbookUri?: string | undefined;
 }
 export interface ExportProjectsLocationsAgentsPlaybooksRequest extends GoogleCloudDialogflowCxV3ExportPlaybookRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export type GoogleCloudDialogflowCxV3ExportTestCasesRequestDataFormatEnum =
@@ -1827,6 +1937,8 @@ export interface GoogleCloudDialogflowCxV3ExportTestCasesRequest {
   gcsUri?: string | undefined;
 }
 export interface ExportProjectsLocationsAgentsTestCasesRequest extends GoogleCloudDialogflowCxV3ExportTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowCxV3MatchIntentRequest {
@@ -1840,6 +1952,8 @@ export interface GoogleCloudDialogflowCxV3FulfillIntentRequest {
   outputAudioConfig?: GoogleCloudDialogflowCxV3OutputAudioConfig | undefined;
 }
 export interface FulfillIntentProjectsLocationsAgentsEnvironmentsSessionsRequest extends GoogleCloudDialogflowCxV3FulfillIntentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   session: string;
 }
 export interface GoogleCloudDialogflowCxV3FulfillIntentResponse {
@@ -1849,9 +1963,13 @@ export interface GoogleCloudDialogflowCxV3FulfillIntentResponse {
   outputAudio?: string | undefined;
 }
 export interface FulfillIntentProjectsLocationsAgentsSessionsRequest extends GoogleCloudDialogflowCxV3FulfillIntentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   session: string;
 }
 export interface GetGenerativeSettingsProjectsLocationsAgentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   name: string;
 }
@@ -1941,6 +2059,8 @@ export interface GoogleCloudDialogflowCxV3GenerativeSettings {
   name?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GoogleCloudLocationLocation {
@@ -1951,9 +2071,13 @@ export interface GoogleCloudLocationLocation {
   labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsAgentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsChangelogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GoogleCloudDialogflowCxV3Changelog {
@@ -1967,13 +2091,19 @@ export interface GoogleCloudDialogflowCxV3Changelog {
   languageCode?: string | undefined;
 }
 export interface GetProjectsLocationsAgentsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsEnvironmentsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GoogleCloudDialogflowCxV3DeploymentResult {
@@ -1994,75 +2124,119 @@ export interface GoogleCloudDialogflowCxV3Deployment {
   flowVersion?: string | undefined;
 }
 export interface GetProjectsLocationsAgentsEnvironmentsExperimentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsEnvironmentsSessionsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsFlowsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   languageCode?: string | undefined;
 }
 export interface GetProjectsLocationsAgentsFlowsPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   languageCode?: string | undefined;
 }
 export interface GetProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   languageCode?: string | undefined;
 }
 export interface GetProjectsLocationsAgentsFlowsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsGeneratorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   languageCode?: string | undefined;
 }
 export interface GetProjectsLocationsAgentsIntentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsPlaybooksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsPlaybooksExamplesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsPlaybooksVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsSessionsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsTestCasesResultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsToolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsToolsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsAgentsTransitionRouteGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   languageCode?: string | undefined;
 }
 export interface GetProjectsLocationsAgentsWebhooksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsLocationsSecuritySettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetValidationResultProjectsLocationsAgentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   languageCode?: string | undefined;
 }
@@ -2114,6 +2288,8 @@ export interface GoogleCloudDialogflowCxV3AgentValidationResult {
   flowValidationResults?: GoogleCloudDialogflowCxV3FlowValidationResultList | undefined;
 }
 export interface GetValidationResultProjectsLocationsAgentsFlowsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   name: string;
 }
@@ -2137,6 +2313,8 @@ export interface GoogleCloudDialogflowCxV3ImportEntityTypesRequest {
   entityTypesUri?: string | undefined;
 }
 export interface ImportProjectsLocationsAgentsEntityTypesRequest extends GoogleCloudDialogflowCxV3ImportEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowCxV3ImportFlowRequestImportOptionEnum =
@@ -2166,6 +2344,8 @@ export interface GoogleCloudDialogflowCxV3ImportFlowRequest {
   flowImportStrategy?: GoogleCloudDialogflowCxV3FlowImportStrategy | undefined;
 }
 export interface ImportProjectsLocationsAgentsFlowsRequest extends GoogleCloudDialogflowCxV3ImportFlowRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowCxV3ImportIntentsRequestMergeOptionEnum =
@@ -2185,6 +2365,8 @@ export interface GoogleCloudDialogflowCxV3ImportIntentsRequest {
     | undefined;
 }
 export interface ImportProjectsLocationsAgentsIntentsRequest extends GoogleCloudDialogflowCxV3ImportIntentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowCxV3PlaybookImportStrategyToolImportStrategyEnum =
@@ -2228,6 +2410,8 @@ export interface GoogleCloudDialogflowCxV3ImportPlaybookRequest {
   playbookUri?: string | undefined;
 }
 export interface ImportProjectsLocationsAgentsPlaybooksRequest extends GoogleCloudDialogflowCxV3ImportPlaybookRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowCxV3ImportTestCasesRequest {
@@ -2235,9 +2419,13 @@ export interface GoogleCloudDialogflowCxV3ImportTestCasesRequest {
   gcsUri?: string | undefined;
 }
 export interface ImportProjectsLocationsAgentsTestCasesRequest extends GoogleCloudDialogflowCxV3ImportTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   pageSize?: number | undefined;
   extraLocationTypes?: StringList | undefined;
@@ -2250,6 +2438,8 @@ export interface GoogleCloudLocationListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
   pageToken?: string | undefined;
@@ -2260,6 +2450,8 @@ export interface GoogleCloudDialogflowCxV3ListAgentsResponse {
   agents?: GoogleCloudDialogflowCxV3AgentList | undefined;
 }
 export interface ListProjectsLocationsAgentsChangelogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   filter?: string | undefined;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
@@ -2271,6 +2463,8 @@ export interface GoogleCloudDialogflowCxV3ListChangelogsResponse {
   changelogs?: GoogleCloudDialogflowCxV3ChangelogList | undefined;
 }
 export interface ListProjectsLocationsAgentsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
   languageCode?: string | undefined;
@@ -2282,6 +2476,8 @@ export interface GoogleCloudDialogflowCxV3ListEntityTypesResponse {
   entityTypes?: GoogleCloudDialogflowCxV3EntityTypeList | undefined;
 }
 export interface ListProjectsLocationsAgentsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   parent: string;
   pageSize?: number | undefined;
@@ -2292,6 +2488,8 @@ export interface GoogleCloudDialogflowCxV3ListEnvironmentsResponse {
   environments?: GoogleCloudDialogflowCxV3EnvironmentList | undefined;
 }
 export interface ListProjectsLocationsAgentsEnvironmentsContinuousTestResultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
   pageToken?: string | undefined;
@@ -2313,6 +2511,8 @@ export interface GoogleCloudDialogflowCxV3ListContinuousTestResultsResponse {
   continuousTestResults?: GoogleCloudDialogflowCxV3ContinuousTestResultList | undefined;
 }
 export interface ListProjectsLocationsAgentsEnvironmentsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
@@ -2323,6 +2523,8 @@ export interface GoogleCloudDialogflowCxV3ListDeploymentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsEnvironmentsExperimentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   parent: string;
   pageSize?: number | undefined;
@@ -2333,6 +2535,8 @@ export interface GoogleCloudDialogflowCxV3ListExperimentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsEnvironmentsSessionsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   parent: string;
   pageSize?: number | undefined;
@@ -2342,6 +2546,8 @@ export interface GoogleCloudDialogflowCxV3ListSessionEntityTypesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsFlowsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
   languageCode?: string | undefined;
   pageToken?: string | undefined;
@@ -2353,6 +2559,8 @@ export interface GoogleCloudDialogflowCxV3ListFlowsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsFlowsPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   languageCode?: string | undefined;
   parent: string;
@@ -2364,6 +2572,8 @@ export interface GoogleCloudDialogflowCxV3ListPagesResponse {
   pages?: GoogleCloudDialogflowCxV3PageList | undefined;
 }
 export interface ListProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   parent: string;
   languageCode?: string | undefined;
@@ -2376,6 +2586,8 @@ export interface GoogleCloudDialogflowCxV3ListTransitionRouteGroupsResponse {
   transitionRouteGroups?: GoogleCloudDialogflowCxV3TransitionRouteGroupList | undefined;
 }
 export interface ListProjectsLocationsAgentsFlowsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
@@ -2386,6 +2598,8 @@ export interface GoogleCloudDialogflowCxV3ListVersionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsGeneratorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
   pageToken?: string | undefined;
@@ -2401,6 +2615,8 @@ export type ListProjectsLocationsAgentsIntentsIntentViewEnum =
   | "INTENT_VIEW_PARTIAL"
   | "INTENT_VIEW_FULL";
 export interface ListProjectsLocationsAgentsIntentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   intentView?: ListProjectsLocationsAgentsIntentsIntentViewEnum | (string & {}) | undefined;
   pageToken?: string | undefined;
   languageCode?: string | undefined;
@@ -2413,6 +2629,8 @@ export interface GoogleCloudDialogflowCxV3ListIntentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsPlaybooksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   parent: string;
   pageSize?: number | undefined;
@@ -2423,6 +2641,8 @@ export interface GoogleCloudDialogflowCxV3ListPlaybooksResponse {
   playbooks?: GoogleCloudDialogflowCxV3PlaybookList | undefined;
 }
 export interface ListProjectsLocationsAgentsPlaybooksExamplesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   pageToken?: string | undefined;
   languageCode?: string | undefined;
@@ -2433,6 +2653,8 @@ export interface GoogleCloudDialogflowCxV3ListExamplesResponse {
   examples?: GoogleCloudDialogflowCxV3ExampleList | undefined;
 }
 export interface ListProjectsLocationsAgentsPlaybooksVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
@@ -2444,6 +2666,8 @@ export interface GoogleCloudDialogflowCxV3ListPlaybookVersionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsSessionsEntityTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
@@ -2453,6 +2677,8 @@ export type ListProjectsLocationsAgentsTestCasesViewEnum =
   | "BASIC"
   | "FULL";
 export interface ListProjectsLocationsAgentsTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   view?: ListProjectsLocationsAgentsTestCasesViewEnum | (string & {}) | undefined;
   parent: string;
@@ -2464,6 +2690,8 @@ export interface GoogleCloudDialogflowCxV3ListTestCasesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsTestCasesResultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   parent: string;
   filter?: string | undefined;
@@ -2476,6 +2704,8 @@ export interface GoogleCloudDialogflowCxV3ListTestCaseResultsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsToolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   parent: string;
   pageSize?: number | undefined;
@@ -2486,6 +2716,8 @@ export interface GoogleCloudDialogflowCxV3ListToolsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentsToolsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
@@ -2496,12 +2728,16 @@ export interface GoogleCloudDialogflowCxV3ListToolVersionsResponse {
   toolVersions?: GoogleCloudDialogflowCxV3ToolVersionList | undefined;
 }
 export interface ListProjectsLocationsAgentsTransitionRouteGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
   languageCode?: string | undefined;
   pageToken?: string | undefined;
   parent: string;
 }
 export interface ListProjectsLocationsAgentsWebhooksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
@@ -2511,6 +2747,8 @@ export interface GoogleCloudDialogflowCxV3ListWebhooksResponse {
   webhooks?: GoogleCloudDialogflowCxV3WebhookList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   returnPartialSuccess?: boolean | undefined;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
@@ -2524,6 +2762,8 @@ export interface GoogleLongrunningListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSecuritySettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
@@ -2535,6 +2775,8 @@ export interface GoogleCloudDialogflowCxV3ListSecuritySettingsResponse {
   securitySettings?: GoogleCloudDialogflowCxV3SecuritySettingsList | undefined;
 }
 export interface ListProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   returnPartialSuccess?: boolean | undefined;
   name: string;
   pageToken?: string | undefined;
@@ -2545,9 +2787,13 @@ export interface GoogleCloudDialogflowCxV3LoadVersionRequest {
   allowOverrideAgentResources?: boolean | undefined;
 }
 export interface LoadProjectsLocationsAgentsFlowsVersionsRequest extends GoogleCloudDialogflowCxV3LoadVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface LookupEnvironmentHistoryProjectsLocationsAgentsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
   name: string;
@@ -2557,6 +2803,8 @@ export interface GoogleCloudDialogflowCxV3LookupEnvironmentHistoryResponse {
   nextPageToken?: string | undefined;
 }
 export interface MatchIntentProjectsLocationsAgentsEnvironmentsSessionsRequest extends GoogleCloudDialogflowCxV3MatchIntentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   session: string;
 }
 export type GoogleCloudDialogflowCxV3MatchList = Array<GoogleCloudDialogflowCxV3Match>;
@@ -2569,12 +2817,16 @@ export interface GoogleCloudDialogflowCxV3MatchIntentResponse {
   triggerEvent?: string | undefined;
 }
 export interface MatchIntentProjectsLocationsAgentsSessionsRequest extends GoogleCloudDialogflowCxV3MatchIntentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   session: string;
 }
 export interface PatchProjectsLocationsAgentsRequest extends Omit<
   GoogleCloudDialogflowCxV3Agent,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -2582,6 +2834,8 @@ export interface PatchProjectsLocationsAgentsEntityTypesRequest extends Omit<
   GoogleCloudDialogflowCxV3EntityType,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   updateMask?: string | undefined;
   name: string;
@@ -2590,6 +2844,8 @@ export interface PatchProjectsLocationsAgentsEnvironmentsRequest extends Omit<
   GoogleCloudDialogflowCxV3Environment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -2597,6 +2853,8 @@ export interface PatchProjectsLocationsAgentsEnvironmentsExperimentsRequest exte
   GoogleCloudDialogflowCxV3Experiment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -2604,6 +2862,8 @@ export interface PatchProjectsLocationsAgentsEnvironmentsSessionsEntityTypesRequ
   GoogleCloudDialogflowCxV3SessionEntityType,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -2611,6 +2871,8 @@ export interface PatchProjectsLocationsAgentsFlowsRequest extends Omit<
   GoogleCloudDialogflowCxV3Flow,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   languageCode?: string | undefined;
   name: string;
@@ -2619,6 +2881,8 @@ export interface PatchProjectsLocationsAgentsFlowsPagesRequest extends Omit<
   GoogleCloudDialogflowCxV3Page,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   updateMask?: string | undefined;
   name: string;
@@ -2627,6 +2891,8 @@ export interface PatchProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest e
   GoogleCloudDialogflowCxV3TransitionRouteGroup,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   languageCode?: string | undefined;
   name: string;
@@ -2635,6 +2901,8 @@ export interface PatchProjectsLocationsAgentsFlowsVersionsRequest extends Omit<
   GoogleCloudDialogflowCxV3Version,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -2642,6 +2910,8 @@ export interface PatchProjectsLocationsAgentsGeneratorsRequest extends Omit<
   GoogleCloudDialogflowCxV3Generator,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   name: string;
   updateMask?: string | undefined;
@@ -2650,6 +2920,8 @@ export interface PatchProjectsLocationsAgentsIntentsRequest extends Omit<
   GoogleCloudDialogflowCxV3Intent,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   updateMask?: string | undefined;
   name: string;
@@ -2658,6 +2930,8 @@ export interface PatchProjectsLocationsAgentsPlaybooksRequest extends Omit<
   GoogleCloudDialogflowCxV3Playbook,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -2665,6 +2939,8 @@ export interface PatchProjectsLocationsAgentsPlaybooksExamplesRequest extends Om
   GoogleCloudDialogflowCxV3Example,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -2672,6 +2948,8 @@ export interface PatchProjectsLocationsAgentsSessionsEntityTypesRequest extends 
   GoogleCloudDialogflowCxV3SessionEntityType,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -2679,6 +2957,8 @@ export interface PatchProjectsLocationsAgentsTestCasesRequest extends Omit<
   GoogleCloudDialogflowCxV3TestCase,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -2686,6 +2966,8 @@ export interface PatchProjectsLocationsAgentsToolsRequest extends Omit<
   GoogleCloudDialogflowCxV3Tool,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -2693,6 +2975,8 @@ export interface PatchProjectsLocationsAgentsTransitionRouteGroupsRequest extend
   GoogleCloudDialogflowCxV3TransitionRouteGroup,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   languageCode?: string | undefined;
   updateMask?: string | undefined;
   name: string;
@@ -2701,6 +2985,8 @@ export interface PatchProjectsLocationsAgentsWebhooksRequest extends Omit<
   GoogleCloudDialogflowCxV3Webhook,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -2708,6 +2994,8 @@ export interface PatchProjectsLocationsSecuritySettingsRequest extends Omit<
   GoogleCloudDialogflowCxV3SecuritySettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -2728,11 +3016,15 @@ export interface GoogleCloudDialogflowCxV3RestoreAgentRequest {
   gitSource?: GoogleCloudDialogflowCxV3RestoreAgentRequestGitSource | undefined;
 }
 export interface RestoreProjectsLocationsAgentsRequest extends GoogleCloudDialogflowCxV3RestoreAgentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export type GoogleCloudDialogflowCxV3RestorePlaybookVersionRequest =
   GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard;
 export interface RestoreProjectsLocationsAgentsPlaybooksVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   /** Request body */
   body?: GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard | undefined;
@@ -2743,6 +3035,8 @@ export interface GoogleCloudDialogflowCxV3RestorePlaybookVersionResponse {
 export type GoogleCloudDialogflowCxV3RestoreToolVersionRequest =
   GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard;
 export interface RestoreProjectsLocationsAgentsToolsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   /** Request body */
   body?: GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard | undefined;
@@ -2753,6 +3047,8 @@ export interface GoogleCloudDialogflowCxV3RestoreToolVersionResponse {
 export type GoogleCloudDialogflowCxV3RunContinuousTestRequest =
   GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard;
 export interface RunContinuousTestProjectsLocationsAgentsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   environment: string;
   /** Request body */
   body?: GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard | undefined;
@@ -2761,17 +3057,25 @@ export interface GoogleCloudDialogflowCxV3RunTestCaseRequest {
   environment?: string | undefined;
 }
 export interface RunProjectsLocationsAgentsTestCasesRequest extends GoogleCloudDialogflowCxV3RunTestCaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessionsRequest extends GoogleCloudDialogflowCxV3DetectIntentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   session: string;
 }
 export interface ServerStreamingDetectIntentProjectsLocationsAgentsSessionsRequest extends GoogleCloudDialogflowCxV3DetectIntentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   session: string;
 }
 export type GoogleCloudDialogflowCxV3StartExperimentRequest =
   GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard;
 export interface StartProjectsLocationsAgentsEnvironmentsExperimentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   /** Request body */
   body?: GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard | undefined;
@@ -2779,6 +3083,8 @@ export interface StartProjectsLocationsAgentsEnvironmentsExperimentsRequest {
 export type GoogleCloudDialogflowCxV3StopExperimentRequest =
   GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard;
 export interface StopProjectsLocationsAgentsEnvironmentsExperimentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   /** Request body */
   body?: GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard | undefined;
@@ -2802,11 +3108,15 @@ export interface GoogleCloudDialogflowCxV3SubmitAnswerFeedbackRequest {
   answerFeedback?: GoogleCloudDialogflowCxV3AnswerFeedback | undefined;
 }
 export interface SubmitAnswerFeedbackProjectsLocationsAgentsSessionsRequest extends GoogleCloudDialogflowCxV3SubmitAnswerFeedbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   session: string;
 }
 export type GoogleCloudDialogflowCxV3TrainFlowRequest =
   GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard;
 export interface TrainProjectsLocationsAgentsFlowsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   /** Request body */
   body?: GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard | undefined;
@@ -2815,6 +3125,8 @@ export interface UpdateGenerativeSettingsProjectsLocationsAgentsRequest extends 
   GoogleCloudDialogflowCxV3GenerativeSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -2822,11 +3134,15 @@ export interface GoogleCloudDialogflowCxV3ValidateAgentRequest {
   languageCode?: string | undefined;
 }
 export interface ValidateProjectsLocationsAgentsRequest extends GoogleCloudDialogflowCxV3ValidateAgentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export type GoogleCloudDialogflowCxV3ValidateFlowRequest =
   GoogleCloudDialogflowCxV3ValidateAgentRequest;
 export interface ValidateProjectsLocationsAgentsFlowsRequest extends GoogleCloudDialogflowCxV3ValidateAgentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export type BatchDeleteProjectsLocationsAgentsTestCasesError =
@@ -6383,6 +6699,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(73, __c2, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6512,6 +6829,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
@@ -6540,6 +6858,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6571,6 +6890,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6609,6 +6929,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6636,6 +6957,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6663,6 +6985,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6694,6 +7017,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6722,6 +7046,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -6750,6 +7075,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
@@ -6782,6 +7108,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6811,6 +7138,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(578, __c18, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             languageCode: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6867,6 +7195,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6895,6 +7224,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           intentView: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
@@ -6924,6 +7254,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6951,6 +7282,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
@@ -6977,6 +7309,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7004,6 +7337,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7022,6 +7356,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7050,6 +7385,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7078,6 +7414,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7105,6 +7442,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7134,6 +7472,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(1060, __c33, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7268,6 +7607,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7287,6 +7627,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7312,6 +7653,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7346,6 +7688,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7373,6 +7716,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7401,6 +7745,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1280, __c40, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7418,6 +7763,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -7447,6 +7793,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(5408, __c169, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7483,6 +7830,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(5408, __c169, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7502,6 +7850,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(73, __c2, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7522,6 +7871,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(1520, __c47, 16),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7661,6 +8011,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(578, __c18, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7682,6 +8033,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1060, __c33, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7702,6 +8054,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(1520, __c47, 16),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7722,6 +8075,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1888, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7744,6 +8098,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(5249, __c164, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7765,6 +8120,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(5284, __c165, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7786,6 +8142,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(5312, __c166, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7807,6 +8164,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7827,6 +8185,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(2915, __c91, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -7848,6 +8207,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(2982, __c93, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7869,6 +8229,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(1888, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7902,6 +8263,7 @@ function __c60(j: number): any {
         S.Extend(
           __S(3048, __c95, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7922,6 +8284,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(3136, __c98, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7942,6 +8305,7 @@ function __c62(j: number): any {
         S.Extend(
           __S(1888, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7962,6 +8326,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(3361, __c105, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7982,6 +8347,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(3468, __c108, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8002,6 +8368,7 @@ function __c65(j: number): any {
         S.Extend(
           __S(5312, __c166, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8023,6 +8390,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(997, __c31, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8043,6 +8411,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(3651, __c114, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8078,6 +8447,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(2177, __c68, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8095,6 +8465,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8120,6 +8491,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(5249, __c164, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             languageCode: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8138,6 +8510,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8161,6 +8534,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           environment: S.String.pipe(T.Label()),
           body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8186,6 +8560,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(2336, __c73, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8205,6 +8580,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(4608, __c144, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8226,6 +8602,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(4608, __c144, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8245,6 +8622,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8262,6 +8640,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8304,6 +8683,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2498, __c78, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8321,6 +8701,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8340,6 +8721,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(5515, __c172, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8360,6 +8742,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(5284, __c165, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -8380,6 +8763,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(2656, __c83, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8409,6 +8793,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(2656, __c83, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8428,6 +8813,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(5312, __c166, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -8448,6 +8834,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(2784, __c87, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8482,6 +8869,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(2915, __c91, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             languageCode: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8556,6 +8944,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(2982, __c93, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -8624,6 +9013,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(3048, __c95, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8716,6 +9106,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3136, __c98, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8827,6 +9218,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(3232, __c101, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8866,6 +9258,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(1888, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8885,6 +9278,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(3361, __c105, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9062,6 +9456,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(3468, __c108, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9186,6 +9581,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9219,6 +9615,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(5312, __c166, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -9239,6 +9636,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(997, __c31, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9258,6 +9656,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(3651, __c114, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9313,6 +9712,7 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9329,6 +9729,7 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -9346,6 +9747,7 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9362,6 +9764,7 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9378,6 +9781,7 @@ function __c119(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9396,6 +9800,7 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -9413,6 +9818,7 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -9430,6 +9836,7 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -9447,6 +9854,7 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9471,6 +9879,7 @@ function __c124(j: number): any {
         S.Extend(
           __S(3968, __c124, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9500,6 +9909,7 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -9517,6 +9927,7 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9533,6 +9944,7 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9549,6 +9961,7 @@ function __c130(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9565,6 +9978,7 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9581,6 +9995,7 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9597,6 +10012,7 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -9614,6 +10030,7 @@ function __c134(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -9631,6 +10048,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -9648,6 +10066,7 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -9674,6 +10093,7 @@ function __c137(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9725,6 +10145,7 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9749,6 +10170,7 @@ function __c142(j: number): any {
         S.Extend(
           __S(4544, __c142, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             environment: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9768,6 +10190,7 @@ function __c143(j: number): any {
         S.Extend(
           __S(4608, __c144, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10080,6 +10503,7 @@ function __c148(j: number): any {
         S.Extend(
           __S(4608, __c144, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10116,6 +10540,7 @@ function __c149(j: number): any {
         S.Extend(
           __S(4769, __c149, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10145,6 +10570,7 @@ function __c150(j: number): any {
         S.Extend(
           __S(4800, __c150, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10171,6 +10597,7 @@ function __c151(j: number): any {
         S.Extend(
           __S(4832, __c151, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10199,6 +10626,7 @@ function __c152(j: number): any {
         S.Extend(
           __S(4864, __c152, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10225,6 +10653,7 @@ function __c153(j: number): any {
         S.Extend(
           __S(4896, __c153, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10252,6 +10681,7 @@ function __c154(j: number): any {
         S.Extend(
           __S(4928, __c154, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10269,6 +10699,7 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           agent: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -10759,6 +11190,7 @@ function __c167(j: number): any {
         S.Extend(
           __S(5376, __c168, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10811,6 +11243,7 @@ function __c170(j: number): any {
         S.Extend(
           __S(5376, __c168, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10828,6 +11261,7 @@ function __c171(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -10934,6 +11368,7 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10964,6 +11399,7 @@ function __c175(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -10980,6 +11416,7 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11013,6 +11450,7 @@ function __c178(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -11030,6 +11468,7 @@ function __c179(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11046,6 +11485,7 @@ function __c180(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11084,6 +11524,7 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11100,6 +11541,7 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11116,6 +11558,7 @@ function __c184(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11134,6 +11577,7 @@ function __c185(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11151,6 +11595,7 @@ function __c186(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11168,6 +11613,7 @@ function __c187(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11185,6 +11631,7 @@ function __c188(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11201,6 +11648,7 @@ function __c189(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11218,6 +11666,7 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -11235,6 +11684,7 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11251,6 +11701,7 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11267,6 +11718,7 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11283,6 +11735,7 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11299,6 +11752,7 @@ function __c195(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11315,6 +11769,7 @@ function __c196(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11331,6 +11786,7 @@ function __c197(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11347,6 +11803,7 @@ function __c198(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11363,6 +11820,7 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11379,6 +11837,7 @@ function __c200(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11396,6 +11855,7 @@ function __c201(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11412,6 +11872,7 @@ function __c202(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11428,6 +11889,7 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11444,6 +11906,7 @@ function __c204(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11469,6 +11932,7 @@ function __c205(j: number): any {
         S.Extend(
           __S(6560, __c205, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             baseVersion: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11494,6 +11958,7 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11557,6 +12022,7 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -11585,6 +12051,7 @@ function __c210(j: number): any {
         S.Extend(
           __S(6720, __c210, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11629,6 +12096,7 @@ function __c212(j: number): any {
         S.Extend(
           __S(6785, __c212, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11656,6 +12124,7 @@ function __c213(j: number): any {
         S.Extend(
           __S(6816, __c213, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11691,6 +12160,7 @@ function __c214(j: number): any {
         S.Extend(
           __S(6849, __c214, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11717,6 +12187,7 @@ function __c215(j: number): any {
         S.Extend(
           __S(6880, __c215, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -11734,6 +12205,7 @@ function __c216(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(4000, __c125, 0).pipe(T.Query())),
@@ -11763,6 +12235,7 @@ function __c217(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -11790,6 +12263,7 @@ function __c218(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),

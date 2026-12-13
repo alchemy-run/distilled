@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -192,6 +194,8 @@ export interface Node {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsNodesRequest extends Node {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unqualified resource name. */
   nodeId?: string | undefined;
   /** Idempotent request UUID. */
@@ -224,16 +228,22 @@ export interface Operation {
   error?: Status | undefined;
 }
 export interface DeleteProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
   /** Idempotent request UUID. */
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -251,6 +261,8 @@ export interface Location {
   labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsAcceleratorTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
@@ -262,14 +274,20 @@ export interface AcceleratorType {
   type?: string | undefined;
 }
 export interface GetProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsTensorflowVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
@@ -282,6 +300,8 @@ export interface TensorFlowVersion {
 }
 export type StringList = Array<string>;
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
@@ -302,6 +322,8 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAcceleratorTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** The next_page_token value returned from a previous List request, if any. */
@@ -324,6 +346,8 @@ export interface ListAcceleratorTypesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** The maximum number of items to return. */
@@ -342,6 +366,8 @@ export interface ListNodesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -364,6 +390,8 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsTensorflowVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** List filter. */
@@ -391,12 +419,16 @@ export interface ReimageNodeRequest {
   tensorflowVersion?: string | undefined;
 }
 export interface ReimageProjectsLocationsNodesRequest extends ReimageNodeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name. */
   name: string;
 }
 /** DEPRECATED: Please use TPU API v2alpha1 instead. Request for StartNode. */
 export interface StartNodeRequest {}
 export interface StartProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name. */
   name: string;
   /** Request body */
@@ -405,6 +437,8 @@ export interface StartProjectsLocationsNodesRequest {
 /** DEPRECATED: Please use TPU API v2alpha1 instead. Request for StopNode. */
 export type StopNodeRequest = StartNodeRequest;
 export interface StopProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name. */
   name: string;
   /** Request body */
@@ -767,6 +801,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -783,6 +818,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -799,6 +835,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -826,6 +863,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(40, __c5, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -861,6 +899,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -891,6 +930,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -919,6 +959,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -949,6 +990,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -987,6 +1029,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(80, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1004,6 +1047,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(112, __c14, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1021,6 +1065,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(112, __c14, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1038,6 +1083,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1062,6 +1108,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(133, __c16, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             nodeId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -1172,6 +1219,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1189,6 +1237,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1205,6 +1254,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1235,6 +1285,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

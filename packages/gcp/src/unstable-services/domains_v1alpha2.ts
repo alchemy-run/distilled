@@ -154,6 +154,8 @@ export interface ConfigureContactSettingsRequest {
   contactNotices?: ConfigureContactSettingsRequestContactNoticesItemEnumList | undefined;
 }
 export interface ConfigureContactSettingsProjectsLocationsRegistrationsRequest extends ConfigureContactSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` whose contact settings are being updated, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
@@ -269,6 +271,8 @@ export interface ConfigureDnsSettingsRequest {
   updateMask?: string | undefined;
 }
 export interface ConfigureDnsSettingsProjectsLocationsRegistrationsRequest extends ConfigureDnsSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` whose DNS settings are being updated, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
@@ -314,22 +318,30 @@ export interface ConfigureManagementSettingsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface ConfigureManagementSettingsProjectsLocationsRegistrationsRequest extends ConfigureManagementSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` whose management settings are being updated, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
 export interface DeleteProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` to delete, in the format `projects/*\/locations/*\/registrations/*`. */
   name: string;
 }
 /** Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations). Request for the `ExportRegistration` method. */
 export interface ExportRegistrationRequest {}
 export interface ExportProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` to export, in the format `projects/*\/locations/*\/registrations/*`. */
   name: string;
   /** Request body */
   body?: ExportRegistrationRequest | undefined;
 }
 export interface GetAuthorizationCodeProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` whose authorization code is being retrieved, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
@@ -339,6 +351,8 @@ export interface AuthorizationCode {
   code?: string | undefined;
 }
 export interface GetGoogleDomainsDnsRecordsProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` whose Google Domains DNS records details you are retrieving, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
   /** Optional. When set to the `next_page_token` from a prior response, provides the next page of results. */
@@ -460,6 +474,8 @@ export interface RetrieveGoogleDomainsDnsRecordsResponse {
   rrset?: ResourceRecordSetList | undefined;
 }
 export interface GetGoogleDomainsForwardingConfigProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` whose Google Domains forwarding configuration details are being retrieved, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
@@ -499,6 +515,8 @@ export interface RetrieveGoogleDomainsForwardingConfigResponse {
   emailForwardings?: EmailForwardingList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -558,6 +576,8 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetImportableDomainsProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to the `next_page_token` from a prior response, provides the next page of results. */
   pageToken?: string | undefined;
   /** Required. The location. Must be in the format `projects/*\/locations/*`. */
@@ -599,6 +619,8 @@ export interface RetrieveImportableDomainsResponse {
   nextPageToken?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -617,10 +639,14 @@ export interface Location {
   labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` to get, in the format `projects/*\/locations/*\/registrations/*`. */
   name: string;
 }
@@ -712,6 +738,8 @@ export interface Registration {
   supportedPrivacy?: RegistrationSupportedPrivacyItemEnumList | undefined;
 }
 export interface GetRegisterParametersProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location. Must be in the format `projects/*\/locations/*`. */
   location: string;
   /** Required. The domain name. Unicode domain names must be expressed in Punycode format. */
@@ -754,6 +782,8 @@ export interface RetrieveRegisterParametersResponse {
   registerParameters?: RegisterParameters | undefined;
 }
 export interface GetTransferParametersProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location. Must be in the format `projects/*\/locations/*`. */
   location: string;
   /** Required. The domain name. Unicode domain names must be expressed in Punycode format. */
@@ -800,6 +830,8 @@ export interface ImportDomainRequest {
   labels?: StringMap | undefined;
 }
 export interface ImportProjectsLocationsRegistrationsRequest extends ImportDomainRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the Registration. Must be in the format `projects/*\/locations/*`. */
   parent: string;
 }
@@ -811,10 +843,14 @@ export interface InitiatePushTransferRequest {
   tag?: string | undefined;
 }
 export interface InitiatePushTransferProjectsLocationsRegistrationsRequest extends InitiatePushTransferRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` for which the push transfer is initiated, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
@@ -835,6 +871,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page token. */
@@ -857,6 +895,8 @@ export interface ListOperationsResponse {
   operations?: OperationList | undefined;
 }
 export interface ListProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Filter expression to restrict the `Registration`s returned. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, a boolean, or an enum value. The comparison operator should be one of =, !=, >, <, >=, <=, or : for prefix or wildcard matches. For example, to filter to a specific domain name, use an expression like `domainName="example.com"`. You can also check for the existence of a field; for example, to find domains using custom DNS settings, use an expression like `dnsSettings.customDns:*`. You can also create compound filters by combining expressions with the `AND` and `OR` operators. For example, to find domains that are suspended or have specific issues flagged, use an expression like `(state=SUSPENDED) OR (issue:*)`. */
   filter?: string | undefined;
   /** Maximum number of results to return. */
@@ -875,6 +915,8 @@ export interface ListRegistrationsResponse {
   registrations?: RegistrationList | undefined;
 }
 export interface PatchProjectsLocationsRegistrationsRequest extends Omit<Registration, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set, validates the request without actually updating the registration. */
   validateOnly?: boolean | undefined;
   /** Required. The field mask describing which fields to update as a comma-separated list. For example, if only the labels are being updated, the `update_mask` is `"labels"`. */
@@ -908,6 +950,8 @@ export interface RegisterDomainRequest {
   domainNotices?: RegisterDomainRequestDomainNoticesItemEnumList | undefined;
 }
 export interface RegisterProjectsLocationsRegistrationsRequest extends RegisterDomainRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the `Registration`. Must be in the format `projects/*\/locations/*`. */
   parent: string;
 }
@@ -919,18 +963,24 @@ export interface RenewDomainRequest {
   validateOnly?: boolean | undefined;
 }
 export interface RenewDomainProjectsLocationsRegistrationsRequest extends RenewDomainRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` whish is being renewed, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
 /** Request for the `ResetAuthorizationCode` method. */
 export type ResetAuthorizationCodeRequest = ExportRegistrationRequest;
 export interface ResetAuthorizationCodeProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `Registration` whose authorization code is being reset, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
   /** Request body */
   body?: ExportRegistrationRequest | undefined;
 }
 export interface SearchDomainsProjectsLocationsRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location. Must be in the format `projects/*\/locations/*`. */
   location: string;
   /** Required. String used to search for available domain names. */
@@ -950,6 +1000,8 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsRegistrationsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -959,6 +1011,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsRegistrationsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -987,6 +1041,8 @@ export interface TransferDomainRequest {
   yearlyPrice?: Money | undefined;
 }
 export interface TransferProjectsLocationsRegistrationsRequest extends TransferDomainRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the `Registration`. Must be in the format `projects/*\/locations/*`. */
   parent: string;
 }
@@ -1646,6 +1702,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           registration: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1767,6 +1824,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           registration: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1814,6 +1872,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -1881,6 +1940,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1928,6 +1988,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1964,6 +2025,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1980,6 +2042,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2021,6 +2084,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           domainName: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2058,6 +2122,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           domainName: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2102,6 +2167,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(240, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2128,6 +2194,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(256, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             registration: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2145,6 +2212,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2174,6 +2242,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -2204,6 +2273,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2234,6 +2304,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(176, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2265,6 +2336,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(336, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2291,6 +2363,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(352, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             registration: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2308,6 +2381,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           registration: S.String.pipe(T.Label()),
           body: S.optional(__S(640, __c40, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2325,6 +2399,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2359,6 +2434,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(400, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2384,6 +2460,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(416, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2413,6 +2490,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(432, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2441,6 +2519,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(448, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             registration: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2548,6 +2627,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(544, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             registration: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2624,6 +2704,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(576, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             registration: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2656,6 +2737,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2672,6 +2754,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(640, __c40, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2695,6 +2778,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           registration: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

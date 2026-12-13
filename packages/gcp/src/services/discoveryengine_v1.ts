@@ -557,6 +557,8 @@ export interface GoogleCloudDiscoveryengineV1AnswerQueryRequest {
   searchSpec?: GoogleCloudDiscoveryengineV1AnswerQueryRequestSearchSpec | undefined;
 }
 export interface AnswerProjectsLocationsCollectionsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1AnswerQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/*\/servingConfigs/default_serving_config`. Or the resource name of the agent engine serving config, such as: `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_agent_answer`. (use when `enable_agent_invocation` set to true, and you have custom `AI_MODE` agent engine configured) This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
@@ -1195,10 +1197,14 @@ export interface GoogleCloudDiscoveryengineV1AnswerQueryResponse {
   answerQueryToken?: string | undefined;
 }
 export interface AnswerProjectsLocationsCollectionsEnginesServingConfigsRequest extends GoogleCloudDiscoveryengineV1AnswerQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/*\/servingConfigs/default_serving_config`. Or the resource name of the agent engine serving config, such as: `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_agent_answer`. (use when `enable_agent_invocation` set to true, and you have custom `AI_MODE` agent engine configured) This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
 export interface AnswerProjectsLocationsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1AnswerQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/*\/servingConfigs/default_serving_config`. Or the resource name of the agent engine serving config, such as: `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_agent_answer`. (use when `enable_agent_invocation` set to true, and you have custom `AI_MODE` agent engine configured) This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
@@ -1280,6 +1286,8 @@ export interface GoogleCloudDiscoveryengineV1BatchCreateTargetSitesRequest {
   requests?: GoogleCloudDiscoveryengineV1CreateTargetSiteRequestList | undefined;
 }
 export interface BatchCreateProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest extends GoogleCloudDiscoveryengineV1BatchCreateTargetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource shared by all TargetSites being created. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. The parent field in the CreateBookRequest messages must either be empty or match this field. */
   parent: string;
 }
@@ -1297,10 +1305,14 @@ export interface GoogleLongrunningOperation {
   done?: boolean | undefined;
 }
 export interface BatchCreateProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest extends GoogleCloudDiscoveryengineV1BatchCreateTargetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource shared by all TargetSites being created. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. The parent field in the CreateBookRequest messages must either be empty or match this field. */
   parent: string;
 }
 export interface BatchGetDocumentsMetadataProjectsLocationsCollectionsDataStoresBranchesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The exact URIs to match by. */
   "matcher.urisMatcher.uris"?: StringList | undefined;
   /** Required. The FHIR resources to match by. Format: projects/{project}/locations/{location}/datasets/{dataset}/fhirStores/{fhir_store}/fhir/{resource_type}/{fhir_resource_id} */
@@ -1345,6 +1357,8 @@ export interface GoogleCloudDiscoveryengineV1BatchGetDocumentsMetadataResponse {
     | undefined;
 }
 export interface BatchGetDocumentsMetadataProjectsLocationsDataStoresBranchesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The FHIR resources to match by. Format: projects/{project}/locations/{location}/datasets/{dataset}/fhirStores/{fhir_store}/fhir/{resource_type}/{fhir_resource_id} */
   "matcher.fhirMatcher.fhirResources"?: StringList | undefined;
   /** Required. The parent branch resource name, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}`. */
@@ -1396,12 +1410,16 @@ export interface GoogleCloudDiscoveryengineV1BatchUpdateUserLicensesRequest {
   deleteUnassignedUserLicenses?: boolean | undefined;
 }
 export interface BatchUpdateUserLicensesProjectsLocationsUserStoresRequest extends GoogleCloudDiscoveryengineV1BatchUpdateUserLicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent UserStore resource name, format: `projects/{project}/locations/{location}/userStores/{user_store_id}`. */
   parent: string;
 }
 /** Request message for SiteSearchEngineService.BatchVerifyTargetSites method. */
 export interface GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest {}
 export interface BatchVerifyTargetSitesProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource shared by all TargetSites being verified. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. */
   parent: string;
   /** Request body */
@@ -1411,6 +1429,8 @@ export interface BatchVerifyTargetSitesProjectsLocationsCollectionsDataStoresSit
 export type GoogleLongrunningCancelOperationRequest =
   GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest;
 export interface CancelProjectsLocationsCollectionsDataStoresBranchesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -1420,6 +1440,8 @@ export interface CancelProjectsLocationsCollectionsDataStoresBranchesOperationsR
 export interface GoogleProtobufEmpty {}
 export type A2aV1CancelTaskRequest = GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest;
 export interface CancelProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1TasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. */
   tenant: string;
   /** The resource name of the task to cancel. Format: tasks/{task_id} */
@@ -1517,18 +1539,24 @@ export interface A2aV1Task {
   contextId?: string | undefined;
 }
 export interface CancelProjectsLocationsCollectionsEnginesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
   body?: GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest | undefined;
 }
 export interface CancelProjectsLocationsDataStoresBranchesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
   body?: GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest | undefined;
 }
 export interface CancelProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -1562,6 +1590,8 @@ export interface GoogleCloudDiscoveryengineV1CheckGroundingRequest {
   groundingSpec?: GoogleCloudDiscoveryengineV1CheckGroundingSpec | undefined;
 }
 export interface CheckProjectsLocationsGroundingConfigsRequest extends GoogleCloudDiscoveryengineV1CheckGroundingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the grounding config, such as `projects/*\/locations/global/groundingConfigs/default_grounding_config`. */
   groundingConfig: string;
 }
@@ -1622,6 +1652,8 @@ export interface GoogleCloudDiscoveryengineV1CheckGroundingResponse {
   claims?: GoogleCloudDiscoveryengineV1CheckGroundingResponseClaimList | undefined;
 }
 export interface CollectProjectsLocationsCollectionsDataStoresUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. If the collect user event action is applied in DataStore level, the format is: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. If the collect user event action is applied in Location level, for example, the event with Document across multiple DataStore, the format is: `projects/{project}/locations/{location}`. */
   parent: string;
   /** Required. URL encoded UserEvent proto with a length limit of 2,000,000 characters. */
@@ -1641,6 +1673,8 @@ export interface GoogleApiHttpBody {
   contentType?: string | undefined;
 }
 export interface CollectProjectsLocationsDataStoresUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. URL encoded UserEvent proto with a length limit of 2,000,000 characters. */
   userEvent?: string | undefined;
   /** Required. The parent resource name. If the collect user event action is applied in DataStore level, the format is: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. If the collect user event action is applied in Location level, for example, the event with Document across multiple DataStore, the format is: `projects/{project}/locations/{location}`. */
@@ -1651,6 +1685,8 @@ export interface CollectProjectsLocationsDataStoresUserEventsRequest {
   ets?: string | undefined;
 }
 export interface CollectProjectsLocationsUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. URL encoded UserEvent proto with a length limit of 2,000,000 characters. */
   userEvent?: string | undefined;
   /** The URL including cgi-parameters but excluding the hash fragment with a length limit of 5,000 characters. This is often more useful than the referer URL, because many browsers only send the domain for third-party requests. */
@@ -1661,6 +1697,8 @@ export interface CollectProjectsLocationsUserEventsRequest {
   parent: string;
 }
 export interface CompleteQueryProjectsLocationsCollectionsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates if tail suggestions should be returned if there are no suggestions that match the full query. Even if set to true, if there are suggestions that match the full query, those are returned and no tail suggestions are returned. */
   includeTailSuggestions?: boolean | undefined;
   /** Specifies the autocomplete data model. This overrides any model specified in the Configuration > Autocomplete section of the Cloud console. Currently supported values: * `document` - Using suggestions generated from user-imported documents. * `search-history` - Using suggestions generated from the past history of SearchService.Search API calls. Do not use it when there is no traffic for Search API. * `user-event` - Using suggestions generated from user-imported search events. * `document-completable` - Using suggestions taken directly from user-imported document fields marked as completable. Default values: * `document` is the default model for regular dataStores. * `search-history` is the default model for site search dataStores. */
@@ -1762,6 +1800,8 @@ export interface GoogleCloudDiscoveryengineV1AdvancedCompleteQueryRequest {
     | undefined;
 }
 export interface CompleteQueryProjectsLocationsCollectionsDataStoresCompletionConfigRequest extends GoogleCloudDiscoveryengineV1AdvancedCompleteQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The completion_config of the parent dataStore or engine resource name for which the completion is performed, such as `projects/*\/locations/global/collections/default_collection/dataStores/*\/completionConfig` `projects/*\/locations/global/collections/default_collection/engines/*\/completionConfig`. */
   completionConfig: string;
 }
@@ -1931,10 +1971,14 @@ export interface GoogleCloudDiscoveryengineV1AdvancedCompleteQueryResponse {
     | undefined;
 }
 export interface CompleteQueryProjectsLocationsCollectionsEnginesCompletionConfigRequest extends GoogleCloudDiscoveryengineV1AdvancedCompleteQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The completion_config of the parent dataStore or engine resource name for which the completion is performed, such as `projects/*\/locations/global/collections/default_collection/dataStores/*\/completionConfig` `projects/*\/locations/global/collections/default_collection/engines/*\/completionConfig`. */
   completionConfig: string;
 }
 export interface CompleteQueryProjectsLocationsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name for which the completion is performed, such as `projects/*\/locations/global/collections/default_collection/dataStores/default_data_store`. */
   dataStore: string;
   /** Required. The typeahead input used to fetch suggestions. Maximum length is 128 characters. */
@@ -1947,6 +1991,8 @@ export interface CompleteQueryProjectsLocationsDataStoresRequest {
   userPseudoId?: string | undefined;
 }
 export interface CompleteQueryProjectsLocationsDataStoresCompletionConfigRequest extends GoogleCloudDiscoveryengineV1AdvancedCompleteQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The completion_config of the parent dataStore or engine resource name for which the completion is performed, such as `projects/*\/locations/global/collections/default_collection/dataStores/*\/completionConfig` `projects/*\/locations/global/collections/default_collection/engines/*\/completionConfig`. */
   completionConfig: string;
 }
@@ -2151,6 +2197,8 @@ export interface GoogleCloudDiscoveryengineV1ConverseConversationRequest {
   summarySpec?: GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecSummarySpec | undefined;
 }
 export interface ConverseProjectsLocationsCollectionsDataStoresConversationsRequest extends GoogleCloudDiscoveryengineV1ConverseConversationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Conversation to get. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}`. Use `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/-` to activate auto session mode, which automatically creates a new conversation inside a ConverseConversation session. */
   name: string;
 }
@@ -2312,10 +2360,14 @@ export interface GoogleCloudDiscoveryengineV1ConverseConversationResponse {
   searchResults?: GoogleCloudDiscoveryengineV1SearchResponseSearchResultList | undefined;
 }
 export interface ConverseProjectsLocationsCollectionsEnginesConversationsRequest extends GoogleCloudDiscoveryengineV1ConverseConversationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Conversation to get. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}`. Use `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/-` to activate auto session mode, which automatically creates a new conversation inside a ConverseConversation session. */
   name: string;
 }
 export interface ConverseProjectsLocationsDataStoresConversationsRequest extends GoogleCloudDiscoveryengineV1ConverseConversationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Conversation to get. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}`. Use `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/-` to activate auto session mode, which automatically creates a new conversation inside a ConverseConversation session. */
   name: string;
 }
@@ -2686,6 +2738,8 @@ export interface GoogleCloudDiscoveryengineV1DataStore {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsCollectionsDataStoresRequest extends GoogleCloudDiscoveryengineV1DataStore {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the DataStore, which will become the final component of the DataStore's resource name. This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with a length limit of 63 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
   dataStoreId?: string | undefined;
   /** A boolean flag indicating whether to skip the default schema creation for the data store. Only enable this flag if you are certain that the default schema is incompatible with your use case. If set to true, you must manually create a schema for the data store before any documents can be ingested. This flag cannot be specified if `data_store.starting_schema` is specified. */
@@ -2700,6 +2754,8 @@ export interface CreateProjectsLocationsCollectionsDataStoresRequest extends Goo
   parent: string;
 }
 export interface CreateProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest extends GoogleCloudDiscoveryengineV1Document {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the Document, which becomes the final component of the Document.name. If the caller does not have permission to create the Document, regardless of whether or not it exists, a `PERMISSION_DENIED` error is returned. This field must be unique among all Documents with the same parent. Otherwise, an `ALREADY_EXISTS` error is returned. This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned. */
   documentId?: string | undefined;
   /** Required. The parent resource name, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}`. */
@@ -2872,16 +2928,22 @@ export interface GoogleCloudDiscoveryengineV1Control {
   associatedServingConfigIds?: StringList | undefined;
 }
 export interface CreateProjectsLocationsCollectionsDataStoresControlsRequest extends GoogleCloudDiscoveryengineV1Control {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the Control, which will become the final component of the Control's resource name. This value must be within 1-63 characters. Valid characters are /a-z-_/. */
   controlId?: string | undefined;
   /** Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. */
   parent: string;
 }
 export interface CreateProjectsLocationsCollectionsDataStoresConversationsRequest extends GoogleCloudDiscoveryengineV1Conversation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}` */
   parent: string;
 }
 export interface CreateProjectsLocationsCollectionsDataStoresSchemasRequest extends GoogleCloudDiscoveryengineV1Schema {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the Schema, which becomes the final component of the Schema.name. This field should conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with a length limit of 63 characters. */
   schemaId?: string | undefined;
   /** Required. The parent data store resource name, in the format of `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. */
@@ -3036,12 +3098,16 @@ export interface GoogleCloudDiscoveryengineV1ServingConfig {
   genericConfig?: GoogleCloudDiscoveryengineV1ServingConfigGenericConfig | undefined;
 }
 export interface CreateProjectsLocationsCollectionsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1ServingConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
   parent: string;
   /** Required. The ID to use for the ServingConfig, which will become the final component of the ServingConfig's resource name. This value should be 4-63 characters, and valid characters are /a-zA-Z0-9+/. */
   servingConfigId?: string | undefined;
 }
 export interface CreateProjectsLocationsCollectionsDataStoresSessionsRequest extends GoogleCloudDiscoveryengineV1Session {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to use for the session, which will become the final component of the session's resource name. This value should be 1-63 characters, and valid characters are /a-z0-9{0,61}[a-z0-9]/. If not specified, a unique ID will be generated. */
   sessionId?: string | undefined;
   /** Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}` */
@@ -3057,10 +3123,14 @@ export interface GoogleCloudDiscoveryengineV1Sitemap {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsCollectionsDataStoresSiteSearchEngineSitemapsRequest extends GoogleCloudDiscoveryengineV1Sitemap {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource name of the SiteSearchEngine, such as `projects/*\/locations/*\/collections/*\/dataStores/*\/siteSearchEngine`. */
   parent: string;
 }
 export interface CreateProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest extends GoogleCloudDiscoveryengineV1TargetSite {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource name of TargetSite, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. */
   parent: string;
 }
@@ -3434,6 +3504,8 @@ export interface GoogleCloudDiscoveryengineV1Engine {
   features?: GoogleCloudDiscoveryengineV1EngineFeaturesValueEnumMap | undefined;
 }
 export interface CreateProjectsLocationsCollectionsEnginesRequest extends GoogleCloudDiscoveryengineV1Engine {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, such as `projects/{project}/locations/{location}/collections/{collection}`. */
   parent: string;
   /** Required. The ID to use for the Engine, which will become the final component of the Engine's resource name. This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with a length limit of 63 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
@@ -3551,6 +3623,8 @@ export interface GoogleCloudDiscoveryengineV1Assistant {
   customerPolicy?: GoogleCloudDiscoveryengineV1AssistantCustomerPolicy | undefined;
 }
 export interface CreateProjectsLocationsCollectionsEnginesAssistantsRequest extends GoogleCloudDiscoveryengineV1Assistant {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
   parent: string;
   /** Required. The ID to use for the Assistant, which will become the final component of the Assistant's resource name. This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) with a length limit of 63 characters. */
@@ -3581,6 +3655,8 @@ export interface A2aV1TaskPushNotificationConfig {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1TasksPushNotificationConfigsRequest extends A2aV1TaskPushNotificationConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent task resource for this config. Format: tasks/{task_id} */
   parent: string;
   /** Required. The ID for the new config. */
@@ -3589,28 +3665,38 @@ export interface CreateProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1T
   tenant: string;
 }
 export interface CreateProjectsLocationsCollectionsEnginesControlsRequest extends GoogleCloudDiscoveryengineV1Control {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. */
   parent: string;
   /** Required. The ID to use for the Control, which will become the final component of the Control's resource name. This value must be within 1-63 characters. Valid characters are /a-z-_/. */
   controlId?: string | undefined;
 }
 export interface CreateProjectsLocationsCollectionsEnginesConversationsRequest extends GoogleCloudDiscoveryengineV1Conversation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}` */
   parent: string;
 }
 export interface CreateProjectsLocationsCollectionsEnginesServingConfigsRequest extends GoogleCloudDiscoveryengineV1ServingConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
   parent: string;
   /** Required. The ID to use for the ServingConfig, which will become the final component of the ServingConfig's resource name. This value should be 4-63 characters, and valid characters are /a-zA-Z0-9+/. */
   servingConfigId?: string | undefined;
 }
 export interface CreateProjectsLocationsCollectionsEnginesSessionsRequest extends GoogleCloudDiscoveryengineV1Session {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}` */
   parent: string;
   /** Optional. The ID to use for the session, which will become the final component of the session's resource name. This value should be 1-63 characters, and valid characters are /a-z0-9{0,61}[a-z0-9]/. If not specified, a unique ID will be generated. */
   sessionId?: string | undefined;
 }
 export interface CreateProjectsLocationsDataStoresRequest extends GoogleCloudDiscoveryengineV1DataStore {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the DataStore, which will become the final component of the DataStore's resource name. This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with a length limit of 63 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
   dataStoreId?: string | undefined;
   /** A boolean flag indicating whether user want to directly create an advanced data store for site search. If the data store is not configured as site search (GENERIC vertical and PUBLIC_WEBSITE content_config), this flag will be ignored. */
@@ -3625,44 +3711,60 @@ export interface CreateProjectsLocationsDataStoresRequest extends GoogleCloudDis
   skipDefaultSchemaCreation?: boolean | undefined;
 }
 export interface CreateProjectsLocationsDataStoresBranchesDocumentsRequest extends GoogleCloudDiscoveryengineV1Document {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}`. */
   parent: string;
   /** Required. The ID to use for the Document, which becomes the final component of the Document.name. If the caller does not have permission to create the Document, regardless of whether or not it exists, a `PERMISSION_DENIED` error is returned. This field must be unique among all Documents with the same parent. Otherwise, an `ALREADY_EXISTS` error is returned. This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned. */
   documentId?: string | undefined;
 }
 export interface CreateProjectsLocationsDataStoresControlsRequest extends GoogleCloudDiscoveryengineV1Control {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. */
   parent: string;
   /** Required. The ID to use for the Control, which will become the final component of the Control's resource name. This value must be within 1-63 characters. Valid characters are /a-z-_/. */
   controlId?: string | undefined;
 }
 export interface CreateProjectsLocationsDataStoresConversationsRequest extends GoogleCloudDiscoveryengineV1Conversation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}` */
   parent: string;
 }
 export interface CreateProjectsLocationsDataStoresSchemasRequest extends GoogleCloudDiscoveryengineV1Schema {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the Schema, which becomes the final component of the Schema.name. This field should conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with a length limit of 63 characters. */
   schemaId?: string | undefined;
   /** Required. The parent data store resource name, in the format of `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. */
   parent: string;
 }
 export interface CreateProjectsLocationsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1ServingConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
   parent: string;
   /** Required. The ID to use for the ServingConfig, which will become the final component of the ServingConfig's resource name. This value should be 4-63 characters, and valid characters are /a-zA-Z0-9+/. */
   servingConfigId?: string | undefined;
 }
 export interface CreateProjectsLocationsDataStoresSessionsRequest extends GoogleCloudDiscoveryengineV1Session {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}` */
   parent: string;
   /** Optional. The ID to use for the session, which will become the final component of the session's resource name. This value should be 1-63 characters, and valid characters are /a-z0-9{0,61}[a-z0-9]/. If not specified, a unique ID will be generated. */
   sessionId?: string | undefined;
 }
 export interface CreateProjectsLocationsDataStoresSiteSearchEngineSitemapsRequest extends GoogleCloudDiscoveryengineV1Sitemap {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource name of the SiteSearchEngine, such as `projects/*\/locations/*\/collections/*\/dataStores/*\/siteSearchEngine`. */
   parent: string;
 }
 export interface CreateProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest extends GoogleCloudDiscoveryengineV1TargetSite {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource name of TargetSite, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. */
   parent: string;
 }
@@ -3676,6 +3778,8 @@ export interface GoogleCloudDiscoveryengineV1IdentityMappingStore {
   cmekConfig?: GoogleCloudDiscoveryengineV1CmekConfig | undefined;
 }
 export interface CreateProjectsLocationsIdentityMappingStoresRequest extends GoogleCloudDiscoveryengineV1IdentityMappingStore {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the CmekConfig to use for protecting this Identity Mapping Store. */
   cmekConfigName?: string | undefined;
   /** Required. The parent collection resource name, such as `projects/{project}/locations/{location}`. */
@@ -3751,122 +3855,180 @@ export interface GoogleCloudDiscoveryengineV1LicenseConfig {
   licenseCount?: string | undefined;
 }
 export interface CreateProjectsLocationsLicenseConfigsRequest extends GoogleCloudDiscoveryengineV1LicenseConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, such as `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. The ID to use for the LicenseConfig, which will become the final component of the LicenseConfig's resource name. We are using the tier (product edition) name as the license config id such as `search` or `search_and_assistant`. */
   licenseConfigId?: string | undefined;
 }
 export interface DeleteProjectsLocationsCmekConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the CmekConfig to delete, such as `projects/{project}/locations/{location}/cmekConfigs/{cmek_config}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full resource name of the Collection, in the format of `projects/{project}/locations/{location}/collections/{collection}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of DataStore, such as `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. If the caller does not have permission to delete the DataStore, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the DataStore to delete does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Document, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document}`. If the caller does not have permission to delete the Document, regardless of whether or not it exists, a `PERMISSION_DENIED` error is returned. If the Document to delete does not exist, a `NOT_FOUND` error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsDataStoresControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Control to delete. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/controls/{control_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsDataStoresConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Conversation to delete. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsDataStoresSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full resource name of the schema, in the format of `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/schemas/{schema}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsDataStoresServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ServingConfig to delete. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsDataStoresSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Session to delete. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/sessions/{session_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsDataStoresSiteSearchEngineSitemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Sitemap, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/sitemaps/{sitemap}`. If the caller does not have permission to access the Sitemap, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested Sitemap does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of TargetSite, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}`. If the caller does not have permission to access the TargetSite, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested TargetSite does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsEnginesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Engine, such as `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. If the caller does not have permission to delete the Engine, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the Engine to delete does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsEnginesAssistantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of Assistant. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}` If the caller does not have permission to delete the Assistant, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the Assistant to delete does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1TasksPushNotificationConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. */
   tenant: string;
   /** The resource name of the config to delete. Format: tasks/{task_id}/pushNotificationConfigs/{config_id} */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsEnginesControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Control to delete. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/controls/{control_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsEnginesConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Conversation to delete. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsEnginesServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ServingConfig to delete. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsCollectionsEnginesSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Session to delete. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/sessions/{session_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of DataStore, such as `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. If the caller does not have permission to delete the DataStore, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the DataStore to delete does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsDataStoresBranchesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Document, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document}`. If the caller does not have permission to delete the Document, regardless of whether or not it exists, a `PERMISSION_DENIED` error is returned. If the Document to delete does not exist, a `NOT_FOUND` error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsDataStoresControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Control to delete. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/controls/{control_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsDataStoresConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Conversation to delete. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsDataStoresSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full resource name of the schema, in the format of `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/schemas/{schema}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsDataStoresServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ServingConfig to delete. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsDataStoresSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Session to delete. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/sessions/{session_id}` */
   name: string;
 }
 export interface DeleteProjectsLocationsDataStoresSiteSearchEngineSitemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Sitemap, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/sitemaps/{sitemap}`. If the caller does not have permission to access the Sitemap, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested Sitemap does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of TargetSite, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}`. If the caller does not have permission to access the TargetSite, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested TargetSite does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface DeleteProjectsLocationsIdentityMappingStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Identity Mapping Store to delete. Format: `projects/{project}/locations/{location}/identityMappingStores/{identityMappingStore}` */
   name: string;
 }
@@ -3874,12 +4036,16 @@ export interface DeleteProjectsLocationsIdentityMappingStoresRequest {
 export type GoogleCloudDiscoveryengineV1DisableAdvancedSiteSearchRequest =
   GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest;
 export interface DisableAdvancedSiteSearchProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the SiteSearchEngine, such as `projects/{project}/locations/{location}/dataStores/{data_store_id}/siteSearchEngine`. */
   siteSearchEngine: string;
   /** Request body */
   body?: GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest | undefined;
 }
 export interface DisableAdvancedSiteSearchProjectsLocationsDataStoresSiteSearchEngineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the SiteSearchEngine, such as `projects/{project}/locations/{location}/dataStores/{data_store_id}/siteSearchEngine`. */
   siteSearchEngine: string;
   /** Request body */
@@ -3897,6 +4063,8 @@ export interface GoogleCloudDiscoveryengineV1DistributeLicenseConfigRequest {
   location?: string | undefined;
 }
 export interface DistributeLicenseConfigBillingAccountsBillingAccountLicenseConfigsRequest extends GoogleCloudDiscoveryengineV1DistributeLicenseConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of BillingAccountLicenseConfig. Format: `billingAccounts/{billing_account}/billingAccountLicenseConfigs/{billing_account_license_config_id}`. */
   billingAccountLicenseConfig: string;
 }
@@ -3909,18 +4077,24 @@ export interface GoogleCloudDiscoveryengineV1DistributeLicenseConfigResponse {
 export type GoogleCloudDiscoveryengineV1EnableAdvancedSiteSearchRequest =
   GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest;
 export interface EnableAdvancedSiteSearchProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the SiteSearchEngine, such as `projects/{project}/locations/{location}/dataStores/{data_store_id}/siteSearchEngine`. */
   siteSearchEngine: string;
   /** Request body */
   body?: GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest | undefined;
 }
 export interface EnableAdvancedSiteSearchProjectsLocationsDataStoresSiteSearchEngineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the SiteSearchEngine, such as `projects/{project}/locations/{location}/dataStores/{data_store_id}/siteSearchEngine`. */
   siteSearchEngine: string;
   /** Request body */
   body?: GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest | undefined;
 }
 export interface FetchDomainVerificationStatusProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The site search engine resource under which we fetch all the domain verification status. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. */
   siteSearchEngine: string;
   /** A page token, received from a previous `FetchDomainVerificationStatus` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchDomainVerificationStatus` must match the call that provided the page token. */
@@ -3940,6 +4114,8 @@ export interface GoogleCloudDiscoveryengineV1FetchDomainVerificationStatusRespon
   targetSites?: GoogleCloudDiscoveryengineV1TargetSiteList | undefined;
 }
 export interface FetchProjectsLocationsCollectionsDataStoresSiteSearchEngineSitemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource name of the SiteSearchEngine, such as `projects/*\/locations/*\/collections/*\/dataStores/*\/siteSearchEngine`. */
   parent: string;
   /** The Sitemap uris. */
@@ -3960,12 +4136,16 @@ export interface GoogleCloudDiscoveryengineV1FetchSitemapsResponse {
     | undefined;
 }
 export interface FetchProjectsLocationsDataStoresSiteSearchEngineSitemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Sitemap uris. */
   "matcher.urisMatcher.uris"?: StringList | undefined;
   /** Required. Parent resource name of the SiteSearchEngine, such as `projects/*\/locations/*\/collections/*\/dataStores/*\/siteSearchEngine`. */
   parent: string;
 }
 export interface GetAclConfigProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of AclConfig, such as `projects/*\/locations/*\/aclConfig`. If the caller does not have permission to access the AclConfig, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. */
   name: string;
 }
@@ -3993,6 +4173,8 @@ export interface GoogleCloudDiscoveryengineV1AclConfig {
   name?: string | undefined;
 }
 export interface GetCardProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. */
   tenant: string;
 }
@@ -4195,10 +4377,14 @@ export interface A2aV1AgentCard {
   skills?: A2aV1AgentSkillList | undefined;
 }
 export interface GetCmekConfigProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of CmekConfig, such as `projects/*\/locations/*\/cmekConfig` or `projects/*\/locations/*\/cmekConfigs/*`. If the caller does not have permission to access the CmekConfig, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. */
   name: string;
 }
 export interface GetDataConnectorProjectsLocationsCollectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of DataConnector, such as `projects/{project}/locations/{location}/collections/{collection_id}/dataConnector`. If the caller does not have permission to access the DataConnector, regardless of whether or not it exists, a `PERMISSION_DENIED` error is returned. If the requested DataConnector does not exist, a `NOT_FOUND` error is returned. */
   name: string;
 }
@@ -4623,6 +4809,8 @@ export interface GoogleCloudDiscoveryengineV1DataConnector {
   metadata?: GoogleCloudDiscoveryengineV1DataConnectorConnectorMetadata | undefined;
 }
 export interface GetIamPolicyProjectsLocationsCollectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -4659,90 +4847,130 @@ export interface GoogleIamV1Policy {
   version?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsCollectionsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsCollectionsEnginesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetProjectsLocationsCmekConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of CmekConfig, such as `projects/*\/locations/*\/cmekConfig` or `projects/*\/locations/*\/cmekConfigs/*`. If the caller does not have permission to access the CmekConfig, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataConnectorOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of DataStore, such as `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. If the caller does not have permission to access the DataStore, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested DataStore does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Document, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document}`. If the caller does not have permission to access the Document, regardless of whether or not it exists, a `PERMISSION_DENIED` error is returned. If the requested Document does not exist, a `NOT_FOUND` error is returned. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresBranchesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Control to get. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/controls/{control_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Conversation to get. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresModelsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full resource name of the schema, in the format of `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/schemas/{schema}`. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresSchemasOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ServingConfig to get. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Session to get. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/sessions/{session_id}` */
   name: string;
   /** Optional. If set to true, the full session including all answer details will be returned. */
   includeAnswerDetails?: boolean | undefined;
 }
 export interface GetProjectsLocationsCollectionsDataStoresSessionsAnswersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Answer to get. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine_id}/sessions/{session_id}/answers/{answer_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresSiteSearchEngineOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of TargetSite, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}`. If the caller does not have permission to access the TargetSite, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested TargetSite does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -4752,6 +4980,8 @@ export type GetProjectsLocationsCollectionsDataStoresWidgetConfigsModelInfoViewE
   | "ADMIN"
   | "END_USER_MOBILE";
 export interface GetProjectsLocationsCollectionsDataStoresWidgetConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Whether to turn off collection_components in WidgetConfig to reduce latency and data transmission. */
   "getWidgetConfigRequestOption.turnOffCollectionComponents"?: boolean | undefined;
   /** Optional. Selects which view of `WidgetConfig.UiSettings.ModelConfigInfo` the backend computes. `ADMIN` is set by the Cloud Console admin "Feature Management" page to receive the admin-surfaced model set with `ResolvedModel.admin_view` populated; `END_USER_MOBILE` is set by the Gemini Enterprise mobile app to receive the mobile model set; unset / `END_USER_WEB` returns the end-user web selector. */
@@ -5337,14 +5567,20 @@ export interface GoogleCloudDiscoveryengineV1WidgetConfig {
   contentSearchSpec?: GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpec | undefined;
 }
 export interface GetProjectsLocationsCollectionsEnginesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Engine, such as `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesAssistantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of Assistant. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}` */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1TasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the task. Format: tasks/{task_id} */
   name: string;
   /** The number of most recent messages from the task's history to retrieve. */
@@ -5353,38 +5589,54 @@ export interface GetProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1Task
   tenant: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1TasksPushNotificationConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config to retrieve. Format: tasks/{task_id}/pushNotificationConfigs/{config_id} */
   name: string;
   /** Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. */
   tenant: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesAssistantsAgentsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Control to get. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/controls/{control_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Conversation to get. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ServingConfig to get. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, the full session including all answer details will be returned. */
   includeAnswerDetails?: boolean | undefined;
   /** Required. The resource name of the Session to get. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/sessions/{session_id}` */
   name: string;
 }
 export interface GetProjectsLocationsCollectionsEnginesSessionsAnswersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Answer to get. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine_id}/sessions/{session_id}/answers/{answer_id}` */
   name: string;
 }
@@ -5394,6 +5646,8 @@ export type GetProjectsLocationsCollectionsEnginesWidgetConfigsModelInfoViewEnum
   | "ADMIN"
   | "END_USER_MOBILE";
 export interface GetProjectsLocationsCollectionsEnginesWidgetConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. BCP-47 language tag (e.g. "en", "fr-CA"). Used to localize human-readable strings in the response, such as the model selector `display_name` / `description` on `WidgetConfig.UiSettings.ModelConfigInfo`. Empty / unset falls back to the default language (English). */
   languageCode?: string | undefined;
   /** Optional. Whether to turn off collection_components in WidgetConfig to reduce latency and data transmission. */
@@ -5409,56 +5663,82 @@ export interface GetProjectsLocationsCollectionsEnginesWidgetConfigsRequest {
   name: string;
 }
 export interface GetProjectsLocationsCollectionsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of DataStore, such as `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. If the caller does not have permission to access the DataStore, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested DataStore does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresBranchesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of Document, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document}`. If the caller does not have permission to access the Document, regardless of whether or not it exists, a `PERMISSION_DENIED` error is returned. If the requested Document does not exist, a `NOT_FOUND` error is returned. */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresBranchesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Control to get. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/controls/{control_id}` */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Conversation to get. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}` */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresModelsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full resource name of the schema, in the format of `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/schemas/{schema}`. */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ServingConfig to get. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}` */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Session to get. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/sessions/{session_id}` */
   name: string;
   /** Optional. If set to true, the full session including all answer details will be returned. */
   includeAnswerDetails?: boolean | undefined;
 }
 export interface GetProjectsLocationsDataStoresSessionsAnswersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Answer to get. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine_id}/sessions/{session_id}/answers/{answer_id}` */
   name: string;
 }
 export interface GetProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of TargetSite, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}`. If the caller does not have permission to access the TargetSite, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested TargetSite does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
@@ -5468,6 +5748,8 @@ export type GetProjectsLocationsDataStoresWidgetConfigsModelInfoViewEnum =
   | "ADMIN"
   | "END_USER_MOBILE";
 export interface GetProjectsLocationsDataStoresWidgetConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Selects which view of `WidgetConfig.UiSettings.ModelConfigInfo` the backend computes. `ADMIN` is set by the Cloud Console admin "Feature Management" page to receive the admin-surfaced model set with `ResolvedModel.admin_view` populated; `END_USER_MOBILE` is set by the Gemini Enterprise mobile app to receive the mobile model set; unset / `END_USER_WEB` returns the end-user web selector. */
   modelInfoView?:
     | GetProjectsLocationsDataStoresWidgetConfigsModelInfoViewEnum
@@ -5483,26 +5765,38 @@ export interface GetProjectsLocationsDataStoresWidgetConfigsRequest {
   "getWidgetConfigRequestOption.turnOffCollectionComponents"?: boolean | undefined;
 }
 export interface GetProjectsLocationsIdentityMappingStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Identity Mapping Store to get. Format: `projects/{project}/locations/{location}/identityMappingStores/{identityMappingStore}` */
   name: string;
 }
 export interface GetProjectsLocationsIdentityMappingStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsLicenseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of LicenseConfig, such as `projects/{project}/locations/{location}/licenseConfigs/*`. If the caller does not have permission to access the LicenseConfig, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested LicenseConfig does not exist, a NOT_FOUND error is returned. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsPodcastsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsUserStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the User Store to get. Format: `projects/{project}/locations/{location}/userStores/{user_store_id}` */
   name: string;
 }
@@ -5520,10 +5814,14 @@ export interface GoogleCloudDiscoveryengineV1UserStore {
   defaultLicenseConfig?: string | undefined;
 }
 export interface GetProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetSiteSearchEngineProjectsLocationsCollectionsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of SiteSearchEngine, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. If the caller does not have permission to access the [SiteSearchEngine], regardless of whether or not it exists, a PERMISSION_DENIED error is returned. */
   name: string;
 }
@@ -5533,6 +5831,8 @@ export interface GoogleCloudDiscoveryengineV1SiteSearchEngine {
   name?: string | undefined;
 }
 export interface GetSiteSearchEngineProjectsLocationsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of SiteSearchEngine, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. If the caller does not have permission to access the [SiteSearchEngine], regardless of whether or not it exists, a PERMISSION_DENIED error is returned. */
   name: string;
 }
@@ -5560,6 +5860,8 @@ export interface GoogleCloudDiscoveryengineV1ImportIdentityMappingsRequest {
   inlineSource?: GoogleCloudDiscoveryengineV1ImportIdentityMappingsRequestInlineSource | undefined;
 }
 export interface ImportIdentityMappingsProjectsLocationsIdentityMappingStoresRequest extends GoogleCloudDiscoveryengineV1ImportIdentityMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Identity Mapping Store to import Identity Mapping Entries to. Format: `projects/{project}/locations/{location}/identityMappingStores/{identityMappingStore}` */
   identityMappingStore: string;
 }
@@ -5785,6 +6087,8 @@ export interface GoogleCloudDiscoveryengineV1ImportDocumentsRequest {
   forceRefreshContent?: boolean | undefined;
 }
 export interface ImportProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest extends GoogleCloudDiscoveryengineV1ImportDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent branch resource name, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}`. Requires create/update permission. */
   parent: string;
 }
@@ -5826,6 +6130,8 @@ export interface GoogleCloudDiscoveryengineV1ImportCompletionSuggestionsRequest 
   errorConfig?: GoogleCloudDiscoveryengineV1ImportErrorConfig | undefined;
 }
 export interface ImportProjectsLocationsCollectionsDataStoresCompletionSuggestionsRequest extends GoogleCloudDiscoveryengineV1ImportCompletionSuggestionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name for which to import customer autocomplete suggestions. Follows pattern `projects/*\/locations/*\/collections/*\/dataStores/*` */
   parent: string;
 }
@@ -5860,6 +6166,8 @@ export interface GoogleCloudDiscoveryengineV1ImportSuggestionDenyListEntriesRequ
     | undefined;
 }
 export interface ImportProjectsLocationsCollectionsDataStoresSuggestionDenyListEntriesRequest extends GoogleCloudDiscoveryengineV1ImportSuggestionDenyListEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name for which to import denylist entries. Follows pattern projects/*\/locations/*\/collections/*\/dataStores/*. */
   parent: string;
 }
@@ -6107,30 +6415,44 @@ export interface GoogleCloudDiscoveryengineV1ImportUserEventsRequest {
   bigquerySource?: GoogleCloudDiscoveryengineV1BigQuerySource | undefined;
 }
 export interface ImportProjectsLocationsCollectionsDataStoresUserEventsRequest extends GoogleCloudDiscoveryengineV1ImportUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent DataStore resource name, of the form `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}` */
   parent: string;
 }
 export interface ImportProjectsLocationsDataStoresBranchesDocumentsRequest extends GoogleCloudDiscoveryengineV1ImportDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent branch resource name, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}`. Requires create/update permission. */
   parent: string;
 }
 export interface ImportProjectsLocationsDataStoresCompletionSuggestionsRequest extends GoogleCloudDiscoveryengineV1ImportCompletionSuggestionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name for which to import customer autocomplete suggestions. Follows pattern `projects/*\/locations/*\/collections/*\/dataStores/*` */
   parent: string;
 }
 export interface ImportProjectsLocationsDataStoresSuggestionDenyListEntriesRequest extends GoogleCloudDiscoveryengineV1ImportSuggestionDenyListEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name for which to import denylist entries. Follows pattern projects/*\/locations/*\/collections/*\/dataStores/*. */
   parent: string;
 }
 export interface ImportProjectsLocationsDataStoresUserEventsRequest extends GoogleCloudDiscoveryengineV1ImportUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent DataStore resource name, of the form `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}` */
   parent: string;
 }
 export interface ImportProjectsLocationsUserEventsRequest extends GoogleCloudDiscoveryengineV1ImportUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent DataStore resource name, of the form `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}` */
   parent: string;
 }
 export interface ListIdentityMappingsProjectsLocationsIdentityMappingStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Identity Mapping Store to list Identity Mapping Entries in. Format: `projects/{project}/locations/{location}/identityMappingStores/{identityMappingStore}` */
   identityMappingStore: string;
   /** Maximum number of IdentityMappings to return. If unspecified, defaults to 2000. The maximum allowed value is 10000. Values above 10000 will be coerced to 10000. */
@@ -6146,6 +6468,8 @@ export interface GoogleCloudDiscoveryengineV1ListIdentityMappingsResponse {
   identityMappingEntries?: GoogleCloudDiscoveryengineV1IdentityMappingEntryList | undefined;
 }
 export interface ListProjectsLocationsCmekConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent location resource name, such as `projects/{project}/locations/{location}`. If the caller does not have permission to list CmekConfigs under this location, regardless of whether or not a CmekConfig exists, a PERMISSION_DENIED error is returned. */
   parent: string;
 }
@@ -6157,6 +6481,8 @@ export interface GoogleCloudDiscoveryengineV1ListCmekConfigsResponse {
   cmekConfigs?: GoogleCloudDiscoveryengineV1CmekConfigList | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataConnectorOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list page size. */
@@ -6179,6 +6505,8 @@ export interface GoogleLongrunningListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Filter by solution type . For example: `filter = 'solution_type:SOLUTION_TYPE_SEARCH'` */
   filter?: string | undefined;
   /** A page token ListDataStoresResponse.next_page_token, received from a previous DataStoreService.ListDataStores call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to DataStoreService.ListDataStores must match the call that provided the page token. Otherwise, an INVALID_ARGUMENT error is returned. */
@@ -6198,6 +6526,8 @@ export interface GoogleCloudDiscoveryengineV1ListDataStoresResponse {
   dataStores?: GoogleCloudDiscoveryengineV1DataStoreList | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of Documents to return. If unspecified, defaults to 100. The maximum allowed value is 1000. Values above 1000 are set to 1000. If this field is negative, an `INVALID_ARGUMENT` error is returned. */
   pageSize?: number | undefined;
   /** A page token ListDocumentsResponse.next_page_token, received from a previous DocumentService.ListDocuments call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to DocumentService.ListDocuments must match the call that provided the page token. Otherwise, an `INVALID_ARGUMENT` error is returned. */
@@ -6213,6 +6543,8 @@ export interface GoogleCloudDiscoveryengineV1ListDocumentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresBranchesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -6225,6 +6557,8 @@ export interface ListProjectsLocationsCollectionsDataStoresBranchesOperationsReq
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A filter to apply on the list results. Supported features: * List all the products under the parent branch if filter is unset. Currently this field is unsupported. */
   filter?: string | undefined;
   /** Optional. Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. */
@@ -6243,6 +6577,8 @@ export interface GoogleCloudDiscoveryengineV1ListControlsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The data store resource name. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}` */
   parent: string;
   /** A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * `update_time` * `create_time` * `conversation_name` Example: "update_time desc" "create_time" */
@@ -6264,6 +6600,8 @@ export interface GoogleCloudDiscoveryengineV1ListConversationsResponse {
   conversations?: GoogleCloudDiscoveryengineV1ConversationList | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresCustomModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the parent Data Store, such as `projects/*\/locations/global/collections/default_collection/dataStores/default_data_store`. This field is used to identify the data store where to fetch the models from. */
   dataStore: string;
 }
@@ -6304,6 +6642,8 @@ export interface GoogleCloudDiscoveryengineV1ListCustomModelsResponse {
   models?: GoogleCloudDiscoveryengineV1CustomTuningModelList | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresModelsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
@@ -6316,6 +6656,8 @@ export interface ListProjectsLocationsCollectionsDataStoresModelsOperationsReque
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -6328,6 +6670,8 @@ export interface ListProjectsLocationsCollectionsDataStoresOperationsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous SchemaService.ListSchemas call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to SchemaService.ListSchemas must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of Schemas to return. The service may return fewer than this value. If unspecified, at most 100 Schemas are returned. The maximum value is 1000; values above 1000 are set to 1000. */
@@ -6344,6 +6688,8 @@ export interface GoogleCloudDiscoveryengineV1ListSchemasResponse {
   schemas?: GoogleCloudDiscoveryengineV1SchemaList | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresSchemasOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -6356,6 +6702,8 @@ export interface ListProjectsLocationsCollectionsDataStoresSchemasOperationsRequ
   pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of results to return. If unspecified, defaults to 100. If a value greater than 100 is provided, at most 100 results are returned. */
   pageSize?: number | undefined;
   /** Required. Full resource name of the parent resource. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
@@ -6373,6 +6721,8 @@ export interface GoogleCloudDiscoveryengineV1ListServingConfigsResponse {
   servingConfigs?: GoogleCloudDiscoveryengineV1ServingConfigList | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A comma-separated list of fields to filter by, in EBNF grammar. The supported fields are: * `user_pseudo_id` * `state` * `display_name` * `starred` * `is_pinned` * `labels` * `create_time` * `update_time` * `collaborative_project` Examples: * `user_pseudo_id = some_id` * `display_name = "some_name"` * `starred = true` * `is_pinned=true AND (NOT labels:hidden)` * `create_time > "1970-01-01T12:00:00Z"` * `collaborative_project = "projects/123/locations/global/collections/default_collection/engines/" "default_engine/collaborative_projects/cp1"` */
   filter?: string | undefined;
   /** A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * `update_time` * `create_time` * `session_name` * `is_pinned` * `display_name` Example: * `update_time desc` * `create_time` * `is_pinned desc,update_time desc`: list sessions by is_pinned first, then by update_time. */
@@ -6393,6 +6743,8 @@ export interface GoogleCloudDiscoveryengineV1ListSessionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresSiteSearchEngineOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
@@ -6405,6 +6757,8 @@ export interface ListProjectsLocationsCollectionsDataStoresSiteSearchEngineOpera
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent site search engine resource name, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. If the caller does not have permission to list TargetSites under this site search engine, regardless of whether or not this branch exists, a PERMISSION_DENIED error is returned. */
   parent: string;
   /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum value is 1000; values above 1000 will be coerced to 1000. If this field is negative, an INVALID_ARGUMENT error is returned. */
@@ -6422,6 +6776,8 @@ export interface GoogleCloudDiscoveryengineV1ListTargetSitesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list filter. */
@@ -6434,6 +6790,8 @@ export interface ListProjectsLocationsCollectionsDataStoresSiteSearchEngineTarge
   returnPartialSuccess?: boolean | undefined;
 }
 export interface ListProjectsLocationsCollectionsEnginesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, such as `projects/{project}/locations/{location}/collections/{collection_id}`. */
   parent: string;
   /** Optional. Filter by solution type. For example: solution_type=SOLUTION_TYPE_SEARCH */
@@ -6452,6 +6810,8 @@ export interface GoogleCloudDiscoveryengineV1ListEnginesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsEnginesAssistantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
   parent: string;
   /** A page token ListAssistantsResponse.next_page_token, received from a previous AssistantService.ListAssistants call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to ListAssistants must match the call that provided the page token. */
@@ -6469,6 +6829,8 @@ export interface GoogleCloudDiscoveryengineV1ListAssistantsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1TasksPushNotificationConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent task resource. Format: tasks/{task_id} */
   parent: string;
   /** For AIP-158 these fields are present. Usually not used/needed. The maximum number of configurations to return. If unspecified, all configs will be returned. */
@@ -6486,6 +6848,8 @@ export interface A2aV1ListTaskPushNotificationConfigResponse {
   configs?: A2aV1TaskPushNotificationConfigList | undefined;
 }
 export interface ListProjectsLocationsCollectionsEnginesControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A filter to apply on the list results. Supported features: * List all the products under the parent branch if filter is unset. Currently this field is unsupported. */
   filter?: string | undefined;
   /** Optional. A page token, received from a previous `ListControls` call. Provide this to retrieve the subsequent page. */
@@ -6496,6 +6860,8 @@ export interface ListProjectsLocationsCollectionsEnginesControlsRequest {
   parent: string;
 }
 export interface ListProjectsLocationsCollectionsEnginesConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter to apply on the list results. The supported features are: user_pseudo_id, state. Example: "user_pseudo_id = some_id" */
   filter?: string | undefined;
   /** Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. */
@@ -6508,6 +6874,8 @@ export interface ListProjectsLocationsCollectionsEnginesConversationsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsEnginesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list page token. */
@@ -6520,6 +6888,8 @@ export interface ListProjectsLocationsCollectionsEnginesOperationsRequest {
   name: string;
 }
 export interface ListProjectsLocationsCollectionsEnginesServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the parent resource. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
   parent: string;
   /** Optional. A page token, received from a previous `ListServingConfigs` call. Provide this to retrieve the subsequent page. */
@@ -6528,6 +6898,8 @@ export interface ListProjectsLocationsCollectionsEnginesServingConfigsRequest {
   pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsCollectionsEnginesSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. */
   pageSize?: number | undefined;
   /** A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * `update_time` * `create_time` * `session_name` * `is_pinned` * `display_name` Example: * `update_time desc` * `create_time` * `is_pinned desc,update_time desc`: list sessions by is_pinned first, then by update_time. */
@@ -6540,6 +6912,8 @@ export interface ListProjectsLocationsCollectionsEnginesSessionsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCollectionsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
@@ -6552,6 +6926,8 @@ export interface ListProjectsLocationsCollectionsOperationsRequest {
   name: string;
 }
 export interface ListProjectsLocationsDataStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of DataStores to return. If unspecified, defaults to 10. The maximum allowed value is 50. Values above 50 will be coerced to 50. If this field is negative, an INVALID_ARGUMENT is returned. */
   pageSize?: number | undefined;
   /** Required. The parent branch resource name, such as `projects/{project}/locations/{location}/collections/{collection_id}`. If the caller does not have permission to list DataStores under this location, regardless of whether or not this data store exists, a PERMISSION_DENIED error is returned. */
@@ -6562,6 +6938,8 @@ export interface ListProjectsLocationsDataStoresRequest {
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsDataStoresBranchesDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent branch resource name, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}`. Use `default_branch` as the branch ID, to list documents under the default branch. If the caller does not have permission to list Documents under this branch, regardless of whether or not this branch exists, a `PERMISSION_DENIED` error is returned. */
   parent: string;
   /** Maximum number of Documents to return. If unspecified, defaults to 100. The maximum allowed value is 1000. Values above 1000 are set to 1000. If this field is negative, an `INVALID_ARGUMENT` error is returned. */
@@ -6570,6 +6948,8 @@ export interface ListProjectsLocationsDataStoresBranchesDocumentsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDataStoresBranchesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -6582,6 +6962,8 @@ export interface ListProjectsLocationsDataStoresBranchesOperationsRequest {
   name: string;
 }
 export interface ListProjectsLocationsDataStoresControlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The data store resource name. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. */
   parent: string;
   /** Optional. A filter to apply on the list results. Supported features: * List all the products under the parent branch if filter is unset. Currently this field is unsupported. */
@@ -6592,6 +6974,8 @@ export interface ListProjectsLocationsDataStoresControlsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDataStoresConversationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter to apply on the list results. The supported features are: user_pseudo_id, state. Example: "user_pseudo_id = some_id" */
   filter?: string | undefined;
   /** A page token, received from a previous `ListConversations` call. Provide this to retrieve the subsequent page. */
@@ -6604,6 +6988,8 @@ export interface ListProjectsLocationsDataStoresConversationsRequest {
   pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsDataStoresModelsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -6616,6 +7002,8 @@ export interface ListProjectsLocationsDataStoresModelsOperationsRequest {
   name: string;
 }
 export interface ListProjectsLocationsDataStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list filter. */
@@ -6628,6 +7016,8 @@ export interface ListProjectsLocationsDataStoresOperationsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDataStoresSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name, in the format of `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. */
   parent: string;
   /** A page token, received from a previous SchemaService.ListSchemas call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to SchemaService.ListSchemas must match the call that provided the page token. */
@@ -6636,6 +7026,8 @@ export interface ListProjectsLocationsDataStoresSchemasRequest {
   pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsDataStoresServingConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListServingConfigs` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of results to return. If unspecified, defaults to 100. If a value greater than 100 is provided, at most 100 results are returned. */
@@ -6644,6 +7036,8 @@ export interface ListProjectsLocationsDataStoresServingConfigsRequest {
   parent: string;
 }
 export interface ListProjectsLocationsDataStoresSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A comma-separated list of fields to filter by, in EBNF grammar. The supported fields are: * `user_pseudo_id` * `state` * `display_name` * `starred` * `is_pinned` * `labels` * `create_time` * `update_time` * `collaborative_project` Examples: * `user_pseudo_id = some_id` * `display_name = "some_name"` * `starred = true` * `is_pinned=true AND (NOT labels:hidden)` * `create_time > "1970-01-01T12:00:00Z"` * `collaborative_project = "projects/123/locations/global/collections/default_collection/engines/" "default_engine/collaborative_projects/cp1"` */
   filter?: string | undefined;
   /** Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. */
@@ -6656,6 +7050,8 @@ export interface ListProjectsLocationsDataStoresSessionsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListTargetSites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTargetSites` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum value is 1000; values above 1000 will be coerced to 1000. If this field is negative, an INVALID_ARGUMENT error is returned. */
@@ -6664,6 +7060,8 @@ export interface ListProjectsLocationsDataStoresSiteSearchEngineTargetSitesReque
   parent: string;
 }
 export interface ListProjectsLocationsIdentityMappingStoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListIdentityMappingStores` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListIdentityMappingStores` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Maximum number of IdentityMappingStores to return. If unspecified, defaults to 100. The maximum allowed value is 1000. Values above 1000 will be coerced to 1000. */
@@ -6681,6 +7079,8 @@ export interface GoogleCloudDiscoveryengineV1ListIdentityMappingStoresResponse {
   identityMappingStores?: GoogleCloudDiscoveryengineV1IdentityMappingStoreList | undefined;
 }
 export interface ListProjectsLocationsIdentityMappingStoresOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
@@ -6693,6 +7093,8 @@ export interface ListProjectsLocationsIdentityMappingStoresOperationsRequest {
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsLicenseConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent branch resource name, such as `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. Not supported. */
@@ -6712,6 +7114,8 @@ export interface GoogleCloudDiscoveryengineV1ListLicenseConfigsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
@@ -6724,6 +7128,8 @@ export interface ListProjectsLocationsOperationsRequest {
   name: string;
 }
 export interface ListProjectsLocationsUserStoresLicenseConfigsUsageStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent branch resource name, such as `projects/{project}/locations/{location}/userStores/{user_store_id}`. */
   parent: string;
 }
@@ -6742,6 +7148,8 @@ export interface GoogleCloudDiscoveryengineV1ListLicenseConfigsUsageStatsRespons
   licenseConfigUsageStats?: GoogleCloudDiscoveryengineV1LicenseConfigUsageStatsList | undefined;
 }
 export interface ListProjectsLocationsUserStoresUserLicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, defaults to 100. The maximum value is 1000; values above 1000 will be coerced to 1000. If this field is negative, an INVALID_ARGUMENT error is returned. */
   pageSize?: number | undefined;
   /** Optional. Filter for the list request. Supported fields: * `license_assignment_state` * `user_principal` * Examples: * `license_assignment_state = ASSIGNED` to list assigned user licenses. * `license_assignment_state = NO_LICENSE` to list not licensed users. * `license_assignment_state = NO_LICENSE_ATTEMPTED_LOGIN` to list users who attempted login but no license assigned. * `license_assignment_state != NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no license assigned. * `user_principal = user1@example.com` to list user license for `user1@example.com`. * `containsCaseInsensitive(user_principal, "ann")` to list user licenses whose `user_principal` contains `ann`, ignoring case. The text must be a double-quoted string of 1 to 256 bytes in UTF-8. In it, a backslash escapes a double quote or a backslash, and no other character. The function is supported only for `user_principal`. Combine terms with a comma; every term must match. For example: `license_assignment_state = ASSIGNED, containsCaseInsensitive(user_principal, "ann")`. */
@@ -6761,6 +7169,8 @@ export interface GoogleCloudDiscoveryengineV1ListUserLicensesResponse {
   userLicenses?: GoogleCloudDiscoveryengineV1UserLicenseList | undefined;
 }
 export interface ListProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list filter. */
@@ -6773,6 +7183,8 @@ export interface ListProjectsOperationsRequest {
   pageToken?: string | undefined;
 }
 export interface McpProjectsLocationsCollectionsDataConnectorRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The DataConnector the MCP request is for. Format: `projects/{project}/locations/{location}/collections/{collection}/dataConnector` */
   name: string;
   /** Application specific response metadata. Must be set in the first response for streaming APIs. */
@@ -6786,6 +7198,8 @@ export interface PatchProjectsLocationsCmekConfigsRequest extends Omit<
   GoogleCloudDiscoveryengineV1CmekConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set the following CmekConfig as the default to be used for child resources if one is not specified. */
   setDefault?: boolean | undefined;
   /** Required. The name of the CmekConfig of the form `projects/{project}/locations/{location}/cmekConfig` or `projects/{project}/locations/{location}/cmekConfigs/{cmek_config}`. */
@@ -6795,6 +7209,8 @@ export interface PatchProjectsLocationsCollectionsDataStoresRequest extends Omit
   GoogleCloudDiscoveryengineV1DataStore,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided DataStore to update. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned. */
   updateMask?: string | undefined;
   /** Immutable. Identifier. The full resource name of the data store. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -6804,6 +7220,8 @@ export interface PatchProjectsLocationsCollectionsDataStoresBranchesDocumentsReq
   GoogleCloudDiscoveryengineV1Document,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided imported 'document' to update. If not set, by default updates all fields. */
   updateMask?: string | undefined;
   /** Immutable. The full resource name of the document. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document_id}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -6815,6 +7233,8 @@ export interface PatchProjectsLocationsCollectionsDataStoresControlsRequest exte
   GoogleCloudDiscoveryengineV1Control,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates which fields in the provided Control to update. The following are NOT supported: * Control.name * Control.solution_type If not set or empty, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. Fully qualified name `projects/*\/locations/global/dataStore/*\/controls/*` */
@@ -6824,6 +7244,8 @@ export interface PatchProjectsLocationsCollectionsDataStoresConversationsRequest
   GoogleCloudDiscoveryengineV1Conversation,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/dataStore/*\/conversations/*` or `projects/{project}/locations/global/collections/{collection}/engines/*\/conversations/*`. */
   name: string;
   /** Indicates which fields in the provided Conversation to update. The following are NOT supported: * Conversation.name If not set or empty, all supported fields are updated. */
@@ -6833,6 +7255,8 @@ export interface PatchProjectsLocationsCollectionsDataStoresSchemasRequest exten
   GoogleCloudDiscoveryengineV1Schema,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, and the Schema is not found, a new Schema is created. In this situation, `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
   /** Immutable. The full resource name of the schema, in the format of `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/schemas/{schema}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -6842,6 +7266,8 @@ export interface PatchProjectsLocationsCollectionsDataStoresServingConfigsReques
   GoogleCloudDiscoveryengineV1ServingConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Fully qualified name `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}/servingConfigs/{serving_config_id}` */
   name: string;
   /** Indicates which fields in the provided ServingConfig to update. The following are NOT supported: * ServingConfig.name If not set, all supported fields are updated. */
@@ -6851,6 +7277,8 @@ export interface PatchProjectsLocationsCollectionsDataStoresSessionsRequest exte
   GoogleCloudDiscoveryengineV1Session,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided Session to update. The following are NOT supported: * Session.name If not set or empty, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/engines/{engine}/sessions/*` */
@@ -6860,6 +7288,8 @@ export interface PatchProjectsLocationsCollectionsDataStoresSiteSearchEngineTarg
   GoogleCloudDiscoveryengineV1TargetSite,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The fully qualified resource name of the target site. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}` The `target_site_id` is system-generated. */
   name: string;
 }
@@ -6867,6 +7297,8 @@ export interface PatchProjectsLocationsCollectionsDataStoresWidgetConfigsRequest
   GoogleCloudDiscoveryengineV1WidgetConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided WidgetConfig to update. The following are the only supported fields: * WidgetConfig.enable_autocomplete If not set, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. The full resource name of the widget config. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/widgetConfigs/{widget_config_id}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -6876,6 +7308,8 @@ export interface PatchProjectsLocationsCollectionsEnginesRequest extends Omit<
   GoogleCloudDiscoveryengineV1Engine,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided Engine to update. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned. */
   updateMask?: string | undefined;
   /** Immutable. Identifier. The fully qualified resource name of the engine. This field must be a UTF-8 encoded string with a length limit of 1024 characters. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` engine should be 1-63 characters, and valid characters are /a-z0-9*\/. Otherwise, an INVALID_ARGUMENT error is returned. */
@@ -6885,6 +7319,8 @@ export interface PatchProjectsLocationsCollectionsEnginesAssistantsRequest exten
   GoogleCloudDiscoveryengineV1Assistant,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to update. */
   updateMask?: string | undefined;
   /** Immutable. Resource name of the assistant. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}` It must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -6894,6 +7330,8 @@ export interface PatchProjectsLocationsCollectionsEnginesControlsRequest extends
   GoogleCloudDiscoveryengineV1Control,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates which fields in the provided Control to update. The following are NOT supported: * Control.name * Control.solution_type If not set or empty, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. Fully qualified name `projects/*\/locations/global/dataStore/*\/controls/*` */
@@ -6903,6 +7341,8 @@ export interface PatchProjectsLocationsCollectionsEnginesConversationsRequest ex
   GoogleCloudDiscoveryengineV1Conversation,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided Conversation to update. The following are NOT supported: * Conversation.name If not set or empty, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/dataStore/*\/conversations/*` or `projects/{project}/locations/global/collections/{collection}/engines/*\/conversations/*`. */
@@ -6912,6 +7352,8 @@ export interface PatchProjectsLocationsCollectionsEnginesServingConfigsRequest e
   GoogleCloudDiscoveryengineV1ServingConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided ServingConfig to update. The following are NOT supported: * ServingConfig.name If not set, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. Fully qualified name `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}/servingConfigs/{serving_config_id}` */
@@ -6921,6 +7363,8 @@ export interface PatchProjectsLocationsCollectionsEnginesSessionsRequest extends
   GoogleCloudDiscoveryengineV1Session,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided Session to update. The following are NOT supported: * Session.name If not set or empty, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/engines/{engine}/sessions/*` */
@@ -6930,6 +7374,8 @@ export interface PatchProjectsLocationsCollectionsEnginesWidgetConfigsRequest ex
   GoogleCloudDiscoveryengineV1WidgetConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. The full resource name of the widget config. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/widgetConfigs/{widget_config_id}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
   name: string;
   /** Indicates which fields in the provided WidgetConfig to update. The following are the only supported fields: * WidgetConfig.enable_autocomplete If not set, all supported fields are updated. */
@@ -6939,6 +7385,8 @@ export interface PatchProjectsLocationsDataStoresRequest extends Omit<
   GoogleCloudDiscoveryengineV1DataStore,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided DataStore to update. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned. */
   updateMask?: string | undefined;
   /** Immutable. Identifier. The full resource name of the data store. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -6948,6 +7396,8 @@ export interface PatchProjectsLocationsDataStoresBranchesDocumentsRequest extend
   GoogleCloudDiscoveryengineV1Document,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to `true` and the Document is not found, a new Document is be created. */
   allowMissing?: boolean | undefined;
   /** Immutable. The full resource name of the document. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document_id}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -6959,6 +7409,8 @@ export interface PatchProjectsLocationsDataStoresControlsRequest extends Omit<
   GoogleCloudDiscoveryengineV1Control,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Fully qualified name `projects/*\/locations/global/dataStore/*\/controls/*` */
   name: string;
   /** Optional. Indicates which fields in the provided Control to update. The following are NOT supported: * Control.name * Control.solution_type If not set or empty, all supported fields are updated. */
@@ -6968,6 +7420,8 @@ export interface PatchProjectsLocationsDataStoresConversationsRequest extends Om
   GoogleCloudDiscoveryengineV1Conversation,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/dataStore/*\/conversations/*` or `projects/{project}/locations/global/collections/{collection}/engines/*\/conversations/*`. */
   name: string;
   /** Indicates which fields in the provided Conversation to update. The following are NOT supported: * Conversation.name If not set or empty, all supported fields are updated. */
@@ -6977,6 +7431,8 @@ export interface PatchProjectsLocationsDataStoresSchemasRequest extends Omit<
   GoogleCloudDiscoveryengineV1Schema,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, and the Schema is not found, a new Schema is created. In this situation, `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
   /** Immutable. The full resource name of the schema, in the format of `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/schemas/{schema}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -6986,6 +7442,8 @@ export interface PatchProjectsLocationsDataStoresServingConfigsRequest extends O
   GoogleCloudDiscoveryengineV1ServingConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Fully qualified name `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}/servingConfigs/{serving_config_id}` */
   name: string;
   /** Indicates which fields in the provided ServingConfig to update. The following are NOT supported: * ServingConfig.name If not set, all supported fields are updated. */
@@ -6995,6 +7453,8 @@ export interface PatchProjectsLocationsDataStoresSessionsRequest extends Omit<
   GoogleCloudDiscoveryengineV1Session,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/engines/{engine}/sessions/*` */
   name: string;
   /** Indicates which fields in the provided Session to update. The following are NOT supported: * Session.name If not set or empty, all supported fields are updated. */
@@ -7004,6 +7464,8 @@ export interface PatchProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequ
   GoogleCloudDiscoveryengineV1TargetSite,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The fully qualified resource name of the target site. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}` The `target_site_id` is system-generated. */
   name: string;
 }
@@ -7011,6 +7473,8 @@ export interface PatchProjectsLocationsDataStoresWidgetConfigsRequest extends Om
   GoogleCloudDiscoveryengineV1WidgetConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided WidgetConfig to update. The following are the only supported fields: * WidgetConfig.enable_autocomplete If not set, all supported fields are updated. */
   updateMask?: string | undefined;
   /** Immutable. The full resource name of the widget config. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/widgetConfigs/{widget_config_id}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -7020,6 +7484,8 @@ export interface PatchProjectsLocationsLicenseConfigsRequest extends Omit<
   GoogleCloudDiscoveryengineV1LicenseConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates which fields in the provided LicenseConfig to update. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned. */
   updateMask?: string | undefined;
   /** Immutable. Identifier. The fully qualified resource name of the license config. Format: `projects/{project}/locations/{location}/licenseConfigs/{license_config}` */
@@ -7029,6 +7495,8 @@ export interface PatchProjectsLocationsUserStoresRequest extends Omit<
   GoogleCloudDiscoveryengineV1UserStore,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
   /** Immutable. The full resource name of the User Store, in the format of `projects/{project}/locations/{location}/userStores/{user_store}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
@@ -7065,10 +7533,14 @@ export interface GoogleCloudDiscoveryengineV1ProvisionProjectRequest {
   idpConfig?: GoogleCloudDiscoveryengineV1IdpConfig | undefined;
 }
 export interface ProvisionProjectsRequest extends GoogleCloudDiscoveryengineV1ProvisionProjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of a Project, such as `projects/{project_id_or_number}`. */
   name: string;
 }
 export interface ProvisionProjectsLocationsRequest extends GoogleCloudDiscoveryengineV1ProvisionProjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of a Project, such as `projects/{project_id_or_number}`. */
   name: string;
 }
@@ -7087,6 +7559,8 @@ export interface GoogleCloudDiscoveryengineV1PurgeIdentityMappingsRequest {
   force?: boolean | undefined;
 }
 export interface PurgeIdentityMappingsProjectsLocationsIdentityMappingStoresRequest extends GoogleCloudDiscoveryengineV1PurgeIdentityMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Identity Mapping Store to purge Identity Mapping Entries from. Format: `projects/{project}/locations/{location}/identityMappingStores/{identityMappingStore}` */
   identityMappingStore: string;
 }
@@ -7114,6 +7588,8 @@ export interface GoogleCloudDiscoveryengineV1PurgeDocumentsRequest {
   force?: boolean | undefined;
 }
 export interface PurgeProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest extends GoogleCloudDiscoveryengineV1PurgeDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}`. */
   parent: string;
 }
@@ -7121,6 +7597,8 @@ export interface PurgeProjectsLocationsCollectionsDataStoresBranchesDocumentsReq
 export type GoogleCloudDiscoveryengineV1PurgeCompletionSuggestionsRequest =
   GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest;
 export interface PurgeProjectsLocationsCollectionsDataStoresCompletionSuggestionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name for which to purge completion suggestions. Follows pattern projects/*\/locations/*\/collections/*\/dataStores/*. */
   parent: string;
   /** Request body */
@@ -7130,6 +7608,8 @@ export interface PurgeProjectsLocationsCollectionsDataStoresCompletionSuggestion
 export type GoogleCloudDiscoveryengineV1PurgeSuggestionDenyListEntriesRequest =
   GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest;
 export interface PurgeProjectsLocationsCollectionsDataStoresSuggestionDenyListEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name for which to import denylist entries. Follows pattern projects/*\/locations/*\/collections/*\/dataStores/*. */
   parent: string;
   /** Request body */
@@ -7143,26 +7623,36 @@ export interface GoogleCloudDiscoveryengineV1PurgeUserEventsRequest {
   force?: boolean | undefined;
 }
 export interface PurgeProjectsLocationsCollectionsDataStoresUserEventsRequest extends GoogleCloudDiscoveryengineV1PurgeUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the catalog under which the events are created. The format is `projects/{project}/locations/global/collections/{collection}/dataStores/{dataStore}`. */
   parent: string;
 }
 export interface PurgeProjectsLocationsDataStoresBranchesDocumentsRequest extends GoogleCloudDiscoveryengineV1PurgeDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}`. */
   parent: string;
 }
 export interface PurgeProjectsLocationsDataStoresCompletionSuggestionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name for which to purge completion suggestions. Follows pattern projects/*\/locations/*\/collections/*\/dataStores/*. */
   parent: string;
   /** Request body */
   body?: GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest | undefined;
 }
 export interface PurgeProjectsLocationsDataStoresSuggestionDenyListEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent data store resource name for which to import denylist entries. Follows pattern projects/*\/locations/*\/collections/*\/dataStores/*. */
   parent: string;
   /** Request body */
   body?: GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest | undefined;
 }
 export interface PurgeProjectsLocationsDataStoresUserEventsRequest extends GoogleCloudDiscoveryengineV1PurgeUserEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the catalog under which the events are created. The format is `projects/{project}/locations/global/collections/{collection}/dataStores/{dataStore}`. */
   parent: string;
 }
@@ -7195,6 +7685,8 @@ export interface GoogleCloudDiscoveryengineV1RankRequest {
   userLabels?: StringMap | undefined;
 }
 export interface RankProjectsLocationsRankingConfigsRequest extends GoogleCloudDiscoveryengineV1RankRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the rank service config, such as `projects/{project_num}/locations/{location}/rankingConfigs/default_ranking_config`. */
   rankingConfig: string;
 }
@@ -7219,6 +7711,8 @@ export interface GoogleCloudDiscoveryengineV1RecommendRequest {
   validateOnly?: boolean | undefined;
 }
 export interface RecommendProjectsLocationsCollectionsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1RecommendRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of a ServingConfig: `projects/*\/locations/global/collections/*\/engines/*\/servingConfigs/*`, or `projects/*\/locations/global/collections/*\/dataStores/*\/servingConfigs/*` One default serving config is created along with your recommendation engine creation. The engine ID is used as the ID of the default serving config. For example, for Engine `projects/*\/locations/global/collections/*\/engines/my-engine`, you can use `projects/*\/locations/global/collections/*\/engines/my-engine/servingConfigs/my-engine` for your RecommendationService.Recommend requests. */
   servingConfig: string;
 }
@@ -7245,10 +7739,14 @@ export interface GoogleCloudDiscoveryengineV1RecommendResponse {
   validateOnly?: boolean | undefined;
 }
 export interface RecommendProjectsLocationsCollectionsEnginesServingConfigsRequest extends GoogleCloudDiscoveryengineV1RecommendRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of a ServingConfig: `projects/*\/locations/global/collections/*\/engines/*\/servingConfigs/*`, or `projects/*\/locations/global/collections/*\/dataStores/*\/servingConfigs/*` One default serving config is created along with your recommendation engine creation. The engine ID is used as the ID of the default serving config. For example, for Engine `projects/*\/locations/global/collections/*\/engines/my-engine`, you can use `projects/*\/locations/global/collections/*\/engines/my-engine/servingConfigs/my-engine` for your RecommendationService.Recommend requests. */
   servingConfig: string;
 }
 export interface RecommendProjectsLocationsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1RecommendRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of a ServingConfig: `projects/*\/locations/global/collections/*\/engines/*\/servingConfigs/*`, or `projects/*\/locations/global/collections/*\/dataStores/*\/servingConfigs/*` One default serving config is created along with your recommendation engine creation. The engine ID is used as the ID of the default serving config. For example, for Engine `projects/*\/locations/global/collections/*\/engines/my-engine`, you can use `projects/*\/locations/global/collections/*\/engines/my-engine/servingConfigs/my-engine` for your RecommendationService.Recommend requests. */
   servingConfig: string;
 }
@@ -7260,10 +7758,14 @@ export interface GoogleCloudDiscoveryengineV1RecrawlUrisRequest {
   uris?: StringList | undefined;
 }
 export interface RecrawlUrisProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest extends GoogleCloudDiscoveryengineV1RecrawlUrisRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the SiteSearchEngine, such as `projects/*\/locations/*\/collections/*\/dataStores/*\/siteSearchEngine`. */
   siteSearchEngine: string;
 }
 export interface RecrawlUrisProjectsLocationsDataStoresSiteSearchEngineRequest extends GoogleCloudDiscoveryengineV1RecrawlUrisRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of the SiteSearchEngine, such as `projects/*\/locations/*\/collections/*\/dataStores/*\/siteSearchEngine`. */
   siteSearchEngine: string;
 }
@@ -7277,6 +7779,8 @@ export interface GoogleCloudDiscoveryengineV1RetractLicenseConfigRequest {
   licenseCount?: string | undefined;
 }
 export interface RetractLicenseConfigBillingAccountsBillingAccountLicenseConfigsRequest extends GoogleCloudDiscoveryengineV1RetractLicenseConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Full resource name of BillingAccountLicenseConfig. Format: `billingAccounts/{billing_account}/billingAccountLicenseConfigs/{billing_account_license_config_id}`. */
   billingAccountLicenseConfig: string;
 }
@@ -7597,6 +8101,8 @@ export interface GoogleCloudDiscoveryengineV1SearchRequest {
   oneBoxPageSize?: number | undefined;
 }
 export interface SearchLiteProjectsLocationsCollectionsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1SearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/default_data_store/servingConfigs/default_serving_config`. This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
@@ -7779,22 +8285,32 @@ export interface GoogleCloudDiscoveryengineV1SearchResponse {
   totalSize?: number | undefined;
 }
 export interface SearchLiteProjectsLocationsCollectionsEnginesServingConfigsRequest extends GoogleCloudDiscoveryengineV1SearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/default_data_store/servingConfigs/default_serving_config`. This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
 export interface SearchLiteProjectsLocationsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1SearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/default_data_store/servingConfigs/default_serving_config`. This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
 export interface SearchProjectsLocationsCollectionsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1SearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/default_data_store/servingConfigs/default_serving_config`. This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
 export interface SearchProjectsLocationsCollectionsEnginesServingConfigsRequest extends GoogleCloudDiscoveryengineV1SearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/default_data_store/servingConfigs/default_serving_config`. This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
 export interface SearchProjectsLocationsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1SearchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/default_data_store/servingConfigs/default_serving_config`. This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
@@ -7819,6 +8335,8 @@ export interface A2aV1SendMessageRequest {
   message?: A2aV1Message | undefined;
 }
 export interface SendProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1MessageRequest extends A2aV1SendMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. */
   tenant: string;
 }
@@ -7833,18 +8351,26 @@ export interface GoogleIamV1SetIamPolicyRequest {
   policy?: GoogleIamV1Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsCollectionsRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsCollectionsDataStoresRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsCollectionsEnginesRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsDataStoresRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -7858,10 +8384,14 @@ export interface GoogleCloudDiscoveryengineV1SetUpDataConnectorRequest {
   collectionId?: string | undefined;
 }
 export interface SetUpDataConnectorProjectsLocationsRequest extends GoogleCloudDiscoveryengineV1SetUpDataConnectorRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent of Collection, in the format of `projects/{project}/locations/{location}`. */
   parent: string;
 }
 export interface SetUpDataConnectorV2ProjectsLocationsRequest extends GoogleCloudDiscoveryengineV1DataConnector {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent of Collection, in the format of `projects/{project}/locations/{location}`. */
   parent: string;
   /** Required. The display name of the Collection. Should be human readable, used to display collections in the Console Dashboard. UTF-8 encoded string with limit of 1024 characters. */
@@ -7870,14 +8400,20 @@ export interface SetUpDataConnectorV2ProjectsLocationsRequest extends GoogleClou
   collectionId?: string | undefined;
 }
 export interface StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1AnswerQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/*\/servingConfigs/default_serving_config`. Or the resource name of the agent engine serving config, such as: `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_agent_answer`. (use when `enable_agent_invocation` set to true, and you have custom `AI_MODE` agent engine configured) This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
 export interface StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsRequest extends GoogleCloudDiscoveryengineV1AnswerQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/*\/servingConfigs/default_serving_config`. Or the resource name of the agent engine serving config, such as: `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_agent_answer`. (use when `enable_agent_invocation` set to true, and you have custom `AI_MODE` agent engine configured) This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
 export interface StreamAnswerProjectsLocationsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1AnswerQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/*\/servingConfigs/default_serving_config`. Or the resource name of the agent engine serving config, such as: `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_agent_answer`. (use when `enable_agent_invocation` set to true, and you have custom `AI_MODE` agent engine configured) This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
@@ -7950,6 +8486,8 @@ export interface GoogleCloudDiscoveryengineV1StreamAssistRequest {
   query?: GoogleCloudDiscoveryengineV1Query | undefined;
 }
 export interface StreamAssistProjectsLocationsCollectionsEnginesAssistantsRequest extends GoogleCloudDiscoveryengineV1StreamAssistRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Assistant. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}` */
   name: string;
 }
@@ -7994,6 +8532,8 @@ export interface GoogleCloudDiscoveryengineV1StreamAssistResponse {
   invokedSkills?: GoogleCloudDiscoveryengineV1StreamAssistResponseInvokedSkillList | undefined;
 }
 export interface StreamProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1MessageRequest extends A2aV1SendMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. */
   tenant: string;
 }
@@ -8033,6 +8573,8 @@ export interface A2aV1StreamResponse {
   artifactUpdate?: A2aV1TaskArtifactUpdateEvent | undefined;
 }
 export interface SubscribeProjectsLocationsCollectionsEnginesAssistantsAgentsA2aV1TasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. */
   tenant: string;
   /** The resource name of the task to subscribe to. Format: tasks/{task_id} */
@@ -8063,6 +8605,8 @@ export interface GoogleCloudDiscoveryengineV1TrainCustomModelRequest {
   modelId?: string | undefined;
 }
 export interface TrainCustomModelProjectsLocationsCollectionsDataStoresRequest extends GoogleCloudDiscoveryengineV1TrainCustomModelRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Data Store, such as `projects/*\/locations/global/collections/default_collection/dataStores/default_data_store`. This field is used to identify the data store where to train the models. */
   dataStore: string;
 }
@@ -8070,6 +8614,8 @@ export interface UpdateAclConfigProjectsLocationsRequest extends Omit<
   GoogleCloudDiscoveryengineV1AclConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. The full resource name of the acl configuration. Format: `projects/{project}/locations/{location}/aclConfig`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. */
   name: string;
 }
@@ -8077,6 +8623,8 @@ export interface UpdateCmekConfigProjectsLocationsRequest extends Omit<
   GoogleCloudDiscoveryengineV1CmekConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set the following CmekConfig as the default to be used for child resources if one is not specified. */
   setDefault?: boolean | undefined;
   /** Required. The name of the CmekConfig of the form `projects/{project}/locations/{location}/cmekConfig` or `projects/{project}/locations/{location}/cmekConfigs/{cmek_config}`. */
@@ -8086,24 +8634,32 @@ export interface UpdateDataConnectorProjectsLocationsCollectionsRequest extends 
   GoogleCloudDiscoveryengineV1DataConnector,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Indicates which fields in the provided DataConnector to update. Supported field paths include: - `refresh_interval` - `params` - `auto_run_disabled` - `action_config` - `action_config.action_params` - `action_config.service_name` - `destination_configs` - `blocking_reasons` - `sync_mode` - `incremental_sync_disabled` - `incremental_refresh_interval` - `data_protection_policy` Note: Support for these fields may vary depending on the connector type. For example, not all connectors support `destination_configs`. If an unsupported or unknown field path is provided, the request will return an `INVALID_ARGUMENT` error. */
   updateMask?: string | undefined;
   /** Identifier. The full resource name of the Data Connector. Format: `projects/*\/locations/*\/collections/*\/dataConnector`. */
   name: string;
 }
 export interface WriteProjectsLocationsCollectionsDataStoresUserEventsRequest extends GoogleCloudDiscoveryengineV1UserEvent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, the user event is written asynchronously after validation, and the API responds without waiting for the write. */
   writeAsync?: boolean | undefined;
   /** Required. The parent resource name. If the write user event action is applied in DataStore level, the format is: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. If the write user event action is applied in Location level, for example, the event with Document across multiple DataStore, the format is: `projects/{project}/locations/{location}`. */
   parent: string;
 }
 export interface WriteProjectsLocationsDataStoresUserEventsRequest extends GoogleCloudDiscoveryengineV1UserEvent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. If the write user event action is applied in DataStore level, the format is: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. If the write user event action is applied in Location level, for example, the event with Document across multiple DataStore, the format is: `projects/{project}/locations/{location}`. */
   parent: string;
   /** If set to true, the user event is written asynchronously after validation, and the API responds without waiting for the write. */
   writeAsync?: boolean | undefined;
 }
 export interface WriteProjectsLocationsUserEventsRequest extends GoogleCloudDiscoveryengineV1UserEvent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. If the write user event action is applied in DataStore level, the format is: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. If the write user event action is applied in Location level, for example, the event with Document across multiple DataStore, the format is: `projects/{project}/locations/{location}`. */
   parent: string;
   /** If set to true, the user event is written asynchronously after validation, and the API responds without waiting for the write. */
@@ -15241,6 +15797,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(34, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15332,6 +15889,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -15380,6 +15938,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -15397,6 +15956,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -15414,6 +15974,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -15431,6 +15992,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15447,6 +16009,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15463,6 +16026,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15479,6 +16043,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15497,6 +16062,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15515,6 +16081,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15533,6 +16100,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(34, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15552,6 +16120,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15568,6 +16137,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15586,6 +16156,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15602,6 +16173,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15618,6 +16190,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15636,6 +16209,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15652,6 +16226,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           includeAnswerDetails: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -15669,6 +16244,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15685,6 +16261,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15703,6 +16280,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15721,6 +16299,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "matcher.urisMatcher.uris": S.optional(__S(10208, __c319, 0).pipe(T.Query())),
           "matcher.fhirMatcher.fhirResources": S.optional(__S(10208, __c319, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -15775,6 +16354,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15794,6 +16374,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "getWidgetConfigRequestOption.turnOffCollectionComponents": S.optional(
             S.Boolean.pipe(T.Query()),
           ),
@@ -16145,6 +16726,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16161,6 +16743,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16177,6 +16760,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           historyLength: S.optional(S.Number.pipe(T.Query())),
           tenant: S.String.pipe(T.Label()),
@@ -16197,6 +16781,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           tenant: S.String.pipe(T.Label()),
         }).pipe(
@@ -16217,6 +16802,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16235,6 +16821,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16251,6 +16838,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16267,6 +16855,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16283,6 +16872,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "matcher.fhirMatcher.fhirResources": S.optional(__S(10208, __c319, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           "matcher.urisMatcher.uris": S.optional(__S(10208, __c319, 0).pipe(T.Query())),
@@ -16303,6 +16893,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16319,6 +16910,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeAnswerDetails: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -16336,6 +16928,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16352,6 +16945,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           "getWidgetConfigRequestOption.turnOffCollectionComponents": S.optional(
             S.Boolean.pipe(T.Query()),
@@ -16374,6 +16968,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16390,6 +16985,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16406,6 +17002,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16422,6 +17019,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16438,6 +17036,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16454,6 +17053,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16488,6 +17088,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1633, __c51, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -16523,6 +17124,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16539,6 +17141,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16555,6 +17158,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16571,6 +17175,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16587,6 +17192,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           includeAnswerDetails: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -16604,6 +17210,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16620,6 +17227,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16638,6 +17246,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           modelInfoView: S.optional(S.String.pipe(T.Query())),
           acceptCache: S.optional(S.Boolean.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
@@ -16660,6 +17269,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16676,6 +17286,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16692,6 +17303,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -16720,6 +17332,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16736,6 +17349,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16752,6 +17366,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16768,6 +17383,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16798,6 +17414,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16814,6 +17431,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16832,6 +17450,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16856,6 +17475,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(2336, __c73, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             identityMappingStore: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -16904,6 +17524,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2572, __c80, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17085,6 +17706,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(2659, __c83, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17139,6 +17761,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -17160,6 +17783,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(2755, __c86, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17212,6 +17836,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(2818, __c88, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17397,6 +18022,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2572, __c80, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17416,6 +18042,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2659, __c83, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17435,6 +18062,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(2755, __c86, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17456,6 +18084,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(2818, __c88, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17475,6 +18104,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(2818, __c88, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17492,6 +18122,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           identityMappingStore: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -17519,6 +18150,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17543,6 +18175,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -17577,6 +18210,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tenant: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
@@ -17673,6 +18307,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -17705,6 +18340,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -17736,6 +18372,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -17758,6 +18395,7 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -17790,6 +18428,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -17823,6 +18462,7 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dataStore: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17862,6 +18502,7 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -17884,6 +18525,7 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -17904,6 +18546,7 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -17935,6 +18578,7 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -17957,6 +18601,7 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -17974,6 +18619,7 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -18005,6 +18651,7 @@ function __c119(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -18038,6 +18685,7 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -18060,6 +18708,7 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -18092,6 +18741,7 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -18115,6 +18765,7 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -18143,6 +18794,7 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -18170,6 +18822,7 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -18201,6 +18854,7 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -18220,6 +18874,7 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -18240,6 +18895,7 @@ function __c130(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -18257,6 +18913,7 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -18277,6 +18934,7 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -18295,6 +18953,7 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -18315,6 +18974,7 @@ function __c134(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -18335,6 +18995,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -18354,6 +19015,7 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -18372,6 +19034,7 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -18392,6 +19055,7 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -18411,6 +19075,7 @@ function __c139(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -18431,6 +19096,7 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -18451,6 +19117,7 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -18468,6 +19135,7 @@ function __c142(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -18488,6 +19156,7 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -18506,6 +19175,7 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -18524,6 +19194,7 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -18544,6 +19215,7 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -18564,6 +19236,7 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -18591,6 +19264,7 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -18611,6 +19285,7 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -18639,6 +19314,7 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -18659,6 +19335,7 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -18719,6 +19396,7 @@ function __c152(j: number): any {
         S.Extend(
           __S(4867, __c152, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             groundingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18782,6 +19460,7 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -18809,6 +19488,7 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -18829,6 +19509,7 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "httpBody.extensions": S.optional(__S(10208, __c319, 0).pipe(T.Query())),
           "httpBody.contentType": S.optional(S.String.pipe(T.Query())),
@@ -18850,6 +19531,7 @@ function __c156(j: number): any {
         S.Extend(
           __S(8354, __c261, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             setDefault: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -18870,6 +19552,7 @@ function __c157(j: number): any {
         S.Extend(
           __S(8433, __c263, 17),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -18890,6 +19573,7 @@ function __c158(j: number): any {
         S.Extend(
           __S(6983, __c218, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
@@ -18913,6 +19597,7 @@ function __c159(j: number): any {
         S.Extend(
           __S(8589, __c268, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -18933,6 +19618,7 @@ function __c160(j: number): any {
         S.Extend(
           __S(8133, __c254, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -18953,6 +19639,7 @@ function __c161(j: number): any {
         S.Extend(
           __S(8320, __c260, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -18973,6 +19660,7 @@ function __c162(j: number): any {
         S.Extend(
           __S(8772, __c274, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -18993,6 +19681,7 @@ function __c163(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           userEvent: S.optional(S.String.pipe(T.Query())),
           uri: S.optional(S.String.pipe(T.Query())),
@@ -19026,6 +19715,7 @@ function __c165(j: number): any {
         S.Extend(
           __S(10626, __c332, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19046,6 +19736,7 @@ function __c166(j: number): any {
         S.Extend(
           __S(99, __c3, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19067,6 +19758,7 @@ function __c167(j: number): any {
         S.Extend(
           __S(995, __c31, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19087,6 +19779,7 @@ function __c168(j: number): any {
         S.Extend(
           __S(9044, __c282, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19107,6 +19800,7 @@ function __c169(j: number): any {
         S.Extend(
           __S(9098, __c284, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19127,6 +19821,7 @@ function __c170(j: number): any {
         S.Extend(
           __S(8589, __c268, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19147,6 +19842,7 @@ function __c171(j: number): any {
         S.Extend(
           __S(8133, __c254, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19167,6 +19863,7 @@ function __c172(j: number): any {
         S.Extend(
           __S(8772, __c274, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19187,6 +19884,7 @@ function __c173(j: number): any {
         S.Extend(
           __S(10626, __c332, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19207,6 +19905,7 @@ function __c174(j: number): any {
         S.Extend(
           __S(995, __c31, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -19225,6 +19924,7 @@ function __c175(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userEvent: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           uri: S.optional(S.String.pipe(T.Query())),
@@ -19246,6 +19946,7 @@ function __c176(j: number): any {
         S.Extend(
           __S(8433, __c263, 17),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19266,6 +19967,7 @@ function __c177(j: number): any {
         S.Extend(
           __S(6983, __c218, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -19287,6 +19989,7 @@ function __c178(j: number): any {
         S.Extend(
           __S(8589, __c268, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -19307,6 +20010,7 @@ function __c179(j: number): any {
         S.Extend(
           __S(8133, __c254, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -19327,6 +20031,7 @@ function __c180(j: number): any {
         S.Extend(
           __S(8320, __c260, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19347,6 +20052,7 @@ function __c181(j: number): any {
         S.Extend(
           __S(8772, __c274, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -19367,6 +20073,7 @@ function __c182(j: number): any {
         S.Extend(
           __S(10626, __c332, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -19387,6 +20094,7 @@ function __c183(j: number): any {
         S.Extend(
           __S(99, __c3, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19408,6 +20116,7 @@ function __c184(j: number): any {
         S.Extend(
           __S(995, __c31, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19428,6 +20137,7 @@ function __c185(j: number): any {
         S.Extend(
           __S(9728, __c304, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19446,6 +20156,7 @@ function __c186(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userEvent: S.optional(S.String.pipe(T.Query())),
           uri: S.optional(S.String.pipe(T.Query())),
           ets: S.optional(S.String.pipe(T.Query())),
@@ -19467,6 +20178,7 @@ function __c187(j: number): any {
         S.Extend(
           __S(2208, __c69, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -19487,6 +20199,7 @@ function __c188(j: number): any {
         S.Extend(
           __S(6049, __c189, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19528,6 +20241,7 @@ function __c190(j: number): any {
         S.Extend(
           __S(6049, __c189, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19555,6 +20269,7 @@ function __c191(j: number): any {
         S.Extend(
           __S(6112, __c191, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             identityMappingStore: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19576,6 +20291,7 @@ function __c192(j: number): any {
         S.Extend(
           __S(6177, __c193, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19615,6 +20331,7 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -19634,6 +20351,7 @@ function __c195(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -19655,6 +20373,7 @@ function __c196(j: number): any {
         S.Extend(
           __S(6304, __c197, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19685,6 +20404,7 @@ function __c198(j: number): any {
         S.Extend(
           __S(6177, __c193, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19702,6 +20422,7 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -19719,6 +20440,7 @@ function __c200(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeTailSuggestions: S.optional(S.Boolean.pipe(T.Query())),
           queryModel: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
@@ -19761,6 +20483,7 @@ function __c202(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -19782,6 +20505,7 @@ function __c203(j: number): any {
         S.Extend(
           __S(6304, __c197, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19823,6 +20547,7 @@ function __c204(j: number): any {
         S.Extend(
           __S(6530, __c204, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             rankingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19848,6 +20573,7 @@ function __c205(j: number): any {
         S.Extend(
           __S(6592, __c206, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19905,6 +20631,7 @@ function __c207(j: number): any {
         S.Extend(
           __S(6592, __c206, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19926,6 +20653,7 @@ function __c208(j: number): any {
         S.Extend(
           __S(6592, __c206, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19945,6 +20673,7 @@ function __c209(j: number): any {
         S.Extend(
           __S(6720, __c210, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             siteSearchEngine: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19977,6 +20706,7 @@ function __c211(j: number): any {
         S.Extend(
           __S(6720, __c210, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             siteSearchEngine: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20004,6 +20734,7 @@ function __c212(j: number): any {
         S.Extend(
           __S(6784, __c212, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             billingAccountLicenseConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20025,6 +20756,7 @@ function __c213(j: number): any {
         S.Extend(
           __S(6868, __c214, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20373,6 +21105,7 @@ function __c216(j: number): any {
         S.Extend(
           __S(6949, __c217, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             completionConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20578,6 +21311,7 @@ function __c220(j: number): any {
         S.Extend(
           __S(6868, __c214, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20599,6 +21333,7 @@ function __c221(j: number): any {
         S.Extend(
           __S(6868, __c214, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20618,6 +21353,7 @@ function __c222(j: number): any {
         S.Extend(
           __S(6868, __c214, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20639,6 +21375,7 @@ function __c223(j: number): any {
         S.Extend(
           __S(6868, __c214, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20658,6 +21395,7 @@ function __c224(j: number): any {
         S.Extend(
           __S(6868, __c214, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20677,6 +21415,7 @@ function __c225(j: number): any {
         S.Extend(
           __S(7233, __c226, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tenant: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20726,6 +21465,7 @@ function __c227(j: number): any {
         S.Extend(
           __S(7296, __c228, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20755,6 +21495,7 @@ function __c229(j: number): any {
         S.Extend(
           __S(7296, __c228, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20774,6 +21515,7 @@ function __c230(j: number): any {
         S.Extend(
           __S(7296, __c228, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20793,6 +21535,7 @@ function __c231(j: number): any {
         S.Extend(
           __S(7296, __c228, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20812,6 +21555,7 @@ function __c232(j: number): any {
         S.Extend(
           __S(6949, __c217, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             completionConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20841,6 +21585,7 @@ function __c233(j: number): any {
         S.Extend(
           __S(7456, __c233, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20860,6 +21605,7 @@ function __c234(j: number): any {
         S.Extend(
           __S(11962, __c373, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             collectionDisplayName: S.optional(S.String.pipe(T.Query())),
             collectionId: S.optional(S.String.pipe(T.Query())),
@@ -20881,6 +21627,7 @@ function __c235(j: number): any {
         S.Extend(
           __S(10426, __c325, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20902,6 +21649,7 @@ function __c236(j: number): any {
         S.Extend(
           __S(10426, __c325, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20923,6 +21671,7 @@ function __c237(j: number): any {
         S.Extend(
           __S(10426, __c325, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21000,6 +21749,7 @@ function __c238(j: number): any {
         S.Extend(
           __S(7623, __c238, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21058,6 +21808,7 @@ function __c239(j: number): any {
         S.Extend(
           __S(7233, __c226, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tenant: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21111,6 +21862,7 @@ function __c241(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tenant: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -21152,6 +21904,7 @@ function __c242(j: number): any {
         S.Extend(
           __S(7745, __c242, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataStore: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21171,6 +21924,7 @@ function __c243(j: number): any {
         S.Extend(
           __S(11776, __c368, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21188,6 +21942,7 @@ function __c244(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dataStore: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
           includeTailSuggestions: S.optional(S.Boolean.pipe(T.Query())),
@@ -21210,6 +21965,7 @@ function __c245(j: number): any {
         S.Extend(
           __S(8354, __c261, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             setDefault: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -21230,6 +21986,7 @@ function __c246(j: number): any {
         S.Extend(
           __S(11962, __c373, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -21250,6 +22007,7 @@ function __c247(j: number): any {
         S.Extend(
           __S(2862, __c89, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             writeAsync: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -21270,6 +22028,7 @@ function __c248(j: number): any {
         S.Extend(
           __S(2862, __c89, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             writeAsync: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -21290,6 +22049,7 @@ function __c249(j: number): any {
         S.Extend(
           __S(2862, __c89, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             writeAsync: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -21310,6 +22070,7 @@ function __c250(j: number): any {
         S.Extend(
           __S(6949, __c217, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             completionConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21329,6 +22090,7 @@ function __c251(j: number): any {
         S.Extend(
           __S(8064, __c252, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21638,6 +22400,7 @@ function __c257(j: number): any {
         S.Extend(
           __S(8064, __c252, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21657,6 +22420,7 @@ function __c258(j: number): any {
         S.Extend(
           __S(8064, __c252, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21676,6 +22440,7 @@ function __c259(j: number): any {
         S.Extend(
           __S(8433, __c263, 17),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataStoreId: S.optional(S.String.pipe(T.Query())),
             skipDefaultSchemaCreation: S.optional(S.Boolean.pipe(T.Query())),
             createAdvancedSiteSearch: S.optional(S.Boolean.pipe(T.Query())),
@@ -21970,6 +22735,7 @@ function __c266(j: number): any {
         S.Extend(
           __S(6983, __c218, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             documentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -21992,6 +22758,7 @@ function __c267(j: number): any {
         S.Extend(
           __S(8589, __c268, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             controlId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -22130,6 +22897,7 @@ function __c270(j: number): any {
         S.Extend(
           __S(8133, __c254, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22151,6 +22919,7 @@ function __c271(j: number): any {
         S.Extend(
           __S(8320, __c260, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             schemaId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -22171,6 +22940,7 @@ function __c272(j: number): any {
         S.Extend(
           __S(8772, __c274, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             servingConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22305,6 +23075,7 @@ function __c275(j: number): any {
         S.Extend(
           __S(10626, __c332, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sessionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -22325,6 +23096,7 @@ function __c276(j: number): any {
         S.Extend(
           __S(8864, __c277, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22358,6 +23130,7 @@ function __c278(j: number): any {
         S.Extend(
           __S(99, __c3, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22380,6 +23153,7 @@ function __c279(j: number): any {
         S.Extend(
           __S(9044, __c282, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             engineId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22614,6 +23388,7 @@ function __c283(j: number): any {
         S.Extend(
           __S(9098, __c284, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             assistantId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22715,6 +23490,7 @@ function __c285(j: number): any {
         S.Extend(
           __S(9152, __c286, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             configId: S.optional(S.String.pipe(T.Query())),
             tenant: S.String.pipe(T.Label()),
@@ -22770,6 +23546,7 @@ function __c288(j: number): any {
         S.Extend(
           __S(8589, __c268, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             controlId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22790,6 +23567,7 @@ function __c289(j: number): any {
         S.Extend(
           __S(8133, __c254, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22809,6 +23587,7 @@ function __c290(j: number): any {
         S.Extend(
           __S(8772, __c274, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             servingConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22829,6 +23608,7 @@ function __c291(j: number): any {
         S.Extend(
           __S(10626, __c332, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             sessionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22849,6 +23629,7 @@ function __c292(j: number): any {
         S.Extend(
           __S(8433, __c263, 17),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataStoreId: S.optional(S.String.pipe(T.Query())),
             createAdvancedSiteSearch: S.optional(S.Boolean.pipe(T.Query())),
             disableCmek: S.optional(S.Boolean.pipe(T.Query())),
@@ -22873,6 +23654,7 @@ function __c293(j: number): any {
         S.Extend(
           __S(6983, __c218, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             documentId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22893,6 +23675,7 @@ function __c294(j: number): any {
         S.Extend(
           __S(8589, __c268, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             controlId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22913,6 +23696,7 @@ function __c295(j: number): any {
         S.Extend(
           __S(8133, __c254, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22932,6 +23716,7 @@ function __c296(j: number): any {
         S.Extend(
           __S(8320, __c260, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             schemaId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -22952,6 +23737,7 @@ function __c297(j: number): any {
         S.Extend(
           __S(8772, __c274, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             servingConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22972,6 +23758,7 @@ function __c298(j: number): any {
         S.Extend(
           __S(10626, __c332, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             sessionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22992,6 +23779,7 @@ function __c299(j: number): any {
         S.Extend(
           __S(8864, __c277, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23013,6 +23801,7 @@ function __c300(j: number): any {
         S.Extend(
           __S(99, __c3, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23034,6 +23823,7 @@ function __c301(j: number): any {
         S.Extend(
           __S(9664, __c302, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             cmekConfigName: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             identityMappingStoreId: S.optional(S.String.pipe(T.Query())),
@@ -23068,6 +23858,7 @@ function __c303(j: number): any {
         S.Extend(
           __S(9728, __c304, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             licenseConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -23108,6 +23899,7 @@ function __c305(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23124,6 +23916,7 @@ function __c306(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23140,6 +23933,7 @@ function __c307(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23156,6 +23950,7 @@ function __c308(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23174,6 +23969,7 @@ function __c309(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23190,6 +23986,7 @@ function __c310(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23208,6 +24005,7 @@ function __c311(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23224,6 +24022,7 @@ function __c312(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23242,6 +24041,7 @@ function __c313(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23258,6 +24058,7 @@ function __c314(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23278,6 +24079,7 @@ function __c315(j: number): any {
         S.Extend(
           __S(10426, __c325, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24188,6 +24990,7 @@ function __c335(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24207,6 +25010,7 @@ function __c336(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24223,6 +25027,7 @@ function __c337(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24239,6 +25044,7 @@ function __c338(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tenant: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -24259,6 +25065,7 @@ function __c339(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24275,6 +25082,7 @@ function __c340(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24291,6 +25099,7 @@ function __c341(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24307,6 +25116,7 @@ function __c342(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24323,6 +25133,7 @@ function __c343(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24339,6 +25150,7 @@ function __c344(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24357,6 +25169,7 @@ function __c345(j: number): any {
         S.Extend(
           __S(10426, __c325, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24374,6 +25187,7 @@ function __c346(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24390,6 +25204,7 @@ function __c347(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24406,6 +25221,7 @@ function __c348(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24422,6 +25238,7 @@ function __c349(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24438,6 +25255,7 @@ function __c350(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24454,6 +25272,7 @@ function __c351(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24472,6 +25291,7 @@ function __c352(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24490,6 +25310,7 @@ function __c353(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24506,6 +25327,7 @@ function __c354(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteSearchEngine: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -24526,6 +25348,7 @@ function __c355(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteSearchEngine: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -24547,6 +25370,7 @@ function __c356(j: number): any {
         S.Extend(
           __S(10426, __c325, 26),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24575,6 +25399,7 @@ function __c357(j: number): any {
         S.Extend(
           __S(11424, __c357, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             billingAccountLicenseConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24604,6 +25429,7 @@ function __c359(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteSearchEngine: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -24624,6 +25450,7 @@ function __c360(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteSearchEngine: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -24643,6 +25470,7 @@ function __c361(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteSearchEngine: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -24680,6 +25508,7 @@ function __c363(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           "matcher.urisMatcher.uris": S.optional(__S(10208, __c319, 0).pipe(T.Query())),
         }).pipe(
@@ -24719,6 +25548,7 @@ function __c365(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "matcher.urisMatcher.uris": S.optional(__S(10208, __c319, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -24736,6 +25566,7 @@ function __c366(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24780,6 +25611,7 @@ function __c369(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tenant: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24989,6 +25821,7 @@ function __c370(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25005,6 +25838,7 @@ function __c371(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

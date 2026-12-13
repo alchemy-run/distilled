@@ -109,6 +109,8 @@ export interface Folder {
   parent?: string | undefined;
 }
 export interface CreateFoldersRequest extends Omit<Folder, "parent"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the new Folder's parent. Must be of the form `folders/{folder_id}` or `organizations/{org_id}`. */
   parent?: string | undefined;
 }
@@ -137,10 +139,14 @@ export interface Operation {
   response?: DocumentMap | undefined;
 }
 export interface DeleteFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. the resource name of the Folder to be deleted. Must be of the form `folders/{folder_id}`. */
   name: string;
 }
 export interface GetFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Folder to retrieve. Must be of the form `folders/{folder_id}`. */
   name: string;
 }
@@ -155,6 +161,8 @@ export interface GetIamPolicyRequest {
   options?: GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyFoldersRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -212,10 +220,14 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Controls whether Folders in the DELETE_REQUESTED state should be returned. Defaults to false. */
   showDeleted?: boolean | undefined;
   /** Optional. A pagination token returned from a previous call to `ListFolders` that indicates where this listing should continue from. */
@@ -239,10 +251,14 @@ export interface MoveFolderRequest {
   destinationParent?: string | undefined;
 }
 export interface MoveFoldersRequest extends MoveFolderRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Folder to move. Must be of the form folders/{folder_id} */
   name: string;
 }
 export interface PatchFoldersRequest extends Omit<Folder, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource name of the Folder. Its format is `folders/{folder_id}`, for example: "folders/1234". */
   name: string;
   /** Required. Fields to be updated. Only the `display_name` can be updated. */
@@ -257,7 +273,10 @@ export interface SearchFoldersRequest {
   /** Search criteria used to select the Folders to return. If no search criteria is specified then all accessible folders will be returned. Query expressions can be used to restrict results based upon displayName, lifecycleState and parent, where the operators `=`, `NOT`, `AND` and `OR` can be used along with the suffix wildcard symbol `*`. The displayName field in a query expression should use escaped quotes for values that include whitespace to prevent unexpected behavior. Some example queries are: * Query `displayName=Test*` returns Folder resources whose display name starts with "Test". * Query `lifecycleState=ACTIVE` returns Folder resources with `lifecycleState` set to `ACTIVE`. * Query `parent=folders/123` returns Folder resources that have `folders/123` as a parent resource. * Query `parent=folders/123 AND lifecycleState=ACTIVE` returns active Folder resources that have `folders/123` as a parent resource. * Query `displayName=\\"Test String\\"` returns Folder resources with display names that include both "Test" and "String". */
   query?: string | undefined;
 }
-export interface SearchFoldersRequest_ extends SearchFoldersRequest {}
+export interface SearchFoldersRequest_ extends SearchFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** The response message for searching folders. */
 export interface SearchFoldersResponse {
   /** A pagination token returned from a previous call to `SearchFolders` that indicates from where searching should continue. */
@@ -273,6 +292,8 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyFoldersRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -282,6 +303,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsFoldersRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -293,6 +316,8 @@ export interface TestIamPermissionsResponse {
 /** The UndeleteFolder request message. */
 export interface UndeleteFolderRequest {}
 export interface UndeleteFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Folder to undelete. Must be of the form `folders/{folder_id}`. */
   name: string;
   /** Request body */
@@ -535,6 +560,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -554,6 +580,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(65, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -579,7 +606,12 @@ function __c2(j: number): any {
       ).annotate({ identifier: "SearchFoldersRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(16, __c2, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(16, __c2, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/folders:search",
@@ -603,6 +635,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -628,6 +661,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(32, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -647,6 +681,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(40, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -666,6 +701,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(65, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -734,6 +770,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -750,6 +787,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -780,6 +818,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(97, __c12, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -847,6 +886,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -863,6 +903,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),

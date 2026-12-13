@@ -85,6 +85,8 @@ export class NotFound
   ) {}
 
 export interface AccessProjectsSecretsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the SecretVersion in the format `projects/*\/secrets/*\/versions/*`. */
   name: string;
 }
@@ -106,6 +108,8 @@ export interface AddSecretVersionRequest {
   payload?: SecretPayload | undefined;
 }
 export interface AddVersionProjectsSecretsRequest extends AddSecretVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Secret to associate with the SecretVersion in the format `projects/*\/secrets/*`. */
   parent: string;
 }
@@ -156,12 +160,16 @@ export interface Secret {
   name?: string | undefined;
 }
 export interface CreateProjectsSecretsRequest extends Secret {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the project to associate with the Secret, in the format `projects/*`. */
   parent: string;
   /** Required. This must be unique within the project. A secret ID is a string with a maximum length of 255 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore (`_`) characters. */
   secretId?: string | undefined;
 }
 export interface DeleteProjectsSecretsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Secret to delete in the format `projects/*\/secrets/*`. */
   name: string;
 }
@@ -170,6 +178,8 @@ export interface Empty {}
 /** Request message for SecretManagerService.DestroySecretVersion. */
 export type DestroySecretVersionRequest = Automatic;
 export interface DestroyProjectsSecretsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the SecretVersion to destroy in the format `projects/*\/secrets/*\/versions/*`. */
   name: string;
   /** Request body */
@@ -178,6 +188,8 @@ export interface DestroyProjectsSecretsVersionsRequest {
 /** Request message for SecretManagerService.DisableSecretVersion. */
 export type DisableSecretVersionRequest = Automatic;
 export interface DisableProjectsSecretsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the SecretVersion to disable in the format `projects/*\/secrets/*\/versions/*`. */
   name: string;
   /** Request body */
@@ -186,12 +198,16 @@ export interface DisableProjectsSecretsVersionsRequest {
 /** Request message for SecretManagerService.EnableSecretVersion. */
 export type EnableSecretVersionRequest = Automatic;
 export interface EnableProjectsSecretsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the SecretVersion to enable in the format `projects/*\/secrets/*\/versions/*`. */
   name: string;
   /** Request body */
   body?: Automatic | undefined;
 }
 export interface GetIamPolicyProjectsSecretsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -252,6 +268,8 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -270,14 +288,20 @@ export interface Location {
   displayName?: string | undefined;
 }
 export interface GetProjectsSecretsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Secret, in the format `projects/*\/secrets/*`. */
   name: string;
 }
 export interface GetProjectsSecretsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the SecretVersion in the format `projects/*\/secrets/*\/versions/*`. `projects/*\/secrets/*\/versions/latest` is an alias to the `latest` SecretVersion. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
@@ -298,6 +322,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsSecretsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the project associated with the Secrets, in the format `projects/*`. */
   parent: string;
   /** Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. */
@@ -316,6 +342,8 @@ export interface ListSecretsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsSecretsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Secret associated with the SecretVersions to list, in the format `projects/*\/secrets/*`. */
   parent: string;
   /** Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. */
@@ -334,6 +362,8 @@ export interface ListSecretVersionsResponse {
   versions?: SecretVersionList | undefined;
 }
 export interface PatchProjectsSecretsRequest extends Omit<Secret, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the fields to be updated. */
   updateMask?: string | undefined;
   /** Output only. The resource name of the Secret in the format `projects/*\/secrets/*`. */
@@ -347,6 +377,8 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsSecretsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -356,6 +388,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsSecretsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -721,6 +755,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(168, __c21, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -738,6 +773,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -811,6 +847,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -843,6 +880,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -859,6 +897,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -875,6 +914,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -904,6 +944,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -932,6 +973,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -962,6 +1004,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(164, __c20, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -989,6 +1032,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(96, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1014,6 +1058,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(104, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1031,6 +1076,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1072,6 +1118,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(128, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1104,6 +1151,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(164, __c20, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             secretId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1169,6 +1217,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1185,6 +1234,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(168, __c21, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1202,6 +1252,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(168, __c21, 0).pipe(T.HttpBody())),
         }).pipe(

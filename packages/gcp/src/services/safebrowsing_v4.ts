@@ -168,7 +168,10 @@ export interface GoogleSecuritySafebrowsingV4ThreatHit {
   /** The threat type reported. */
   threatType?: GoogleSecuritySafebrowsingV4ThreatHitThreatTypeEnum | (string & {}) | undefined;
 }
-export interface CreateThreatHitsRequest extends GoogleSecuritySafebrowsingV4ThreatHit {}
+export interface CreateThreatHitsRequest extends GoogleSecuritySafebrowsingV4ThreatHit {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraintsSupportedCompressionsItemEnum =
@@ -269,7 +272,10 @@ export interface GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequest {
     | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestList
     | undefined;
 }
-export interface FetchThreatListUpdatesRequest extends GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequest {}
+export interface FetchThreatListUpdatesRequest extends GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleSecuritySafebrowsingV4ThreatEntrySetCompressionTypeEnum =
   | "COMPRESSION_TYPE_UNSPECIFIED"
   | "RAW"
@@ -467,7 +473,10 @@ export interface GoogleSecuritySafebrowsingV4FindFullHashesRequest {
   /** The client metadata. */
   client?: GoogleSecuritySafebrowsingV4ClientInfo | undefined;
 }
-export interface FindFullHashesRequest extends GoogleSecuritySafebrowsingV4FindFullHashesRequest {}
+export interface FindFullHashesRequest extends GoogleSecuritySafebrowsingV4FindFullHashesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A single metadata entry. */
 export interface GoogleSecuritySafebrowsingV4ThreatEntryMetadataMetadataEntry {
   /** The metadata entry value. For JSON requests, the value is base64-encoded. */
@@ -551,12 +560,17 @@ export interface GoogleSecuritySafebrowsingV4FindThreatMatchesRequest {
   /** The lists and entries to be checked for matches. */
   threatInfo?: GoogleSecuritySafebrowsingV4ThreatInfo | undefined;
 }
-export interface FindThreatMatchesRequest extends GoogleSecuritySafebrowsingV4FindThreatMatchesRequest {}
+export interface FindThreatMatchesRequest extends GoogleSecuritySafebrowsingV4FindThreatMatchesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface GoogleSecuritySafebrowsingV4FindThreatMatchesResponse {
   /** The threat list matches. */
   matches?: GoogleSecuritySafebrowsingV4ThreatMatchList | undefined;
 }
 export interface GetEncodedFullHashesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The version of the client implementation. */
   clientVersion?: string | undefined;
   /** A serialized FindFullHashesRequest proto. */
@@ -565,6 +579,8 @@ export interface GetEncodedFullHashesRequest {
   clientId?: string | undefined;
 }
 export interface GetEncodedUpdatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A serialized FetchThreatListUpdatesRequest proto. */
   encodedRequest: string;
   /** The version of the client implementation. */
@@ -572,7 +588,10 @@ export interface GetEncodedUpdatesRequest {
   /** A client ID that uniquely identifies the client implementation of the Safe Browsing API. */
   clientId?: string | undefined;
 }
-export interface ListThreatListsRequest {}
+export interface ListThreatListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleSecuritySafebrowsingV4ThreatListDescriptorPlatformTypeEnum =
   | "PLATFORM_TYPE_UNSPECIFIED"
   | "WINDOWS"
@@ -766,7 +785,9 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v4/threatLists",
@@ -825,7 +846,12 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4ThreatHit" });
     case 4:
       return S.suspend(() =>
-        S.Extend(__S(19, __c1, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(19, __c1, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v4/threatHits",
@@ -899,7 +925,12 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequest" });
     case 4:
       return S.suspend(() =>
-        S.Extend(__S(67, __c4, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(67, __c4, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v4/threatListUpdates:fetch",
@@ -1000,7 +1031,12 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4FindFullHashesRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(113, __c7, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(113, __c7, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v4/fullHashes:find",
@@ -1080,7 +1116,12 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4FindThreatMatchesRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(176, __c11, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(176, __c11, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v4/threatMatches:find",
@@ -1101,6 +1142,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           clientVersion: S.optional(S.String.pipe(T.Query())),
           encodedRequest: S.String.pipe(T.Label()),
           clientId: S.optional(S.String.pipe(T.Query())),
@@ -1119,6 +1161,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           encodedRequest: S.String.pipe(T.Label()),
           clientVersion: S.optional(S.String.pipe(T.Query())),
           clientId: S.optional(S.String.pipe(T.Query())),

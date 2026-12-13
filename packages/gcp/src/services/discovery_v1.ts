@@ -58,6 +58,8 @@ export class NotFound
   ) {}
 
 export interface GetRestApisRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The version of the API. */
   version: string;
   /** The name of the API. */
@@ -307,6 +309,8 @@ export interface RestDescription {
   discoveryVersion?: string | undefined;
 }
 export interface ListApisRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Only include APIs with the given name. */
   name?: string | undefined;
   /** Return only the preferred version of an API. */
@@ -390,6 +394,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           version: S.String.pipe(T.Label()),
           api: S.String.pipe(T.Label()),
         }).pipe(
@@ -610,6 +615,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           preferred: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(

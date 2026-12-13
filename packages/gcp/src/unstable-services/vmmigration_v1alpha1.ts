@@ -90,6 +90,8 @@ export interface AddGroupMigrationRequest {
   migratingVm?: string | undefined;
 }
 export interface AddGroupMigrationProjectsLocationsGroupsRequest extends AddGroupMigrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The full path name of the Group to add to. */
   group: string;
 }
@@ -120,6 +122,8 @@ export interface Operation {
 /** Request message for 'CancelImageImportJob' request. */
 export interface CancelImageImportJobRequest {}
 export interface CancelProjectsLocationsImageImportsImageImportJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The image import job id. */
   name: string;
   /** Request body */
@@ -128,6 +132,8 @@ export interface CancelProjectsLocationsImageImportsImageImportJobsRequest {
 /** The request message for Operations.CancelOperation. */
 export type CancelOperationRequest = CancelImageImportJobRequest;
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -138,6 +144,8 @@ export interface Empty {}
 /** Request message for 'CancelDiskMigrationJob' request. */
 export type CancelDiskMigrationJobRequest = CancelImageImportJobRequest;
 export interface CancelProjectsLocationsSourcesDiskMigrationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DiskMigrationJob. */
   name: string;
   /** Request body */
@@ -146,6 +154,8 @@ export interface CancelProjectsLocationsSourcesDiskMigrationJobsRequest {
 /** Request message for 'CancelCloneJob' request. */
 export type CancelCloneJobRequest = CancelImageImportJobRequest;
 export interface CancelProjectsLocationsSourcesMigratingVmsCloneJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The clone job id */
   name: string;
   /** Request body */
@@ -154,6 +164,8 @@ export interface CancelProjectsLocationsSourcesMigratingVmsCloneJobsRequest {
 /** Request message for 'CancelCutoverJob' request. */
 export type CancelCutoverJobRequest = CancelImageImportJobRequest;
 export interface CancelProjectsLocationsSourcesMigratingVmsCutoverJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The cutover job id */
   name: string;
   /** Request body */
@@ -179,6 +191,8 @@ export interface Group {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsGroupsRequest extends Group {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The group identifier. */
   groupId?: string | undefined;
   /** Required. The Group's parent. */
@@ -428,6 +442,8 @@ export interface ImageImport {
   encryption?: Encryption | undefined;
 }
 export interface CreateProjectsLocationsImageImportsRequest extends ImageImport {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ImageImport's parent. */
   parent: string;
   /** Required. The image import identifier. This value maximum length is 63 characters, and valid characters are /a-z-/. It must start with an english letter and must not end with a hyphen. */
@@ -536,6 +552,8 @@ export interface Source {
   aws?: AwsSourceDetails | undefined;
 }
 export interface CreateProjectsLocationsSourcesRequest extends Source {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The source identifier. */
@@ -613,6 +631,8 @@ export interface DatacenterConnector {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsSourcesDatacenterConnectorsRequest extends DatacenterConnector {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The datacenterConnector identifier. */
@@ -717,6 +737,8 @@ export interface DiskMigrationJob {
   targetDetails?: DiskMigrationJobTargetDetails | undefined;
 }
 export interface CreateProjectsLocationsSourcesDiskMigrationJobsRequest extends DiskMigrationJob {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The DiskMigrationJob identifier. The maximum length of this value is 63 characters. Valid characters are lower case Latin letters, digits and hyphen. It must start with a Latin letter and must not end with a hyphen. */
   diskMigrationJobId?: string | undefined;
   /** Required. The DiskMigrationJob's parent. */
@@ -1460,6 +1482,8 @@ export interface MigratingVm {
   awsSourceVmDetails?: AwsSourceVmDetails | undefined;
 }
 export interface CreateProjectsLocationsSourcesMigratingVmsRequest extends MigratingVm {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The migratingVm identifier. */
@@ -1468,6 +1492,8 @@ export interface CreateProjectsLocationsSourcesMigratingVmsRequest extends Migra
   parent: string;
 }
 export interface CreateProjectsLocationsSourcesMigratingVmsCloneJobsRequest extends CloneJob {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The clone job identifier. */
   cloneJobId?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -1476,6 +1502,8 @@ export interface CreateProjectsLocationsSourcesMigratingVmsCloneJobsRequest exte
   parent: string;
 }
 export interface CreateProjectsLocationsSourcesMigratingVmsCutoverJobsRequest extends CutoverJob {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The cutover job identifier. */
   cutoverJobId?: string | undefined;
   /** Required. The Cutover's parent. */
@@ -1593,6 +1621,8 @@ export interface UtilizationReport {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsSourcesUtilizationReportsRequest extends UtilizationReport {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Utilization Report's parent. */
   parent: string;
   /** Required. The ID to use for the report, which will become the final component of the reports's resource name. This value maximum length is 63 characters, and valid characters are /a-z-/. It must start with an english letter and must not end with a hyphen. */
@@ -1614,6 +1644,8 @@ export interface TargetProject {
   project?: string | undefined;
 }
 export interface CreateProjectsLocationsTargetProjectsRequest extends TargetProject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The TargetProject's parent. */
   parent: string;
   /** Required. The target_project identifier. */
@@ -1622,48 +1654,66 @@ export interface CreateProjectsLocationsTargetProjectsRequest extends TargetProj
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The Group name. */
   name: string;
 }
 export interface DeleteProjectsLocationsImageImportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The ImageImport name. */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The Source name. */
   name: string;
 }
 export interface DeleteProjectsLocationsSourcesDatacenterConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The DatacenterConnector name. */
   name: string;
 }
 export interface DeleteProjectsLocationsSourcesDiskMigrationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DiskMigrationJob. */
   name: string;
 }
 export interface DeleteProjectsLocationsSourcesMigratingVmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the MigratingVm. */
   name: string;
 }
 export interface DeleteProjectsLocationsSourcesUtilizationReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The Utilization Report name. */
   name: string;
 }
 export interface DeleteProjectsLocationsTargetProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The TargetProject name. */
@@ -1672,12 +1722,16 @@ export interface DeleteProjectsLocationsTargetProjectsRequest {
 /** Request message for 'ExtendMigrationRequest' request. */
 export type ExtendMigrationRequest = CancelImageImportJobRequest;
 export interface ExtendMigrationProjectsLocationsSourcesMigratingVmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the MigratingVm. */
   migratingVm: string;
   /** Request body */
   body?: CancelImageImportJobRequest | undefined;
 }
 export interface FetchInventoryProjectsLocationsSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Source. */
   source: string;
   /** If this flag is set to true, the source will be queried instead of using cached results. Using this flag will make the call slower. */
@@ -1864,6 +1918,8 @@ export type FetchStorageInventoryProjectsLocationsSourcesTypeEnum =
   | "DISKS"
   | "SNAPSHOTS";
 export interface FetchStorageInventoryProjectsLocationsSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Source. */
   source: string;
   /** Required. The type of the storage inventory to fetch. */
@@ -1893,12 +1949,16 @@ export interface FetchStorageInventoryResponse {
 /** Request message for 'FinalizeMigration' request. */
 export type FinalizeMigrationRequest = CancelImageImportJobRequest;
 export interface FinalizeMigrationProjectsLocationsSourcesMigratingVmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the MigratingVm. */
   migratingVm: string;
   /** Request body */
   body?: CancelImageImportJobRequest | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -1916,30 +1976,44 @@ export interface Location {
   displayName?: string | undefined;
 }
 export interface GetProjectsLocationsGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The group name. */
   name: string;
 }
 export interface GetProjectsLocationsImageImportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ImageImport name. */
   name: string;
 }
 export interface GetProjectsLocationsImageImportsImageImportJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ImageImportJob name. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Source name. */
   name: string;
 }
 export interface GetProjectsLocationsSourcesDatacenterConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DatacenterConnector. */
   name: string;
 }
 export interface GetProjectsLocationsSourcesDiskMigrationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DiskMigrationJob. */
   name: string;
 }
@@ -1948,20 +2022,28 @@ export type GetProjectsLocationsSourcesMigratingVmsViewEnum =
   | "MIGRATING_VM_VIEW_BASIC"
   | "MIGRATING_VM_VIEW_FULL";
 export interface GetProjectsLocationsSourcesMigratingVmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The level of details of the migrating VM. */
   view?: GetProjectsLocationsSourcesMigratingVmsViewEnum | (string & {}) | undefined;
   /** Required. The name of the MigratingVm. */
   name: string;
 }
 export interface GetProjectsLocationsSourcesMigratingVmsCloneJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the CloneJob. */
   name: string;
 }
 export interface GetProjectsLocationsSourcesMigratingVmsCutoverJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the CutoverJob. */
   name: string;
 }
 export interface GetProjectsLocationsSourcesMigratingVmsReplicationCyclesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ReplicationCycle. */
   name: string;
 }
@@ -1970,16 +2052,22 @@ export type GetProjectsLocationsSourcesUtilizationReportsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetProjectsLocationsSourcesUtilizationReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The level of details of the report. Defaults to FULL */
   view?: GetProjectsLocationsSourcesUtilizationReportsViewEnum | (string & {}) | undefined;
   /** Required. The Utilization Report name. */
   name: string;
 }
 export interface GetProjectsLocationsTargetProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The TargetProject name. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
@@ -2000,6 +2088,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The filter request. */
   filter?: string | undefined;
   /** Optional. The maximum number of groups to return. The service may return fewer than this value. If unspecified, at most 500 groups will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -2022,6 +2112,8 @@ export interface ListGroupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsImageImportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListImageImports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListImageImports` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The filter request (according to AIP-160). */
@@ -2044,6 +2136,8 @@ export interface ListImageImportsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsImageImportsImageImportJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListImageImportJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListImageImportJobs` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The filter request (according to AIP-160). */
@@ -2065,6 +2159,8 @@ export interface ListImageImportJobsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
@@ -2087,6 +2183,8 @@ export interface ListOperationsResponse {
   operations?: OperationList | undefined;
 }
 export interface ListProjectsLocationsSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of sources to return. The service may return fewer than this value. If unspecified, at most 500 sources will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Optional. the order by fields for the result. */
@@ -2109,6 +2207,8 @@ export interface ListSourcesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsSourcesDatacenterConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The filter request. */
   filter?: string | undefined;
   /** Optional. The maximum number of connectors to return. The service may return fewer than this value. If unspecified, at most 500 sources will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -2131,6 +2231,8 @@ export interface ListDatacenterConnectorsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSourcesDiskMigrationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The filter request (according to AIP-160). */
   filter?: string | undefined;
   /** Optional. A page token, received from a previous `ListDiskMigrationJobs` call. Provide this to retrieve the subsequent page. When paginating, all parameters provided to `ListDiskMigrationJobs` except `page_size` must match the call that provided the page token. */
@@ -2157,6 +2259,8 @@ export type ListProjectsLocationsSourcesMigratingVmsViewEnum =
   | "MIGRATING_VM_VIEW_BASIC"
   | "MIGRATING_VM_VIEW_FULL";
 export interface ListProjectsLocationsSourcesMigratingVmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The filter request. */
   filter?: string | undefined;
   /** Optional. the order by fields for the result. */
@@ -2181,6 +2285,8 @@ export interface ListMigratingVmsResponse {
   migratingVms?: MigratingVmList | undefined;
 }
 export interface ListProjectsLocationsSourcesMigratingVmsCloneJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A page token, received from a previous `ListCloneJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCloneJobs` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of source VMs. */
@@ -2202,6 +2308,8 @@ export interface ListCloneJobsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsSourcesMigratingVmsCutoverJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of migrating VMs. */
   parent: string;
   /** Optional. The maximum number of cutover jobs to return. The service may return fewer than this value. If unspecified, at most 500 cutover jobs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -2223,6 +2331,8 @@ export interface ListCutoverJobsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSourcesMigratingVmsReplicationCyclesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A page token, received from a previous `ListReplicationCycles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReplicationCycles` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of ReplicationCycles. */
@@ -2249,6 +2359,8 @@ export type ListProjectsLocationsSourcesUtilizationReportsViewEnum =
   | "BASIC"
   | "FULL";
 export interface ListProjectsLocationsSourcesUtilizationReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The filter request. */
   filter?: string | undefined;
   /** Optional. The level of details of each report. Defaults to BASIC. */
@@ -2273,6 +2385,8 @@ export interface ListUtilizationReportsResponse {
   utilizationReports?: UtilizationReportList | undefined;
 }
 export interface ListProjectsLocationsTargetProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of targets to return. The service may return fewer than this value. If unspecified, at most 500 targets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Required. A page token, received from a previous `ListTargets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTargets` must match the call that provided the page token. */
@@ -2295,6 +2409,8 @@ export interface ListTargetProjectsResponse {
   targetProjects?: TargetProjectList | undefined;
 }
 export interface PatchProjectsLocationsGroupsRequest extends Omit<Group, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The Group name. */
   name: string;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -2303,6 +2419,8 @@ export interface PatchProjectsLocationsGroupsRequest extends Omit<Group, "name">
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsSourcesRequest extends Omit<Source, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Output only. The Source name. */
@@ -2314,6 +2432,8 @@ export interface PatchProjectsLocationsSourcesDiskMigrationJobsRequest extends O
   DiskMigrationJob,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. Identifier. The identifier of the DiskMigrationJob. */
   name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the DiskMigrationJob resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask, then a mask equivalent to all fields that are populated (have a non-empty value), will be implied. */
@@ -2325,6 +2445,8 @@ export interface PatchProjectsLocationsSourcesMigratingVmsRequest extends Omit<
   MigratingVm,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Field mask is used to specify the fields to be overwritten in the MigratingVm resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
@@ -2333,6 +2455,8 @@ export interface PatchProjectsLocationsSourcesMigratingVmsRequest extends Omit<
   name: string;
 }
 export interface PatchProjectsLocationsTargetProjectsRequest extends Omit<TargetProject, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The name of the target project. */
   name: string;
   /** Field mask is used to specify the fields to be overwritten in the TargetProject resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
@@ -2343,6 +2467,8 @@ export interface PatchProjectsLocationsTargetProjectsRequest extends Omit<Target
 /** Request message for 'PauseMigration' request. */
 export type PauseMigrationRequest = CancelImageImportJobRequest;
 export interface PauseMigrationProjectsLocationsSourcesMigratingVmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the MigratingVm. */
   migratingVm: string;
   /** Request body */
@@ -2354,12 +2480,16 @@ export interface RemoveGroupMigrationRequest {
   migratingVm?: string | undefined;
 }
 export interface RemoveGroupMigrationProjectsLocationsGroupsRequest extends RemoveGroupMigrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Group. */
   group: string;
 }
 /** Request message for 'ResumeMigration' request. */
 export type ResumeMigrationRequest = CancelImageImportJobRequest;
 export interface ResumeMigrationProjectsLocationsSourcesMigratingVmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the MigratingVm. */
   migratingVm: string;
   /** Request body */
@@ -2368,6 +2498,8 @@ export interface ResumeMigrationProjectsLocationsSourcesMigratingVmsRequest {
 /** Request message for 'RunDiskMigrationJobRequest' request. */
 export type RunDiskMigrationJobRequest = CancelImageImportJobRequest;
 export interface RunProjectsLocationsSourcesDiskMigrationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the DiskMigrationJob. */
   name: string;
   /** Request body */
@@ -2376,6 +2508,8 @@ export interface RunProjectsLocationsSourcesDiskMigrationJobsRequest {
 /** Request message for 'StartMigrationRequest' request. */
 export type StartMigrationRequest = CancelImageImportJobRequest;
 export interface StartMigrationProjectsLocationsSourcesMigratingVmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the MigratingVm. */
   migratingVm: string;
   /** Request body */
@@ -2387,6 +2521,8 @@ export interface UpgradeApplianceRequest {
   requestId?: string | undefined;
 }
 export interface UpgradeApplianceProjectsLocationsSourcesDatacenterConnectorsRequest extends UpgradeApplianceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The DatacenterConnector name. */
   datacenterConnector: string;
 }
@@ -4014,6 +4150,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             groupId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -4050,6 +4187,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(320, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             imageImportId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -4281,6 +4419,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(423, __c13, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             sourceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -4381,6 +4520,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(483, __c15, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             datacenterConnectorId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -4451,6 +4591,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(580, __c18, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             diskMigrationJobId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -4532,6 +4673,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(855, __c26, 23),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             migratingVmId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5013,6 +5155,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(674, __c21, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             cloneJobId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5034,6 +5177,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(738, __c23, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             cutoverJobId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -5055,6 +5199,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(995, __c31, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             utilizationReportId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -5150,6 +5295,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1056, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             targetProjectId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -5183,6 +5329,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5200,6 +5347,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5217,6 +5365,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5233,6 +5382,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5250,6 +5400,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5267,6 +5418,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5283,6 +5435,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5299,6 +5452,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5316,6 +5470,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5333,6 +5488,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           migratingVm: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5350,6 +5506,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.String.pipe(T.Label()),
           forceRefresh: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5482,6 +5639,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           source: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
           forceRefresh: S.optional(S.Boolean.pipe(T.Query())),
@@ -5518,6 +5676,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           migratingVm: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5535,6 +5694,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5565,6 +5725,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5581,6 +5742,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5597,6 +5759,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5613,6 +5776,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5629,6 +5793,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5645,6 +5810,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5663,6 +5829,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1888, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             group: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5724,6 +5891,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5740,6 +5908,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5757,6 +5926,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5773,6 +5943,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5789,6 +5960,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5805,6 +5977,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5822,6 +5995,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5838,6 +6012,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5867,6 +6042,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5897,6 +6073,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5927,6 +6104,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5950,6 +6128,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5978,6 +6157,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6008,6 +6188,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6038,6 +6219,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -6068,6 +6250,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -6098,6 +6281,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6129,6 +6313,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6157,6 +6342,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -6185,6 +6371,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -6217,6 +6404,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -6248,6 +6436,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6265,6 +6454,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -6297,6 +6487,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6318,6 +6509,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(423, __c13, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6339,6 +6531,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(580, __c18, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -6360,6 +6553,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(855, __c26, 23),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6381,6 +6575,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(1056, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -6400,6 +6595,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           migratingVm: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6419,6 +6615,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(1888, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             group: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6436,6 +6633,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           migratingVm: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6453,6 +6651,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6470,6 +6669,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6487,6 +6687,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           migratingVm: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6512,6 +6713,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(3040, __c95, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datacenterConnector: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6531,6 +6733,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6548,6 +6751,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2272, __c71, 0).pipe(T.HttpBody())),
         }).pipe(

@@ -85,6 +85,8 @@ export class NotFound
   ) {}
 
 export interface AcceptInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the invitation to accept. */
   id: string;
 }
@@ -243,13 +245,18 @@ export interface Course {
   /** Enrollment code to use when joining this course. Specifying this field in a course update mask results in an error. Read-only. */
   enrollmentCode?: string | undefined;
 }
-export interface CreateCoursesRequest extends Course {}
+export interface CreateCoursesRequest extends Course {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Alternative identifier for a course. An alias uniquely identifies a course. It must be unique within one of the following scopes: * domain: A domain-scoped alias is visible to all users within the alias creator's domain and can be created only by a domain admin. A domain-scoped alias is often used when a course has an identifier external to Classroom. * project: A project-scoped alias is visible to any request from an application using the Developer Console project ID that created the alias and can be created by any project. A project-scoped alias is often used when an application has alternative identifiers. A random value can also be used to avoid duplicate courses in the event of transmission failures, as retrying a request will return `ALREADY_EXISTS` if a previous one has succeeded. */
 export interface CourseAlias {
   /** Alias string. The format of the string indicates the desired alias scoping. * `d:` indicates a domain-scoped alias. Example: `d:math_101` * `p:` indicates a project-scoped alias. Example: `p:abc123` This field has a maximum length of 256 characters. */
   alias?: string | undefined;
 }
 export interface CreateCoursesAliasesRequest extends CourseAlias {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course to alias. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
@@ -338,6 +345,8 @@ export interface Announcement {
   id?: string | undefined;
 }
 export interface CreateCoursesAnnouncementsRequest extends Omit<Announcement, "courseId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
@@ -411,6 +420,8 @@ export interface CreateCoursesAnnouncementsAddOnAttachmentsRequest extends Omit<
   AddOnAttachment,
   "itemId" | "postId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. This authorization token is required for in-Classroom attachment creation but optional for partner-first attachment creation. Returns an error if not provided for partner-first attachment creation and the developer projects that created the attachment and its parent stream item do not match. */
   addOnToken?: string | Redacted.Redacted<string> | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which to create the attachment. This field is required, but is not marked as such while we are migrating from post_id. */
@@ -500,6 +511,8 @@ export interface CourseWork {
   maxPoints?: number | undefined;
 }
 export interface CreateCoursesCourseWorkRequest extends Omit<CourseWork, "courseId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
@@ -507,6 +520,8 @@ export interface CreateCoursesCourseWorkAddOnAttachmentsRequest extends Omit<
   AddOnAttachment,
   "itemId" | "postId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which to create the attachment. This field is required, but is not marked as such while we are migrating from post_id. */
@@ -560,6 +575,8 @@ export interface CreateCoursesCourseWorkMaterialsRequest extends Omit<
   CourseWorkMaterial,
   "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
@@ -567,6 +584,8 @@ export interface CreateCoursesCourseWorkMaterialsAddOnAttachmentsRequest extends
   AddOnAttachment,
   "itemId" | "postId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which to create the attachment. This field is required, but is not marked as such while we are migrating from post_id. */
   itemId: string;
   /** Optional. Deprecated, use `item_id` instead. */
@@ -621,6 +640,8 @@ export interface CreateCoursesCourseWorkRubricsRequest extends Omit<
   Rubric,
   "courseWorkId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course work. */
   courseWorkId: string;
   /** Required. Identifier of the course. */
@@ -630,6 +651,8 @@ export interface CreateCoursesPostsAddOnAttachmentsRequest extends Omit<
   AddOnAttachment,
   "itemId" | "postId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Deprecated, use `item_id` instead. */
   postId: string;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which to create the attachment. This field is required, but is not marked as such while we are migrating from post_id. */
@@ -649,6 +672,8 @@ export interface StudentGroup {
   id?: string | undefined;
 }
 export interface CreateCoursesStudentGroupsRequest extends Omit<StudentGroup, "courseId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the course. */
   courseId: string;
 }
@@ -665,6 +690,8 @@ export interface CreateCoursesStudentGroupsStudentGroupMembersRequest extends Om
   StudentGroupMember,
   "courseId" | "studentGroupId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the course. */
   courseId: string;
   /** Required. The identifier of the student group. */
@@ -713,6 +740,8 @@ export interface Student {
   studentWorkFolder?: DriveFolder | undefined;
 }
 export interface CreateCoursesStudentsRequest extends Omit<Student, "courseId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course to create the student in. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Enrollment code of the course to create the student in. This code is required if userId corresponds to the requesting user; it may be omitted if the requesting user has administrative permissions to create students for any user. */
@@ -728,6 +757,8 @@ export interface Teacher {
   courseId?: string | undefined;
 }
 export interface CreateCoursesTeachersRequest extends Omit<Teacher, "courseId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
@@ -743,6 +774,8 @@ export interface Topic {
   courseId?: string | undefined;
 }
 export interface CreateCoursesTopicsRequest extends Omit<Topic, "courseId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
@@ -758,7 +791,10 @@ export interface Invitation {
   /** Role to invite the user to have. Must not be `COURSE_ROLE_UNSPECIFIED`. */
   role?: InvitationRoleEnum | (string & {}) | undefined;
 }
-export interface CreateInvitationsRequest extends Invitation {}
+export interface CreateInvitationsRequest extends Invitation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A reference to a Cloud Pub/Sub topic. To register for notifications, the owner of the topic must grant `classroom-notifications@system.gserviceaccount.com` the `projects.topics.publish` permission. */
 export interface CloudPubsubTopic {
   /** The `name` field of a Cloud Pub/Sub [Topic](https://cloud.google.com/pubsub/docs/reference/rest/v1/projects.topics#Topic). */
@@ -799,7 +835,10 @@ export interface Registration {
   /** Specification for the class of notifications that Classroom should deliver to the destination. */
   feed?: Feed | undefined;
 }
-export interface CreateRegistrationsRequest extends Registration {}
+export interface CreateRegistrationsRequest extends Registration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GuardianInvitationStateEnum =
   | "GUARDIAN_INVITATION_STATE_UNSPECIFIED"
   | "PENDING"
@@ -821,26 +860,36 @@ export interface CreateUserProfilesGuardianInvitationsRequest extends Omit<
   GuardianInvitation,
   "studentId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the student (in standard format) */
   studentId: string;
 }
 export interface DeleteCoursesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course to delete. This identifier can be either the Classroom-assigned identifier or an alias. */
   id: string;
 }
 export interface DeleteCoursesAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Alias to delete. This may not be the Classroom-assigned identifier. */
   alias: string;
   /** Identifier of the course whose alias should be deleted. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
 export interface DeleteCoursesAnnouncementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the announcement to delete. This identifier is a Classroom-assigned identifier. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
 export interface DeleteCoursesAnnouncementsAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Required. Identifier of the attachment. */
@@ -851,12 +900,16 @@ export interface DeleteCoursesAnnouncementsAddOnAttachmentsRequest {
   postId?: string | undefined;
 }
 export interface DeleteCoursesCourseWorkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Identifier of the course work to delete. This identifier is a Classroom-assigned identifier. */
   id: string;
 }
 export interface DeleteCoursesCourseWorkAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Required. Identifier of the attachment. */
@@ -867,12 +920,16 @@ export interface DeleteCoursesCourseWorkAddOnAttachmentsRequest {
   postId?: string | undefined;
 }
 export interface DeleteCoursesCourseWorkMaterialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Identifier of the course work material to delete. This identifier is a Classroom-assigned identifier. */
   id: string;
 }
 export interface DeleteCoursesCourseWorkMaterialsAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the attachment. */
   attachmentId: string;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. This field is required, but is not marked as such while we are migrating from post_id. */
@@ -883,6 +940,8 @@ export interface DeleteCoursesCourseWorkMaterialsAddOnAttachmentsRequest {
   courseId: string;
 }
 export interface DeleteCoursesCourseWorkRubricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course work. */
   courseWorkId: string;
   /** Required. Identifier of the course. */
@@ -891,6 +950,8 @@ export interface DeleteCoursesCourseWorkRubricsRequest {
   id: string;
 }
 export interface DeleteCoursesPostsAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Required. Identifier of the attachment. */
@@ -901,12 +962,16 @@ export interface DeleteCoursesPostsAddOnAttachmentsRequest {
   itemId?: string | undefined;
 }
 export interface DeleteCoursesStudentGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the student group to delete. */
   id: string;
   /** Required. The identifier of the course containing the student group to delete. */
   courseId: string;
 }
 export interface DeleteCoursesStudentGroupsStudentGroupMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the course containing the relevant student group. */
   courseId: string;
   /** Required. The identifier of the student group member to delete. */
@@ -915,38 +980,52 @@ export interface DeleteCoursesStudentGroupsStudentGroupMembersRequest {
   studentGroupId: string;
 }
 export interface DeleteCoursesStudentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the student to delete. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user */
   userId: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
 export interface DeleteCoursesTeachersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Identifier of the teacher to delete. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user */
   userId: string;
 }
 export interface DeleteCoursesTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the topic to delete. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
 export interface DeleteInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the invitation to delete. */
   id: string;
 }
 export interface DeleteRegistrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `registration_id` of the `Registration` to be deleted. */
   registrationId: string;
 }
 export interface DeleteUserProfilesGuardiansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The student whose guardian is to be deleted. One of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user */
   studentId: string;
   /** The `id` field from a `Guardian`. */
   guardianId: string;
 }
 export interface GetAddOnContextCoursesAnnouncementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. The authorization token is required when neither of the following is true: * The add-on has attachments on the post. * The developer project issuing the request is the same project that created the post. */
   addOnToken?: string | Redacted.Redacted<string> | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. This field is required, but is not marked as such while we are migrating from post_id. */
@@ -981,6 +1060,8 @@ export interface AddOnContext {
   courseId?: string | undefined;
 }
 export interface GetAddOnContextCoursesCourseWorkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. The authorization token is required when neither of the following is true: * The add-on has attachments on the post. * The developer project issuing the request is the same project that created the post. */
   addOnToken?: string | Redacted.Redacted<string> | undefined;
   /** Required. Identifier of the course. */
@@ -993,6 +1074,8 @@ export interface GetAddOnContextCoursesCourseWorkRequest {
   postId?: string | undefined;
 }
 export interface GetAddOnContextCoursesCourseWorkMaterialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The identifier of the attachment. This field is required for all requests except when the user is in the [Attachment Discovery iframe](https://developers.google.com/workspace/classroom/add-ons/get-started/iframes/attachment-discovery-iframe). */
   attachmentId?: string | undefined;
   /** Required. Identifier of the course. */
@@ -1005,6 +1088,8 @@ export interface GetAddOnContextCoursesCourseWorkMaterialsRequest {
   addOnToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetAddOnContextCoursesPostsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. The authorization token is required when neither of the following is true: * The add-on has attachments on the post. * The developer project issuing the request is the same project that created the post. */
   addOnToken?: string | Redacted.Redacted<string> | undefined;
   /** Optional. Deprecated, use `item_id` instead. */
@@ -1017,16 +1102,22 @@ export interface GetAddOnContextCoursesPostsRequest {
   attachmentId?: string | undefined;
 }
 export interface GetCoursesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course to return. This identifier can be either the Classroom-assigned identifier or an alias. */
   id: string;
 }
 export interface GetCoursesAnnouncementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the announcement. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
 export interface GetCoursesAnnouncementsAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. This field is required, but is not marked as such while we are migrating from post_id. */
@@ -1037,12 +1128,16 @@ export interface GetCoursesAnnouncementsAddOnAttachmentsRequest {
   postId?: string | undefined;
 }
 export interface GetCoursesCourseWorkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course work. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
 export interface GetCoursesCourseWorkAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. This field is required, but is not marked as such while we are migrating from post_id. */
   itemId: string;
   /** Required. Identifier of the attachment. */
@@ -1053,6 +1148,8 @@ export interface GetCoursesCourseWorkAddOnAttachmentsRequest {
   courseId: string;
 }
 export interface GetCoursesCourseWorkAddOnAttachmentsStudentSubmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the attachment. */
   attachmentId: string;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. This field is required, but is not marked as such while we are migrating from post_id. */
@@ -1088,12 +1185,16 @@ export interface AddOnAttachmentStudentSubmission {
   courseWorkSubmissionId?: string | undefined;
 }
 export interface GetCoursesCourseWorkMaterialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course work material. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
 export interface GetCoursesCourseWorkMaterialsAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. This field is required, but is not marked as such while we are migrating from post_id. */
   itemId: string;
   /** Optional. Deprecated, use `item_id` instead. */
@@ -1104,6 +1205,8 @@ export interface GetCoursesCourseWorkMaterialsAddOnAttachmentsRequest {
   attachmentId: string;
 }
 export interface GetCoursesCourseWorkRubricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the rubric. */
   id: string;
   /** Required. Identifier of the course. */
@@ -1112,6 +1215,8 @@ export interface GetCoursesCourseWorkRubricsRequest {
   courseWorkId: string;
 }
 export interface GetCoursesCourseWorkStudentSubmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course work. */
   courseWorkId: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -1252,6 +1357,8 @@ export interface StudentSubmission {
   updateTime?: string | undefined;
 }
 export interface GetCoursesPostsAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Required. Identifier of the attachment. */
@@ -1262,6 +1369,8 @@ export interface GetCoursesPostsAddOnAttachmentsRequest {
   itemId?: string | undefined;
 }
 export interface GetCoursesPostsAddOnAttachmentsStudentSubmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the attachment. */
   attachmentId: string;
   /** Required. Identifier of the course. */
@@ -1274,24 +1383,32 @@ export interface GetCoursesPostsAddOnAttachmentsStudentSubmissionsRequest {
   submissionId: string;
 }
 export interface GetCoursesStudentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the student to return. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user */
   userId: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
 }
 export interface GetCoursesTeachersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Identifier of the teacher to return. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user */
   userId: string;
 }
 export interface GetCoursesTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. */
   courseId: string;
   /** Identifier of the topic. */
   id: string;
 }
 export interface GetGradingPeriodSettingsCoursesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the course. */
   courseId: string;
 }
@@ -1315,20 +1432,28 @@ export interface GradingPeriodSettings {
   gradingPeriods?: GradingPeriodList | undefined;
 }
 export interface GetInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the invitation to return. */
   id: string;
 }
 export interface GetUserProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the profile to return. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user */
   userId: string;
 }
 export interface GetUserProfilesGuardianInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `id` field of the `GuardianInvitation` being requested. */
   invitationId: string;
   /** The ID of the student whose guardian invitation is being requested. */
   studentId: string;
 }
 export interface GetUserProfilesGuardiansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `id` field from a `Guardian`. */
   guardianId: string;
   /** The student whose guardian is being requested. One of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user */
@@ -1354,6 +1479,8 @@ export type ListCoursesCourseStatesEnum =
   | "SUSPENDED";
 export type ListCoursesCourseStatesEnumList = Array<ListCoursesCourseStatesEnum | (string & {})>;
 export interface ListCoursesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Restricts returned courses to those having a student with the specified identifier. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user If specified, `teacher_id` must be empty. */
   studentId?: string | undefined;
   /** Restricts returned courses to those in one of the specified states. If unspecified, Courses in any state are returned. */
@@ -1374,6 +1501,8 @@ export interface ListCoursesResponse {
   courses?: CourseList | undefined;
 }
 export interface ListCoursesAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Maximum number of items to return. Zero or unspecified indicates that the server may assign a maximum. The server may return fewer than the specified number of results. */
@@ -1398,6 +1527,8 @@ export type ListCoursesAnnouncementsAnnouncementStatesEnumList = Array<
   ListCoursesAnnouncementsAnnouncementStatesEnum | (string & {})
 >;
 export interface ListCoursesAnnouncementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of items to return. Zero or unspecified indicates that the server may assign a maximum. The server may return fewer than the specified number of results. */
   pageSize?: number | undefined;
   /** Optional sort ordering for results. A comma-separated list of fields with an optional sort direction keyword. Supported field is `updateTime`. Supported direction keywords are `asc` and `desc`. If not specified, `updateTime desc` is the default behavior. Examples: `updateTime asc`, `updateTime` */
@@ -1418,6 +1549,8 @@ export interface ListAnnouncementsResponse {
   announcements?: AnnouncementList | undefined;
 }
 export interface ListCoursesAnnouncementsAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` whose attachments should be enumerated. This field is required, but is not marked as such while we are migrating from post_id. */
   itemId: string;
   /** Optional. Identifier of the post under the course whose attachments to enumerate. Deprecated, use `item_id` instead. */
@@ -1446,6 +1579,8 @@ export type ListCoursesCourseWorkCourseWorkStatesEnumList = Array<
   ListCoursesCourseWorkCourseWorkStatesEnum | (string & {})
 >;
 export interface ListCoursesCourseWorkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of items to return. Zero or unspecified indicates that the server may assign a maximum. The server may return fewer than the specified number of results. */
   pageSize?: number | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -1466,6 +1601,8 @@ export interface ListCourseWorkResponse {
   courseWork?: CourseWorkList | undefined;
 }
 export interface ListCoursesCourseWorkAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListAddOnAttachments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAddOnAttachments` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. Identifier of the course. */
@@ -1478,6 +1615,8 @@ export interface ListCoursesCourseWorkAddOnAttachmentsRequest {
   pageSize?: number | undefined;
 }
 export interface ListCoursesCourseWorkAddOnAttachmentsStudentSubmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the `CourseWork` under which the attachment is attached. */
   itemId: string;
   /** Optional. A page token, received from a previous `ListAddOnAttachmentStudentSubmissions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAddOnAttachmentStudentSubmissions` must match the call that provided the page token. */
@@ -1506,6 +1645,8 @@ export type ListCoursesCourseWorkMaterialsCourseWorkMaterialStatesEnumList = Arr
   ListCoursesCourseWorkMaterialsCourseWorkMaterialStatesEnum | (string & {})
 >;
 export interface ListCoursesCourseWorkMaterialsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional filtering for course work material with at least one Drive material whose ID matches the provided string. If `material_link` is also specified, course work material must have materials matching both filters. */
   materialDriveId?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -1532,6 +1673,8 @@ export interface ListCourseWorkMaterialResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCoursesCourseWorkMaterialsAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of attachments to return. The service may return fewer than this value. If unspecified, at most 20 attachments will be returned. The maximum value is 20; values above 20 will be coerced to 20. */
   pageSize?: number | undefined;
   /** Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` whose attachments should be enumerated. This field is required, but is not marked as such while we are migrating from post_id. */
@@ -1544,6 +1687,8 @@ export interface ListCoursesCourseWorkMaterialsAddOnAttachmentsRequest {
   pageToken?: string | undefined;
 }
 export interface ListCoursesCourseWorkRubricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. The list request must be otherwise identical to the one that resulted in this token. */
   pageToken?: string | undefined;
   /** Required. Identifier of the course work. */
@@ -1576,6 +1721,8 @@ export type ListCoursesCourseWorkStudentSubmissionsStatesEnumList = Array<
   ListCoursesCourseWorkStudentSubmissionsStatesEnum | (string & {})
 >;
 export interface ListCoursesCourseWorkStudentSubmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional argument to restrict returned student work to those owned by the student with the specified identifier. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user */
   userId?: string | undefined;
   /** nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. The list request must be otherwise identical to the one that resulted in this token. */
@@ -1600,6 +1747,8 @@ export interface ListStudentSubmissionsResponse {
   studentSubmissions?: StudentSubmissionList | undefined;
 }
 export interface ListCoursesPostsAddOnAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of attachments to return. The service may return fewer than this value. If unspecified, at most 20 attachments will be returned. The maximum value is 20; values above 20 will be coerced to 20. */
   pageSize?: number | undefined;
   /** Optional. Identifier of the post under the course whose attachments to enumerate. Deprecated, use `item_id` instead. */
@@ -1612,6 +1761,8 @@ export interface ListCoursesPostsAddOnAttachmentsRequest {
   courseId: string;
 }
 export interface ListCoursesStudentGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. The list request must be otherwise identical to the one that resulted in this token. */
   pageToken?: string | undefined;
   /** Maximum number of items to return. Zero or unspecified indicates that the server may assign a maximum, which is currently set to 75 items. The server may return fewer than the specified number of results. */
@@ -1628,6 +1779,8 @@ export interface ListStudentGroupsResponse {
   studentGroups?: StudentGroupList | undefined;
 }
 export interface ListCoursesStudentGroupsStudentGroupMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. The list request must be otherwise identical to the one that resulted in this token. */
   pageToken?: string | undefined;
   /** Required. The identifier of the course. */
@@ -1646,6 +1799,8 @@ export interface ListStudentGroupMembersResponse {
   studentGroupMembers?: StudentGroupMemberList | undefined;
 }
 export interface ListCoursesStudentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. The list request must be otherwise identical to the one that resulted in this token. */
   pageToken?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -1662,6 +1817,8 @@ export interface ListStudentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCoursesTeachersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. The list request must be otherwise identical to the one that resulted in this token. */
   pageToken?: string | undefined;
   /** Maximum number of items to return. The default is 30 if unspecified or `0`. The server may return fewer than the specified number of results. */
@@ -1678,6 +1835,8 @@ export interface ListTeachersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCoursesTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Maximum number of items to return. Zero or unspecified indicates that the server may assign a maximum. The server may return fewer than the specified number of results. */
@@ -1694,6 +1853,8 @@ export interface ListTopicResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. The list request must be otherwise identical to the one that resulted in this token. */
   pageToken?: string | undefined;
   /** Restricts returned invitations to those for a specific user. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user */
@@ -1719,6 +1880,8 @@ export type ListUserProfilesGuardianInvitationsStatesEnumList = Array<
   ListUserProfilesGuardianInvitationsStatesEnum | (string & {})
 >;
 export interface ListUserProfilesGuardianInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If specified, only results with the specified `invited_email_address` are returned. */
   invitedEmailAddress?: string | undefined;
   /** The ID of the student whose guardian invitations are to be returned. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user * the string literal `"-"`, indicating that results should be returned for all students that the requesting user is permitted to view guardian invitations. */
@@ -1739,6 +1902,8 @@ export interface ListGuardianInvitationsResponse {
   guardianInvitations?: GuardianInvitationList | undefined;
 }
 export interface ListUserProfilesGuardiansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Filter results by the student who the guardian is linked to. The identifier can be one of the following: * the numeric identifier for the user * the email address of the user * the string literal `"me"`, indicating the requesting user * the string literal `"-"`, indicating that results should be returned for all students that the requesting user has access to view. */
   studentId: string;
   /** Filter results by the email address that the original invitation was sent to, resulting in this guardian link. This filter can only be used by domain administrators. */
@@ -1775,6 +1940,8 @@ export interface ModifyAnnouncementAssigneesRequest {
   modifyIndividualStudentsOptions?: ModifyIndividualStudentsOptions | undefined;
 }
 export interface ModifyAssigneesCoursesAnnouncementsRequest extends ModifyAnnouncementAssigneesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the announcement. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -1792,6 +1959,8 @@ export interface ModifyCourseWorkAssigneesRequest {
   assigneeMode?: ModifyCourseWorkAssigneesRequestAssigneeModeEnum | (string & {}) | undefined;
 }
 export interface ModifyAssigneesCoursesCourseWorkRequest extends ModifyCourseWorkAssigneesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the coursework. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -1803,6 +1972,8 @@ export interface ModifyAttachmentsRequest {
   addAttachments?: AttachmentList | undefined;
 }
 export interface ModifyAttachmentsCoursesCourseWorkStudentSubmissionsRequest extends ModifyAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course work. */
   courseWorkId: string;
   /** Identifier of the student submission. */
@@ -1811,12 +1982,16 @@ export interface ModifyAttachmentsCoursesCourseWorkStudentSubmissionsRequest ext
   courseId: string;
 }
 export interface PatchCoursesRequest extends Omit<Course, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Mask that identifies which fields on the course to update. This field is required to do an update. The update will fail if invalid fields are specified. The following fields are valid: * `courseState` * `description` * `descriptionHeading` * `name` * `ownerId` * `room` * `section` * `subject` * `learningStandardSettings` * `levels` Note: patches to ownerId are treated as being effective immediately, but in practice it may take some time for the ownership transfer of all affected resources to complete. When set in a query parameter, this field should be specified as `updateMask=,,...` */
   updateMask?: string | undefined;
   /** Identifier of the course to update. This identifier can be either the Classroom-assigned identifier or an alias. */
   id: string;
 }
 export interface PatchCoursesAnnouncementsRequest extends Omit<Announcement, "courseId" | "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Mask that identifies which fields on the announcement to update. This field is required to do an update. The update fails if invalid fields are specified. If a field supports empty values, it can be cleared by specifying it in the update mask and not in the Announcement object. If a field that does not support empty values is included in the update mask and not set in the Announcement object, an `INVALID_ARGUMENT` error is returned. The following fields may be specified by teachers: * `text` * `state` * `scheduled_time` */
@@ -1828,6 +2003,8 @@ export interface PatchCoursesAnnouncementsAddOnAttachmentsRequest extends Omit<
   AddOnAttachment,
   "itemId" | "postId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the attachment. */
   attachmentId: string;
   /** Required. Identifier of the course. */
@@ -1840,6 +2017,8 @@ export interface PatchCoursesAnnouncementsAddOnAttachmentsRequest extends Omit<
   updateMask?: string | undefined;
 }
 export interface PatchCoursesCourseWorkRequest extends Omit<CourseWork, "courseId" | "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Mask that identifies which fields on the course work to update. This field is required to do an update. The update fails if invalid fields are specified. If a field supports empty values, it can be cleared by specifying it in the update mask and not in the `CourseWork` object. If a field that does not support empty values is included in the update mask and not set in the `CourseWork` object, an `INVALID_ARGUMENT` error is returned. The following fields may be specified by teachers: * `title` * `description` * `state` * `due_date` * `due_time` * `max_points` * `scheduled_time` * `submission_modification_mode` * `topic_id` * `grading_period_id` * `learning_goals` */
@@ -1851,6 +2030,8 @@ export interface PatchCoursesCourseWorkAddOnAttachmentsRequest extends Omit<
   AddOnAttachment,
   "itemId" | "postId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the post under which the attachment is attached. */
   itemId: string;
   /** Required. Identifier of the post under which the attachment is attached. */
@@ -1863,6 +2044,8 @@ export interface PatchCoursesCourseWorkAddOnAttachmentsRequest extends Omit<
   updateMask?: string | undefined;
 }
 export interface PatchCoursesCourseWorkAddOnAttachmentsStudentSubmissionsRequest extends AddOnAttachmentStudentSubmission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the attachment. */
   attachmentId: string;
   /** Required. Identifier of the course. */
@@ -1880,6 +2063,8 @@ export interface PatchCoursesCourseWorkMaterialsRequest extends Omit<
   CourseWorkMaterial,
   "id" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course work material. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -1891,6 +2076,8 @@ export interface PatchCoursesCourseWorkMaterialsAddOnAttachmentsRequest extends 
   AddOnAttachment,
   "itemId" | "postId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Required. Identifier of the attachment. */
@@ -1906,6 +2093,8 @@ export interface PatchCoursesCourseWorkRubricsRequest extends Omit<
   Rubric,
   "id" | "courseWorkId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Optional. Mask that identifies which fields on the rubric to update. This field is required to do an update. The update fails if invalid fields are specified. There are multiple options to define the criteria of a rubric: the `source_spreadsheet_id` and the `criteria` list. Only one of these can be used at a time to define a rubric. The rubric `criteria` list is fully replaced by the rubric criteria specified in the update request. For example, if a criterion or level is missing from the request, it is deleted. New criteria and levels are added and an ID is assigned. Existing criteria and levels retain the previously assigned ID if the ID is specified in the request. The following fields can be specified by teachers: * `criteria` * `source_spreadsheet_id` */
@@ -1919,6 +2108,8 @@ export interface PatchCoursesCourseWorkStudentSubmissionsRequest extends Omit<
   StudentSubmission,
   "id" | "courseWorkId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the student submission. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -1932,6 +2123,8 @@ export interface PatchCoursesPostsAddOnAttachmentsRequest extends Omit<
   AddOnAttachment,
   "itemId" | "postId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the course. */
   courseId: string;
   /** Required. Identifier of the post under which the attachment is attached. */
@@ -1944,6 +2137,8 @@ export interface PatchCoursesPostsAddOnAttachmentsRequest extends Omit<
   attachmentId: string;
 }
 export interface PatchCoursesPostsAddOnAttachmentsStudentSubmissionsRequest extends AddOnAttachmentStudentSubmission {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the student's submission. */
   submissionId: string;
   /** Optional. Deprecated, use `item_id` instead. */
@@ -1958,6 +2153,8 @@ export interface PatchCoursesPostsAddOnAttachmentsStudentSubmissionsRequest exte
   courseId: string;
 }
 export interface PatchCoursesStudentGroupsRequest extends Omit<StudentGroup, "courseId" | "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier of the student group. */
   id: string;
   /** Required. Mask that identifies which fields on the student group to update. This field is required to do an update. The update fails if invalid fields are specified. The following fields can be specified by teachers: * `title` */
@@ -1966,6 +2163,8 @@ export interface PatchCoursesStudentGroupsRequest extends Omit<StudentGroup, "co
   courseId: string;
 }
 export interface PatchCoursesTopicsRequest extends Omit<Topic, "courseId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the topic. */
   id: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -1977,6 +2176,8 @@ export interface PatchUserProfilesGuardianInvitationsRequest extends Omit<
   GuardianInvitation,
   "invitationId" | "studentId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `id` field of the `GuardianInvitation` to be modified. */
   invitationId: string;
   /** Mask that identifies which fields on the course to update. This field is required to do an update. The update fails if invalid fields are specified. The following fields are valid: * `state` When set in a query parameter, this field should be specified as `updateMask=,,...` */
@@ -1987,6 +2188,8 @@ export interface PatchUserProfilesGuardianInvitationsRequest extends Omit<
 /** Request to reclaim a student submission. */
 export type ReclaimStudentSubmissionRequest = TeacherContext;
 export interface ReclaimCoursesCourseWorkStudentSubmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Identifier of the course work. */
@@ -1999,6 +2202,8 @@ export interface ReclaimCoursesCourseWorkStudentSubmissionsRequest {
 /** Request to return a student submission. */
 export type ReturnStudentSubmissionRequest = TeacherContext;
 export interface ReturnCoursesCourseWorkStudentSubmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course work. */
   courseWorkId: string;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
@@ -2011,6 +2216,8 @@ export interface ReturnCoursesCourseWorkStudentSubmissionsRequest {
 /** Request to turn in a student submission. */
 export type TurnInStudentSubmissionRequest = TeacherContext;
 export interface TurnInCoursesCourseWorkStudentSubmissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. */
   courseId: string;
   /** Identifier of the student submission. */
@@ -2021,10 +2228,14 @@ export interface TurnInCoursesCourseWorkStudentSubmissionsRequest {
   body?: TeacherContext | undefined;
 }
 export interface UpdateCoursesRequest extends Omit<Course, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier of the course to update. This identifier can be either the Classroom-assigned identifier or an alias. */
   id: string;
 }
 export interface UpdateGradingPeriodSettingsCoursesRequest extends GradingPeriodSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier of the course. */
   courseId: string;
   /** Mask that identifies which fields in the GradingPeriodSettings to update. The GradingPeriodSettings `grading_periods` list will be fully replaced by the grading periods specified in the update request. For example: * Grading periods included in the list without an ID are considered additions, and a new ID will be assigned when the request is made. * Grading periods that currently exist, but are missing from the request will be considered deletions. * Grading periods with an existing ID and modified data are considered edits. Unmodified data will be left as is. * Grading periods included with an unknown ID will result in an error. The following fields may be specified: * `grading_periods` * `apply_to_existing_coursework` */
@@ -2034,6 +2245,8 @@ export interface UpdateRubricCoursesCourseWorkRequest extends Omit<
   Rubric,
   "id" | "courseWorkId" | "courseId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Mask that identifies which fields on the rubric to update. This field is required to do an update. The update fails if invalid fields are specified. There are multiple options to define the criteria of a rubric: the `source_spreadsheet_id` and the `criteria` list. Only one of these can be used at a time to define a rubric. The rubric `criteria` list is fully replaced by the rubric criteria specified in the update request. For example, if a criterion or level is missing from the request, it is deleted. New criteria and levels are added and an ID is assigned. Existing criteria and levels retain the previously assigned ID if the ID is specified in the request. The following fields can be specified by teachers: * `criteria` * `source_spreadsheet_id` */
   updateMask?: string | undefined;
   /** Required. Identifier of the course work. */
@@ -4256,6 +4469,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1747, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
             itemId: S.String.pipe(T.Label()),
             postId: S.optional(S.String.pipe(T.Query())),
@@ -4278,6 +4492,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(272, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
@@ -4299,6 +4514,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(416, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             courseId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -4320,6 +4536,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(496, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             invitationId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             studentId: S.String.pipe(T.Label()),
@@ -4339,6 +4556,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           courseWorkId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
@@ -4358,6 +4576,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseWorkId: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
@@ -4377,6 +4596,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           courseWorkId: S.String.pipe(T.Label()),
@@ -4398,6 +4618,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(1014, __c63, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4417,6 +4638,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(1314, __c82, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4437,6 +4659,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(228, __c14, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             courseWorkId: S.String.pipe(T.Label()),
             id: S.optional(S.String.pipe(T.Query())),
@@ -4459,6 +4682,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(176, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4501,6 +4725,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(1747, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             itemId: S.String.pipe(T.Label()),
             postId: S.optional(S.String.pipe(T.Query())),
             addOnToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
@@ -4523,6 +4748,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(228, __c14, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseWorkId: S.String.pipe(T.Label()),
             courseId: S.String.pipe(T.Label()),
           }),
@@ -4581,6 +4807,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(1747, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             postId: S.String.pipe(T.Label()),
             itemId: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
@@ -4603,6 +4830,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(272, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4634,6 +4862,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(304, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
             studentGroupId: S.String.pipe(T.Label()),
           }),
@@ -4666,6 +4895,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(352, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
             enrollmentCode: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4730,6 +4960,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(384, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4761,6 +4992,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(416, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4790,7 +5022,12 @@ function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(448, __c28, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(448, __c28, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/invitations",
@@ -4846,7 +5083,12 @@ function __c29(j: number): any {
       ).annotate({ identifier: "Registration" });
     case 4:
       return S.suspend(() =>
-        S.Extend(__S(467, __c29, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(467, __c29, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/registrations",
@@ -4863,6 +5105,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(496, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             studentId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4894,6 +5137,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4910,6 +5154,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           alias: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4927,6 +5172,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4944,6 +5190,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
           itemId: S.String.pipe(T.Label()),
@@ -4963,6 +5210,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -4980,6 +5228,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
           itemId: S.String.pipe(T.Label()),
@@ -4999,6 +5248,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -5016,6 +5266,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           attachmentId: S.String.pipe(T.Label()),
           itemId: S.String.pipe(T.Label()),
           postId: S.optional(S.String.pipe(T.Query())),
@@ -5035,6 +5286,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseWorkId: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
@@ -5053,6 +5305,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
@@ -5072,6 +5325,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5089,6 +5343,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
           studentGroupId: S.String.pipe(T.Label()),
@@ -5107,6 +5362,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5124,6 +5380,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5141,6 +5398,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5158,6 +5416,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5174,6 +5433,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           registrationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5190,6 +5450,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5212,6 +5473,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           studentId: S.String.pipe(T.Label()),
           guardianId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5229,6 +5491,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           addOnToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           itemId: S.String.pipe(T.Label()),
           postId: S.optional(S.String.pipe(T.Query())),
@@ -5270,6 +5533,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           addOnToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           courseId: S.String.pipe(T.Label()),
           attachmentId: S.optional(S.String.pipe(T.Query())),
@@ -5290,6 +5554,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           attachmentId: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           itemId: S.String.pipe(T.Label()),
@@ -5310,6 +5575,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           addOnToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           postId: S.String.pipe(T.Label()),
           itemId: S.optional(S.String.pipe(T.Query())),
@@ -5330,6 +5596,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5346,6 +5613,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5363,6 +5631,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           itemId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
@@ -5382,6 +5651,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5399,6 +5669,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           itemId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
           postId: S.optional(S.String.pipe(T.Query())),
@@ -5417,7 +5688,12 @@ function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(1014, __c63, 6), S.Struct({})).pipe(
+        S.Extend(
+          __S(1014, __c63, 6),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/courses",
@@ -5547,6 +5823,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           attachmentId: S.String.pipe(T.Label()),
           itemId: S.String.pipe(T.Label()),
           postId: S.optional(S.String.pipe(T.Query())),
@@ -5581,6 +5858,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5598,6 +5876,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           itemId: S.String.pipe(T.Label()),
           postId: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
@@ -5617,6 +5896,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
           courseWorkId: S.String.pipe(T.Label()),
@@ -5635,6 +5915,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseWorkId: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
@@ -5741,6 +6022,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
@@ -5760,6 +6042,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           attachmentId: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
@@ -5780,6 +6063,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5797,6 +6081,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5814,6 +6099,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -5833,6 +6119,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(1280, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5860,6 +6147,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5898,6 +6186,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5914,6 +6203,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5930,6 +6220,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           invitationId: S.String.pipe(T.Label()),
           studentId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5947,6 +6238,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           guardianId: S.String.pipe(T.Label()),
           studentId: S.String.pipe(T.Label()),
         }).pipe(
@@ -5977,6 +6269,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           studentId: S.optional(S.String.pipe(T.Query())),
           courseStates: S.optional(__S(1424, __c89, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6012,6 +6305,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6039,6 +6333,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           announcementStates: S.optional(__S(1424, __c89, 0).pipe(T.Query())),
@@ -6068,6 +6363,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           itemId: S.String.pipe(T.Label()),
           postId: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
@@ -6101,6 +6397,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           courseWorkStates: S.optional(__S(1424, __c89, 0).pipe(T.Query())),
@@ -6132,6 +6429,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(1536, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6218,6 +6516,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           itemId: S.String.pipe(T.Label()),
@@ -6238,6 +6537,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           itemId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           attachmentId: S.String.pipe(T.Label()),
@@ -6267,6 +6567,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           materialDriveId: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           materialLink: S.optional(S.String.pipe(T.Query())),
@@ -6298,6 +6599,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           itemId: S.String.pipe(T.Label()),
           postId: S.optional(S.String.pipe(T.Query())),
@@ -6318,6 +6620,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           courseWorkId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6346,6 +6649,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           courseWorkId: S.String.pipe(T.Label()),
@@ -6377,6 +6681,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           postId: S.String.pipe(T.Label()),
           itemId: S.optional(S.String.pipe(T.Query())),
@@ -6397,6 +6702,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
@@ -6424,6 +6730,7 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           studentGroupId: S.String.pipe(T.Label()),
@@ -6452,6 +6759,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6481,6 +6789,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(1747, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             addOnToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
             itemId: S.String.pipe(T.Label()),
             postId: S.optional(S.String.pipe(T.Query())),
@@ -6565,6 +6874,7 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
@@ -6592,6 +6902,7 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           courseId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6619,6 +6930,7 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           userId: S.optional(S.String.pipe(T.Query())),
           courseId: S.optional(S.String.pipe(T.Query())),
@@ -6647,6 +6959,7 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           invitedEmailAddress: S.optional(S.String.pipe(T.Query())),
           studentId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6676,6 +6989,7 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           studentId: S.String.pipe(T.Label()),
           invitedEmailAddress: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6713,6 +7027,7 @@ function __c117(j: number): any {
         S.Extend(
           __S(1872, __c117, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             courseId: S.String.pipe(T.Label()),
           }),
@@ -6751,6 +7066,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(1904, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             courseId: S.String.pipe(T.Label()),
           }),
@@ -6777,6 +7093,7 @@ function __c120(j: number): any {
         S.Extend(
           __S(1920, __c120, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseWorkId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Label()),
             courseId: S.String.pipe(T.Label()),
@@ -6798,6 +7115,7 @@ function __c121(j: number): any {
         S.Extend(
           __S(1014, __c63, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
           }),
@@ -6818,6 +7136,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(1536, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
@@ -6839,6 +7158,7 @@ function __c123(j: number): any {
         S.Extend(
           __S(1986, __c124, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6903,6 +7223,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(1747, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             attachmentId: S.String.pipe(T.Label()),
             courseId: S.String.pipe(T.Label()),
             itemId: S.String.pipe(T.Label()),
@@ -6926,6 +7247,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(1986, __c124, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
@@ -6947,6 +7269,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(1747, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             itemId: S.String.pipe(T.Label()),
             postId: S.optional(S.String.pipe(T.Query())),
             attachmentId: S.String.pipe(T.Label()),
@@ -6970,6 +7293,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(1088, __c68, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             attachmentId: S.String.pipe(T.Label()),
             courseId: S.String.pipe(T.Label()),
             itemId: S.String.pipe(T.Label()),
@@ -6994,6 +7318,7 @@ function __c129(j: number): any {
         S.Extend(
           __S(176, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             courseId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -7015,6 +7340,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(1747, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
             attachmentId: S.String.pipe(T.Label()),
             itemId: S.String.pipe(T.Label()),
@@ -7038,6 +7364,7 @@ function __c131(j: number): any {
         S.Extend(
           __S(228, __c14, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
@@ -7060,6 +7387,7 @@ function __c132(j: number): any {
         S.Extend(
           __S(1178, __c73, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
             courseId: S.String.pipe(T.Label()),
             courseWorkId: S.String.pipe(T.Label()),
@@ -7082,6 +7410,7 @@ function __c133(j: number): any {
         S.Extend(
           __S(1747, __c109, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             courseId: S.String.pipe(T.Label()),
             postId: S.String.pipe(T.Label()),
             itemId: S.optional(S.String.pipe(T.Query())),
@@ -7105,6 +7434,7 @@ function __c134(j: number): any {
         S.Extend(
           __S(1088, __c68, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             submissionId: S.String.pipe(T.Label()),
             postId: S.String.pipe(T.Label()),
             itemId: S.optional(S.String.pipe(T.Query())),

@@ -99,6 +99,8 @@ export class NotFound
   ) {}
 
 export interface CancelEnterprisesDevicesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -253,6 +255,8 @@ export interface Enterprise {
   signinDetails?: SigninDetailList | undefined;
 }
 export interface CreateEnterprisesRequest extends Enterprise {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the SignupUrl used to sign up for the enterprise. Set this when creating a customer-managed enterprise (https://developers.google.com/android/management/create-enterprise#customer-managed_enterprises) and not when creating a deprecated EMM-managed enterprise (https://developers.google.com/android/management/create-enterprise#emm-managed_enterprises). */
   signupUrlName?: string | undefined;
   /** Whether the enterprise admin has seen and agreed to the managed Google Play Agreement (https://www.android.com/enterprise/terms/). Do not set this field for any customer-managed enterprise (https://developers.google.com/android/management/create-enterprise#customer-managed_enterprises). Set this to field to true for all EMM-managed enterprises (https://developers.google.com/android/management/create-enterprise#emm-managed_enterprises). */
@@ -312,6 +316,8 @@ export interface EnrollmentToken {
   additionalData?: string | undefined;
 }
 export interface CreateEnterprisesEnrollmentTokensRequest extends EnrollmentToken {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the enterprise in the form enterprises/{enterpriseId}. */
   parent: string;
 }
@@ -346,6 +352,8 @@ export interface MigrationToken {
   name?: string | undefined;
 }
 export interface CreateEnterprisesMigrationTokensRequest extends MigrationToken {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The enterprise in which this migration token is created. This must be the same enterprise which already manages the device in the Play EMM API. Format: enterprises/{enterprise} */
   parent: string;
 }
@@ -376,6 +384,8 @@ export interface WebApp {
   name?: string | undefined;
 }
 export interface CreateEnterprisesWebAppsRequest extends WebApp {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the enterprise in the form enterprises/{enterpriseId}. */
   parent: string;
 }
@@ -406,11 +416,15 @@ export interface WebToken {
   enabledFeatures?: WebTokenEnabledFeaturesItemEnumList | undefined;
 }
 export interface CreateEnterprisesWebTokensRequest extends WebToken {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the enterprise in the form enterprises/{enterpriseId}. */
   parent: string;
 }
 export type StringList = Array<string>;
 export interface CreateSignupUrlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the Google Cloud Platform project which will own the enterprise. */
   projectId?: string | undefined;
   /** Optional. Email address used to prefill the admin field of the enterprise signup form. This value is a hint only and can be altered by the user. If allowedDomains is non-empty then this must belong to one of the allowedDomains. */
@@ -428,6 +442,8 @@ export interface SignupUrl {
   url?: string | undefined;
 }
 export interface DeleteEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the enterprise in the form enterprises/{enterpriseId}. */
   name: string;
 }
@@ -440,6 +456,8 @@ export type DeleteEnterprisesDevicesWipeDataFlagsEnumList = Array<
   DeleteEnterprisesDevicesWipeDataFlagsEnum | (string & {})
 >;
 export interface DeleteEnterprisesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the device in the form enterprises/{enterpriseId}/devices/{deviceId}. */
   name: string;
   /** Optional flags that control the device wiping behavior. */
@@ -448,14 +466,20 @@ export interface DeleteEnterprisesDevicesRequest {
   wipeReasonMessage?: string | undefined;
 }
 export interface DeleteEnterprisesEnrollmentTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the enrollment token in the form enterprises/{enterpriseId}/enrollmentTokens/{enrollmentTokenId}. */
   name: string;
 }
 export interface DeleteEnterprisesPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the policy in the form enterprises/{enterpriseId}/policies/{policyId}. */
   name: string;
 }
 export interface DeleteEnterprisesWebAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the web app in the form enterprises/{enterpriseId}/webApps/{packageName}. */
   name: string;
 }
@@ -467,6 +491,8 @@ export interface GenerateEnterpriseUpgradeUrlRequest {
   adminEmail?: string | undefined;
 }
 export interface GenerateEnterpriseUpgradeUrlEnterprisesRequest extends GenerateEnterpriseUpgradeUrlRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the enterprise to be upgraded in the form enterprises/{enterpriseId}. */
   name: string;
 }
@@ -476,10 +502,14 @@ export interface GenerateEnterpriseUpgradeUrlResponse {
   url?: string | undefined;
 }
 export interface GetEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the enterprise in the form enterprises/{enterpriseId}. */
   name: string;
 }
 export interface GetEnterprisesApplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the application in the form enterprises/{enterpriseId}/applications/{package_name}. */
   name: string;
   /** The preferred language for localized application info, as a BCP47 tag (e.g. "en-US", "de"). If not specified the default language of the application will be used. */
@@ -618,6 +648,8 @@ export interface Application {
   category?: string | undefined;
 }
 export interface GetEnterprisesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the device in the form enterprises/{enterpriseId}/devices/{deviceId}. */
   name: string;
 }
@@ -1282,6 +1314,8 @@ export interface Device {
   enrollmentTokenData?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetEnterprisesDevicesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -1310,14 +1344,20 @@ export interface Operation {
   response?: DocumentMap | undefined;
 }
 export interface GetEnterprisesEnrollmentTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the enrollment token in the form enterprises/{enterpriseId}/enrollmentTokens/{enrollmentTokenId}. */
   name: string;
 }
 export interface GetEnterprisesMigrationTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the migration token to retrieve. Format: enterprises/{enterprise}/migrationTokens/{migration_token} */
   name: string;
 }
 export interface GetEnterprisesPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the policy in the form enterprises/{enterpriseId}/policies/{policyId}. */
   name: string;
 }
@@ -2805,10 +2845,14 @@ export interface Policy {
   passwordPolicies?: PasswordRequirementsList | undefined;
 }
 export interface GetEnterprisesWebAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the web app in the form enterprises/{enterpriseId}/webApps/{packageName}. */
   name: string;
 }
 export interface GetProvisioningInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The identifier that Android Device Policy passes to the 3P sign-in page in the form of provisioningInfo/{provisioning_info}. */
   name: string;
 }
@@ -3098,11 +3142,15 @@ export interface Command {
   duration?: string | undefined;
 }
 export interface IssueCommandEnterprisesDevicesRequest extends Command {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the device in the form enterprises/{enterpriseId}/devices/{deviceId}. */
   name: string;
 }
 export type ListEnterprisesViewEnum = "ENTERPRISE_VIEW_UNSPECIFIED" | "BASIC";
 export interface ListEnterprisesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Cloud project ID of the EMM managing the enterprises. */
   projectId?: string | undefined;
   /** The requested page size. The actual page size may be fixed to a min or max value. */
@@ -3121,6 +3169,8 @@ export interface ListEnterprisesResponse {
   enterprises?: EnterpriseList | undefined;
 }
 export interface ListEnterprisesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requested page size. If unspecified, at most 10 devices will be returned. The maximum value is 100; values above 100 will be coerced to 100. The limits can change over time. */
   pageSize?: number | undefined;
   /** The name of the enterprise in the form enterprises/{enterpriseId}. */
@@ -3137,6 +3187,8 @@ export interface ListDevicesResponse {
   devices?: DeviceList | undefined;
 }
 export interface ListEnterprisesDevicesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The name of the operation's parent resource. */
@@ -3159,6 +3211,8 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListEnterprisesEnrollmentTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the enterprise in the form enterprises/{enterpriseId}. */
   parent: string;
   /** The requested page size. The service may return fewer than this value. If unspecified, at most 10 items will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
@@ -3175,6 +3229,8 @@ export interface ListEnrollmentTokensResponse {
   enrollmentTokens?: EnrollmentTokenList | undefined;
 }
 export interface ListEnterprisesMigrationTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of migration tokens to return. Fewer migration tokens may be returned. If unspecified, at most 100 migration tokens will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** A page token, received from a previous ListMigrationTokens call. Provide this to retrieve the subsequent page.When paginating, all other parameters provided to ListMigrationTokens must match the call that provided the page token. */
@@ -3191,6 +3247,8 @@ export interface ListMigrationTokensResponse {
   migrationTokens?: MigrationTokenList | undefined;
 }
 export interface ListEnterprisesPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results returned by the server. */
   pageToken?: string | undefined;
   /** The requested page size. The actual page size may be fixed to a min or max value. */
@@ -3207,6 +3265,8 @@ export interface ListPoliciesResponse {
   policies?: PolicyList | undefined;
 }
 export interface ListEnterprisesWebAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requested page size. This is a hint and the actual page size in the response may be different. */
   pageSize?: number | undefined;
   /** The name of the enterprise in the form enterprises/{enterpriseId}. */
@@ -3236,6 +3296,8 @@ export interface ModifyPolicyApplicationsRequest {
   changes?: ApplicationPolicyChangeList | undefined;
 }
 export interface ModifyPolicyApplicationsEnterprisesPoliciesRequest extends ModifyPolicyApplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Policy containing the ApplicationPolicy objects to be updated, in the form enterprises/{enterpriseId}/policies/{policyId}. */
   name: string;
 }
@@ -3245,24 +3307,32 @@ export interface ModifyPolicyApplicationsResponse {
   policy?: Policy | undefined;
 }
 export interface PatchEnterprisesRequest extends Omit<Enterprise, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The field mask indicating the fields to update. If not set, all modifiable fields will be modified. */
   updateMask?: string | undefined;
   /** The name of the enterprise in the form enterprises/{enterpriseId}. */
   name: string;
 }
 export interface PatchEnterprisesDevicesRequest extends Omit<Device, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The field mask indicating the fields to update. If not set, all modifiable fields will be modified. */
   updateMask?: string | undefined;
   /** The name of the device in the form enterprises/{enterpriseId}/devices/{deviceId}. */
   name: string;
 }
 export interface PatchEnterprisesPoliciesRequest extends Omit<Policy, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The field mask indicating the fields to update. If not set, all modifiable fields will be modified. */
   updateMask?: string | undefined;
   /** The name of the policy in the form enterprises/{enterpriseId}/policies/{policyId}. */
   name: string;
 }
 export interface PatchEnterprisesWebAppsRequest extends Omit<WebApp, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the web app in the form enterprises/{enterpriseId}/webApps/{packageName}. */
   name: string;
   /** The field mask indicating the fields to update. If not set, all modifiable fields will be modified. */
@@ -3274,6 +3344,8 @@ export interface RemovePolicyApplicationsRequest {
   packageNames?: StringList | undefined;
 }
 export interface RemovePolicyApplicationsEnterprisesPoliciesRequest extends RemovePolicyApplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the policy containing the ApplicationPolicy objects to be removed, in the form enterprises/{enterpriseId}/policies/{policyId}. */
   name: string;
 }
@@ -4110,6 +4182,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4127,6 +4200,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           adminEmail: S.optional(S.String.pipe(T.Query())),
           allowedDomains: S.optional(__S(64, __c2, 0).pipe(T.Query())),
@@ -4159,6 +4233,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4175,6 +4250,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           wipeDataFlags: S.optional(__S(1472, __c46, 0).pipe(T.Query())),
           wipeReasonMessage: S.optional(S.String.pipe(T.Query())),
@@ -4193,6 +4269,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4209,6 +4286,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4225,6 +4303,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4250,6 +4329,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(256, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4273,6 +4353,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4289,6 +4370,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4386,6 +4468,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4766,6 +4849,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4812,6 +4896,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4828,6 +4913,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4844,6 +4930,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5541,6 +5628,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5557,6 +5645,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5701,6 +5790,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(909, __c28, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5718,6 +5808,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5746,6 +5837,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5773,6 +5865,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5803,6 +5896,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5830,6 +5924,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5857,6 +5952,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5884,6 +5980,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5928,6 +6025,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1154, __c36, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5957,6 +6055,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(1544, __c48, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5977,6 +6076,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(487, __c15, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5997,6 +6097,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(815, __c25, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6017,6 +6118,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1762, __c55, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6037,6 +6139,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6054,6 +6157,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6078,6 +6182,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(1544, __c48, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             signupUrlName: S.optional(S.String.pipe(T.Query())),
             agreementAccepted: S.optional(S.Boolean.pipe(T.Query())),
             projectId: S.optional(S.String.pipe(T.Query())),
@@ -6196,6 +6301,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1633, __c51, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6252,6 +6358,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6291,6 +6398,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(1762, __c55, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

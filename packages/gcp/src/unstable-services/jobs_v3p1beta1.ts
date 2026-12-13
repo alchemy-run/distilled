@@ -89,6 +89,8 @@ export interface BatchDeleteJobsRequest {
   filter?: string | undefined;
 }
 export interface BatchDeleteProjectsJobsRequest extends BatchDeleteJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the project under which the job is created. The format is "projects/{project_id}", for example, "projects/api-test-project". */
   parent: string;
 }
@@ -102,6 +104,8 @@ export type CompleteProjectsTypeEnum =
   | "COMPANY_NAME"
   | "COMBINED";
 export interface CompleteProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The scope of the completion. The defaults is CompletionScope.PUBLIC. */
   scope?: CompleteProjectsScopeEnum | (string & {}) | undefined;
   /** Optional. If provided, restricts completion to specified company. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". */
@@ -193,6 +197,8 @@ export interface CreateClientEventRequest {
   clientEvent?: ClientEvent | undefined;
 }
 export interface CreateProjectsClientEventsRequest extends CreateClientEventRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Parent project name. */
   parent: string;
 }
@@ -300,6 +306,8 @@ export interface CreateCompanyRequest {
   company?: Company | undefined;
 }
 export interface CreateProjectsCompaniesRequest extends CreateCompanyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the project under which the company is created. The format is "projects/{project_id}", for example, "projects/api-test-project". */
   parent: string;
 }
@@ -560,26 +568,38 @@ export interface CreateJobRequest {
   job?: Job | undefined;
 }
 export interface CreateProjectsJobsRequest extends CreateJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the project under which the job is created. The format is "projects/{project_id}", for example, "projects/api-test-project". */
   parent: string;
 }
 export interface DeleteProjectsCompaniesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the company to be deleted. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". */
   name: string;
 }
 export interface DeleteProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the job to be deleted. The format is "projects/{project_id}/jobs/{job_id}", for example, "projects/api-test-project/jobs/1234". */
   name: string;
 }
 export interface GetProjectsCompaniesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the company to be retrieved. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". */
   name: string;
 }
 export interface GetProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the job to retrieve. The format is "projects/{project_id}/jobs/{job_id}", for example, "projects/api-test-project/jobs/1234". */
   name: string;
 }
 export interface GetProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -608,6 +628,8 @@ export interface Operation {
   metadata?: DocumentMap | undefined;
 }
 export interface ListProjectsCompaniesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of companies to be returned, at most 100. Default is 100 if a non-positive number is provided. */
   pageSize?: number | undefined;
   /** Optional. The starting indicator from which to return results. */
@@ -634,6 +656,8 @@ export type ListProjectsJobsJobViewEnum =
   | "JOB_VIEW_SMALL"
   | "JOB_VIEW_FULL";
 export interface ListProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the project under which the job is created. The format is "projects/{project_id}", for example, "projects/api-test-project". */
   parent: string;
   /** Required. The filter string specifies the jobs to be enumerated. Supported operator: =, AND The fields eligible for filtering are: * `companyName` * `requisitionId` * `status` Available values: OPEN, EXPIRED, ALL. Defaults to OPEN if no value is specified. At least one of `companyName` and `requisitionId` must present or an INVALID_ARGUMENT error is thrown. Sample Query: * companyName = "projects/api-test-project/companies/123" * companyName = "projects/api-test-project/companies/123" AND requisitionId = "req-1" * companyName = "projects/api-test-project/companies/123" AND status = "EXPIRED" * requisitionId = "req-1" * requisitionId = "req-1" AND status = "EXPIRED" */
@@ -663,6 +687,8 @@ export interface UpdateCompanyRequest {
   company?: Company | undefined;
 }
 export interface PatchProjectsCompaniesRequest extends UpdateCompanyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required during company update. The resource name for a company. This is generated by the service when a company is created. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". */
   name: string;
 }
@@ -674,6 +700,8 @@ export interface UpdateJobRequest {
   job?: Job | undefined;
 }
 export interface PatchProjectsJobsRequest extends UpdateJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required during job update. The resource name for the job. This is generated by the service when a job is created. The format is "projects/{project_id}/jobs/{job_id}", for example, "projects/api-test-project/jobs/1234". Use of this field in job queries and API calls is preferred over the use of requisition_id since this value is unique. */
   name: string;
 }
@@ -1005,6 +1033,8 @@ export interface SearchJobsRequest {
   disableKeywordMatch?: boolean | undefined;
 }
 export interface SearchForAlertProjectsJobsRequest extends SearchJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the project to search within. The format is "projects/{project_id}", for example, "projects/api-test-project". */
   parent: string;
 }
@@ -1151,6 +1181,8 @@ export interface SearchJobsResponse {
   estimatedTotalSize?: number | undefined;
 }
 export interface SearchProjectsJobsRequest extends SearchJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the project to search within. The format is "projects/{project_id}", for example, "projects/api-test-project". */
   parent: string;
 }
@@ -1477,6 +1509,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1493,6 +1526,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1509,6 +1543,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1525,6 +1560,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1563,6 +1599,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           requireOpenJobs: S.optional(S.Boolean.pipe(T.Query())),
@@ -1592,6 +1629,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           jobView: S.optional(S.String.pipe(T.Query())),
@@ -1631,6 +1669,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1657,6 +1696,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1676,6 +1716,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(307, __c9, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1969,6 +2010,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(307, __c9, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1994,6 +2036,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2017,6 +2060,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           scope: S.optional(S.String.pipe(T.Query())),
           companyName: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2099,6 +2143,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(546, __c17, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2130,6 +2175,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(608, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2219,6 +2265,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2347,6 +2394,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

@@ -220,17 +220,26 @@ export interface Query {
   /** The metadata of the query. */
   metadata?: QueryMetadata | undefined;
 }
-export interface CreateQueriesRequest extends Query {}
+export interface CreateQueriesRequest extends Query {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface DeleteQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the query to delete. */
   queryId: string;
 }
 export interface DeleteQueriesResponse {}
 export interface GetQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the query to retrieve. */
   queryId: string;
 }
 export interface GetQueriesReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the query that generated the report. */
   queryId: string;
   /** Required. The ID of the query to retrieve. */
@@ -275,6 +284,8 @@ export interface Report {
   params?: Parameters | undefined;
 }
 export interface ListQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of results per page. Must be between `1` and `100`. Defaults to `100` if unspecified. */
   pageSize?: number | undefined;
   /** Field to sort the list by. Accepts the following values: * `queryId` (default) * `metadata.title` The default sorting order is ascending. To specify descending order for a field, add the suffix `desc` to the field name. For example, `queryId desc`. */
@@ -290,6 +301,8 @@ export interface ListQueriesResponse {
   queries?: QueryList | undefined;
 }
 export interface ListQueriesReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field to sort the list by. Accepts the following values: * `key.reportId` (default) The default sorting order is ascending. To specify descending order for a field, add the suffix `desc` to the field name. For example, `key.reportId desc`. */
   orderBy?: string | undefined;
   /** A token identifying which page of results the server should return. Typically, this is the value of nextPageToken returned from the previous call to the `queries.reports.list` method. If unspecified, the first page of results is returned. */
@@ -312,6 +325,8 @@ export interface RunQueryRequest {
   dataRange?: DataRange | undefined;
 }
 export interface RunQueriesRequest extends RunQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the query to run. */
   queryId: string;
   /** Whether the query should be run synchronously. When `true`, the request won't return until the resulting report has finished running. This parameter is `false` by default. Setting this parameter to `true` is **not recommended**. */
@@ -471,6 +486,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -507,6 +523,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(8, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             queryId: S.String.pipe(T.Label()),
             synchronous: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -524,7 +541,12 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(34, __c4, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(34, __c4, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "queries",
@@ -622,6 +644,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           queryId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -640,6 +663,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           queryId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -656,6 +680,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           queryId: S.String.pipe(T.Label()),
           reportId: S.String.pipe(T.Label()),
         }).pipe(
@@ -709,6 +734,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),

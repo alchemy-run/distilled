@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface GetProjectsTracesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the trace to return. */
   traceId: string;
   /** Required. ID of the Cloud project where the trace data is stored. */
@@ -124,6 +126,8 @@ export type ListProjectsTracesViewEnum =
   | "ROOTSPAN"
   | "COMPLETE";
 export interface ListProjectsTracesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Start of the time interval (inclusive) during which the trace data was collected from the application. */
   startTime?: string | undefined;
   /** Required. ID of the Cloud project where the trace data is stored. */
@@ -155,6 +159,8 @@ export interface Traces {
   traces?: TraceList | undefined;
 }
 export interface PatchTracesProjectsRequest extends Traces {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the Cloud project where the trace data is stored. */
   projectId: string;
 }
@@ -225,6 +231,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           traceId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
@@ -270,6 +277,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           startTime: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           endTime: S.optional(S.String.pipe(T.Query())),
@@ -314,6 +322,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(16, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(

@@ -96,7 +96,10 @@ export interface GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyReque
   /** The information to use for checking whether a member has a permission for a resource. */
   accessTuple?: GoogleCloudPolicytroubleshooterV1betaAccessTuple | undefined;
 }
-export interface TroubleshootIamRequest extends GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyRequest {}
+export interface TroubleshootIamRequest extends GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyResponseAccessEnum =
   | "ACCESS_STATE_UNSPECIFIED"
   | "GRANTED"
@@ -302,7 +305,12 @@ function __c0(j: number): any {
       });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(1, __c0, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(1, __c0, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta/iam:troubleshoot",

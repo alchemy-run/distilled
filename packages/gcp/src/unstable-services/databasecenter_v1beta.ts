@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface AggregateFleetV1betaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `AggregateFleet` call. Provide this to retrieve the subsequent page. All other parameters should match the parameters in the call that provided the page token except for page_size which can be different. */
   pageToken?: string | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
@@ -420,7 +422,10 @@ export interface AggregateIssueStatsRequest {
   /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `scope`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent?: string | undefined;
 }
-export interface AggregateIssueStatsV1betaRequest extends AggregateIssueStatsRequest {}
+export interface AggregateIssueStatsV1betaRequest extends AggregateIssueStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type IssueStatsSignalTypeEnum =
   | "SIGNAL_TYPE_UNSPECIFIED"
   | "SIGNAL_TYPE_RESOURCE_FAILOVER_PROTECTED"
@@ -583,6 +588,8 @@ export interface AggregateQueryStatsRequest {
   filter?: string | undefined;
 }
 export interface AggregateQueryStatsFoldersRequest extends AggregateQueryStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `parent`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent: string;
 }
@@ -661,10 +668,14 @@ export interface AggregateQueryStatsResponse {
   unreachable?: StringList | undefined;
 }
 export interface AggregateQueryStatsOrganizationsRequest extends AggregateQueryStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `parent`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent: string;
 }
 export interface AggregateQueryStatsProjectsRequest extends AggregateQueryStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `parent`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent: string;
 }
@@ -918,7 +929,10 @@ export interface QueryDatabaseResourceGroupsRequest {
   /** Optional. Groups of signal types that are requested. */
   signalTypeGroups?: SignalTypeGroupList | undefined;
 }
-export interface QueryDatabaseResourceGroupsV1betaRequest extends QueryDatabaseResourceGroupsRequest {}
+export interface QueryDatabaseResourceGroupsV1betaRequest extends QueryDatabaseResourceGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Count of issues for a group of signals. */
 export interface IssueCount {
   /** Title of a signal group corresponding to the request. */
@@ -1605,7 +1619,10 @@ export interface QueryIssuesRequest {
   /** Optional. Filters based on signal and product. The filter list will be ORed across pairs and ANDed within a signal and products pair. */
   signalProductsFilters?: SignalProductsFiltersList | undefined;
 }
-export interface QueryIssuesV1betaRequest extends QueryIssuesRequest {}
+export interface QueryIssuesV1betaRequest extends QueryIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** DatabaseResource and Issue associated with it. */
 export interface DatabaseResourceIssue {
   /** Resource associated with the issue. */
@@ -1624,6 +1641,8 @@ export interface QueryIssuesResponse {
   nextPageToken?: string | undefined;
 }
 export interface QueryProductsV1betaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent can be a project, a folder, or an organization. The allowed values are: * projects/{PROJECT_ID}/locations/{LOCATION} (e.g.,"projects/foo-bar/locations/us-central1") * projects/{PROJECT_NUMBER}/locations/{LOCATION} (e.g.,"projects/12345678/locations/us-central1") * folders/{FOLDER_NUMBER}/locations/{LOCATION} (e.g.,"folders/1234567/locations/us-central1") * organizations/{ORGANIZATION_NUMBER}/locations/{LOCATION} (e.g.,"organizations/123456/locations/us-central1") * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent?: string | undefined;
   /** Optional. If unspecified, at most 50 products will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -1829,7 +1848,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "QueryIssuesRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(0, __c0, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(0, __c0, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta:queryIssues",
@@ -1861,6 +1885,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1887,6 +1912,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           "baselineDate.day": S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2004,7 +2030,12 @@ function __c5(j: number): any {
       ).annotate({ identifier: "AggregateIssueStatsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(160, __c5, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(160, __c5, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta:aggregateIssueStats",
@@ -2081,6 +2112,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2177,6 +2209,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2196,6 +2229,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2234,7 +2268,12 @@ function __c13(j: number): any {
       ).annotate({ identifier: "QueryDatabaseResourceGroupsRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(418, __c13, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(418, __c13, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta:queryDatabaseResourceGroups",

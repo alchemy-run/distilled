@@ -90,6 +90,8 @@ export interface BatchEnableServicesRequest {
   serviceIds?: StringList | undefined;
 }
 export interface BatchEnableServicesRequest_ extends BatchEnableServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Parent to enable services on. An example name would be: `projects/123` where `123` is the project number (not project ID). The `BatchEnableServices` method currently only supports projects. */
   parent: string;
 }
@@ -141,6 +143,8 @@ export interface QuotaOverride {
   metric?: string | undefined;
 }
 export interface CreateServicesConsumerQuotaMetricsLimitsAdminOverridesRequest extends QuotaOverride {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   forceOnly?: CreateServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnumList | undefined;
   /** The resource name of the parent quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
@@ -156,6 +160,8 @@ export type CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEn
   CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnum | (string & {})
 >;
 export interface CreateServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest extends QuotaOverride {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to force the creation of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. If force is set to true, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   force?: boolean | undefined;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
@@ -173,6 +179,8 @@ export type DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnumL
   DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnum | (string & {})
 >;
 export interface DeleteServicesConsumerQuotaMetricsLimitsAdminOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the override to delete. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/adminOverrides/4a3f2c1d` */
   name: string;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
@@ -188,6 +196,8 @@ export type DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEn
   DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnum | (string & {})
 >;
 export interface DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   forceOnly?:
     | DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesForceOnlyEnumList
@@ -200,6 +210,8 @@ export interface DeleteServicesConsumerQuotaMetricsLimitsConsumerOverridesReques
 /** Request message for the `DisableService` method. */
 export interface DisableServiceRequest {}
 export interface DisableServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the consumer and service to disable the service on. The enable and disable methods currently only support projects. An example name would be: `projects/123/services/serviceusage.googleapis.com` where `123` is the project number (not project ID). */
   name: string;
   /** Request body */
@@ -208,20 +220,28 @@ export interface DisableServicesRequest {
 /** Request message for the `EnableService` method. */
 export type EnableServiceRequest = DisableServiceRequest;
 export interface EnableServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the consumer and service to enable the service on. The `EnableService` and `DisableService` methods currently only support projects. Enabling a service requires that the service is public or is shared with the user enabling the service. An example name would be: `projects/123/services/serviceusage.googleapis.com` where `123` is the project number (not project ID). */
   name: string;
   /** Request body */
   body?: DisableServiceRequest | undefined;
 }
 export interface GenerateServiceIdentityServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the consumer and service to generate an identity for. The `GenerateServiceIdentity` methods currently support projects, folders, organizations. Example parents would be: `projects/123/services/example.googleapis.com` `folders/123/services/example.googleapis.com` `organizations/123/services/example.googleapis.com` */
   parent: string;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the consumer and service to get the `ConsumerState` for. An example name would be: `projects/123/services/serviceusage.googleapis.com` where `123` is the project number (not project ID). */
   name: string;
 }
@@ -557,6 +577,8 @@ export interface Service {
 }
 export type GetServicesConsumerQuotaMetricsViewEnum = "QUOTA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface GetServicesConsumerQuotaMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies the level of detail for quota information in the response. */
   view?: GetServicesConsumerQuotaMetricsViewEnum | (string & {}) | undefined;
   /** The resource name of the quota. An example name would be: `projects/123/services/serviceusage.googleapis.com/consumerQuotaMetrics/serviceusage.googleapis.com%2Fmutate_requests` */
@@ -640,6 +662,8 @@ export type GetServicesConsumerQuotaMetricsLimitsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetServicesConsumerQuotaMetricsLimitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies the level of detail for quota information in the response. */
   view?: GetServicesConsumerQuotaMetricsLimitsViewEnum | (string & {}) | undefined;
   /** The resource name of the quota limit. Use the quota limit resource name returned by previous ListConsumerQuotaMetrics and GetConsumerQuotaMetric API calls. */
@@ -668,6 +692,8 @@ export interface ImportAdminOverridesRequest {
   inlineSource?: OverrideInlineSource | undefined;
 }
 export interface ImportAdminOverridesServicesConsumerQuotaMetricsRequest extends ImportAdminOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the consumer. An example name would be: `projects/123/services/compute.googleapis.com` */
   parent: string;
 }
@@ -688,10 +714,14 @@ export interface ImportConsumerOverridesRequest {
   inlineSource?: OverrideInlineSource | undefined;
 }
 export interface ImportConsumerOverridesServicesConsumerQuotaMetricsRequest extends ImportConsumerOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the consumer. An example name would be: `projects/123/services/compute.googleapis.com` */
   parent: string;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -714,6 +744,8 @@ export interface ListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Parent to search for services on. An example name would be: `projects/123` where `123` is the project number (not project ID). */
   parent: string;
   /** Token identifying which result to start with, which is returned by a previous list call. */
@@ -733,6 +765,8 @@ export interface ListServicesResponse {
 }
 export type ListServicesConsumerQuotaMetricsViewEnum = "QUOTA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListServicesConsumerQuotaMetricsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Parent of the quotas resource. Some example names would be: `projects/123/services/serviceconsumermanagement.googleapis.com` `folders/345/services/serviceconsumermanagement.googleapis.com` `organizations/456/services/serviceconsumermanagement.googleapis.com` */
   parent: string;
   /** Token identifying which result to start with; returned by a previous list call. */
@@ -751,6 +785,8 @@ export interface ListConsumerQuotaMetricsResponse {
   metrics?: ConsumerQuotaMetricList | undefined;
 }
 export interface ListServicesConsumerQuotaMetricsLimitsAdminOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token identifying which result to start with; returned by a previous list call. */
   pageToken?: string | undefined;
   /** Requested size of the next page of data. */
@@ -766,6 +802,8 @@ export interface ListAdminOverridesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token identifying which result to start with; returned by a previous list call. */
   pageToken?: string | undefined;
   /** Requested size of the next page of data. */
@@ -791,6 +829,8 @@ export interface PatchServicesConsumerQuotaMetricsLimitsAdminOverridesRequest ex
   QuotaOverride,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
   forceOnly?: PatchServicesConsumerQuotaMetricsLimitsAdminOverridesForceOnlyEnumList | undefined;
   /** Whether to force the update of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. If force is set to true, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
@@ -811,6 +851,8 @@ export interface PatchServicesConsumerQuotaMetricsLimitsConsumerOverridesRequest
   QuotaOverride,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the override to update. An example name would be: `projects/123/services/compute.googleapis.com/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/consumerOverrides/4a3f2c1d` */
   name: string;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. If force_only is specified, it is recommended to include a case id in "X-Goog-Request-Reason" header when sending the request. */
@@ -1305,6 +1347,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1088, __c34, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1322,6 +1365,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1338,6 +1382,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1354,6 +1399,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1651,6 +1697,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1733,6 +1780,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1752,6 +1800,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(353, __c11, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1795,6 +1844,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(353, __c11, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1812,6 +1862,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1842,6 +1893,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1870,6 +1922,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -1898,6 +1951,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1927,6 +1981,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1947,6 +2002,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1969,6 +2025,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
@@ -1997,6 +2054,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2052,6 +2110,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             force: S.optional(S.Boolean.pipe(T.Query())),
@@ -2100,6 +2159,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
             forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2121,6 +2181,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
@@ -2139,6 +2200,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           forceOnly: S.optional(__S(928, __c29, 0).pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -2159,6 +2221,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1088, __c34, 0).pipe(T.HttpBody())),
         }).pipe(

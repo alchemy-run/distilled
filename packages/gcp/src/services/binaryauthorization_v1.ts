@@ -148,6 +148,8 @@ export interface Attestor {
   name?: string | undefined;
 }
 export interface CreateProjectsAttestorsRequest extends Attestor {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent of this attestor. */
   parent: string;
   /** Required. The attestors ID. */
@@ -335,18 +337,24 @@ export interface PlatformPolicy {
   name?: string | undefined;
 }
 export interface CreateProjectsPlatformsPoliciesRequest extends PlatformPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The platform policy ID. */
   policyId?: string | undefined;
   /** Required. The parent of this platform policy. */
   parent: string;
 }
 export interface DeleteProjectsAttestorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the attestors to delete, in the format `projects/*\/attestors/*`. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsPlatformsPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Used to prevent deleting the policy when another request has updated it since it was retrieved. */
   etag?: string | undefined;
   /** Required. The name of the platform policy to delete, in the format `projects/*\/platforms/*\/policies/*`. */
@@ -359,6 +367,8 @@ export interface EvaluateGkePolicyRequest {
   resource?: DocumentMap | undefined;
 }
 export interface EvaluateProjectsPlatformsGkePoliciesRequest extends EvaluateGkePolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the platform policy to evaluate in the format `projects/*\/platforms/*\/policies/*`. */
   name: string;
 }
@@ -464,6 +474,8 @@ export interface EvaluateGkePolicyResponse {
   results?: PodResultList | undefined;
 }
 export interface GetIamPolicyProjectsAttestorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -500,12 +512,16 @@ export interface IamPolicy {
   version?: number | undefined;
 }
 export interface GetIamPolicyProjectsPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetPolicyProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the policy to retrieve, in the format `projects/*\/policy`. */
   name: string;
 }
@@ -564,18 +580,26 @@ export interface Policy {
   globalPolicyEvaluationMode?: PolicyGlobalPolicyEvaluationModeEnum | (string & {}) | undefined;
 }
 export interface GetPolicySystempolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name, in the format `locations/*\/policy`. Note that the system policy is not associated with a project. */
   name: string;
 }
 export interface GetProjectsAttestorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the attestor to retrieve, in the format `projects/*\/attestors/*`. */
   name: string;
 }
 export interface GetProjectsPlatformsPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the platform policy to retrieve in the format `projects/*\/platforms/*\/policies/*`. */
   name: string;
 }
 export interface ListProjectsAttestorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the project associated with the attestors, in the format `projects/*`. */
   parent: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListAttestorsResponse.next_page_token returned from the previous call to the `ListAttestors` method. */
@@ -592,6 +616,8 @@ export interface ListAttestorsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsPlatformsPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the platform associated with the platform policies using the format `projects/*\/platforms/*`. */
   parent: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListPlatformPoliciesResponse.next_page_token returned from the previous call to the `ListPlatformPolicies` method. */
@@ -611,6 +637,8 @@ export interface ReplacePlatformPolicyProjectsPlatformsPoliciesRequest extends O
   PlatformPolicy,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The relative resource name of the Binary Authorization platform policy, in the form of `projects/*\/platforms/*\/policies/*`. */
   name: string;
 }
@@ -620,10 +648,14 @@ export interface SetIamPolicyRequest {
   policy?: IamPolicy | undefined;
 }
 export interface SetIamPolicyProjectsAttestorsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsPolicyRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -633,6 +665,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsAttestorsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -642,14 +676,20 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsPolicyRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface UpdatePolicyProjectsRequest extends Omit<Policy, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name, in the format `projects/*\/policy`. There is at most one policy per project. */
   name: string;
 }
 export interface UpdateProjectsAttestorsRequest extends Omit<Attestor, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name, in the format: `projects/*\/attestors/*`. This field may not be updated. */
   name: string;
 }
@@ -685,6 +725,8 @@ export interface ValidateAttestationOccurrenceRequest {
   occurrenceNote?: string | undefined;
 }
 export interface ValidateAttestationOccurrenceProjectsAttestorsRequest extends ValidateAttestationOccurrenceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Attestor of the occurrence, in the format `projects/*\/attestors/*`. */
   attestor: string;
 }
@@ -1156,6 +1198,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -1173,6 +1216,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1227,6 +1271,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1243,6 +1288,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1259,6 +1305,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1275,6 +1322,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1302,6 +1350,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1331,6 +1380,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(728, __c22, 24),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1350,6 +1400,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(320, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1379,6 +1430,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(320, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1398,6 +1450,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1427,6 +1480,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1446,6 +1500,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(68, __c2, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1465,6 +1520,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(611, __c19, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1517,6 +1573,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(549, __c17, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             attestor: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1543,6 +1600,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(611, __c19, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             attestorId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1608,6 +1666,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(728, __c22, 24),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             policyId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -1796,6 +1855,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1818,6 +1878,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1845,6 +1906,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(897, __c28, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1935,6 +1997,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(

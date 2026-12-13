@@ -106,6 +106,8 @@ export interface GoogleFirebaseAppdistroV1BatchAddTestersRequest {
   emails?: StringList | undefined;
 }
 export interface BatchAddProjectsTestersRequest extends GoogleFirebaseAppdistroV1BatchAddTestersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project resource. Format: `projects/{project_number}` */
   project: string;
 }
@@ -132,6 +134,8 @@ export interface GoogleFirebaseAppdistroV1BatchDeleteReleasesRequest {
   names?: StringList | undefined;
 }
 export interface BatchDeleteProjectsAppsReleasesRequest extends GoogleFirebaseAppdistroV1BatchDeleteReleasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the app resource, which is the parent of the release resources. Format: `projects/{project_number}/apps/{app}` */
   parent: string;
 }
@@ -145,6 +149,8 @@ export interface GoogleFirebaseAppdistroV1BatchJoinGroupRequest {
   createMissingTesters?: boolean | undefined;
 }
 export interface BatchJoinProjectsGroupsRequest extends GoogleFirebaseAppdistroV1BatchJoinGroupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the group resource to which testers are added. Format: `projects/{project_number}/groups/{group_alias}` */
   group: string;
 }
@@ -154,6 +160,8 @@ export interface GoogleFirebaseAppdistroV1BatchLeaveGroupRequest {
   emails?: StringList | undefined;
 }
 export interface BatchLeaveProjectsGroupsRequest extends GoogleFirebaseAppdistroV1BatchLeaveGroupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the group resource from which testers are removed. Format: `projects/{project_number}/groups/{group_alias}` */
   group: string;
 }
@@ -163,6 +171,8 @@ export interface GoogleFirebaseAppdistroV1BatchRemoveTestersRequest {
   emails?: StringList | undefined;
 }
 export interface BatchRemoveProjectsTestersRequest extends GoogleFirebaseAppdistroV1BatchRemoveTestersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project resource. Format: `projects/{project_number}` */
   project: string;
 }
@@ -174,6 +184,8 @@ export interface GoogleFirebaseAppdistroV1BatchRemoveTestersResponse {
 /** The request message for Operations.CancelOperation. */
 export interface GoogleLongrunningCancelOperationRequest {}
 export interface CancelProjectsAppsReleasesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -193,20 +205,28 @@ export interface GoogleFirebaseAppdistroV1Group {
   displayName?: string | undefined;
 }
 export interface CreateProjectsGroupsRequest extends GoogleFirebaseAppdistroV1Group {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The "alias" to use for the group, which will become the final component of the group's resource name. This value must be unique per project. The field is named `groupId` to comply with AIP guidance for user-specified IDs. This value should be 4-63 characters, and valid characters are `/a-z-/`. If not set, it will be generated based on the display name. */
   groupId?: string | undefined;
   /** Required. The name of the project resource, which is the parent of the group resource. Format: `projects/{project_number}` */
   parent: string;
 }
 export interface DeleteProjectsAppsReleasesFeedbackReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the feedback report to delete. Format: projects/{project_number}/apps/{app}/releases/{release}/feedbackReports/{feedback_report} */
   name: string;
 }
 export interface DeleteProjectsAppsReleasesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the group resource. Format: `projects/{project_number}/groups/{group_alias}` */
   name: string;
 }
@@ -218,12 +238,16 @@ export interface GoogleFirebaseAppdistroV1DistributeReleaseRequest {
   groupAliases?: StringList | undefined;
 }
 export interface DistributeProjectsAppsReleasesRequest extends GoogleFirebaseAppdistroV1DistributeReleaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the release resource to distribute. Format: `projects/{project_number}/apps/{app}/releases/{release}` */
   name: string;
 }
 /** The response message for `DistributeRelease`. */
 export interface GoogleFirebaseAppdistroV1DistributeReleaseResponse {}
 export interface GetAabInfoProjectsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `AabInfo` resource to retrieve. Format: `projects/{project_number}/apps/{app}/aabInfo` */
   name: string;
 }
@@ -258,6 +282,8 @@ export interface GoogleFirebaseAppdistroV1AabInfo {
   name?: string | undefined;
 }
 export interface GetProjectsAppsReleasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the release resource to retrieve. Format: projects/{project_number}/apps/{app}/releases/{release} */
   name: string;
 }
@@ -324,6 +350,8 @@ export interface GoogleFirebaseAppdistroV1Release {
   firebaseConsoleUri?: string | undefined;
 }
 export interface GetProjectsAppsReleasesFeedbackReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the feedback report to retrieve. Format: projects/{project_number}/apps/{app}/releases/{release}/feedbackReports/{feedback_report} */
   name: string;
 }
@@ -343,6 +371,8 @@ export interface GoogleFirebaseAppdistroV1FeedbackReport {
   firebaseConsoleUri?: string | undefined;
 }
 export interface GetProjectsAppsReleasesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -371,10 +401,14 @@ export interface GoogleLongrunningOperation {
   response?: DocumentMap | undefined;
 }
 export interface GetProjectsGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the group resource to retrieve. Format: `projects/{project_number}/groups/{group_alias}` */
   name: string;
 }
 export interface ListProjectsAppsReleasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the app resource, which is the parent of the release resources. Format: `projects/{project_number}/apps/{app}` */
   parent: string;
   /** Optional. A page token, received from a previous `ListReleases` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReleases` must match the call that provided the page token. */
@@ -397,6 +431,8 @@ export interface GoogleFirebaseAppdistroV1ListReleasesResponse {
   totalSize?: number | undefined;
 }
 export interface ListProjectsAppsReleasesFeedbackReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The maximum number of feedback reports to return. The service may return fewer than this value. The valid range is [1-100]; If unspecified (0), at most 25 feedback reports are returned. Values above 100 are coerced to 100. */
   pageSize?: number | undefined;
   /** Required. The name of the release resource, which is the parent of the feedback report resources. Format: `projects/{project_number}/apps/{app}/releases/{release}` */
@@ -414,6 +450,8 @@ export interface GoogleFirebaseAppdistroV1ListFeedbackReportsResponse {
   feedbackReports?: GoogleFirebaseAppdistroV1FeedbackReportList | undefined;
 }
 export interface ListProjectsAppsReleasesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list page size. */
@@ -436,6 +474,8 @@ export interface GoogleLongrunningListOperationsResponse {
   operations?: GoogleLongrunningOperationList | undefined;
 }
 export interface ListProjectsGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGroups` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The name of the project resource, which is the parent of the group resources. Format: `projects/{project_number}` */
@@ -452,6 +492,8 @@ export interface GoogleFirebaseAppdistroV1ListGroupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsTestersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListTesters` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTesters` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The name of the project resource, which is the parent of the tester resources. Format: `projects/{project_number}` */
@@ -472,18 +514,24 @@ export interface PatchProjectsAppsReleasesRequest extends Omit<
   GoogleFirebaseAppdistroV1Release,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the release resource. Format: `projects/{project_number}/apps/{app}/releases/{release}` */
   name: string;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsGroupsRequest extends Omit<GoogleFirebaseAppdistroV1Group, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the group resource. Format: `projects/{project_number}/groups/{group_alias}` */
   name: string;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsTestersRequest extends Omit<GoogleFirebaseAppdistroV1Tester, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
   /** The name of the tester resource. Format: `projects/{project_number}/testers/{email_address}` */
@@ -697,6 +745,8 @@ export interface GoogleFirebaseAppdistroV1UploadReleaseRequest {
   blob?: GdataMedia | undefined;
 }
 export interface UploadMediaRequest extends GoogleFirebaseAppdistroV1UploadReleaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the app resource. Format: `projects/{project_number}/apps/{app}` */
   app: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. The other members of the input are its metadata. */
@@ -710,6 +760,8 @@ export interface GoogleLongrunningWaitOperationRequest {
   timeout?: string | undefined;
 }
 export interface WaitProjectsAppsReleasesOperationsRequest extends GoogleLongrunningWaitOperationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to wait on. */
   name: string;
 }
@@ -1317,6 +1369,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(496, __c31, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1336,6 +1389,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(32, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             groupId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -1368,6 +1422,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1384,6 +1439,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1400,6 +1456,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1425,6 +1482,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(96, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1442,6 +1500,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1474,6 +1533,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1522,6 +1582,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1553,6 +1614,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1595,6 +1657,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1611,6 +1674,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -1641,6 +1705,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1668,6 +1733,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1698,6 +1764,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1725,6 +1792,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1753,6 +1821,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(145, __c9, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1773,6 +1842,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(32, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1793,6 +1863,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(432, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1950,6 +2021,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(380, __c23, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             app: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -1982,6 +2054,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(384, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2001,6 +2074,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(464, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2067,6 +2141,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(480, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2099,6 +2174,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(512, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             group: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2118,6 +2194,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(464, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             group: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2137,6 +2214,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(464, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
           }),
         ).pipe(

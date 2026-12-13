@@ -128,6 +128,8 @@ export interface Connector {
   subnet?: Subnet | undefined;
 }
 export interface CreateProjectsLocationsConnectorsRequest extends Connector {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for this connector. */
   connectorId?: string | undefined;
   /** Required. The project ID and location in which the configuration should be created, specified in the format `projects/*\/locations/*`. */
@@ -158,18 +160,26 @@ export interface Operation {
   name?: string | undefined;
 }
 export interface DeleteProjectsLocationsConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of a Serverless VPC Access connector to delete. */
   name: string;
 }
 export interface GetProjectsLocationsConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of a Serverless VPC Access connector to get. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
@@ -204,6 +214,8 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of functions to return per call. */
   pageSize?: number | undefined;
   /** Continuation token. */
@@ -220,6 +232,8 @@ export interface ListConnectorsResponse {
   connectors?: ConnectorList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page size. */
@@ -242,6 +256,8 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsConnectorsRequest extends Omit<Connector, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The fields to update on the entry group. If absent or empty, all modifiable fields are updated. */
   updateMask?: string | undefined;
   /** The resource name in the format `projects/*\/locations/*\/connectors/*`. */
@@ -418,6 +434,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -450,6 +467,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(49, __c6, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -470,6 +488,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(49, __c6, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             connectorId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -553,6 +572,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -569,6 +589,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -585,6 +606,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -601,6 +623,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -642,6 +665,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),

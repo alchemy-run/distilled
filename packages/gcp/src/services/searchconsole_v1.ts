@@ -84,11 +84,15 @@ export class NotFound
   ) {}
 
 export interface AddSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The URL of the site to add. */
   siteUrl: string;
 }
 export interface AddSitesResponse {}
 export interface DeleteSitemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. */
   feedpath: string;
   /** The site's URL, including protocol. For example: `http://www.example.com/`. */
@@ -96,11 +100,15 @@ export interface DeleteSitemapsRequest {
 }
 export interface DeleteSitemapsResponse {}
 export interface DeleteSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The URI of the property as defined in Search Console. **Examples:** `http://www.example.com/` or `sc-domain:example.com`. */
   siteUrl: string;
 }
 export interface DeleteSitesResponse {}
 export interface GetSitemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The site's URL, including protocol. For example: `http://www.example.com/`. */
   siteUrl: string;
   /** The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. */
@@ -156,6 +164,8 @@ export interface WmxSitemap {
   isPending?: boolean | undefined;
 }
 export interface GetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The URI of the property as defined in Search Console. **Examples:** `http://www.example.com/` or `sc-domain:example.com`. */
   siteUrl: string;
 }
@@ -196,7 +206,10 @@ export interface InspectUrlIndexRequest {
   /** Required. URL to inspect. Must be under the property specified in "site_url". */
   inspectionUrl?: string | undefined;
 }
-export interface InspectUrlInspectionIndexRequest extends InspectUrlIndexRequest {}
+export interface InspectUrlInspectionIndexRequest extends InspectUrlIndexRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type MobileUsabilityIssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "WARNING" | "ERROR";
 export type MobileUsabilityIssueIssueTypeEnum =
   | "MOBILE_USABILITY_ISSUE_TYPE_UNSPECIFIED"
@@ -407,6 +420,8 @@ export interface InspectUrlIndexResponse {
   inspectionResult?: UrlInspectionResult | undefined;
 }
 export interface ListSitemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The site's URL, including protocol. For example: `http://www.example.com/`. */
   siteUrl: string;
   /** A URL of a site's sitemap index. For example: `http://www.example.com/sitemapindex.xml`. */
@@ -418,7 +433,10 @@ export interface SitemapsListResponse {
   /** Contains detailed information about a specific URL submitted as a [sitemap](https://support.google.com/webmasters/answer/156184). */
   sitemap?: WmxSitemapList | undefined;
 }
-export interface ListSitesRequest {}
+export interface ListSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type WmxSiteList = Array<WmxSite>;
 /** List of sites with access level information. */
 export interface SitesListResponse {
@@ -539,6 +557,8 @@ export interface SearchAnalyticsQueryRequest {
   dataState?: SearchAnalyticsQueryRequestDataStateEnum | (string & {}) | undefined;
 }
 export interface QuerySearchanalyticsRequest extends SearchAnalyticsQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The site's URL, including protocol. For example: `http://www.example.com/`. */
   siteUrl: string;
 }
@@ -578,7 +598,10 @@ export interface RunMobileFriendlyTestRequest {
   /** URL for inspection. */
   url?: string | undefined;
 }
-export interface RunUrlTestingToolsMobileFriendlyTestRequest extends RunMobileFriendlyTestRequest {}
+export interface RunUrlTestingToolsMobileFriendlyTestRequest extends RunMobileFriendlyTestRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type MobileFriendlyIssueRuleEnum =
   | "MOBILE_FRIENDLY_RULE_UNSPECIFIED"
   | "USES_INCOMPATIBLE_PLUGINS"
@@ -641,6 +664,8 @@ export interface RunMobileFriendlyTestResponse {
   mobileFriendliness?: RunMobileFriendlyTestResponseMobileFriendlinessEnum | undefined;
 }
 export interface SubmitSitemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. */
   feedpath: string;
   /** The site's URL, including protocol. For example: `http://www.example.com/`. */
@@ -857,6 +882,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteUrl: S.String.pipe(T.Label()),
           sitemapIndex: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -881,7 +907,9 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "webmasters/v3/sites",
@@ -953,6 +981,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(39, __c2, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             siteUrl: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1003,7 +1032,12 @@ function __c3(j: number): any {
       ).annotate({ identifier: "RunMobileFriendlyTestRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(48, __c3, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(48, __c3, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/urlTestingTools/mobileFriendlyTest:run",
@@ -1064,6 +1098,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           feedpath: S.String.pipe(T.Label()),
           siteUrl: S.String.pipe(T.Label()),
         }).pipe(
@@ -1081,6 +1116,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteUrl: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1103,6 +1139,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           feedpath: S.String.pipe(T.Label()),
           siteUrl: S.String.pipe(T.Label()),
         }).pipe(
@@ -1120,6 +1157,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteUrl: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1136,6 +1174,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteUrl: S.String.pipe(T.Label()),
           feedpath: S.String.pipe(T.Label()),
         }).pipe(
@@ -1181,6 +1220,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           siteUrl: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1223,7 +1263,12 @@ function __c13(j: number): any {
       ).annotate({ identifier: "InspectUrlIndexRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(208, __c13, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(208, __c13, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/urlInspection/index:inspect",

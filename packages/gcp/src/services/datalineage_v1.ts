@@ -94,6 +94,8 @@ export interface GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest 
   pageToken?: string | undefined;
 }
 export interface BatchSearchLinkProcessesProjectsLocationsRequest extends GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location where you want to search. */
   parent: string;
 }
@@ -127,6 +129,8 @@ export interface GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse
 /** The request message for Operations.CancelOperation. */
 export interface GoogleLongrunningCancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -166,6 +170,8 @@ export interface GoogleCloudDatacatalogLineageV1Process {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsProcessesRequest extends GoogleCloudDatacatalogLineageV1Process {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project and its location that should own the process. */
   parent: string;
   /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
@@ -193,6 +199,8 @@ export interface GoogleCloudDatacatalogLineageV1Run {
   endTime?: string | undefined;
 }
 export interface CreateProjectsLocationsProcessesRunsRequest extends GoogleCloudDatacatalogLineageV1Run {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the process that should own the run. */
   parent: string;
   /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
@@ -240,16 +248,22 @@ export interface GoogleCloudDatacatalogLineageV1LineageEvent {
   links?: GoogleCloudDatacatalogLineageV1EventLinkList | undefined;
 }
 export interface CreateProjectsLocationsProcessesRunsLineageEventsRequest extends GoogleCloudDatacatalogLineageV1LineageEvent {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
   requestId?: string | undefined;
   /** Required. The name of the run that should own the lineage event. */
   parent: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsProcessesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the process to delete. */
   name: string;
   /** Optional. If set to true and the process is not found, the request succeeds but the server doesn't perform any actions. */
@@ -279,18 +293,24 @@ export interface GoogleLongrunningOperation {
   metadata?: DocumentMap | undefined;
 }
 export interface DeleteProjectsLocationsProcessesRunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true and the run is not found, the request succeeds but the server doesn't perform any actions. */
   allowMissing?: boolean | undefined;
   /** Required. The name of the run to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsProcessesRunsLineageEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the lineage event to delete. */
   name: string;
   /** Optional. If set to true and the lineage event is not found, the request succeeds but the server doesn't perform any actions. */
   allowMissing?: boolean | undefined;
 }
 export interface GetFoldersLocationsConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. REQUIRED: The resource name of the config to be fetched. Format: `organizations/{organization_id}/locations/global/config` `folders/{folder_id}/locations/global/config` `projects/{project_id}/locations/global/config` `projects/{project_number}/locations/global/config` */
   name: string;
 }
@@ -344,30 +364,44 @@ export interface GoogleCloudDatacatalogLineageConfigmanagementV1Config {
   etag?: string | undefined;
 }
 export interface GetOrganizationsLocationsConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. REQUIRED: The resource name of the config to be fetched. Format: `organizations/{organization_id}/locations/global/config` `folders/{folder_id}/locations/global/config` `projects/{project_id}/locations/global/config` `projects/{project_number}/locations/global/config` */
   name: string;
 }
 export interface GetProjectsLocationsConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. REQUIRED: The resource name of the config to be fetched. Format: `organizations/{organization_id}/locations/global/config` `folders/{folder_id}/locations/global/config` `projects/{project_id}/locations/global/config` `projects/{project_number}/locations/global/config` */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsProcessesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the process to get. */
   name: string;
 }
 export interface GetProjectsLocationsProcessesRunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the run to get. */
   name: string;
 }
 export interface GetProjectsLocationsProcessesRunsLineageEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the lineage event to get. */
   name: string;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
@@ -390,6 +424,8 @@ export interface GoogleLongrunningListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsProcessesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project and its location that owns this collection of processes. */
   parent: string;
   /** Optional. The page token received from a previous `ListProcesses` call. Specify it to get the next page. When paginating, all other parameters specified in this call must match the parameters of the call that provided the page token. */
@@ -407,6 +443,8 @@ export interface GoogleCloudDatacatalogLineageV1ListProcessesResponse {
   processes?: GoogleCloudDatacatalogLineageV1ProcessList | undefined;
 }
 export interface ListProjectsLocationsProcessesRunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The page token received from a previous `ListRuns` call. Specify it to get the next page. When paginating, all other parameters specified in this call must match the parameters of the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of runs to return. The service may return fewer than this value. If unspecified, at most 50 runs are returned. The maximum value is 100; values greater than 100 are cut to 100. */
@@ -423,6 +461,8 @@ export interface GoogleCloudDatacatalogLineageV1ListRunsResponse {
   runs?: GoogleCloudDatacatalogLineageV1RunList | undefined;
 }
 export interface ListProjectsLocationsProcessesRunsLineageEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The page token received from a previous `ListLineageEvents` call. Specify it to get the next page. When paginating, all other parameters specified in this call must match the parameters of the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The name of the run that owns the collection of lineage events to get. */
@@ -443,6 +483,8 @@ export interface PatchFoldersLocationsConfigRequest extends Omit<
   GoogleCloudDatacatalogLineageConfigmanagementV1Config,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the config. Format: `organizations/{organization_id}/locations/global/config` `folders/{folder_id}/locations/global/config` `projects/{project_id}/locations/global/config` `projects/{project_number}/locations/global/config` */
   name: string;
 }
@@ -450,6 +492,8 @@ export interface PatchOrganizationsLocationsConfigRequest extends Omit<
   GoogleCloudDatacatalogLineageConfigmanagementV1Config,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the config. Format: `organizations/{organization_id}/locations/global/config` `folders/{folder_id}/locations/global/config` `projects/{project_id}/locations/global/config` `projects/{project_number}/locations/global/config` */
   name: string;
 }
@@ -457,6 +501,8 @@ export interface PatchProjectsLocationsConfigRequest extends Omit<
   GoogleCloudDatacatalogLineageConfigmanagementV1Config,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the config. Format: `organizations/{organization_id}/locations/global/config` `folders/{folder_id}/locations/global/config` `projects/{project_id}/locations/global/config` `projects/{project_number}/locations/global/config` */
   name: string;
 }
@@ -464,6 +510,8 @@ export interface PatchProjectsLocationsProcessesRequest extends Omit<
   GoogleCloudDatacatalogLineageV1Process,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
   requestId?: string | undefined;
   /** Optional. The list of fields to update. Currently not used. The whole message is updated. */
@@ -477,6 +525,8 @@ export interface PatchProjectsLocationsProcessesRunsRequest extends Omit<
   GoogleCloudDatacatalogLineageV1Run,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true and the run is not found, the request creates it. */
   allowMissing?: boolean | undefined;
   /** Immutable. The resource name of the run. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}`. Can be specified or auto-assigned. {run} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.` */
@@ -485,6 +535,8 @@ export interface PatchProjectsLocationsProcessesRunsRequest extends Omit<
   updateMask?: string | undefined;
 }
 export interface ProcessOpenLineageRunEventProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project and its location that should own the process, run, and lineage event. */
   parent: string;
   /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
@@ -578,6 +630,8 @@ export interface GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequest {
   limits?: GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchLimits | undefined;
 }
 export interface SearchLineageStreamingProjectsLocationsRequest extends GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location to initiate the search from. */
   parent: string;
 }
@@ -641,6 +695,8 @@ export interface GoogleCloudDatacatalogLineageV1SearchLinksRequest {
   source?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
 }
 export interface SearchLinksProjectsLocationsRequest extends GoogleCloudDatacatalogLineageV1SearchLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location you want search in. */
   parent: string;
 }
@@ -1344,6 +1400,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -1385,6 +1442,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1402,6 +1460,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -1419,6 +1478,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1482,6 +1542,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1498,6 +1559,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1514,6 +1576,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1530,6 +1593,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1546,6 +1610,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1562,6 +1627,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1578,6 +1644,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -1608,6 +1675,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1635,6 +1703,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1662,6 +1731,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1691,6 +1761,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(85, __c5, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1710,6 +1781,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(85, __c5, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1729,6 +1801,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(85, __c5, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1748,6 +1821,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(481, __c30, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1770,6 +1844,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(528, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -1789,6 +1864,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1866,6 +1942,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(357, __c22, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1938,6 +2015,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(384, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1985,6 +2063,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(400, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2034,6 +2113,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(448, __c28, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2061,6 +2141,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(481, __c30, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2107,6 +2188,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(528, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2142,6 +2224,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(562, __c35, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2200,6 +2283,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

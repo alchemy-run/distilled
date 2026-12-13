@@ -86,6 +86,8 @@ export class NotFound
 export type BatchGetCategoriesViewEnum = "CATEGORY_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export type StringList = Array<string>;
 export interface BatchGetCategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies which parts to the Category resource should be returned in the response. */
   view?: BatchGetCategoriesViewEnum | (string & {}) | undefined;
   /** Required. The BCP 47 code of language that the category names should be returned in. */
@@ -448,6 +450,8 @@ export interface Location {
   categories?: Categories | undefined;
 }
 export interface CreateAccountsLocationsRequest extends Location {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique request ID for the server to detect duplicated requests. We recommend using UUIDs. Max length is 50 characters. */
   requestId?: string | undefined;
   /** Required. The name of the account in which to create this location. */
@@ -456,12 +460,16 @@ export interface CreateAccountsLocationsRequest extends Location {
   validateOnly?: boolean | undefined;
 }
 export interface DeleteLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the location to delete. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetAttributesLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Google identifier for this location in the form of `locations/{location_id}/attributes`. */
   name: string;
 }
@@ -507,6 +515,8 @@ export interface Attributes {
   name?: string | undefined;
 }
 export interface GetChainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The chain's resource name, in the format `chains/{chain_place_id}`. */
   name: string;
 }
@@ -536,6 +546,8 @@ export interface Chain {
   name?: string | undefined;
 }
 export interface GetGoogleUpdatedLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the location to fetch. */
   name: string;
   /** Required. Read mask to specify what fields will be returned in the response. */
@@ -551,16 +563,22 @@ export interface GoogleUpdatedLocation {
   pendingMask?: string | undefined;
 }
 export interface GetGoogleUpdatedLocationsAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Google identifier for this location in the form of `locations/{location_id}/attributes`. */
   name: string;
 }
 export interface GetLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Read mask to specify what fields will be returned in the response. */
   readMask?: string | undefined;
   /** Required. The name of the location to fetch. */
   name: string;
 }
 export interface ListAccountsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Sorting order for the request. Multiple fields should be comma-separated, following SQL syntax. The default sorting order is ascending. To specify descending order, a suffix " desc" should be added. Valid fields to order_by are title and store_code. For example: "title, store_code desc" or "title" or "store_code desc" */
   orderBy?: string | undefined;
   /** Optional. How many locations to fetch per page. Default value is 10 if not set. Minimum is 1, and maximum page size is 100. */
@@ -585,6 +603,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, metadata for all available attributes are returned, disregarding `parent` and `category_name` fields. `language_code` and `region_code` are required when `show_all` is set to true. */
   showAll?: boolean | undefined;
   /** Optional. Resource name of the location to look up available attributes. If this field is set, `category_name`, `region_code`, `language_code` and `show_all` are not required and must not be set. Format: `locations/{location_id}` (e.g., `locations/1234567890`). */
@@ -641,6 +661,8 @@ export interface ListAttributeMetadataResponse {
 }
 export type ListCategoriesViewEnum = "CATEGORY_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListCategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If specified, the next page of categories will be fetched. */
   pageToken?: string | undefined;
   /** Required. The ISO 3166-1 alpha-2 country code. */
@@ -662,6 +684,8 @@ export interface ListCategoriesResponse {
   nextPageToken?: string | undefined;
 }
 export interface PatchLocationsRequest extends Omit<Location, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Google identifier for this location in the form: `locations/{location_id}`. */
   name: string;
   /** Required. The specific fields to update. */
@@ -670,6 +694,8 @@ export interface PatchLocationsRequest extends Omit<Location, "name"> {
   validateOnly?: boolean | undefined;
 }
 export interface SearchChainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of matched chains to return from this query. The default is 10. The maximum possible value is 500. */
   pageSize?: number | undefined;
   /** Required. Search for a chain by its name. Exact/partial/fuzzy/related queries are supported. Examples: "walmart", "wal-mart", "walmmmart", "U+6C83U+5C14U+739B" */
@@ -690,7 +716,10 @@ export interface SearchGoogleLocationsRequest {
   /** Text query to search for. The search results from a query string will be less accurate than if providing an exact location, but can provide more inexact matches. */
   query?: string | undefined;
 }
-export interface SearchGoogleLocationsRequest_ extends SearchGoogleLocationsRequest {}
+export interface SearchGoogleLocationsRequest_ extends SearchGoogleLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Represents a Location that is present on Google. This can be a location that has been claimed by the user, someone else, or could be unclaimed. */
 export interface GoogleLocation {
   /** A URL that will redirect the user to the request admin rights UI. This field is only present if the location has already been claimed by any user, including the current user. */
@@ -707,6 +736,8 @@ export interface SearchGoogleLocationsResponse {
   googleLocations?: GoogleLocationList | undefined;
 }
 export interface UpdateAttributesLocationsRequest extends Omit<Attributes, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Google identifier for this location in the form of `locations/{location_id}/attributes`. */
   name: string;
   /** Required. Attribute name of attributes that you'd like to update. Represented by `attributes/{attribute}`. Updates: All attributes provided in the attributes field that you would like to update must be set in the `attribute_mask`. Attributes set in the above list but not in the `attribute_mask` will be ignored. Deletes: If you'd like to delete certain attributes, they must be specified in the `attribute_mask` with no matching entry in the attributes list. If you'd like to delete all attributes set on a location, you should look up all the applicable attributes for the location and then add them to the `attribute_mask` with an empty attributes field. */
@@ -1000,6 +1031,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1016,6 +1048,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1033,6 +1066,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
@@ -1064,6 +1098,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           showAll: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           categoryName: S.optional(S.String.pipe(T.Query())),
@@ -1116,6 +1151,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           regionCode: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1146,6 +1182,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(447, __c13, 31),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -1165,6 +1202,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           chainName: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1197,7 +1235,12 @@ function __c7(j: number): any {
       ).annotate({ identifier: "SearchGoogleLocationsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(224, __c7, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(224, __c7, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/googleLocations:search",
@@ -1230,6 +1273,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(516, __c16, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             attributeMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1248,6 +1292,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           regionCode: S.optional(S.String.pipe(T.Query())),
@@ -1315,6 +1360,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(447, __c13, 31),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -1581,6 +1627,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1599,6 +1646,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1659,6 +1707,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1697,6 +1746,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           readMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(

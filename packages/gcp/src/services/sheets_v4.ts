@@ -108,6 +108,8 @@ export interface ValueRange {
   values?: DocumentListList | undefined;
 }
 export interface AppendSpreadsheetsValuesRequest extends Omit<ValueRange, "range"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [A1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of a range to search for a logical table of data. Values are appended after the last row of the table. */
   range: string;
   /** Determines if the update response should include the values of the cells that were appended. By default, responses do not include the updated values. */
@@ -245,6 +247,8 @@ export interface BatchClearValuesByDataFilterRequest {
   dataFilters?: DataFilterList | undefined;
 }
 export interface BatchClearByDataFilterSpreadsheetsValuesRequest extends BatchClearValuesByDataFilterRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the spreadsheet to update. */
   spreadsheetId: string;
 }
@@ -262,6 +266,8 @@ export interface BatchClearValuesRequest {
   ranges?: StringList | undefined;
 }
 export interface BatchClearSpreadsheetsValuesRequest extends BatchClearValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the spreadsheet to update. */
   spreadsheetId: string;
 }
@@ -301,6 +307,8 @@ export interface BatchGetValuesByDataFilterRequest {
   majorDimension?: BatchGetValuesByDataFilterRequestMajorDimensionEnum | (string & {}) | undefined;
 }
 export interface BatchGetByDataFilterSpreadsheetsValuesRequest extends BatchGetValuesByDataFilterRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the spreadsheet to retrieve data from. */
   spreadsheetId: string;
 }
@@ -331,6 +339,8 @@ export type BatchGetSpreadsheetsValuesValueRenderOptionEnum =
   | "UNFORMATTED_VALUE"
   | "FORMULA";
 export interface BatchGetSpreadsheetsValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the spreadsheet to retrieve data from. */
   spreadsheetId: string;
   /** How dates, times, and durations should be represented in the output. This is ignored if value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
@@ -398,6 +408,8 @@ export interface BatchUpdateValuesByDataFilterRequest {
   includeValuesInResponse?: boolean | undefined;
 }
 export interface BatchUpdateByDataFilterSpreadsheetsValuesRequest extends BatchUpdateValuesByDataFilterRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the spreadsheet to update. */
   spreadsheetId: string;
 }
@@ -3075,6 +3087,8 @@ export interface BatchUpdateSpreadsheetRequest {
   responseRanges?: StringList | undefined;
 }
 export interface BatchUpdateSpreadsheetsRequest extends BatchUpdateSpreadsheetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The spreadsheet to apply the updates to. */
   spreadsheetId: string;
 }
@@ -3573,6 +3587,8 @@ export interface BatchUpdateValuesRequest {
   includeValuesInResponse?: boolean | undefined;
 }
 export interface BatchUpdateSpreadsheetsValuesRequest extends BatchUpdateValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the spreadsheet to update. */
   spreadsheetId: string;
 }
@@ -3595,6 +3611,8 @@ export interface BatchUpdateValuesResponse {
 /** The request for clearing a range of values in a spreadsheet. */
 export interface ClearValuesRequest {}
 export interface ClearSpreadsheetsValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [A1 notation or R1C1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of the values to clear. */
   range: string;
   /** The ID of the spreadsheet to update. */
@@ -3615,12 +3633,17 @@ export interface CopySheetToAnotherSpreadsheetRequest {
   destinationSpreadsheetId?: string | undefined;
 }
 export interface CopyToSpreadsheetsSheetsRequest extends CopySheetToAnotherSpreadsheetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the sheet to copy. */
   sheetId: number;
   /** The ID of the spreadsheet containing the sheet to copy. */
   spreadsheetId: string;
 }
-export interface CreateSpreadsheetsRequest extends Spreadsheet {}
+export interface CreateSpreadsheetsRequest extends Spreadsheet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GetSpreadsheetByDataFilterRequestCommentsViewModeEnum =
   | "COMMENTS_VIEW_MODE_UNSPECIFIED"
   | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
@@ -3641,6 +3664,8 @@ export interface GetSpreadsheetByDataFilterRequest {
   dataFilters?: DataFilterList | undefined;
 }
 export interface GetByDataFilterSpreadsheetsRequest extends GetSpreadsheetByDataFilterRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The spreadsheet to request. */
   spreadsheetId: string;
 }
@@ -3650,6 +3675,8 @@ export type GetSpreadsheetsCommentsViewModeEnum =
   | "COMMENTS_VIEW_MODE_OMITTED"
   | "COMMENTS_VIEW_MODE_INCLUDED";
 export interface GetSpreadsheetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The comments view mode to apply to the spreadsheet. This allows viewing the spreadsheet with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. */
   commentsViewMode?: GetSpreadsheetsCommentsViewModeEnum | (string & {}) | undefined;
   /** The ranges to retrieve from the spreadsheet. */
@@ -3662,6 +3689,8 @@ export interface GetSpreadsheetsRequest {
   spreadsheetId: string;
 }
 export interface GetSpreadsheetsDeveloperMetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the developer metadata to retrieve. */
   metadataId: number;
   /** The ID of the spreadsheet to retrieve metadata from. */
@@ -3674,6 +3703,8 @@ export type GetSpreadsheetsValuesValueRenderOptionEnum =
 export type GetSpreadsheetsValuesMajorDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
 export type GetSpreadsheetsValuesDateTimeRenderOptionEnum = "SERIAL_NUMBER" | "FORMATTED_STRING";
 export interface GetSpreadsheetsValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** How values should be represented in the output. The default render option is FORMATTED_VALUE. */
   valueRenderOption?: GetSpreadsheetsValuesValueRenderOptionEnum | (string & {}) | undefined;
   /** The major dimension that results should use. For example, if the spreadsheet data in Sheet1 is: `A1=1,B1=2,A2=3,B2=4`, then requesting `range=Sheet1!A1:B2?majorDimension=ROWS` returns `[[1,2],[3,4]]`, whereas requesting `range=Sheet1!A1:B2?majorDimension=COLUMNS` returns `[[1,3],[2,4]]`. */
@@ -3691,6 +3722,8 @@ export interface SearchDeveloperMetadataRequest {
   dataFilters?: DataFilterList | undefined;
 }
 export interface SearchSpreadsheetsDeveloperMetadataRequest extends SearchDeveloperMetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the spreadsheet to retrieve metadata from. */
   spreadsheetId: string;
 }
@@ -3719,6 +3752,8 @@ export type UpdateSpreadsheetsValuesValueInputOptionEnum =
   | "RAW"
   | "USER_ENTERED";
 export interface UpdateSpreadsheetsValuesRequest extends Omit<ValueRange, "range"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [A1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of the values to update. */
   range: string;
   /** The ID of the spreadsheet to update. */
@@ -4741,6 +4776,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(76, __c2, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             spreadsheetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6309,6 +6345,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             spreadsheetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6341,6 +6378,7 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           range: S.String.pipe(T.Label()),
           spreadsheetId: S.String.pipe(T.Label()),
           body: S.optional(__S(416, __c13, 0).pipe(T.HttpBody())),
@@ -6374,6 +6412,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(448, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sheetId: S.Number.pipe(T.Label()),
             spreadsheetId: S.String.pipe(T.Label()),
           }),
@@ -6391,7 +6430,12 @@ function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(330, __c10, 10), S.Struct({})).pipe(
+        S.Extend(
+          __S(330, __c10, 10),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v4/spreadsheets",
@@ -6417,6 +6461,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(512, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             spreadsheetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6434,6 +6479,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           commentsViewMode: S.optional(S.String.pipe(T.Query())),
           ranges: S.optional(__S(864, __c27, 0).pipe(T.Query())),
           includeGridData: S.optional(S.Boolean.pipe(T.Query())),
@@ -6454,6 +6500,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           metadataId: S.Number.pipe(T.Label()),
           spreadsheetId: S.String.pipe(T.Label()),
         }).pipe(
@@ -6471,6 +6518,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           valueRenderOption: S.optional(S.String.pipe(T.Query())),
           majorDimension: S.optional(S.String.pipe(T.Query())),
           spreadsheetId: S.String.pipe(T.Label()),
@@ -6493,6 +6541,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(832, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             spreadsheetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6527,6 +6576,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(770, __c24, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             range: S.String.pipe(T.Label()),
             spreadsheetId: S.String.pipe(T.Label()),
             responseDateTimeRenderOption: S.optional(S.String.pipe(T.Query())),
@@ -6551,6 +6601,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(770, __c24, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             range: S.String.pipe(T.Label()),
             includeValuesInResponse: S.optional(S.Boolean.pipe(T.Query())),
             responseValueRenderOption: S.optional(S.String.pipe(T.Query())),
@@ -6615,6 +6666,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(832, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             spreadsheetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6729,6 +6781,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1024, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             spreadsheetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6764,6 +6817,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(1056, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             spreadsheetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6797,6 +6851,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           spreadsheetId: S.String.pipe(T.Label()),
           dateTimeRenderOption: S.optional(S.String.pipe(T.Query())),
           ranges: S.optional(__S(864, __c27, 0).pipe(T.Query())),
@@ -6852,6 +6907,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1154, __c36, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             spreadsheetId: S.String.pipe(T.Label()),
           }),
         ).pipe(

@@ -86,6 +86,8 @@ export class NotFound
 /** Request for the `AbortFunctionUpgrade` method. */
 export interface AbortFunctionUpgradeRequest {}
 export interface AbortFunctionUpgradeProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the function for which upgrade should be aborted. */
   name: string;
   /** Request body */
@@ -118,6 +120,8 @@ export interface Operation {
 /** Request for the `CommitFunctionUpgradeAsGen2` method. */
 export type CommitFunctionUpgradeAsGen2Request = AbortFunctionUpgradeRequest;
 export interface CommitFunctionUpgradeAsGen2ProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the function for which upgrade should be committed to Gen2. */
   name: string;
   /** Request body */
@@ -126,6 +130,8 @@ export interface CommitFunctionUpgradeAsGen2ProjectsLocationsFunctionsRequest {
 /** Request for the `CommitFunctionUpgrade` method. */
 export type CommitFunctionUpgradeRequest = AbortFunctionUpgradeRequest;
 export interface CommitFunctionUpgradeProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the function for which upgrade should be finalized. */
   name: string;
   /** Request body */
@@ -444,18 +450,24 @@ export interface Cloudfunctions_Function {
   updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsFunctionsRequest extends Cloudfunctions_Function {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID to use for the function, which will become the final component of the function's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. */
   functionId?: string | undefined;
   /** Required. The project and location in which the function should be created, specified in the format `projects/*\/locations/*` */
   parent: string;
 }
 export interface DeleteProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the function which should be deleted. */
   name: string;
 }
 /** Request for the `DetachFunction` method. */
 export type DetachFunctionRequest = AbortFunctionUpgradeRequest;
 export interface DetachFunctionProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the function for which should be detached. */
   name: string;
   /** Request body */
@@ -464,6 +476,8 @@ export interface DetachFunctionProjectsLocationsFunctionsRequest {
 /** Request of `GenerateDownloadUrl` method. */
 export type GenerateDownloadUrlRequest = AbortFunctionUpgradeRequest;
 export interface GenerateDownloadUrlProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of function for which source code Google Cloud Storage signed URL should be generated. */
   name: string;
   /** Request body */
@@ -483,6 +497,8 @@ export interface GenerateUploadUrlRequest {
   kmsKeyName?: string | undefined;
 }
 export interface GenerateUploadUrlProjectsLocationsFunctionsRequest extends GenerateUploadUrlRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location in which the Google Cloud Storage signed URL should be generated, specified in the format `projects/*\/locations/*`. */
   parent: string;
 }
@@ -494,6 +510,8 @@ export interface GenerateUploadUrlResponse {
   storageSource?: StorageSource | undefined;
 }
 export interface GetIamPolicyProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -553,16 +571,22 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the function which details should be obtained. */
   name: string;
   /** Optional. The optional version of the 1st gen function whose details should be obtained. The version of a 1st gen function is an integer that starts from 1 and gets incremented on redeployments. GCF may keep historical configs for old versions of 1st gen function. This field can be specified to fetch the historical configs. This field is valid only for GCF 1st gen function. */
   revision?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
@@ -596,6 +620,8 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The filter for Functions that match the filter expression, following the syntax outlined in https://google.aip.dev/160. */
   filter?: string | undefined;
   /** The value returned by the last `ListFunctionsResponse`; indicates that this is a continuation of a prior `ListFunctions` call, and that the system should return the next page of data. */
@@ -618,6 +644,8 @@ export interface ListFunctionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list filter. */
@@ -640,6 +668,8 @@ export interface ListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The filter for Runtimes that match the filter expression, following the syntax outlined in https://google.aip.dev/160. */
   filter?: string | undefined;
   /** Required. The project and location from which the runtimes should be listed, specified in the format `projects/*\/locations/*` */
@@ -690,6 +720,8 @@ export interface PatchProjectsLocationsFunctionsRequest extends Omit<
   Cloudfunctions_Function,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to be updated. If no field mask is provided, all fields will be updated. */
   updateMask?: string | undefined;
   /** A user-defined name of the function. Function names must be unique globally and match pattern `projects/*\/locations/*\/functions/*` */
@@ -698,6 +730,8 @@ export interface PatchProjectsLocationsFunctionsRequest extends Omit<
 /** Request for the `RedirectFunctionUpgradeTraffic` method. */
 export type RedirectFunctionUpgradeTrafficRequest = AbortFunctionUpgradeRequest;
 export interface RedirectFunctionUpgradeTrafficProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the function for which traffic target should be changed to 2nd Gen from 1st Gen. */
   name: string;
   /** Request body */
@@ -706,6 +740,8 @@ export interface RedirectFunctionUpgradeTrafficProjectsLocationsFunctionsRequest
 /** Request for the `RollbackFunctionUpgradeTraffic` method. */
 export type RollbackFunctionUpgradeTrafficRequest = AbortFunctionUpgradeRequest;
 export interface RollbackFunctionUpgradeTrafficProjectsLocationsFunctionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the function for which traffic target should be changed back to 1st Gen from 2nd Gen. */
   name: string;
   /** Request body */
@@ -719,6 +755,8 @@ export interface SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsFunctionsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -742,6 +780,8 @@ export interface SetupFunctionUpgradeConfigRequest {
   serviceConfigOverrides?: ServiceConfigOverrides | undefined;
 }
 export interface SetupFunctionUpgradeConfigProjectsLocationsFunctionsRequest extends SetupFunctionUpgradeConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the function which should have configuration copied for upgrade. */
   name: string;
 }
@@ -751,6 +791,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsFunctionsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1243,6 +1285,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(608, __c19, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1275,6 +1318,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1299,6 +1343,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -1366,6 +1411,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           revision: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1383,6 +1429,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1399,6 +1446,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1438,6 +1486,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1468,6 +1517,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1498,6 +1548,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -1545,6 +1596,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(852, __c26, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1563,6 +1615,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(608, __c19, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1580,6 +1633,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(608, __c19, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1606,6 +1660,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1645,6 +1700,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(450, __c14, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1670,6 +1726,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1687,6 +1744,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(608, __c19, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1740,6 +1798,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(608, __c19, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1757,6 +1816,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(608, __c19, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1776,6 +1836,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(852, __c26, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             functionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2005,6 +2066,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2021,6 +2083,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(608, __c19, 0).pipe(T.HttpBody())),
         }).pipe(

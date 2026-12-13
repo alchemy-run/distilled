@@ -101,6 +101,8 @@ export class ServiceDisabled
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelTransferOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -126,6 +128,8 @@ export interface AgentPool {
   displayName?: string | undefined;
 }
 export interface CreateProjectsAgentPoolsRequest extends AgentPool {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Google Cloud project that owns the agent pool. */
   projectId: string;
   /** Required. The ID of the agent pool to create. The `agent_pool_id` must meet the following requirements: * Length of 128 characters or less. * Not start with the string `goog`. * Start with a lowercase ASCII character, followed by: * Zero or more: lowercase Latin alphabet characters, numerals, hyphens (`-`), periods (`.`), underscores (`_`), or tildes (`~`). * One or more numerals or lowercase ASCII characters. As expressed by the regular expression: `^(?!goog)[a-z]([a-z0-9-._~]*[a-z0-9])?$`. */
@@ -508,18 +512,27 @@ export interface TransferJob {
   /** Specifies schedule for the transfer job. This is an optional field. When the field is not set, the job never executes a transfer, unless you invoke RunTransferJob or update the job to have a non-empty schedule. */
   schedule?: Schedule | undefined;
 }
-export interface CreateTransferJobsRequest extends TransferJob {}
+export interface CreateTransferJobsRequest extends TransferJob {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface DeleteProjectsAgentPoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the agent pool to delete. */
   name: string;
 }
 export interface DeleteTransferJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Google Cloud project that owns the job. */
   projectId: string;
   /** Required. The job to delete. */
   jobName: string;
 }
 export interface GetGoogleServiceAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Google Cloud project that the Google service account is associated with. */
   projectId: string;
 }
@@ -531,16 +544,22 @@ export interface GoogleServiceAccount {
   accountEmail?: string | undefined;
 }
 export interface GetProjectsAgentPoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the agent pool to get. */
   name: string;
 }
 export interface GetTransferJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Google Cloud project that owns the job. */
   projectId: string;
   /** Required. The job to get. */
   jobName: string;
 }
 export interface GetTransferOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -569,6 +588,8 @@ export interface Operation {
   error?: Status | undefined;
 }
 export interface ListProjectsAgentPoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Google Cloud project that owns the job. */
   projectId: string;
   /** The list page size. The max allowed value is `256`. */
@@ -587,6 +608,8 @@ export interface ListAgentPoolsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListTransferJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list page token. */
   pageToken?: string | undefined;
   /** The list page size. The max allowed value is 256. */
@@ -603,6 +626,8 @@ export interface ListTransferJobsResponse {
   transferJobs?: TransferJobList | undefined;
 }
 export interface ListTransferOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A list of query parameters specified as JSON text in the form of: `{"projectId":"my_project_id", "jobNames":["jobid1","jobid2",...], "jobNamePattern": "job_name_pattern", "operationNames":["opid1","opid2",...], "operationNamePattern": "operation_name_pattern", "minCreationTime": "min_creation_time", "maxCreationTime": "max_creation_time", "transferStatuses":["status1","status2",...]}` Since `jobNames`, `operationNames`, and `transferStatuses` support multiple values, they must be specified with array notation. `projectId` is the only argument that is required. If specified, `jobNamePattern` and `operationNamePattern` must match the full job or operation name respectively. '*' is a wildcard matching 0 or more characters. `minCreationTime` and `maxCreationTime` should be timestamps encoded as a string in the [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. The valid values for `transferStatuses` are case-insensitive: IN_PROGRESS, PAUSED, SUCCESS, FAILED, and ABORTED. */
   filter: string;
   /** Required. The name of the type being listed; must be `transferOperations`. */
@@ -625,6 +650,8 @@ export interface ListOperationsResponse {
   operations?: OperationList | undefined;
 }
 export interface PatchProjectsAgentPoolsRequest extends Omit<AgentPool, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [field mask] (https://developers.google.com/protocol-buffers/docs/reference/google.protobuf) of the fields in `agentPool` to update in this request. The following `agentPool` fields can be updated: * display_name * bandwidth_limit */
   updateMask?: string | undefined;
   /** Required. Specifies a unique string that identifies the agent pool. Format: `projects/{project_id}/agentPools/{agent_pool_id}` */
@@ -640,12 +667,16 @@ export interface UpdateTransferJobRequest {
   projectId?: string | undefined;
 }
 export interface PatchTransferJobsRequest extends UpdateTransferJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of job to update. */
   jobName: string;
 }
 /** Request passed to PauseTransferOperation. */
 export type PauseTransferOperationRequest = CancelOperationRequest;
 export interface PauseTransferOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the transfer operation. */
   name: string;
   /** Request body */
@@ -654,6 +685,8 @@ export interface PauseTransferOperationsRequest {
 /** Request passed to ResumeTransferOperation. */
 export type ResumeTransferOperationRequest = CancelOperationRequest;
 export interface ResumeTransferOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the transfer operation. */
   name: string;
   /** Request body */
@@ -665,6 +698,8 @@ export interface RunTransferJobRequest {
   projectId?: string | undefined;
 }
 export interface RunTransferJobsRequest extends RunTransferJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the transfer job. */
   jobName: string;
 }
@@ -1060,6 +1095,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1083,6 +1119,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1099,6 +1136,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Query()),
           jobName: S.String.pipe(T.Label()),
         }).pipe(
@@ -1116,6 +1154,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1158,6 +1197,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1186,6 +1226,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.String.pipe(T.Query()),
@@ -1213,6 +1254,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.String.pipe(T.Query()),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -1245,6 +1287,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(513, __c16, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1273,6 +1316,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             jobName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1290,6 +1334,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(448, __c14, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1307,6 +1352,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(448, __c14, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1332,6 +1378,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             jobName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1349,6 +1396,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(448, __c14, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1374,6 +1422,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(513, __c16, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             agentPoolId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1410,7 +1459,12 @@ function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(632, __c19, 24), S.Struct({})).pipe(
+        S.Extend(
+          __S(632, __c19, 24),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/transferJobs",
@@ -1670,6 +1724,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1686,6 +1741,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Query()),
           jobName: S.String.pipe(T.Label()),
         }).pipe(

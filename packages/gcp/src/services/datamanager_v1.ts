@@ -141,6 +141,8 @@ export interface PartnerLink {
   featureSet?: PartnerLinkFeatureSetEnum | (string & {}) | undefined;
 }
 export interface CreateAccountTypesAccountsPartnerLinksRequest extends PartnerLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type UserListLicensePricingCostTypeEnum =
@@ -195,6 +197,8 @@ export interface UserListDirectLicense {
   historicalPricings?: UserListLicensePricingList | undefined;
 }
 export interface CreateAccountTypesAccountsUserListDirectLicensesRequest extends UserListDirectLicense {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type UserListGlobalLicenseLicenseTypeEnum =
@@ -217,6 +221,8 @@ export interface UserListGlobalLicense {
   status?: UserListGlobalLicenseStatusEnum | (string & {}) | undefined;
 }
 export interface CreateAccountTypesAccountsUserListGlobalLicensesRequest extends UserListGlobalLicense {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type UserListAccountAccessStatusEnum = "ACCESS_STATUS_UNSPECIFIED" | "ENABLED" | "DISABLED";
@@ -331,14 +337,20 @@ export interface UserList {
   accessReason?: UserListAccessReasonEnum | (string & {}) | undefined;
 }
 export interface CreateAccountTypesAccountsUserListsRequest extends UserList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   validateOnly?: boolean | undefined;
 }
 export interface DeleteAccountTypesAccountsPartnerLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface Empty {}
 export interface DeleteAccountTypesAccountsUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   validateOnly?: boolean | undefined;
   name: string;
 }
@@ -355,6 +367,8 @@ export interface RetrieveInsightsRequest {
   baseline?: Baseline | undefined;
 }
 export interface GetAccountTypesAccountsInsightsRequest extends RetrieveInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type MarketingDataInsightsAttributeGenderEnum =
@@ -394,15 +408,23 @@ export interface RetrieveInsightsResponse {
   marketingDataInsights?: MarketingDataInsightList | undefined;
 }
 export interface GetAccountTypesAccountsUserListDirectLicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetAccountTypesAccountsUserListGlobalLicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetAccountTypesAccountsUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetPartnerMatchReportAccountTypesAccountsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   currencyCode?: string | undefined;
   endDate?: string | undefined;
   filter?: string | undefined;
@@ -453,6 +475,8 @@ export interface RetrievePartnerMatchReportResponse {
   nextPageToken?: string | undefined;
 }
 export interface GetRequestStatusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   requestId?: string | undefined;
 }
 export type IntegerList = Array<number>;
@@ -880,7 +904,10 @@ export interface IngestAdEventsRequest {
   encryptionInfo?: EncryptionInfo | undefined;
   adEvents?: AdEventList | undefined;
 }
-export interface IngestAdEventsRequest_ extends IngestAdEventsRequest {}
+export interface IngestAdEventsRequest_ extends IngestAdEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface IngestAdEventsResponse {}
 export type DestinationList = Array<Destination>;
 export interface PairData {
@@ -956,7 +983,10 @@ export interface IngestAudienceMembersRequest {
   encoding?: IngestAudienceMembersRequestEncodingEnum | (string & {}) | undefined;
   termsOfService?: TermsOfService | undefined;
 }
-export interface IngestAudienceMembersRequest_ extends IngestAudienceMembersRequest {}
+export interface IngestAudienceMembersRequest_ extends IngestAudienceMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type FieldWarningReasonEnum =
   | "WARNING_REASON_UNSPECIFIED"
   | "WARNING_REASON_CUSTOM_VARIABLE_NOT_ENABLED"
@@ -1144,7 +1174,10 @@ export interface IngestEventsRequest {
   destinations?: DestinationList | undefined;
   events?: EventList | undefined;
 }
-export interface IngestEventsRequest_ extends IngestEventsRequest {}
+export interface IngestEventsRequest_ extends IngestEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface IngestEventsResponse {
   fieldWarnings?: FieldWarningList | undefined;
   requestId?: string | undefined;
@@ -1162,11 +1195,16 @@ export interface IngestUsersRequest {
   encoding?: IngestUsersRequestEncodingEnum | (string & {}) | undefined;
   destinations?: DestinationList | undefined;
 }
-export interface IngestUsersRequest_ extends IngestUsersRequest {}
+export interface IngestUsersRequest_ extends IngestUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface IngestUsersResponse {
   requestId?: string | undefined;
 }
 export interface ListAccountTypesAccountsUserListDirectLicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   parent: string;
   filter?: string | undefined;
@@ -1178,6 +1216,8 @@ export interface ListUserListDirectLicensesResponse {
   userListDirectLicenses?: UserListDirectLicenseList | undefined;
 }
 export interface ListAccountTypesAccountsUserListGlobalLicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
@@ -1189,6 +1229,8 @@ export interface ListUserListGlobalLicensesResponse {
   userListGlobalLicenses?: UserListGlobalLicenseList | undefined;
 }
 export interface ListAccountTypesAccountsUserListGlobalLicensesUserListGlobalLicenseCustomerInfosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   filter?: string | undefined;
   pageToken?: string | undefined;
@@ -1228,6 +1270,8 @@ export interface ListUserListGlobalLicenseCustomerInfosResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountTypesAccountsUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   filter?: string | undefined;
   pageToken?: string | undefined;
@@ -1242,6 +1286,8 @@ export interface PatchAccountTypesAccountsUserListDirectLicensesRequest extends 
   UserListDirectLicense,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -1249,10 +1295,14 @@ export interface PatchAccountTypesAccountsUserListGlobalLicensesRequest extends 
   UserListGlobalLicense,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
 export interface PatchAccountTypesAccountsUserListsRequest extends Omit<UserList, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   validateOnly?: boolean | undefined;
   name: string;
   updateMask?: string | undefined;
@@ -1262,7 +1312,10 @@ export interface RemoveAllAudienceMembersRequest {
   removeAsOfTime?: string | undefined;
   destinations?: DestinationList | undefined;
 }
-export interface RemoveAllAudienceMembersRequest_ extends RemoveAllAudienceMembersRequest {}
+export interface RemoveAllAudienceMembersRequest_ extends RemoveAllAudienceMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface RemoveAllAudienceMembersResponse {
   requestId?: string | undefined;
 }
@@ -1274,7 +1327,10 @@ export interface RemoveAudienceMembersRequest {
   audienceMembers?: AudienceMemberList | undefined;
   destinations?: DestinationList | undefined;
 }
-export interface RemoveAudienceMembersRequest_ extends RemoveAudienceMembersRequest {}
+export interface RemoveAudienceMembersRequest_ extends RemoveAudienceMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface RemoveAudienceMembersResponse {
   requestId?: string | undefined;
 }
@@ -1287,11 +1343,16 @@ export interface RemoveUsersRequest {
   validateOnly?: boolean | undefined;
   encoding?: RemoveUsersRequestEncodingEnum | (string & {}) | undefined;
 }
-export interface RemoveUsersRequest_ extends RemoveUsersRequest {}
+export interface RemoveUsersRequest_ extends RemoveUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface RemoveUsersResponse {
   requestId?: string | undefined;
 }
 export interface SearchAccountTypesAccountsPartnerLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
   parent: string;
@@ -1889,6 +1950,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1928,6 +1990,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(34, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1977,6 +2040,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1993,6 +2057,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2009,6 +2074,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2025,6 +2091,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           currencyCode: S.optional(S.String.pipe(T.Query())),
           endDate: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2113,6 +2180,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2407,7 +2475,12 @@ function __c9(j: number): any {
       ).annotate({ identifier: "IngestAdEventsRequest" });
     case 4:
       return S.suspend(() =>
-        S.Extend(__S(291, __c9, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(291, __c9, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/adEvents:ingest",
@@ -2524,7 +2597,12 @@ function __c12(j: number): any {
       ).annotate({ identifier: "IngestAudienceMembersRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(385, __c12, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(385, __c12, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/audienceMembers:ingest",
@@ -2815,7 +2893,12 @@ function __c18(j: number): any {
       ).annotate({ identifier: "IngestEventsRequest" });
     case 20:
       return S.suspend(() =>
-        S.Extend(__S(595, __c18, 19), S.Struct({})).pipe(
+        S.Extend(
+          __S(595, __c18, 19),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/events:ingest",
@@ -2855,7 +2938,12 @@ function __c19(j: number): any {
       ).annotate({ identifier: "IngestUsersRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(610, __c19, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(610, __c19, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/users:ingest",
@@ -2880,6 +2968,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2908,6 +2997,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2936,6 +3026,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2983,6 +3074,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3013,6 +3105,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(1152, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3033,6 +3126,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(1248, __c39, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3053,6 +3147,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(1322, __c41, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -3079,7 +3174,12 @@ function __c28(j: number): any {
       ).annotate({ identifier: "RemoveAllAudienceMembersRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(896, __c28, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(896, __c28, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/audienceMembers:removeAll",
@@ -3103,7 +3203,12 @@ function __c29(j: number): any {
       ).annotate({ identifier: "RemoveAudienceMembersRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(928, __c29, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(928, __c29, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/audienceMembers:remove",
@@ -3129,7 +3234,12 @@ function __c30(j: number): any {
       ).annotate({ identifier: "RemoveUsersRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(961, __c30, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(961, __c30, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/users:remove",
@@ -3144,6 +3254,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3174,6 +3285,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1091, __c34, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3237,6 +3349,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1152, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3305,6 +3418,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(1248, __c39, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3341,6 +3455,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1322, __c41, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -3457,6 +3572,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

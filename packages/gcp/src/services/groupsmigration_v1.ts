@@ -85,6 +85,8 @@ export class NotFound
   ) {}
 
 export interface InsertArchiveRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The group ID */
   groupId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/rfc822. At most 26214400 bytes. The other members of the input are its metadata. */
@@ -123,6 +125,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupId: S.String.pipe(T.Label()),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),

@@ -98,6 +98,8 @@ export class ServiceDisabled
   ) {}
 
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -319,6 +321,8 @@ export interface Node {
   schedulingConfig?: SchedulingConfig | undefined;
 }
 export interface CreateProjectsLocationsNodesRequest extends Node {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The unqualified resource name. */
   nodeId?: string | undefined;
   /** Required. The parent resource name. */
@@ -476,6 +480,8 @@ export interface QueuedResource {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsQueuedResourcesRequest extends QueuedResource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The unqualified resource name. Should follow the `^[A-Za-z0-9_.~+%-]+$` regex format. */
   queuedResourceId?: string | undefined;
   /** Optional. Idempotent request UUID. */
@@ -484,14 +490,20 @@ export interface CreateProjectsLocationsQueuedResourcesRequest extends QueuedRes
   parent: string;
 }
 export interface DeleteProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsQueuedResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Idempotent request UUID. */
   requestId?: string | undefined;
   /** Optional. If set to true, all running nodes belonging to this queued resource will be deleted first and then the queued resource will be deleted. Otherwise (i.e. force=false), the queued resource will only be deleted if its nodes have already been deleted or the queued resource is in the ACCEPTED, FAILED, or SUSPENDED state. */
@@ -502,6 +514,8 @@ export interface DeleteProjectsLocationsQueuedResourcesRequest {
 /** Request for GenerateServiceIdentity. */
 export type GenerateServiceIdentityRequest = ProvisioningData;
 export interface GenerateServiceIdentityProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** Request body */
@@ -525,6 +539,8 @@ export interface GetGuestAttributesRequest {
   queryPath?: string | undefined;
 }
 export interface GetGuestAttributesProjectsLocationsNodesRequest extends GetGuestAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
@@ -557,6 +573,8 @@ export interface GetGuestAttributesResponse {
   guestAttributes?: GuestAttributesList | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -574,6 +592,8 @@ export interface Location {
   locationId?: string | undefined;
 }
 export interface GetProjectsLocationsAcceleratorTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
@@ -588,18 +608,26 @@ export interface AcceleratorType {
   acceleratorConfigs?: AcceleratorConfigList | undefined;
 }
 export interface GetProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsQueuedResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
 export interface GetProjectsLocationsRuntimeVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
@@ -611,6 +639,8 @@ export interface RuntimeVersion {
   version?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** The resource that owns the locations collection, if applicable. */
@@ -631,6 +661,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAcceleratorTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Sort results. */
   orderBy?: string | undefined;
   /** Required. The parent resource name. */
@@ -653,6 +685,8 @@ export interface ListAcceleratorTypesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** The maximum number of items to return. */
@@ -671,6 +705,8 @@ export interface ListNodesResponse {
   nodes?: NodeList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
@@ -693,6 +729,8 @@ export interface ListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsQueuedResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** Optional. The next_page_token value returned from a previous List request, if any. */
@@ -711,6 +749,8 @@ export interface ListQueuedResourcesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRuntimeVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
   /** List filter. */
@@ -733,6 +773,8 @@ export interface ListRuntimeVersionsResponse {
   runtimeVersions?: RuntimeVersionList | undefined;
 }
 export interface PatchProjectsLocationsNodesRequest extends Omit<Node, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Mask of fields from Node to update. Supported fields: [description, tags, labels, metadata, network_config.enable_external_ips]. */
   updateMask?: string | undefined;
   /** Output only. Immutable. The name of the TPU. */
@@ -741,6 +783,8 @@ export interface PatchProjectsLocationsNodesRequest extends Omit<Node, "name"> {
 /** Request for ResetQueuedResource. */
 export type ResetQueuedResourceRequest = ProvisioningData;
 export interface ResetProjectsLocationsQueuedResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the queued resource. */
   name: string;
   /** Request body */
@@ -749,6 +793,8 @@ export interface ResetProjectsLocationsQueuedResourcesRequest {
 /** Request for StartNode. */
 export type StartNodeRequest = ProvisioningData;
 export interface StartProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
   /** Request body */
@@ -757,6 +803,8 @@ export interface StartProjectsLocationsNodesRequest {
 /** Request for StopNode. */
 export type StopNodeRequest = ProvisioningData;
 export interface StopProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
   /** Request body */
@@ -1316,6 +1364,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1330,6 +1379,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(368, __c23, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1368,6 +1418,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(32, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1416,6 +1467,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://tpu.googleapis.com/" }),
@@ -1442,6 +1494,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://tpu.googleapis.com/" }),
@@ -1468,6 +1521,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://tpu.googleapis.com/" }),
@@ -1480,6 +1534,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://tpu.googleapis.com/" }),
@@ -1492,6 +1547,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://tpu.googleapis.com/" }),
@@ -1504,6 +1560,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://tpu.googleapis.com/" }),
@@ -1527,6 +1584,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(400, __c25, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1556,6 +1614,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1586,6 +1645,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1614,6 +1674,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1644,6 +1705,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1672,6 +1734,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1704,6 +1767,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(463, __c28, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1718,6 +1782,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(368, __c23, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1735,6 +1800,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(368, __c23, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1752,6 +1818,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(368, __c23, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1769,6 +1836,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1793,6 +1861,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(463, __c28, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             nodeId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -1999,6 +2068,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(537, __c33, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             queuedResourceId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2103,6 +2173,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v2/{+name}", baseUrl: "https://tpu.googleapis.com/" }),
@@ -2115,6 +2186,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v2/{+name}", baseUrl: "https://tpu.googleapis.com/" }),

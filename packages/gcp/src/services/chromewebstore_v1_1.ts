@@ -86,6 +86,8 @@ export class NotFound
 
 export type GetItemsProjectionEnum = "DRAFT" | "PUBLISHED";
 export interface GetItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Determines which subset of the item information to return. */
   projection?: GetItemsProjectionEnum | (string & {}) | undefined;
   /** Unique identifier representing the Chrome App, Chrome Extension, or the Chrome Theme. */
@@ -114,6 +116,8 @@ export interface Item {
   crxVersion?: string | undefined;
 }
 export interface InsertItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The email of the publisher who owns the items. Defaults to the caller's email address. */
   publisherEmail?: string | undefined;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 2147483648 bytes. The other members of the input are its metadata. */
@@ -133,6 +137,8 @@ export interface PublishItemsRequest extends Omit<
   PublishRequest,
   "reviewExemption" | "deployPercentage"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the item to publish. */
   itemId: string;
   /** Provide defined publishTarget in URL (case sensitive): publishTarget="trustedTesters" or publishTarget="default". Defaults to publishTarget="default". */
@@ -154,6 +160,8 @@ export interface Item2 {
   item_id?: string | undefined;
 }
 export interface UpdateItemsRequest extends Item {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the item to upload. */
   itemId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 2147483648 bytes. The other members of the input are its metadata. */
@@ -235,6 +243,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
           itemId: S.String.pipe(T.Label()),
         }).pipe(
@@ -276,6 +285,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           publisherEmail: S.optional(S.String.pipe(T.Query())),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -309,6 +319,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(12, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             itemId: S.String.pipe(T.Label()),
             publishTarget: S.optional(S.String.pipe(T.Query())),
             reviewExemption: S.optional(S.Boolean.pipe(T.Query())),
@@ -342,6 +353,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(6, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             itemId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),

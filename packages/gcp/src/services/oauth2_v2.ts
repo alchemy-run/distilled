@@ -83,7 +83,10 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export interface GetUserinfoRequest {}
+export interface GetUserinfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface Userinfo {
   /** The user's email address. */
   email?: string | undefined;
@@ -108,8 +111,13 @@ export interface Userinfo {
   /** Boolean flag which is true if the email address is verified. Always verified because we only return the user's primary email address. */
   verified_email?: boolean | undefined;
 }
-export interface GetUserinfoV2MeRequest {}
+export interface GetUserinfoV2MeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface TokeninfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   id_token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface Tokeninfo {
@@ -184,7 +192,9 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "oauth2/v2/userinfo",
@@ -218,7 +228,9 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({ method: "GET", uri: "userinfo/v2/me", baseUrl: "https://www.googleapis.com/" }),
         ),
       ).annotate({ identifier: "GetUserinfoV2MeRequest" });
@@ -229,6 +241,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
         }).pipe(
           T.Http({

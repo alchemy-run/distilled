@@ -425,16 +425,22 @@ export interface Report {
   displayName?: string | undefined;
 }
 export interface CreateAgenciesReportsRequest extends Report {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this `Report` will be created. Format: `agencies/{account_id}` */
   parent: string;
 }
 export interface DeleteAgenciesReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the report to delete. Format: `agencies/{account_id}/reports/{report_id}` */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface FetchRowsAgenciesReportsResultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The report result being fetched. Format: `agencies/{account_id}/reports/{report_id}/results/{report_result_id}` */
   name: string;
   /** Optional. The maximum number of rows to return. The service may return fewer than this value. If unspecified, at most 1,000 rows will be returned. The maximum value is 10,000; values greater than 10,000 will be reduced to 10,000. */
@@ -471,10 +477,14 @@ export interface FetchReportResultRowsResponse {
   nextPageToken?: string | undefined;
 }
 export interface GetAgenciesReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the report. Format: `agencies/{account_id}/reports/{report_id}` */
   name: string;
 }
 export interface GetAgenciesReportsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -503,6 +513,8 @@ export interface Operation {
   metadata?: DocumentMap | undefined;
 }
 export interface ListAgenciesReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of reports. Format: `agencies/{account_id}` */
   parent: string;
   /** Optional. Expression to specify sorting order. See syntax details at https://developers.google.com/ad-manager/api/beta/filters#order */
@@ -527,6 +539,8 @@ export interface ListReportsResponse {
   nextPageToken?: string | undefined;
 }
 export interface PatchAgenciesReportsRequest extends Omit<Report, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the report. Report resource name have the form: `agencies/{account_id}/reports/{report_id}` */
   name: string;
   /** Optional. The list of fields to update. */
@@ -535,6 +549,8 @@ export interface PatchAgenciesReportsRequest extends Omit<Report, "name"> {
 /** Request message for a running a report. */
 export interface RunReportRequest {}
 export interface RunAgenciesReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The report to run. Format: `agencies/{account_id}/reports/{report_id}` */
   name: string;
   /** Request body */
@@ -696,6 +712,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(74, __c4, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -714,6 +731,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(96, __c6, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -733,6 +751,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(74, __c4, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -879,6 +898,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -901,6 +921,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -948,6 +969,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -964,6 +986,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1006,6 +1029,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

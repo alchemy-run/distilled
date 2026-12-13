@@ -85,6 +85,8 @@ export class NotFound
   ) {}
 
 export interface CheckFreeAccessPublicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The URI of the content. */
   uri?: string | undefined;
   /** Required. The resource name of the publication. Format: publications/{publication} */
@@ -98,6 +100,8 @@ export interface CheckFreeAccessResponse {
   isAllowed?: boolean | undefined;
 }
 export interface CheckProgramAccessPublicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The specific product ID being accessed. */
   productId?: string | undefined;
   /** Required. The resource name of the publication. Format: publications/{publication} */
@@ -216,6 +220,8 @@ export interface Publication {
   displayName?: string | undefined;
 }
 export interface CreateOrganizationsPublicationsRequest extends Omit<Publication, "publicationId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this publication will be created. Format: `organizations/{organization}`. */
   parent: string;
   /** Optional. The unique identifier of the publication to create. If not specified, the server will generate a random publication ID. */
@@ -294,6 +300,8 @@ export interface Cta {
   type?: CtaTypeEnum | (string & {}) | undefined;
 }
 export interface CreateOrganizationsPublicationsCtasRequest extends Cta {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The unique identifier of the CTA to create. If not specified, the server will generate a random CTA ID. */
   ctaId?: string | undefined;
   /** Required. The parent publication resource where this CTA will be created. Format: `organizations/{organization}/publications/{publication}`. */
@@ -302,6 +310,8 @@ export interface CreateOrganizationsPublicationsCtasRequest extends Cta {
 /** Request message for `GeneratePlatformSiteTokens`. */
 export interface GeneratePlatformSiteTokensRequest {}
 export interface GeneratePlatformSiteTokensUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the user to generate tokens for. Format: users/{user} */
   name: string;
   /** Request body */
@@ -321,14 +331,20 @@ export interface GeneratePlatformSiteTokensResponse {
   siteTokens?: SiteTokenList | undefined;
 }
 export interface GetOrganizationsPublicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the publication to retrieve. Format: `organizations/{organization}/publications/{publication}`. */
   name: string;
 }
 export interface GetOrganizationsPublicationsCtasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the CTA to retrieve. Format: `organizations/{organization}/publications/{publication}/ctas/{cta}`. */
   name: string;
 }
 export interface GetSurveyQuestionCatalogOrganizationsPublicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The BCP-47 language code (e.g., "en-US", "es-419") to override the publication's configured primary language. */
   languageCode?: string | undefined;
   /** Required. The resource name of the survey question catalog to retrieve. Format: `organizations/{organization}/publications/{publication}/surveyQuestionCatalog`. */
@@ -722,6 +738,8 @@ export interface SurveyQuestionCatalog {
   name?: string | undefined;
 }
 export interface ListOrganizationsPublicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListPublications` call, to retrieve the next page. */
   pageToken?: string | undefined;
   /** Required. The parent organization whose publications to list, or "organizations/-" for all organizations a user has access to. Format: `organizations/{organization}`. */
@@ -740,6 +758,8 @@ export interface ListPublicationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsPublicationsCtasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of CTAs to return. The service may return fewer than this value. If unspecified, at most 50 CTAs will be returned. */
   pageSize?: number | undefined;
   /** Required. The parent publication resource whose CTAs to list. Format: `organizations/{organization}/publications/{publication}`. */
@@ -756,12 +776,16 @@ export interface ListCtasResponse {
   ctas?: CtaList | undefined;
 }
 export interface PatchOrganizationsPublicationsRequest extends Omit<Publication, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the publication. Format: organizations/{organization}/publications/{publication} */
   name: string;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
 }
 export interface PatchOrganizationsPublicationsCtasRequest extends Omit<Cta, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the Cta. Format: organizations/{organization}/publications/{publication}/ctas/{cta} */
   name: string;
   /** Optional. The list of fields to update. */
@@ -1025,6 +1049,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1041,6 +1066,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1089,6 +1115,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1117,6 +1144,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1146,6 +1174,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(151, __c9, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1166,6 +1195,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(185, __c11, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1184,6 +1214,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           uri: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           httpReferrer: S.optional(S.String.pipe(T.Query())),
@@ -1208,6 +1239,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           swgUserToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
@@ -1235,6 +1267,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(151, __c9, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             publicationId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1321,6 +1354,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(185, __c11, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             ctaId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -1411,6 +1445,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(192, __c12, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1443,6 +1478,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

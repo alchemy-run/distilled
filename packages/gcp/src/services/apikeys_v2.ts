@@ -160,6 +160,8 @@ export interface V2Key {
   keyString?: string | undefined;
 }
 export interface CreateProjectsLocationsKeysRequest extends V2Key {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User specified key id (optional). If specified, it will become the final component of the key resource name. The id must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. In another word, the id must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. The id must NOT be a UUID-like string. */
   keyId?: string | undefined;
   /** Required. The project in which the API key is created. The parent field must be in format of "projects//locations/global". */
@@ -194,6 +196,8 @@ export type DeleteProjectsLocationsKeysCheckExistingUsageEnum =
   | "SKIP"
   | "CHECK";
 export interface DeleteProjectsLocationsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Defines the behavior for checking existing usage when deleting a key. */
   checkExistingUsage?:
     | DeleteProjectsLocationsKeysCheckExistingUsageEnum
@@ -205,6 +209,8 @@ export interface DeleteProjectsLocationsKeysRequest {
   etag?: string | undefined;
 }
 export interface GetKeyStringProjectsLocationsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the API key to be retrieved. */
   name: string;
 }
@@ -214,14 +220,20 @@ export interface V2GetKeyStringResponse {
   keyString?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the API key to get. */
   name: string;
 }
 export interface ListProjectsLocationsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicate that keys deleted in the past 30 days should also be returned. */
   showDeleted?: boolean | undefined;
   /** Required. Lists all API keys associated with this project. The parent field must be in format of "projects//locations/global". */
@@ -240,6 +252,8 @@ export interface V2ListKeysResponse {
   nextPageToken?: string | undefined;
 }
 export interface LookupKeyKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Finds the project that owns the key string value. */
   keyString?: string | undefined;
 }
@@ -255,6 +269,8 @@ export type PatchProjectsLocationsKeysCheckExistingUsageEnum =
   | "SKIP"
   | "CHECK";
 export interface PatchProjectsLocationsKeysRequest extends Omit<V2Key, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Defines the behavior for checking existing usage when updating a key. */
   checkExistingUsage?: PatchProjectsLocationsKeysCheckExistingUsageEnum | (string & {}) | undefined;
   /** The field mask specifies which fields to be updated as part of this request. All other fields are ignored. Mutable fields are: `display_name`, `restrictions`, and `annotations`. If an update mask is not provided, the service treats it as an implied mask equivalent to all allowed fields that are set on the wire. If the field mask has a special value "*", the service treats it equivalent to replace all allowed mutable fields. */
@@ -265,6 +281,8 @@ export interface PatchProjectsLocationsKeysRequest extends Omit<V2Key, "name"> {
 /** Request message for `UndeleteKey` method. */
 export interface V2UndeleteKeyRequest {}
 export interface UndeleteProjectsLocationsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the API key to be undeleted. */
   name: string;
   /** Request body */
@@ -460,6 +478,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           keyString: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -485,6 +504,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(91, __c5, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             checkExistingUsage: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -506,6 +526,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(32, __c2, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -525,6 +546,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(91, __c5, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             keyId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -645,6 +667,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           checkExistingUsage: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
@@ -663,6 +686,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -685,6 +709,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://apikeys.googleapis.com/" }),
@@ -697,6 +722,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v2/{+name}", baseUrl: "https://apikeys.googleapis.com/" }),
@@ -709,6 +735,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),

@@ -91,7 +91,10 @@ export interface BatchGetAmpUrlsRequest {
   /** The lookup_strategy being requested. */
   lookupStrategy?: BatchGetAmpUrlsRequestLookupStrategyEnum | (string & {}) | undefined;
 }
-export interface BatchGetAmpUrlsRequest_ extends BatchGetAmpUrlsRequest {}
+export interface BatchGetAmpUrlsRequest_ extends BatchGetAmpUrlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type AmpUrlErrorErrorCodeEnum =
   | "ERROR_CODE_UNSPECIFIED"
   | "INPUT_URL_NOT_FOUND"
@@ -158,7 +161,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "BatchGetAmpUrlsRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(1, __c0, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(1, __c0, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/ampUrls:batchGet",

@@ -87,6 +87,8 @@ export class NotFound
 /** Message for fetching SCM read token. */
 export interface FetchReadTokenRequest {}
 export interface AccessReadTokenProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the repository in the format `projects/*\/locations/*\/connections/*\/repositories/*`. */
   repository: string;
   /** Request body */
@@ -102,6 +104,8 @@ export interface FetchReadTokenResponse {
 /** Message for fetching SCM read/write token. */
 export type FetchReadWriteTokenRequest = FetchReadTokenRequest;
 export interface AccessReadWriteTokenProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the repository in the format `projects/*\/locations/*\/connections/*\/repositories/*`. */
   repository: string;
   /** Request body */
@@ -148,6 +152,8 @@ export interface BatchCreateRepositoriesRequest {
   requests?: CreateRepositoryRequestList | undefined;
 }
 export interface BatchCreateProjectsLocationsConnectionsRepositoriesRequest extends BatchCreateRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The connection to contain all the repositories being created. Format: projects/*\/locations/*\/connections/* The parent field in the CreateRepositoryRequest messages must either be empty or match this field. */
   parent: string;
 }
@@ -178,6 +184,8 @@ export interface Operation {
 /** The request message for Operations.CancelOperation. */
 export type CancelOperationRequest = FetchReadTokenRequest;
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -324,18 +332,24 @@ export interface Connection {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRequest extends Connection {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the Connection, which will become the final component of the Connection's resource name. Names must be unique per-project per-location. Allows alphanumeric characters and any of -._~%!$&'()*+,;=@. */
   connectionId?: string | undefined;
   /** Required. Project and location where the connection will be created. Format: `projects/*\/locations/*`. */
   parent: string;
 }
 export interface CreateProjectsLocationsConnectionsRepositoriesRequest extends Repository {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The connection to contain the repository. If the request is part of a BatchCreateRepositoriesRequest, this field should be empty or match the parent specified there. */
   parent: string;
   /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. This ID should be unique in the connection. Allows alphanumeric characters and any of -._~%!$&'()*+,;=@. */
   repositoryId?: string | undefined;
 }
 export interface DeleteProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The current etag of the connection. If an etag is provided and does not match the current etag of the connection, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** If set, validate the request, but do not actually post it. */
@@ -344,6 +358,8 @@ export interface DeleteProjectsLocationsConnectionsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Repository to delete. Format: `projects/*\/locations/*\/connections/*\/repositories/*`. */
   name: string;
   /** If set, validate the request, but do not actually post it. */
@@ -356,6 +372,8 @@ export type FetchGitRefsProjectsLocationsConnectionsRepositoriesRefTypeEnum =
   | "TAG"
   | "BRANCH";
 export interface FetchGitRefsProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Type of refs to fetch */
   refType?:
     | FetchGitRefsProjectsLocationsConnectionsRepositoriesRefTypeEnum
@@ -377,6 +395,8 @@ export interface FetchGitRefsResponse {
   nextPageToken?: string | undefined;
 }
 export interface FetchLinkableRepositoriesProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Number of results to return in the list. Default to 20. */
   pageSize?: number | undefined;
   /** Page start. */
@@ -393,6 +413,8 @@ export interface FetchLinkableRepositoriesResponse {
   nextPageToken?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -452,6 +474,8 @@ export interface Policy {
   etag?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -469,18 +493,26 @@ export interface Location {
   labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Connection to retrieve. Format: `projects/*\/locations/*\/connections/*`. */
   name: string;
 }
 export interface GetProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Repository to retrieve. Format: `projects/*\/locations/*\/connections/*\/repositories/*`. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
@@ -501,6 +533,8 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page start. */
   pageToken?: string | undefined;
   /** Optional. If set to true, the response will return partial results when some regions are unreachable. If set to false, the response will fail if any region is unreachable. */
@@ -521,6 +555,8 @@ export interface ListConnectionsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, the response will return partial results when some regions are unreachable. If set to false, the response will fail if any region is unreachable. */
   returnPartialSuccess?: boolean | undefined;
   /** Page start. */
@@ -545,6 +581,8 @@ export interface PatchProjectsLocationsConnectionsRequest extends Omit<
   Connection,
   "etag" | "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to be updated. */
   updateMask?: string | undefined;
   /** If set to true, and the connection is not found a new connection will be created. In this situation `update_mask` is ignored. The creation will succeed only if the input connection has all the necessary information (e.g a github_config with both user_oauth_token and installation_id properties). */
@@ -564,6 +602,8 @@ export interface HttpBody {
   extensions?: DocumentMapList | undefined;
 }
 export interface ProcessWebhookProjectsLocationsConnectionsRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project and location where the webhook will be received. Format: `projects/*\/locations/*`. */
   parent: string;
   /** Arbitrary additional key to find the matching repository for a webhook event if needed. */
@@ -577,6 +617,8 @@ export interface SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsConnectionsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -586,6 +628,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsConnectionsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1105,6 +1149,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1123,6 +1168,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
@@ -1141,6 +1187,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           refType: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           repository: S.String.pipe(T.Label()),
@@ -1173,6 +1220,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           connection: S.String.pipe(T.Label()),
@@ -1204,6 +1252,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1271,6 +1320,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1301,6 +1351,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1317,6 +1368,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1333,6 +1385,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1349,6 +1402,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(48, __c3, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1378,6 +1432,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1407,6 +1462,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1437,6 +1493,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(521, __c32, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             etag: S.optional(S.String.pipe(T.Query())),
@@ -1467,6 +1524,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(272, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             webhookKey: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1494,6 +1552,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(288, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1519,6 +1578,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(304, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1536,6 +1596,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           repository: S.String.pipe(T.Label()),
           body: S.optional(__S(352, __c22, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1570,6 +1631,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           repository: S.String.pipe(T.Label()),
           body: S.optional(__S(352, __c22, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1607,6 +1669,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(386, __c24, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1680,6 +1743,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(352, __c22, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1699,6 +1763,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(521, __c32, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             connectionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -1824,6 +1889,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(464, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             repositoryId: S.optional(S.String.pipe(T.Query())),
           }),

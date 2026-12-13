@@ -90,6 +90,8 @@ export interface AddGranteesRequest {
   grantees?: StringList | undefined;
 }
 export interface AddGranteesProjectsLocationsDataPoliciesRequest extends AddGranteesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of this data policy, in the format of `projects/{project_number}/locations/{location_id}/dataPolicies/{data_policy_id}`. */
   dataPolicy: string;
 }
@@ -154,10 +156,14 @@ export interface CreateDataPolicyRequest {
   dataPolicyId?: string | undefined;
 }
 export interface CreateProjectsLocationsDataPoliciesRequest extends CreateDataPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the project that the data policy will belong to. The format is `projects/{project_number}/locations/{location_id}`. */
   parent: string;
 }
 export interface DeleteProjectsLocationsDataPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the data policy to delete. Format is `projects/{project_number}/locations/{location_id}/dataPolicies/{id}`. */
   name: string;
 }
@@ -174,6 +180,8 @@ export interface GetIamPolicyRequest {
   options?: GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDataPoliciesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -231,10 +239,14 @@ export interface Policy {
   etag?: string | undefined;
 }
 export interface GetProjectsLocationsDataPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the requested data policy. Format is `projects/{project_number}/locations/{location_id}/dataPolicies/{id}`. */
   name: string;
 }
 export interface ListProjectsLocationsDataPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of data policies to return. Must be a value between 1 and 1000. If not set, defaults to 50. */
   pageSize?: number | undefined;
   /** Optional. Filters the data policies by policy tags that they are associated with. Currently filter only supports "policy_tag" based filtering and OR based predicates. Sample filter can be "policy_tag: projects/1/locations/us/taxonomies/2/policyTags/3". You may also use wildcard such as "policy_tag: projects/1/locations/us/taxonomies/2*". Please note that OR predicates cannot be used with wildcard filters. */
@@ -253,6 +265,8 @@ export interface ListDataPoliciesResponse {
   dataPolicies?: DataPolicyList | undefined;
 }
 export interface PatchProjectsLocationsDataPoliciesRequest extends Omit<DataPolicy, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Resource name of this data policy, in the format of `projects/{project_number}/locations/{location_id}/dataPolicies/{data_policy_id}`. */
   name: string;
   /** Optional. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If not set, defaults to all of the fields that are allowed to update. Updates to the `name` and `dataPolicyId` fields are not allowed. */
@@ -266,6 +280,8 @@ export interface RemoveGranteesRequest {
   grantees?: StringList | undefined;
 }
 export interface RemoveGranteesProjectsLocationsDataPoliciesRequest extends RemoveGranteesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of this data policy, in the format of `projects/{project_number}/locations/{location_id}/dataPolicies/{data_policy_id}`. */
   dataPolicy: string;
 }
@@ -277,6 +293,8 @@ export interface SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsDataPoliciesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -286,6 +304,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsDataPoliciesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -528,6 +548,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(58, __c7, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
@@ -549,6 +570,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(40, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataPolicy: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -575,6 +597,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(16, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -600,6 +623,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -619,6 +643,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(40, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataPolicy: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -694,6 +719,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(64, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -711,6 +737,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -743,6 +770,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(81, __c10, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -810,6 +838,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -826,6 +855,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),

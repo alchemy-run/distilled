@@ -129,6 +129,8 @@ export interface GoogleCloudDatacatalogV1beta1Taxonomy {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsTaxonomiesRequest extends GoogleCloudDatacatalogV1beta1Taxonomy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the project that the taxonomy will belong to. */
   parent: string;
 }
@@ -147,20 +149,28 @@ export interface GoogleCloudDatacatalogV1beta1PolicyTag {
   parentPolicyTag?: string | undefined;
 }
 export interface CreateProjectsLocationsTaxonomiesPolicyTagsRequest extends GoogleCloudDatacatalogV1beta1PolicyTag {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the taxonomy that the policy tag will belong to. */
   parent: string;
 }
 export interface DeleteProjectsLocationsTaxonomiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the taxonomy to be deleted. All policy tags in this taxonomy will also be deleted. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsLocationsTaxonomiesPolicyTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the policy tag to be deleted. All of its descendant policy tags will also be deleted. */
   name: string;
 }
 export interface ExportProjectsLocationsTaxonomiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Export taxonomies as serialized taxonomies. */
   serializedTaxonomies?: boolean | undefined;
   /** Required. Resource name of the project that taxonomies to be exported will share. */
@@ -218,6 +228,8 @@ export interface GetIamPolicyRequest {
   options?: GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyProjectsLocationsTaxonomiesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -252,14 +264,20 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsTaxonomiesPolicyTagsRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetProjectsLocationsTaxonomiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the requested taxonomy. */
   name: string;
 }
 export interface GetProjectsLocationsTaxonomiesPolicyTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the requested policy tag. */
   name: string;
 }
@@ -274,6 +292,8 @@ export interface GoogleCloudDatacatalogV1beta1ImportTaxonomiesRequest {
   inlineSource?: GoogleCloudDatacatalogV1beta1InlineSource | undefined;
 }
 export interface ImportProjectsLocationsTaxonomiesRequest extends GoogleCloudDatacatalogV1beta1ImportTaxonomiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of project that the imported taxonomies will belong to. */
   parent: string;
 }
@@ -285,6 +305,8 @@ export interface GoogleCloudDatacatalogV1beta1ImportTaxonomiesResponse {
   taxonomies?: GoogleCloudDatacatalogV1beta1TaxonomyList | undefined;
 }
 export interface ListProjectsLocationsTaxonomiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Supported field for filter is 'service' and value is 'dataplex'. Eg: service=dataplex. */
   filter?: string | undefined;
   /** The next_page_token value returned from a previous list request, if any. If not set, defaults to an empty string. */
@@ -302,6 +324,8 @@ export interface GoogleCloudDatacatalogV1beta1ListTaxonomiesResponse {
   taxonomies?: GoogleCloudDatacatalogV1beta1TaxonomyList | undefined;
 }
 export interface ListProjectsLocationsTaxonomiesPolicyTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. Must be a value between 1 and 1000. If not set, defaults to 50. */
   pageSize?: number | undefined;
   /** Required. Resource name of the taxonomy to list the policy tags of. */
@@ -322,6 +346,8 @@ export interface PatchProjectsLocationsTaxonomiesRequest extends Omit<
   GoogleCloudDatacatalogV1beta1Taxonomy,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If not set, defaults to all of the fields that are allowed to update. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of this taxonomy, whose format is: "projects/{project_number}/locations/{location_id}/taxonomies/{id}". */
@@ -331,6 +357,8 @@ export interface PatchProjectsLocationsTaxonomiesPolicyTagsRequest extends Omit<
   GoogleCloudDatacatalogV1beta1PolicyTag,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask applies to the resource. Only display_name, description and parent_policy_tag can be updated and thus can be listed in the mask. If update_mask is not provided, all allowed fields (i.e. display_name, description and parent) will be updated. For more information including the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If not set, defaults to all of the fields that are allowed to update. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of this policy tag, whose format is: "projects/{project_number}/locations/{location_id}/taxonomies/{taxonomy_id}/policyTags/{id}". */
@@ -360,7 +388,10 @@ export interface GoogleCloudDatacatalogV1beta1SearchCatalogRequest {
   /** Optional. The query string in search query syntax. An empty query string will result in all data assets (in the specified scope) that the user has access to. Query strings can be simple as "x" or more qualified as: * name:x * column:x * description:y Note: Query tokens need to have a minimum of 3 characters for substring matching to work correctly. See [Data Catalog Search Syntax](https://cloud.google.com/data-catalog/docs/how-to/search-reference) for more information. */
   query?: string | undefined;
 }
-export interface SearchCatalogRequest extends GoogleCloudDatacatalogV1beta1SearchCatalogRequest {}
+export interface SearchCatalogRequest extends GoogleCloudDatacatalogV1beta1SearchCatalogRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleCloudDatacatalogV1beta1SearchCatalogResultSearchResultTypeEnum =
   | "SEARCH_RESULT_TYPE_UNSPECIFIED"
   | "ENTRY"
@@ -400,10 +431,14 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsTaxonomiesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsTaxonomiesPolicyTagsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -413,6 +448,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsTaxonomiesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -422,6 +459,8 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsTaxonomiesPolicyTagsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -881,6 +920,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(225, __c28, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -898,6 +938,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -914,6 +955,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -938,6 +980,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -967,6 +1010,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -993,6 +1037,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1022,6 +1067,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(138, __c17, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1042,6 +1088,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(160, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1078,7 +1125,12 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GoogleCloudDatacatalogV1beta1SearchCatalogRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(73, __c9, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(73, __c9, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1beta1/catalog:search",
@@ -1116,6 +1168,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(88, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1145,6 +1198,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(88, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1164,6 +1218,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(112, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1193,6 +1248,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(112, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1212,6 +1268,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(138, __c17, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1268,6 +1325,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(160, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1305,6 +1363,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1327,6 +1386,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1343,6 +1403,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           serializedTaxonomies: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           taxonomies: S.optional(__S(168, __c21, 0).pipe(T.Query())),
@@ -1395,6 +1456,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(225, __c28, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(

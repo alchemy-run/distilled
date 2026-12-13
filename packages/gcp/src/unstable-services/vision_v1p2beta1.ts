@@ -223,7 +223,10 @@ export interface GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest {
   /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. */
   labels?: StringMap | undefined;
 }
-export interface AnnotateFilesRequest extends GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest {}
+export interface AnnotateFilesRequest extends GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleCloudVisionV1p2beta1SafeSearchAnnotationViolenceEnum =
   | "UNKNOWN"
   | "VERY_UNLIKELY"
@@ -855,7 +858,10 @@ export interface GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest {
   /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. */
   labels?: StringMap | undefined;
 }
-export interface AnnotateImagesRequest extends GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest {}
+export interface AnnotateImagesRequest extends GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response to a batch image annotation request. */
 export interface GoogleCloudVisionV1p2beta1BatchAnnotateImagesResponse {
   /** Individual responses to image annotation requests within the batch. */
@@ -865,6 +871,8 @@ export interface AnnotateProjectsFilesRequest extends Omit<
   GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -872,6 +880,8 @@ export interface AnnotateProjectsImagesRequest extends Omit<
   GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -879,6 +889,8 @@ export interface AnnotateProjectsLocationsFilesRequest extends Omit<
   GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -886,6 +898,8 @@ export interface AnnotateProjectsLocationsImagesRequest extends Omit<
   GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -923,7 +937,10 @@ export interface GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest {
   /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. */
   labels?: StringMap | undefined;
 }
-export interface AsyncBatchAnnotateFilesRequest extends GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest {}
+export interface AsyncBatchAnnotateFilesRequest extends GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
@@ -948,11 +965,16 @@ export interface GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest {
   /** Required. Individual image annotation requests for this batch. */
   requests?: GoogleCloudVisionV1p2beta1AnnotateImageRequestList | undefined;
 }
-export interface AsyncBatchAnnotateImagesRequest extends GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest {}
+export interface AsyncBatchAnnotateImagesRequest extends GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface AsyncBatchAnnotateProjectsFilesRequest extends Omit<
   GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -960,6 +982,8 @@ export interface AsyncBatchAnnotateProjectsImagesRequest extends Omit<
   GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -967,6 +991,8 @@ export interface AsyncBatchAnnotateProjectsLocationsFilesRequest extends Omit<
   GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -974,6 +1000,8 @@ export interface AsyncBatchAnnotateProjectsLocationsImagesRequest extends Omit<
   GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -1262,7 +1290,12 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(66, __c2, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(66, __c2, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1p2beta1/files:asyncBatchAnnotate",
@@ -1320,7 +1353,12 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(128, __c4, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(128, __c4, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1p2beta1/images:asyncBatchAnnotate",
@@ -1350,6 +1388,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(66, __c2, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1369,6 +1408,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(128, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1388,6 +1428,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(66, __c2, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1407,6 +1448,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(128, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1423,7 +1465,12 @@ function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(418, __c13, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(418, __c13, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1p2beta1/files:annotate",
@@ -1974,7 +2021,12 @@ function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(544, __c17, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(544, __c17, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1p2beta1/images:annotate",
@@ -2037,6 +2089,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(418, __c13, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2056,6 +2109,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(544, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2075,6 +2129,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(418, __c13, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2094,6 +2149,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(544, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

@@ -119,7 +119,10 @@ export interface IdentitytoolkitRelyingpartyCreateAuthUriRequest {
   /** Optional realm for OpenID protocol. The sub string "scheme://domain:port" of the param "continueUri" is used if this is not set. */
   openidRealm?: string | undefined;
 }
-export interface CreateAuthUriRelyingpartyRequest extends IdentitytoolkitRelyingpartyCreateAuthUriRequest {}
+export interface CreateAuthUriRelyingpartyRequest extends IdentitytoolkitRelyingpartyCreateAuthUriRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type StringList = Array<string>;
 /** Response of creating the IDP authentication URL. */
 export interface CreateAuthUriResponse {
@@ -151,7 +154,10 @@ export interface IdentitytoolkitRelyingpartyDeleteAccountRequest {
   /** The GITKit token or STS id token of the authenticated user. */
   idToken?: string | Redacted.Redacted<string> | undefined;
 }
-export interface DeleteAccountRelyingpartyRequest extends IdentitytoolkitRelyingpartyDeleteAccountRequest {}
+export interface DeleteAccountRelyingpartyRequest extends IdentitytoolkitRelyingpartyDeleteAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Respone of deleting account. */
 export interface DeleteAccountResponse {
   /** The fixed string "identitytoolkit#DeleteAccountResponse". */
@@ -168,7 +174,10 @@ export interface IdentitytoolkitRelyingpartyDownloadAccountRequest {
   /** The token for the next page. This should be taken from the previous response. */
   nextPageToken?: string | undefined;
 }
-export interface DownloadAccountRelyingpartyRequest extends IdentitytoolkitRelyingpartyDownloadAccountRequest {}
+export interface DownloadAccountRelyingpartyRequest extends IdentitytoolkitRelyingpartyDownloadAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface UserInfoProviderUserInfoItem {
   /** The user's display name at the IDP. */
   displayName?: string | undefined;
@@ -248,7 +257,10 @@ export interface IdentitytoolkitRelyingpartyEmailLinkSigninRequest {
   /** The email address of the user. */
   email?: string | undefined;
 }
-export interface EmailLinkSigninRelyingpartyRequest extends IdentitytoolkitRelyingpartyEmailLinkSigninRequest {}
+export interface EmailLinkSigninRelyingpartyRequest extends IdentitytoolkitRelyingpartyEmailLinkSigninRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response of email signIn. */
 export interface EmailLinkSigninResponse {
   /** The fixed string "identitytoolkit#EmailLinkSigninResponse". */
@@ -279,7 +291,10 @@ export interface IdentitytoolkitRelyingpartyGetAccountInfoRequest {
   /** The list of emails of the users to inquiry. */
   email?: StringList | undefined;
 }
-export interface GetAccountInfoRelyingpartyRequest extends IdentitytoolkitRelyingpartyGetAccountInfoRequest {}
+export interface GetAccountInfoRelyingpartyRequest extends IdentitytoolkitRelyingpartyGetAccountInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response of getting account information. */
 export interface GetAccountInfoResponse {
   /** The fixed string "identitytoolkit#GetAccountInfoResponse". */
@@ -320,7 +335,10 @@ export interface Relyingparty {
   /** The url to continue to the Gitkit app */
   continueUrl?: string | undefined;
 }
-export interface GetOobConfirmationCodeRelyingpartyRequest extends Relyingparty {}
+export interface GetOobConfirmationCodeRelyingpartyRequest extends Relyingparty {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response of getting a code for user confirmation (reset password, change email etc.). */
 export interface GetOobConfirmationCodeResponse {
   /** The code to be send to the user. */
@@ -331,6 +349,8 @@ export interface GetOobConfirmationCodeResponse {
   kind?: string | undefined;
 }
 export interface GetProjectConfigRelyingpartyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Delegated GCP project number of the request. */
   delegatedProjectNumber?: string | undefined;
   /** GCP project number of the request. */
@@ -393,12 +413,18 @@ export interface IdentitytoolkitRelyingpartyGetProjectConfigResponse {
   /** Whether anonymous user is enabled. */
   enableAnonymousUser?: boolean | undefined;
 }
-export interface GetPublicKeysRelyingpartyRequest {}
+export interface GetPublicKeysRelyingpartyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Respone of getting public keys. */
 export type IdentitytoolkitRelyingpartyGetPublicKeysResponse = {
   [key: string]: string | undefined;
 };
-export interface GetRecaptchaParamRelyingpartyRequest {}
+export interface GetRecaptchaParamRelyingpartyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response of getting recaptcha param. */
 export interface GetRecaptchaParamResponse {
   /** The fixed string "identitytoolkit#GetRecaptchaParamResponse". */
@@ -419,7 +445,10 @@ export interface IdentitytoolkitRelyingpartyResetPasswordRequest {
   /** The old password inputted by the user. */
   oldPassword?: string | Redacted.Redacted<string> | undefined;
 }
-export interface ResetPasswordRelyingpartyRequest extends IdentitytoolkitRelyingpartyResetPasswordRequest {}
+export interface ResetPasswordRelyingpartyRequest extends IdentitytoolkitRelyingpartyResetPasswordRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response of resetting the password. */
 export interface ResetPasswordResponse {
   /** The user's email. If the out-of-band code is for email recovery, the user's original email. */
@@ -442,7 +471,10 @@ export interface IdentitytoolkitRelyingpartySendVerificationCodeRequest {
   /** The phone number to send the verification code to in E.164 format. */
   phoneNumber?: string | undefined;
 }
-export interface SendVerificationCodeRelyingpartyRequest extends IdentitytoolkitRelyingpartySendVerificationCodeRequest {}
+export interface SendVerificationCodeRelyingpartyRequest extends IdentitytoolkitRelyingpartySendVerificationCodeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response for Identitytoolkit-SendVerificationCode */
 export interface IdentitytoolkitRelyingpartySendVerificationCodeResponse {
   /** Encrypted session information */
@@ -497,7 +529,10 @@ export interface IdentitytoolkitRelyingpartySetAccountInfoRequest {
   /** The associated IDPs of the user. */
   provider?: StringList | undefined;
 }
-export interface SetAccountInfoRelyingpartyRequest extends IdentitytoolkitRelyingpartySetAccountInfoRequest {}
+export interface SetAccountInfoRelyingpartyRequest extends IdentitytoolkitRelyingpartySetAccountInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface SetAccountInfoResponseProviderUserInfoItem {
   /** The user's display name at the IDP. */
   displayName?: string | undefined;
@@ -562,7 +597,10 @@ export interface IdentitytoolkitRelyingpartySetProjectConfigRequest {
   /** Authorized domains for widget redirect. */
   authorizedDomains?: StringList | undefined;
 }
-export interface SetProjectConfigRelyingpartyRequest extends IdentitytoolkitRelyingpartySetProjectConfigRequest {}
+export interface SetProjectConfigRelyingpartyRequest extends IdentitytoolkitRelyingpartySetProjectConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response of setting the project configuration. */
 export interface IdentitytoolkitRelyingpartySetProjectConfigResponse {
   /** Project ID of the relying party. */
@@ -575,7 +613,10 @@ export interface IdentitytoolkitRelyingpartySignOutUserRequest {
   /** The local ID of the user. */
   localId?: string | undefined;
 }
-export interface SignOutUserRelyingpartyRequest extends IdentitytoolkitRelyingpartySignOutUserRequest {}
+export interface SignOutUserRelyingpartyRequest extends IdentitytoolkitRelyingpartySignOutUserRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response of signing out user. */
 export interface IdentitytoolkitRelyingpartySignOutUserResponse {
   /** The local ID of the user. */
@@ -612,7 +653,10 @@ export interface IdentitytoolkitRelyingpartySignupNewUserRequest {
   /** The GITKit token of the authenticated user. */
   idToken?: string | Redacted.Redacted<string> | undefined;
 }
-export interface SignupNewUserRelyingpartyRequest extends IdentitytoolkitRelyingpartySignupNewUserRequest {}
+export interface SignupNewUserRelyingpartyRequest extends IdentitytoolkitRelyingpartySignupNewUserRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response of signing up new user, creating anonymous user or anonymous user reauth. */
 export interface SignupNewUserResponse {
   /** If idToken is STS id token, then this field will be refresh token. */
@@ -658,7 +702,10 @@ export interface IdentitytoolkitRelyingpartyUploadAccountRequest {
   /** Rounds for hash calculation. Used by scrypt and similar algorithms. */
   rounds?: number | undefined;
 }
-export interface UploadAccountRelyingpartyRequest extends IdentitytoolkitRelyingpartyUploadAccountRequest {}
+export interface UploadAccountRelyingpartyRequest extends IdentitytoolkitRelyingpartyUploadAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface UploadAccountResponseErrorItem {
   /** Detailed error message for the account info. */
   message?: string | undefined;
@@ -702,7 +749,10 @@ export interface IdentitytoolkitRelyingpartyVerifyAssertionRequest {
   /** Tenant project number to be used for idp discovery. */
   tenantProjectNumber?: string | undefined;
 }
-export interface VerifyAssertionRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyAssertionRequest {}
+export interface VerifyAssertionRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyAssertionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response of verifying the IDP assertion. */
 export interface VerifyAssertionResponse {
   /** The OIDC id token. */
@@ -795,7 +845,10 @@ export interface IdentitytoolkitRelyingpartyVerifyCustomTokenRequest {
   /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
   delegatedProjectNumber?: string | undefined;
 }
-export interface VerifyCustomTokenRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyCustomTokenRequest {}
+export interface VerifyCustomTokenRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyCustomTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response from verifying a custom token */
 export interface VerifyCustomTokenResponse {
   /** The fixed string "identitytoolkit#VerifyCustomTokenResponse". */
@@ -834,7 +887,10 @@ export interface IdentitytoolkitRelyingpartyVerifyPasswordRequest {
   /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
   delegatedProjectNumber?: string | undefined;
 }
-export interface VerifyPasswordRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyPasswordRequest {}
+export interface VerifyPasswordRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyPasswordRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Request of verifying the password. */
 export interface VerifyPasswordResponse {
   /** The lifetime in seconds of the OAuth2 access token. */
@@ -873,7 +929,10 @@ export interface IdentitytoolkitRelyingpartyVerifyPhoneNumberRequest {
   /** The session info previously returned by IdentityToolkit-SendVerificationCode. */
   sessionInfo?: string | undefined;
 }
-export interface VerifyPhoneNumberRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyPhoneNumberRequest {}
+export interface VerifyPhoneNumberRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyPhoneNumberRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response for Identitytoolkit-VerifyPhoneNumber */
 export interface IdentitytoolkitRelyingpartyVerifyPhoneNumberResponse {
   verificationProof?: string | undefined;
@@ -1346,6 +1405,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           delegatedProjectNumber: S.optional(S.String.pipe(T.Query())),
           projectNumber: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1407,7 +1467,9 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "publicKeys",
@@ -1421,7 +1483,9 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "getRecaptchaParam",
@@ -1452,7 +1516,12 @@ function __c4(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyResetPasswordRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(32, __c4, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(32, __c4, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "resetPassword",
@@ -1484,7 +1553,12 @@ function __c5(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartySendVerificationCodeRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(40, __c5, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(40, __c5, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "sendVerificationCode",
@@ -1532,7 +1606,12 @@ function __c6(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartySetAccountInfoRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(48, __c6, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(48, __c6, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "setAccountInfo",
@@ -1590,7 +1669,12 @@ function __c7(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartySetProjectConfigRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(56, __c7, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(56, __c7, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "setProjectConfig",
@@ -1617,7 +1701,12 @@ function __c8(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartySignOutUserRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(64, __c8, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(64, __c8, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "signOutUser",
@@ -1656,7 +1745,12 @@ function __c9(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartySignupNewUserRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(72, __c9, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(72, __c9, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "signupNewUser",
@@ -1701,7 +1795,12 @@ function __c10(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyUploadAccountRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(80, __c10, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(80, __c10, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "uploadAccount",
@@ -1749,7 +1848,12 @@ function __c11(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyVerifyAssertionRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(88, __c11, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(88, __c11, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "verifyAssertion",
@@ -1816,7 +1920,12 @@ function __c12(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyVerifyCustomTokenRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(96, __c12, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(96, __c12, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "verifyCustomToken",
@@ -1856,7 +1965,12 @@ function __c13(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyVerifyPasswordRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(104, __c13, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(104, __c13, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "verifyPassword",
@@ -1899,7 +2013,12 @@ function __c14(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyVerifyPhoneNumberRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(112, __c14, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(112, __c14, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "verifyPhoneNumber",
@@ -1949,7 +2068,12 @@ function __c15(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyCreateAuthUriRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(120, __c15, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(120, __c15, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "createAuthUri",
@@ -1997,7 +2121,12 @@ function __c18(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyDeleteAccountRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(144, __c18, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(144, __c18, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "deleteAccount",
@@ -2026,7 +2155,12 @@ function __c19(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyDownloadAccountRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(152, __c19, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(152, __c19, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "downloadAccount",
@@ -2101,7 +2235,12 @@ function __c21(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyEmailLinkSigninRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(168, __c21, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(168, __c21, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "emailLinkSignin",
@@ -2137,7 +2276,12 @@ function __c22(j: number): any {
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyGetAccountInfoRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(176, __c22, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(176, __c22, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "getAccountInfo",
@@ -2178,7 +2322,12 @@ function __c23(j: number): any {
       ).annotate({ identifier: "Relyingparty" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(184, __c23, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(184, __c23, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "getOobConfirmationCode",

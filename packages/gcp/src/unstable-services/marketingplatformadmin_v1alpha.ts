@@ -103,6 +103,8 @@ export interface AdminAccessBinding {
   organizationRoles?: AdminAccessBindingOrganizationRolesItemEnumList | undefined;
 }
 export interface CreateOrganizationsAdminAccessBindingsRequest extends AdminAccessBinding {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent organization, which owns this Admin Access Binding. Format: organizations/{org_id} */
   parent: string;
 }
@@ -122,6 +124,8 @@ export interface AnalyticsAccountLink {
   analyticsAccount?: string | undefined;
 }
 export interface CreateOrganizationsAnalyticsAccountLinksRequest extends AnalyticsAccountLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this Analytics account link will be created. Format: organizations/{org_id} */
   parent: string;
 }
@@ -135,6 +139,8 @@ export interface UserGroup {
   name?: string | undefined;
 }
 export interface CreateOrganizationsUserGroupsRequest extends UserGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this UserGroup will be created. Format: organizations/{org_id} */
   parent: string;
 }
@@ -154,20 +160,28 @@ export interface UserGroupMember {
   name?: string | undefined;
 }
 export interface CreateOrganizationsUserGroupsMembersRequest extends UserGroupMember {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this UserGroupMember will be created. Format: organizations/{org_id}/userGroups/{user_group_id} */
   parent: string;
 }
 export interface DeleteOrganizationsAnalyticsAccountLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Analytics account link to delete. Format: organizations/{org_id}/analyticsAccountLinks/{analytics_account_link_id} */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteOrganizationsUserGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user group to delete. Format: organizations/{org_id}/userGroups/{user_group_id} */
   name: string;
 }
 export interface DeleteOrganizationsUserGroupsMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user group member to delete. Format: organizations/{org_id}/userGroups/{user_group_id}/members/{member_id} */
   name: string;
 }
@@ -177,6 +191,8 @@ export interface FindSalesPartnerManagedClientsRequest {
   isActive?: boolean | undefined;
 }
 export interface FindSalesPartnerManagedClientsOrganizationsRequest extends FindSalesPartnerManagedClientsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the sales partner organization. Format: organizations/{org_id} */
   organization: string;
 }
@@ -212,22 +228,32 @@ export interface FindSalesPartnerManagedClientsResponse {
   clientData?: ClientDataList | undefined;
 }
 export interface GetOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Organization to retrieve. Format: organizations/{org_id} */
   name: string;
 }
 export interface GetOrganizationsAdminAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the AdminAccessBinding to retrieve. Format: organizations/{org_id}/adminAccessBindings/{admin_access_binding_id} */
   name: string;
 }
 export interface GetOrganizationsUserGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the UserGroup to retrieve. Format: organizations/{org_id}/userGroups/{user_group_id} */
   name: string;
 }
 export interface GetOrganizationsUserGroupsMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user group member to retrieve. Format: organizations/{org_id}/userGroups/{user_group_id}/members/{member_id} */
   name: string;
 }
 export interface ListOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous ListOrganizations call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListOrganizations` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of organizations to return in one call. The service may return fewer than this value. If unspecified, at most 50 organizations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -242,6 +268,8 @@ export interface ListOrganizationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsAdminAccessBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of Admin Access Bindings to return in one call. The service may return fewer than this value. If unspecified, at most 50 Admin Access Bindings will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous ListAdminAccessBindings call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAdminAccessBindings` must match the call that provided the page token. */
@@ -258,6 +286,8 @@ export interface ListAdminAccessBindingsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsAnalyticsAccountLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent organization, which owns this collection of Analytics account links. Format: organizations/{org_id} */
   parent: string;
   /** Optional. The maximum number of Analytics account links to return in one call. The service may return fewer than this value. If unspecified, at most 50 Analytics account links will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -274,6 +304,8 @@ export interface ListAnalyticsAccountLinksResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsUserGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent org where this UserGroup will be listed. Format: organizations/{org_id} */
   parent: string;
   /** Optional. A page token, received from a previous ListUserGroups call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListUserGroups` must match the call that provided the page token. */
@@ -290,6 +322,8 @@ export interface ListUserGroupsResponse {
   userGroups?: UserGroupList | undefined;
 }
 export interface ListOrganizationsUserGroupsMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous ListUserGroupMembers call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListUserGroupMembers` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent user group where this UserGroupMember will be listed. Format: organizations/{org_id}/userGroups/{user_group_id} */
@@ -309,18 +343,24 @@ export interface PatchOrganizationsAdminAccessBindingsRequest extends Omit<
   AdminAccessBinding,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of this AdminAccessBinding. Format: organizations/{org_id}/adminAccessBindings/{admin_access_binding_id} Example: "organizations/123abc/adminAccessBindings/456def" */
   name: string;
   /** Required. The list of fields to update. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
 }
 export interface PatchOrganizationsUserGroupsRequest extends Omit<UserGroup, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of this UserGroup. Format: organizations/{org_id}/userGroups/{user_group_id} Example: "organizations/123abc/userGroups/456def" */
   name: string;
 }
 export interface PatchOrganizationsUserGroupsMembersRequest extends Omit<UserGroupMember, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of this UserGroupMember. Format: organizations/{org_id}/userGroups/{user_group_id}/members/{member_id} Example: "organizations/123abc/userGroups/456def/members/789ghi" */
@@ -332,6 +372,8 @@ export interface ReportPropertyUsageRequest {
   month?: string | undefined;
 }
 export interface ReportPropertyUsageOrganizationsRequest extends ReportPropertyUsageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies the organization whose property usage will be listed. Format: organizations/{org_id} */
   organization: string;
 }
@@ -401,6 +443,8 @@ export interface SetPropertyServiceLevelRequest {
   analyticsProperty?: string | undefined;
 }
 export interface SetPropertyServiceLevelOrganizationsAnalyticsAccountLinksRequest extends SetPropertyServiceLevelRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent AnalyticsAccountLink scope where this property is in. Format: organizations/{org_id}/analyticsAccountLinks/{analytics_account_link_id} */
   analyticsAccountLink: string;
 }
@@ -887,6 +931,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -911,6 +956,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(8, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             organization: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -963,6 +1009,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -979,6 +1026,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -995,6 +1043,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1011,6 +1060,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1027,6 +1077,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1053,6 +1104,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1080,6 +1132,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1107,6 +1160,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1134,6 +1188,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1163,6 +1218,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(145, __c18, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1183,6 +1239,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(176, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1203,6 +1260,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(192, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1229,6 +1287,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(120, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             organization: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1293,6 +1352,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(128, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             analyticsAccountLink: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1314,6 +1374,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(145, __c18, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1348,6 +1409,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(160, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1380,6 +1442,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(176, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1411,6 +1474,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(192, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1441,6 +1505,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1463,6 +1528,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

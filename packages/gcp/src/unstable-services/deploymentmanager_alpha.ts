@@ -89,6 +89,8 @@ export interface DeploymentsCancelPreviewRequest {
   fingerprint?: string | undefined;
 }
 export interface CancelPreviewDeploymentsRequest extends DeploymentsCancelPreviewRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the deployment for this request. */
   deployment: string;
   /** The project ID for this request. */
@@ -514,6 +516,8 @@ export interface Operation {
   id?: string | undefined;
 }
 export interface DeleteCompositeTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the type for this request. */
   compositeType: string;
   /** The project ID for this request. */
@@ -522,6 +526,8 @@ export interface DeleteCompositeTypesRequest {
 }
 export type DeleteDeploymentsDeletePolicyEnum = "DELETE" | "ABANDON";
 export interface DeleteDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Sets the policy to use for deleting resources. */
   deletePolicy?: DeleteDeploymentsDeletePolicyEnum | (string & {}) | undefined;
   "header.bypassBillingFilter"?: boolean | undefined;
@@ -531,6 +537,8 @@ export interface DeleteDeploymentsRequest {
   project: string;
 }
 export interface DeleteTypeProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID for this request. */
   project: string;
   /** The name of the type provider for this request. */
@@ -538,6 +546,8 @@ export interface DeleteTypeProvidersRequest {
   "header.bypassBillingFilter"?: boolean | undefined;
 }
 export interface GetCompositeTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the composite type for this request. */
   compositeType: string;
   "header.bypassBillingFilter"?: boolean | undefined;
@@ -598,6 +608,8 @@ export interface CompositeType {
   selfLink?: string | undefined;
 }
 export interface GetDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   "header.bypassBillingFilter"?: boolean | undefined;
   /** The project ID for this request. */
   project: string;
@@ -692,6 +704,8 @@ export interface Deployment {
   target?: TargetConfiguration | undefined;
 }
 export interface GetIamPolicyDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name or id of the resource for this request. */
   resource: string;
   "header.bypassBillingFilter"?: boolean | undefined;
@@ -754,6 +768,8 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetManifestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID for this request. */
   project: string;
   "header.bypassBillingFilter"?: boolean | undefined;
@@ -784,6 +800,8 @@ export interface Manifest {
   layout?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation for this request. */
   operation: string;
   /** The project ID for this request. */
@@ -791,6 +809,8 @@ export interface GetOperationsRequest {
   "header.bypassBillingFilter"?: boolean | undefined;
 }
 export interface GetResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID for this request. */
   project: string;
   /** The name of the deployment for this request. */
@@ -1024,6 +1044,8 @@ export interface Resource {
   url?: string | undefined;
 }
 export interface GetTypeProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   "header.bypassBillingFilter"?: boolean | undefined;
   /** The project ID for this request. */
   project: string;
@@ -1155,6 +1177,8 @@ export interface TypeProvider {
   labels?: TypeProviderLabelEntryList | undefined;
 }
 export interface GetTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   "header.bypassBillingFilter"?: boolean | undefined;
   /** The name of the type for this request. */
   type: string;
@@ -1194,6 +1218,8 @@ export interface Type {
   insertTime?: string | undefined;
 }
 export interface GetTypeTypeProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the type provider for this request. */
   typeProvider: string;
   /** The name of the type provider type for this request. */
@@ -1226,12 +1252,16 @@ export interface TypeInfo {
   documentationLink?: string | undefined;
 }
 export interface InsertCompositeTypesRequest extends CompositeType {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID for this request. */
   project: string;
   "header.bypassBillingFilter"?: boolean | undefined;
 }
 export type InsertDeploymentsCreatePolicyEnum = "CREATE_OR_ACQUIRE" | "ACQUIRE" | "CREATE";
 export interface InsertDeploymentsRequest extends Deployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, creates a deployment and creates "shell" resources but does not actually instantiate these resources. This allows you to preview what your deployment looks like. After previewing a deployment, you can deploy your resources by making a request with the `update()` method or you can use the `cancelPreview()` method to cancel the preview altogether. Note that the deployment will still exist after you cancel the preview and you must separately delete this deployment if you want to remove it. */
   preview?: boolean | undefined;
   "header.bypassBillingFilter"?: boolean | undefined;
@@ -1241,11 +1271,15 @@ export interface InsertDeploymentsRequest extends Deployment {
   createPolicy?: InsertDeploymentsCreatePolicyEnum | (string & {}) | undefined;
 }
 export interface InsertTypeProvidersRequest extends TypeProvider {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   "header.bypassBillingFilter"?: boolean | undefined;
   /** The project ID for this request. */
   project: string;
 }
 export interface ListCompositeTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter expression that filters resources listed in the response. Most Compute resources support two types of filter expressions: expressions that support regular expressions and expressions that follow API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request. If you want to use AIP-160, your expression must specify the field name, an operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be either `=`, `!=`, `>`, `<`, `<=`, `>=` or `:`. For example, if you are filtering Compute Engine instances, you can exclude instances named `example-instance` by specifying `name != example-instance`. The `:*` comparison can be used to test whether a key has been defined. For example, to find all objects with `owner` label use: ``` labels.owner:* ``` You can also filter nested fields. For example, you could specify `scheduling.automaticRestart = false` to include instances only if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based on resource labels. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true) ``` If you want to use a regular expression, use the `eq` (equal) or `ne` (not equal) operator against a single un-parenthesized expression with or without quotes or against multiple parenthesized expressions. Examples: `fieldname eq unquoted literal` `fieldname eq 'single quoted literal'` `fieldname eq "double quoted literal"` `(fieldname1 eq literal) (fieldname2 ne "literal")` The literal value is interpreted as a regular expression using Google RE2 library syntax. The literal value must match the entire field. For example, to filter for instances that do not end with name "instance", you would use `name ne .*instance`. You cannot combine constraints on multiple fields using regular expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be combined in the same request. */
   filter?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `maxResults`, Compute Engine returns a `nextPageToken` that can be used to get the next page of results in subsequent list requests. Acceptable values are `0` to `500`, inclusive. (Default: `500`) */
@@ -1266,6 +1300,8 @@ export interface CompositeTypesListResponse {
   compositeTypes?: CompositeTypeList | undefined;
 }
 export interface ListDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter expression that filters resources listed in the response. Most Compute resources support two types of filter expressions: expressions that support regular expressions and expressions that follow API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request. If you want to use AIP-160, your expression must specify the field name, an operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be either `=`, `!=`, `>`, `<`, `<=`, `>=` or `:`. For example, if you are filtering Compute Engine instances, you can exclude instances named `example-instance` by specifying `name != example-instance`. The `:*` comparison can be used to test whether a key has been defined. For example, to find all objects with `owner` label use: ``` labels.owner:* ``` You can also filter nested fields. For example, you could specify `scheduling.automaticRestart = false` to include instances only if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based on resource labels. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true) ``` If you want to use a regular expression, use the `eq` (equal) or `ne` (not equal) operator against a single un-parenthesized expression with or without quotes or against multiple parenthesized expressions. Examples: `fieldname eq unquoted literal` `fieldname eq 'single quoted literal'` `fieldname eq "double quoted literal"` `(fieldname1 eq literal) (fieldname2 ne "literal")` The literal value is interpreted as a regular expression using Google RE2 library syntax. The literal value must match the entire field. For example, to filter for instances that do not end with name "instance", you would use `name ne .*instance`. You cannot combine constraints on multiple fields using regular expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be combined in the same request. */
   filter?: string | undefined;
   /** Sorts list results by a certain order. By default, results are returned in alphanumerical order based on the resource name. You can also sort results in descending order based on the creation timestamp using `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse chronological order (newest result first). Use this to sort resources like operations so that the newest operation is returned first. Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is not supported. For `aggregatedList` requests, `orderBy` sorts resources within each individual location (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list` requests, `orderBy` cannot be combined with `filter` in the same request. */
@@ -1286,6 +1322,8 @@ export interface DeploymentsListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListManifestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID for this request. */
   project: string;
   /** A filter expression that filters resources listed in the response. Most Compute resources support two types of filter expressions: expressions that support regular expressions and expressions that follow API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request. If you want to use AIP-160, your expression must specify the field name, an operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be either `=`, `!=`, `>`, `<`, `<=`, `>=` or `:`. For example, if you are filtering Compute Engine instances, you can exclude instances named `example-instance` by specifying `name != example-instance`. The `:*` comparison can be used to test whether a key has been defined. For example, to find all objects with `owner` label use: ``` labels.owner:* ``` You can also filter nested fields. For example, you could specify `scheduling.automaticRestart = false` to include instances only if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based on resource labels. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true) ``` If you want to use a regular expression, use the `eq` (equal) or `ne` (not equal) operator against a single un-parenthesized expression with or without quotes or against multiple parenthesized expressions. Examples: `fieldname eq unquoted literal` `fieldname eq 'single quoted literal'` `fieldname eq "double quoted literal"` `(fieldname1 eq literal) (fieldname2 ne "literal")` The literal value is interpreted as a regular expression using Google RE2 library syntax. The literal value must match the entire field. For example, to filter for instances that do not end with name "instance", you would use `name ne .*instance`. You cannot combine constraints on multiple fields using regular expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be combined in the same request. */
@@ -1308,6 +1346,8 @@ export interface ManifestsListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Most Compute resources support two types of filter expressions: expressions that support regular expressions and expressions that follow API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request. If you want to use AIP-160, your expression must specify the field name, an operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be either `=`, `!=`, `>`, `<`, `<=`, `>=` or `:`. For example, if you are filtering Compute Engine instances, you can exclude instances named `example-instance` by specifying `name != example-instance`. The `:*` comparison can be used to test whether a key has been defined. For example, to find all objects with `owner` label use: ``` labels.owner:* ``` You can also filter nested fields. For example, you could specify `scheduling.automaticRestart = false` to include instances only if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based on resource labels. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true) ``` If you want to use a regular expression, use the `eq` (equal) or `ne` (not equal) operator against a single un-parenthesized expression with or without quotes or against multiple parenthesized expressions. Examples: `fieldname eq unquoted literal` `fieldname eq 'single quoted literal'` `fieldname eq "double quoted literal"` `(fieldname1 eq literal) (fieldname2 ne "literal")` The literal value is interpreted as a regular expression using Google RE2 library syntax. The literal value must match the entire field. For example, to filter for instances that do not end with name "instance", you would use `name ne .*instance`. You cannot combine constraints on multiple fields using regular expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be combined in the same request. */
@@ -1328,6 +1368,8 @@ export interface OperationsListResponse {
   operations?: OperationList | undefined;
 }
 export interface ListResourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `maxResults`, Compute Engine returns a `nextPageToken` that can be used to get the next page of results in subsequent list requests. Acceptable values are `0` to `500`, inclusive. (Default: `500`) */
   maxResults?: number | undefined;
   /** Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned by a previous list request to get the next page of results. */
@@ -1350,6 +1392,8 @@ export interface ResourcesListResponse {
   resources?: ResourceList | undefined;
 }
 export interface ListTypeProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter expression that filters resources listed in the response. Most Compute resources support two types of filter expressions: expressions that support regular expressions and expressions that follow API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request. If you want to use AIP-160, your expression must specify the field name, an operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be either `=`, `!=`, `>`, `<`, `<=`, `>=` or `:`. For example, if you are filtering Compute Engine instances, you can exclude instances named `example-instance` by specifying `name != example-instance`. The `:*` comparison can be used to test whether a key has been defined. For example, to find all objects with `owner` label use: ``` labels.owner:* ``` You can also filter nested fields. For example, you could specify `scheduling.automaticRestart = false` to include instances only if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based on resource labels. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true) ``` If you want to use a regular expression, use the `eq` (equal) or `ne` (not equal) operator against a single un-parenthesized expression with or without quotes or against multiple parenthesized expressions. Examples: `fieldname eq unquoted literal` `fieldname eq 'single quoted literal'` `fieldname eq "double quoted literal"` `(fieldname1 eq literal) (fieldname2 ne "literal")` The literal value is interpreted as a regular expression using Google RE2 library syntax. The literal value must match the entire field. For example, to filter for instances that do not end with name "instance", you would use `name ne .*instance`. You cannot combine constraints on multiple fields using regular expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be combined in the same request. */
   filter?: string | undefined;
   /** Sorts list results by a certain order. By default, results are returned in alphanumerical order based on the resource name. You can also sort results in descending order based on the creation timestamp using `orderBy="creationTimestamp desc"`. This sorts results based on the `creationTimestamp` field in reverse chronological order (newest result first). Use this to sort resources like operations so that the newest operation is returned first. Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc` is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to ascending order) is not supported. For `aggregatedList` requests, `orderBy` sorts resources within each individual location (`zones/*`, `regions/*`, or `global`) rather than across all locations. For non-aggregated `list` requests, `orderBy` cannot be combined with `filter` in the same request. */
@@ -1370,6 +1414,8 @@ export interface TypeProvidersListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter expression that filters resources listed in the response. Most Compute resources support two types of filter expressions: expressions that support regular expressions and expressions that follow API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request. If you want to use AIP-160, your expression must specify the field name, an operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be either `=`, `!=`, `>`, `<`, `<=`, `>=` or `:`. For example, if you are filtering Compute Engine instances, you can exclude instances named `example-instance` by specifying `name != example-instance`. The `:*` comparison can be used to test whether a key has been defined. For example, to find all objects with `owner` label use: ``` labels.owner:* ``` You can also filter nested fields. For example, you could specify `scheduling.automaticRestart = false` to include instances only if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based on resource labels. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true) ``` If you want to use a regular expression, use the `eq` (equal) or `ne` (not equal) operator against a single un-parenthesized expression with or without quotes or against multiple parenthesized expressions. Examples: `fieldname eq unquoted literal` `fieldname eq 'single quoted literal'` `fieldname eq "double quoted literal"` `(fieldname1 eq literal) (fieldname2 ne "literal")` The literal value is interpreted as a regular expression using Google RE2 library syntax. The literal value must match the entire field. For example, to filter for instances that do not end with name "instance", you would use `name ne .*instance`. You cannot combine constraints on multiple fields using regular expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be combined in the same request. */
   filter?: string | undefined;
   /** The project ID for this request. */
@@ -1390,6 +1436,8 @@ export interface TypesListResponse {
   types?: TypeList | undefined;
 }
 export interface ListTypesTypeProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID for this request. */
   project: string;
   /** A filter expression that filters resources listed in the response. Most Compute resources support two types of filter expressions: expressions that support regular expressions and expressions that follow API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request. If you want to use AIP-160, your expression must specify the field name, an operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be either `=`, `!=`, `>`, `<`, `<=`, `>=` or `:`. For example, if you are filtering Compute Engine instances, you can exclude instances named `example-instance` by specifying `name != example-instance`. The `:*` comparison can be used to test whether a key has been defined. For example, to find all objects with `owner` label use: ``` labels.owner:* ``` You can also filter nested fields. For example, you could specify `scheduling.automaticRestart = false` to include instances only if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based on resource labels. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true) ``` If you want to use a regular expression, use the `eq` (equal) or `ne` (not equal) operator against a single un-parenthesized expression with or without quotes or against multiple parenthesized expressions. Examples: `fieldname eq unquoted literal` `fieldname eq 'single quoted literal'` `fieldname eq "double quoted literal"` `(fieldname1 eq literal) (fieldname2 ne "literal")` The literal value is interpreted as a regular expression using Google RE2 library syntax. The literal value must match the entire field. For example, to filter for instances that do not end with name "instance", you would use `name ne .*instance`. You cannot combine constraints on multiple fields using regular expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be combined in the same request. */
@@ -1411,6 +1459,8 @@ export interface TypeProvidersListTypesResponse {
   nextPageToken?: string | undefined;
 }
 export interface PatchCompositeTypesRequest extends CompositeType {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   "header.bypassBillingFilter"?: boolean | undefined;
   /** The name of the composite type for this request. */
   compositeType: string;
@@ -1420,6 +1470,8 @@ export interface PatchCompositeTypesRequest extends CompositeType {
 export type PatchDeploymentsCreatePolicyEnum = "CREATE_OR_ACQUIRE" | "ACQUIRE" | "CREATE";
 export type PatchDeploymentsDeletePolicyEnum = "DELETE" | "ABANDON";
 export interface PatchDeploymentsRequest extends Deployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID for this request. */
   project: string;
   /** The name of the deployment for this request. */
@@ -1433,6 +1485,8 @@ export interface PatchDeploymentsRequest extends Deployment {
   preview?: boolean | undefined;
 }
 export interface PatchTypeProvidersRequest extends TypeProvider {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the type provider for this request. */
   typeProvider: string;
   "header.bypassBillingFilter"?: boolean | undefined;
@@ -1450,6 +1504,8 @@ export interface GlobalSetPolicyRequest {
   etag?: string | undefined;
 }
 export interface SetIamPolicyDeploymentsRequest extends GlobalSetPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name or id of the resource for this request. */
   resource: string;
   /** Project ID for this request. */
@@ -1460,6 +1516,8 @@ export interface DeploymentsStopRequest {
   fingerprint?: string | undefined;
 }
 export interface StopDeploymentsRequest extends DeploymentsStopRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID for this request. */
   project: string;
   /** The name of the deployment for this request. */
@@ -1470,6 +1528,8 @@ export interface TestPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsDeploymentsRequest extends TestPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID for this request. */
   project: string;
   "header.bypassBillingFilter"?: boolean | undefined;
@@ -1481,6 +1541,8 @@ export interface TestPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface UpdateCompositeTypesRequest extends CompositeType {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the composite type for this request. */
   compositeType: string;
   "header.bypassBillingFilter"?: boolean | undefined;
@@ -1490,6 +1552,8 @@ export interface UpdateCompositeTypesRequest extends CompositeType {
 export type UpdateDeploymentsDeletePolicyEnum = "DELETE" | "ABANDON";
 export type UpdateDeploymentsCreatePolicyEnum = "CREATE_OR_ACQUIRE" | "ACQUIRE" | "CREATE";
 export interface UpdateDeploymentsRequest extends Deployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, updates the deployment and creates and updates the "shell" resources but does not actually alter or instantiate these resources. This allows you to preview what your deployment will look like. You can use this intent to preview how an update would affect your deployment. You must provide a `target.config` with a configuration if this is set to true. After previewing a deployment, you can deploy your resources by making a request with the `update()` or you can `cancelPreview()` to remove the preview altogether. Note that the deployment will still exist after you cancel the preview and you must separately delete this deployment if you want to remove it. */
   preview?: boolean | undefined;
   /** Sets the policy to use for deleting resources. */
@@ -1503,6 +1567,8 @@ export interface UpdateDeploymentsRequest extends Deployment {
   project: string;
 }
 export interface UpdateTypeProvidersRequest extends TypeProvider {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the type provider for this request. */
   typeProvider: string;
   /** The project ID for this request. */
@@ -2136,6 +2202,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
           optionsRequestedPolicyVersion: S.optional(S.Number.pipe(T.Query())),
@@ -2205,6 +2272,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
           manifest: S.String.pipe(T.Label()),
@@ -2243,6 +2311,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           operation: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
@@ -2261,6 +2330,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           deployment: S.String.pipe(T.Label()),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
@@ -2376,6 +2446,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           typeProvider: S.String.pipe(T.Label()),
@@ -2494,6 +2565,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
           type: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -2538,6 +2610,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           typeProvider: S.String.pipe(T.Label()),
           type: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
@@ -2582,6 +2655,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(1409, __c44, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -2602,6 +2676,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(1570, __c49, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             preview: S.optional(S.Boolean.pipe(T.Query())),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -2624,6 +2699,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
           }),
@@ -2642,6 +2718,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2671,6 +2748,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -2700,6 +2778,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -2730,6 +2809,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -2759,6 +2839,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2789,6 +2870,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -2818,6 +2900,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -2847,6 +2930,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -2879,6 +2963,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(1409, __c44, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
             compositeType: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
@@ -2900,6 +2985,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(1570, __c49, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             deployment: S.String.pipe(T.Label()),
             createPolicy: S.optional(S.String.pipe(T.Query())),
@@ -2924,6 +3010,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             typeProvider: S.String.pipe(T.Label()),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -2954,6 +3041,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
@@ -2974,6 +3062,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(1120, __c35, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             deployment: S.String.pipe(T.Label()),
           }),
@@ -3000,6 +3089,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -3021,6 +3111,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(1409, __c44, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             compositeType: S.String.pipe(T.Label()),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -3042,6 +3133,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1570, __c49, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             preview: S.optional(S.Boolean.pipe(T.Query())),
             deletePolicy: S.optional(S.String.pipe(T.Query())),
             deployment: S.String.pipe(T.Label()),
@@ -3066,6 +3158,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             typeProvider: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
@@ -3087,6 +3180,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1120, __c35, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             deployment: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
@@ -3418,6 +3512,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           compositeType: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
@@ -3436,6 +3531,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deletePolicy: S.optional(S.String.pipe(T.Query())),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
           deployment: S.String.pipe(T.Label()),
@@ -3455,6 +3551,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           typeProvider: S.String.pipe(T.Label()),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
@@ -3473,6 +3570,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           compositeType: S.String.pipe(T.Label()),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
@@ -3545,6 +3643,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           deployment: S.String.pipe(T.Label()),

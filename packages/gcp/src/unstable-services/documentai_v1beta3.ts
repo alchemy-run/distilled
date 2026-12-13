@@ -142,6 +142,8 @@ export interface GoogleCloudDocumentaiV1beta3BatchDeleteDocumentsRequest {
   datasetDocuments?: GoogleCloudDocumentaiV1beta3BatchDatasetDocuments | undefined;
 }
 export interface BatchDeleteDocumentsProjectsLocationsProcessorsDatasetRequest extends GoogleCloudDocumentaiV1beta3BatchDeleteDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The dataset resource name. Format: projects/{project}/locations/{location}/processors/{processor}/dataset */
   dataset: string;
 }
@@ -455,14 +457,20 @@ export interface GoogleCloudDocumentaiV1beta3BatchProcessRequest {
   inputConfigs?: GoogleCloudDocumentaiV1beta3BatchProcessRequestBatchInputConfigList | undefined;
 }
 export interface BatchProcessProjectsLocationsProcessorsRequest extends GoogleCloudDocumentaiV1beta3BatchProcessRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of Processor or ProcessorVersion. Format: `projects/{project}/locations/{location}/processors/{processor}`, or `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}` */
   name: string;
 }
 export interface BatchProcessProjectsLocationsProcessorsProcessorVersionsRequest extends GoogleCloudDocumentaiV1beta3BatchProcessRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of Processor or ProcessorVersion. Format: `projects/{project}/locations/{location}/processors/{processor}`, or `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}` */
   name: string;
 }
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -514,6 +522,8 @@ export interface GoogleCloudDocumentaiV1beta3Processor {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsProcessorsRequest extends GoogleCloudDocumentaiV1beta3Processor {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent (project and location) under which to create the processor. Format: `projects/{project}/locations/{location}` */
   parent: string;
 }
@@ -531,6 +541,8 @@ export interface GoogleCloudDocumentaiV1beta3NextSchema {
   displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsSchemasRequest extends GoogleCloudDocumentaiV1beta3NextSchema {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent (project and location) under which to create the Schema. Format: `projects/{project}/locations/{location}` */
   parent: string;
 }
@@ -548,30 +560,42 @@ export interface GoogleCloudDocumentaiV1beta3SchemaVersion {
   labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsSchemasSchemaVersionsRequest extends GoogleCloudDocumentaiV1beta3SchemaVersion {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent (project and location) under which to create the SchemaVersion. Format: `projects/{project}/locations/{location}/schemas/{schema}` */
   parent: string;
 }
 export interface DeleteProjectsLocationsProcessorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The processor resource name to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsProcessorsProcessorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The processor version resource name to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Schema to be deleted. Format: `projects/{project}/locations/{location}/schemas/{schema}` */
   name: string;
   /** Optional. If set to true, any child resources of this Schema will also be deleted. (Otherwise, the request will only work if the Schema has no child resources.) */
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsSchemasSchemaVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SchemaVersion to delete. Format: `projects/{project}/locations/{location}/schemas/{schema}/schemaVersions/{schema_version}` */
   name: string;
 }
 /** Request message for the DeployProcessorVersion method. */
 export interface GoogleCloudDocumentaiV1beta3DeployProcessorVersionRequest {}
 export interface DeployProjectsLocationsProcessorsProcessorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The processor version resource name to be deployed. */
   name: string;
   /** Request body */
@@ -581,6 +605,8 @@ export interface DeployProjectsLocationsProcessorsProcessorVersionsRequest {
 export type GoogleCloudDocumentaiV1beta3DisableProcessorRequest =
   GoogleCloudDocumentaiV1beta3DeployProcessorVersionRequest;
 export interface DisableProjectsLocationsProcessorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The processor resource name to be disabled. */
   name: string;
   /** Request body */
@@ -590,6 +616,8 @@ export interface DisableProjectsLocationsProcessorsRequest {
 export type GoogleCloudDocumentaiV1beta3EnableProcessorRequest =
   GoogleCloudDocumentaiV1beta3DeployProcessorVersionRequest;
 export interface EnableProjectsLocationsProcessorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The processor resource name to be enabled. */
   name: string;
   /** Request body */
@@ -601,10 +629,14 @@ export interface GoogleCloudDocumentaiV1beta3EvaluateProcessorVersionRequest {
   evaluationDocuments?: GoogleCloudDocumentaiV1beta3BatchDocumentsInputConfig | undefined;
 }
 export interface EvaluateProcessorVersionProjectsLocationsProcessorsProcessorVersionsRequest extends GoogleCloudDocumentaiV1beta3EvaluateProcessorVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ProcessorVersion to evaluate. `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}` */
   processorVersion: string;
 }
 export interface FetchProcessorTypesProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location of processor types to list. Format: `projects/{project}/locations/{location}`. */
   parent: string;
 }
@@ -1644,6 +1676,8 @@ export interface GoogleCloudDocumentaiV1beta3GenerateSchemaVersionRequest {
   baseSchemaVersion?: string | undefined;
 }
 export interface GenerateProjectsLocationsSchemasSchemaVersionsRequest extends GoogleCloudDocumentaiV1beta3GenerateSchemaVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent (project, location and schema) under which to generate the SchemaVersion. Format: `projects/{project}/locations/{location}/schemas/{schema}` */
   parent: string;
 }
@@ -1653,6 +1687,8 @@ export interface GoogleCloudDocumentaiV1beta3GenerateSchemaVersionResponse {
   schemaVersion?: GoogleCloudDocumentaiV1beta3SchemaVersion | undefined;
 }
 export interface GetDatasetSchemaProjectsLocationsProcessorsDatasetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The dataset schema resource name. Format: projects/{project}/locations/{location}/processors/{processor}/dataset/datasetSchema */
   name: string;
   /** If set, only returns the visible fields of the schema. */
@@ -1675,6 +1711,8 @@ export type GetDocumentProjectsLocationsProcessorsDatasetDocumentId_revisionRef_
   | "LATEST_TIMESTAMP"
   | "BASE_OCR_REVISION";
 export interface GetDocumentProjectsLocationsProcessorsDatasetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the document. */
   "documentId.unmanagedDocId.docId"?: string | undefined;
   /** Required. The Cloud Storage URI where the actual document is stored. */
@@ -1703,6 +1741,8 @@ export interface GoogleCloudDocumentaiV1beta3GetDocumentResponse {
   document?: GoogleCloudDocumentaiV1beta3Document | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -1720,14 +1760,20 @@ export interface GoogleCloudLocationLocation {
   locationId?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsProcessorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The processor resource name. */
   name: string;
 }
 export interface GetProjectsLocationsProcessorsProcessorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The processor resource name. */
   name: string;
 }
@@ -1867,6 +1913,8 @@ export interface GoogleCloudDocumentaiV1beta3ProcessorVersion {
   state?: GoogleCloudDocumentaiV1beta3ProcessorVersionStateEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsProcessorsProcessorVersionsEvaluationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Evaluation to get. `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}/evaluations/{evaluation}` */
   name: string;
 }
@@ -1952,14 +2000,20 @@ export interface GoogleCloudDocumentaiV1beta3Evaluation {
   createTime?: string | undefined;
 }
 export interface GetProjectsLocationsProcessorTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The processor type resource name. */
   name: string;
 }
 export interface GetProjectsLocationsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Schema to get. Format: `projects/{project}/locations/{location}/schemas/{schema}` */
   name: string;
 }
 export interface GetProjectsLocationsSchemasSchemaVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SchemaVersion to get. Format: `projects/{project}/locations/{location}/schemas/{schema}/schemaVersions/{schema_version}` */
   name: string;
 }
@@ -1998,6 +2052,8 @@ export interface GoogleCloudDocumentaiV1beta3ImportDocumentsRequest {
     | undefined;
 }
 export interface ImportDocumentsProjectsLocationsProcessorsDatasetRequest extends GoogleCloudDocumentaiV1beta3ImportDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The dataset resource name. Format: projects/{project}/locations/{location}/processors/{processor}/dataset */
   dataset: string;
 }
@@ -2018,6 +2074,8 @@ export interface GoogleCloudDocumentaiV1beta3ImportProcessorVersionRequest {
     | undefined;
 }
 export interface ImportProcessorVersionProjectsLocationsProcessorsProcessorVersionsRequest extends GoogleCloudDocumentaiV1beta3ImportProcessorVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The destination processor name to create the processor version in. Format: `projects/{project}/locations/{location}/processors/{processor}` */
   parent: string;
 }
@@ -2034,6 +2092,8 @@ export interface GoogleCloudDocumentaiV1beta3ListDocumentsRequest {
   pageToken?: string | undefined;
 }
 export interface ListDocumentsProjectsLocationsProcessorsDatasetRequest extends GoogleCloudDocumentaiV1beta3ListDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the dataset to be listed. Format: projects/{project}/locations/{location}/processors/{processor}/dataset */
   dataset: string;
 }
@@ -2071,6 +2131,8 @@ export interface GoogleCloudDocumentaiV1beta3ListDocumentsResponse {
   documentMetadata?: GoogleCloudDocumentaiV1beta3DocumentMetadataList | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
@@ -2091,6 +2153,8 @@ export interface GoogleCloudLocationListLocationsResponse {
   locations?: GoogleCloudLocationLocationList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list page size. */
@@ -2113,6 +2177,8 @@ export interface GoogleLongrunningListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsProcessorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of processors to return. If unspecified, at most `50` processors will be returned. The maximum value is `100`. Values above `100` will be coerced to `100`. */
   pageSize?: number | undefined;
   /** Required. The parent (project and location) which owns this collection of Processors. Format: `projects/{project}/locations/{location}` */
@@ -2130,6 +2196,8 @@ export interface GoogleCloudDocumentaiV1beta3ListProcessorsResponse {
   processors?: GoogleCloudDocumentaiV1beta3ProcessorList | undefined;
 }
 export interface ListProjectsLocationsProcessorsProcessorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent (project, location and processor) to list all versions. Format: `projects/{project}/locations/{location}/processors/{processor}` */
   parent: string;
   /** The maximum number of processor versions to return. If unspecified, at most `10` processor versions will be returned. The maximum value is `20`. Values above `20` will be coerced to `20`. */
@@ -2147,6 +2215,8 @@ export interface GoogleCloudDocumentaiV1beta3ListProcessorVersionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsProcessorsProcessorVersionsEvaluationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListEvaluations` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. The resource name of the ProcessorVersion to list evaluations for. `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}` */
@@ -2164,6 +2234,8 @@ export interface GoogleCloudDocumentaiV1beta3ListEvaluationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsProcessorTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of processor types to return. If unspecified, at most `100` processor types will be returned. The maximum value is `500`. Values above `500` will be coerced to `500`. */
   pageSize?: number | undefined;
   /** Required. The location of processor types to list. Format: `projects/{project}/locations/{location}`. */
@@ -2179,6 +2251,8 @@ export interface GoogleCloudDocumentaiV1beta3ListProcessorTypesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Optional. Returns the schema groups sorted by creation time. The page token will point to the next Schema. */
@@ -2196,6 +2270,8 @@ export interface GoogleCloudDocumentaiV1beta3ListSchemasResponse {
   schemas?: GoogleCloudDocumentaiV1beta3NextSchemaList | undefined;
 }
 export interface ListProjectsLocationsSchemasSchemaVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of SchemaVersion to return. If unspecified, at most `10` SchemaVersion will be returned. The maximum value is `20`. Values above `20` will be coerced to `20`. */
   pageSize?: number | undefined;
   /** Optional. Returns the SchemaVersion sorted by creation time. The page token will point to the next SchemaVersion. */
@@ -2216,6 +2292,8 @@ export interface PatchProjectsLocationsSchemasRequest extends Omit<
   GoogleCloudDocumentaiV1beta3NextSchema,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the Schema. Format: `projects/{project}/locations/{location}/schemas/{schema}` */
   name: string;
   /** Optional. The update mask to apply to the resource. **Note:** Only the following fields can be updated: - `display_name` - `labels` */
@@ -2225,6 +2303,8 @@ export interface PatchProjectsLocationsSchemasSchemaVersionsRequest extends Omit
   GoogleCloudDocumentaiV1beta3SchemaVersion,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The update mask to apply to the resource. **Note:** Only the following fields can be updated: - `display_name` - `labels` */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the SchemaVersion. Format: `projects/{project}/locations/{location}/schemas/{schema}/schemaVersions/{schema_version}` */
@@ -2252,6 +2332,8 @@ export interface GoogleCloudDocumentaiV1beta3ProcessRequest {
   document?: GoogleCloudDocumentaiV1beta3Document | undefined;
 }
 export interface ProcessProjectsLocationsProcessorsRequest extends GoogleCloudDocumentaiV1beta3ProcessRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Processor or ProcessorVersion to use for processing. If a Processor is specified, the server will use its default version. Format: `projects/{project}/locations/{location}/processors/{processor}`, or `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}` */
   name: string;
 }
@@ -2280,6 +2362,8 @@ export interface GoogleCloudDocumentaiV1beta3ProcessResponse {
   humanReviewStatus?: GoogleCloudDocumentaiV1beta3HumanReviewStatus | undefined;
 }
 export interface ProcessProjectsLocationsProcessorsProcessorVersionsRequest extends GoogleCloudDocumentaiV1beta3ProcessRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Processor or ProcessorVersion to use for processing. If a Processor is specified, the server will use its default version. Format: `projects/{project}/locations/{location}/processors/{processor}`, or `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}` */
   name: string;
 }
@@ -2301,6 +2385,8 @@ export interface GoogleCloudDocumentaiV1beta3ReviewDocumentRequest {
   inlineDocument?: GoogleCloudDocumentaiV1beta3Document | undefined;
 }
 export interface ReviewDocumentProjectsLocationsProcessorsHumanReviewConfigRequest extends GoogleCloudDocumentaiV1beta3ReviewDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the HumanReviewConfig that the document will be reviewed with. */
   humanReviewConfig: string;
 }
@@ -2310,6 +2396,8 @@ export interface GoogleCloudDocumentaiV1beta3SetDefaultProcessorVersionRequest {
   defaultProcessorVersion?: string | undefined;
 }
 export interface SetDefaultProcessorVersionProjectsLocationsProcessorsRequest extends GoogleCloudDocumentaiV1beta3SetDefaultProcessorVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Processor to change default version. */
   processor: string;
 }
@@ -2368,6 +2456,8 @@ export interface GoogleCloudDocumentaiV1beta3TrainProcessorVersionRequest {
   processorVersionOverrides?: GoogleCloudDocumentaiV1beta3ProcessorVersionOverrides | undefined;
 }
 export interface TrainProjectsLocationsProcessorsProcessorVersionsRequest extends GoogleCloudDocumentaiV1beta3TrainProcessorVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent (project, location and processor) to create the new version for. Format: `projects/{project}/locations/{location}/processors/{processor}`. */
   parent: string;
 }
@@ -2375,6 +2465,8 @@ export interface TrainProjectsLocationsProcessorsProcessorVersionsRequest extend
 export type GoogleCloudDocumentaiV1beta3UndeployProcessorVersionRequest =
   GoogleCloudDocumentaiV1beta3DeployProcessorVersionRequest;
 export interface UndeployProjectsLocationsProcessorsProcessorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The processor version resource name to be undeployed. */
   name: string;
   /** Request body */
@@ -2421,6 +2513,8 @@ export interface UpdateDatasetProjectsLocationsProcessorsRequest extends Omit<
   GoogleCloudDocumentaiV1beta3Dataset,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Dataset resource name. Format: `projects/{project}/locations/{location}/processors/{processor}/dataset` */
   name: string;
   /** The update mask applies to the resource. */
@@ -2430,6 +2524,8 @@ export interface UpdateDatasetSchemaProjectsLocationsProcessorsDatasetRequest ex
   GoogleCloudDocumentaiV1beta3DatasetSchema,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask applies to the resource. */
   updateMask?: string | undefined;
   /** Dataset schema resource name. Format: `projects/{project}/locations/{location}/processors/{processor}/dataset/datasetSchema` */
@@ -3600,6 +3696,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3631,6 +3728,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3647,6 +3745,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3663,6 +3762,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3680,6 +3780,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3696,6 +3797,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2368, __c74, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3713,6 +3815,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2368, __c74, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3730,6 +3833,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2368, __c74, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3755,6 +3859,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             processorVersion: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3774,6 +3879,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3881,6 +3987,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(424, __c13, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4645,6 +4752,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           visibleFieldsOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -4675,6 +4783,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "documentId.unmanagedDocId.docId": S.optional(S.String.pipe(T.Query())),
           "documentId.gcsManagedDocId.gcsUri": S.optional(S.String.pipe(T.Query())),
           "pageRange.start": S.optional(S.Number.pipe(T.Query())),
@@ -4706,6 +4815,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4736,6 +4846,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4752,6 +4863,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4768,6 +4880,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4877,6 +4990,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4955,6 +5069,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4971,6 +5086,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4987,6 +5103,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5033,6 +5150,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1091, __c34, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataset: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5069,6 +5187,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1121, __c35, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5100,6 +5219,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1152, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataset: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5137,6 +5257,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5166,6 +5287,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5196,6 +5318,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5223,6 +5346,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5250,6 +5374,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5279,6 +5404,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5329,6 +5455,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(1379, __c43, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataset: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5413,6 +5540,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5440,6 +5568,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5469,6 +5598,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(2496, __c78, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5489,6 +5619,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5509,6 +5640,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5562,6 +5694,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5591,6 +5724,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             humanReviewConfig: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5618,6 +5752,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(1792, __c56, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             processor: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5684,6 +5819,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(1828, __c57, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5701,6 +5837,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2368, __c74, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5720,6 +5857,7 @@ function __c59(j: number): any {
         S.Extend(
           __S(1926, __c60, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6039,6 +6177,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(2242, __c70, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6059,6 +6198,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(640, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6079,6 +6219,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(1926, __c60, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6096,6 +6237,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6120,6 +6262,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(2434, __c76, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6169,6 +6312,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(2496, __c78, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

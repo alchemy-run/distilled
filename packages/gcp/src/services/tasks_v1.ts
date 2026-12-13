@@ -84,16 +84,22 @@ export class NotFound
   ) {}
 
 export interface ClearTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
 }
 export interface ClearTasksResponse {}
 export interface DeleteTasklistsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. The default task list cannot be deleted. */
   tasklist: string;
 }
 export interface DeleteTasklistsResponse {}
 export interface DeleteTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
   /** Task identifier. */
@@ -101,6 +107,8 @@ export interface DeleteTasksRequest {
 }
 export interface DeleteTasksResponse {}
 export interface GetTasklistsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. Use "@default" to get the authenticated user's default task list. */
   tasklist: string;
 }
@@ -120,6 +128,8 @@ export interface TaskList {
   selfLink?: string | undefined;
 }
 export interface GetTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task identifier. */
   task: string;
   /** Task list identifier. */
@@ -199,8 +209,13 @@ export interface Task {
   /** Output only. Collection of links. This collection is read-only. */
   links?: TaskLinksItemList | undefined;
 }
-export interface InsertTasklistsRequest extends TaskList {}
+export interface InsertTasklistsRequest extends TaskList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface InsertTasksRequest extends Omit<Task, "parent"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Previous sibling task identifier. If the task is created at the first position among its siblings, this parameter is omitted. */
   previous?: string | undefined;
   /** Optional. Parent task identifier. If the task is created at the top level, this parameter is omitted. An assigned task cannot be a parent task, nor can it have a parent. Setting the parent to an assigned task results in failure of the request. */
@@ -209,6 +224,8 @@ export interface InsertTasksRequest extends Omit<Task, "parent"> {
   tasklist: string;
 }
 export interface ListTasklistsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Token specifying the result page to return. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of task lists returned on one page. The default is 1000 (max allowed: 1000). */
@@ -227,6 +244,8 @@ export interface TaskLists {
   kind?: string | undefined;
 }
 export interface ListTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Flag indicating whether completed tasks are returned in the result. Note that showHidden must also be True to show tasks completed in first party clients, such as the web UI and Google's mobile apps. The default is True. */
   showCompleted?: boolean | undefined;
   /** Optional. Lower bound for a task's due date (as a RFC 3339 timestamp) to filter by. The default is not to filter by due date. */
@@ -265,6 +284,8 @@ export interface Tasks {
   etag?: string | undefined;
 }
 export interface MoveTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Destination task list identifier. If set, the task is moved from tasklist to the destinationTasklist list. Otherwise the task is moved within its current list. */
   destinationTasklist?: string | undefined;
   /** Task identifier. */
@@ -277,20 +298,28 @@ export interface MoveTasksRequest {
   tasklist: string;
 }
 export interface PatchTasklistsRequest extends TaskList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
 }
 export interface PatchTasksRequest extends Task {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task identifier. */
   task: string;
   /** Task list identifier. */
   tasklist: string;
 }
 export interface UpdateTasklistsRequest extends TaskList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
 }
 export interface UpdateTasksRequest extends Task {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task identifier. */
   task: string;
   /** Task list identifier. */
@@ -552,6 +581,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(125, __c15, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             previous: S.optional(S.String.pipe(T.Query())),
             parent: S.optional(S.String.pipe(T.Query())),
             tasklist: S.String.pipe(T.Label()),
@@ -571,6 +601,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -599,6 +630,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           showCompleted: S.optional(S.Boolean.pipe(T.Query())),
           dueMin: S.optional(S.String.pipe(T.Query())),
           dueMax: S.optional(S.String.pipe(T.Query())),
@@ -637,6 +669,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           destinationTasklist: S.optional(S.String.pipe(T.Query())),
           task: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
@@ -659,6 +692,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(104, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tasklist: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -678,6 +712,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(125, __c15, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             task: S.String.pipe(T.Label()),
             tasklist: S.String.pipe(T.Label()),
           }),
@@ -698,6 +733,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(104, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tasklist: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -717,6 +753,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(125, __c15, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             task: S.String.pipe(T.Label()),
             tasklist: S.String.pipe(T.Label()),
           }),
@@ -735,6 +772,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tasklist: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -757,6 +795,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tasklist: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -773,6 +812,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tasklist: S.String.pipe(T.Label()),
           task: S.String.pipe(T.Label()),
         }).pipe(
@@ -790,6 +830,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tasklist: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -821,6 +862,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           task: S.String.pipe(T.Label()),
           tasklist: S.String.pipe(T.Label()),
         }).pipe(
@@ -895,7 +937,12 @@ function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(104, __c13, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(104, __c13, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "tasks/v1/users/@me/lists",

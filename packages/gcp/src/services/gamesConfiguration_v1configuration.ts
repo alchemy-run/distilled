@@ -84,16 +84,22 @@ export class NotFound
   ) {}
 
 export interface DeleteAchievementConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the achievement used by this method. */
   achievementId: string;
 }
 export interface DeleteAchievementConfigurationsResponse {}
 export interface DeleteLeaderboardConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the leaderboard. */
   leaderboardId: string;
 }
 export interface DeleteLeaderboardConfigurationsResponse {}
 export interface GetAchievementConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the achievement used by this method. */
   achievementId: string;
 }
@@ -157,6 +163,8 @@ export interface AchievementConfiguration {
   id?: string | undefined;
 }
 export interface GetLeaderboardConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the leaderboard. */
   leaderboardId: string;
 }
@@ -227,14 +235,20 @@ export interface LeaderboardConfiguration {
   draft?: LeaderboardConfigurationDetail | undefined;
 }
 export interface InsertAchievementConfigurationsRequest extends AchievementConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The application ID from the Google Play developer console. */
   applicationId: string;
 }
 export interface InsertLeaderboardConfigurationsRequest extends LeaderboardConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The application ID from the Google Play developer console. */
   applicationId: string;
 }
 export interface ListAchievementConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of resource configurations to return in the response, used for paging. For any response, the actual number of resources returned may be less than the specified `maxResults`. */
   maxResults?: number | undefined;
   /** The application ID from the Google Play developer console. */
@@ -253,6 +267,8 @@ export interface AchievementConfigurationListResponse {
   kind?: string | undefined;
 }
 export interface ListLeaderboardConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
   /** The application ID from the Google Play developer console. */
@@ -271,10 +287,14 @@ export interface LeaderboardConfigurationListResponse {
   nextPageToken?: string | undefined;
 }
 export interface UpdateAchievementConfigurationsRequest extends AchievementConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the achievement used by this method. */
   achievementId: string;
 }
 export interface UpdateLeaderboardConfigurationsRequest extends LeaderboardConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the leaderboard. */
   leaderboardId: string;
 }
@@ -498,6 +518,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           applicationId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -526,6 +547,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           applicationId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -556,6 +578,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(37, __c9, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             achievementId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -575,6 +598,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(47, __c11, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             leaderboardId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -592,6 +616,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           achievementId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -616,6 +641,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           leaderboardId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -632,6 +658,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           achievementId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -697,6 +724,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           leaderboardId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -762,6 +790,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(37, __c9, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             applicationId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -781,6 +810,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(47, __c11, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             applicationId: S.String.pipe(T.Label()),
           }),
         ).pipe(

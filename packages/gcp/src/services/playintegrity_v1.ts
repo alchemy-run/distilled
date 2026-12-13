@@ -90,6 +90,8 @@ export interface DecodeIntegrityTokenRequest {
   integrityToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface DecodeIntegrityTokenV1Request extends DecodeIntegrityTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app the attached integrity token belongs to. */
   packageName: string;
 }
@@ -292,6 +294,8 @@ export interface DecodeIntegrityTokenResponse {
 /** Request to decode the PC integrity token. */
 export type DecodePcIntegrityTokenRequest = DecodeIntegrityTokenRequest;
 export interface DecodePcIntegrityTokenV1Request extends DecodeIntegrityTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app the attached integrity token belongs to. */
   packageName: string;
 }
@@ -353,6 +357,8 @@ export interface WriteDeviceRecallRequest {
   integrityToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface WriteDeviceRecallRequest_ extends WriteDeviceRecallRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the app the attached integrity token belongs to. */
   packageName: string;
 }
@@ -425,6 +431,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -575,6 +582,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -636,6 +644,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(64, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(

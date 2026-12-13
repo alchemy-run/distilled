@@ -85,6 +85,8 @@ export class NotFound
 
 export interface CancelOperationRequest {}
 export interface CancelOrganizationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   /** Request body */
   body?: CancelOperationRequest | undefined;
@@ -96,6 +98,8 @@ export interface Source {
   displayName?: string | undefined;
 }
 export interface CreateOrganizationsSourcesRequest extends Source {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type StringMap = { [key: string]: string | undefined };
@@ -124,10 +128,14 @@ export interface CreateOrganizationsSourcesFindingsRequest extends Omit<
   GoogleCloudSecuritycenterV1beta1Finding,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   findingId?: string | undefined;
 }
 export interface DeleteOrganizationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetPolicyOptions {
@@ -137,6 +145,8 @@ export interface GetIamPolicyRequest {
   options?: GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyOrganizationsSourcesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   resource: string;
 }
 export type StringList = Array<string>;
@@ -174,6 +184,8 @@ export interface Policy {
   etag?: string | undefined;
 }
 export interface GetOrganizationSettingsOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export type AssetDiscoveryConfigInclusionModeEnum =
@@ -190,6 +202,8 @@ export interface OrganizationSettings {
   enableAssetDiscovery?: boolean | undefined;
 }
 export interface GetOrganizationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export type DocumentMapList = Array<DocumentMap>;
@@ -206,6 +220,8 @@ export interface Operation {
   error?: Status | undefined;
 }
 export interface GetOrganizationsSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GroupAssetsRequest {
@@ -217,6 +233,8 @@ export interface GroupAssetsRequest {
   pageSize?: number | undefined;
 }
 export interface GroupOrganizationsAssetsRequest extends GroupAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GroupResult {
@@ -237,6 +255,8 @@ export interface GroupFindingsRequest {
   filter?: string | undefined;
 }
 export interface GroupOrganizationsSourcesFindingsRequest extends GroupFindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export interface GroupFindingsResponse {
@@ -245,6 +265,8 @@ export interface GroupFindingsResponse {
   groupByResults?: GroupResultList | undefined;
 }
 export interface ListOrganizationsAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   compareDuration?: string | undefined;
   fieldMask?: string | undefined;
   orderBy?: string | undefined;
@@ -287,6 +309,8 @@ export interface ListAssetsResponse {
   listAssetsResults?: ListAssetsResultList | undefined;
 }
 export interface ListOrganizationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   returnPartialSuccess?: boolean | undefined;
   pageToken?: string | undefined;
   filter?: string | undefined;
@@ -300,6 +324,8 @@ export interface ListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
   parent: string;
@@ -310,6 +336,8 @@ export interface ListSourcesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsSourcesFindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   filter?: string | undefined;
   orderBy?: string | undefined;
   parent: string;
@@ -327,6 +355,8 @@ export interface ListFindingsResponse {
   readTime?: string | undefined;
 }
 export interface PatchOrganizationsSourcesRequest extends Omit<Source, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -334,11 +364,15 @@ export interface PatchOrganizationsSourcesFindingsRequest extends Omit<
   GoogleCloudSecuritycenterV1beta1Finding,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
 export type RunAssetDiscoveryRequest = CancelOperationRequest;
 export interface RunDiscoveryOrganizationsAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
   /** Request body */
   body?: CancelOperationRequest | undefined;
@@ -348,6 +382,8 @@ export interface SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyOrganizationsSourcesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   resource: string;
 }
 export type SetFindingStateRequestStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE";
@@ -356,12 +392,16 @@ export interface SetFindingStateRequest {
   startTime?: string | undefined;
 }
 export interface SetStateOrganizationsSourcesFindingsRequest extends SetFindingStateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsOrganizationsSourcesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   resource: string;
 }
 export interface TestIamPermissionsResponse {
@@ -371,6 +411,8 @@ export interface UpdateOrganizationSettingsOrganizationsRequest extends Omit<
   OrganizationSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -378,6 +420,8 @@ export interface UpdateSecurityMarksOrganizationsAssetsRequest extends Omit<
   GoogleCloudSecuritycenterV1beta1SecurityMarks,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   startTime?: string | undefined;
   name: string;
@@ -386,6 +430,8 @@ export interface UpdateSecurityMarksOrganizationsSourcesFindingsRequest extends 
   GoogleCloudSecuritycenterV1beta1SecurityMarks,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
   startTime?: string | undefined;
@@ -889,6 +935,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -929,6 +976,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -958,6 +1006,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(24, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1008,6 +1057,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(40, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1033,6 +1083,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           compareDuration: S.optional(S.String.pipe(T.Query())),
           fieldMask: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -1095,6 +1146,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1125,6 +1177,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1152,6 +1205,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1187,6 +1241,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(176, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1207,6 +1262,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(208, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1225,6 +1281,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(160, __c20, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1251,6 +1308,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(104, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1277,6 +1335,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(112, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1302,6 +1361,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(120, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1321,6 +1381,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(257, __c32, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1341,6 +1402,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(201, __c25, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             startTime: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1362,6 +1424,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(201, __c25, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             startTime: S.optional(S.String.pipe(T.Query())),
@@ -1381,6 +1444,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(160, __c20, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1406,6 +1470,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(176, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1437,6 +1502,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(208, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             findingId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1493,6 +1559,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1523,6 +1590,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(225, __c28, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1596,6 +1664,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

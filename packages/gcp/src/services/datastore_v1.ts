@@ -126,6 +126,8 @@ export interface AllocateIdsRequest {
   databaseId?: string | undefined;
 }
 export interface AllocateIdsProjectsRequest extends AllocateIdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
@@ -163,6 +165,8 @@ export interface BeginTransactionRequest {
   transactionOptions?: TransactionOptions | undefined;
 }
 export interface BeginTransactionProjectsRequest extends BeginTransactionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
@@ -174,6 +178,8 @@ export interface BeginTransactionResponse {
   transaction?: string | undefined;
 }
 export interface CancelProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -297,6 +303,8 @@ export interface CommitRequest {
   mutations?: MutationList | undefined;
 }
 export interface CommitProjectsRequest extends CommitRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
@@ -369,6 +377,8 @@ export interface CreateProjectsIndexesRequest extends Omit<
   GoogleDatastoreAdminV1Index,
   "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID against which to make the request. */
   projectId: string;
 }
@@ -397,12 +407,16 @@ export interface GoogleLongrunningOperation {
   response?: DocumentMap | undefined;
 }
 export interface DeleteProjectsIndexesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource ID of the index to delete. */
   indexId: string;
   /** Project ID against which to make the request. */
   projectId: string;
 }
 export interface DeleteProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
@@ -424,16 +438,22 @@ export interface GoogleDatastoreAdminV1ExportEntitiesRequest {
   labels?: StringMap | undefined;
 }
 export interface ExportProjectsRequest extends GoogleDatastoreAdminV1ExportEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID against which to make the request. */
   projectId: string;
 }
 export interface GetProjectsIndexesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID against which to make the request. */
   projectId: string;
   /** The resource ID of the index to get. */
   indexId: string;
 }
 export interface GetProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -447,10 +467,14 @@ export interface GoogleDatastoreAdminV1ImportEntitiesRequest {
   inputUrl?: string | undefined;
 }
 export interface ImportProjectsRequest extends GoogleDatastoreAdminV1ImportEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID against which to make the request. */
   projectId: string;
 }
 export interface ListProjectsIndexesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   filter?: string | undefined;
   /** Project ID against which to make the request. */
   projectId: string;
@@ -468,6 +492,8 @@ export interface GoogleDatastoreAdminV1ListIndexesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page size. */
@@ -515,6 +541,8 @@ export interface LookupRequest {
   requestOptions?: RequestOptions | undefined;
 }
 export interface LookupProjectsRequest extends LookupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
@@ -557,6 +585,8 @@ export interface ReserveIdsRequest {
   keys?: KeyList | undefined;
 }
 export interface ReserveIdsProjectsRequest extends ReserveIdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
@@ -574,6 +604,8 @@ export interface RollbackRequest {
   requestOptions?: RequestOptions | undefined;
 }
 export interface RollbackProjectsRequest extends RollbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
@@ -761,6 +793,8 @@ export interface RunAggregationQueryRequest {
   databaseId?: string | undefined;
 }
 export interface RunAggregationQueryProjectsRequest extends RunAggregationQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
@@ -841,6 +875,8 @@ export interface RunQueryRequest {
   propertyMask?: PropertyMask | undefined;
 }
 export interface RunQueryProjectsRequest extends RunQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
@@ -1249,6 +1285,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1275,6 +1312,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1305,6 +1343,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           indexId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1322,6 +1361,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1348,6 +1388,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(160, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1365,6 +1406,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1393,6 +1435,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1435,6 +1478,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(256, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestParams: S.optional(S.String.pipe(T.Header("x-goog-request-params"))),
           }),
@@ -1502,6 +1546,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestParams: S.optional(S.String.pipe(T.Header("x-goog-request-params"))),
           }),
@@ -1530,6 +1575,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestParams: S.optional(S.String.pipe(T.Header("x-goog-request-params"))),
           }),
@@ -1586,6 +1632,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(420, __c13, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestParams: S.optional(S.String.pipe(T.Header("x-goog-request-params"))),
           }),
@@ -1771,6 +1818,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestParams: S.optional(S.String.pipe(T.Header("x-goog-request-params"))),
           }),
@@ -1821,6 +1869,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(512, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestParams: S.optional(S.String.pipe(T.Header("x-goog-request-params"))),
           }),
@@ -1906,6 +1955,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(672, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestParams: S.optional(S.String.pipe(T.Header("x-goog-request-params"))),
           }),
@@ -1953,6 +2003,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2018,6 +2069,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(804, __c25, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestParams: S.optional(S.String.pipe(T.Header("x-goog-request-params"))),
           }),
@@ -2115,6 +2167,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(930, __c29, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2186,6 +2239,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           indexId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
         }).pipe(

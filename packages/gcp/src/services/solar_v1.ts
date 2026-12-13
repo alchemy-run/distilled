@@ -77,6 +77,8 @@ export type FindClosestBuildingInsightsRequiredQualityEnum =
   | "LOW"
   | "BASE";
 export interface FindClosestBuildingInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
   "location.latitude"?: number | undefined;
   /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
@@ -396,6 +398,8 @@ export type GetDataLayersViewEnum =
   | "IMAGERY_AND_ALL_FLUX_LAYERS"
   | "FULL_LAYERS";
 export interface GetDataLayersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the pre-GA experiments to enable. Requests using this field are classified as a pre-GA offering under the [Google Maps Platform Service Specific Terms](https://cloud.google.com/maps-platform/terms/maps-service-terms). See [launch stage descriptions]( https://cloud.google.com/maps-platform/terms/launch-stages) for more details. */
   experiments?: GetDataLayersExperimentsEnumList | undefined;
   /** Optional. The minimum scale, in meters per pixel, of the data to return. Values of 0.1 (the default, if this field is not set explicitly), 0.25, 0.5, and 1.0 are supported. Imagery components whose normal resolution is less than `pixel_size_meters` will be returned at the resolution specified by `pixel_size_meters`; imagery components whose normal resolution is equal to or greater than `pixel_size_meters` will be returned at that normal resolution. */
@@ -442,6 +446,8 @@ export interface DataLayers {
   imageryQuality?: DataLayersImageryQualityEnum | undefined;
 }
 export interface GetGeoTiffRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the asset being requested. */
   id?: string | undefined;
 }
@@ -515,6 +521,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "location.latitude": S.optional(S.Number.pipe(T.Query())),
           "location.longitude": S.optional(S.Number.pipe(T.Query())),
           experiments: S.optional(__S(32, __c1, 0).pipe(T.Query())),
@@ -757,6 +764,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           experiments: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           pixelSizeMeters: S.optional(S.Number.pipe(T.Query())),
           radiusMeters: S.optional(S.Number.pipe(T.Query())),
@@ -796,6 +804,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

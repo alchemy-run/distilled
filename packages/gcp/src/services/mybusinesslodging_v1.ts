@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface GetGoogleUpdatedLocationsLodgingRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The specific fields to return. Use "*" to include all fields. Repeated field items cannot be individually specified. */
   readMask?: string | undefined;
   /** Required. Google identifier for this location in the form: `locations/{location_id}/lodging` */
@@ -3147,12 +3149,16 @@ export interface GetGoogleUpdatedLodgingResponse {
   lodging?: Lodging | undefined;
 }
 export interface GetLodgingLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Google identifier for this location in the form: `locations/{location_id}/lodging` */
   name: string;
   /** Required. The specific fields to return. Use "*" to include all fields. Repeated field items cannot be individually specified. */
   readMask?: string | undefined;
 }
 export interface UpdateLodgingLocationsRequest extends Omit<Lodging, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Google identifier for this location in the form: `locations/{location_id}/lodging` */
   name: string;
   /** Required. The specific fields to update. Use "*" to update all fields, which may include unsetting empty fields in the request. Repeated field items cannot be individually updated. */
@@ -3218,6 +3224,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -4057,6 +4064,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           readMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4076,6 +4084,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(77, __c2, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),

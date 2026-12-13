@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface GetApplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the application resource to be retrieved. */
   applicationId: string;
 }
@@ -110,6 +112,8 @@ export interface Application {
   transferParams?: ApplicationTransferParamList | undefined;
 }
 export interface GetTransfersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the resource to be retrieved. This is returned in the response from the insert method. */
   dataTransferId: string;
 }
@@ -142,8 +146,13 @@ export interface DataTransfer {
   /** Read-only. The transfer's ID. */
   id?: string | undefined;
 }
-export interface InsertTransfersRequest extends DataTransfer {}
+export interface InsertTransfersRequest extends DataTransfer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface ListApplicationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token to specify next page in the list. */
   pageToken?: string | undefined;
   /** Immutable ID of the Google Workspace account. */
@@ -164,6 +173,8 @@ export interface ApplicationsListResponse {
   etag?: string | undefined;
 }
 export interface ListTransfersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Status of the transfer. */
   status?: string | undefined;
   /** Maximum number of results to return. Default is 100. */
@@ -289,6 +300,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -334,6 +346,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dataTransferId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -376,7 +389,12 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(18, __c4, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(18, __c4, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "admin/datatransfer/v1/transfers",
@@ -391,6 +409,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           customerId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -420,6 +439,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           newOwnerUserId: S.optional(S.String.pipe(T.Query())),

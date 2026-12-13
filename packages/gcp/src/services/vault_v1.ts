@@ -106,6 +106,8 @@ export interface AddHeldAccountsRequest {
   accountIds?: StringList | undefined;
 }
 export interface AddHeldAccountsMattersHoldsRequest extends AddHeldAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** The hold ID. */
@@ -166,12 +168,16 @@ export interface AddMatterPermissionsRequest {
   ccMe?: boolean | undefined;
 }
 export interface AddPermissionsMattersRequest extends AddMatterPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
 }
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -182,6 +188,8 @@ export interface Empty {}
 /** Close a matter by ID. */
 export type CloseMatterRequest = CancelOperationRequest;
 export interface CloseMattersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** Request body */
@@ -420,6 +428,8 @@ export interface CountArtifactsRequest {
   query?: Query | undefined;
 }
 export interface CountMattersRequest extends CountArtifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
 }
@@ -436,7 +446,10 @@ export interface Operation {
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
 }
-export interface CreateMattersRequest extends Matter {}
+export interface CreateMattersRequest extends Matter {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** User's information. */
 export interface UserInfo {
   /** The displayed name of the user. */
@@ -614,6 +627,8 @@ export interface Export {
   parentExportId?: string | undefined;
 }
 export interface CreateMattersExportsRequest extends Omit<Export, "matterId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
 }
@@ -710,10 +725,14 @@ export interface Hold {
   updateTime?: string | undefined;
 }
 export interface CreateMattersHoldsRequest extends Hold {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
 }
 export interface CreateMattersHoldsAccountsRequest extends HeldAccount {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** The hold ID. */
@@ -733,26 +752,36 @@ export interface SavedQuery {
   createTime?: string | undefined;
 }
 export interface CreateMattersSavedQueriesRequest extends Omit<SavedQuery, "matterId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the matter to create the saved query in. */
   matterId: string;
 }
 export interface DeleteMattersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID */
   matterId: string;
 }
 export interface DeleteMattersExportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** The export ID. */
   exportId: string;
 }
 export interface DeleteMattersHoldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The hold ID. */
   holdId: string;
   /** The matter ID. */
   matterId: string;
 }
 export interface DeleteMattersHoldsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** The ID of the account to remove from the hold. */
@@ -761,23 +790,31 @@ export interface DeleteMattersHoldsAccountsRequest {
   holdId: string;
 }
 export interface DeleteMattersSavedQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the matter to delete the saved query from. */
   matterId: string;
   /** ID of the saved query to delete. */
   savedQueryId: string;
 }
 export interface DeleteOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export type GetMattersViewEnum = "VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface GetMattersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** Specifies how much information about the matter to return in the response. */
   view?: GetMattersViewEnum | (string & {}) | undefined;
 }
 export interface GetMattersExportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** The export ID. */
@@ -785,6 +822,8 @@ export interface GetMattersExportsRequest {
 }
 export type GetMattersHoldsViewEnum = "HOLD_VIEW_UNSPECIFIED" | "BASIC_HOLD" | "FULL_HOLD";
 export interface GetMattersHoldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The hold ID. */
   holdId: string;
   /** The matter ID. */
@@ -793,18 +832,24 @@ export interface GetMattersHoldsRequest {
   view?: GetMattersHoldsViewEnum | (string & {}) | undefined;
 }
 export interface GetMattersSavedQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the saved query to retrieve. */
   savedQueryId: string;
   /** The ID of the matter to get the saved query from. */
   matterId: string;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export type ListMattersViewEnum = "VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export type ListMattersStateEnum = "STATE_UNSPECIFIED" | "OPEN" | "CLOSED" | "DELETED";
 export interface ListMattersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies how much information about the matter to return in response. */
   view?: ListMattersViewEnum | (string & {}) | undefined;
   /** The number of matters to return in the response. Default and maximum are 100. */
@@ -823,6 +868,8 @@ export interface ListMattersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListMattersExportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** The number of exports to return in the response. */
@@ -840,6 +887,8 @@ export interface ListExportsResponse {
 }
 export type ListMattersHoldsViewEnum = "HOLD_VIEW_UNSPECIFIED" | "BASIC_HOLD" | "FULL_HOLD";
 export interface ListMattersHoldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The pagination token as returned in the response. An empty token means start from the beginning. */
   pageToken?: string | undefined;
   /** The matter ID. */
@@ -858,6 +907,8 @@ export interface ListHoldsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListMattersHoldsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The hold ID. */
   holdId: string;
   /** The matter ID. */
@@ -869,6 +920,8 @@ export interface ListHeldAccountsResponse {
   accounts?: HeldAccountList | undefined;
 }
 export interface ListMattersSavedQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of saved queries to return. */
   pageSize?: number | undefined;
   /** The pagination token as returned in the previous response. An empty token means start from the beginning. */
@@ -885,6 +938,8 @@ export interface ListSavedQueriesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
@@ -912,6 +967,8 @@ export interface RemoveHeldAccountsRequest {
   accountIds?: StringList | undefined;
 }
 export interface RemoveHeldAccountsMattersHoldsRequest extends RemoveHeldAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** The hold ID. */
@@ -929,12 +986,16 @@ export interface RemoveMatterPermissionsRequest {
   accountId?: string | undefined;
 }
 export interface RemovePermissionsMattersRequest extends RemoveMatterPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
 }
 /** Reopen a matter by ID. */
 export type ReopenMatterRequest = CancelOperationRequest;
 export interface ReopenMattersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** Request body */
@@ -948,16 +1009,22 @@ export interface ReopenMatterResponse {
 /** Undelete a matter by ID. */
 export type UndeleteMatterRequest = CancelOperationRequest;
 export interface UndeleteMattersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
 export interface UpdateMattersRequest extends Omit<Matter, "matterId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
 }
 export interface UpdateMattersHoldsRequest extends Omit<Hold, "holdId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The matter ID. */
   matterId: string;
   /** The ID of the hold. */
@@ -1704,7 +1771,12 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(657, __c41, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(657, __c41, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({ method: "POST", uri: "v1/matters", baseUrl: "https://vault.googleapis.com/" }),
         ),
       ).annotate({ identifier: "CreateMattersRequest" });
@@ -1717,6 +1789,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(41, __c2, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1823,6 +1896,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(84, __c5, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1898,6 +1972,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(528, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
             holdId: S.String.pipe(T.Label()),
           }),
@@ -1918,6 +1993,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1949,6 +2025,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1965,6 +2042,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           exportId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1982,6 +2060,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           holdId: S.String.pipe(T.Label()),
           matterId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1999,6 +2078,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           holdId: S.String.pipe(T.Label()),
@@ -2017,6 +2097,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           savedQueryId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2034,6 +2115,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://vault.googleapis.com/" }),
@@ -2046,6 +2128,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2063,6 +2146,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           exportId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2080,6 +2164,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           holdId: S.String.pipe(T.Label()),
           matterId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
@@ -2098,6 +2183,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           savedQueryId: S.String.pipe(T.Label()),
           matterId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2115,6 +2201,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://vault.googleapis.com/" }),
@@ -2127,6 +2214,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
@@ -2151,6 +2239,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2178,6 +2267,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2206,6 +2296,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           holdId: S.String.pipe(T.Label()),
           matterId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2229,6 +2320,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
@@ -2256,6 +2348,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -2290,6 +2383,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(416, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
             holdId: S.String.pipe(T.Label()),
           }),
@@ -2324,6 +2418,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(432, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2341,6 +2436,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2358,6 +2454,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2377,6 +2474,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(657, __c41, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2396,6 +2494,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(84, __c5, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
             holdId: S.String.pipe(T.Label()),
           }),
@@ -2423,6 +2522,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(512, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
             holdId: S.String.pipe(T.Label()),
           }),
@@ -2502,6 +2602,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(576, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2530,6 +2631,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2553,6 +2655,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           matterId: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2606,6 +2709,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(688, __c43, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             matterId: S.String.pipe(T.Label()),
           }),
         ).pipe(

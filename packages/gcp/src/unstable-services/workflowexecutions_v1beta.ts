@@ -86,6 +86,8 @@ export class NotFound
 /** Request for the CancelExecution method. */
 export interface CancelExecutionRequest {}
 export interface CancelProjectsLocationsWorkflowsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the execution to be cancelled. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution} */
   name: string;
   /** Request body */
@@ -173,6 +175,8 @@ export interface Execution {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsWorkflowsExecutionsRequest extends Execution {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the workflow for which an execution should be created. Format: projects/{project}/locations/{location}/workflows/{workflow} The latest revision of the workflow will be used. */
   parent: string;
 }
@@ -181,6 +185,8 @@ export type GetProjectsLocationsWorkflowsExecutionsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetProjectsLocationsWorkflowsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A view defining which fields should be filled in the returned execution. The API will default to the FULL view. */
   view?: GetProjectsLocationsWorkflowsExecutionsViewEnum | (string & {}) | undefined;
   /** Required. Name of the execution to be retrieved. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution} */
@@ -191,6 +197,8 @@ export type ListProjectsLocationsWorkflowsExecutionsViewEnum =
   | "BASIC"
   | "FULL";
 export interface ListProjectsLocationsWorkflowsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListExecutions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListExecutions` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Maximum number of executions to return per call. Max supported value depends on the selected Execution view: it's 10000 for BASIC and 100 for FULL. The default value used if the field is not specified is 100, regardless of the selected view. Values greater than the max value will be coerced down to it. */
@@ -300,6 +308,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(0, __c0, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -385,6 +394,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(24, __c1, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -402,6 +412,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -419,6 +430,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),

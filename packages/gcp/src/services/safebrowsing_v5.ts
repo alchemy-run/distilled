@@ -59,6 +59,8 @@ export class NotFound
 
 export type StringList = Array<string>;
 export interface BatchGetHashListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum size in number of entries. The update will not contain more entries than this value, but it is possible that the update will contain fewer entries than this value. This MUST be at least 1024. If omitted or zero, no update size limit is set. */
   "sizeConstraints.maxUpdateEntries"?: number | undefined;
   /** The versions of the hash list that the client already has. If this is the first time the client is fetching the hash lists, the field should be left empty. Otherwise, the client should supply the versions previously received from the server. The client MUST NOT manipulate those bytes. The client need not send the versions in the same order as the corresponding list names. The client may send fewer or more versions in a request than there are names. However the client MUST NOT send multiple versions that correspond to the same name; if it did, the client will get an error. Historical note: in V4 of the API, this was called `states`; it is now renamed to `version` for clarity. */
@@ -186,6 +188,8 @@ export interface GoogleSecuritySafebrowsingV5BatchGetHashListsResponse {
   hashLists?: GoogleSecuritySafebrowsingV5HashListList | undefined;
 }
 export interface GetHashListRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of this particular hash list. It may be a threat list, or it may be the Global Cache. */
   name: string;
   /** Sets the maximum number of entries that the client is willing to have in the local database for the list. (The server MAY cause the client to store less than this number of entries.) If omitted or zero, no database size limit is set. */
@@ -196,6 +200,8 @@ export interface GetHashListRequest {
   version?: string | undefined;
 }
 export interface ListHashListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListHashLists` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of hash lists to return. The service may return fewer than this value. If unspecified, the server will choose a page size, which may be larger than the number of hash lists so that pagination is not necessary. */
@@ -209,6 +215,8 @@ export interface GoogleSecuritySafebrowsingV5ListHashListsResponse {
   nextPageToken?: string | undefined;
 }
 export interface SearchHashesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The hash prefixes to be looked up. Clients MUST NOT send more than 1000 hash prefixes. However, following the URL processing procedure, clients SHOULD NOT need to send more than 30 hash prefixes. Currently each hash prefix is required to be exactly 4 bytes long. This MAY be relaxed in the future. */
   hashPrefixes?: StringList | undefined;
 }
@@ -249,6 +257,8 @@ export interface GoogleSecuritySafebrowsingV5SearchHashesResponse {
   fullHashes?: GoogleSecuritySafebrowsingV5FullHashList | undefined;
 }
 export interface SearchUrlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The URLs to be looked up. Clients MUST NOT send more than 50 URLs. */
   urls?: StringList | undefined;
 }
@@ -374,6 +384,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "sizeConstraints.maxUpdateEntries": S.optional(S.Number.pipe(T.Query())),
           version: S.optional(__S(32, __c4, 0).pipe(T.Query())),
           "sizeConstraints.maxDatabaseEntries": S.optional(S.Number.pipe(T.Query())),
@@ -486,6 +497,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "sizeConstraints.maxDatabaseEntries": S.optional(S.Number.pipe(T.Query())),
           "sizeConstraints.maxUpdateEntries": S.optional(S.Number.pipe(T.Query())),
@@ -505,6 +517,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -529,6 +542,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           hashPrefixes: S.optional(__S(32, __c4, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -570,6 +584,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           urls: S.optional(__S(32, __c4, 0).pipe(T.Query())),
         }).pipe(
           T.Http({

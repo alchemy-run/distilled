@@ -101,6 +101,8 @@ export class NotFound
 /** Request for ActivateNatAddressRequest. Activate the nat address request. */
 export interface GoogleCloudApigeeV1ActivateNatAddressRequest {}
 export interface ActivateOrganizationsInstancesNatAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the nat address. Use the following structure in your request: `organizations/{org}/instances/{instances}/natAddresses/{nataddress}`` */
   name: string;
   /** Request body */
@@ -145,6 +147,8 @@ export interface GoogleCloudApigeeV1AdjustAppGroupBalanceRequest {
   adjustment?: GoogleTypeMoney | undefined;
 }
 export interface AdjustOrganizationsAppgroupsBalanceRequest extends GoogleCloudApigeeV1AdjustAppGroupBalanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account balance for the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group}/balance` */
   name: string;
 }
@@ -168,6 +172,8 @@ export interface GoogleCloudApigeeV1AdjustDeveloperBalanceRequest {
   adjustment?: GoogleTypeMoney | undefined;
 }
 export interface AdjustOrganizationsDevelopersBalanceRequest extends GoogleCloudApigeeV1AdjustDeveloperBalanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account balance for the developer. Use the following structure in your request: `organizations/{org}/developers/{developer}/balance` */
   name: string;
 }
@@ -196,6 +202,8 @@ export interface GoogleCloudApigeeV1FlowHook {
   continueOnError?: boolean | undefined;
 }
 export interface AttachSharedFlowToFlowHookOrganizationsEnvironmentsFlowhooksRequest extends GoogleCloudApigeeV1FlowHook {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the flow hook to which the shared flow should be attached in the following format: `organizations/{org}/environments/{env}/flowhooks/{flowhook}` */
   name: string;
 }
@@ -212,14 +220,20 @@ export interface GoogleCloudApigeeV1Attributes {
   attribute?: GoogleCloudApigeeV1AttributeList | undefined;
 }
 export interface AttributesOrganizationsApiproductsRequest extends GoogleCloudApigeeV1Attributes {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface AttributesOrganizationsDevelopersRequest extends GoogleCloudApigeeV1Attributes {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Email address of the developer for which attributes are being updated. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   parent: string;
 }
 export interface AttributesOrganizationsDevelopersAppsRequest extends GoogleCloudApigeeV1Attributes {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer app. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}` */
   name: string;
 }
@@ -286,6 +300,8 @@ export interface GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest
   pageSize?: number | undefined;
 }
 export interface BatchComputeOrganizationsSecurityAssessmentResultsRequest extends GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization for which the score needs to be computed in the following format: `organizations/{org}/securityAssessmentResults` */
   name: string;
 }
@@ -477,6 +493,8 @@ export interface GoogleCloudApigeeV1BatchUpdateSecurityIncidentsRequest {
   requests?: GoogleCloudApigeeV1UpdateSecurityIncidentRequestList | undefined;
 }
 export interface BatchUpdateOrganizationsEnvironmentsSecurityIncidentsRequest extends GoogleCloudApigeeV1BatchUpdateSecurityIncidentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The parent resource shared by all security incidents being updated. If this is set, the parent field in the UpdateSecurityIncidentRequest messages must either be empty or match this field. */
   parent: string;
 }
@@ -512,6 +530,8 @@ export interface GoogleCloudApigeeV1ComputeEnvironmentScoresRequest {
   pageSize?: number | undefined;
 }
 export interface ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironmentsRequest extends GoogleCloudApigeeV1ComputeEnvironmentScoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of organization and environment and profile id for which score needs to be computed. Format: organizations/{org}/securityProfiles/{profile}/environments/{env} */
   profileEnvironment: string;
 }
@@ -746,6 +766,8 @@ export interface GoogleCloudApigeeV1Organization {
   runtimeDatabaseEncryptionKeyName?: string | undefined;
 }
 export interface CreateOrganizationsRequest extends GoogleCloudApigeeV1Organization {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the Google Cloud project in which to associate the Apigee organization. Pass the information as a query parameter using the following structure in your request: `projects/` */
   parent?: string | undefined;
 }
@@ -780,6 +802,8 @@ export interface GoogleCloudApigeeV1Datastore {
   lastUpdateTime?: string | undefined;
 }
 export interface CreateOrganizationsAnalyticsDatastoresRequest extends GoogleCloudApigeeV1Datastore {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent organization name. Must be of the form `organizations/{org}`. */
   parent: string;
 }
@@ -848,6 +872,8 @@ export interface GoogleCloudApigeeV1ApimServiceExtension {
   name?: string | undefined;
 }
 export interface CreateOrganizationsApimServiceExtensionsRequest extends GoogleCloudApigeeV1ApimServiceExtension {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization in which the service extension will be created. Use the following structure in your request: `organizations/{org}` */
   parent: string;
   /** Optional. ID used to uniquely identify of the service extension. It must conform with RFC-1034, is restricted to lower-cased letters, numbers and hyphens, and can have a maximum length of 63 characters. Additionally, the first character must be a letter and the last a letter or a number. */
@@ -1057,6 +1083,8 @@ export interface GoogleCloudApigeeV1ApiProduct {
   displayName?: string | undefined;
 }
 export interface CreateOrganizationsApiproductsRequest extends GoogleCloudApigeeV1ApiProduct {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization in which the API product will be created. Use the following structure in your request: `organizations/{org}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
@@ -1147,6 +1175,8 @@ export interface GoogleCloudApigeeV1RatePlan {
     | undefined;
 }
 export interface CreateOrganizationsApiproductsRateplansRequest extends GoogleCloudApigeeV1RatePlan {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product that is associated with the rate plan. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
@@ -1160,6 +1190,8 @@ export interface GoogleApiHttpBody {
   contentType?: string | undefined;
 }
 export interface CreateOrganizationsApisRequest extends GoogleApiHttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Action to perform when importing an API proxy configuration bundle. Set this parameter to one of the following values: * `import` to import the API proxy configuration bundle. * `validate` to validate the API proxy configuration bundle without importing it. */
   action?: string | undefined;
   /** Optional. The ID of the space associated with this proxy. Any IAM policies applied to the space will affect access to this proxy. Note that this field is only respected when creating a new proxy. It has no effect when creating a new revision for an existing proxy. */
@@ -1257,6 +1289,8 @@ export interface GoogleCloudApigeeV1KeyValueMap {
   name?: string | undefined;
 }
 export interface CreateOrganizationsApisKeyvaluemapsRequest extends GoogleCloudApigeeV1KeyValueMap {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment in which to create the key value map. Use the following structure in your request: `organizations/{org}/apis/{api}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
@@ -1268,6 +1302,8 @@ export interface GoogleCloudApigeeV1KeyValueEntry {
   value?: string | undefined;
 }
 export interface CreateOrganizationsApisKeyvaluemapsEntriesRequest extends GoogleCloudApigeeV1KeyValueEntry {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to create the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
@@ -1297,6 +1333,8 @@ export interface GoogleCloudApigeeV1AppGroup {
   channelUri?: string | undefined;
 }
 export interface CreateOrganizationsAppgroupsRequest extends GoogleCloudApigeeV1AppGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the Apigee organization in which the AppGroup is created. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
 }
@@ -1354,6 +1392,8 @@ export interface GoogleCloudApigeeV1AppGroupApp {
   appGroup?: string | undefined;
 }
 export interface CreateOrganizationsAppgroupsAppsRequest extends GoogleCloudApigeeV1AppGroupApp {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
   parent: string;
 }
@@ -1388,6 +1428,8 @@ export interface GoogleCloudApigeeV1AppGroupAppKey {
   scopes?: StringList | undefined;
 }
 export interface CreateOrganizationsAppgroupsAppsKeysRequest extends GoogleCloudApigeeV1AppGroupAppKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent of the AppGroup app key. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys` */
   parent: string;
 }
@@ -1407,6 +1449,8 @@ export interface GoogleCloudApigeeV1AppGroupSubscription {
   lastModifiedAt?: string | undefined;
 }
 export interface CreateOrganizationsAppgroupsSubscriptionsRequest extends GoogleCloudApigeeV1AppGroupSubscription {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the appgroup that is purchasing a subscription to the API product. Use the following structure in your request: `organizations/{org}/appgroups/{appgroup}` */
   parent: string;
 }
@@ -1431,6 +1475,8 @@ export interface GoogleCloudApigeeV1DataCollector {
   createdAt?: string | undefined;
 }
 export interface CreateOrganizationsDatacollectorsRequest extends GoogleCloudApigeeV1DataCollector {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the data collector. Overrides any ID in the data collector resource. Must be a string beginning with `dc_` that contains only letters, numbers, and underscores. */
   dataCollectorId?: string | undefined;
   /** Required. Name of the organization in which to create the data collector in the following format: `organizations/{org}`. */
@@ -1467,6 +1513,8 @@ export interface GoogleCloudApigeeV1Developer {
   lastModifiedAt?: string | undefined;
 }
 export interface CreateOrganizationsDevelopersRequest extends GoogleCloudApigeeV1Developer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the Apigee organization in which the developer is created. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
 }
@@ -1499,6 +1547,8 @@ export interface GoogleCloudApigeeV1DeveloperApp {
   appId?: string | undefined;
 }
 export interface CreateOrganizationsDevelopersAppsRequest extends GoogleCloudApigeeV1DeveloperApp {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   parent: string;
 }
@@ -1524,10 +1574,14 @@ export interface GoogleCloudApigeeV1DeveloperAppKey {
   consumerKey?: string | undefined;
 }
 export interface CreateOrganizationsDevelopersAppsKeysRequest extends GoogleCloudApigeeV1DeveloperAppKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Parent of the developer app key. Use the following structure in your request: 'organizations/{org}/developers/{developerEmail}/apps/{appName}' */
   parent: string;
 }
 export interface CreateOrganizationsDevelopersAppsKeysCreateRequest extends GoogleCloudApigeeV1DeveloperAppKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Parent of the developer app key. Use the following structure in your request: 'organizations/{org}/developers/{developerEmail}/apps/{appName}' */
   parent: string;
 }
@@ -1547,6 +1601,8 @@ export interface GoogleCloudApigeeV1DeveloperSubscription {
   lastModifiedAt?: string | undefined;
 }
 export interface CreateOrganizationsDevelopersSubscriptionsRequest extends GoogleCloudApigeeV1DeveloperSubscription {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Email address of the developer that is purchasing a subscription to the API product. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   parent: string;
 }
@@ -1581,6 +1637,8 @@ export interface GoogleCloudApigeeV1DnsZone {
   description?: string | undefined;
 }
 export interface CreateOrganizationsDnsZonesRequest extends GoogleCloudApigeeV1DnsZone {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Organization where the DNS zone will be created. */
   parent: string;
   /** Required. User assigned ID for this resource. Must be unique within the organization. The name must be 1-63 characters long, must begin with a letter, end with a letter or digit, and only contain lowercase letters, digits or dashes. */
@@ -1621,6 +1679,8 @@ export interface GoogleCloudApigeeV1EndpointAttachment {
   host?: string | undefined;
 }
 export interface CreateOrganizationsEndpointAttachmentsRequest extends GoogleCloudApigeeV1EndpointAttachment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Organization the endpoint attachment will be created in. */
   parent: string;
   /** ID to use for the endpoint attachment. ID must start with a lowercase letter followed by up to 31 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. The minimum length is 2. */
@@ -1649,6 +1709,8 @@ export interface CreateOrganizationsEnvgroupsRequest extends Omit<
   GoogleCloudApigeeV1EnvironmentGroup,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. ID of the environment group. Overrides any ID in the environment_group resource. */
   name?: string | undefined;
   /** Required. Name of the organization in which to create the environment group in the following format: `organizations/{org}`. */
@@ -1666,6 +1728,8 @@ export interface GoogleCloudApigeeV1EnvironmentGroupAttachment {
   environmentGroupId?: string | undefined;
 }
 export interface CreateOrganizationsEnvgroupsAttachmentsRequest extends GoogleCloudApigeeV1EnvironmentGroupAttachment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. EnvironmentGroup under which to create the attachment in the following format: `organizations/{org}/envgroups/{envgroup}`. */
   parent: string;
 }
@@ -1744,6 +1808,8 @@ export interface CreateOrganizationsEnvironmentsRequest extends Omit<
   GoogleCloudApigeeV1Environment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Name of the environment. */
   name?: string | undefined;
   /** Required. Name of the organization in which the environment will be created. Use the following structure in your request: `organizations/{org}` */
@@ -1772,6 +1838,8 @@ export interface GoogleCloudApigeeV1ExportRequest {
   outputFormat?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsAnalyticsExportsRequest extends GoogleCloudApigeeV1ExportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Names of the parent organization and environment. Must be of the form `organizations/{org}/environments/{env}`. */
   parent: string;
 }
@@ -1816,6 +1884,8 @@ export interface CreateOrganizationsEnvironmentsApisRevisionsDebugsessionsReques
   GoogleCloudApigeeV1DebugSession,
   "timeout"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The time in seconds after which this DebugSession should end. A timeout specified in DebugSession will overwrite this value. */
   timeout?: string | undefined;
   /** Required. The resource name of the API Proxy revision deployment for which to create the DebugSession. Must be of the form `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -1837,6 +1907,8 @@ export interface GoogleCloudApigeeV1ArchiveDeployment {
   name?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsArchiveDeploymentsRequest extends GoogleCloudApigeeV1ArchiveDeployment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Environment this Archive Deployment will be created in. */
   parent: string;
 }
@@ -1851,12 +1923,16 @@ export interface CreateOrganizationsEnvironmentsKeystoresRequest extends Omit<
   GoogleCloudApigeeV1Keystore,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Name of the keystore. Overrides the value in Keystore. */
   name?: string | undefined;
   /** Required. Name of the environment in which to create the keystore. Use the following format in your request: `organizations/{org}/environments/{env}` */
   parent: string;
 }
 export interface CreateOrganizationsEnvironmentsKeystoresAliasesRequest extends GoogleApiHttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Flag that specifies whether to ignore expiry validation. If set to `true`, no expiry validation will be performed. */
   ignoreExpiryValidation?: boolean | undefined;
   /** DEPRECATED: For improved security, specify the password in the request body instead of using the query parameter. To specify the password in the request body, set `Content-type: multipart/form-data` part with name `password`. Password for the private key file, if required. */
@@ -1911,10 +1987,14 @@ export interface GoogleCloudApigeeV1Alias {
   type?: GoogleCloudApigeeV1AliasTypeEnum | undefined;
 }
 export interface CreateOrganizationsEnvironmentsKeyvaluemapsRequest extends GoogleCloudApigeeV1KeyValueMap {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment in which to create the key value map. Use the following structure in your request: `organizations/{org}/environments/{env}` */
   parent: string;
 }
 export interface CreateOrganizationsEnvironmentsKeyvaluemapsEntriesRequest extends GoogleCloudApigeeV1KeyValueEntry {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to create the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
@@ -1957,6 +2037,8 @@ export interface GoogleCloudApigeeV1Query {
   metrics?: GoogleCloudApigeeV1QueryMetricList | undefined;
 }
 export interface CreateOrganizationsEnvironmentsQueriesRequest extends GoogleCloudApigeeV1Query {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. Must be of the form `organizations/{org}/environments/{env}`. */
   parent: string;
 }
@@ -2020,10 +2102,14 @@ export interface GoogleCloudApigeeV1Reference {
   description?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsReferencesRequest extends GoogleCloudApigeeV1Reference {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent environment name under which the Reference will be created. Must be of the form `organizations/{org}/environments/{env}`. */
   parent: string;
 }
 export interface CreateOrganizationsEnvironmentsResourcefilesRequest extends GoogleApiHttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment in which to create the resource file in the following format: `organizations/{org}/environments/{env}`. */
   parent: string;
   /** Required. Resource file type. {{ resource_file_type }} */
@@ -2109,6 +2195,8 @@ export interface GoogleCloudApigeeV1SecurityAction {
   deny?: GoogleCloudApigeeV1SecurityActionDeny | undefined;
 }
 export interface CreateOrganizationsEnvironmentsSecurityActionsRequest extends GoogleCloudApigeeV1SecurityAction {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the SecurityAction, which will become the final component of the action's resource name. This value should be 0-61 characters, and valid format is (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$). */
   securityActionId?: string | undefined;
   /** Required. The organization and environment that this SecurityAction applies to. Format: organizations/{org}/environments/{env} */
@@ -2155,6 +2243,8 @@ export interface GoogleCloudApigeeV1SecurityReportQuery {
   groupByTimeUnit?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsSecurityReportsRequest extends GoogleCloudApigeeV1SecurityReportQuery {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. Must be of the form `organizations/{org}/environments/{env}`. */
   parent: string;
 }
@@ -2266,6 +2356,8 @@ export interface CreateOrganizationsEnvironmentsTargetserversRequest extends Omi
   GoogleCloudApigeeV1TargetServer,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The ID to give the TargetServer. This will overwrite the value in TargetServer. */
   name?: string | undefined;
   /** Required. The parent environment name under which the TargetServer will be created. Must be of the form `organizations/{org}/environments/{env}`. */
@@ -2292,14 +2384,20 @@ export interface GoogleCloudApigeeV1TraceConfigOverride {
   name?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsTraceConfigOverridesRequest extends GoogleCloudApigeeV1TraceConfigOverride {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the trace configuration override. Use the following structure in your request. "organizations/*\/environments/*\/traceConfig". */
   parent: string;
 }
 export interface CreateOrganizationsHostQueriesRequest extends GoogleCloudApigeeV1Query {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. Must be of the form `organizations/{org}`. */
   parent: string;
 }
 export interface CreateOrganizationsHostSecurityReportsRequest extends GoogleCloudApigeeV1SecurityReportQuery {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. Must be of the form `organizations/{org}`. */
   parent: string;
 }
@@ -2418,6 +2516,8 @@ export interface GoogleCloudApigeeV1Instance {
   lastModifiedAt?: string | undefined;
 }
 export interface CreateOrganizationsInstancesRequest extends GoogleCloudApigeeV1Instance {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
 }
@@ -2431,6 +2531,8 @@ export interface GoogleCloudApigeeV1InstanceAttachment {
   createdAt?: string | undefined;
 }
 export interface CreateOrganizationsInstancesAttachmentsRequest extends GoogleCloudApigeeV1InstanceAttachment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
   parent: string;
 }
@@ -2474,6 +2576,8 @@ export interface GoogleCloudApigeeV1CanaryEvaluation {
   name?: string | undefined;
 }
 export interface CreateOrganizationsInstancesCanaryevaluationsRequest extends GoogleCloudApigeeV1CanaryEvaluation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
   parent: string;
 }
@@ -2493,14 +2597,20 @@ export interface GoogleCloudApigeeV1NatAddress {
   name?: string | undefined;
 }
 export interface CreateOrganizationsInstancesNatAddressesRequest extends GoogleCloudApigeeV1NatAddress {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}` */
   parent: string;
 }
 export interface CreateOrganizationsKeyvaluemapsRequest extends GoogleCloudApigeeV1KeyValueMap {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization in which to create the key value map file. Use the following structure in your request: `organizations/{org}` */
   parent: string;
 }
 export interface CreateOrganizationsKeyvaluemapsEntriesRequest extends GoogleCloudApigeeV1KeyValueEntry {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to create the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
@@ -2567,6 +2677,8 @@ export interface GoogleCloudApigeeV1CustomReport {
   properties?: GoogleCloudApigeeV1ReportPropertyList | undefined;
 }
 export interface CreateOrganizationsReportsRequest extends GoogleCloudApigeeV1CustomReport {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent organization name under which the Custom Report will be created. Must be of the form: `organizations/{organization_id}/reports` */
   parent: string;
 }
@@ -2616,6 +2728,8 @@ export interface GoogleCloudApigeeV1SecurityFeedback {
   createTime?: string | undefined;
 }
 export interface CreateOrganizationsSecurityFeedbackRequest extends GoogleCloudApigeeV1SecurityFeedback {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The id for this feedback report. If not provided, it will be set to a system-generated UUID. */
   securityFeedbackId?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}`. */
@@ -2656,6 +2770,8 @@ export interface GoogleCloudApigeeV1SecurityMonitoringCondition {
   includeAllResources?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
 }
 export interface CreateOrganizationsSecurityMonitoringConditionsRequest extends GoogleCloudApigeeV1SecurityMonitoringCondition {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Optional: The security monitoring condition id. If not specified, a monitoring condition uuid will be generated by the backend. This value should be 4-63 characters, and valid characters are /a-z-/. */
   securityMonitoringConditionId?: string | undefined;
   /** Required. The parent resource name. Format: `organizations/{org}` */
@@ -2745,6 +2861,8 @@ export interface GoogleCloudApigeeV1SecurityProfile {
   maxScore?: number | undefined;
 }
 export interface CreateOrganizationsSecurityProfilesRequest extends GoogleCloudApigeeV1SecurityProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of organization. Format: organizations/{org} */
   parent: string;
   /** Required. The ID to use for the SecurityProfile, which will become the final component of the action's resource name. This value should be 1-63 characters and validated by "(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)". */
@@ -2760,6 +2878,8 @@ export interface GoogleCloudApigeeV1SecurityProfileEnvironmentAssociation {
   attachTime?: string | undefined;
 }
 export interface CreateOrganizationsSecurityProfilesEnvironmentsRequest extends GoogleCloudApigeeV1SecurityProfileEnvironmentAssociation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of organization and security profile ID. Format: organizations/{org}/securityProfiles/{profile} */
   parent: string;
 }
@@ -2828,12 +2948,16 @@ export interface GoogleCloudApigeeV1SecurityProfileV2 {
   googleDefined?: boolean | undefined;
 }
 export interface CreateOrganizationsSecurityProfilesV2Request extends GoogleCloudApigeeV1SecurityProfileV2 {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. Format: `organizations/{org}` */
   parent: string;
   /** Required. The security profile id. */
   securityProfileV2Id?: string | undefined;
 }
 export interface CreateOrganizationsSharedflowsRequest extends GoogleApiHttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Must be set to either `import` or `validate`. */
   action?: string | undefined;
   /** Required. The name to give the shared flow */
@@ -2886,6 +3010,8 @@ export interface GoogleCloudApigeeV1ApiCategory {
   siteId?: string | undefined;
 }
 export interface CreateOrganizationsSitesApicategoriesRequest extends GoogleCloudApigeeV1ApiCategory {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the portal. Use the following structure in your request: `organizations/{org}/sites/{site}` */
   parent: string;
 }
@@ -2940,6 +3066,8 @@ export interface GoogleCloudApigeeV1ApiDoc {
   modified?: string | undefined;
 }
 export interface CreateOrganizationsSitesApidocsRequest extends GoogleCloudApigeeV1ApiDoc {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the portal. Use the following structure in your request: `organizations/{org}/sites/{site}` */
   parent: string;
 }
@@ -2968,6 +3096,8 @@ export interface GoogleCloudApigeeV1Space {
   updateTime?: string | undefined;
 }
 export interface CreateOrganizationsSpacesRequest extends GoogleCloudApigeeV1Space {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource ID of the space. */
   spaceId?: string | undefined;
   /** Required. Name of the Google Cloud project in which to associate the Apigee space. Pass the information as a query parameter using the following structure in your request: `organizations/` */
@@ -2981,6 +3111,8 @@ export interface GoogleCloudApigeeV1CreditAppGroupBalanceRequest {
   transactionAmount?: GoogleTypeMoney | undefined;
 }
 export interface CreditOrganizationsAppgroupsBalanceRequest extends GoogleCloudApigeeV1CreditAppGroupBalanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account balance for the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group}/balance` */
   name: string;
 }
@@ -2992,14 +3124,20 @@ export interface GoogleCloudApigeeV1CreditDeveloperBalanceRequest {
   transactionAmount?: GoogleTypeMoney | undefined;
 }
 export interface CreditOrganizationsDevelopersBalanceRequest extends GoogleCloudApigeeV1CreditDeveloperBalanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account balance for the developer. Use the following structure in your request: `organizations/{org}/developers/{developer}/balance` */
   name: string;
 }
 export interface CsrOrganizationsEnvironmentsKeystoresAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alias. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}`. */
   name: string;
 }
 export interface DeleteDataOrganizationsEnvironmentsApisRevisionsDebugsessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the debug session to delete. Must be of the form: `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}/debugsessions/{debugsession}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -3010,32 +3148,46 @@ export type DeleteOrganizationsRetentionEnum =
   | "MINIMUM"
   | "NO_RETENTION";
 export interface DeleteOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}` */
   name: string;
   /** Optional. This setting is applicable only for organizations that are soft-deleted (i.e., BillingType is not EVALUATION). It controls how long Organization data will be retained after the initial delete operation completes. During this period, the Organization may be restored to its last known state. After this period, the Organization will no longer be able to be restored. **Note: During the data retention period specified using this field, the Apigee organization cannot be recreated in the same Google Cloud project.** */
   retention?: DeleteOrganizationsRetentionEnum | (string & {}) | undefined;
 }
 export interface DeleteOrganizationsAnalyticsDatastoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Datastore to be deleted. Must be of the form `organizations/{org}/analytics/datastores/{datastoreId}` */
   name: string;
 }
 export interface DeleteOrganizationsApimServiceExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the service extension. Use the following structure in your request: `organizations/{org}/apimServiceExtensions/{extension_id}` */
   name: string;
 }
 export interface DeleteOrganizationsApiproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface DeleteOrganizationsApiproductsAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product attribute. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}/attributes/{attribute}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface DeleteOrganizationsApiproductsRateplansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the rate plan. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}/rateplans/{rateplan}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface DeleteOrganizationsApisRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API proxy in the following format: `organizations/{org}/apis/{api}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -3072,110 +3224,164 @@ export interface GoogleCloudApigeeV1ApiProxy {
   apiProxyType?: GoogleCloudApigeeV1ApiProxyApiProxyTypeEnum | (string & {}) | undefined;
 }
 export interface DeleteOrganizationsApisKeyvaluemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the key value map. Use the following structure in your request: `organizations/{org}/apis/{api}/keyvaluemaps/{keyvaluemap}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface DeleteOrganizationsApisKeyvaluemapsEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to delete the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}/entries/{entry}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface DeleteOrganizationsApisRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. API proxy revision in the following format: `organizations/{org}/apis/{api}/revisions/{rev}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface DeleteOrganizationsAppgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
   name: string;
 }
 export interface DeleteOrganizationsAppgroupsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AppGroup app. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}` */
   name: string;
 }
 export interface DeleteOrganizationsAppgroupsAppsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AppGroup app key. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys/{key}` */
   name: string;
 }
 export interface DeleteOrganizationsAppgroupsAppsKeysApiproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent of the AppGroup app key. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys/{key}/apiproducts/{apiproduct}` */
   name: string;
 }
 export interface DeleteOrganizationsDatacollectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the data collector in the following format: `organizations/{org}/datacollectors/{data_collector_id}`. */
   name: string;
 }
 export interface DeleteOrganizationsDevelopersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Email address of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   name: string;
 }
 export interface DeleteOrganizationsDevelopersAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer app. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}` */
   name: string;
 }
 export interface DeleteOrganizationsDevelopersAppsAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer app attribute. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/attributes/{attribute}` */
   name: string;
 }
 export interface DeleteOrganizationsDevelopersAppsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the developer app key. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/keys/{key}` */
   name: string;
 }
 export interface DeleteOrganizationsDevelopersAppsKeysApiproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the API product in the developer app key in the following format: `organizations/{org}/developers/{developer_email}/apps/{app}/keys/{key}/apiproducts/{apiproduct}` */
   name: string;
 }
 export interface DeleteOrganizationsDevelopersAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer attribute. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/attributes/{attribute}` */
   name: string;
 }
 export interface DeleteOrganizationsDnsZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the DNS zone to delete. Use the following structure in your request: `organizations/{org}/dnsZones/{dns_zone}`. */
   name: string;
 }
 export interface DeleteOrganizationsEndpointAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the endpoint attachment. Use the following structure in your request: `organizations/{org}/endpointAttachments/{endpoint_attachment}` */
   name: string;
 }
 export interface DeleteOrganizationsEnvgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment group in the following format: `organizations/{org}/envgroups/{envgroup}`. */
   name: string;
 }
 export interface DeleteOrganizationsEnvgroupsAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment group attachment to delete in the following format: `organizations/{org}/envgroups/{envgroup}/attachments/{attachment}`. */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment. Use the following structure in your request: `organizations/{org}/environments/{env}` */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsArchiveDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the Archive Deployment in the following format: `organizations/{org}/environments/{env}/archiveDeployments/{id}`. */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsCachesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Cache resource name of the form: `organizations/{organization_id}/environments/{environment_id}/caches/{cache_id}` */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsKeystoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the keystore. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}` */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsKeystoresAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alias. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}`. */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsKeyvaluemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the key value map. Use the following structure in your request: `organizations/{org}/environments/{env}/keyvaluemaps/{keyvaluemap}` */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsKeyvaluemapsEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to delete the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}/entries/{entry}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsReferencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Reference to delete. Must be of the form `organizations/{org}/environments/{env}/references/{ref}`. */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsResourcefilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. */
   parent: string;
   /** Required. Resource file type. {{ resource_file_type }} */
@@ -3184,38 +3390,56 @@ export interface DeleteOrganizationsEnvironmentsResourcefilesRequest {
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsSecurityActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the security action to delete. Format: `organizations/{org}/environment/{env}/securityActions/{security_action}` */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsTargetserversRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the TargetServer to delete. Must be of the form `organizations/{org}/environments/{env}/targetservers/{target_server_id}`. */
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsTraceConfigOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the trace configuration override. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig/overrides/*". */
   name: string;
 }
 export interface DeleteOrganizationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
   name: string;
 }
 export interface DeleteOrganizationsInstancesAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the attachment. Use the following structure in your request: `organizations/{org}/instances/{instance}/attachments/{attachment}`. */
   name: string;
 }
 export interface DeleteOrganizationsInstancesNatAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the nat address. Use the following structure in your request: `organizations/{org}/instances/{instances}/natAddresses/{nataddress}`` */
   name: string;
 }
 export interface DeleteOrganizationsKeyvaluemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the key value map. Use the following structure in your request: `organizations/{org}/keyvaluemaps/{keyvaluemap}` */
   name: string;
 }
 export interface DeleteOrganizationsKeyvaluemapsEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to delete the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}/entries/{entry}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface DeleteOrganizationsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Custom Report name of the form: `organizations/{organization_id}/reports/{report_name}` */
   name: string;
 }
@@ -3224,6 +3448,8 @@ export interface GoogleCloudApigeeV1DeleteCustomReportResponse {
   message?: string | undefined;
 }
 export interface DeleteOrganizationsSecurityFeedbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the SecurityFeedback to delete. Use the following structure in your request: `organizations/{org}/securityFeedback/{feedback_id}` */
   name: string;
 }
@@ -3232,6 +3458,8 @@ export type DeleteOrganizationsSecurityMonitoringConditionsRiskAssessmentTypeEnu
   | "APIGEE"
   | "API_HUB";
 export interface DeleteOrganizationsSecurityMonitoringConditionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the security monitoring condition to delete. Format: `organizations/{org}/securityMonitoringConditions/{security_monitoring_condition}` */
   name: string;
   /** Optional. The risk assessment type of the security monitoring condition. Defaults to ADVANCED_API_SECURITY. */
@@ -3241,10 +3469,14 @@ export interface DeleteOrganizationsSecurityMonitoringConditionsRequest {
     | undefined;
 }
 export interface DeleteOrganizationsSecurityProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of profile. Format: organizations/{org}/securityProfiles/{profile} */
   name: string;
 }
 export interface DeleteOrganizationsSecurityProfilesEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the environment attachment to delete. Format: organizations/{org}/securityProfiles/{profile}/environments/{env} */
   name: string;
 }
@@ -3253,6 +3485,8 @@ export type DeleteOrganizationsSecurityProfilesV2RiskAssessmentTypeEnum =
   | "APIGEE"
   | "API_HUB";
 export interface DeleteOrganizationsSecurityProfilesV2Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The risk assessment type of the security profile. Defaults to ADVANCED_API_SECURITY. */
   riskAssessmentType?:
     | DeleteOrganizationsSecurityProfilesV2RiskAssessmentTypeEnum
@@ -3262,6 +3496,8 @@ export interface DeleteOrganizationsSecurityProfilesV2Request {
   name: string;
 }
 export interface DeleteOrganizationsSharedflowsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. shared flow name of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -3279,10 +3515,14 @@ export interface GoogleCloudApigeeV1SharedFlow {
   space?: string | undefined;
 }
 export interface DeleteOrganizationsSharedflowsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the shared flow revision to delete. Must be of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}/revisions/{revision_id}` If the Shared Flow resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface DeleteOrganizationsSitesApicategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the category. Use the following structure in your request: `organizations/{org}/sites/{site}/apicategories/{apicategory}` */
   name: string;
 }
@@ -3300,14 +3540,20 @@ export interface GoogleCloudApigeeV1DeleteResponse {
   message?: string | undefined;
 }
 export interface DeleteOrganizationsSitesApidocsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the catalog item. Use the following structure in your request: `organizations/{org}/sites/{site}/apidocs/{apidoc}` */
   name: string;
 }
 export interface DeleteOrganizationsSpacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Apigee organization space name in the following format: `organizations/{org}/spaces/{space}` */
   name: string;
 }
 export interface DeployOrganizationsEnvironmentsApisRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Flag that specifies whether the new deployment replaces other deployed revisions of the API proxy in the environment. Set `override` to `true` to replace other deployed revisions. By default, `override` is `false` and the deployment is rejected if other revisions of the API proxy are deployed in the environment. */
   override?: boolean | undefined;
   /** Google Cloud IAM service account. The service account represents the identity of the deployed proxy, and determines what permissions it has. The format must be `{ACCOUNT_ID}@{PROJECT}.iam.gserviceaccount.com`. */
@@ -3429,6 +3675,8 @@ export interface GoogleCloudApigeeV1Deployment {
   serviceAccount?: string | undefined;
 }
 export interface DeployOrganizationsEnvironmentsSharedflowsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the shared flow revision to deploy in the following format: `organizations/{org}/environments/{env}/sharedflows/{sharedflow}/revisions/{rev}` If the shared flow resource being deployed has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
   /** Google Cloud IAM service account. The service account represents the identity of the deployed proxy, and determines what permissions it has. The format must be `{ACCOUNT_ID}@{PROJECT}.iam.gserviceaccount.com`. */
@@ -3437,6 +3685,8 @@ export interface DeployOrganizationsEnvironmentsSharedflowsRevisionsRequest {
   override?: boolean | undefined;
 }
 export interface DetachSharedFlowFromFlowHookOrganizationsEnvironmentsFlowhooksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the flow hook to detach in the following format: `organizations/{org}/environments/{env}/flowhooks/{flowhook}` */
   name: string;
 }
@@ -3444,6 +3694,8 @@ export interface DetachSharedFlowFromFlowHookOrganizationsEnvironmentsFlowhooksR
 export type GoogleCloudApigeeV1DisableSecurityActionRequest =
   GoogleCloudApigeeV1ActivateNatAddressRequest;
 export interface DisableOrganizationsEnvironmentsSecurityActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SecurityAction to disable. Format: organizations/{org}/environments/{env}/securityActions/{security_action} */
   name: string;
   /** Request body */
@@ -3453,6 +3705,8 @@ export interface DisableOrganizationsEnvironmentsSecurityActionsRequest {
 export type GoogleCloudApigeeV1EnableSecurityActionRequest =
   GoogleCloudApigeeV1ActivateNatAddressRequest;
 export interface EnableOrganizationsEnvironmentsSecurityActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SecurityAction to enable. Format: organizations/{org}/environments/{env}/securityActions/{security_action} */
   name: string;
   /** Request body */
@@ -3462,6 +3716,8 @@ export interface EnableOrganizationsEnvironmentsSecurityActionsRequest {
 export type GoogleCloudApigeeV1ExpireAppGroupSubscriptionRequest =
   GoogleCloudApigeeV1ActivateNatAddressRequest;
 export interface ExpireOrganizationsAppgroupsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product subscription. Use the following structure in your request: `organizations/{org}/appgroups/{appgroup}/subscriptions/{subscription}` */
   name: string;
   /** Request body */
@@ -3471,12 +3727,16 @@ export interface ExpireOrganizationsAppgroupsSubscriptionsRequest {
 export type GoogleCloudApigeeV1ExpireDeveloperSubscriptionRequest =
   GoogleCloudApigeeV1ActivateNatAddressRequest;
 export interface ExpireOrganizationsDevelopersSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product subscription. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/subscriptions/{subscription}` */
   name: string;
   /** Request body */
   body?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
 }
 export interface GenerateDeployChangeReportOrganizationsEnvironmentsApisRevisionsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the API proxy revision deployment in the following format: `organizations/{org}/environments/{env}/apis/{api}/revisions/{rev}` If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
   /** Flag that specifies whether to force the deployment of the new revision over the currently deployed revision by overriding conflict checks. */
@@ -3526,6 +3786,8 @@ export interface GoogleCloudApigeeV1DeploymentChangeReport {
 export type GoogleCloudApigeeV1GenerateDownloadUrlRequest =
   GoogleCloudApigeeV1ActivateNatAddressRequest;
 export interface GenerateDownloadUrlOrganizationsEnvironmentsArchiveDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Archive Deployment you want to download. */
   name: string;
   /** Request body */
@@ -3540,12 +3802,16 @@ export interface GenerateKeyPairOrUpdateDeveloperAppStatusOrganizationsDeveloper
   GoogleCloudApigeeV1DeveloperApp,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Action. Valid values are `approve` or `revoke`. */
   action?: string | undefined;
   /** Required. Name of the developer app. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}` */
   name: string;
 }
 export interface GenerateUndeployChangeReportOrganizationsEnvironmentsApisRevisionsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the API proxy revision deployment in the following format: `organizations/{org}/environments/{env}/apis/{api}/revisions/{rev}` */
   name: string;
 }
@@ -3553,6 +3819,8 @@ export interface GenerateUndeployChangeReportOrganizationsEnvironmentsApisRevisi
 export type GoogleCloudApigeeV1GenerateUploadUrlRequest =
   GoogleCloudApigeeV1ActivateNatAddressRequest;
 export interface GenerateUploadUrlOrganizationsEnvironmentsArchiveDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The organization and environment to upload to. */
   parent: string;
   /** Request body */
@@ -3564,10 +3832,14 @@ export interface GoogleCloudApigeeV1GenerateUploadUrlResponse {
   uploadUri?: string | undefined;
 }
 export interface GetAddonsConfigOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the add-ons config. Must be in the format of `/organizations/{org}/environments/{env}/addonsConfig` */
   name: string;
 }
 export interface GetApiSecurityRuntimeConfigOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment API Security Runtime configuration resource. Use the following structure in your request: `organizations/{org}/environments/{env}/apiSecurityRuntimeConfig` */
   name: string;
 }
@@ -3585,18 +3857,26 @@ export interface GoogleCloudApigeeV1ApiSecurityRuntimeConfig {
   revisionId?: string | undefined;
 }
 export interface GetBalanceOrganizationsAppgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account balance for the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group}/balance` */
   name: string;
 }
 export interface GetBalanceOrganizationsDevelopersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account balance for the developer. Use the following structure in your request: `organizations/{org}/developers/{developer}/balance` */
   name: string;
 }
 export interface GetCertificateOrganizationsEnvironmentsKeystoresAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alias. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}`. */
   name: string;
 }
 export interface GetControlPlaneAccessOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Control Plane Access. Use the following structure in your request: `organizations/{org}/controlPlaneAccess` */
   name: string;
 }
@@ -3612,6 +3892,8 @@ export interface GoogleCloudApigeeV1ControlPlaneAccess {
   synchronizerIdentities?: StringList | undefined;
 }
 export interface GetDebugmaskOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the debug mask. Use the following structure in your request: `organizations/{org}/environments/{env}/debugmask`. */
   name: string;
 }
@@ -3636,6 +3918,8 @@ export interface GoogleCloudApigeeV1DebugMask {
   variables?: StringList | undefined;
 }
 export interface GetDeployedConfigOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment deployed configuration resource. Use the following structure in your request: `organizations/{org}/environments/{env}/deployedConfig` */
   name: string;
 }
@@ -4001,6 +4285,8 @@ export type GetDeployedIngressConfigOrganizationsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetDeployedIngressConfigOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the deployed configuration for the organization in the following format: 'organizations/{org}/deployedIngressConfig'. */
   name: string;
   /** When set to FULL, additional details about the specific deployments receiving traffic will be included in the IngressConfig response's RoutingRules. */
@@ -4068,20 +4354,28 @@ export type GetDeployedIngressConfigOrganizationsEnvgroupsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetDeployedIngressConfigOrganizationsEnvgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the deployed configuration for the environment group in the following format: 'organizations/{org}/envgroups/{envgroup}/deployedIngressConfig'. */
   name: string;
   /** When set to FULL, additional details about the specific deployments receiving traffic will be included in the IngressConfig response's RoutingRules. */
   view?: GetDeployedIngressConfigOrganizationsEnvgroupsViewEnum | (string & {}) | undefined;
 }
 export interface GetDeploymentsOrganizationsEnvironmentsApisRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name representing an API proxy revision in an environment in the following format: `organizations/{org}/environments/{env}/apis/{api}/revisions/{rev}` If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetDeploymentsOrganizationsEnvironmentsSharedflowsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name representing a shared flow in an environment in the following format: `organizations/{org}/environments/{env}/sharedflows/{sharedflow}/revisions/{rev}` If the shared flow resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetDocumentationOrganizationsSitesApidocsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the catalog item documentation. Use the following structure in your request: `organizations/{org}/sites/{site}/apidocs/{apidoc}/documentation` */
   name: string;
 }
@@ -4135,6 +4429,8 @@ export interface GoogleCloudApigeeV1ApiDocDocumentationResponse {
   message?: string | undefined;
 }
 export interface GetIamPolicyOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -4194,18 +4490,24 @@ export interface GoogleIamV1Policy {
   etag?: string | undefined;
 }
 export interface GetIamPolicyOrganizationsEnvironmentsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyOrganizationsSpacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetMcpServerConfigOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the deployed MCP server configuration for the organization in the singleton form: `organizations/{org}/mcpServerConfig`. */
   name: string;
 }
@@ -4223,6 +4525,8 @@ export interface GoogleCloudApigeeV1McpServerConfig {
   revisionCreateTime?: string | undefined;
 }
 export interface GetMonetizationConfigOrganizationsAppgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Monetization configuration for the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group}/monetizationConfig` */
   name: string;
 }
@@ -4239,6 +4543,8 @@ export interface GoogleCloudApigeeV1AppGroupMonetizationConfig {
     | undefined;
 }
 export interface GetMonetizationConfigOrganizationsDevelopersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Monetization configuration for the developer. Use the following structure in your request: `organizations/{org}/developers/{developer}/monetizationConfig` */
   name: string;
 }
@@ -4255,64 +4561,94 @@ export interface GoogleCloudApigeeV1DeveloperMonetizationConfig {
     | undefined;
 }
 export interface GetOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Apigee organization name in the following format: `organizations/{org}` */
   name: string;
 }
 export interface GetOrganizationsAnalyticsDatastoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Datastore to be get. Must be of the form `organizations/{org}/analytics/datastores/{datastoreId}` */
   name: string;
 }
 export interface GetOrganizationsApimServiceExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the service extension. Use the following structure in your request: `organizations/{org}/apimServiceExtensions/{extension_id}` */
   name: string;
 }
 export interface GetOrganizationsApiproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsApiproductsAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product attribute. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}/attributes/{attribute}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsApiproductsRateplansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the rate plan. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}/rateplans/{rateplan}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsApisRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API proxy in the following format: `organizations/{org}/apis/{api}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsApisKeyvaluemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to fetch the key value map. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsApisKeyvaluemapsEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to fetch the key value map entry/value. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}/entries/{entry}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsApisRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. API proxy revision in the following format: `organizations/{org}/apis/{api}/revisions/{rev}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
   /** Format used when downloading the API proxy configuration revision. Set to `bundle` to download the API proxy configuration revision as a zip file. */
   format?: string | undefined;
 }
 export interface GetOrganizationsAppgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
   name: string;
 }
 export interface GetOrganizationsAppgroupsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AppGroup app. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}` */
   name: string;
 }
 export interface GetOrganizationsAppgroupsAppsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AppGroup app key. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys/{key}` */
   name: string;
 }
 export interface GetOrganizationsAppgroupsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the AppGroupSubscription to retrieve. Format: `organizations/{org}/appgroups/{appgroup}/subscriptions/{subscription}` */
   name: string;
 }
 export interface GetOrganizationsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. App ID in the following format: `organizations/{org}/apps/{app}` */
   name: string;
 }
@@ -4349,16 +4685,22 @@ export interface GoogleCloudApigeeV1App {
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
 }
 export interface GetOrganizationsDatacollectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the data collector in the following format: `organizations/{org}/datacollectors/{data_collector_id}`. */
   name: string;
 }
 export interface GetOrganizationsDevelopersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Status of the developer. Valid values are `active` or `inactive`. */
   action?: string | undefined;
   /** Required. Email address of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   name: string;
 }
 export interface GetOrganizationsDevelopersAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** **Note**: Must be used in conjunction with the `entity` parameter. Set to `count` to return the number of API resources that have been approved for access by a developer app in the specified Apigee organization. */
   query?: string | undefined;
   /** **Note**: Must be used in conjunction with the `query` parameter. Set to `apiresources` to return the number of API resources that have been approved for access by a developer app in the specified Apigee organization. */
@@ -4367,50 +4709,74 @@ export interface GetOrganizationsDevelopersAppsRequest {
   name: string;
 }
 export interface GetOrganizationsDevelopersAppsAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer app attribute. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/attributes/{attribute}` */
   name: string;
 }
 export interface GetOrganizationsDevelopersAppsKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the developer app key. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/keys/{key}` */
   name: string;
 }
 export interface GetOrganizationsDevelopersAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer attribute. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/attributes/{attribute}` */
   name: string;
 }
 export interface GetOrganizationsDevelopersSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product subscription. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/subscriptions/{subscription}` */
   name: string;
 }
 export interface GetOrganizationsDnsZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the DNS zone to fetch. Use the following structure in your request: `organizations/{org}/dnsZones/{dns_zone}`. */
   name: string;
 }
 export interface GetOrganizationsEndpointAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the endpoint attachment. Use the following structure in your request: `organizations/{org}/endpointAttachments/{endpoint_attachment}` */
   name: string;
 }
 export interface GetOrganizationsEnvgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment group in the following format: `organizations/{org}/envgroups/{envgroup}`. */
   name: string;
 }
 export interface GetOrganizationsEnvgroupsAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment group attachment in the following format: `organizations/{org}/envgroups/{envgroup}/attachments/{attachment}` */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment. Use the following structure in your request: `organizations/{org}/environments/{env}` */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsAnalyticsExportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the export to get. */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsApisRevisionsDebugsessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the debug session to retrieve. Must be of the form: `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}/debugsessions/{debug_session}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsApisRevisionsDebugsessionsDataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the debug session transaction. Must be of the form: `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}/debugsessions/{debug_session}/data/{transaction}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -4476,34 +4842,50 @@ export interface GoogleCloudApigeeV1DebugSessionTransaction {
   completed?: boolean | undefined;
 }
 export interface GetOrganizationsEnvironmentsArchiveDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the Archive Deployment in the following format: `organizations/{org}/environments/{env}/archiveDeployments/{id}`. */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the api proxy or the shared flow deployment. Use the following structure in your request: `organizations/{org}/environments/{env}/deployments/{deployment}` */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsFlowhooksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the flow hook in the following format: `organizations/{org}/environments/{env}/flowhooks/{flowhook}` */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsKeystoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the keystore. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}`. */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsKeystoresAliasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the alias. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}`. */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsKeyvaluemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to fetch the key value map. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsKeyvaluemapsEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to fetch the key value map entry/value. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}/entries/{entry}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsOptimizedStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Top number of results to return. For example, to return the top 5 results, set `topk=5`. */
   topk?: string | undefined;
   /** Flag that specifies whether the sort order should be ascending or descending. Valid values include `DESC` and `ASC`. */
@@ -4566,14 +4948,20 @@ export interface GoogleCloudApigeeV1OptimizedStats {
   Response?: GoogleCloudApigeeV1OptimizedStatsResponse | undefined;
 }
 export interface GetOrganizationsEnvironmentsQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the asynchronous query to get. Must be of the form `organizations/{org}/environments/{env}/queries/{queryId}`. */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsReferencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Reference to get. Must be of the form `organizations/{org}/environments/{env}/references/{ref}`. */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsResourcefilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource file type. {{ resource_file_type }} */
   type: string;
   /** Required. ID of the resource file. Must match the regular expression: [a-zA-Z0-9:/\\!@#$%^&{}\[\]()+\-=,.~'` ]{1,255} */
@@ -4582,18 +4970,26 @@ export interface GetOrganizationsEnvironmentsResourcefilesRequest {
   parent: string;
 }
 export interface GetOrganizationsEnvironmentsSecurityActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the SecurityAction to retrieve. Format: organizations/{org}/environments/{env}/securityActions/{security_action} */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsSecurityIncidentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Security incident in the following format: `organizations/{org}/environments/{environment}/securityIncidents/{incident}'. Example: organizations/testOrg/environments/testEnv/securityIncidents/1234-4567-890-111 */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsSecurityReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the security report to get. Must be of the form `organizations/{org}/environments/{env}/securityReports/{reportId}`. */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Top number of results to return. For example, to return the top 5 results, set `topk=5`. */
   topk?: string | undefined;
   /** Comma-separated list of metrics. For example: `sum(message_count),sum(error_count)` */
@@ -4676,22 +5072,32 @@ export interface GoogleCloudApigeeV1Stats {
   metaData?: GoogleCloudApigeeV1Metadata | undefined;
 }
 export interface GetOrganizationsEnvironmentsTargetserversRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the TargetServer to get. Must be of the form `organizations/{org}/environments/{env}/targetservers/{target_server_id}`. */
   name: string;
 }
 export interface GetOrganizationsEnvironmentsTraceConfigOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the trace configuration override. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig/overrides/*". */
   name: string;
 }
 export interface GetOrganizationsHostQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the asynchronous query to get. Must be of the form `organizations/{org}/queries/{queryId}`. */
   name: string;
 }
 export interface GetOrganizationsHostSecurityReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the security report to get. Must be of the form `organizations/{org}/securityReports/{reportId}`. */
   name: string;
 }
 export interface GetOrganizationsHostStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** No longer used by Apigee. Supported for backwards compatibility. */
   accuracy?: string | undefined;
   /** Comma-separated list of metrics to sort the final result. */
@@ -4724,34 +5130,50 @@ export interface GetOrganizationsHostStatsRequest {
   name: string;
 }
 export interface GetOrganizationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
   name: string;
 }
 export interface GetOrganizationsInstancesAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the attachment. Use the following structure in your request: `organizations/{org}/instances/{instance}/attachments/{attachment}` */
   name: string;
 }
 export interface GetOrganizationsInstancesCanaryevaluationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the CanaryEvaluation. Use the following structure in your request: `organizations/{org}/instances/*\/canaryevaluations/{evaluation}` */
   name: string;
 }
 export interface GetOrganizationsInstancesNatAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the nat address. Use the following structure in your request: `organizations/{org}/instances/{instances}/natAddresses/{nataddress}` */
   name: string;
 }
 export interface GetOrganizationsKeyvaluemapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to fetch the key value map. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsKeyvaluemapsEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to fetch the key value map entry/value. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}/entries/{entry}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}/entries/{entry}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetOrganizationsOptimizedHostStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Granularity of metrics returned. Valid values include: `second`, `minute`, `hour`, `day`, `week`, or `month`. */
   timeUnit?: string | undefined;
   /** Timezone offset value. */
@@ -4784,10 +5206,14 @@ export interface GetOrganizationsOptimizedHostStatsRequest {
   timeRange?: string | undefined;
 }
 export interface GetOrganizationsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Custom Report name of the form: `organizations/{organization_id}/reports/{report_name}` */
   name: string;
 }
 export interface GetOrganizationsSecurityFeedbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the SecurityFeedback. Format: `organizations/{org}/securityFeedback/{feedback_id}` Example: organizations/apigee-organization-name/securityFeedback/feedback-id */
   name: string;
 }
@@ -4796,6 +5222,8 @@ export type GetOrganizationsSecurityMonitoringConditionsRiskAssessmentTypeEnum =
   | "APIGEE"
   | "API_HUB";
 export interface GetOrganizationsSecurityMonitoringConditionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The risk assessment type of the security monitoring condition. Defaults to ADVANCED_API_SECURITY. */
   riskAssessmentType?:
     | GetOrganizationsSecurityMonitoringConditionsRiskAssessmentTypeEnum
@@ -4805,6 +5233,8 @@ export interface GetOrganizationsSecurityMonitoringConditionsRequest {
   name: string;
 }
 export interface GetOrganizationsSecurityProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Security profile in the following format: `organizations/{org}/securityProfiles/{profile}'. Profile may optionally contain revision ID. If revision ID is not provided, the response will contain latest revision by default. Example: organizations/testOrg/securityProfiles/testProfile@5 */
   name: string;
 }
@@ -4813,6 +5243,8 @@ export type GetOrganizationsSecurityProfilesV2RiskAssessmentTypeEnum =
   | "APIGEE"
   | "API_HUB";
 export interface GetOrganizationsSecurityProfilesV2Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the security profile v2 to get. Format: `organizations/{org}/securityProfilesV2/{profile}` */
   name: string;
   /** Optional. The risk assessment type of the security profile. Defaults to ADVANCED_API_SECURITY. */
@@ -4822,28 +5254,40 @@ export interface GetOrganizationsSecurityProfilesV2Request {
     | undefined;
 }
 export interface GetOrganizationsSharedflowsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the shared flow to get. Must be of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface GetOrganizationsSharedflowsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the shared flow revision to get. Must be of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}/revisions/{revision_id}` If the Shared Flow resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
   /** Specify `bundle` to export the contents of the shared flow bundle. Otherwise, the bundle metadata is returned. */
   format?: string | undefined;
 }
 export interface GetOrganizationsSitesApicategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the category. Use the following structure in your request: `organizations/{org}/sites/{site}/apicategories/{apicategory}` */
   name: string;
 }
 export interface GetOrganizationsSitesApidocsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the catalog item. Use the following structure in your request: `organizations/{org}/sites/{site}/apidocs/{apidoc}` */
   name: string;
 }
 export interface GetOrganizationsSpacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Apigee organization space name in the following format: `organizations/{org}/spaces/{space}` */
   name: string;
 }
 export interface GetProjectMappingOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Apigee organization name in the following format: `organizations/{org}` */
   name: string;
 }
@@ -4858,22 +5302,32 @@ export interface GoogleCloudApigeeV1OrganizationProjectMapping {
   organization?: string | undefined;
 }
 export interface GetResultOrganizationsEnvironmentsQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the asynchronous query result to get. Must be of the form `organizations/{org}/environments/{env}/queries/{queryId}/result`. */
   name: string;
 }
 export interface GetResultOrganizationsEnvironmentsSecurityReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the security report result to get. Must be of the form `organizations/{org}/environments/{env}/securityReports/{reportId}/result`. */
   name: string;
 }
 export interface GetResultOrganizationsHostQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the asynchronous query result to get. Must be of the form `organizations/{org}/queries/{queryId}/result`. */
   name: string;
 }
 export interface GetResultOrganizationsHostSecurityReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the security report result to get. Must be of the form `organizations/{org}/securityReports/{reportId}/result`. */
   name: string;
 }
 export interface GetResulturlOrganizationsEnvironmentsQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the asynchronous query result to get. Must be of the form `organizations/{org}/environments/{env}/queries/{queryId}/resulturl`. */
   name: string;
 }
@@ -4894,6 +5348,8 @@ export interface GoogleCloudApigeeV1GetAsyncQueryResultUrlResponse {
   urls?: GoogleCloudApigeeV1GetAsyncQueryResultUrlResponseURLInfoList | undefined;
 }
 export interface GetResultViewOrganizationsEnvironmentsSecurityReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the security report result view to get. Must be of the form `organizations/{org}/environments/{env}/securityReports/{reportId}/resultView`. */
   name: string;
 }
@@ -4911,6 +5367,8 @@ export interface GoogleCloudApigeeV1SecurityReportResultView {
   metadata?: GoogleCloudApigeeV1SecurityReportMetadata | undefined;
 }
 export interface GetResultViewOrganizationsHostQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the asynchronous query result view to get. Must be of the form `organizations/{org}/queries/{queryId}/resultView`. */
   name: string;
 }
@@ -4927,10 +5385,14 @@ export interface GoogleCloudApigeeV1AsyncQueryResultView {
   error?: string | undefined;
 }
 export interface GetResultViewOrganizationsHostSecurityReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the security report result view to get. Must be of the form `organizations/{org}/securityReports/{reportId}/resultView`. */
   name: string;
 }
 export interface GetRuntimeConfigOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the runtime config for the organization in the following format: 'organizations/{org}/runtimeConfig'. */
   name: string;
 }
@@ -4946,6 +5408,8 @@ export interface GoogleCloudApigeeV1RuntimeConfig {
   tenantProjectId?: string | undefined;
 }
 export interface GetSchemav2OrganizationsEnvironmentsAnalyticsAdminRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Path to the schema. Use the following structure in your request: `organizations/{org}/environments/{env}/analytics/admin/schemav2`. */
   name: string;
   /** Required. Name of the dataset for which you want to retrieve the schema. For example: `fact` or `agg_cus1` */
@@ -4981,6 +5445,8 @@ export interface GoogleCloudApigeeV1Schema {
   metrics?: GoogleCloudApigeeV1SchemaSchemaElementList | undefined;
 }
 export interface GetSecurityActionsConfigOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SecurityActionsConfig to retrieve. This will always be: `organizations/{org}/environments/{env}/security_actions_config` */
   name: string;
 }
@@ -4994,6 +5460,8 @@ export interface GoogleCloudApigeeV1SecurityActionsConfig {
   enabled?: boolean | undefined;
 }
 export interface GetSecuritySettingsOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SecuritySettings to retrieve. This will always be: 'organizations/{org}/securitySettings'. */
   name: string;
 }
@@ -5008,6 +5476,8 @@ export interface GoogleCloudApigeeV1SecuritySettings {
 export type GoogleCloudApigeeV1GetSyncAuthorizationRequest =
   GoogleCloudApigeeV1ActivateNatAddressRequest;
 export interface GetSyncAuthorizationOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the Apigee organization. Use the following structure in your request: `organizations/{org}` */
   name: string;
   /** Request body */
@@ -5020,6 +5490,8 @@ export interface GoogleCloudApigeeV1SyncAuthorization {
   identities?: StringList | undefined;
 }
 export interface GetTraceConfigOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the trace configuration. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig". */
   name: string;
 }
@@ -5071,6 +5543,8 @@ export interface GoogleCloudApigeeV1TraceConfig {
   spanSemantics?: GoogleCloudApigeeV1TraceConfigSpanSemanticsEnum | (string & {}) | undefined;
 }
 export interface ListEnvironmentResourcesOrganizationsEnvironmentsResourcefilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Type of resource files to list. {{ resource_file_type }} */
   type: string;
   /** Required. Name of the environment in which to list resource files in the following format: `organizations/{org}/environments/{env}`. */
@@ -5082,6 +5556,8 @@ export interface GoogleCloudApigeeV1ListEnvironmentResourcesResponse {
   resourceFile?: GoogleCloudApigeeV1ResourceFileList | undefined;
 }
 export interface ListHybridIssuersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Must be of the form `hybrid/issuers`. */
   name: string;
 }
@@ -5098,6 +5574,8 @@ export interface GoogleCloudApigeeV1ListHybridIssuersResponse {
   issuers?: GoogleCloudApigeeV1ServiceIssuersMappingList | undefined;
 }
 export interface ListOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Use the following structure in your request: `organizations` */
   parent: string;
 }
@@ -5108,6 +5586,8 @@ export interface GoogleCloudApigeeV1ListOrganizationsResponse {
   organizations?: GoogleCloudApigeeV1OrganizationProjectMappingList | undefined;
 }
 export interface ListOrganizationsAnalyticsDatastoresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent organization name. Must be of the form `organizations/{org}`. */
   parent: string;
   /** Optional. TargetType is used to fetch all Datastores that match the type */
@@ -5120,6 +5600,8 @@ export interface GoogleCloudApigeeV1ListDatastoresResponse {
   datastores?: GoogleCloudApigeeV1DatastoreList | undefined;
 }
 export interface ListOrganizationsApimServiceExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization for which to list the service extension. Use the following structure in your request: `organizations/{org}/apimServiceExtensions` */
   parent: string;
   /** Optional. Maximum number of items to return. If unspecified, at most 25 service extension will be returned. */
@@ -5137,6 +5619,8 @@ export interface GoogleCloudApigeeV1ListApimServiceExtensionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsApiproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The Space to list API products for. When none provided, all the spaces the user has list access, will be used implicitly, and the same following rules will apply. Can be used in conjunction with start_key, expand and count for paginated response. Composite queries with attributename and attributevalue are not supported yet. */
   space?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -5158,6 +5642,8 @@ export interface GoogleCloudApigeeV1ListApiProductsResponse {
   apiProduct?: GoogleCloudApigeeV1ApiProductList | undefined;
 }
 export interface ListOrganizationsApiproductsAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
@@ -5166,6 +5652,8 @@ export type ListOrganizationsApiproductsRateplansStateEnum =
   | "DRAFT"
   | "PUBLISHED";
 export interface ListOrganizationsApiproductsRateplansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Number of rate plans to return in the API call. Use with the `startKey` parameter to provide more targeted filtering. The maximum limit is 1000. Defaults to 100. */
   count?: number | undefined;
   /** Name of the rate plan from which to start displaying the list of rate plans. If omitted, the list starts from the first item. For example, to view the rate plans from 51-150, set the value of `startKey` to the name of the 51st rate plan and set the value of `count` to 100. */
@@ -5188,6 +5676,8 @@ export interface GoogleCloudApigeeV1ListRatePlansResponse {
   ratePlans?: GoogleCloudApigeeV1RatePlanList | undefined;
 }
 export interface ListOrganizationsApisRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization in the following format: `organizations/{org}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
   /** Flag that specifies whether to include API proxy metadata in the response. */
@@ -5202,6 +5692,8 @@ export interface GoogleCloudApigeeV1ListApiProxiesResponse {
   proxies?: GoogleCloudApigeeV1ApiProxyList | undefined;
 }
 export interface ListOrganizationsApisDebugsessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token, returned from a previous ListApiDebugSessions call, that you can use to retrieve the next page. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of debug sessions to return. The page size defaults to 25. */
@@ -5229,6 +5721,8 @@ export interface GoogleCloudApigeeV1ListApiDebugSessionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsApisDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API proxy for which to return deployment information in the following format: `organizations/{org}/apis/{api}` If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
@@ -5238,6 +5732,8 @@ export interface GoogleCloudApigeeV1ListDeploymentsResponse {
   deployments?: GoogleCloudApigeeV1DeploymentList | undefined;
 }
 export interface ListOrganizationsApisKeyvaluemapsEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of key value entries to return. If unspecified, at most 100 entries will be returned. */
   pageSize?: number | undefined;
   /** Optional. Page token. If provides, must be a valid key value entry returned from a previous call that can be used to retrieve the next page. */
@@ -5254,10 +5750,14 @@ export interface GoogleCloudApigeeV1ListKeyValueEntriesResponse {
   keyValueEntries?: GoogleCloudApigeeV1KeyValueEntryList | undefined;
 }
 export interface ListOrganizationsApisRevisionsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API proxy revision for which to return deployment information in the following format: `organizations/{org}/apis/{api}/revisions/{rev}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
 export interface ListOrganizationsAppgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Count of AppGroups a single page can have in the response. If unspecified, at most 1000 AppGroups will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** The filter expression to be used to get the list of AppGroups, where filtering can be done on status, channelId or channelUri of the app group. Examples: filter=status=active", filter=channelId=, filter=channelUri= */
@@ -5278,6 +5778,8 @@ export interface GoogleCloudApigeeV1ListAppGroupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsAppgroupsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number entries to return. If unspecified, at most 1000 entries will be returned. */
   pageSize?: number | undefined;
   /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
@@ -5294,6 +5796,8 @@ export interface GoogleCloudApigeeV1ListAppGroupAppsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsAppgroupsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListAppGroupSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAppGroupSubscriptions` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. Name of the appgroup. Use the following structure in your request: `organizations/{org}/appgroups/{appgroup}` */
@@ -5311,6 +5815,8 @@ export interface GoogleCloudApigeeV1ListAppGroupSubscriptionsResponse {
   appGroupSubscriptions?: GoogleCloudApigeeV1AppGroupSubscriptionList | undefined;
 }
 export interface ListOrganizationsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Flag that specifies whether to return an expanded list of apps for the organization. Defaults to `false`. **Note**: If set to `true`, the `apigee.apps.get` permission is required. */
   expand?: boolean | undefined;
   /** Required. Resource path of the parent in the following format: `organizations/{org}` */
@@ -5347,6 +5853,8 @@ export interface GoogleCloudApigeeV1ListAppsResponse {
   totalSize?: number | undefined;
 }
 export interface ListOrganizationsDatacollectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization for which to list data collectors in the following format: `organizations/{org}`. */
   parent: string;
   /** Page token, returned from a previous ListDataCollectors call, that you can use to retrieve the next page. */
@@ -5363,12 +5871,16 @@ export interface GoogleCloudApigeeV1ListDataCollectorsResponse {
   dataCollectors?: GoogleCloudApigeeV1DataCollectorList | undefined;
 }
 export interface ListOrganizationsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Flag that specifies whether to return shared flow or API proxy deployments. Set to `true` to return shared flow deployments; set to `false` to return API proxy deployments. Defaults to `false`. */
   sharedFlows?: boolean | undefined;
   /** Required. Name of the organization for which to return deployment information in the following format: `organizations/{org}` */
   parent: string;
 }
 export interface ListOrganizationsDevelopersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. List of IDs to include, separated by commas. */
   ids?: string | undefined;
   /** Optional. Number of developers to return in the API call. Use with the `startKey` parameter to provide more targeted filtering. The limit is 1000. */
@@ -5390,6 +5902,8 @@ export interface GoogleCloudApigeeV1ListOfDevelopersResponse {
   developer?: GoogleCloudApigeeV1DeveloperList | undefined;
 }
 export interface ListOrganizationsDevelopersAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies whether to expand the results in shallow mode. Set to `true` to expand the results in shallow mode. **Note**: If set to `true`, the `apigee.developerapps.get` permission is required. */
   shallowExpand?: boolean | undefined;
   /** Number of developer apps to return in the API call. Use with the `startKey` parameter to provide more targeted filtering. The limit is 1000. */
@@ -5407,14 +5921,20 @@ export interface GoogleCloudApigeeV1ListDeveloperAppsResponse {
   app?: GoogleCloudApigeeV1DeveloperAppList | undefined;
 }
 export interface ListOrganizationsDevelopersAppsAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer app. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}` */
   parent: string;
 }
 export interface ListOrganizationsDevelopersAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Email address of the developer for which attributes are being listed. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   parent: string;
 }
 export interface ListOrganizationsDevelopersSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Email address of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   parent: string;
   /** Number of API product subscriptions to return in the API call. Use with `startKey` to provide more targeted filtering. Defaults to 100. The maximum limit is 1000. */
@@ -5432,6 +5952,8 @@ export interface GoogleCloudApigeeV1ListDeveloperSubscriptionsResponse {
   developerSubscriptions?: GoogleCloudApigeeV1DeveloperSubscriptionList | undefined;
 }
 export interface ListOrganizationsDnsZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization for which to list the DNS zones. Use the following structure in your request: `organizations/{org}` */
   parent: string;
   /** Optional. Page token, returned from a previous `ListDnsZones` call, that you can use to retrieve the next page. */
@@ -5448,6 +5970,8 @@ export interface GoogleCloudApigeeV1ListDnsZonesResponse {
   dnsZones?: GoogleCloudApigeeV1DnsZoneList | undefined;
 }
 export interface ListOrganizationsEndpointAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page token, returned from a previous `ListEndpointAttachments` call, that you can use to retrieve the next page. */
   pageToken?: string | undefined;
   /** Required. Name of the organization for which to list endpoint attachments. Use the following structure in your request: `organizations/{org}` */
@@ -5465,6 +5989,8 @@ export interface GoogleCloudApigeeV1ListEndpointAttachmentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsEnvgroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page token, returned from a previous ListEnvironmentGroups call, that you can use to retrieve the next page. */
   pageToken?: string | undefined;
   /** Maximum number of environment groups to return. The page size defaults to 25. */
@@ -5481,6 +6007,8 @@ export interface GoogleCloudApigeeV1ListEnvironmentGroupsResponse {
   environmentGroups?: GoogleCloudApigeeV1EnvironmentGroupList | undefined;
 }
 export interface ListOrganizationsEnvgroupsAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of environment group attachments to return. The page size defaults to 25. */
   pageSize?: number | undefined;
   /** Required. Name of the environment group in the following format: `organizations/{org}/envgroups/{envgroup}`. */
@@ -5498,6 +6026,8 @@ export interface GoogleCloudApigeeV1ListEnvironmentGroupAttachmentsResponse {
   environmentGroupAttachments?: GoogleCloudApigeeV1EnvironmentGroupAttachmentList | undefined;
 }
 export interface ListOrganizationsEnvironmentsAnalyticsExportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Names of the parent organization and environment. Must be of the form `organizations/{org}/environments/{env}`. */
   parent: string;
 }
@@ -5508,10 +6038,14 @@ export interface GoogleCloudApigeeV1ListExportsResponse {
   exports?: GoogleCloudApigeeV1ExportList | undefined;
 }
 export interface ListOrganizationsEnvironmentsApisDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name representing an API proxy in an environment in the following format: `organizations/{org}/environments/{env}/apis/{api}` If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
 export interface ListOrganizationsEnvironmentsApisRevisionsDebugsessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the API Proxy revision deployment for which to list debug sessions. Must be of the form: `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
   /** Optional. Page token, returned from a previous ListDebugSessions call, that you can use to retrieve the next page. */
@@ -5534,6 +6068,8 @@ export interface GoogleCloudApigeeV1ListDebugSessionsResponse {
   sessions?: GoogleCloudApigeeV1SessionList | undefined;
 }
 export interface ListOrganizationsEnvironmentsArchiveDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional query used to return a subset of Archive Deployments using the semantics defined in https://google.aip.dev/160. */
   filter?: string | undefined;
   /** Optional. Maximum number of Archive Deployments to return. If unspecified, at most 25 deployments will be returned. */
@@ -5552,12 +6088,16 @@ export interface GoogleCloudApigeeV1ListArchiveDeploymentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsEnvironmentsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Flag that specifies whether to return shared flow or API proxy deployments. Set to `true` to return shared flow deployments; set to `false` to return API proxy deployments. Defaults to `false`. */
   sharedFlows?: boolean | undefined;
   /** Required. Name of the environment for which to return deployment information in the following format: `organizations/{org}/environments/{env}` */
   parent: string;
 }
 export interface ListOrganizationsEnvironmentsKeyvaluemapsEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of key value entries to return. If unspecified, at most 100 entries will be returned. */
   pageSize?: number | undefined;
   /** Optional. Page token. If provides, must be a valid key value entry returned from a previous call that can be used to retrieve the next page. */
@@ -5566,6 +6106,8 @@ export interface ListOrganizationsEnvironmentsKeyvaluemapsEntriesRequest {
   parent: string;
 }
 export interface ListOrganizationsEnvironmentsQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Filter response list by user who submitted queries. */
   submittedBy?: string | undefined;
   /** Filter response list by returning asynchronous queries that created before this date time. Time must be in ISO date-time format like '2011-12-03T10:16:30Z'. */
@@ -5588,12 +6130,16 @@ export interface GoogleCloudApigeeV1ListAsyncQueriesResponse {
   queries?: GoogleCloudApigeeV1AsyncQueryList | undefined;
 }
 export interface ListOrganizationsEnvironmentsResourcefilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Type of resource files to list. {{ resource_file_type }} */
   type?: string | undefined;
   /** Required. Name of the environment in which to list resource files in the following format: `organizations/{org}/environments/{env}`. */
   parent: string;
 }
 export interface ListOrganizationsEnvironmentsSecurityActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListSecurityActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityActions` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of SecurityActions to return. If unspecified, at most 50 SecurityActions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -5612,6 +6158,8 @@ export interface GoogleCloudApigeeV1ListSecurityActionsResponse {
   securityActions?: GoogleCloudApigeeV1SecurityActionList | undefined;
 }
 export interface ListOrganizationsEnvironmentsSecurityIncidentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListSecurityIncident` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of incidents to return. The service may return fewer than this value. If unspecified, at most 50 incidents will be returned. */
@@ -5629,6 +6177,8 @@ export interface GoogleCloudApigeeV1ListSecurityIncidentsResponse {
   securityIncidents?: GoogleCloudApigeeV1SecurityIncidentList | undefined;
 }
 export interface ListOrganizationsEnvironmentsSecurityReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of security report to return in the list response. */
   pageSize?: number | undefined;
   /** Filter response list by dataset. Example: `api`, `mint` */
@@ -5655,10 +6205,14 @@ export interface GoogleCloudApigeeV1ListSecurityReportsResponse {
   securityReports?: GoogleCloudApigeeV1SecurityReportList | undefined;
 }
 export interface ListOrganizationsEnvironmentsSharedflowsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name representing a shared flow in an environment in the following format: `organizations/{org}/environments/{env}/sharedflows/{sharedflow}` If the shared flow resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
 export interface ListOrganizationsEnvironmentsTraceConfigOverridesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the trace configuration override. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig". */
   parent: string;
   /** Maximum number of trace configuration overrides to return. If not specified, the maximum number returned is 25. The maximum number cannot exceed 100. */
@@ -5676,6 +6230,8 @@ export interface GoogleCloudApigeeV1ListTraceConfigOverridesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsHostQueriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Filter response list by asynchronous query status. */
   status?: string | undefined;
   /** Flag to include asynchronous queries that don't have a report denifition. */
@@ -5694,6 +6250,8 @@ export interface ListOrganizationsHostQueriesRequest {
   parent: string;
 }
 export interface ListOrganizationsHostSecurityReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Filter response list by security report status. */
   status?: string | undefined;
   /** Filter response list by dataset. Example: `api`, `mint` */
@@ -5714,6 +6272,8 @@ export interface ListOrganizationsHostSecurityReportsRequest {
   submittedBy?: string | undefined;
 }
 export interface ListOrganizationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
   /** Maximum number of instances to return. Defaults to 25. */
@@ -5730,6 +6290,8 @@ export interface GoogleCloudApigeeV1ListInstancesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsInstancesAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page token, returned by a previous ListInstanceAttachments call, that you can use to retrieve the next page of content. */
   pageToken?: string | undefined;
   /** Maximum number of instance attachments to return. Defaults to 25. */
@@ -5747,6 +6309,8 @@ export interface GoogleCloudApigeeV1ListInstanceAttachmentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsInstancesNatAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of natAddresses to return. Defaults to 25. */
   pageSize?: number | undefined;
   /** Page token, returned from a previous ListNatAddresses call, that you can use to retrieve the next page of content. */
@@ -5763,6 +6327,8 @@ export interface GoogleCloudApigeeV1ListNatAddressesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsKeyvaluemapsEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of key value entries to return. If unspecified, at most 100 entries will be returned. */
   pageSize?: number | undefined;
   /** Optional. Page token. If provides, must be a valid key value entry returned from a previous call that can be used to retrieve the next page. */
@@ -5771,6 +6337,8 @@ export interface ListOrganizationsKeyvaluemapsEntriesRequest {
   parent: string;
 }
 export interface ListOrganizationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page token. */
@@ -5793,6 +6361,8 @@ export interface GoogleLongrunningListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListOrganizationsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set to 'true' to get expanded details about each custom report. */
   expand?: boolean | undefined;
   /** Required. The parent organization name under which the API product will be listed `organizations/{organization_id}/reports` */
@@ -5804,6 +6374,8 @@ export interface GoogleCloudApigeeV1ListCustomReportsResponse {
   qualifier?: GoogleCloudApigeeV1CustomReportList | undefined;
 }
 export interface ListOrganizationsSecurityFeedbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization. Format: `organizations/{org}`. Example: organizations/apigee-organization-name/securityFeedback */
   parent: string;
   /** Optional. The maximum number of feedback reports to return. The service may return fewer than this value. LINT.IfChange(documented_page_size_limits) If unspecified, at most 10 feedback reports will be returned. The maximum value is 100; values above 100 will be coerced to 100. LINT.ThenChange( //depot/google3/edge/sense/boq/service/v1/securityfeedback/securityfeedback_rpc.go:page_size_limits ) */
@@ -5824,6 +6396,8 @@ export type ListOrganizationsSecurityMonitoringConditionsRiskAssessmentTypeEnum 
   | "APIGEE"
   | "API_HUB";
 export interface ListOrganizationsSecurityMonitoringConditionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of monitoring conditions to return. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListSecurityMonitoringConditions` call. Provide this to retrieve the subsequent page. */
@@ -5848,6 +6422,8 @@ export interface GoogleCloudApigeeV1ListSecurityMonitoringConditionsResponse {
   securityMonitoringConditions?: GoogleCloudApigeeV1SecurityMonitoringConditionList | undefined;
 }
 export interface ListOrganizationsSecurityProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. For a specific organization, list of all the security profiles. Format: `organizations/{org}` */
   parent: string;
   /** The maximum number of profiles to return. The service may return fewer than this value. If unspecified, at most 50 profiles will be returned. */
@@ -5868,6 +6444,8 @@ export type ListOrganizationsSecurityProfilesV2RiskAssessmentTypeEnum =
   | "APIGEE"
   | "API_HUB";
 export interface ListOrganizationsSecurityProfilesV2Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. For a specific organization, list of all the security profiles. Format: `organizations/{org}` */
   parent: string;
   /** Optional. A page token, received from a previous `ListSecurityProfilesV2` call. Provide this to retrieve the subsequent page. */
@@ -5889,6 +6467,8 @@ export interface GoogleCloudApigeeV1ListSecurityProfilesV2Response {
   securityProfilesV2?: GoogleCloudApigeeV1SecurityProfileV2List | undefined;
 }
 export interface ListOrganizationsSharedflowsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent organization under which to get shared flows. Must be of the form: `organizations/{organization_id}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
   /** Optional. The space ID used to filter the list of shared flows (optional). If unspecified, all shared flows in the organization will be listed. To learn how Spaces can be used to manage resources, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -5903,14 +6483,20 @@ export interface GoogleCloudApigeeV1ListSharedFlowsResponse {
   sharedFlows?: GoogleCloudApigeeV1SharedFlowList | undefined;
 }
 export interface ListOrganizationsSharedflowsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the shared flow for which to return deployment information in the following format: `organizations/{org}/sharedflows/{sharedflow}` If the shared flow resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
 export interface ListOrganizationsSharedflowsRevisionsDeploymentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API proxy revision for which to return deployment information in the following format: `organizations/{org}/sharedflows/{sharedflow}/revisions/{rev}`. If the shared flow resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
 export interface ListOrganizationsSitesApicategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the portal. Use the following structure in your request: `organizations/{org}/sites/{site}` */
   parent: string;
 }
@@ -5929,6 +6515,8 @@ export interface GoogleCloudApigeeV1ListApiCategoriesResponse {
   requestId?: string | undefined;
 }
 export interface ListOrganizationsSitesApidocsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of items to return. The service may return fewer than this value. If unspecified, at most 25 books will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListApiDocs` call. Provide this to retrieve the subsequent page. */
@@ -5952,6 +6540,8 @@ export interface GoogleCloudApigeeV1ListApiDocsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsSpacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListSpaces` call. Provide this to retrieve the subsequent page. When paginating, all parameters must match the original call. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of spaces to return. The service may return fewer than this value. If unspecified, at most 50 spaces will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -5968,6 +6558,8 @@ export interface GoogleCloudApigeeV1ListSpacesResponse {
   spaces?: GoogleCloudApigeeV1SpaceList | undefined;
 }
 export interface ListRevisionsOrganizationsSecurityProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of profile revisions to return. The service may return fewer than this value. If unspecified, at most 50 revisions will be returned. */
   pageSize?: number | undefined;
   /** Required. For a specific profile, list all the revisions. Format: `organizations/{org}/securityProfiles/{profile}` */
@@ -5986,6 +6578,8 @@ export interface ModifyEnvironmentOrganizationsEnvironmentsRequest extends Omit<
   GoogleCloudApigeeV1Environment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** List of fields to be updated. Fields that can be updated: node_config. */
   updateMask?: string | undefined;
   /** Required. Name of the environment. Use the following structure in your request: `organizations/{org}/environments/{environment}`. */
@@ -5997,6 +6591,8 @@ export interface GoogleCloudApigeeV1MoveApiProductRequest {
   space?: string | undefined;
 }
 export interface MoveOrganizationsApiproductsRequest extends GoogleCloudApigeeV1MoveApiProductRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. API product to move in the following format: `organizations/{org}/apiproducts/{apiproduct} */
   name: string;
 }
@@ -6006,6 +6602,8 @@ export interface GoogleCloudApigeeV1MoveApiProxyRequest {
   space?: string | undefined;
 }
 export interface MoveOrganizationsApisRequest extends GoogleCloudApigeeV1MoveApiProxyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. API proxy to move in the following format: `organizations/{org}/apis/{api}` */
   name: string;
 }
@@ -6015,6 +6613,8 @@ export interface GoogleCloudApigeeV1MoveSharedFlowRequest {
   space?: string | undefined;
 }
 export interface MoveOrganizationsSharedflowsRequest extends GoogleCloudApigeeV1MoveSharedFlowRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Shared Flow to move in the following format: `organizations/{org}/sharedflows/{shared_flow}` */
   name: string;
 }
@@ -6022,6 +6622,8 @@ export interface PatchOrganizationsApimServiceExtensionsRequest extends Omit<
   GoogleCloudApigeeV1ApimServiceExtension,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
   /** Optional. If set to true, and the service extension is not found, a new service extension will be created. In this situation, `update_mask` is ignored. */
@@ -6030,6 +6632,8 @@ export interface PatchOrganizationsApimServiceExtensionsRequest extends Omit<
   name: string;
 }
 export interface PatchOrganizationsApisRequest extends Omit<GoogleCloudApigeeV1ApiProxy, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
   /** Required. API proxy to update in the following format: `organizations/{org}/apis/{api}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -6039,6 +6643,8 @@ export interface PatchOrganizationsDatacollectorsRequest extends Omit<
   GoogleCloudApigeeV1DataCollector,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the data collector in the following format: `organizations/{org}/datacollectors/{data_collector_id}`. */
   name: string;
   /** List of fields to be updated. */
@@ -6048,6 +6654,8 @@ export interface PatchOrganizationsEnvgroupsRequest extends Omit<
   GoogleCloudApigeeV1EnvironmentGroup,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. List of fields to be updated. */
   updateMask?: string | undefined;
   /** Required. Name of the environment group to update in the format: `organizations/{org}/envgroups/{envgroup}. */
@@ -6057,6 +6665,8 @@ export interface PatchOrganizationsEnvironmentsArchiveDeploymentsRequest extends
   GoogleCloudApigeeV1ArchiveDeployment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the Archive Deployment in the following format: `organizations/{org}/environments/{env}/archiveDeployments/{id}`. */
   name: string;
   /** Required. The list of fields to be updated. */
@@ -6066,6 +6676,8 @@ export interface PatchOrganizationsEnvironmentsSecurityActionsRequest extends Om
   GoogleCloudApigeeV1SecurityAction,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. This field is ignored during creation as per AIP-133. Please set the `security_action_id` field in the CreateSecurityActionRequest when creating a new SecurityAction. Format: organizations/{org}/environments/{env}/securityActions/{security_action} */
   name: string;
   /** Optional. The list of fields to update. Valid fields to update are `description`, `state`, `allow`, `deny`, and `flag`, `expire_time`, and `ttl`, `api_proxies`, and `condition_config`. */
@@ -6075,6 +6687,8 @@ export interface PatchOrganizationsEnvironmentsSecurityIncidentsRequest extends 
   GoogleCloudApigeeV1SecurityIncident,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. Allowed fields are: LINT.IfChange(allowed_update_fields_comment) - observability LINT.ThenChange() */
   updateMask?: string | undefined;
   /** Immutable. Name of the security incident resource. Format: organizations/{org}/environments/{environment}/securityIncidents/{incident} Example: organizations/apigee-org/environments/dev/securityIncidents/1234-5678-9101-1111 */
@@ -6084,6 +6698,8 @@ export interface PatchOrganizationsEnvironmentsTraceConfigOverridesRequest exten
   GoogleCloudApigeeV1TraceConfigOverride,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** List of fields to be updated. */
   updateMask?: string | undefined;
   /** Required. Name of the trace configuration override. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig/overrides/*". */
@@ -6093,6 +6709,8 @@ export interface PatchOrganizationsInstancesRequest extends Omit<
   GoogleCloudApigeeV1Instance,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
   name: string;
   /** List of fields to be updated. */
@@ -6102,6 +6720,8 @@ export interface PatchOrganizationsSecurityFeedbackRequest extends Omit<
   GoogleCloudApigeeV1SecurityFeedback,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
   /** Output only. Identifier. The feedback name is intended to be a system-generated uuid. */
@@ -6111,6 +6731,8 @@ export interface PatchOrganizationsSecurityMonitoringConditionsRequest extends O
   GoogleCloudApigeeV1SecurityMonitoringCondition,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Name of the security monitoring condition resource. Format: organizations/{org}/securityMonitoringConditions/{security_monitoring_condition} */
   name: string;
   /** Optional. The list of fields to update. Valid fields to update are `include_all_resources` and `include`. */
@@ -6120,6 +6742,8 @@ export interface PatchOrganizationsSecurityProfilesRequest extends Omit<
   GoogleCloudApigeeV1SecurityProfile,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Immutable. Name of the security profile resource. Format: organizations/{org}/securityProfiles/{profile} */
   name: string;
   /** Required. The list of fields to update. */
@@ -6129,6 +6753,8 @@ export interface PatchOrganizationsSecurityProfilesV2Request extends Omit<
   GoogleCloudApigeeV1SecurityProfileV2,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of fields to update. Valid fields to update are `description` and `profileAssessmentConfigs`. */
   updateMask?: string | undefined;
   /** Identifier. Name of the security profile v2 resource. Format: organizations/{org}/securityProfilesV2/{profile} */
@@ -6138,10 +6764,14 @@ export interface PatchOrganizationsSitesApicategoriesRequest extends Omit<
   GoogleCloudApigeeV1ApiCategory,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the category. Use the following structure in your request: `organizations/{org}/sites/{site}/apicategories/{apicategory}` */
   name: string;
 }
 export interface PatchOrganizationsSpacesRequest extends Omit<GoogleCloudApigeeV1Space, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. List of fields to be updated. Fields that can be updated: display_name. */
   updateMask?: string | undefined;
   /** Required. Name of the space in the following format: `organizations/{org}/spaces/{space_id}`. */
@@ -6159,6 +6789,8 @@ export interface GoogleCloudApigeeV1ProvisionOrganizationRequest {
   analyticsRegion?: string | undefined;
 }
 export interface ProvisionOrganizationProjectsRequest extends GoogleCloudApigeeV1ProvisionOrganizationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the GCP project with which to associate the Apigee organization. */
   project: string;
 }
@@ -6199,6 +6831,8 @@ export interface GoogleCloudApigeeV1QueryTabularStatsRequest {
   metrics?: GoogleCloudApigeeV1MetricAggregationList | undefined;
 }
 export interface QueryTabularStatsOrganizationsEnvironmentsSecurityStatsRequest extends GoogleCloudApigeeV1QueryTabularStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Should be of the form organizations//environments/. */
   orgenv: string;
 }
@@ -6248,6 +6882,8 @@ export interface GoogleCloudApigeeV1QueryTimeSeriesStatsRequest {
     | undefined;
 }
 export interface QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStatsRequest extends GoogleCloudApigeeV1QueryTimeSeriesStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Should be of the form organizations//environments/. */
   orgenv: string;
 }
@@ -6270,6 +6906,8 @@ export interface GoogleCloudApigeeV1QueryTimeSeriesStatsResponse {
   columns?: StringList | undefined;
 }
 export interface ReplaceDeveloperAppKeyOrganizationsDevelopersAppsKeysRequest extends GoogleCloudApigeeV1DeveloperAppKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the developer app key. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/keys/{key}` */
   name: string;
 }
@@ -6337,6 +6975,8 @@ export interface GoogleCloudApigeeV1ReportInstanceStatusRequest {
   resources?: GoogleCloudApigeeV1ResourceStatusList | undefined;
 }
 export interface ReportStatusOrganizationsInstancesRequest extends GoogleCloudApigeeV1ReportInstanceStatusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the instance reporting this status. For SaaS the request will be rejected if no instance exists under this name. Format is organizations/{org}/instances/{instance} */
   instance: string;
 }
@@ -6350,6 +6990,8 @@ export interface GoogleCloudApigeeV1SetAddonEnablementRequest {
   analyticsEnabled?: boolean | undefined;
 }
 export interface SetAddonEnablementOrganizationsEnvironmentsAddonsConfigRequest extends GoogleCloudApigeeV1SetAddonEnablementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the add-ons config. Must be in the format of `/organizations/{org}/environments/{env}/addonsConfig` */
   name: string;
 }
@@ -6359,10 +7001,14 @@ export interface GoogleCloudApigeeV1SetAddonsRequest {
   addonsConfig?: GoogleCloudApigeeV1AddonsConfig | undefined;
 }
 export interface SetAddonsOrganizationsRequest extends GoogleCloudApigeeV1SetAddonsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}` */
   org: string;
 }
 export interface SetDeveloperStatusOrganizationsDevelopersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_id}` */
   name: string;
   /** Status of the developer. Valid values are `active` and `inactive`. */
@@ -6376,22 +7022,32 @@ export interface GoogleIamV1SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyOrganizationsEnvironmentsRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyOrganizationsEnvironmentsDeploymentsRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyOrganizationsSpacesRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetSyncAuthorizationOrganizationsRequest extends GoogleCloudApigeeV1SyncAuthorization {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the Apigee organization. Use the following structure in your request: `organizations/{org}` */
   name: string;
 }
 export interface SubscribeOrganizationsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment. Use the following structure in your request: `organizations/{org}/environments/{env}` */
   parent: string;
 }
@@ -6406,6 +7062,8 @@ export interface GoogleIamV1TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsOrganizationsEnvironmentsRequest extends GoogleIamV1TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -6415,14 +7073,20 @@ export interface GoogleIamV1TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsOrganizationsEnvironmentsDeploymentsRequest extends GoogleIamV1TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsOrganizationsSpacesRequest extends GoogleIamV1TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestOrganizationsAnalyticsDatastoresRequest extends GoogleCloudApigeeV1Datastore {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent organization name Must be of the form `organizations/{org}` */
   parent: string;
 }
@@ -6434,16 +7098,22 @@ export interface GoogleCloudApigeeV1TestDatastoreResponse {
   error?: string | undefined;
 }
 export interface UndeployOrganizationsEnvironmentsApisRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API proxy revision deployment in the following format: `organizations/{org}/environments/{env}/apis/{api}/revisions/{rev}` If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
   /** Flag that specifies whether to enable sequenced rollout. If set to `true`, the environment group routing rules corresponding to this deployment will be removed before removing the deployment from the runtime. This is likely to be a rare use case; it is only needed when the intended effect of undeploying this proxy is to cause the traffic it currently handles to be rerouted to some other existing proxy in the environment group. The GenerateUndeployChangeReport API may be used to examine routing changes before issuing the undeployment request, and its response will indicate if a sequenced rollout is recommended for the undeployment. */
   sequencedRollout?: boolean | undefined;
 }
 export interface UndeployOrganizationsEnvironmentsSharedflowsRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the shared flow revision to undeploy in the following format: `organizations/{org}/environments/{env}/sharedflows/{sharedflow}/revisions/{rev}` If the shared flow resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface UnsubscribeOrganizationsEnvironmentsRequest extends GoogleCloudApigeeV1Subscription {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment. Use the following structure in your request: `organizations/{org}/environments/{env}` */
   parent: string;
 }
@@ -6451,16 +7121,22 @@ export interface UpdateApiProductAttributeOrganizationsApiproductsAttributesRequ
   GoogleCloudApigeeV1Attribute,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
 export interface UpdateApiProxyRevisionOrganizationsApisRevisionsRequest extends GoogleApiHttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. API proxy revision to update in the following format: `organizations/{org}/apis/{api}/revisions/{rev}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
   /** Ignored. All uploads are validated regardless of the value of this field. Maintained for compatibility with Apigee Edge API. */
   validate?: boolean | undefined;
 }
 export interface UpdateAppGroupAppKeyApiProductOrganizationsAppgroupsAppsKeysApiproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product in the developer app key in the following format: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys/{key}/apiproducts/{apiproduct}` */
   name: string;
   /** Approve or revoke the consumer key by setting this value to `approve` or `revoke` respectively. The `Content-Type` header, if set, must be set to `application/octet-stream`, with empty body. */
@@ -6476,6 +7152,8 @@ export interface GoogleCloudApigeeV1UpdateAppGroupAppKeyRequest {
   action?: string | undefined;
 }
 export interface UpdateAppGroupAppKeyOrganizationsAppgroupsAppsKeysRequest extends GoogleCloudApigeeV1UpdateAppGroupAppKeyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the AppGroup app key. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys/{key}` */
   name: string;
 }
@@ -6483,6 +7161,8 @@ export interface UpdateControlPlaneAccessOrganizationsRequest extends Omit<
   GoogleCloudApigeeV1ControlPlaneAccess,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the ControlPlaneAccess. Format: "organizations/{org}/controlPlaneAccess" */
   name: string;
   /** List of fields to be updated. Fields that can be updated: synchronizer_identities, analytics_publisher_identities, watcher_identities. */
@@ -6492,6 +7172,8 @@ export interface UpdateDebugmaskOrganizationsEnvironmentsRequest extends Omit<
   GoogleCloudApigeeV1DebugMask,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the debug mask. */
   name: string;
   /** Boolean flag that specifies whether to replace existing values in the debug mask when doing an update. Set to true to replace existing values. The default behavior is to append the values (false). */
@@ -6503,16 +7185,22 @@ export interface UpdateDeveloperAppAttributeOrganizationsDevelopersAppsAttribute
   GoogleCloudApigeeV1Attribute,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer app attribute. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/attributes/{attribute}` */
   name: string;
 }
 export interface UpdateDeveloperAppKeyApiProductOrganizationsDevelopersAppsKeysApiproductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the API product in the developer app key in the following format: `organizations/{org}/developers/{developer_email}/apps/{app}/keys/{key}/apiproducts/{apiproduct}` */
   name: string;
   /** Approve or revoke the consumer key by setting this value to `approve` or `revoke`, respectively. */
   action?: string | undefined;
 }
 export interface UpdateDeveloperAppKeyOrganizationsDevelopersAppsKeysRequest extends GoogleCloudApigeeV1DeveloperAppKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Approve or revoke the consumer key by setting this value to `approve` or `revoke`, respectively. The `Content-Type` header must be set to `application/octet-stream`. */
   action?: string | undefined;
   /** Name of the developer app key. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/keys/{key}` */
@@ -6522,10 +7210,14 @@ export interface UpdateDeveloperAttributeOrganizationsDevelopersAttributesReques
   GoogleCloudApigeeV1Attribute,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer attribute. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/attributes/{attribute}` */
   name: string;
 }
 export interface UpdateDocumentationOrganizationsSitesApidocsRequest extends GoogleCloudApigeeV1ApiDocDocumentation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the catalog item documentation. Use the following structure in your request: `organizations/{org}/sites/{site}/apidocs/{apidoc}/documentation` */
   name: string;
 }
@@ -6533,22 +7225,32 @@ export interface UpdateEnvironmentOrganizationsEnvironmentsRequest extends Omit<
   GoogleCloudApigeeV1Environment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment. Use the following structure in your request: `organizations/{org}/environments/{env}` */
   name: string;
 }
 export interface UpdateMonetizationConfigOrganizationsAppgroupsRequest extends GoogleCloudApigeeV1AppGroupMonetizationConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Monetization configuration for the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group}/monetizationConfig` */
   name: string;
 }
 export interface UpdateMonetizationConfigOrganizationsDevelopersRequest extends GoogleCloudApigeeV1DeveloperMonetizationConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Monetization configuration for the developer. Use the following structure in your request: `organizations/{org}/developers/{developer}/monetizationConfig` */
   name: string;
 }
 export interface UpdateOrganizationsRequest extends Omit<GoogleCloudApigeeV1Organization, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Apigee organization name in the following format: `organizations/{org}` */
   name: string;
 }
 export interface UpdateOrganizationsAnalyticsDatastoresRequest extends GoogleCloudApigeeV1Datastore {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of datastore to be updated. Must be of the form `organizations/{org}/analytics/datastores/{datastoreId}` */
   name: string;
 }
@@ -6556,6 +7258,8 @@ export interface UpdateOrganizationsApiproductsRequest extends Omit<
   GoogleCloudApigeeV1ApiProduct,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the API product. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path.To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -6563,6 +7267,8 @@ export interface UpdateOrganizationsApiproductsRateplansRequest extends Omit<
   GoogleCloudApigeeV1RatePlan,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the rate plan. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}/rateplans/{rateplan}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -6570,6 +7276,8 @@ export interface UpdateOrganizationsApisKeyvaluemapsRequest extends Omit<
   GoogleCloudApigeeV1KeyValueMap,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to fetch the key value map. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -6577,6 +7285,8 @@ export interface UpdateOrganizationsApisKeyvaluemapsEntriesRequest extends Omit<
   GoogleCloudApigeeV1KeyValueEntry,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to create the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -6584,6 +7294,8 @@ export interface UpdateOrganizationsAppgroupsRequest extends Omit<
   GoogleCloudApigeeV1AppGroup,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Activate or de-activate the AppGroup by setting the action as `active` or `inactive`. The `Content-Type` header must be set to `application/octet-stream`, with empty body. */
   action?: string | undefined;
   /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
@@ -6593,12 +7305,16 @@ export interface UpdateOrganizationsAppgroupsAppsRequest extends Omit<
   GoogleCloudApigeeV1AppGroupApp,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Approve or revoke the consumer key by setting this value to `approve` or `revoke`. The `Content-Type` header must be set to `application/octet-stream`, with empty body. */
   action?: string | undefined;
   /** Required. Name of the AppGroup app. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}` */
   name: string;
 }
 export interface UpdateOrganizationsDevelopersRequest extends GoogleCloudApigeeV1Developer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Email address of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   name: string;
 }
@@ -6606,6 +7322,8 @@ export interface UpdateOrganizationsDevelopersAppsRequest extends Omit<
   GoogleCloudApigeeV1DeveloperApp,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the developer app. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}` */
   name: string;
 }
@@ -6613,10 +7331,14 @@ export interface UpdateOrganizationsEnvironmentsRequest extends Omit<
   GoogleCloudApigeeV1Environment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment. Use the following structure in your request: `organizations/{org}/environments/{env}` */
   name: string;
 }
 export interface UpdateOrganizationsEnvironmentsKeystoresAliasesRequest extends GoogleApiHttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Flag that specifies whether to ignore expiry validation. If set to `true`, no expiry validation will be performed. */
   ignoreExpiryValidation?: boolean | undefined;
   /** Flag that specifies whether to ignore newline validation. If set to `true`, no error is thrown when the file contains a certificate chain with no newline between each certificate. Defaults to `false`. */
@@ -6628,6 +7350,8 @@ export interface UpdateOrganizationsEnvironmentsKeyvaluemapsRequest extends Omit
   GoogleCloudApigeeV1KeyValueMap,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to fetch the key value map. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -6635,6 +7359,8 @@ export interface UpdateOrganizationsEnvironmentsKeyvaluemapsEntriesRequest exten
   GoogleCloudApigeeV1KeyValueEntry,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to create the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -6642,10 +7368,14 @@ export interface UpdateOrganizationsEnvironmentsReferencesRequest extends Omit<
   GoogleCloudApigeeV1Reference,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Reference to update. Must be of the form `organizations/{org}/environments/{env}/references/{ref}`. */
   name: string;
 }
 export interface UpdateOrganizationsEnvironmentsResourcefilesRequest extends GoogleApiHttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. */
   parent: string;
   /** Required. Resource file type. {{ resource_file_type }} */
@@ -6657,6 +7387,8 @@ export interface UpdateOrganizationsEnvironmentsTargetserversRequest extends Omi
   GoogleCloudApigeeV1TargetServer,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the TargetServer to replace. Must be of the form `organizations/{org}/environments/{env}/targetservers/{target_server_id}`. */
   name: string;
 }
@@ -6664,6 +7396,8 @@ export interface UpdateOrganizationsKeyvaluemapsRequest extends Omit<
   GoogleCloudApigeeV1KeyValueMap,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to fetch the key value map. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -6671,6 +7405,8 @@ export interface UpdateOrganizationsKeyvaluemapsEntriesRequest extends Omit<
   GoogleCloudApigeeV1KeyValueEntry,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Scope as indicated by the URI in which to create the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
@@ -6678,10 +7414,14 @@ export interface UpdateOrganizationsReportsRequest extends Omit<
   GoogleCloudApigeeV1CustomReport,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Custom Report name of the form: `organizations/{organization_id}/reports/{report_name}` */
   name: string;
 }
 export interface UpdateOrganizationsSitesApidocsRequest extends GoogleCloudApigeeV1ApiDoc {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the catalog item. Use the following structure in your request: `organizations/{org}/sites/{site}/apidocs/{apidoc}` */
   name: string;
 }
@@ -6689,6 +7429,8 @@ export interface UpdateSecurityActionsConfigOrganizationsEnvironmentsRequest ext
   GoogleCloudApigeeV1SecurityActionsConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This is a singleton resource, the name will always be set by SecurityActions and any user input will be ignored. The name is always: `organizations/{org}/environments/{env}/security_actions_config` */
   name: string;
   /** The list of fields to update. */
@@ -6698,18 +7440,24 @@ export interface UpdateSecuritySettingsOrganizationsRequest extends Omit<
   GoogleCloudApigeeV1SecuritySettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Full resource name is always `organizations/{org}/securitySettings`. */
   name: string;
   /** Optional. The list of fields to update. Allowed fields are: - ml_retraining_feedback_enabled */
   updateMask?: string | undefined;
 }
 export interface UpdateSharedFlowRevisionOrganizationsSharedflowsRevisionsRequest extends GoogleApiHttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the shared flow revision to update. Must be of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}/revisions/{revision_id}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
   /** Ignored. All uploads are validated regardless of the value of this field. It is kept for compatibility with existing APIs. Must be `true` or `false` if provided. */
   validate?: boolean | undefined;
 }
 export interface UpdateTraceConfigOrganizationsEnvironmentsRequest extends GoogleCloudApigeeV1TraceConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** List of fields to be updated. */
   updateMask?: string | undefined;
   /** Required. Name of the trace configuration. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig". */
@@ -15942,6 +16690,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(15392, __c481, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15959,6 +16708,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15975,6 +16725,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15991,6 +16742,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16007,6 +16759,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16023,6 +16776,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16039,6 +16793,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16055,6 +16810,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16071,6 +16827,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           type: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
@@ -16089,6 +16846,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16105,6 +16863,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16123,6 +16882,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(15392, __c481, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -16140,6 +16900,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16156,6 +16917,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16172,6 +16934,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16188,6 +16951,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16204,6 +16968,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16220,6 +16985,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16236,6 +17002,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16258,6 +17025,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16274,6 +17042,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           riskAssessmentType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -16291,6 +17060,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16339,6 +17109,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(706, __c22, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -16478,6 +17249,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16494,6 +17266,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           riskAssessmentType: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -16511,6 +17284,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16541,6 +17315,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16557,6 +17332,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16587,6 +17363,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16603,6 +17380,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16619,6 +17397,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           override: S.optional(S.Boolean.pipe(T.Query())),
           serviceAccount: S.optional(S.String.pipe(T.Query())),
           sequencedRollout: S.optional(S.Boolean.pipe(T.Query())),
@@ -16729,6 +17508,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           serviceAccount: S.optional(S.String.pipe(T.Query())),
           override: S.optional(S.Boolean.pipe(T.Query())),
@@ -16747,6 +17527,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -16782,6 +17563,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(1250, __c39, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -16829,6 +17611,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(13024, __c407, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -16846,6 +17629,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(13024, __c407, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -16863,6 +17647,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(13024, __c407, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -16880,6 +17665,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(13024, __c407, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -16897,6 +17683,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           override: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -16957,6 +17744,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(13024, __c407, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -16984,6 +17772,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(8480, __c265, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             action: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -17000,6 +17789,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17019,6 +17809,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(13024, __c407, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -17044,6 +17835,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17075,6 +17867,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(1698, __c53, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileEnvironment: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17163,6 +17956,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17185,6 +17979,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17197,6 +17992,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17209,6 +18005,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17225,6 +18022,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17250,6 +18048,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17280,6 +18079,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17522,6 +18322,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -17586,6 +18387,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -17599,6 +18401,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17617,6 +18420,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(2272, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -17748,6 +18552,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17766,6 +18571,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17827,6 +18633,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -17894,6 +18701,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -17911,6 +18719,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -17928,6 +18737,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17950,6 +18760,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17972,6 +18783,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17984,6 +18796,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -17996,6 +18809,7 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18010,6 +18824,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(2849, __c89, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18053,6 +18868,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18065,6 +18881,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18077,6 +18894,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18089,6 +18907,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18101,6 +18920,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18113,6 +18933,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18125,6 +18946,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18137,6 +18959,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -18150,6 +18973,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18162,6 +18986,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18176,6 +19001,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(3236, __c101, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             apimServiceExtensionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -18239,6 +19065,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18251,6 +19078,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18263,6 +19091,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18299,6 +19128,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18311,6 +19141,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           action: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -18324,6 +19155,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           entity: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -18338,6 +19170,7 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18350,6 +19183,7 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18362,6 +19196,7 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18374,6 +19209,7 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18388,6 +19224,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(3704, __c115, 24),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18570,6 +19407,7 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18582,6 +19420,7 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18594,6 +19433,7 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18606,6 +19446,7 @@ function __c119(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18618,6 +19459,7 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18630,6 +19472,7 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18642,6 +19485,7 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18654,6 +19498,7 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18726,6 +19571,7 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18738,6 +19584,7 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18752,6 +19599,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(4068, __c127, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18817,6 +19665,7 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18829,6 +19678,7 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18841,6 +19691,7 @@ function __c130(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18853,6 +19704,7 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18865,6 +19717,7 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18877,6 +19730,7 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           topk: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
           offset: S.optional(S.String.pipe(T.Query())),
@@ -18940,6 +19794,7 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18952,6 +19807,7 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18964,6 +19820,7 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           type: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
@@ -18982,6 +19839,7 @@ function __c139(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -18996,6 +19854,7 @@ function __c140(j: number): any {
         S.Extend(
           __S(4544, __c142, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             action: S.optional(S.String.pipe(T.Query())),
             space: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
@@ -19104,6 +19963,7 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19116,6 +19976,7 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19128,6 +19989,7 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           topk: S.optional(S.String.pipe(T.Query())),
           select: S.optional(S.String.pipe(T.Query())),
           timeUnit: S.optional(S.String.pipe(T.Query())),
@@ -19206,6 +20068,7 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19218,6 +20081,7 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19230,6 +20094,7 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19242,6 +20107,7 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19254,6 +20120,7 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accuracy: S.optional(S.String.pipe(T.Query())),
           sortby: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
@@ -19280,6 +20147,7 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19292,6 +20160,7 @@ function __c157(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19306,6 +20175,7 @@ function __c158(j: number): any {
         S.Extend(
           __S(5088, __c159, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19335,6 +20205,7 @@ function __c160(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19347,6 +20218,7 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19359,6 +20231,7 @@ function __c162(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19371,6 +20244,7 @@ function __c163(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19383,6 +20257,7 @@ function __c164(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19395,6 +20270,7 @@ function __c165(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           timeUnit: S.optional(S.String.pipe(T.Query())),
           tzo: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
@@ -19421,6 +20297,7 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19433,6 +20310,7 @@ function __c167(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19445,6 +20323,7 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           riskAssessmentType: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -19458,6 +20337,7 @@ function __c169(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19472,6 +20352,7 @@ function __c170(j: number): any {
         S.Extend(
           __S(2304, __c72, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19489,6 +20370,7 @@ function __c171(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           riskAssessmentType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -19502,6 +20384,7 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19514,6 +20397,7 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -19527,6 +20411,7 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19539,6 +20424,7 @@ function __c175(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19551,6 +20437,7 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19563,6 +20450,7 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -19592,6 +20480,7 @@ function __c179(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19604,6 +20493,7 @@ function __c180(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19616,6 +20506,7 @@ function __c181(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19630,6 +20521,7 @@ function __c182(j: number): any {
         S.Extend(
           __S(5856, __c183, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19667,6 +20559,7 @@ function __c184(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19679,6 +20572,7 @@ function __c185(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19707,6 +20601,7 @@ function __c186(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19733,6 +20628,7 @@ function __c188(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19755,6 +20651,7 @@ function __c189(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19767,6 +20664,7 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19788,6 +20686,7 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
           disableCache: S.optional(S.Boolean.pipe(T.Query())),
@@ -19827,6 +20726,7 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19851,6 +20751,7 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -19874,6 +20775,7 @@ function __c196(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(13024, __c407, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -19904,6 +20806,7 @@ function __c198(j: number): any {
         S.Extend(
           __S(6400, __c200, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19970,6 +20873,7 @@ function __c201(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -20006,6 +20910,7 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           type: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -20025,6 +20930,7 @@ function __c204(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -20052,6 +20958,7 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+parent}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -20072,6 +20979,7 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           targetType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -20097,6 +21005,7 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -20124,6 +21033,7 @@ function __c208(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           space: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           expand: S.optional(S.Boolean.pipe(T.Query())),
@@ -20154,6 +21064,7 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -20170,6 +21081,7 @@ function __c210(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
           startKey: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -20200,6 +21112,7 @@ function __c211(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           includeMetaData: S.optional(S.Boolean.pipe(T.Query())),
           space: S.optional(S.String.pipe(T.Query())),
@@ -20229,6 +21142,7 @@ function __c212(j: number): any {
         S.Extend(
           __S(6818, __c213, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20273,6 +21187,7 @@ function __c214(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -20309,6 +21224,7 @@ function __c215(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -20337,6 +21253,7 @@ function __c217(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -20366,6 +21283,7 @@ function __c219(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -20382,6 +21300,7 @@ function __c220(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -20411,6 +21330,7 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -20438,6 +21358,7 @@ function __c222(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -20465,6 +21386,7 @@ function __c223(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -20503,6 +21425,7 @@ function __c224(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -20530,6 +21453,7 @@ function __c225(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sharedFlows: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -20549,6 +21473,7 @@ function __c226(j: number): any {
         S.Extend(
           __S(7264, __c227, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20581,6 +21506,7 @@ function __c228(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.String.pipe(T.Query())),
           includeCompany: S.optional(S.Boolean.pipe(T.Query())),
@@ -20611,6 +21537,7 @@ function __c229(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           shallowExpand: S.optional(S.Boolean.pipe(T.Query())),
           count: S.optional(S.String.pipe(T.Query())),
           startKey: S.optional(S.String.pipe(T.Query())),
@@ -20639,6 +21566,7 @@ function __c230(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -20655,6 +21583,7 @@ function __c231(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -20671,6 +21600,7 @@ function __c232(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           count: S.optional(S.Number.pipe(T.Query())),
           startKey: S.optional(S.String.pipe(T.Query())),
@@ -20698,6 +21628,7 @@ function __c233(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -20725,6 +21656,7 @@ function __c234(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -20752,6 +21684,7 @@ function __c235(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -20779,6 +21712,7 @@ function __c236(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -20806,6 +21740,7 @@ function __c237(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -20832,6 +21767,7 @@ function __c238(j: number): any {
         S.Extend(
           __S(7648, __c239, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dataCollectorId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -20864,6 +21800,7 @@ function __c240(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -20880,6 +21817,7 @@ function __c241(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -20914,6 +21852,7 @@ function __c242(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -20942,6 +21881,7 @@ function __c243(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sharedFlows: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -20959,6 +21899,7 @@ function __c244(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -20977,6 +21918,7 @@ function __c245(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           submittedBy: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
           dataset: S.optional(S.String.pipe(T.Query())),
@@ -21011,6 +21953,7 @@ function __c247(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -21028,6 +21971,7 @@ function __c248(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -21056,6 +22000,7 @@ function __c249(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -21082,6 +22027,7 @@ function __c250(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           dataset: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
@@ -21120,6 +22066,7 @@ function __c252(j: number): any {
         S.Extend(
           __S(8096, __c253, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21160,6 +22107,7 @@ function __c254(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -21176,6 +22124,7 @@ function __c255(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -21203,6 +22152,7 @@ function __c256(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           inclQueriesWithoutReport: S.optional(S.String.pipe(T.Query())),
           envgroupHostname: S.optional(S.String.pipe(T.Query())),
@@ -21226,6 +22176,7 @@ function __c257(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           dataset: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -21250,6 +22201,7 @@ function __c258(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -21277,6 +22229,7 @@ function __c259(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -21304,6 +22257,7 @@ function __c260(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -21331,6 +22285,7 @@ function __c261(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -21349,6 +22304,7 @@ function __c262(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -21379,6 +22335,7 @@ function __c263(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -21406,6 +22363,7 @@ function __c264(j: number): any {
         S.Extend(
           __S(8480, __c265, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21445,6 +22403,7 @@ function __c266(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -21472,6 +22431,7 @@ function __c267(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -21501,6 +22461,7 @@ function __c268(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -21532,6 +22493,7 @@ function __c270(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -21560,6 +22522,7 @@ function __c271(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           space: S.optional(S.String.pipe(T.Query())),
           includeMetaData: S.optional(S.Boolean.pipe(T.Query())),
@@ -21587,6 +22550,7 @@ function __c272(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -21603,6 +22567,7 @@ function __c273(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -21619,6 +22584,7 @@ function __c274(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -21647,6 +22613,7 @@ function __c275(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -21678,6 +22645,7 @@ function __c276(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -21707,6 +22675,7 @@ function __c277(j: number): any {
         S.Extend(
           __S(8928, __c279, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21748,6 +22717,7 @@ function __c280(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -21768,6 +22738,7 @@ function __c281(j: number): any {
         S.Extend(
           __S(11777, __c368, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -21784,6 +22755,7 @@ function __c282(j: number): any {
         S.Extend(
           __S(9056, __c283, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21813,6 +22785,7 @@ function __c284(j: number): any {
         S.Extend(
           __S(9056, __c283, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21832,6 +22805,7 @@ function __c285(j: number): any {
         S.Extend(
           __S(9056, __c283, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21851,6 +22825,7 @@ function __c286(j: number): any {
         S.Extend(
           __S(3236, __c101, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -21868,6 +22843,7 @@ function __c287(j: number): any {
         S.Extend(
           __S(14976, __c468, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -21884,6 +22860,7 @@ function __c288(j: number): any {
         S.Extend(
           __S(7648, __c239, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -21900,6 +22877,7 @@ function __c289(j: number): any {
         S.Extend(
           __S(10976, __c343, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -21916,6 +22894,7 @@ function __c290(j: number): any {
         S.Extend(
           __S(12256, __c383, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -21932,6 +22911,7 @@ function __c291(j: number): any {
         S.Extend(
           __S(8928, __c279, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -21951,6 +22931,7 @@ function __c292(j: number): any {
         S.Extend(
           __S(12771, __c399, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -21967,6 +22948,7 @@ function __c293(j: number): any {
         S.Extend(
           __S(1280, __c40, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -21983,6 +22965,7 @@ function __c294(j: number): any {
         S.Extend(
           __S(13216, __c413, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -21999,6 +22982,7 @@ function __c295(j: number): any {
         S.Extend(
           __S(13350, __c417, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22015,6 +22999,7 @@ function __c296(j: number): any {
         S.Extend(
           __S(13858, __c433, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -22031,6 +23016,7 @@ function __c297(j: number): any {
         S.Extend(
           __S(13920, __c435, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22047,6 +23033,7 @@ function __c298(j: number): any {
         S.Extend(
           __S(13991, __c437, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22063,6 +23050,7 @@ function __c299(j: number): any {
         S.Extend(
           __S(14083, __c440, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -22079,6 +23067,7 @@ function __c300(j: number): any {
         S.Extend(
           __S(14208, __c444, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22094,6 +23083,7 @@ function __c301(j: number): any {
         S.Extend(
           __S(14400, __c450, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -22110,6 +23100,7 @@ function __c302(j: number): any {
         S.Extend(
           __S(9696, __c303, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22153,6 +23144,7 @@ function __c304(j: number): any {
         S.Extend(
           __S(9728, __c304, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22183,6 +23175,7 @@ function __c305(j: number): any {
         S.Extend(
           __S(9760, __c305, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             orgenv: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22239,6 +23232,7 @@ function __c307(j: number): any {
         S.Extend(
           __S(9824, __c307, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             orgenv: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22277,6 +23271,7 @@ function __c308(j: number): any {
         S.Extend(
           __S(8928, __c279, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22333,6 +23328,7 @@ function __c309(j: number): any {
         S.Extend(
           __S(9894, __c309, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22359,6 +23355,7 @@ function __c310(j: number): any {
         S.Extend(
           __S(9920, __c310, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22384,6 +23381,7 @@ function __c311(j: number): any {
         S.Extend(
           __S(9952, __c311, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             org: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22401,6 +23399,7 @@ function __c312(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           action: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -22416,6 +23415,7 @@ function __c313(j: number): any {
         S.Extend(
           __S(10048, __c314, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22446,6 +23446,7 @@ function __c315(j: number): any {
         S.Extend(
           __S(10048, __c314, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22465,6 +23466,7 @@ function __c316(j: number): any {
         S.Extend(
           __S(10145, __c317, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             dnsZoneId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22508,6 +23510,7 @@ function __c318(j: number): any {
         S.Extend(
           __S(10048, __c314, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22527,6 +23530,7 @@ function __c319(j: number): any {
         S.Extend(
           __S(6304, __c197, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22544,6 +23548,7 @@ function __c320(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -22572,6 +23577,7 @@ function __c322(j: number): any {
         S.Extend(
           __S(10336, __c323, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22601,6 +23607,7 @@ function __c324(j: number): any {
         S.Extend(
           __S(10336, __c323, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22620,6 +23627,7 @@ function __c325(j: number): any {
         S.Extend(
           __S(10336, __c323, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22639,6 +23647,7 @@ function __c326(j: number): any {
         S.Extend(
           __S(2849, __c89, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22663,6 +23672,7 @@ function __c327(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           sequencedRollout: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -22680,6 +23690,7 @@ function __c328(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -22698,6 +23709,7 @@ function __c329(j: number): any {
         S.Extend(
           __S(10272, __c321, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22717,6 +23729,7 @@ function __c330(j: number): any {
         S.Extend(
           __S(10592, __c331, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             endpointAttachmentId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22752,6 +23765,7 @@ function __c332(j: number): any {
         S.Extend(
           __S(15328, __c479, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22769,6 +23783,7 @@ function __c333(j: number): any {
         S.Extend(
           __S(4544, __c142, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             validate: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -22783,6 +23798,7 @@ function __c334(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           action: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -22809,6 +23825,7 @@ function __c335(j: number): any {
         S.Extend(
           __S(10720, __c335, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22824,6 +23841,7 @@ function __c336(j: number): any {
         S.Extend(
           __S(1920, __c60, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -22840,6 +23858,7 @@ function __c337(j: number): any {
         S.Extend(
           __S(1984, __c62, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             replaceRepeatedFields: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -22857,6 +23876,7 @@ function __c338(j: number): any {
         S.Extend(
           __S(15328, __c479, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22872,6 +23892,7 @@ function __c339(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           action: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -22890,6 +23911,7 @@ function __c340(j: number): any {
         S.Extend(
           __S(8928, __c279, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             action: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -22906,6 +23928,7 @@ function __c341(j: number): any {
         S.Extend(
           __S(15328, __c479, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22923,6 +23946,7 @@ function __c342(j: number): any {
         S.Extend(
           __S(10976, __c343, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -22957,6 +23981,7 @@ function __c344(j: number): any {
         S.Extend(
           __S(2468, __c77, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22972,6 +23997,7 @@ function __c345(j: number): any {
         S.Extend(
           __S(11777, __c368, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -22987,6 +24013,7 @@ function __c346(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23002,6 +24029,7 @@ function __c347(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23017,6 +24045,7 @@ function __c348(j: number): any {
         S.Extend(
           __S(2272, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23032,6 +24061,7 @@ function __c349(j: number): any {
         S.Extend(
           __S(2849, __c89, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23047,6 +24077,7 @@ function __c350(j: number): any {
         S.Extend(
           __S(3704, __c115, 24),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23062,6 +24093,7 @@ function __c351(j: number): any {
         S.Extend(
           __S(4068, __c127, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23077,6 +24109,7 @@ function __c352(j: number): any {
         S.Extend(
           __S(5088, __c159, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23092,6 +24125,7 @@ function __c353(j: number): any {
         S.Extend(
           __S(2304, __c72, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23107,6 +24141,7 @@ function __c354(j: number): any {
         S.Extend(
           __S(11360, __c355, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23139,6 +24174,7 @@ function __c356(j: number): any {
         S.Extend(
           __S(5856, __c183, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             action: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -23155,6 +24191,7 @@ function __c357(j: number): any {
         S.Extend(
           __S(6400, __c200, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             action: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -23171,6 +24208,7 @@ function __c358(j: number): any {
         S.Extend(
           __S(8096, __c253, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23186,6 +24224,7 @@ function __c359(j: number): any {
         S.Extend(
           __S(8480, __c265, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23201,6 +24240,7 @@ function __c360(j: number): any {
         S.Extend(
           __S(11777, __c368, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23216,6 +24256,7 @@ function __c361(j: number): any {
         S.Extend(
           __S(4544, __c142, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             ignoreExpiryValidation: S.optional(S.Boolean.pipe(T.Query())),
             ignoreNewlineValidation: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -23233,6 +24274,7 @@ function __c362(j: number): any {
         S.Extend(
           __S(5088, __c159, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23248,6 +24290,7 @@ function __c363(j: number): any {
         S.Extend(
           __S(2304, __c72, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23263,6 +24306,7 @@ function __c364(j: number): any {
         S.Extend(
           __S(12672, __c396, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23278,6 +24322,7 @@ function __c365(j: number): any {
         S.Extend(
           __S(4544, __c142, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             type: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
@@ -23299,6 +24344,7 @@ function __c366(j: number): any {
         S.Extend(
           __S(11777, __c368, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -23369,6 +24415,7 @@ function __c369(j: number): any {
         S.Extend(
           __S(13122, __c410, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23384,6 +24431,7 @@ function __c370(j: number): any {
         S.Extend(
           __S(5088, __c159, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23399,6 +24447,7 @@ function __c371(j: number): any {
         S.Extend(
           __S(2304, __c72, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23414,6 +24463,7 @@ function __c372(j: number): any {
         S.Extend(
           __S(13796, __c431, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23429,6 +24479,7 @@ function __c373(j: number): any {
         S.Extend(
           __S(14304, __c447, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23444,6 +24495,7 @@ function __c374(j: number): any {
         S.Extend(
           __S(6176, __c193, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -23460,6 +24512,7 @@ function __c375(j: number): any {
         S.Extend(
           __S(6240, __c195, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -23476,6 +24529,7 @@ function __c376(j: number): any {
         S.Extend(
           __S(4544, __c142, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             validate: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -23494,6 +24548,7 @@ function __c377(j: number): any {
         S.Extend(
           __S(6465, __c202, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -23528,6 +24583,7 @@ function __c378(j: number): any {
         S.Extend(
           __S(12097, __c378, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23565,6 +24621,7 @@ function __c380(j: number): any {
         S.Extend(
           __S(12192, __c381, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             timeout: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -23603,6 +24660,7 @@ function __c382(j: number): any {
         S.Extend(
           __S(12256, __c383, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23637,6 +24695,7 @@ function __c384(j: number): any {
         S.Extend(
           __S(12320, __c385, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -23668,6 +24727,7 @@ function __c386(j: number): any {
         S.Extend(
           __S(4544, __c142, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             ignoreExpiryValidation: S.optional(S.Boolean.pipe(T.Query())),
             _password: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
             alias: S.optional(S.String.pipe(T.Query())),
@@ -23728,6 +24788,7 @@ function __c388(j: number): any {
         S.Extend(
           __S(5088, __c159, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23747,6 +24808,7 @@ function __c389(j: number): any {
         S.Extend(
           __S(2304, __c72, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23766,6 +24828,7 @@ function __c390(j: number): any {
         S.Extend(
           __S(12546, __c392, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23865,6 +24928,7 @@ function __c395(j: number): any {
         S.Extend(
           __S(12672, __c396, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23897,6 +24961,7 @@ function __c397(j: number): any {
         S.Extend(
           __S(4544, __c142, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             type: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
@@ -23918,6 +24983,7 @@ function __c398(j: number): any {
         S.Extend(
           __S(12771, __c399, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             securityActionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -23987,6 +25053,7 @@ function __c400(j: number): any {
         S.Extend(
           __S(12834, __c401, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24073,6 +25140,7 @@ function __c404(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(13024, __c407, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -24134,6 +25202,7 @@ function __c409(j: number): any {
         S.Extend(
           __S(13122, __c410, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -24192,6 +25261,7 @@ function __c411(j: number): any {
         S.Extend(
           __S(13216, __c413, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24234,6 +25304,7 @@ function __c414(j: number): any {
         S.Extend(
           __S(12546, __c392, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24253,6 +25324,7 @@ function __c415(j: number): any {
         S.Extend(
           __S(12834, __c401, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24272,6 +25344,7 @@ function __c416(j: number): any {
         S.Extend(
           __S(13350, __c417, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24357,6 +25430,7 @@ function __c418(j: number): any {
         S.Extend(
           __S(13408, __c419, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24388,6 +25462,7 @@ function __c420(j: number): any {
         S.Extend(
           __S(13473, __c421, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24433,6 +25508,7 @@ function __c422(j: number): any {
         S.Extend(
           __S(13536, __c423, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24464,6 +25540,7 @@ function __c424(j: number): any {
         S.Extend(
           __S(5088, __c159, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24483,6 +25560,7 @@ function __c425(j: number): any {
         S.Extend(
           __S(2304, __c72, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24502,6 +25580,7 @@ function __c426(j: number): any {
         S.Extend(
           __S(13664, __c427, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24562,6 +25641,7 @@ function __c430(j: number): any {
         S.Extend(
           __S(13796, __c431, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24630,6 +25710,7 @@ function __c432(j: number): any {
         S.Extend(
           __S(13858, __c433, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             securityFeedbackId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -24676,6 +25757,7 @@ function __c434(j: number): any {
         S.Extend(
           __S(13920, __c435, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             securityMonitoringConditionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -24716,6 +25798,7 @@ function __c436(j: number): any {
         S.Extend(
           __S(13991, __c437, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             securityProfileId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -24803,6 +25886,7 @@ function __c438(j: number): any {
         S.Extend(
           __S(14016, __c438, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24822,6 +25906,7 @@ function __c439(j: number): any {
         S.Extend(
           __S(14083, __c440, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             securityProfileV2Id: S.optional(S.String.pipe(T.Query())),
           }),
@@ -24876,6 +25961,7 @@ function __c441(j: number): any {
         S.Extend(
           __S(4544, __c142, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             action: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
             space: S.optional(S.String.pipe(T.Query())),
@@ -24921,6 +26007,7 @@ function __c443(j: number): any {
         S.Extend(
           __S(14208, __c444, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24967,6 +26054,7 @@ function __c446(j: number): any {
         S.Extend(
           __S(14304, __c447, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -25026,6 +26114,7 @@ function __c449(j: number): any {
         S.Extend(
           __S(14400, __c450, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             spaceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -25059,6 +26148,7 @@ function __c451(j: number): any {
         S.Extend(
           __S(13664, __c427, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -25097,6 +26187,7 @@ function __c453(j: number): any {
         S.Extend(
           __S(14528, __c454, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -25127,6 +26218,7 @@ function __c455(j: number): any {
         S.Extend(
           __S(14528, __c454, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -25144,6 +26236,7 @@ function __c456(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25160,6 +26253,7 @@ function __c457(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25178,6 +26272,7 @@ function __c458(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           retention: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -25195,6 +26290,7 @@ function __c459(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25211,6 +26307,7 @@ function __c460(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25227,6 +26324,7 @@ function __c461(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25243,6 +26341,7 @@ function __c462(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25259,6 +26358,7 @@ function __c463(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25277,6 +26377,7 @@ function __c464(j: number): any {
         S.Extend(
           __S(14880, __c465, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -25305,6 +26406,7 @@ function __c466(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25350,6 +26452,7 @@ function __c469(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25366,6 +26469,7 @@ function __c470(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25382,6 +26486,7 @@ function __c471(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25398,6 +26503,7 @@ function __c472(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25414,6 +26520,7 @@ function __c473(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25430,6 +26537,7 @@ function __c474(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25446,6 +26554,7 @@ function __c475(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25462,6 +26571,7 @@ function __c476(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25478,6 +26588,7 @@ function __c477(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25496,6 +26607,7 @@ function __c478(j: number): any {
         S.Extend(
           __S(15392, __c481, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -25540,6 +26652,7 @@ function __c482(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25556,6 +26669,7 @@ function __c483(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25572,6 +26686,7 @@ function __c484(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25588,6 +26703,7 @@ function __c485(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25604,6 +26720,7 @@ function __c486(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25620,6 +26737,7 @@ function __c487(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25636,6 +26754,7 @@ function __c488(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25652,6 +26771,7 @@ function __c489(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25668,6 +26788,7 @@ function __c490(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -25684,6 +26805,7 @@ function __c491(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

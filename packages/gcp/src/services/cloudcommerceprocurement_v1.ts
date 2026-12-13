@@ -89,6 +89,8 @@ export interface ApproveEntitlementPlanChangeRequest {
   pendingPlanName?: string | undefined;
 }
 export interface ApprovePlanChangeProvidersEntitlementsRequest extends ApproveEntitlementPlanChangeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement. */
   name: string;
 }
@@ -105,6 +107,8 @@ export interface ApproveAccountRequest {
   approvalName?: string | undefined;
 }
 export interface ApproveProvidersAccountsRequest extends ApproveAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account, with the format `providers/{providerId}/accounts/{accountId}`. */
   name: string;
 }
@@ -116,6 +120,8 @@ export interface ApproveEntitlementRequest {
   entitlementMigrated?: string | undefined;
 }
 export interface ApproveProvidersEntitlementsRequest extends ApproveEntitlementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement, with the format `providers/{providerId}/entitlements/{entitlementId}`. */
   name: string;
 }
@@ -124,6 +130,8 @@ export type GetProvidersAccountsViewEnum =
   | "ACCOUNT_VIEW_BASIC"
   | "ACCOUNT_VIEW_FULL";
 export interface GetProvidersAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. What information to include in the response. */
   view?: GetProvidersAccountsViewEnum | (string & {}) | undefined;
   /** Required. The name of the account to retrieve. */
@@ -167,6 +175,8 @@ export interface Account {
   approvals?: ApprovalList | undefined;
 }
 export interface GetProvidersEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the entitlement to retrieve. */
   name: string;
 }
@@ -242,6 +252,8 @@ export interface Entitlement {
   productExternalName?: string | undefined;
 }
 export interface ListProvidersAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** The token for fetching the next page. */
@@ -258,6 +270,8 @@ export interface ListAccountsResponse {
   accounts?: AccountList | undefined;
 }
 export interface ListProvidersEntitlementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** The token for fetching the next page. */
@@ -276,6 +290,8 @@ export interface ListEntitlementsResponse {
   entitlements?: EntitlementList | undefined;
 }
 export interface PatchProvidersEntitlementsRequest extends Omit<Entitlement, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the entitlement to update. */
   name: string;
   /** The update mask that applies to the resource. See the [FieldMask definition] (https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask) for more details. */
@@ -289,6 +305,8 @@ export interface RejectEntitlementPlanChangeRequest {
   pendingPlanName?: string | undefined;
 }
 export interface RejectPlanChangeProvidersEntitlementsRequest extends RejectEntitlementPlanChangeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement. */
   name: string;
 }
@@ -300,6 +318,8 @@ export interface RejectAccountRequest {
   approvalName?: string | undefined;
 }
 export interface RejectProvidersAccountsRequest extends RejectAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account. */
   name: string;
 }
@@ -309,12 +329,16 @@ export interface RejectEntitlementRequest {
   reason?: string | undefined;
 }
 export interface RejectProvidersEntitlementsRequest extends RejectEntitlementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the entitlement. */
   name: string;
 }
 /** Request message for PartnerProcurementService.ResetAccount. */
 export interface ResetAccountRequest {}
 export interface ResetProvidersAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account. */
   name: string;
   /** Request body */
@@ -326,6 +350,8 @@ export interface SuspendEntitlementRequest {
   reason?: string | undefined;
 }
 export interface SuspendProvidersEntitlementsRequest extends SuspendEntitlementRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the entitlement to suspend. */
   name: string;
 }
@@ -613,6 +639,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -643,6 +670,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(71, __c17, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -670,6 +698,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(8, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -696,6 +725,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(12, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -715,6 +745,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(20, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -742,6 +773,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(36, __c9, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -761,6 +793,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(20, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -786,6 +819,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(32, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -819,6 +853,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(40, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -851,6 +886,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(48, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -868,6 +904,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -919,6 +956,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -980,6 +1018,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),

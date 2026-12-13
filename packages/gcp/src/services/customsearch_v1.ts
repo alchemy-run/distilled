@@ -92,6 +92,8 @@ export type ListCseImgTypeEnum =
 export type ListCseSearchTypeEnum = "searchTypeUndefined" | "image";
 export type ListCseSiteSearchFilterEnum = "siteSearchFilterUndefined" | "e" | "i";
 export interface ListCseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Returns images of a specified size. Acceptable values are: * `"huge"` * `"icon"` * `"large"` * `"medium"` * `"small"` * `"xlarge"` * `"xxlarge"` */
   imgSize?: ListCseImgSizeEnum | (string & {}) | undefined;
   /** Identifies a word or phrase that should not appear in any documents in the search results. */
@@ -569,6 +571,8 @@ export type ListCseSiterestrictImgDominantColorEnum =
   | "white"
   | "yellow";
 export interface ListCseSiterestrictRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Restricts results to files of a specified extension. A list of file types indexable by Google can be found in Search Console [Help Center](https://support.google.com/webmasters/answer/35287). */
   fileType?: string | undefined;
   /** Sets the user interface language. * Explicitly setting this parameter improves the performance and the quality of your search results. * See the [Interface Languages](https://developers.google.com/custom-search/docs/json_api_reference#wsInterfaceLanguages) section of [Internationalizing Queries and Results Presentation](https://developers.google.com/custom-search/docs/json_api_reference#wsInternationalizing) for more information, and [Supported Interface Languages](https://developers.google.com/custom-search/docs/json_api_reference#interfaceLanguages) for a list of supported languages. */
@@ -674,6 +678,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           imgSize: S.optional(S.String.pipe(T.Query())),
           excludeTerms: S.optional(S.String.pipe(T.Query())),
           highRange: S.optional(S.String.pipe(T.Query())),
@@ -977,6 +982,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fileType: S.optional(S.String.pipe(T.Query())),
           hl: S.optional(S.String.pipe(T.Query())),
           dateRestrict: S.optional(S.String.pipe(T.Query())),

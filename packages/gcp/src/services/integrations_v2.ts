@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface ExecuteProjectsLocationsIntegrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. */
   requestId?: string | undefined;
   /** Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked. */
@@ -261,6 +263,8 @@ export interface GoogleCloudIntegrationsV2DuetGenerateIntegrationBranchRequest {
   integrationBranchRequest?: GoogleCloudIntegrationsV2DuetIntegrationBranchRequest | undefined;
 }
 export interface GenerateIntegrationBranchProjectsLocationsIntegrationsRequest extends GoogleCloudIntegrationsV2DuetGenerateIntegrationBranchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project}/locations/{location}/integrations/{integration}` */
   parent: string;
 }
@@ -405,6 +409,8 @@ export interface GoogleCloudIntegrationsV2DuetGenerateIntegrationDocumentRequest
   integrationDocumentRequest?: GoogleCloudIntegrationsV2DuetIntegrationDocumentRequest | undefined;
 }
 export interface GenerateIntegrationDocumentProjectsLocationsIntegrationsRequest extends GoogleCloudIntegrationsV2DuetGenerateIntegrationDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project}/locations/{location}/integrations/{integration}` */
   parent: string;
 }
@@ -421,6 +427,8 @@ export interface GoogleCloudIntegrationsV2DuetGenerateIntegrationRequest {
   copilotEnabled?: boolean | undefined;
 }
 export interface GenerateIntegrationProjectsLocationsRequest extends GoogleCloudIntegrationsV2DuetGenerateIntegrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location in which the integration will be generated. Format: `projects/{project}/locations/{location}` */
   parent: string;
 }
@@ -461,6 +469,8 @@ export interface GoogleCloudIntegrationsV2DuetGenerateJavascriptRequest {
   prompt?: string | undefined;
 }
 export interface GenerateJavascriptProjectsLocationsIntegrationsRequest extends GoogleCloudIntegrationsV2DuetGenerateJavascriptRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project}/locations/{location}/integrations/{integration}` */
   parent: string;
 }
@@ -481,6 +491,8 @@ export interface GoogleCloudIntegrationsV2DuetGenerateJavascriptResponse {
   recommendations?: GoogleCloudIntegrationsV2DuetJavascriptRecommendationList | undefined;
 }
 export interface GetProjectsLocationsIntegrationsExecutionsTaskExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The TaskExecution to retrieve. Format: projects/{project}/locations/{location}/integrations/{integration}/executions/{execution}/taskExecutions/{task_execution} */
   name: string;
 }
@@ -546,6 +558,8 @@ export interface GoogleCloudIntegrationsV2TaskExecution {
   taskExecutionDetails?: GoogleCloudIntegrationsV2TaskExecutionDetailsList | undefined;
 }
 export interface ListProjectsLocationsIntegrationsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The token returned in the previous response. */
   pageToken?: string | undefined;
   /** Optional. The size of entries in the response. */
@@ -660,6 +674,8 @@ export interface GoogleCloudIntegrationsV2DuetRecommendTasksRequest {
   replaceTaskRequest?: GoogleCloudIntegrationsV2DuetReplaceTaskRequest | undefined;
 }
 export interface RecommendTasksProjectsLocationsIntegrationsRequest extends GoogleCloudIntegrationsV2DuetRecommendTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Format: `projects/{project}/locations/{location}/integrations/{integration}` */
   parent: string;
 }
@@ -686,6 +702,8 @@ export interface GoogleCloudIntegrationsV2DuetRecommendTasksResponse {
   taskResponseStatuses?: GoogleCloudIntegrationsV2DuetTaskResponseStatusList | undefined;
 }
 export interface ScheduleProjectsLocationsIntegrationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The integration resource name. */
   parent: string;
   /** Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked */
@@ -696,6 +714,8 @@ export interface ScheduleProjectsLocationsIntegrationsRequest {
   scheduleTime?: string | undefined;
 }
 export interface TroubleshootProjectsLocationsIntegrationsExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Execution resource name. Format: `projects/{project}/locations/{location}/integrations/{integration}/executions/{execution_id}` */
   name: string;
 }
@@ -981,6 +1001,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1066,6 +1087,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(18, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1100,6 +1122,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           triggerId: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
@@ -1119,6 +1142,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1145,6 +1169,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           triggerId: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1200,6 +1225,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(113, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1353,6 +1379,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(177, __c11, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1463,6 +1490,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(208, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1515,6 +1543,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(225, __c14, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1548,6 +1577,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

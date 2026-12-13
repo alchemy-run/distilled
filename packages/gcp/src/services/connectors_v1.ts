@@ -87,6 +87,8 @@ export class NotFound
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -592,6 +594,8 @@ export interface Connection {
   serviceDirectory?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRequest extends Connection {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier to assign to the Connection. Must be unique within scope of the parent resource. */
   connectionId?: string | undefined;
   /** Required. Parent resource of the Connection, of the form: `projects/*\/locations/*` */
@@ -830,6 +834,8 @@ export interface EndUserAuthentication {
   labels?: StringList | undefined;
 }
 export interface CreateProjectsLocationsConnectionsEndUserAuthenticationsRequest extends EndUserAuthentication {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the EndUserAuthentication, of the form: `projects/*\/locations/*\/connections/*` */
   parent: string;
   /** Required. Identifier to assign to the EndUserAuthentication. Must be unique within scope of the parent resource. */
@@ -925,6 +931,8 @@ export interface EventSubscription {
   subscriberLink?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsEventSubscriptionsRequest extends EventSubscription {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the EventSubscription, of the form: `projects/*\/locations/*\/connections/*` */
   parent: string;
   /** Required. Identifier to assign to the Event Subscription. Must be unique within scope of the parent resource. */
@@ -961,6 +969,8 @@ export interface EndpointAttachment {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsEndpointAttachmentsRequest extends EndpointAttachment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier to assign to the EndpointAttachment. Must be unique within scope of the parent resource. The regex is: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
   endpointAttachmentId?: string | undefined;
   /** Required. Parent resource of the EndpointAttachment, of the form: `projects/*\/locations/*` */
@@ -999,6 +1009,8 @@ export interface CustomConnector {
   activeConnectorVersions?: StringList | undefined;
 }
 export interface CreateProjectsLocationsGlobalCustomConnectorsRequest extends CustomConnector {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier to assign to the CreateCustomConnector. Must be unique within scope of the parent resource. */
   customConnectorId?: string | undefined;
   /** Required. Parent resource of the CreateCustomConnector, of the form: `projects/{project}/locations/*` */
@@ -1268,6 +1280,8 @@ export interface CustomConnectorVersion {
   specServerUrls?: StringList | undefined;
 }
 export interface CreateProjectsLocationsGlobalCustomConnectorsCustomConnectorVersionsRequest extends CustomConnectorVersion {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the CreateCustomConnector, of the form: `projects/{project}/locations/{location}/customConnectors/{custom_connector}` */
   parent: string;
   /** Required. Identifier to assign to the CreateCustomConnectorVersion. Must be unique within scope of the parent resource. */
@@ -1293,50 +1307,70 @@ export interface ManagedZone {
   createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsGlobalManagedZonesRequest extends ManagedZone {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier to assign to the ManagedZone. Must be unique within scope of the parent resource. */
   managedZoneId?: string | undefined;
   /** Required. Parent resource of the ManagedZone, of the form: `projects/*\/locations/global` */
   parent: string;
 }
 export interface DeleteProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, any child EndUserAuthentication/EventSubscription resources will also be deleted. Otherwise, the request will fail if the connection has any children. Followed the best practice from https://aip.dev/135#cascading-delete */
   force?: boolean | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/connections/*` */
   name: string;
 }
 export interface DeleteProjectsLocationsConnectionsEndUserAuthenticationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/connections/*\/endUserAuthentication/*` */
   name: string;
 }
 export interface DeleteProjectsLocationsConnectionsEventSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/connections/*\/eventsubscriptions/*` */
   name: string;
 }
 export interface DeleteProjectsLocationsCustomConnectorsCustomConnectorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/{project}/locations/{location}/customConnectors/{custom_connector}/customConnectorVersions/{custom_connector_version}` */
   name: string;
 }
 export interface DeleteProjectsLocationsEndpointAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/endpointAttachments/*` */
   name: string;
 }
 export interface DeleteProjectsLocationsGlobalCustomConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to true, any customConnectorVersion which is a child resource will also be deleted. https://aip.dev/135#cascading-delete */
   force?: boolean | undefined;
   /** Required. Resource name of the form: `projects/{project}/locations/{location}/customConnectors/{connector}` */
   name: string;
 }
 export interface DeleteProjectsLocationsGlobalManagedZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/global/managedZones/*` */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 /** Request message for ConnectorsService.DeprecateCustomConnectorVersion */
 export type DeprecateCustomConnectorVersionRequest = CancelOperationRequest;
 export interface DeprecateProjectsLocationsCustomConnectorsCustomConnectorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/{project}/locations/{location}/customConnectors/{custom_connector}/customConnectorVersions/{custom_connector_version}` */
   name: string;
   /** Request body */
@@ -1348,6 +1382,8 @@ export type FetchAuthSchemaProjectsLocationsProvidersConnectorsVersionsViewEnum 
   | "JSON_SCHEMA"
   | "EUA_SCHEMA";
 export interface FetchAuthSchemaProjectsLocationsProvidersConnectorsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. View of the AuthSchema. The default value is BASIC. */
   view?:
     | FetchAuthSchemaProjectsLocationsProvidersConnectorsVersionsViewEnum
@@ -1454,6 +1490,8 @@ export interface FetchConnectionToolspecOverrideRequest {
   toolNames?: ToolNameList | undefined;
 }
 export interface FetchToolspecOverrideProjectsLocationsConnectionsRequest extends FetchConnectionToolspecOverrideRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection} */
   name: string;
 }
@@ -1476,6 +1514,8 @@ export interface FetchConnectionToolspecOverrideResponse {
 /** Request message for GenerateConnectionToolspecOverride API. */
 export type GenerateConnectionToolspecOverrideRequest = FetchConnectionToolspecOverrideRequest;
 export interface GenerateToolspecOverrideProjectsLocationsConnectionsRequest extends FetchConnectionToolspecOverrideRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection} */
   name: string;
 }
@@ -1485,12 +1525,16 @@ export interface GenerateConnectionToolspecOverrideResponse {
   toolspecOverride?: ToolspecOverride | undefined;
 }
 export interface GetActionProjectsLocationsConnectionsConnectionSchemaMetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
   name: string;
   /** Required. Id of the action. */
   actionId?: string | undefined;
 }
 export interface GetConnectionSchemaMetadataProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Connection name Format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
   name: string;
 }
@@ -1521,12 +1565,16 @@ export interface ConnectionSchemaMetadata {
   name?: string | undefined;
 }
 export interface GetEntityTypeProjectsLocationsConnectionsConnectionSchemaMetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Id of the entity type. */
   entityId?: string | undefined;
   /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
   name: string;
 }
 export interface GetIamPolicyProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -1586,12 +1634,16 @@ export interface Policy {
   etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -1613,6 +1665,8 @@ export type GetProjectsLocationsConnectionsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/connections/*` */
   name: string;
   /** Specifies which fields of the Connection are returned in the response. Defaults to `BASIC` view. */
@@ -1623,12 +1677,16 @@ export type GetProjectsLocationsConnectionsEndUserAuthenticationsViewEnum =
   | "BASIC_VIEW"
   | "FULL_VIEW";
 export interface GetProjectsLocationsConnectionsEndUserAuthenticationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. View of the EndUserAuthentication to return. */
   view?: GetProjectsLocationsConnectionsEndUserAuthenticationsViewEnum | (string & {}) | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/connections/*\/EndUserAuthentications/*` */
   name: string;
 }
 export interface GetProjectsLocationsConnectionsEventSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/connections/*\/eventSubscriptions/*` */
   name: string;
 }
@@ -1637,28 +1695,40 @@ export type GetProjectsLocationsEndpointAttachmentsViewEnum =
   | "ENDPOINT_ATTACHMENT_VIEW_BASIC"
   | "ENDPOINT_ATTACHMENT_VIEW_FULL";
 export interface GetProjectsLocationsEndpointAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/endpointAttachments/*` */
   name: string;
   /** Optional. Specifies which fields of the EndpointAttachment are returned in the response. Defaults to `ENDPOINT_ATTACHMENT_VIEW_BASIC` view. */
   view?: GetProjectsLocationsEndpointAttachmentsViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsGlobalCustomConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/customConnectors/*` */
   name: string;
 }
 export interface GetProjectsLocationsGlobalCustomConnectorsCustomConnectorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/{location}/customConnectors/*\/customConnectorVersions/*` */
   name: string;
 }
 export interface GetProjectsLocationsGlobalManagedZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/global/managedZones/*` */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/providers/*` Only global location is supported for Provider resource. */
   name: string;
 }
@@ -1693,6 +1763,8 @@ export interface Provider {
   labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsProvidersConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/providers/*\/connectors/*` Only global location is supported for Connector resource. */
   name: string;
 }
@@ -1790,6 +1862,8 @@ export type GetProjectsLocationsProvidersConnectorsVersionsViewEnum =
   | "CONNECTOR_VERSION_VIEW_BASIC"
   | "CONNECTOR_VERSION_VIEW_FULL";
 export interface GetProjectsLocationsProvidersConnectorsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies which fields of the ConnectorVersion are returned in the response. Defaults to `CUSTOMER` view. */
   view?: GetProjectsLocationsProvidersConnectorsVersionsViewEnum | (string & {}) | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/providers/*\/connectors/*\/versions/*` Only global location is supported for ConnectorVersion resource. */
@@ -2089,6 +2163,8 @@ export interface ConnectorVersion {
   eventingConfigTemplate?: EventingConfigTemplate | undefined;
 }
 export interface GetProjectsLocationsProvidersConnectorsVersionsEventtypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/providers/*\/connectors/*\/versions/*\/eventtypes/*` Only global location is supported for EventType resource. */
   name: string;
 }
@@ -2112,6 +2188,8 @@ export interface EventType {
   entityType?: string | undefined;
 }
 export interface GetRegionalSettingsProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Regional Settings. */
   name: string;
 }
@@ -2148,6 +2226,8 @@ export interface RegionalSettings {
   client?: string | undefined;
 }
 export interface GetRuntimeConfigProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/runtimeConfig` */
   name: string;
 }
@@ -2183,6 +2263,8 @@ export interface RuntimeConfig {
   controlPlaneSubscription?: string | undefined;
 }
 export interface GetSettingsProjectsLocationsGlobalRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Settings. */
   name: string;
 }
@@ -2201,6 +2283,8 @@ export type ListActionsProjectsLocationsConnectionsConnectionSchemaMetadataViewE
   | "VIEW_UNSPECIFIED"
   | "BASIC";
 export interface ListActionsProjectsLocationsConnectionsConnectionSchemaMetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name format. projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
   name: string;
   /** Specifies which fields are returned in response. Defaults to BASIC view. */
@@ -2524,6 +2608,8 @@ export interface ListenEventRequest {
   payload?: DocumentMap | undefined;
 }
 export interface ListenEventProjectsLocationsConnectionsRequest extends ListenEventRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource path for request. */
   resourcePath: string;
 }
@@ -2533,6 +2619,8 @@ export type ListEntityTypesProjectsLocationsConnectionsConnectionSchemaMetadataV
   | "VIEW_UNSPECIFIED"
   | "BASIC";
 export interface ListEntityTypesProjectsLocationsConnectionsConnectionSchemaMetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Specifies which fields are returned in response. Defaults to BASIC view. */
   view?:
     | ListEntityTypesProjectsLocationsConnectionsConnectionSchemaMetadataViewEnum
@@ -2644,6 +2732,8 @@ export interface ListEntityTypesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** The resource that owns the locations collection, if applicable. */
@@ -2668,6 +2758,8 @@ export type ListProjectsLocationsConnectionsViewEnum =
   | "BASIC"
   | "FULL";
 export interface ListProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the Connection, of the form: `projects/*\/locations/*` */
   parent: string;
   /** Filter. */
@@ -2692,6 +2784,8 @@ export interface ListConnectionsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsConnectionsEndUserAuthenticationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the EndUserAuthentication, of the form: `projects/*\/locations/*\/connections/*` */
   parent: string;
   /** Filter. */
@@ -2714,6 +2808,8 @@ export interface ListEndUserAuthenticationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsConnectionsEventSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order by parameters. */
   orderBy?: string | undefined;
   /** Page token. */
@@ -2736,6 +2832,8 @@ export interface ListEventSubscriptionsResponse {
   eventSubscriptions?: EventSubscriptionList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRuntimeActionSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page size. */
   pageSize?: number | undefined;
   /** Page token. */
@@ -2755,6 +2853,8 @@ export interface ListRuntimeActionSchemasResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConnectionsRuntimeEntitySchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of RuntimeEntitySchema Format: projects/{project}/locations/{location}/connections/{connection} */
   parent: string;
   /** Required. Filter Format: entity="{entityId}" Only entity field is supported with literal equality operator. Accepted filter example: entity="Order" Wildcards are not supported in the filter currently. */
@@ -2776,6 +2876,8 @@ export type ListProjectsLocationsEndpointAttachmentsViewEnum =
   | "ENDPOINT_ATTACHMENT_VIEW_BASIC"
   | "ENDPOINT_ATTACHMENT_VIEW_FULL";
 export interface ListProjectsLocationsEndpointAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies which fields of the EndpointAttachment are returned in the response. Defaults to `ENDPOINT_ATTACHMENT_VIEW_BASIC` view. */
   view?: ListProjectsLocationsEndpointAttachmentsViewEnum | (string & {}) | undefined;
   /** Page size. */
@@ -2800,6 +2902,8 @@ export interface ListEndpointAttachmentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGlobalCustomConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the custom connectors, of the form: `projects/*\/locations/*` Only global location is supported for CustomConnector resource. */
   parent: string;
   /** Filter string. */
@@ -2820,6 +2924,8 @@ export interface ListCustomConnectorsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGlobalCustomConnectorsCustomConnectorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the connectors, of the form: `projects/*\/locations/{location}/customConnectors/*\/customConnectorVersions/*` */
   parent: string;
   /** Page size. */
@@ -2838,6 +2944,8 @@ export interface ListCustomConnectorVersionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGlobalManagedZonesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page token. */
   pageToken?: string | undefined;
   /** Order by parameters. */
@@ -2862,6 +2970,8 @@ export interface ListManagedZonesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
@@ -2884,6 +2994,8 @@ export interface ListOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the API, of the form: `projects/*\/locations/*` Only global location is supported for Provider resource. */
   parent: string;
   /** Page size. */
@@ -2902,6 +3014,8 @@ export interface ListProvidersResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsProvidersConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page size. */
   pageSize?: number | undefined;
   /** Required. Parent resource of the connectors, of the form: `projects/*\/locations/*\/providers/*` Only global location is supported for Connector resource. */
@@ -2926,6 +3040,8 @@ export type ListProjectsLocationsProvidersConnectorsVersionsViewEnum =
   | "CONNECTOR_VERSION_VIEW_BASIC"
   | "CONNECTOR_VERSION_VIEW_FULL";
 export interface ListProjectsLocationsProvidersConnectorsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page token. */
   pageToken?: string | undefined;
   parent: string;
@@ -2945,6 +3061,8 @@ export interface ListConnectorVersionsResponse {
   connectorVersions?: ConnectorVersionList | undefined;
 }
 export interface ListProjectsLocationsProvidersConnectorsVersionsEventtypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the connectors, of the form: `projects/*\/locations/*\/providers/*\/connectors/*\/versions/*` Only global location is supported for EventType resource. */
   parent: string;
   /** Page token. */
@@ -2966,6 +3084,8 @@ export interface ModifyConnectionToolspecOverrideRequest {
   toolspecOverride?: ToolspecOverride | undefined;
 }
 export interface ModifyToolspecOverrideProjectsLocationsConnectionsRequest extends ModifyConnectionToolspecOverrideRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection} */
   name: string;
 }
@@ -2975,6 +3095,8 @@ export interface ModifyConnectionToolspecOverrideResponse {
   toolspecOverrides?: ToolspecOverride | undefined;
 }
 export interface PatchProjectsLocationsConnectionsRequest extends Omit<Connection, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. Fields are specified relative to the connection. A field will be overwritten if it is in the mask. The field mask must not be empty, and it must not contain fields that are immutable or only set by the server. You can modify only the fields listed below. To lock/unlock a connection: * `lock_config` To suspend/resume a connection: * `suspended` To update the connection details: * `description` * `labels` * `connector_version` * `config_variables` * `auth_config` * `destination_configs` * `node_config` * `log_config` * `ssl_config` * `eventing_enablement_type` * `eventing_config` * `auth_override_enabled` * `async_operations_enabled` */
   updateMask?: string | undefined;
   /** Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
@@ -2984,6 +3106,8 @@ export interface PatchProjectsLocationsConnectionsEndUserAuthenticationsRequest 
   EndUserAuthentication,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier. Resource name of the EndUserAuthentication. Format: projects/{project}/locations/{location}/connections/{connection}/endUserAuthentications/{end_user_authentication} */
   name: string;
   /** Required. The list of fields to update. A field will be overwritten if it is in the mask. You can modify only the fields listed below. To update the EndUserAuthentication details: * `notify_endpoint_destination` */
@@ -2993,6 +3117,8 @@ export interface PatchProjectsLocationsConnectionsEventSubscriptionsRequest exte
   EventSubscription,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. Fields are specified relative to the Subscription. A field will be overwritten if it is in the mask. You can modify only the fields listed below. To update the EventSubscription details: * `serviceAccount` */
   updateMask?: string | undefined;
   /** Required. Identifier. Resource name of the EventSubscription. Format: projects/{project}/locations/{location}/connections/{connection}/eventSubscriptions/{event_subscription} */
@@ -3002,6 +3128,8 @@ export interface PatchProjectsLocationsEndpointAttachmentsRequest extends Omit<
   EndpointAttachment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. Fields are specified relative to the endpointAttachment. A field will be overwritten if it is in the mask. You can modify only the fields listed below. To update the endpointAttachment details: * `description` * `labels` */
   updateMask?: string | undefined;
   /** Identifier. Resource name of the Endpoint Attachment. Format: projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment} */
@@ -3011,12 +3139,16 @@ export interface PatchProjectsLocationsGlobalCustomConnectorsRequest extends Omi
   CustomConnector,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the Connector resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. Set the mask as "*" for full replacement, which means all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of the CustomConnector. Format: projects/{project}/locations/{location}/customConnectors/{connector} */
   name: string;
 }
 export interface PatchProjectsLocationsGlobalManagedZonesRequest extends Omit<ManagedZone, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. Fields are specified relative to the managedZone. A field will be overwritten if it is in the mask. You can modify only the fields listed below. To update the managedZone details: * `description` * `labels` * `target_project` * `target_network` */
   updateMask?: string | undefined;
   /** Identifier. Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone} */
@@ -3028,12 +3160,16 @@ export interface PublishCustomConnectorVersionRequest {
   partnerMetadata?: PartnerMetadata | undefined;
 }
 export interface PublishProjectsLocationsCustomConnectorsCustomConnectorVersionsRequest extends PublishCustomConnectorVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/{project}/locations/{location}/customConnectors/{custom_connector}/customConnectorVersions/{custom_connector_version}` */
   name: string;
 }
 /** Request message for ConnectorsService.RefreshConnectionSchemaMetadata. */
 export type RefreshConnectionSchemaMetadataRequest = CancelOperationRequest;
 export interface RefreshProjectsLocationsConnectionsConnectionSchemaMetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name. Format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
   name: string;
   /** Request body */
@@ -3042,6 +3178,8 @@ export interface RefreshProjectsLocationsConnectionsConnectionSchemaMetadataRequ
 /** Request message for RemoveConnectionToolspecOverride API. */
 export type RemoveConnectionToolspecOverrideRequest = CancelOperationRequest;
 export interface RemoveToolspecOverrideProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection} */
   name: string;
   /** Request body */
@@ -3050,6 +3188,8 @@ export interface RemoveToolspecOverrideProjectsLocationsConnectionsRequest {
 /** Request message for ConnectorsService.RepairEventing */
 export type RepairEventingRequest = CancelOperationRequest;
 export interface RepairEventingProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/connections/*` */
   name: string;
   /** Request body */
@@ -3058,12 +3198,16 @@ export interface RepairEventingProjectsLocationsConnectionsRequest {
 /** Request message for ConnectorsService.RefreshEventSubscription */
 export type RetryEventSubscriptionRequest = CancelOperationRequest;
 export interface RetryProjectsLocationsConnectionsEventSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/connections/*\/eventSubscriptions/*` */
   name: string;
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
 export interface SearchProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent resource of the Connection, of the form: `projects/*\/locations/*\/connections` */
   name: string;
   /** Optional. page_token */
@@ -3100,10 +3244,14 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsConnectionsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsProvidersRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -3113,6 +3261,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsConnectionsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -3122,6 +3272,8 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsProvidersRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -3129,12 +3281,16 @@ export interface UpdateRegionalSettingsProjectsLocationsRequest extends Omit<
   RegionalSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
   /** Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/regionalSettings */
   name: string;
 }
 export interface UpdateSettingsProjectsLocationsGlobalRequest extends Omit<Settings, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
   /** Output only. Resource name of the Connection. Format: projects/{project}/locations/global/settings} */
@@ -3155,6 +3311,8 @@ export interface ValidateCustomConnectorSpecRequest {
   specLocation?: string | undefined;
 }
 export interface ValidateCustomConnectorSpecProjectsLocationsCustomConnectorsRequest extends ValidateCustomConnectorSpecRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Location at which the custom connector is being created. */
   parent: string;
 }
@@ -3166,6 +3324,8 @@ export interface ValidateCustomConnectorSpecResponse {
 /** Request message for ConnectorsService.WithdrawCustomConnectorVersion */
 export type WithdrawCustomConnectorVersionRequest = CancelOperationRequest;
 export interface WithdrawProjectsLocationsCustomConnectorsCustomConnectorVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the form: `projects/{project}/locations/{location}/customConnectors/{custom_connector}/customConnectorVersions/{custom_connector_version}` */
   name: string;
   /** Request body */
@@ -5076,6 +5236,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(65, __c2, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             customConnectorVersionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5275,6 +5436,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(160, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             managedZoneId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -5310,6 +5472,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5327,6 +5490,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5343,6 +5507,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5359,6 +5524,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5377,6 +5543,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5393,6 +5560,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5410,6 +5578,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5426,6 +5595,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5442,6 +5612,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5461,6 +5632,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5542,6 +5714,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(546, __c17, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5600,6 +5773,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(546, __c17, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5617,6 +5791,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           actionId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5636,6 +5811,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5664,6 +5840,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           entityId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5683,6 +5860,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -5750,6 +5928,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -5767,6 +5946,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5797,6 +5977,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5814,6 +5995,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -5831,6 +6013,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5847,6 +6030,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5864,6 +6048,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5880,6 +6065,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5898,6 +6084,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5914,6 +6101,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5930,6 +6118,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5965,6 +6154,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6028,6 +6218,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6051,6 +6242,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -6245,6 +6437,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6280,6 +6473,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6324,6 +6518,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6355,6 +6550,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6384,6 +6580,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6538,6 +6735,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourcePath: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6555,6 +6753,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -6619,6 +6818,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(2208, __c69, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6648,6 +6848,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6681,6 +6882,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(2067, __c64, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             connectionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -7116,6 +7318,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7146,6 +7349,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7176,6 +7380,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           schemaAsString: S.optional(S.Boolean.pipe(T.Query())),
@@ -7203,6 +7408,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7229,6 +7435,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7260,6 +7467,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7289,6 +7497,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7319,6 +7528,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -7350,6 +7560,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7380,6 +7591,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7410,6 +7622,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(2766, __c86, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             endUserAuthenticationId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7592,6 +7805,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7621,6 +7835,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7650,6 +7865,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7681,6 +7897,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(577, __c18, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7706,6 +7923,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(2067, __c64, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7726,6 +7944,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(2766, __c86, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7746,6 +7965,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(3171, __c99, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7766,6 +7986,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(3616, __c113, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7786,6 +8007,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3808, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7806,6 +8028,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(160, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7826,6 +8049,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(3171, __c99, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             eventSubscriptionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7897,6 +8121,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(3200, __c100, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7916,6 +8141,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7935,6 +8161,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7952,6 +8179,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7969,6 +8197,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7986,6 +8215,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
@@ -8025,6 +8255,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(3424, __c107, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8055,6 +8286,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(3424, __c107, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8074,6 +8306,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8103,6 +8336,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8122,6 +8356,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(3616, __c113, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             endpointAttachmentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -8160,6 +8395,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(1506, __c47, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8180,6 +8416,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(1600, __c50, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -8208,6 +8445,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(3712, __c116, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8233,6 +8471,7 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -8254,6 +8493,7 @@ function __c118(j: number): any {
         S.Extend(
           __S(3808, __c119, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customConnectorId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),

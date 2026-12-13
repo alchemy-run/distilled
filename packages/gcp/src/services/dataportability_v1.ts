@@ -93,7 +93,10 @@ export interface ArchiveInitiatePortabilityRequest {
   /** Optional. The timestamp that represents the end point for the data you are exporting. If the end_time is not specified in the InitiatePortabilityArchiveRequest, this field is set to the latest available data. */
   endTime?: string | undefined;
 }
-export interface ArchiveInitiatePortabilityRequest_ extends ArchiveInitiatePortabilityRequest {}
+export interface ArchiveInitiatePortabilityRequest_ extends ArchiveInitiatePortabilityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type ArchiveInitiatePortabilityResponseAccessTypeEnum =
   | "ACCESS_TYPE_UNSPECIFIED"
   | "ACCESS_TYPE_ONE_TIME"
@@ -108,6 +111,8 @@ export interface ArchiveInitiatePortabilityResponse {
 /** Request to cancel a Portability Archive job. */
 export interface CancelPortabilityArchiveRequest {}
 export interface CancelArchiveJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Archive job ID you're canceling. This is returned by the InitiatePortabilityArchive response. The format is: archiveJobs/{archive_job}. Canceling is only executed if the job is in progress. */
   name: string;
   /** Request body */
@@ -118,6 +123,8 @@ export interface CancelPortabilityArchiveResponse {}
 /** Request to check the token's access type. All required information is derived from the attached OAuth token. */
 export type CheckAccessTypeRequest = CancelPortabilityArchiveRequest;
 export interface CheckAccessTypeRequest_ {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Request body */
   body?: CancelPortabilityArchiveRequest | undefined;
 }
@@ -129,6 +136,8 @@ export interface CheckAccessTypeResponse {
   oneTimeResources?: StringList | undefined;
 }
 export interface GetPortabilityArchiveStateArchiveJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The archive job ID that is returned when you request the state of the job. The format is: archiveJobs/{archive_job}/portabilityArchiveState. archive_job is the job ID returned by the InitiatePortabilityArchiveResponse. */
   name: string;
 }
@@ -154,6 +163,8 @@ export interface PortabilityArchiveState {
 /** Request to reset exhausted OAuth scopes. */
 export type ResetAuthorizationRequest = CancelPortabilityArchiveRequest;
 export interface ResetAuthorizationRequest_ {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Request body */
   body?: CancelPortabilityArchiveRequest | undefined;
 }
@@ -162,6 +173,8 @@ export interface Empty {}
 /** Request to retry a failed Portability Archive job. */
 export type RetryPortabilityArchiveRequest = CancelPortabilityArchiveRequest;
 export interface RetryArchiveJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Archive job ID you're retrying. This is returned by the InitiatePortabilityArchiveResponse. Retrying is only executed if the initial job failed. */
   name: string;
   /** Request body */
@@ -298,7 +311,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "ArchiveInitiatePortabilityRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(0, __c0, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(0, __c0, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/portabilityArchive:initiate",
@@ -326,6 +344,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(12, __c3, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -351,6 +370,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           body: S.optional(__S(12, __c3, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -374,6 +394,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -400,6 +421,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           body: S.optional(__S(12, __c3, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -416,6 +438,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(12, __c3, 0).pipe(T.HttpBody())),
         }).pipe(

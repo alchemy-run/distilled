@@ -85,6 +85,8 @@ export class NotFound
   ) {}
 
 export interface AuditAdvertisersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser to audit. */
   advertiserId: string;
   /** Optional. The specific fields to return. If no mask is specified, all fields in the response proto will be filled. Valid values are: * usedLineItemsCount * usedInsertionOrdersCount * usedCampaignsCount * channelsCount * negativelyTargetedChannelsCount * negativeKeywordListsCount * adGroupCriteriaCount * campaignCriteriaCount */
@@ -154,6 +156,8 @@ export interface BulkCreateAdAssetsRequest {
   adAssets?: AdAssetList | undefined;
 }
 export interface BulkCreateAdvertisersAdAssetsRequest extends BulkCreateAdAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser these ad assets belong to. */
   advertiserId: string;
 }
@@ -186,6 +190,8 @@ export interface BulkEditAdvertisersChannelsSitesRequest extends Omit<
   BulkEditSitesRequest,
   "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent channel to which the sites belong. */
   channelId: string;
   /** The ID of the advertiser that owns the parent channel. */
@@ -214,6 +220,8 @@ export interface BulkEditAssignedLocationsRequest {
   createdAssignedLocations?: AssignedLocationList | undefined;
 }
 export interface BulkEditAdvertisersLocationListsAssignedLocationsRequest extends BulkEditAssignedLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the DV360 advertiser to which the location list belongs. */
   advertiserId: string;
   /** Required. The ID of the location list to which these assignments are assigned. */
@@ -239,6 +247,8 @@ export interface BulkEditNegativeKeywordsRequest {
   deletedNegativeKeywords?: StringList | undefined;
 }
 export interface BulkEditAdvertisersNegativeKeywordListsNegativeKeywordsRequest extends BulkEditNegativeKeywordsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent negative keyword list to which the negative keywords belong. */
   negativeKeywordListId: string;
   /** Required. The ID of the DV360 advertiser to which the parent negative keyword list belongs. */
@@ -1957,6 +1967,8 @@ export interface BulkEditAdGroupAssignedTargetingOptionsRequest {
   deleteRequests?: DeleteAssignedTargetingOptionsRequestList | undefined;
 }
 export interface BulkEditAssignedTargetingOptionsAdvertisersAdGroupsRequest extends BulkEditAdGroupAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser the ad groups belong to. */
   advertiserId: string;
 }
@@ -1991,6 +2003,8 @@ export interface BulkEditAssignedTargetingOptionsRequest {
   deleteRequests?: DeleteAssignedTargetingOptionsRequestList | undefined;
 }
 export interface BulkEditAssignedTargetingOptionsAdvertisersLineItemsRequest extends BulkEditAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser the line items belong to. */
   advertiserId: string;
 }
@@ -2035,6 +2049,8 @@ export interface BulkEditAssignedUserRolesRequest {
   deletedAssignedUserRoles?: StringList | undefined;
 }
 export interface BulkEditAssignedUserRolesUsersRequest extends BulkEditAssignedUserRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the user to which the assigned user roles belong. */
   userId: string;
 }
@@ -2064,6 +2080,8 @@ export interface BulkEditAssignedInventorySourcesRequest {
   createdAssignedInventorySources?: AssignedInventorySourceList | undefined;
 }
 export interface BulkEditInventorySourceGroupsAssignedInventorySourcesRequest extends BulkEditAssignedInventorySourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the inventory source group to which the assignments are assigned. */
   inventorySourceGroupId: string;
 }
@@ -2076,12 +2094,16 @@ export interface BulkEditPartnersChannelsSitesRequest extends Omit<
   BulkEditSitesRequest,
   "partnerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent channel to which the sites belong. */
   channelId: string;
   /** The ID of the partner that owns the parent channel. */
   partnerId: string;
 }
 export interface BulkListAssignedTargetingOptionsAdvertisersAdGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field by which to sort the list. Acceptable values are: * `adGroupId` (default) * `assignedTargetingOption.targetingType` The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `targetingType desc`. */
   orderBy?: string | undefined;
   /** Optional. A token that lets the client fetch the next page of results. Typically, this is the value of next_page_token returned from the previous call to the `BulkListAdGroupAssignedTargetingOptions` method. If not specified, the first page of results will be returned. */
@@ -2110,6 +2132,8 @@ export interface BulkListAdGroupAssignedTargetingOptionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface BulkListAssignedTargetingOptionsAdvertisersLineItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token that lets the client fetch the next page of results. Typically, this is the value of next_page_token returned from the previous call to the `BulkListAssignedTargetingOptions` method. If not specified, the first page of results will be returned. */
   pageToken?: string | undefined;
   /** Field by which to sort the list. Acceptable values are: * `lineItemId` (default) * `assignedTargetingOption.targetingType` The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `targetingType desc`. */
@@ -2741,6 +2765,8 @@ export interface BulkUpdateLineItemsRequest {
   lineItemIds?: StringList | undefined;
 }
 export interface BulkUpdateAdvertisersLineItemsRequest extends BulkUpdateLineItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this line item belongs to. */
   advertiserId: string;
 }
@@ -2889,13 +2915,18 @@ export interface Advertiser {
   /** Required. General settings of the advertiser. */
   generalConfig?: AdvertiserGeneralConfig | undefined;
 }
-export interface CreateAdvertisersRequest extends Advertiser {}
+export interface CreateAdvertisersRequest extends Advertiser {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A request message for CreateAdAsset. */
 export interface CreateAdAssetRequest {
   /** Required. The ad asset to create. Only supports assets of AdAssetType `AD_ASSET_TYPE_YOUTUBE_VIDEO`. */
   adAsset?: AdAsset | undefined;
 }
 export interface CreateAdvertisersAdAssetsRequest extends CreateAdAssetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this ad asset belongs to. */
   advertiserId: string;
 }
@@ -3576,6 +3607,8 @@ export interface AdGroupAd {
   inStreamAd?: InStreamAd | undefined;
 }
 export interface CreateAdvertisersAdGroupAdsRequest extends Omit<AdGroupAd, "advertiserId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the advertiser the ad belongs to. */
   advertiserId: string;
 }
@@ -3699,6 +3732,8 @@ export interface AdGroup {
   advertiserId?: string | undefined;
 }
 export interface CreateAdvertisersAdGroupsRequest extends Omit<AdGroup, "advertiserId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the advertiser the ad group belongs to. */
   advertiserId: string;
 }
@@ -3764,6 +3799,8 @@ export interface CreateAdvertisersAdGroupsTargetingTypesAssignedTargetingOptions
   AssignedTargetingOption,
   "targetingType"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the ad group the assigned targeting option will belong to. */
   adGroupId: string;
   /** Required. The ID of the advertiser the ad group belongs to. */
@@ -3872,6 +3909,8 @@ export interface CreateAdvertisersAdGroupsYoutubeAssetTypesYoutubeAssetAssociati
   YoutubeAssetAssociation,
   "youtubeAssetType"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The type of YouTube asset associated with the resource. */
   youtubeAssetType:
     | CreateAdvertisersAdGroupsYoutubeAssetTypesYoutubeAssetAssociationsYoutubeAssetTypeEnum
@@ -4018,6 +4057,8 @@ export interface Campaign {
   campaignBudgets?: CampaignBudgetList | undefined;
 }
 export interface CreateAdvertisersCampaignsRequest extends Omit<Campaign, "advertiserId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the advertiser the campaign belongs to. */
   advertiserId: string;
 }
@@ -4042,12 +4083,16 @@ export interface CreateAdvertisersChannelsRequest extends Omit<
   Channel,
   "partnerId" | "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the partner that owns the created channel. */
   partnerId?: string | undefined;
   /** The ID of the advertiser that owns the created channel. */
   advertiserId: string;
 }
 export interface CreateAdvertisersChannelsSitesRequest extends Site {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that owns the parent channel. */
   advertiserId: string;
   /** Required. The ID of the parent channel in which the site will be created. */
@@ -4524,6 +4569,8 @@ export interface Creative {
   timerEvents?: TimerEventList | undefined;
 }
 export interface CreateAdvertisersCreativesRequest extends Omit<Creative, "advertiserId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the advertiser the creative belongs to. */
   advertiserId: string;
 }
@@ -4659,10 +4706,14 @@ export interface CreateAdvertisersInsertionOrdersRequest extends Omit<
   InsertionOrder,
   "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the advertiser the insertion order belongs to. */
   advertiserId: string;
 }
 export interface CreateAdvertisersLineItemsRequest extends Omit<LineItem, "advertiserId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the advertiser the line item belongs to. */
   advertiserId: string;
 }
@@ -4728,6 +4779,8 @@ export interface CreateAdvertisersLineItemsTargetingTypesAssignedTargetingOption
   AssignedTargetingOption,
   "targetingType"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the line item the assigned targeting option will belong to. */
   lineItemId: string;
   /** Required. The ID of the advertiser the line item belongs to. */
@@ -4746,6 +4799,8 @@ export interface CreateAdvertisersLineItemsYoutubeAssetTypesYoutubeAssetAssociat
   YoutubeAssetAssociation,
   "youtubeAssetType"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The type of YouTube asset associated with the resource. */
   youtubeAssetType:
     | CreateAdvertisersLineItemsYoutubeAssetTypesYoutubeAssetAssociationsYoutubeAssetTypeEnum
@@ -4775,10 +4830,14 @@ export interface LocationList {
   displayName?: string | undefined;
 }
 export interface CreateAdvertisersLocationListsRequest extends Omit<LocationList, "advertiserId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the DV360 advertiser to which the location list belongs. */
   advertiserId: string;
 }
 export interface CreateAdvertisersLocationListsAssignedLocationsRequest extends AssignedLocation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the location list for which the assignment will be created. */
   locationListId: string;
   /** Required. The ID of the DV360 advertiser to which the location list belongs. */
@@ -4801,10 +4860,14 @@ export interface CreateAdvertisersNegativeKeywordListsRequest extends Omit<
   NegativeKeywordList,
   "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the DV360 advertiser to which the negative keyword list will belong. */
   advertiserId: string;
 }
 export interface CreateAdvertisersNegativeKeywordListsNegativeKeywordsRequest extends NegativeKeyword {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent negative keyword list in which the negative keyword will be created. */
   negativeKeywordListId: string;
   /** Required. The ID of the DV360 advertiser to which the parent negative keyword list belongs. */
@@ -4872,6 +4935,8 @@ export interface CreateAdvertisersTargetingTypesAssignedTargetingOptionsRequest 
   AssignedTargetingOption,
   "targetingType"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser. */
   advertiserId: string;
   /** Required. Identifies the type of this assigned targeting option. Supported targeting types: * `TARGETING_TYPE_CHANNEL` * `TARGETING_TYPE_DIGITAL_CONTENT_LABEL_EXCLUSION` * `TARGETING_TYPE_OMID` * `TARGETING_TYPE_SENSITIVE_CATEGORY_EXCLUSION` * `TARGETING_TYPE_KEYWORD` * `TARGETING_TYPE_YOUTUBE_VIDEO` * `TARGETING_TYPE_YOUTUBE_CHANNEL` */
@@ -4945,7 +5010,10 @@ export interface CustomBiddingAlgorithm {
   /** Output only. The details of custom bidding models for each advertiser who has access. This field may only include the details of the queried advertiser if the algorithm [`owner`](/display-video/api/reference/rest/v1/customBiddingAlgorithms#CustomBiddingAlgorithm.FIELDS.oneof_owner) is a partner and is being retrieved using an advertiser [`accessor`](/display-video/api/reference/rest/v1/customBiddingAlgorithms/list#body.QUERY_PARAMETERS.oneof_accessor). */
   modelDetails?: CustomBiddingModelDetailsList | undefined;
 }
-export interface CreateCustomBiddingAlgorithmsRequest extends CustomBiddingAlgorithm {}
+export interface CreateCustomBiddingAlgorithmsRequest extends CustomBiddingAlgorithm {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type CustomBiddingAlgorithmRulesStateEnum = "STATE_UNSPECIFIED" | "ACCEPTED" | "REJECTED";
 /** The reference to the uploaded AlgorithmRules file. Retrieve the location to upload new AlgorithmRules file to using customBiddingAlgorithms.uploadRules. */
 export interface CustomBiddingAlgorithmRulesRef {
@@ -4985,6 +5053,8 @@ export interface CreateCustomBiddingAlgorithmsRulesRequest extends Omit<
   CustomBiddingAlgorithmRules,
   "customBiddingAlgorithmId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the partner that owns the parent custom bidding algorithm. Only this partner will have write access to this rules resource. */
   partnerId?: string | undefined;
   /** Required. The ID of the custom bidding algorithm that owns the rules resource. */
@@ -5042,6 +5112,8 @@ export interface CreateCustomBiddingAlgorithmsScriptsRequest extends Omit<
   CustomBiddingScript,
   "customBiddingAlgorithmId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the custom bidding algorithm that owns the script. */
   customBiddingAlgorithmId: string;
   /** The ID of the advertiser that owns the parent custom bidding algorithm. */
@@ -5192,6 +5264,8 @@ export interface GuaranteedOrder {
   status?: GuaranteedOrderStatus | undefined;
 }
 export interface CreateGuaranteedOrdersRequest extends GuaranteedOrder {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that the request is being made within. */
   advertiserId?: string | undefined;
   /** The ID of the partner that the request is being made within. */
@@ -5207,12 +5281,16 @@ export interface InventorySourceGroup {
   name?: string | undefined;
 }
 export interface CreateInventorySourceGroupsRequest extends InventorySourceGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that owns the inventory source group. The parent partner will not have access to this group. */
   advertiserId?: string | undefined;
   /** The ID of the partner that owns the inventory source group. Only this partner will have write access to this group. Only advertisers to which this group is explicitly shared will have read access to this group. */
   partnerId?: string | undefined;
 }
 export interface CreateInventorySourceGroupsAssignedInventorySourcesRequest extends AssignedInventorySource {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the partner that owns the parent inventory source group. Only this partner will have write access to this assigned inventory source. */
   partnerId?: string | undefined;
   /** Required. The ID of the inventory source group to which the assignment will be assigned. */
@@ -5241,16 +5319,22 @@ export interface LookalikeAudience {
   name?: string | undefined;
 }
 export interface CreateLookalikeAudiencesRequest extends LookalikeAudience {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser under whom the LookalikeAudience will be created. */
   advertiserId?: string | undefined;
 }
 export interface CreatePartnersChannelsRequest extends Omit<Channel, "partnerId" | "advertiserId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that owns the created channel. */
   advertiserId?: string | undefined;
   /** The ID of the partner that owns the created channel. */
   partnerId: string;
 }
 export interface CreatePartnersChannelsSitesRequest extends Site {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the partner that owns the parent channel. */
   partnerId: string;
   /** Required. The ID of the parent channel in which the site will be created. */
@@ -5320,6 +5404,8 @@ export interface CreatePartnersTargetingTypesAssignedTargetingOptionsRequest ext
   AssignedTargetingOption,
   "targetingType"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the partner. */
   partnerId: string;
   /** Required. Identifies the type of this assigned targeting option. Supported targeting types: * `TARGETING_TYPE_CHANNEL` */
@@ -5404,7 +5490,10 @@ export interface CreateSdfDownloadTaskRequest {
   /** Required. The SDF version of the downloaded file. If set to `SDF_VERSION_UNSPECIFIED`, this will default to the version specified by the advertiser or partner identified by `root_id`. An advertiser inherits its SDF version from its partner unless configured otherwise. */
   version?: CreateSdfDownloadTaskRequestVersionEnum | (string & {}) | undefined;
 }
-export interface CreateSdfdownloadtasksRequest extends CreateSdfDownloadTaskRequest {}
+export interface CreateSdfdownloadtasksRequest extends CreateSdfDownloadTaskRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
@@ -5433,20 +5522,29 @@ export interface User {
   /** Output only. The resource name of the user. */
   name?: string | undefined;
 }
-export interface CreateUsersRequest extends User {}
+export interface CreateUsersRequest extends User {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface DeleteAdvertisersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser we need to delete. */
   advertiserId: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteAdvertisersAdGroupAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the ad to delete. */
   adGroupAdId: string;
   /** Required. The ID of the advertiser the ad belongs to. */
   advertiserId: string;
 }
 export interface DeleteAdvertisersAdGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this ad group belongs to. */
   advertiserId: string;
   /** Required. The ID of the ad group to delete. */
@@ -5511,6 +5609,8 @@ export type DeleteAdvertisersAdGroupsTargetingTypesAssignedTargetingOptionsTarge
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface DeleteAdvertisersAdGroupsTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the ad group the assigned targeting option belongs to. */
   adGroupId: string;
   /** Required. The ID of the assigned targeting option to delete. */
@@ -5528,6 +5628,8 @@ export type DeleteAdvertisersAdGroupsYoutubeAssetTypesYoutubeAssetAssociationsYo
   | "YOUTUBE_ASSET_TYPE_AFFILIATE_LOCATION"
   | "YOUTUBE_ASSET_TYPE_SITELINK";
 export interface DeleteAdvertisersAdGroupsYoutubeAssetTypesYoutubeAssetAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of an ad group. */
   adGroupId: string;
   /** Required. The ID of the advertiser that the linked entity belongs to. */
@@ -5542,12 +5644,16 @@ export interface DeleteAdvertisersAdGroupsYoutubeAssetTypesYoutubeAssetAssociati
     | (string & {});
 }
 export interface DeleteAdvertisersCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser this campaign belongs to. */
   advertiserId: string;
   /** The ID of the campaign we need to delete. */
   campaignId: string;
 }
 export interface DeleteAdvertisersChannelsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent channel to which the site belongs. */
   channelId: string;
   /** The ID of the partner that owns the parent channel. */
@@ -5558,18 +5664,24 @@ export interface DeleteAdvertisersChannelsSitesRequest {
   urlOrAppId: string;
 }
 export interface DeleteAdvertisersCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser this creative belongs to. */
   advertiserId: string;
   /** The ID of the creative to be deleted. */
   creativeId: string;
 }
 export interface DeleteAdvertisersInsertionOrdersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser this insertion order belongs to. */
   advertiserId: string;
   /** The ID of the insertion order to delete. */
   insertionOrderId: string;
 }
 export interface DeleteAdvertisersLineItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the line item to delete. */
   lineItemId: string;
   /** The ID of the advertiser this line item belongs to. */
@@ -5634,6 +5746,8 @@ export type DeleteAdvertisersLineItemsTargetingTypesAssignedTargetingOptionsTarg
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface DeleteAdvertisersLineItemsTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser the line item belongs to. */
   advertiserId: string;
   /** Required. The ID of the line item the assigned targeting option belongs to. */
@@ -5651,6 +5765,8 @@ export type DeleteAdvertisersLineItemsYoutubeAssetTypesYoutubeAssetAssociationsY
   | "YOUTUBE_ASSET_TYPE_AFFILIATE_LOCATION"
   | "YOUTUBE_ASSET_TYPE_SITELINK";
 export interface DeleteAdvertisersLineItemsYoutubeAssetTypesYoutubeAssetAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser that the linked entity belongs to. */
   advertiserId: string;
   /** Required. The ID of the YouTube asset in the association. For `YOUTUBE_ASSET_TYPE_LOCATION` and `YOUTUBE_ASSET_TYPE_AFFILIATE_LOCATION` associations: This should be the ID of the asset set linked, or 0 if the location_asset_filter or affiliate_location_asset_filter is `DISABLED`. For `YOUTUBE_ASSET_TYPE_SITELINK` associations: This should be the ID of the sitelink asset linked. */
@@ -5665,6 +5781,8 @@ export interface DeleteAdvertisersLineItemsYoutubeAssetTypesYoutubeAssetAssociat
     | (string & {});
 }
 export interface DeleteAdvertisersLocationListsAssignedLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the location list to which this assignment is assigned. */
   locationListId: string;
   /** Required. The ID of the DV360 advertiser to which the location list belongs. */
@@ -5673,12 +5791,16 @@ export interface DeleteAdvertisersLocationListsAssignedLocationsRequest {
   assignedLocationId: string;
 }
 export interface DeleteAdvertisersNegativeKeywordListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the negative keyword list to delete. */
   negativeKeywordListId: string;
   /** Required. The ID of the DV360 advertiser to which the negative keyword list belongs. */
   advertiserId: string;
 }
 export interface DeleteAdvertisersNegativeKeywordListsNegativeKeywordsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the DV360 advertiser to which the parent negative keyword list belongs. */
   advertiserId: string;
   /** Required. The keyword value of the negative keyword to delete. */
@@ -5745,6 +5867,8 @@ export type DeleteAdvertisersTargetingTypesAssignedTargetingOptionsTargetingType
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface DeleteAdvertisersTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the type of this assigned targeting option. Supported targeting types: * `TARGETING_TYPE_CHANNEL` * `TARGETING_TYPE_DIGITAL_CONTENT_LABEL_EXCLUSION` * `TARGETING_TYPE_OMID` * `TARGETING_TYPE_SENSITIVE_CATEGORY_EXCLUSION` * `TARGETING_TYPE_KEYWORD` * `TARGETING_TYPE_YOUTUBE_VIDEO` * `TARGETING_TYPE_YOUTUBE_CHANNEL` */
   targetingType:
     | DeleteAdvertisersTargetingTypesAssignedTargetingOptionsTargetingTypeEnum
@@ -5755,6 +5879,8 @@ export interface DeleteAdvertisersTargetingTypesAssignedTargetingOptionsRequest 
   advertiserId: string;
 }
 export interface DeleteInventorySourceGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that owns the inventory source group. The parent partner does not have access to this group. */
   advertiserId?: string | undefined;
   /** Required. The ID of the inventory source group to delete. */
@@ -5763,6 +5889,8 @@ export interface DeleteInventorySourceGroupsRequest {
   partnerId?: string | undefined;
 }
 export interface DeleteInventorySourceGroupsAssignedInventorySourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the inventory source group to which this assignment is assigned. */
   inventorySourceGroupId: string;
   /** Required. The ID of the assigned inventory source to delete. */
@@ -5773,6 +5901,8 @@ export interface DeleteInventorySourceGroupsAssignedInventorySourcesRequest {
   advertiserId?: string | undefined;
 }
 export interface DeletePartnersChannelsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent channel to which the site belongs. */
   channelId: string;
   /** Required. The URL or app ID of the site to delete. */
@@ -5841,6 +5971,8 @@ export type DeletePartnersTargetingTypesAssignedTargetingOptionsTargetingTypeEnu
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface DeletePartnersTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the assigned targeting option to delete. */
   assignedTargetingOptionId: string;
   /** Required. The ID of the partner. */
@@ -5851,10 +5983,14 @@ export interface DeletePartnersTargetingTypesAssignedTargetingOptionsRequest {
     | (string & {});
 }
 export interface DeleteUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the user to delete. */
   userId: string;
 }
 export interface DownloadMediaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the media that is being downloaded. See ReadRequest.resource_name. */
   resourceName: string;
 }
@@ -5878,6 +6014,8 @@ export interface DuplicateLineItemRequest {
     | undefined;
 }
 export interface DuplicateAdvertisersLineItemsRequest extends DuplicateLineItemRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the line item to duplicate. */
   lineItemId: string;
   /** Required. The ID of the advertiser this line item belongs to. */
@@ -5895,6 +6033,8 @@ export interface BulkEditAdvertiserAssignedTargetingOptionsRequest {
   deleteRequests?: DeleteAssignedTargetingOptionsRequestList | undefined;
 }
 export interface EditAssignedTargetingOptionsAdvertisersRequest extends BulkEditAdvertiserAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser. */
   advertiserId: string;
 }
@@ -5910,6 +6050,8 @@ export interface BulkEditPartnerAssignedTargetingOptionsRequest {
   createRequests?: CreateAssignedTargetingOptionsRequestList | undefined;
 }
 export interface EditAssignedTargetingOptionsPartnersRequest extends BulkEditPartnerAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the partner. */
   partnerId: string;
 }
@@ -5929,6 +6071,8 @@ export interface EditGuaranteedOrderReadAccessorsRequest {
   addedAdvertisers?: StringList | undefined;
 }
 export interface EditGuaranteedOrderReadAccessorsGuaranteedOrdersRequest extends EditGuaranteedOrderReadAccessorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the guaranteed order to edit. The ID is of the format `{exchange}-{legacy_guaranteed_order_id}` */
   guaranteedOrderId: string;
 }
@@ -6150,6 +6294,8 @@ export interface GenerateReachForecastRequest {
   plannedProducts?: PlannedProductList | undefined;
 }
 export interface GenerateReachForecastAdvertisersReachForecastRequest extends GenerateReachForecastRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser that will run the planned campaign. */
   advertiserId: string;
 }
@@ -6216,22 +6362,30 @@ export interface GenerateReachForecastResponse {
   onTargetAudienceMetrics?: OnTargetAudienceMetrics | undefined;
 }
 export interface GetAdvertisersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser to fetch. */
   advertiserId: string;
 }
 export interface GetAdvertisersAdAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this ad asset belongs to. */
   advertiserId: string;
   /** Required. The ID of the ad asset to fetch. Only supports assets of AdAssetType `AD_ASSET_TYPE_YOUTUBE_VIDEO` */
   adAssetId: string;
 }
 export interface GetAdvertisersAdGroupAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the ad to fetch. */
   adGroupAdId: string;
   /** Required. The ID of the advertiser this ad group ad belongs to. */
   advertiserId: string;
 }
 export interface GetAdvertisersAdGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this ad group belongs to. */
   advertiserId: string;
   /** Required. The ID of the ad group to fetch. */
@@ -6296,6 +6450,8 @@ export type GetAdvertisersAdGroupsTargetingTypesAssignedTargetingOptionsTargetin
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface GetAdvertisersAdGroupsTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the type of this assigned targeting option. Supported targeting types include: * `TARGETING_TYPE_AGE_RANGE` * `TARGETING_TYPE_APP` * `TARGETING_TYPE_APP_CATEGORY` * `TARGETING_TYPE_CATEGORY` * `TARGETING_TYPE_COMBINED_AUDIENCE` * `TARGETING_TYPE_CUSTOM_LIST` * `TARGETING_TYPE_FIRST_PARTY_AND_PARTNER_AUDIENCE` * `TARGETING_TYPE_GENDER` * `TARGETING_TYPE_GEO_REGION` * `TARGETING_TYPE_GOOGLE_AUDIENCE` * `TARGETING_TYPE_HOUSEHOLD_INCOME` * `TARGETING_TYPE_KEYWORD` * `TARGETING_TYPE_LANGUAGE` * `TARGETING_TYPE_LOOKALIKE_AUDIENCE` * `TARGETING_TYPE_PARENTAL_STATUS` * `TARGETING_TYPE_SESSION_POSITION` * `TARGETING_TYPE_URL` * `TARGETING_TYPE_YOUTUBE_CHANNEL` * `TARGETING_TYPE_YOUTUBE_VIDEO` */
   targetingType:
     | GetAdvertisersAdGroupsTargetingTypesAssignedTargetingOptionsTargetingTypeEnum
@@ -6308,12 +6464,16 @@ export interface GetAdvertisersAdGroupsTargetingTypesAssignedTargetingOptionsReq
   assignedTargetingOptionId: string;
 }
 export interface GetAdvertisersCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this campaign belongs to. */
   advertiserId: string;
   /** Required. The ID of the campaign to fetch. */
   campaignId: string;
 }
 export interface GetAdvertisersChannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the channel to fetch. */
   channelId: string;
   /** The ID of the advertiser that owns the fetched channel. */
@@ -6322,18 +6482,24 @@ export interface GetAdvertisersChannelsRequest {
   partnerId?: string | undefined;
 }
 export interface GetAdvertisersCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the creative to fetch. */
   creativeId: string;
   /** Required. The ID of the advertiser this creative belongs to. */
   advertiserId: string;
 }
 export interface GetAdvertisersInsertionOrdersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this insertion order belongs to. */
   advertiserId: string;
   /** Required. The ID of the insertion order to fetch. */
   insertionOrderId: string;
 }
 export interface GetAdvertisersInventorySourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the inventory source deal to fetch. */
   inventorySourceId: string;
   /** The ID of the DV360 advertiser. */
@@ -6616,6 +6782,8 @@ export interface InventorySource {
   readAdvertiserIds?: StringList | undefined;
 }
 export interface GetAdvertisersLineItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this line item belongs to. */
   advertiserId: string;
   /** Required. The ID of the line item to fetch. */
@@ -6680,6 +6848,8 @@ export type GetAdvertisersLineItemsTargetingTypesAssignedTargetingOptionsTargeti
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface GetAdvertisersLineItemsTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser the line item belongs to. */
   advertiserId: string;
   /** Required. An identifier unique to the targeting type in this line item that identifies the assigned targeting option being requested. */
@@ -6692,12 +6862,16 @@ export interface GetAdvertisersLineItemsTargetingTypesAssignedTargetingOptionsRe
     | (string & {});
 }
 export interface GetAdvertisersLocationListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the location list to fetch. */
   locationListId: string;
   /** Required. The ID of the DV360 advertiser to which the fetched location list belongs. */
   advertiserId: string;
 }
 export interface GetAdvertisersNegativeKeywordListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the DV360 advertiser to which the fetched negative keyword list belongs. */
   advertiserId: string;
   /** Required. The ID of the negative keyword list to fetch. */
@@ -6762,6 +6936,8 @@ export type GetAdvertisersTargetingTypesAssignedTargetingOptionsTargetingTypeEnu
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface GetAdvertisersTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the type of this assigned targeting option. Supported targeting types: * `TARGETING_TYPE_CHANNEL` * `TARGETING_TYPE_DIGITAL_CONTENT_LABEL_EXCLUSION` * `TARGETING_TYPE_OMID` * `TARGETING_TYPE_SENSITIVE_CATEGORY_EXCLUSION` * `TARGETING_TYPE_YOUTUBE_VIDEO` * `TARGETING_TYPE_YOUTUBE_CHANNEL` * `TARGETING_TYPE_KEYWORD` * `TARGETING_TYPE_CONTENT_THEME_EXCLUSION` */
   targetingType:
     | GetAdvertisersTargetingTypesAssignedTargetingOptionsTargetingTypeEnum
@@ -6772,6 +6948,8 @@ export interface GetAdvertisersTargetingTypesAssignedTargetingOptionsRequest {
   advertiserId: string;
 }
 export interface GetCombinedAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that has access to the fetched combined audience. */
   advertiserId?: string | undefined;
   /** Required. The ID of the combined audience to fetch. */
@@ -6789,6 +6967,8 @@ export interface CombinedAudience {
   name?: string | undefined;
 }
 export interface GetCustomBiddingAlgorithmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the DV360 partner that has access to the custom bidding algorithm. */
   partnerId?: string | undefined;
   /** The ID of the DV360 partner that has access to the custom bidding algorithm. */
@@ -6797,6 +6977,8 @@ export interface GetCustomBiddingAlgorithmsRequest {
   customBiddingAlgorithmId: string;
 }
 export interface GetCustomBiddingAlgorithmsRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the custom bidding algorithm that owns the rules resource. */
   customBiddingAlgorithmId: string;
   /** Required. The ID of the rules resource to fetch. */
@@ -6807,6 +6989,8 @@ export interface GetCustomBiddingAlgorithmsRulesRequest {
   partnerId?: string | undefined;
 }
 export interface GetCustomBiddingAlgorithmsScriptsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the custom bidding script to fetch. */
   customBiddingScriptId: string;
   /** Required. The ID of the custom bidding algorithm owns the script. */
@@ -6817,6 +7001,8 @@ export interface GetCustomBiddingAlgorithmsScriptsRequest {
   advertiserId?: string | undefined;
 }
 export interface GetCustomListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the DV360 advertiser that has access to the fetched custom lists. */
   advertiserId?: string | undefined;
   /** Required. The ID of the custom list to fetch. */
@@ -6832,6 +7018,8 @@ export interface CustomList {
   displayName?: string | undefined;
 }
 export interface GetFirstPartyAndPartnerAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the first party and partner audience to fetch. */
   firstPartyAndPartnerAudienceId: string;
   /** The ID of the partner that has access to the fetched first party and partner audience. */
@@ -6902,6 +7090,8 @@ export interface FirstPartyAndPartnerAudience {
   displayDesktopAudienceSize?: string | undefined;
 }
 export interface GetFloodlightGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Floodlight group to fetch. */
   floodlightGroupId: string;
   /** Required. The partner context by which the Floodlight group is being accessed. */
@@ -7002,6 +7192,8 @@ export interface FloodlightGroup {
   activeViewConfig?: ActiveViewVideoViewabilityMetricConfig | undefined;
 }
 export interface GetFloodlightGroupsFloodlightActivitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Floodlight activity to fetch. */
   floodlightActivityId: string;
   /** Required. The ID of the partner through which the Floodlight activity is being accessed. */
@@ -7041,6 +7233,8 @@ export interface FloodlightActivity {
   sslRequired?: boolean | undefined;
 }
 export interface GetGoogleAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Google audience to fetch. */
   googleAudienceId: string;
   /** The ID of the advertiser that has access to the fetched Google audience. */
@@ -7066,6 +7260,8 @@ export interface GoogleAudience {
   googleAudienceType?: GoogleAudienceGoogleAudienceTypeEnum | undefined;
 }
 export interface GetGuaranteedOrdersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the guaranteed order to fetch. The ID is of the format `{exchange}-{legacy_guaranteed_order_id}` */
   guaranteedOrderId: string;
   /** The ID of the advertiser that has access to the guaranteed order. */
@@ -7074,6 +7270,8 @@ export interface GetGuaranteedOrdersRequest {
   partnerId?: string | undefined;
 }
 export interface GetInventorySourceGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the partner that has access to the inventory source group. A partner cannot access an advertiser-owned inventory source group. */
   partnerId?: string | undefined;
   /** Required. The ID of the inventory source group to fetch. */
@@ -7082,6 +7280,8 @@ export interface GetInventorySourceGroupsRequest {
   advertiserId?: string | undefined;
 }
 export interface GetLookalikeAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that has access to the fetched Lookalike audience. */
   advertiserId?: string | undefined;
   /** Required. The ID of the Lookalike audience to fetch. */
@@ -7090,6 +7290,8 @@ export interface GetLookalikeAudiencesRequest {
   partnerId?: string | undefined;
 }
 export interface GetPartnersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the partner to fetch. */
   partnerId: string;
 }
@@ -7261,6 +7463,8 @@ export interface Partner {
   exchangeConfig?: ExchangeConfig | undefined;
 }
 export interface GetPartnersChannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that owns the fetched channel. */
   advertiserId?: string | undefined;
   /** The ID of the partner that owns the fetched channel. */
@@ -7269,6 +7473,8 @@ export interface GetPartnersChannelsRequest {
   channelId: string;
 }
 export interface GetPartnersInventorySourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the DV360 partner. */
   partnerId: string;
   /** Required. The ID of the inventory source deal to fetch. */
@@ -7335,6 +7541,8 @@ export type GetPartnersTargetingTypesAssignedTargetingOptionsTargetingTypeEnum =
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface GetPartnersTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the partner. */
   partnerId: string;
   /** Required. An identifier unique to the targeting type in this partner that identifies the assigned targeting option being requested. */
@@ -7347,6 +7555,8 @@ export type RetrievePlannableLocationsAdvertisersReachForecastAdditionalApplicat
   | "APPLICATION_INSTANCE_DEVELOPMENT_AND_TESTING"
   | "APPLICATION_INSTANCE_PRODUCTION";
 export interface GetPlannableLocationsAdvertisersReachForecastRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The instance type of the application sending the request. */
   "additionalApplicationInfo.applicationInstance"?:
     | RetrievePlannableLocationsAdvertisersReachForecastAdditionalApplicationInfo_applicationInstanceEnum
@@ -7424,6 +7634,8 @@ export type RetrievePlannableProductsAdvertisersReachForecastAdditionalApplicati
   | "APPLICATION_INSTANCE_DEVELOPMENT_AND_TESTING"
   | "APPLICATION_INSTANCE_PRODUCTION";
 export interface GetPlannableProductsAdvertisersReachForecastRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser to list plannable products for. */
   advertiserId: string;
   /** Required. The ID of the plannable location. */
@@ -7620,6 +7832,8 @@ export type RetrievePlannableUserInterestsAdvertisersReachForecastAdditionalAppl
   | "APPLICATION_INSTANCE_DEVELOPMENT_AND_TESTING"
   | "APPLICATION_INSTANCE_PRODUCTION";
 export interface GetPlannableUserInterestsAdvertisersReachForecastRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The product category to retrieve plannable user interests for. */
   productCategory?:
     | RetrievePlannableUserInterestsAdvertisersReachForecastProductCategoryEnum
@@ -7664,6 +7878,8 @@ export type RetrievePlannableUserListsAdvertisersReachForecastAdditionalApplicat
   | "APPLICATION_INSTANCE_DEVELOPMENT_AND_TESTING"
   | "APPLICATION_INSTANCE_PRODUCTION";
 export interface GetPlannableUserListsAdvertisersReachForecastRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `RetrievePlannableUserLists` method. If not specified, the first page of results will be returned. */
   pageToken?: string | undefined;
   /** Optional. Requested page size. Must be between `1` and `5000`. If unspecified will default to `5000`. */
@@ -7708,10 +7924,14 @@ export interface RetrievePlannableUserListsResponse {
   plannableUserLists?: PlannableUserListList | undefined;
 }
 export interface GetSdfdownloadtasksOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetSdfuploadtasksOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -7774,6 +7994,8 @@ export type GetTargetingTypesTargetingOptionsTargetingTypeEnum =
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface GetTargetingTypesTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Advertiser this request is being made in the context of. */
   advertiserId?: string | undefined;
   /** Required. The ID of the of targeting option to retrieve. */
@@ -8440,10 +8662,14 @@ export interface TargetingOption {
   poiDetails?: PoiTargetingOptionDetails | undefined;
 }
 export interface GetUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the user to fetch. */
   userId: string;
 }
 export interface ListAdvertisersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. Must be between `1` and `200`. If unspecified will default to `100`. */
   pageSize?: number | undefined;
   /** Required. The ID of the partner that the fetched advertisers should all belong to. The system only supports listing advertisers for one partner at a time. */
@@ -8463,6 +8689,8 @@ export interface ListAdvertisersResponse {
   advertisers?: AdvertiserList | undefined;
 }
 export interface ListAdvertisersAdAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Requested page size. Must be between `1` and `5000`. If unspecified will default to `5000`. Returns error code `INVALID_ARGUMENT` if an invalid value is specified. */
   pageSize?: number | undefined;
   /** Optional. Field by which to sort the list. Acceptable values are: * `entityStatus` * `youtubeVideoAsset.youtubeVideoId` * `adAssetId` (default) The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `adAssetId desc`. */
@@ -8482,6 +8710,8 @@ export interface ListAdAssetsResponse {
   adAssets?: AdAssetList | undefined;
 }
 export interface ListAdvertisersAdGroupAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Allows filtering by ad group ad fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` and `OR`. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `EQUALS (=)` operator. Supported fields: * `adGroupId` * `displayName` * `entityStatus` * `adGroupAdId` * `parentCreativeId` Examples: * All ad group ads under an ad group: `adGroupId="1234"` * All ad group ads under an ad group with an entityStatus of `ENTITY_STATUS_ACTIVE` or `ENTITY_STATUS_PAUSED`: `(entityStatus="ENTITY_STATUS_ACTIVE" OR entityStatus="ENTITY_STATUS_PAUSED") AND adGroupId="12345"` * All ad group ads under a parent creative: `parentCreativeId="12345"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListAdGroupAds` method. If not specified, the first page of results will be returned. */
@@ -8501,6 +8731,8 @@ export interface ListAdGroupAdsResponse {
   adGroupAds?: AdGroupAdList | undefined;
 }
 export interface ListAdvertisersAdGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListAdGroups` method. If not specified, the first page of results will be returned. */
   pageToken?: string | undefined;
   /** Optional. Allows filtering by custom ad group fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` and `OR`. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `EQUALS (=)` operator. Supported properties: * `adGroupId` * `displayName` * `entityStatus` * `lineItemId` * `adGroupFormat` Examples: * All ad groups under an line item: `lineItemId="1234"` * All `ENTITY_STATUS_ACTIVE` or `ENTITY_STATUS_PAUSED` `AD_GROUP_FORMAT_IN_STREAM` ad groups under an advertiser: `(entityStatus="ENTITY_STATUS_ACTIVE" OR entityStatus="ENTITY_STATUS_PAUSED") AND adGroupFormat="AD_GROUP_FORMAT_IN_STREAM"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
@@ -8578,6 +8810,8 @@ export type ListAdvertisersAdGroupsTargetingTypesAssignedTargetingOptionsTargeti
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface ListAdvertisersAdGroupsTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser the ad group belongs to. */
   advertiserId: string;
   /** Required. Identifies the type of assigned targeting options to list. Supported targeting types include: * `TARGETING_TYPE_AGE_RANGE` * `TARGETING_TYPE_APP` * `TARGETING_TYPE_APP_CATEGORY` * `TARGETING_TYPE_CATEGORY` * `TARGETING_TYPE_COMBINED_AUDIENCE` * `TARGETING_TYPE_CUSTOM_LIST` * `TARGETING_TYPE_FIRST_PARTY_AND_PARTNER_AUDIENCE` * `TARGETING_TYPE_GENDER` * `TARGETING_TYPE_GEO_REGION` * `TARGETING_TYPE_GOOGLE_AUDIENCE` * `TARGETING_TYPE_HOUSEHOLD_INCOME` * `TARGETING_TYPE_KEYWORD` * `TARGETING_TYPE_LANGUAGE` * `TARGETING_TYPE_LOOKALIKE_AUDIENCE` * `TARGETING_TYPE_PARENTAL_STATUS` * `TARGETING_TYPE_SESSION_POSITION` * `TARGETING_TYPE_URL` * `TARGETING_TYPE_YOUTUBE_CHANNEL` * `TARGETING_TYPE_YOUTUBE_VIDEO` */
@@ -8608,6 +8842,8 @@ export type ListAdvertisersAdGroupsYoutubeAssetTypesYoutubeAssetAssociationsYout
   | "YOUTUBE_ASSET_TYPE_AFFILIATE_LOCATION"
   | "YOUTUBE_ASSET_TYPE_SITELINK";
 export interface ListAdvertisersAdGroupsYoutubeAssetTypesYoutubeAssetAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser that the linked entity belongs to. */
   advertiserId: string;
   /** Optional. Requested page size. Must be between `1` and `10000`. If unspecified will default to `100`. Returns error code `INVALID_ARGUMENT` if an invalid value is specified. */
@@ -8634,6 +8870,8 @@ export interface ListYoutubeAssetAssociationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAdvertisersCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser to list campaigns for. */
   advertiserId: string;
   /** Requested page size. Must be between `1` and `200`. If unspecified will default to `100`. */
@@ -8653,6 +8891,8 @@ export interface ListCampaignsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAdvertisersChannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows filtering by channel fields. Supported syntax: * Filter expressions for channel can only contain at most one restriction. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `HAS (:)` operator. Supported fields: * `displayName` Examples: * All channels for which the display name contains "google": `displayName : "google"`. The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** The ID of the partner that owns the channels. */
@@ -8674,6 +8914,8 @@ export interface ListChannelsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAdvertisersChannelsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. Acceptable values are: * `urlOrAppId` (default) The default sorting order is ascending. To specify descending order for a field, a suffix " desc" should be added to the field name. Example: `urlOrAppId desc`. */
   orderBy?: string | undefined;
   /** Allows filtering by site fields. Supported syntax: * Filter expressions for site retrieval can only contain at most one restriction. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `HAS (:)` operator. Supported fields: * `urlOrAppId` Examples: * All sites for which the URL or app ID contains "google": `urlOrAppId : "google"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
@@ -8697,6 +8939,8 @@ export interface ListSitesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAdvertisersCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListCreatives` method. If not specified, the first page of results will be returned. */
   pageToken?: string | undefined;
   /** Field by which to sort the list. Acceptable values are: * `creativeId` (default) * `createTime` * `mediaDuration` * `dimensions` (sorts by width first, then by height) The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `createTime desc`. */
@@ -8716,6 +8960,8 @@ export interface ListCreativesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAdvertisersInsertionOrdersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. Must be between `1` and `100`. If unspecified will default to `100`. Returns error code `INVALID_ARGUMENT` if an invalid value is specified. */
   pageSize?: number | undefined;
   /** Required. The ID of the advertiser to list insertion orders for. */
@@ -8735,6 +8981,8 @@ export interface ListInsertionOrdersResponse {
   insertionOrders?: InsertionOrderList | undefined;
 }
 export interface ListAdvertisersInventorySourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field by which to sort the list. Acceptable values are: * `displayName` (default) The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. For example, `displayName desc`. */
   orderBy?: string | undefined;
   /** The ID of the DV360 partner. */
@@ -8761,6 +9009,8 @@ export type ListAdvertisersInvoicesLoiSapinInvoiceTypeEnum =
   | "LOI_SAPIN_INVOICE_TYPE_MEDIA"
   | "LOI_SAPIN_INVOICE_TYPE_PLATFORM";
 export interface ListAdvertisersInvoicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser to list invoices for. */
   advertiserId: string;
   /** Select type of invoice to retrieve for Loi Sapin advertisers. Only applicable to Loi Sapin advertisers. Will be ignored otherwise. */
@@ -8841,6 +9091,8 @@ export interface ListInvoicesResponse {
   invoices?: InvoiceList | undefined;
 }
 export interface ListAdvertisersLineItemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. Acceptable values are: * `displayName` (default) * `entityStatus` * `updateTime` The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `displayName desc`. */
   orderBy?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListLineItems` method. If not specified, the first page of results will be returned. */
@@ -8918,6 +9170,8 @@ export type ListAdvertisersLineItemsTargetingTypesAssignedTargetingOptionsTarget
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface ListAdvertisersLineItemsTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows filtering by assigned targeting option fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by the logical operator `OR`. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `EQUALS (=)` operator. Supported fields: * `assignedTargetingOptionId` * `inheritance` Examples: * `AssignedTargetingOption` resources with ID 1 or 2: `assignedTargetingOptionId="1" OR assignedTargetingOptionId="2"` * `AssignedTargetingOption` resources with inheritance status of `NOT_INHERITED` or `INHERITED_FROM_PARTNER`: `inheritance="NOT_INHERITED" OR inheritance="INHERITED_FROM_PARTNER"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListLineItemAssignedTargetingOptions` method. If not specified, the first page of results will be returned. */
@@ -8948,6 +9202,8 @@ export type ListAdvertisersLineItemsYoutubeAssetTypesYoutubeAssetAssociationsYou
   | "YOUTUBE_ASSET_TYPE_AFFILIATE_LOCATION"
   | "YOUTUBE_ASSET_TYPE_SITELINK";
 export interface ListAdvertisersLineItemsYoutubeAssetTypesYoutubeAssetAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of a line item. */
   lineItemId: string;
   /** Optional. A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListYoutubeAssetAssociations` method. If not specified, the first page of results will be returned. */
@@ -8966,6 +9222,8 @@ export interface ListAdvertisersLineItemsYoutubeAssetTypesYoutubeAssetAssociatio
     | (string & {});
 }
 export interface ListAdvertisersLocationListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows filtering by location list fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `EQUALS (=)` operator. Supported fields: * `locationType` Examples: * All regional location list: `locationType="TARGETING_LOCATION_TYPE_REGIONAL"` * All proximity location list: `locationType="TARGETING_LOCATION_TYPE_PROXIMITY"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** Field by which to sort the list. Acceptable values are: * `locationListId` (default) * `displayName` The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `displayName desc`. */
@@ -8985,6 +9243,8 @@ export interface ListLocationListsResponse {
   locationLists?: LocationListList | undefined;
 }
 export interface ListAdvertisersLocationListsAssignedLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListAssignedLocations` method. If not specified, the first page of results will be returned. */
   pageToken?: string | undefined;
   /** Allows filtering by location list assignment fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by the `OR` logical operator. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `EQUALS (=)` operator. Supported fields: * `assignedLocationId` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
@@ -9006,6 +9266,8 @@ export interface ListAssignedLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAdvertisersNegativeKeywordListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the DV360 advertiser to which the fetched negative keyword lists belong. */
   advertiserId: string;
   /** Requested page size. Must be between `1` and `200`. Defaults to `100` if not set. Returns error code `INVALID_ARGUMENT` if an invalid value is specified. */
@@ -9022,6 +9284,8 @@ export interface ListNegativeKeywordListsResponse {
   negativeKeywordLists?: NegativeKeywordListList | undefined;
 }
 export interface ListAdvertisersNegativeKeywordListsNegativeKeywordsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. Acceptable values are: * `keywordValue` (default) The default sorting order is ascending. To specify descending order for a field, a suffix " desc" should be added to the field name. Example: `keywordValue desc`. */
   orderBy?: string | undefined;
   /** Required. The ID of the DV360 advertiser to which the parent negative keyword list belongs. */
@@ -9101,6 +9365,8 @@ export type ListAdvertisersTargetingTypesAssignedTargetingOptionsTargetingTypeEn
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface ListAdvertisersTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows filtering by assigned targeting option fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by the `OR` logical operator. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `EQUALS (=)` operator. Supported fields: * `assignedTargetingOptionId` Examples: * `AssignedTargetingOption` with ID 123456: `assignedTargetingOptionId="123456"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** Required. Identifies the type of assigned targeting options to list. Supported targeting types: * `TARGETING_TYPE_CHANNEL` * `TARGETING_TYPE_DIGITAL_CONTENT_LABEL_EXCLUSION` * `TARGETING_TYPE_OMID` * `TARGETING_TYPE_SENSITIVE_CATEGORY_EXCLUSION` * `TARGETING_TYPE_YOUTUBE_VIDEO` * `TARGETING_TYPE_YOUTUBE_CHANNEL` * `TARGETING_TYPE_KEYWORD` * `TARGETING_TYPE_CONTENT_THEME_EXCLUSION` */
@@ -9124,6 +9390,8 @@ export interface ListAdvertiserAssignedTargetingOptionsResponse {
   assignedTargetingOptions?: AssignedTargetingOptionList | undefined;
 }
 export interface ListAssignedTargetingOptionsAdvertisersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser the line item belongs to. */
   advertiserId: string;
   /** Allows filtering by assigned targeting option fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by the `OR` logical operator. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `EQUALS (=) operator`. Supported fields: * `targetingType` Examples: * targetingType with value TARGETING_TYPE_CHANNEL `targetingType="TARGETING_TYPE_CHANNEL"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
@@ -9142,6 +9410,8 @@ export interface BulkListAdvertiserAssignedTargetingOptionsResponse {
   assignedTargetingOptions?: AssignedTargetingOptionList | undefined;
 }
 export interface ListCombinedAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. Acceptable values are: * `combinedAudienceId` (default) * `displayName` The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `displayName desc`. */
   orderBy?: string | undefined;
   /** The ID of the advertiser that has access to the fetched combined audiences. */
@@ -9163,6 +9433,8 @@ export interface ListCombinedAudiencesResponse {
   combinedAudiences?: CombinedAudienceList | undefined;
 }
 export interface ListCustomBiddingAlgorithmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. Must be between `1` and `200`. If unspecified will default to `100`. Returns error code `INVALID_ARGUMENT` if an invalid value is specified. */
   pageSize?: number | undefined;
   /** The ID of the DV360 partner that has access to the custom bidding algorithm. */
@@ -9184,6 +9456,8 @@ export interface ListCustomBiddingAlgorithmsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomBiddingAlgorithmsRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the partner that owns the parent custom bidding algorithm. */
   partnerId?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListCustomBiddingAlgorithmRules` method. If not specified, the first page of results will be returned. */
@@ -9205,6 +9479,8 @@ export interface ListCustomBiddingAlgorithmRulesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomBiddingAlgorithmsScriptsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the partner that owns the parent custom bidding algorithm. Only this partner will have write access to this custom bidding script. */
   partnerId?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListCustomBiddingScripts` method. If not specified, the first page of results will be returned. */
@@ -9226,6 +9502,8 @@ export interface ListCustomBiddingScriptsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. Acceptable values are: * `customListId` (default) * `displayName` The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `displayName desc`. */
   orderBy?: string | undefined;
   /** Allows filtering by custom list fields. Supported syntax: * Filter expressions for custom lists can only contain at most one restriction. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `HAS (:)` operator. Supported fields: * `displayName` Examples: * All custom lists for which the display name contains "Google": `displayName:"Google"`. The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
@@ -9245,6 +9523,8 @@ export interface ListCustomListsResponse {
   customLists?: CustomListList | undefined;
 }
 export interface ListFirstPartyAndPartnerAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that has access to the fetched first party and partner audiences. */
   advertiserId?: string | undefined;
   /** Optional. Requested page size. Must be between `1` and `5000`. If unspecified, this value defaults to `5000`. Returns error code `INVALID_ARGUMENT` if an invalid value is specified. */
@@ -9266,6 +9546,8 @@ export interface ListFirstPartyAndPartnerAudiencesResponse {
   firstPartyAndPartnerAudiences?: FirstPartyAndPartnerAudienceList | undefined;
 }
 export interface ListFloodlightGroupsFloodlightActivitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field by which to sort the list. Acceptable values are: * `displayName` (default) * `floodlightActivityId` The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `displayName desc`. */
   orderBy?: string | undefined;
   /** Required. The ID of the partner through which the Floodlight activities are being accessed. */
@@ -9285,6 +9567,8 @@ export interface ListFloodlightActivitiesResponse {
   floodlightActivities?: FloodlightActivityList | undefined;
 }
 export interface ListGoogleAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows filtering by Google audience fields. Supported syntax: * Filter expressions for Google audiences can only contain at most one restriction. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `HAS (:)` operator. Supported fields: * `displayName` Examples: * All Google audiences for which the display name contains "Google": `displayName:"Google"`. The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** The ID of the partner that has access to the fetched Google audiences. */
@@ -9306,6 +9590,8 @@ export interface ListGoogleAudiencesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListGuaranteedOrdersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. Must be between `1` and `200`. If unspecified will default to `100`. */
   pageSize?: number | undefined;
   /** Field by which to sort the list. Acceptable values are: * `displayName` (default) The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. For example, `displayName desc`. */
@@ -9327,6 +9613,8 @@ export interface ListGuaranteedOrdersResponse {
   guaranteedOrders?: GuaranteedOrderList | undefined;
 }
 export interface ListInventorySourceGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. Must be between `1` and `200`. If unspecified will default to `100`. */
   pageSize?: number | undefined;
   /** The ID of the advertiser that has access to the inventory source group. If an inventory source group is partner-owned, only advertisers to which the group is explicitly shared can access the group. */
@@ -9349,6 +9637,8 @@ export interface ListInventorySourceGroupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListInventorySourceGroupsAssignedInventorySourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. Must be between `1` and `100`. If unspecified will default to `100`. Returns error code `INVALID_ARGUMENT` if an invalid value is specified. */
   pageSize?: number | undefined;
   /** Field by which to sort the list. Acceptable values are: * `assignedInventorySourceId` (default) The default sorting order is ascending. To specify descending order for a field, a suffix " desc" should be added to the field name. Example: `assignedInventorySourceId desc`. */
@@ -9372,6 +9662,8 @@ export interface ListAssignedInventorySourcesResponse {
   assignedInventorySources?: AssignedInventorySourceList | undefined;
 }
 export interface ListLookalikeAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that has access to the fetched Lookalike audiences. */
   advertiserId?: string | undefined;
   /** Allows filtering by Lookalike audience fields. Supported syntax: * Filter expressions for Lookalike audiences can only contain at most one restriction. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `HAS (:)` operator. Supported fields: * `displayName` Examples: * All Lookalike audiences for which the display name contains "Lookalike": `displayName:"Lookalike"`. The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
@@ -9394,6 +9686,8 @@ export interface ListLookalikeAudiencesResponse {
   lookalikeAudiences?: LookalikeAudienceList | undefined;
 }
 export interface ListPartnersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows filtering by partner fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `EQUALS (=)` operator. Supported fields: * `entityStatus` Examples: * All active partners: `entityStatus="ENTITY_STATUS_ACTIVE"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListPartners` method. If not specified, the first page of results will be returned. */
@@ -9411,6 +9705,8 @@ export interface ListPartnersResponse {
   partners?: PartnerList | undefined;
 }
 export interface ListPartnersChannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows filtering by channel fields. Supported syntax: * Filter expressions for channel can only contain at most one restriction. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `HAS (:)` operator. Supported fields: * `displayName` Examples: * All channels for which the display name contains "google": `displayName : "google"`. The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** The ID of the partner that owns the channels. */
@@ -9425,6 +9721,8 @@ export interface ListPartnersChannelsRequest {
   pageSize?: number | undefined;
 }
 export interface ListPartnersChannelsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent channel to which the requested sites belong. */
   channelId: string;
   /** The ID of the advertiser that owns the parent channel. */
@@ -9441,6 +9739,8 @@ export interface ListPartnersChannelsSitesRequest {
   pageSize?: number | undefined;
 }
 export interface ListPartnersInventorySourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Allows filtering by inventory source fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by `AND` or `OR` logical operators. A sequence of restrictions implicitly uses `AND`. * A restriction has the form of `{field} {operator} {value}`. * All fields must use the `EQUALS (=)` operator. Supported fields: * `status.entityStatus` * `commitment` * `deliveryMethod` * `rateDetails.rateType` * `exchange` Examples: * All active inventory sources: `status.entityStatus="ENTITY_STATUS_ACTIVE"` * Inventory sources belonging to Google Ad Manager or Rubicon exchanges: `exchange="EXCHANGE_GOOGLE_AD_MANAGER" OR exchange="EXCHANGE_RUBICON"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** The ID of the DV360 advertiser. */
@@ -9513,6 +9813,8 @@ export type ListPartnersTargetingTypesAssignedTargetingOptionsTargetingTypeEnum 
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface ListPartnersTargetingTypesAssignedTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the partner. */
   partnerId: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListPartnerAssignedTargetingOptions` method. If not specified, the first page of results will be returned. */
@@ -9593,6 +9895,8 @@ export type ListTargetingTypesTargetingOptionsTargetingTypeEnum =
   | "TARGETING_TYPE_YOUTUBE_CHANNEL_PACK"
   | "TARGETING_TYPE_INVENTORY_SOURCE_DEAL";
 export interface ListTargetingTypesTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. Acceptable values are: * `targetingOptionId` (default) The default sorting order is ascending. To specify descending order for a field, a suffix "desc" should be added to the field name. Example: `targetingOptionId desc`. */
   orderBy?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListTargetingOptions` method. If not specified, the first page of results will be returned. */
@@ -9615,6 +9919,8 @@ export interface ListTargetingOptionsResponse {
   targetingOptions?: TargetingOptionList | undefined;
 }
 export interface ListUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows filtering by user fields. Supported syntax: * Filter expressions are made up of one or more restrictions. * Restrictions can be combined by the logical operator `AND`. * A restriction has the form of `{field} {operator} {value}`. * The `displayName` and `email` fields must use the `HAS (:)` operator. * The `lastLoginTime` field must use either the `LESS THAN OR EQUAL TO (<=)` or `GREATER THAN OR EQUAL TO (>=)` operator. * All other fields must use the `EQUALS (=)` operator. Supported fields: * `assignedUserRole.advertiserId` * `assignedUserRole.entityType`: This is synthetic field of `AssignedUserRole` used for filtering. Identifies the type of entity to which the user role is assigned. Valid values are `Partner` and `Advertiser`. * `assignedUserRole.parentPartnerId`: This is a synthetic field of `AssignedUserRole` used for filtering. Identifies the parent partner of the entity to which the user role is assigned. * `assignedUserRole.partnerId` * `assignedUserRole.userRole` * `displayName` * `email` * `lastLoginTime` (input in ISO 8601 format, or `YYYY-MM-DDTHH:MM:SSZ`) Examples: * The user with `displayName` containing "foo": `displayName:"foo"` * The user with `email` containing "bar": `email:"bar"` * All users with standard user roles: `assignedUserRole.userRole="STANDARD"` * All users with user roles for partner 123: `assignedUserRole.partnerId="123"` * All users with user roles for advertiser 123: `assignedUserRole.advertiserId="123"` * All users with partner level user roles: `entityType="PARTNER"` * All users with user roles for partner 123 and advertisers under partner 123: `parentPartnerId="123"` * All users that last logged in on or after 2023-01-01T00:00:00Z (format of ISO 8601): `lastLoginTime>="2023-01-01T00:00:00Z"` The length of this field should be no more than 500 characters. Reference our [filter `LIST` requests](/display-video/api/guides/how-tos/filters) guide for more information. */
   filter?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of next_page_token returned from the previous call to `ListUsers` method. If not specified, the first page of results will be returned. */
@@ -9632,6 +9938,8 @@ export interface ListUsersResponse {
   nextPageToken?: string | undefined;
 }
 export interface LookupInvoiceCurrencyAdvertisersInvoicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser to lookup currency for. */
   advertiserId: string;
   /** Month for which the currency is needed. If not set, the request will return existing currency settings for the advertiser. Must be in the format YYYYMM. */
@@ -9642,12 +9950,16 @@ export interface LookupInvoiceCurrencyResponse {
   currencyCode?: string | undefined;
 }
 export interface PatchAdvertisersRequest extends Omit<Advertiser, "advertiserId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The mask to control which fields to update. */
   updateMask?: string | undefined;
   /** Output only. The unique ID of the advertiser. Assigned by the system. */
   advertiserId: string;
 }
 export interface PatchAdvertisersAdAssetsRequest extends Omit<AdAsset, "adAssetId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this ad asset belongs to. */
   advertiserId: string;
   /** Required. The list of fields to update. Only AdAsset.synthetic_content_attestation_status is mutable. */
@@ -9659,6 +9971,8 @@ export interface PatchAdvertisersAdGroupAdsRequest extends Omit<
   AdGroupAd,
   "adGroupAdId" | "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The mask to control which fields to update. */
   updateMask?: string | undefined;
   /** Output only. The unique ID of the advertiser the ad belongs to. */
@@ -9670,6 +9984,8 @@ export interface PatchAdvertisersAdGroupsRequest extends Omit<
   AdGroup,
   "adGroupId" | "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the advertiser the ad group belongs to. */
   advertiserId: string;
   /** Output only. The unique ID of the ad group. Assigned by the system. */
@@ -9681,6 +9997,8 @@ export interface PatchAdvertisersCampaignsRequest extends Omit<
   Campaign,
   "campaignId" | "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The mask to control which fields to update. */
   updateMask?: string | undefined;
   /** Output only. The unique ID of the advertiser the campaign belongs to. */
@@ -9692,6 +10010,8 @@ export interface PatchAdvertisersChannelsRequest extends Omit<
   Channel,
   "channelId" | "partnerId" | "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the channel. Assigned by the system. */
   channelId: string;
   /** The ID of the advertiser that owns the created channel. */
@@ -9705,6 +10025,8 @@ export interface PatchAdvertisersCreativesRequest extends Omit<
   Creative,
   "advertiserId" | "creativeId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the creative. Assigned by the system. */
   creativeId: string;
   /** Required. The mask to control which fields to update. */
@@ -9716,6 +10038,8 @@ export interface PatchAdvertisersInsertionOrdersRequest extends Omit<
   InsertionOrder,
   "advertiserId" | "insertionOrderId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The mask to control which fields to update. */
   updateMask?: string | undefined;
   /** Output only. The unique ID of the insertion order. Assigned by the system. */
@@ -9727,6 +10051,8 @@ export interface PatchAdvertisersLineItemsRequest extends Omit<
   LineItem,
   "lineItemId" | "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the line item. Assigned by the system. */
   lineItemId: string;
   /** Required. The mask to control which fields to update. */
@@ -9738,6 +10064,8 @@ export interface PatchAdvertisersLocationListsRequest extends Omit<
   LocationList,
   "locationListId" | "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The mask to control which fields to update. */
   updateMask?: string | undefined;
   /** Required. The ID of the DV360 advertiser to which the location lists belongs. */
@@ -9749,6 +10077,8 @@ export interface PatchAdvertisersNegativeKeywordListsRequest extends Omit<
   NegativeKeywordList,
   "advertiserId" | "negativeKeywordListId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The mask to control which fields to update. */
   updateMask?: string | undefined;
   /** Output only. The unique ID of the negative keyword list. Assigned by the system. */
@@ -9760,12 +10090,16 @@ export interface PatchCustomBiddingAlgorithmsRequest extends Omit<
   CustomBiddingAlgorithm,
   "customBiddingAlgorithmId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The mask to control which fields to update. */
   updateMask?: string | undefined;
   /** Output only. The unique ID of the custom bidding algorithm. Assigned by the system. */
   customBiddingAlgorithmId: string;
 }
 export interface PatchFloodlightGroupsRequest extends Omit<FloodlightGroup, "floodlightGroupId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique ID of the Floodlight group. Assigned by the system. */
   floodlightGroupId: string;
   /** Required. The mask to control which fields to update. */
@@ -9774,6 +10108,8 @@ export interface PatchFloodlightGroupsRequest extends Omit<FloodlightGroup, "flo
   partnerId?: string | undefined;
 }
 export interface PatchGuaranteedOrdersRequest extends Omit<GuaranteedOrder, "guaranteedOrderId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The unique identifier of the guaranteed order. The guaranteed order IDs have the format `{exchange}-{legacy_guaranteed_order_id}`. */
   guaranteedOrderId: string;
   /** Required. The mask to control which fields to update. */
@@ -9787,6 +10123,8 @@ export interface PatchInventorySourceGroupsRequest extends Omit<
   InventorySourceGroup,
   "inventorySourceGroupId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the partner that owns the inventory source group. Only this partner has write access to this group. */
   partnerId?: string | undefined;
   /** Output only. The unique ID of the inventory source group. Assigned by the system. */
@@ -9800,6 +10138,8 @@ export interface PatchPartnersChannelsRequest extends Omit<
   Channel,
   "channelId" | "partnerId" | "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The mask to control which fields to update. */
   updateMask?: string | undefined;
   /** The ID of the partner that owns the created channel. */
@@ -9810,6 +10150,8 @@ export interface PatchPartnersChannelsRequest extends Omit<
   advertiserId?: string | undefined;
 }
 export interface PatchUsersRequest extends Omit<User, "userId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The mask to control which fields to update. */
   updateMask?: string | undefined;
   /** Output only. The unique ID of the user. Assigned by the system. */
@@ -9828,6 +10170,8 @@ export interface ReplaceAdvertisersChannelsSitesRequest extends Omit<
   ReplaceSitesRequest,
   "advertiserId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent channel whose sites will be replaced. */
   channelId: string;
   /** The ID of the advertiser that owns the parent channel. */
@@ -9844,6 +10188,8 @@ export interface ReplaceNegativeKeywordsRequest {
   newNegativeKeywords?: NegativeKeywordList_ | undefined;
 }
 export interface ReplaceAdvertisersNegativeKeywordListsNegativeKeywordsRequest extends ReplaceNegativeKeywordsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent negative keyword list to which the negative keywords belong. */
   negativeKeywordListId: string;
   /** Required. The ID of the DV360 advertiser to which the parent negative keyword list belongs. */
@@ -9858,6 +10204,8 @@ export interface ReplacePartnersChannelsSitesRequest extends Omit<
   ReplaceSitesRequest,
   "partnerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the parent channel whose sites will be replaced. */
   channelId: string;
   /** The ID of the partner that owns the parent channel. */
@@ -9954,6 +10302,8 @@ export interface SearchTargetingOptionsRequest {
   pageSize?: number | undefined;
 }
 export interface SearchTargetingTypesTargetingOptionsRequest extends SearchTargetingOptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The type of targeting options to retrieve. Accepted values are: * `TARGETING_TYPE_GEO_REGION` * `TARGETING_TYPE_POI` * `TARGETING_TYPE_BUSINESS_CHAIN` */
   targetingType: SearchTargetingTypesTargetingOptionsTargetingTypeEnum | (string & {});
 }
@@ -9985,6 +10335,8 @@ export interface UploadAdAssetRequest {
   filename?: string | undefined;
 }
 export interface UploadAdvertisersAdAssetsRequest extends UploadAdAssetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this ad asset belongs to. */
   advertiserId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. The other members of the input are its metadata. */
@@ -10003,6 +10355,8 @@ export interface CreateAssetRequest {
   filename?: string | undefined;
 }
 export interface UploadAdvertisersAssetsRequest extends CreateAssetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the advertiser this asset belongs to. */
   advertiserId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. The other members of the input are its metadata. */
@@ -10016,6 +10370,8 @@ export interface CreateAssetResponse {
   asset?: Asset | undefined;
 }
 export interface UploadMediaRequest extends Omit<GoogleBytestreamMedia, "resourceName"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the media that is being downloaded. See ReadRequest.resource_name. */
   resourceName: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. The other members of the input are its metadata. */
@@ -10024,6 +10380,8 @@ export interface UploadMediaRequest extends Omit<GoogleBytestreamMedia, "resourc
   mediaContentType?: string | undefined;
 }
 export interface UploadRulesCustomBiddingAlgorithmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the partner that owns the parent custom bidding algorithm. */
   partnerId?: string | undefined;
   /** The ID of the advertiser that owns the parent custom bidding algorithm. */
@@ -10032,6 +10390,8 @@ export interface UploadRulesCustomBiddingAlgorithmsRequest {
   customBiddingAlgorithmId: string;
 }
 export interface UploadScriptCustomBiddingAlgorithmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the advertiser that owns the parent custom bidding algorithm. */
   advertiserId?: string | undefined;
   /** The ID of the partner that owns the parent custom bidding algorithm. Only this partner will have write access to this custom bidding script. */
@@ -13958,6 +14318,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -13983,6 +14344,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           inventorySourceGroupId: S.String.pipe(T.Label()),
           advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -14001,6 +14363,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           lookalikeAudienceId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
@@ -14019,6 +14382,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14097,6 +14461,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           partnerId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
@@ -14115,6 +14480,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.String.pipe(T.Label()),
           inventorySourceId: S.String.pipe(T.Label()),
           advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -14133,6 +14499,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.String.pipe(T.Label()),
           assignedTargetingOptionId: S.String.pipe(T.Label()),
           targetingType: S.String.pipe(T.Label()),
@@ -14151,6 +14518,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "additionalApplicationInfo.applicationInstance": S.optional(S.String.pipe(T.Query())),
           "additionalApplicationInfo.applicationId": S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
@@ -14188,6 +14556,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           plannableLocationId: S.optional(S.String.pipe(T.Query())),
           "additionalApplicationInfo.applicationId": S.optional(S.String.pipe(T.Query())),
@@ -14270,6 +14639,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           productCategory: S.optional(S.String.pipe(T.Query())),
           "additionalApplicationInfo.applicationInstance": S.optional(S.String.pipe(T.Query())),
           "additionalApplicationInfo.applicationId": S.optional(S.String.pipe(T.Query())),
@@ -14313,6 +14683,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "additionalApplicationInfo.applicationId": S.optional(S.String.pipe(T.Query())),
@@ -14361,6 +14732,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14399,6 +14771,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14415,6 +14788,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14431,6 +14805,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           targetingOptionId: S.String.pipe(T.Label()),
           targetingType: S.String.pipe(T.Label()),
@@ -14605,6 +14980,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14621,6 +14997,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -14650,6 +15027,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -14677,6 +15055,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -14706,6 +15085,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -14735,6 +15115,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           targetingType: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -14770,6 +15151,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -14818,6 +15200,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(864, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             inventorySourceGroupId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -14859,6 +15242,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -14888,6 +15272,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -14922,6 +15307,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
@@ -14955,6 +15341,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -14984,6 +15371,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -15013,6 +15401,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -15047,6 +15436,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           loiSapinInvoiceType: S.optional(S.String.pipe(T.Query())),
           issueMonth: S.optional(S.String.pipe(T.Query())),
@@ -15113,6 +15503,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
@@ -15142,6 +15533,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           targetingType: S.String.pipe(T.Label()),
@@ -15177,6 +15569,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           lineItemId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           "linkedEntity.adGroupId": S.optional(S.String.pipe(T.Query())),
@@ -15203,6 +15596,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(5920, __c185, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             channelId: S.String.pipe(T.Label()),
             partnerId: S.String.pipe(T.Label()),
           }),
@@ -15221,6 +15615,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
@@ -15250,6 +15645,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           locationListId: S.String.pipe(T.Label()),
@@ -15278,6 +15674,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -15305,6 +15702,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           negativeKeywordListId: S.String.pipe(T.Label()),
@@ -15333,6 +15731,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           targetingType: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -15354,6 +15753,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -15374,6 +15774,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
@@ -15404,6 +15805,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -15434,6 +15836,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -15464,6 +15867,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -15494,6 +15898,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -15531,6 +15936,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -15560,6 +15966,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -15590,6 +15997,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -15619,6 +16027,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -15649,6 +16058,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -15679,6 +16089,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -15709,6 +16120,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -15738,6 +16150,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -15768,6 +16181,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -15796,6 +16210,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           partnerId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -15817,6 +16232,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -15854,6 +16270,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           channelId: S.String.pipe(T.Label()),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           partnerId: S.String.pipe(T.Label()),
@@ -15876,6 +16293,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -15897,6 +16315,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -15918,6 +16337,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -15952,6 +16372,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -15980,6 +16401,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           invoiceMonth: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -16005,6 +16427,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(3176, __c99, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
@@ -16025,6 +16448,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(5537, __c173, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             adAssetId: S.String.pipe(T.Label()),
@@ -16046,6 +16470,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(3854, __c120, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             adGroupAdId: S.String.pipe(T.Label()),
@@ -16067,6 +16492,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(3911, __c122, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             adGroupId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -16096,6 +16522,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2496, __c78, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -16444,6 +16871,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(4102, __c128, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             campaignId: S.String.pipe(T.Label()),
@@ -16465,6 +16893,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(4160, __c130, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             channelId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
             partnerId: S.optional(S.String.pipe(T.Query())),
@@ -16487,6 +16916,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(4274, __c133, 18),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             creativeId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
@@ -16508,6 +16938,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(4356, __c136, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             insertionOrderId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
@@ -16529,6 +16960,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2771, __c86, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             lineItemId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
@@ -16550,6 +16982,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(4512, __c141, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             locationListId: S.String.pipe(T.Label()),
@@ -16571,6 +17004,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(4608, __c144, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             negativeKeywordListId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
@@ -16592,6 +17026,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(4738, __c148, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             customBiddingAlgorithmId: S.String.pipe(T.Label()),
           }),
@@ -16612,6 +17047,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(8002, __c250, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             floodlightGroupId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             partnerId: S.optional(S.String.pipe(T.Query())),
@@ -16633,6 +17069,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(4961, __c155, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             guaranteedOrderId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -16652,7 +17089,12 @@ function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(3176, __c99, 8), S.Struct({})).pipe(
+        S.Extend(
+          __S(3176, __c99, 8),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v5/advertisers",
@@ -16773,6 +17215,7 @@ function __c100(j: number): any {
         S.Extend(
           __S(5056, __c158, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.optional(S.String.pipe(T.Query())),
             inventorySourceGroupId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -16795,6 +17238,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(4160, __c130, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
             channelId: S.String.pipe(T.Label()),
@@ -16817,6 +17261,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(5376, __c168, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
@@ -16837,6 +17282,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             channelId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
           }),
@@ -16875,6 +17321,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(3360, __c105, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             negativeKeywordListId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
           }),
@@ -16895,6 +17342,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             channelId: S.String.pipe(T.Label()),
             partnerId: S.String.pipe(T.Label()),
           }),
@@ -16945,6 +17393,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(3427, __c107, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             targetingType: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -16972,6 +17421,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(3456, __c108, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -17004,6 +17454,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(3488, __c109, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -17036,6 +17487,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(4800, __c150, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -17062,6 +17514,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(3584, __c112, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17089,6 +17542,7 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           customBiddingAlgorithmId: S.String.pipe(T.Label()),
@@ -17107,6 +17561,7 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           customBiddingAlgorithmId: S.String.pipe(T.Label()),
@@ -17127,6 +17582,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(3854, __c120, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17592,6 +18048,7 @@ function __c121(j: number): any {
         S.Extend(
           __S(3911, __c122, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17677,6 +18134,7 @@ function __c123(j: number): any {
         S.Extend(
           __S(7489, __c234, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             adGroupId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
             targetingType: S.String.pipe(T.Label()),
@@ -17700,6 +18158,7 @@ function __c124(j: number): any {
         S.Extend(
           __S(4008, __c125, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             youtubeAssetType: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
             adGroupId: S.String.pipe(T.Label()),
@@ -17795,6 +18254,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(4102, __c128, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17892,6 +18352,7 @@ function __c129(j: number): any {
         S.Extend(
           __S(4160, __c130, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
@@ -17928,6 +18389,7 @@ function __c131(j: number): any {
         S.Extend(
           __S(6016, __c188, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             channelId: S.String.pipe(T.Label()),
             partnerId: S.optional(S.String.pipe(T.Query())),
@@ -17949,6 +18411,7 @@ function __c132(j: number): any {
         S.Extend(
           __S(4274, __c133, 18),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18145,6 +18608,7 @@ function __c135(j: number): any {
         S.Extend(
           __S(4356, __c136, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18219,6 +18683,7 @@ function __c137(j: number): any {
         S.Extend(
           __S(2771, __c86, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18238,6 +18703,7 @@ function __c138(j: number): any {
         S.Extend(
           __S(7489, __c234, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             lineItemId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
             targetingType: S.String.pipe(T.Label()),
@@ -18261,6 +18727,7 @@ function __c139(j: number): any {
         S.Extend(
           __S(4008, __c125, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             youtubeAssetType: S.String.pipe(T.Label()),
             "linkedEntity.adGroupId": S.optional(S.String.pipe(T.Query())),
             lineItemId: S.String.pipe(T.Label()),
@@ -18285,6 +18752,7 @@ function __c140(j: number): any {
         S.Extend(
           __S(4512, __c141, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18318,6 +18786,7 @@ function __c142(j: number): any {
         S.Extend(
           __S(6464, __c202, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             locationListId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
           }),
@@ -18338,6 +18807,7 @@ function __c143(j: number): any {
         S.Extend(
           __S(4608, __c144, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18371,6 +18841,7 @@ function __c145(j: number): any {
         S.Extend(
           __S(6944, __c217, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             negativeKeywordListId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
           }),
@@ -18391,6 +18862,7 @@ function __c146(j: number): any {
         S.Extend(
           __S(7489, __c234, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             targetingType: S.String.pipe(T.Label()),
           }),
@@ -18408,7 +18880,12 @@ function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(4738, __c148, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(4738, __c148, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v5/customBiddingAlgorithms",
@@ -18454,6 +18931,7 @@ function __c149(j: number): any {
         S.Extend(
           __S(4833, __c151, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.optional(S.String.pipe(T.Query())),
             customBiddingAlgorithmId: S.String.pipe(T.Label()),
             advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -18508,6 +18986,7 @@ function __c152(j: number): any {
         S.Extend(
           __S(4898, __c153, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customBiddingAlgorithmId: S.String.pipe(T.Label()),
             advertiserId: S.optional(S.String.pipe(T.Query())),
             partnerId: S.optional(S.String.pipe(T.Query())),
@@ -18557,6 +19036,7 @@ function __c154(j: number): any {
         S.Extend(
           __S(4961, __c155, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.optional(S.String.pipe(T.Query())),
             partnerId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -18606,6 +19086,7 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           readMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -18638,6 +19119,7 @@ function __c157(j: number): any {
         S.Extend(
           __S(5056, __c158, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.optional(S.String.pipe(T.Query())),
             partnerId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -18670,6 +19152,7 @@ function __c159(j: number): any {
         S.Extend(
           __S(928, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.optional(S.String.pipe(T.Query())),
             inventorySourceGroupId: S.String.pipe(T.Label()),
             advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -18691,6 +19174,7 @@ function __c160(j: number): any {
         S.Extend(
           __S(5152, __c161, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -18725,6 +19209,7 @@ function __c162(j: number): any {
         S.Extend(
           __S(4160, __c130, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
@@ -18745,6 +19230,7 @@ function __c163(j: number): any {
         S.Extend(
           __S(6016, __c188, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
             channelId: S.String.pipe(T.Label()),
             advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -18766,6 +19252,7 @@ function __c164(j: number): any {
         S.Extend(
           __S(7489, __c234, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
             targetingType: S.String.pipe(T.Label()),
           }),
@@ -18821,7 +19308,12 @@ function __c165(j: number): any {
       ).annotate({ identifier: "CreateSdfDownloadTaskRequest" });
     case 4:
       return S.suspend(() =>
-        S.Extend(__S(5283, __c165, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(5283, __c165, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v5/sdfdownloadtasks",
@@ -18849,7 +19341,12 @@ function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(5376, __c168, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(5376, __c168, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v5/users",
@@ -18879,6 +19376,7 @@ function __c169(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -18895,6 +19393,7 @@ function __c170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           adGroupAdId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18920,6 +19419,7 @@ function __c171(j: number): any {
         S.Extend(
           __S(5472, __c171, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18964,6 +19464,7 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           adGroupId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18981,6 +19482,7 @@ function __c175(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           adGroupId: S.String.pipe(T.Label()),
           assignedTargetingOptionId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
@@ -19002,6 +19504,7 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           adGroupId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
           "linkedEntity.lineItemId": S.optional(S.String.pipe(T.Query())),
@@ -19024,6 +19527,7 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           campaignId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19041,6 +19545,7 @@ function __c178(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           channelId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
@@ -19060,6 +19565,7 @@ function __c179(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           creativeId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19077,6 +19583,7 @@ function __c180(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           insertionOrderId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19094,6 +19601,7 @@ function __c181(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           lineItemId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19111,6 +19619,7 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           lineItemId: S.String.pipe(T.Label()),
           targetingType: S.String.pipe(T.Label()),
@@ -19132,6 +19641,7 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           youtubeAssetAssociationId: S.String.pipe(T.Label()),
           lineItemId: S.String.pipe(T.Label()),
@@ -19156,6 +19666,7 @@ function __c184(j: number): any {
         S.Extend(
           __S(5920, __c185, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             channelId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
           }),
@@ -19220,6 +19731,7 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationListId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
           assignedLocationId: S.String.pipe(T.Label()),
@@ -19238,6 +19750,7 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           negativeKeywordListId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19255,6 +19768,7 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           keywordValue: S.String.pipe(T.Label()),
           negativeKeywordListId: S.String.pipe(T.Label()),
@@ -19273,6 +19787,7 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           targetingType: S.String.pipe(T.Label()),
           assignedTargetingOptionId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
@@ -19291,6 +19806,7 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           inventorySourceGroupId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
@@ -19309,6 +19825,7 @@ function __c195(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           inventorySourceGroupId: S.String.pipe(T.Label()),
           assignedInventorySourceId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
@@ -19328,6 +19845,7 @@ function __c196(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           channelId: S.String.pipe(T.Label()),
           urlOrAppId: S.String.pipe(T.Label()),
           partnerId: S.String.pipe(T.Label()),
@@ -19347,6 +19865,7 @@ function __c197(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           assignedTargetingOptionId: S.String.pipe(T.Label()),
           partnerId: S.String.pipe(T.Label()),
           targetingType: S.String.pipe(T.Label()),
@@ -19365,6 +19884,7 @@ function __c198(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -19381,6 +19901,7 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -19406,6 +19927,7 @@ function __c200(j: number): any {
         S.Extend(
           __S(6400, __c200, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
             locationListId: S.String.pipe(T.Label()),
           }),
@@ -19457,6 +19979,7 @@ function __c203(j: number): any {
         S.Extend(
           __S(6496, __c203, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             lineItemId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
           }),
@@ -19490,6 +20013,7 @@ function __c204(j: number): any {
         S.Extend(
           __S(6528, __c204, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19526,6 +20050,7 @@ function __c206(j: number): any {
         S.Extend(
           __S(6592, __c206, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             partnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19554,6 +20079,7 @@ function __c207(j: number): any {
         S.Extend(
           __S(6624, __c207, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             guaranteedOrderId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19653,6 +20179,7 @@ function __c208(j: number): any {
         S.Extend(
           __S(6664, __c208, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19725,6 +20252,7 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -19741,6 +20269,7 @@ function __c210(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           adAssetId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19758,6 +20287,7 @@ function __c211(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           adGroupAdId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19775,6 +20305,7 @@ function __c212(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           adGroupId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19792,6 +20323,7 @@ function __c213(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           targetingType: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
           adGroupId: S.String.pipe(T.Label()),
@@ -19822,6 +20354,7 @@ function __c214(j: number): any {
         S.Extend(
           __S(6848, __c214, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             negativeKeywordListId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
           }),
@@ -19867,6 +20400,7 @@ function __c218(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           campaignId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19884,6 +20418,7 @@ function __c219(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           channelId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
@@ -19902,6 +20437,7 @@ function __c220(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           creativeId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19919,6 +20455,7 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           insertionOrderId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19936,6 +20473,7 @@ function __c222(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           inventorySourceId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
@@ -20057,6 +20595,7 @@ function __c224(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           lineItemId: S.String.pipe(T.Label()),
         }).pipe(
@@ -20074,6 +20613,7 @@ function __c225(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           assignedTargetingOptionId: S.String.pipe(T.Label()),
           lineItemId: S.String.pipe(T.Label()),
@@ -20095,6 +20635,7 @@ function __c226(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locationListId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
         }).pipe(
@@ -20112,6 +20653,7 @@ function __c227(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           negativeKeywordListId: S.String.pipe(T.Label()),
         }).pipe(
@@ -20129,6 +20671,7 @@ function __c228(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           targetingType: S.String.pipe(T.Label()),
           assignedTargetingOptionId: S.String.pipe(T.Label()),
           advertiserId: S.String.pipe(T.Label()),
@@ -20157,6 +20700,7 @@ function __c229(j: number): any {
         S.Extend(
           __S(7328, __c229, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -20861,6 +21405,7 @@ function __c240(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           combinedAudienceId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
@@ -20891,6 +21436,7 @@ function __c242(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           customBiddingAlgorithmId: S.String.pipe(T.Label()),
@@ -20909,6 +21455,7 @@ function __c243(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customBiddingAlgorithmId: S.String.pipe(T.Label()),
           customBiddingAlgorithmRulesId: S.String.pipe(T.Label()),
           advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -20928,6 +21475,7 @@ function __c244(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customBiddingScriptId: S.String.pipe(T.Label()),
           customBiddingAlgorithmId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
@@ -20947,6 +21495,7 @@ function __c245(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           customListId: S.String.pipe(T.Label()),
         }).pipe(
@@ -20976,6 +21525,7 @@ function __c247(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           firstPartyAndPartnerAudienceId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -21019,6 +21569,7 @@ function __c249(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           floodlightGroupId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -21069,6 +21620,7 @@ function __c251(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           floodlightActivityId: S.String.pipe(T.Label()),
           partnerId: S.optional(S.String.pipe(T.Query())),
           floodlightGroupId: S.String.pipe(T.Label()),
@@ -21113,6 +21665,7 @@ function __c253(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           googleAudienceId: S.String.pipe(T.Label()),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),
@@ -21144,6 +21697,7 @@ function __c255(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           guaranteedOrderId: S.String.pipe(T.Label()),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           partnerId: S.optional(S.String.pipe(T.Query())),

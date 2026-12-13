@@ -100,6 +100,8 @@ export class NotFound
 /** Request definition for the account close rpc. */
 export interface CloseAccountRequest {}
 export interface ClosePlatformsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account to close. Format: platforms/{platform}/accounts/{account_id} */
   name: string;
   /** Request body */
@@ -133,6 +135,8 @@ export interface Account {
   state?: AccountStateEnum | (string & {}) | undefined;
 }
 export interface CreatePlatformsAccountsRequest extends Account {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Platform to create an account for. Format: platforms/{platform} */
   parent: string;
 }
@@ -180,6 +184,8 @@ export interface Event {
   eventTime?: string | undefined;
 }
 export interface CreatePlatformsAccountsEventsRequest extends Event {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account to log events about. Format: platforms/{platform}/accounts/{account} */
   parent: string;
 }
@@ -199,24 +205,34 @@ export interface Site {
   name?: string | undefined;
 }
 export interface CreatePlatformsAccountsSitesRequest extends Site {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account to create site. Format: platforms/{platform}/accounts/{account_id} */
   parent: string;
 }
 export interface DeletePlatformsAccountsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the site to delete. Format: platforms/{platform}/accounts/{account}/sites/{site} */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetPlatformsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account to get information about. Format: platforms/{platform}/accounts/{account_id} */
   name: string;
 }
 export interface GetPlatformsAccountsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the site to retrieve. Format: platforms/{platform}/accounts/{account}/sites/{site} */
   name: string;
 }
 export interface ListPlatformsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of accounts to include in the response, used for paging. If unspecified, at most 10000 accounts will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
   /** Required. Platform who parents the accounts. Format: platforms/{platform} */
@@ -233,6 +249,8 @@ export interface ListAccountsResponse {
   accounts?: AccountList | undefined;
 }
 export interface ListPlatformsAccountsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListSites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSites` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The account which owns the sites. Format: platforms/{platform}/accounts/{account} */
@@ -249,6 +267,8 @@ export interface ListSitesResponse {
   sites?: SiteList | undefined;
 }
 export interface LookupPlatformsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The creation_request_id provided when calling createAccount. */
   creationRequestId?: string | undefined;
   /** Required. Platform who parents the account. Format: platforms/{platform} */
@@ -260,6 +280,8 @@ export interface LookupAccountResponse {
   name?: string | undefined;
 }
 export interface RequestReviewPlatformsAccountsSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the site to submit for review. Format: platforms/{platform}/accounts/{account}/sites/{site} */
   name: string;
 }
@@ -513,6 +535,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -529,6 +552,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -545,6 +569,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -572,6 +597,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -599,6 +625,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           creationRequestId: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -622,6 +649,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -638,6 +666,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(28, __c7, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -663,6 +692,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(37, __c9, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -735,6 +765,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(42, __c10, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -754,6 +785,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(48, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -783,6 +815,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

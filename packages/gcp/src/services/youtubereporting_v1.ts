@@ -100,10 +100,14 @@ export interface Job {
   reportTypeId?: string | undefined;
 }
 export interface CreateJobsRequest extends Job {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface DeleteJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
   onBehalfOfContentOwner?: string | undefined;
   /** The ID of the job to delete. */
@@ -112,6 +116,8 @@ export interface DeleteJobsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DownloadMediaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the media that is being downloaded. */
   resourceName: string;
 }
@@ -318,12 +324,16 @@ export interface GdataMedia {
   md5Hash?: string | undefined;
 }
 export interface GetJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the job to retrieve. */
   jobId: string;
   /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface GetJobsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
   onBehalfOfContentOwner?: string | undefined;
   /** The ID of the report to retrieve. */
@@ -349,6 +359,8 @@ export interface Report {
   jobExpireTime?: string | undefined;
 }
 export interface ListJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set to true, also system-managed jobs will be returned; otherwise only user-created jobs will be returned. System-managed jobs can neither be modified nor deleted. */
   includeSystemManaged?: boolean | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListReportTypesResponse.next_page_token returned in response to the previous call to the `ListJobs` method. */
@@ -367,6 +379,8 @@ export interface ListJobsResponse {
   jobs?: JobList | undefined;
 }
 export interface ListJobsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set, only reports whose start time is greater than or equal the specified date/time are returned. */
   startTimeAtOrAfter?: string | undefined;
   /** If set, only reports created after the specified date/time are returned. */
@@ -391,6 +405,8 @@ export interface ListReportsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListReportTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListReportTypesResponse.next_page_token returned in response to the previous call to the `ListReportTypes` method. */
   pageToken?: string | undefined;
   /** Requested page size. Server may return fewer report types than requested. If unspecified, server will pick an appropriate default. */
@@ -571,6 +587,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           startTimeAtOrAfter: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -602,6 +619,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           includeSystemManaged: S.optional(S.Boolean.pipe(T.Query())),
@@ -641,6 +659,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(48, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -673,6 +692,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
         }).pipe(
@@ -692,6 +712,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -839,6 +860,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -856,6 +878,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
           jobId: S.String.pipe(T.Label()),
@@ -890,6 +913,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeSystemManaged: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),

@@ -127,6 +127,8 @@ export interface BatchCreatePermissionsRequest {
   requests?: CreatePermissionRequestList | undefined;
 }
 export interface BatchCreateNotesPermissionsRequest extends BatchCreatePermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource shared by all Permissions being created. Format: `notes/{note}` If this is set, the parent field in the CreatePermission messages must either be empty or match this field. */
   parent: string;
 }
@@ -143,6 +145,8 @@ export interface BatchDeletePermissionsRequest {
   names?: StringList | undefined;
 }
 export interface BatchDeleteNotesPermissionsRequest extends BatchDeletePermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource shared by all permissions being deleted. Format: `notes/{note}` If this is set, the parent of all of the permissions specified in the DeletePermissionRequest messages must match this field. */
   parent: string;
 }
@@ -204,22 +208,33 @@ export interface Note {
   /** Output only. When this note was last modified. */
   updateTime?: string | undefined;
 }
-export interface CreateNotesRequest extends Note {}
+export interface CreateNotesRequest extends Note {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface DeleteNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the note to delete. */
   name: string;
 }
 export interface DownloadMediaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the attachment. */
   name: string;
   /** The IANA MIME type format requested. The requested MIME type must be one specified in the attachment.mime_type. Required when downloading attachment media and ignored otherwise. */
   mimeType?: string | undefined;
 }
 export interface GetNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
 export interface ListNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The previous page's `next_page_token` field. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. */
@@ -375,6 +390,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -415,6 +431,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(10, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -476,6 +493,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(32, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -498,7 +516,12 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(70, __c8, 6), S.Struct({})).pipe(
+        S.Extend(
+          __S(70, __c8, 6),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({ method: "POST", uri: "v1/notes", baseUrl: "https://keep.googleapis.com/" }),
         ),
       ).annotate({ identifier: "CreateNotesRequest" });
@@ -569,6 +592,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://keep.googleapis.com/" }),
@@ -581,6 +605,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           mimeType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -594,6 +619,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://keep.googleapis.com/" }),

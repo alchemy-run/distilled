@@ -85,6 +85,8 @@ export class NotFound
 
 export type StringList = Array<string>;
 export interface BatchGetProjectsAppsEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource names of the desired events. A maximum of 100 events can be retrieved in a batch. Format: "projects/{project}/apps/{app_id}/events/{event_id}". The app_id and event_id are required, but project may be "-" to conserve space in long URIs. */
   names?: StringList | undefined;
   /** Optional. The list of Event fields to include in the response. If omitted, the full event is returned. */
@@ -452,6 +454,8 @@ export interface BatchUpdateIssuesRequest {
   requests?: UpdateIssueRequestList | undefined;
 }
 export interface BatchUpdateProjectsAppsIssuesRequest extends BatchUpdateIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource shared by all issues being updated. Format: projects/{project}/apps/{app}. If this is set, the parent field in the UpdateIssueRequest messages must either be empty or match this field. */
   parent: string;
 }
@@ -473,10 +477,14 @@ export interface Note {
   createTime?: string | undefined;
 }
 export interface CreateProjectsAppsIssuesNotesRequest extends Note {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this note will be created. Format: "projects/{project}/apps/{app}/issues/{issue}". */
   parent: string;
 }
 export interface DeleteCrashReportsProjectsAppsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name for user reports, in the format: projects/ PROJECT_IDENTIFIER/apps/APP_ID/users/USER_ID/crashReports - PROJECT_IDENTIFIER: The Firebase project's project number (recommended) or its project ID. Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). - APP_ID: The globally unique, Firebase-assigned identifier for the Firebase App. This is not your package name or bundle ID. Learn how to [find your app ID](https://firebase.google.com/support/faq/#find-app-id). - USER_ID: The user ID set using the Crashlytics SDK. Learn how to [set user identifiers](https://firebase.google.com/docs/crashlytics/customize-crash-reports#set-user-ids). */
   name: string;
 }
@@ -486,6 +494,8 @@ export interface DeleteUserCrashReportsResponse {
   targetCompleteTime?: string | undefined;
 }
 export interface DeleteProjectsAppsIssuesNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the note to delete. Format: projects/{project}/apps/{app}/issues/{issue}/notes/{note}. */
   name: string;
 }
@@ -510,6 +520,8 @@ export interface GenerateAlertPolicyRequest {
   channelFormat?: GenerateAlertPolicyRequestChannelFormatEnum | (string & {}) | undefined;
 }
 export interface GenerateAlertPolicyProjectsAppsRequest extends GenerateAlertPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The firebase application. Format: "projects/{project}/apps/{app_id}". */
   name: string;
 }
@@ -519,6 +531,8 @@ export interface GenerateAlertPolicyResponse {
   alertPolicy?: string | undefined;
 }
 export interface GetProfilingManagerConfigProjectsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Profiling Manager configuration to retrieve. Format: "projects/{project}/apps/{app}/profilingManagerConfig". */
   name: string;
 }
@@ -532,6 +546,8 @@ export interface ProfilingManagerConfig {
   bucket?: string | undefined;
 }
 export interface GetProjectsAppsIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the issue to retrieve. Format: "projects/{project}/apps/{app}/issues/{issue}". */
   name: string;
 }
@@ -589,6 +605,8 @@ export type GetProjectsAppsReportsMetricsModeEnum =
   | "METRICS_MODE_OBSERVED"
   | "METRICS_MODE_EXTRAPOLATED";
 export interface GetProjectsAppsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Only counts events in the given issue ID. This field matches [Issue.id]. */
   "filter.issue.id"?: string | undefined;
   /** Only counts events in the given operating system and version. This string matches OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "Android (11)". or just "osName" for all versions, e.g. simply "iPadOS". */
@@ -748,6 +766,8 @@ export type ListProjectsAppsEventsFilter_issue_signalsEnumList = Array<
   ListProjectsAppsEventsFilter_issue_signalsEnum | (string & {})
 >;
 export interface ListProjectsAppsEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of events per page. If omitted, defaults to 10. */
   pageSize?: number | undefined;
   /** Optional. Only includes events for issues with the given issue states. Only available for `topIssues` reports. */
@@ -795,6 +815,8 @@ export interface ListEventsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsAppsIssuesNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The issue the notes belongs to. Format: "projects/{project}/apps/{app}/issues/{issue}". */
   parent: string;
   /** Optional. A page token, received from a previous calls. */
@@ -815,6 +837,8 @@ export type ListProjectsAppsReportsViewEnum =
   | "REPORT_VIEW_BASIC"
   | "REPORT_VIEW_FULL";
 export interface ListProjectsAppsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The firebase application. Format: "projects/{project}/apps/{app_id}". */
   parent: string;
   /** Optional. Response view. If not set, defaults to `REPORT_VIEW_BASIC`. `REPORT_VIEW_FULL` is not supported for list operations. */
@@ -827,6 +851,8 @@ export interface ListReportsResponse {
   reports?: ReportList | undefined;
 }
 export interface PatchProjectsAppsIssuesRequest extends Omit<Issue, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Output only. Immutable. Identifier. The name of the issue resource. Format: "projects/{project}/apps/{app}/issues/{issue}". */
   name: string;
   /** Optional. The list of Issue fields to update. Currently only "state" is mutable. */
@@ -836,6 +862,8 @@ export interface UpdateProfilingManagerConfigProjectsAppsRequest extends Omit<
   ProfilingManagerConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The list of ProfilingManagerConfig fields to update (`gcs_bucket`, `heap_dump_collection_enabled`). If omitted, all populated (non-default) fields are updated; specify an explicit `update_mask` (or `*`) when clearing a field to its default value (such as `""` or `false`). */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the Profiling Manager configuration. Format: "projects/{project}/apps/{app}/profilingManagerConfig". */
@@ -1140,6 +1168,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1168,6 +1197,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1184,6 +1214,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "filter.issue.id": S.optional(S.String.pipe(T.Query())),
           "filter.operatingSystem.displayNames": S.optional(__S(384, __c12, 0).pipe(T.Query())),
           "filter.issue.errorTypes": S.optional(__S(128, __c4, 0).pipe(T.Query())),
@@ -1282,6 +1313,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "filter.issue.states": S.optional(__S(128, __c4, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1323,6 +1355,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1350,6 +1383,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1377,6 +1411,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(484, __c15, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1397,6 +1432,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1415,6 +1451,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           names: S.optional(__S(384, __c12, 0).pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1708,6 +1745,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(514, __c16, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1735,6 +1773,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(576, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1765,6 +1804,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1787,6 +1827,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1815,6 +1856,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(672, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

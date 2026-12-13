@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface FetchReleaseFilterOptionsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource, i.e. app the filtering options are for. Format: apps/{app} */
   name: string;
 }
@@ -114,6 +116,8 @@ export interface GooglePlayDeveloperReportingV1alpha1ReleaseFilterOptions {
   tracks?: GooglePlayDeveloperReportingV1alpha1TrackList | undefined;
 }
 export interface GetVitalsAnonrssandswapmemoryusageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. * The resource name. Format: apps/{app}/anonRssAndSwapMemoryUsageMetricSet */
   name: string;
 }
@@ -174,6 +178,8 @@ export interface GooglePlayDeveloperReportingV1alpha1AnonRssAndSwapMemoryUsageMe
   freshnessInfo?: GooglePlayDeveloperReportingV1alpha1FreshnessInfo | undefined;
 }
 export interface GetVitalsAnrrateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/anrRateMetricSet */
   name: string;
 }
@@ -185,6 +191,8 @@ export interface GooglePlayDeveloperReportingV1alpha1AnrRateMetricSet {
   name?: string | undefined;
 }
 export interface GetVitalsBitmapmemoryusageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/bitmapMemoryUsageMetricSet */
   name: string;
 }
@@ -196,6 +204,8 @@ export interface GooglePlayDeveloperReportingV1alpha1BitmapMemoryUsageMetricSet 
   name?: string | undefined;
 }
 export interface GetVitalsCrashrateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/crashRateMetricSet */
   name: string;
 }
@@ -207,6 +217,8 @@ export interface GooglePlayDeveloperReportingV1alpha1CrashRateMetricSet {
   name?: string | undefined;
 }
 export interface GetVitalsErrorsCountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the errors metric set. Format: apps/{app}/errorCountMetricSet */
   name: string;
 }
@@ -218,6 +230,8 @@ export interface GooglePlayDeveloperReportingV1alpha1ErrorCountMetricSet {
   name?: string | undefined;
 }
 export interface GetVitalsExcessivewakeuprateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/excessiveWakeupRateMetricSet */
   name: string;
 }
@@ -229,6 +243,8 @@ export interface GooglePlayDeveloperReportingV1alpha1ExcessiveWakeupRateMetricSe
   freshnessInfo?: GooglePlayDeveloperReportingV1alpha1FreshnessInfo | undefined;
 }
 export interface GetVitalsLmkrateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/lmkRateMetricSet */
   name: string;
 }
@@ -240,6 +256,8 @@ export interface GooglePlayDeveloperReportingV1alpha1LmkRateMetricSet {
   freshnessInfo?: GooglePlayDeveloperReportingV1alpha1FreshnessInfo | undefined;
 }
 export interface GetVitalsSlowrenderingrateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/slowRenderingRateMetricSet */
   name: string;
 }
@@ -251,6 +269,8 @@ export interface GooglePlayDeveloperReportingV1alpha1SlowRenderingRateMetricSet 
   freshnessInfo?: GooglePlayDeveloperReportingV1alpha1FreshnessInfo | undefined;
 }
 export interface GetVitalsSlowstartrateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/slowStartRateMetricSet */
   name: string;
 }
@@ -262,6 +282,8 @@ export interface GooglePlayDeveloperReportingV1alpha1SlowStartRateMetricSet {
   freshnessInfo?: GooglePlayDeveloperReportingV1alpha1FreshnessInfo | undefined;
 }
 export interface GetVitalsStuckbackgroundwakelockrateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/stuckBackgroundWakelockRateMetricSet */
   name: string;
 }
@@ -273,6 +295,8 @@ export interface GooglePlayDeveloperReportingV1alpha1StuckBackgroundWakelockRate
   freshnessInfo?: GooglePlayDeveloperReportingV1alpha1FreshnessInfo | undefined;
 }
 export interface ListAnomaliesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListErrorReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListErrorReports` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Maximum size of the returned data. If unspecified, at most 10 anomalies will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
@@ -383,6 +407,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QueryAnonRssAndSwapMemoryUs
   pageSize?: number | undefined;
 }
 export interface QueryVitalsAnonrssandswapmemoryusageRequest extends GooglePlayDeveloperReportingV1alpha1QueryAnonRssAndSwapMemoryUsageMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. * The resource name. Format: apps/{app}/anonRssAndSwapMemoryUsageMetricSet */
   name: string;
 }
@@ -441,6 +467,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QueryAnrRateMetricSetReques
   pageSize?: number | undefined;
 }
 export interface QueryVitalsAnrrateRequest extends GooglePlayDeveloperReportingV1alpha1QueryAnrRateMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/anrRateMetricSet */
   name: string;
 }
@@ -477,6 +505,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QueryBitmapMemoryUsageMetri
   pageToken?: string | undefined;
 }
 export interface QueryVitalsBitmapmemoryusageRequest extends GooglePlayDeveloperReportingV1alpha1QueryBitmapMemoryUsageMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/bitmapMemoryUsageMetricSet */
   name: string;
 }
@@ -513,6 +543,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QueryCrashRateMetricSetRequ
   dimensions?: StringList | undefined;
 }
 export interface QueryVitalsCrashrateRequest extends GooglePlayDeveloperReportingV1alpha1QueryCrashRateMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/crashRateMetricSet */
   name: string;
 }
@@ -539,6 +571,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QueryErrorCountMetricSetReq
   pageToken?: string | undefined;
 }
 export interface QueryVitalsErrorsCountsRequest extends GooglePlayDeveloperReportingV1alpha1QueryErrorCountMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/errorCountMetricSet */
   name: string;
 }
@@ -575,6 +609,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QueryExcessiveWakeupRateMet
   timelineSpec?: GooglePlayDeveloperReportingV1alpha1TimelineSpec | undefined;
 }
 export interface QueryVitalsExcessivewakeuprateRequest extends GooglePlayDeveloperReportingV1alpha1QueryExcessiveWakeupRateMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/excessiveWakeupRateMetricSet */
   name: string;
 }
@@ -611,6 +647,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QueryLmkRateMetricSetReques
   pageToken?: string | undefined;
 }
 export interface QueryVitalsLmkrateRequest extends GooglePlayDeveloperReportingV1alpha1QueryLmkRateMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/lmkRateMetricSet */
   name: string;
 }
@@ -647,6 +685,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QuerySlowRenderingRateMetri
   pageSize?: number | undefined;
 }
 export interface QueryVitalsSlowrenderingrateRequest extends GooglePlayDeveloperReportingV1alpha1QuerySlowRenderingRateMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/slowRenderingRateMetricSet */
   name: string;
 }
@@ -683,6 +723,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QuerySlowStartRateMetricSet
   pageSize?: number | undefined;
 }
 export interface QueryVitalsSlowstartrateRequest extends GooglePlayDeveloperReportingV1alpha1QuerySlowStartRateMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/slowStartRateMetricSet */
   name: string;
 }
@@ -719,6 +761,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QueryStuckBackgroundWakeloc
   pageSize?: number | undefined;
 }
 export interface QueryVitalsStuckbackgroundwakelockrateRequest extends GooglePlayDeveloperReportingV1alpha1QueryStuckBackgroundWakelockRateMetricSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. Format: apps/{app}/stuckBackgroundWakelockRateMetricSet */
   name: string;
 }
@@ -730,6 +774,8 @@ export interface GooglePlayDeveloperReportingV1alpha1QueryStuckBackgroundWakeloc
   rows?: GooglePlayDeveloperReportingV1alpha1MetricsRowList | undefined;
 }
 export interface SearchAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `SearchAccessibleApps` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchAccessibleApps` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of apps to return. The service may return fewer than this value. If unspecified, at most 50 apps will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -754,6 +800,8 @@ export interface GooglePlayDeveloperReportingV1alpha1SearchAccessibleAppsRespons
   apps?: GooglePlayDeveloperReportingV1alpha1AppList | undefined;
 }
 export interface SearchVitalsErrorsIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. */
   "interval.endTime.seconds"?: number | undefined;
   /** Optional. Month of year. Must be from 1 to 12, or 0 if specifying a datetime without a month. */
@@ -876,6 +924,8 @@ export interface GooglePlayDeveloperReportingV1alpha1SearchErrorIssuesResponse {
   nextPageToken?: string | undefined;
 }
 export interface SearchVitalsErrorsReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of reports to return. The service may return fewer than this value. If unspecified, at most 50 reports will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 }. */
@@ -1575,6 +1625,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1591,6 +1642,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1607,6 +1659,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1623,6 +1676,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1639,6 +1693,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1655,6 +1710,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1758,6 +1814,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(64, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1822,6 +1879,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(88, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1868,6 +1926,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(104, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1901,6 +1960,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(112, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1933,6 +1993,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(120, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1966,6 +2027,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(128, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1999,6 +2061,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(136, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2032,6 +2095,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(144, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2065,6 +2129,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(152, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2099,6 +2164,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(160, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2116,6 +2182,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -2152,6 +2219,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "interval.endTime.seconds": S.optional(S.Number.pipe(T.Query())),
           "interval.endTime.month": S.optional(S.Number.pipe(T.Query())),
           "interval.endTime.minutes": S.optional(S.Number.pipe(T.Query())),
@@ -2248,6 +2316,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "interval.startTime.utcOffset": S.optional(S.String.pipe(T.Query())),
           "interval.endTime.month": S.optional(S.Number.pipe(T.Query())),
@@ -2325,6 +2394,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2372,6 +2442,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2445,6 +2516,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2472,6 +2544,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2488,6 +2561,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2504,6 +2578,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

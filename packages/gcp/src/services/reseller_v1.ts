@@ -99,6 +99,8 @@ export class NotFound
   ) {}
 
 export interface ActivateSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId: string;
   /** This is a required property. The `subscriptionId` is the subscription identifier and is unique for each customer. Since a `subscriptionId` changes when a subscription is updated, we recommend to not use this ID as a key for persistent data. And the `subscriptionId` can be found using the retrieve all reseller subscriptions method. */
@@ -204,18 +206,24 @@ export interface ChangePlanRequest {
   seats?: Seats | undefined;
 }
 export interface ChangePlanSubscriptionsRequest extends ChangePlanRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId: string;
   /** This is a required property. The `subscriptionId` is the subscription identifier and is unique for each customer. Since a `subscriptionId` changes when a subscription is updated, we recommend to not use this ID as a key for persistent data. And the `subscriptionId` can be found using the retrieve all reseller subscriptions method. */
   subscriptionId: string;
 }
 export interface ChangeRenewalSettingsSubscriptionsRequest extends RenewalSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This is a required property. The `subscriptionId` is the subscription identifier and is unique for each customer. Since a `subscriptionId` changes when a subscription is updated, we recommend to not use this ID as a key for persistent data. And the `subscriptionId` can be found using the retrieve all reseller subscriptions method. */
   subscriptionId: string;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId: string;
 }
 export interface ChangeSeatsSubscriptionsRequest extends Seats {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This is a required property. The `subscriptionId` is the subscription identifier and is unique for each customer. Since a `subscriptionId` changes when a subscription is updated, we recommend to not use this ID as a key for persistent data. And the `subscriptionId` can be found using the retrieve all reseller subscriptions method. */
   subscriptionId: string;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
@@ -226,6 +234,8 @@ export type DeleteSubscriptionsDeletionTypeEnum =
   | "cancel"
   | "transfer_to_direct";
 export interface DeleteSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `deletionType` query string enables the cancellation, downgrade, or suspension of a subscription. */
   deletionType: DeleteSubscriptionsDeletionTypeEnum | (string & {});
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
@@ -235,6 +245,8 @@ export interface DeleteSubscriptionsRequest {
 }
 export interface DeleteSubscriptionsResponse {}
 export interface GetCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId: string;
 }
@@ -291,12 +303,17 @@ export interface Customer {
   primaryAdmin?: PrimaryAdmin | undefined;
 }
 export interface GetSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This is a required property. The `subscriptionId` is the subscription identifier and is unique for each customer. Since a `subscriptionId` changes when a subscription is updated, we recommend to not use this ID as a key for persistent data. And the `subscriptionId` can be found using the retrieve all reseller subscriptions method. */
   subscriptionId: string;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId: string;
 }
-export interface GetwatchdetailsResellernotifyRequest {}
+export interface GetwatchdetailsResellernotifyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** JSON template for resellernotify getwatchdetails response. */
 export interface ResellernotifyGetwatchdetailsResponse {
   /** List of registered service accounts. */
@@ -305,11 +322,15 @@ export interface ResellernotifyGetwatchdetailsResponse {
   topicName?: string | undefined;
 }
 export interface InsertCustomersRequest extends Customer {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `customerAuthToken` query string is required when creating a resold account that transfers a direct customer's subscription or transfers another reseller customer's subscription to your reseller management. This is a hexadecimal authentication token needed to complete the subscription transfer. For more information, see the administrator help center. */
   customerAuthToken?: string | Redacted.Redacted<string> | undefined;
 }
 export type InsertSubscriptionsActionEnum = "actionUnspecified" | "buy" | "switch";
 export interface InsertSubscriptionsRequest extends Omit<Subscription, "customerId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The intented insert action. Advised to set this when the customer already has a subscription for a different SKU in the same product. */
   action?: InsertSubscriptionsActionEnum | (string & {}) | undefined;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
@@ -320,6 +341,8 @@ export interface InsertSubscriptionsRequest extends Omit<Subscription, "customer
   customerAuthToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface ListSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId?: string | undefined;
   /** The `customerAuthToken` query string is required when creating a resold account that transfers a direct customer's subscription or transfers another reseller customer's subscription to your reseller management. This is a hexadecimal authentication token needed to complete the subscription transfer. For more information, see the administrator help center. */
@@ -342,10 +365,14 @@ export interface Subscriptions {
   kind?: string | undefined;
 }
 export interface PatchCustomersRequest extends Omit<Customer, "customerId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId: string;
 }
 export interface RegisterResellernotifyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The service account which will own the created Cloud-PubSub topic. */
   serviceAccountEmailAddress?: string | undefined;
 }
@@ -355,22 +382,30 @@ export interface ResellernotifyResource {
   topicName?: string | undefined;
 }
 export interface StartPaidServiceSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This is a required property. The `subscriptionId` is the subscription identifier and is unique for each customer. Since a `subscriptionId` changes when a subscription is updated, we recommend to not use this ID as a key for persistent data. And the `subscriptionId` can be found using the retrieve all reseller subscriptions method. */
   subscriptionId: string;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId: string;
 }
 export interface SuspendSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This is a required property. The `subscriptionId` is the subscription identifier and is unique for each customer. Since a `subscriptionId` changes when a subscription is updated, we recommend to not use this ID as a key for persistent data. And the `subscriptionId` can be found using the retrieve all reseller subscriptions method. */
   subscriptionId: string;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId: string;
 }
 export interface UnregisterResellernotifyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The service account which owns the Cloud-PubSub topic. */
   serviceAccountEmailAddress?: string | undefined;
 }
 export interface UpdateCustomersRequest extends Omit<Customer, "customerId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This can be either the customer's primary domain name or the customer's unique identifier. If the domain name for a customer changes, the old domain name cannot be used to access the customer, but the customer's unique identifier (as returned by the API) can always be used. We recommend storing the unique identifier in your systems where applicable. */
   customerId: string;
 }
@@ -770,6 +805,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -826,6 +862,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subscriptionId: S.String.pipe(T.Label()),
           customerId: S.String.pipe(T.Label()),
         }).pipe(
@@ -842,7 +879,9 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "apps/reseller/v1/resellernotify/getwatchdetails",
@@ -866,6 +905,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(10, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerAuthToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           }),
         ).pipe(
@@ -885,6 +925,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(134, __c16, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             action: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             sourceSkuId: S.optional(S.String.pipe(T.Query())),
@@ -905,6 +946,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.optional(S.String.pipe(T.Query())),
           customerAuthToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           customerNamePrefix: S.optional(S.String.pipe(T.Query())),
@@ -937,6 +979,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(10, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -954,6 +997,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           serviceAccountEmailAddress: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -980,6 +1024,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subscriptionId: S.String.pipe(T.Label()),
           customerId: S.String.pipe(T.Label()),
         }).pipe(
@@ -997,6 +1042,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subscriptionId: S.String.pipe(T.Label()),
           customerId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1014,6 +1060,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           serviceAccountEmailAddress: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1032,6 +1079,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(10, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1049,6 +1097,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           subscriptionId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1157,6 +1206,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(136, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
             subscriptionId: S.String.pipe(T.Label()),
           }),
@@ -1177,6 +1227,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(129, __c16, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscriptionId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
           }),
@@ -1197,6 +1248,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(133, __c16, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscriptionId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
           }),
@@ -1215,6 +1267,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deletionType: S.String.pipe(T.Query()),
           customerId: S.String.pipe(T.Label()),
           subscriptionId: S.String.pipe(T.Label()),

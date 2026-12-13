@@ -114,6 +114,8 @@ export interface AllocateIdsRequest {
   keys?: KeyList | undefined;
 }
 export interface AllocateIdsProjectsRequest extends AllocateIdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
 }
@@ -145,6 +147,8 @@ export interface BeginTransactionRequest {
   transactionOptions?: TransactionOptions | undefined;
 }
 export interface BeginTransactionProjectsRequest extends BeginTransactionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
 }
@@ -266,6 +270,8 @@ export interface CommitRequest {
   transaction?: string | undefined;
 }
 export interface CommitProjectsRequest extends CommitRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
 }
@@ -314,6 +320,8 @@ export interface LookupRequest {
   keys?: KeyList | undefined;
 }
 export interface LookupProjectsRequest extends LookupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
 }
@@ -350,6 +358,8 @@ export interface ReserveIdsRequest {
   databaseId?: string | undefined;
 }
 export interface ReserveIdsProjectsRequest extends ReserveIdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
 }
@@ -361,6 +371,8 @@ export interface RollbackRequest {
   transaction?: string | undefined;
 }
 export interface RollbackProjectsRequest extends RollbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
 }
@@ -542,6 +554,8 @@ export interface RunAggregationQueryRequest {
   explainOptions?: ExplainOptions | undefined;
 }
 export interface RunAggregationQueryProjectsRequest extends RunAggregationQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
 }
@@ -616,6 +630,8 @@ export interface RunQueryRequest {
   readOptions?: ReadOptions | undefined;
 }
 export interface RunQueryProjectsRequest extends RunQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
 }
@@ -854,6 +870,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(4, __c0, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1039,6 +1056,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(64, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1085,6 +1103,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1163,6 +1182,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(195, __c6, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1230,6 +1250,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(260, __c8, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1336,6 +1357,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1399,6 +1421,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(448, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1424,6 +1447,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(

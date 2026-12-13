@@ -115,6 +115,8 @@ export interface GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpConfig {
   clientSecret?: string | Redacted.Redacted<string> | undefined;
 }
 export interface CreateProjectsDefaultSupportedIdpConfigsRequest extends GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of the Idp to create a config for. Call ListDefaultSupportedIdps for list of all default supported Idps. */
   idpId?: string | undefined;
   /** The parent resource name where the config to be created, for example: "projects/my-awesome-project" */
@@ -170,6 +172,8 @@ export interface GoogleCloudIdentitytoolkitAdminV2InboundSamlConfig {
   enabled?: boolean | undefined;
 }
 export interface CreateProjectsInboundSamlConfigsRequest extends GoogleCloudIdentitytoolkitAdminV2InboundSamlConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource name where the config to be created, for example: "projects/my-awesome-project" */
   parent: string;
   /** The id to use for this config. */
@@ -202,6 +206,8 @@ export interface GoogleCloudIdentitytoolkitAdminV2OAuthIdpConfig {
   enabled?: boolean | undefined;
 }
 export interface CreateProjectsOauthIdpConfigsRequest extends GoogleCloudIdentitytoolkitAdminV2OAuthIdpConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource name where the config to be created, for example: "projects/my-awesome-project" */
   parent: string;
   /** The id to use for this config. */
@@ -502,54 +508,76 @@ export interface GoogleCloudIdentitytoolkitAdminV2Tenant {
   testPhoneNumbers?: StringMap | undefined;
 }
 export interface CreateProjectsTenantsRequest extends GoogleCloudIdentitytoolkitAdminV2Tenant {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource name where the tenant will be created. For example, "projects/project1". */
   parent: string;
 }
 export interface CreateProjectsTenantsDefaultSupportedIdpConfigsRequest extends GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource name where the config to be created, for example: "projects/my-awesome-project" */
   parent: string;
   /** The id of the Idp to create a config for. Call ListDefaultSupportedIdps for list of all default supported Idps. */
   idpId?: string | undefined;
 }
 export interface CreateProjectsTenantsInboundSamlConfigsRequest extends GoogleCloudIdentitytoolkitAdminV2InboundSamlConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id to use for this config. */
   inboundSamlConfigId?: string | undefined;
   /** The parent resource name where the config to be created, for example: "projects/my-awesome-project" */
   parent: string;
 }
 export interface CreateProjectsTenantsOauthIdpConfigsRequest extends GoogleCloudIdentitytoolkitAdminV2OAuthIdpConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource name where the config to be created, for example: "projects/my-awesome-project" */
   parent: string;
   /** The id to use for this config. */
   oauthIdpConfigId?: string | undefined;
 }
 export interface DeleteProjectsDefaultSupportedIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface DeleteProjectsInboundSamlConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config to be deleted, for example: 'projects/my-awesome-project/inboundSamlConfigs/my-config-id'. */
   name: string;
 }
 export interface DeleteProjectsOauthIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config to be deleted, for example: 'projects/my-awesome-project/oauthIdpConfigs/oauth-config-id'. */
   name: string;
 }
 export interface DeleteProjectsTenantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the tenant to delete. */
   name: string;
 }
 export interface DeleteProjectsTenantsDefaultSupportedIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" */
   name: string;
 }
 export interface DeleteProjectsTenantsInboundSamlConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config to be deleted, for example: 'projects/my-awesome-project/inboundSamlConfigs/my-config-id'. */
   name: string;
 }
 export interface DeleteProjectsTenantsOauthIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config to be deleted, for example: 'projects/my-awesome-project/oauthIdpConfigs/oauth-config-id'. */
   name: string;
 }
@@ -586,7 +614,10 @@ export interface GoogleCloudIdentitytoolkitV2FinalizeMfaEnrollmentRequest {
   /** Display name which is entered by users to distinguish between different second factors with same type or different type. */
   displayName?: string | undefined;
 }
-export interface FinalizeAccountsMfaEnrollmentRequest extends GoogleCloudIdentitytoolkitV2FinalizeMfaEnrollmentRequest {}
+export interface FinalizeAccountsMfaEnrollmentRequest extends GoogleCloudIdentitytoolkitV2FinalizeMfaEnrollmentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Phone Verification info for a FinalizeMfa response. */
 export interface GoogleCloudIdentitytoolkitV2FinalizeMfaPhoneResponseInfo {
   /** For Android verification proof. */
@@ -627,7 +658,10 @@ export interface GoogleCloudIdentitytoolkitV2FinalizeMfaSignInRequest {
   /** The MFA enrollment ID from the user's list of current MFA enrollments. */
   mfaEnrollmentId?: string | undefined;
 }
-export interface FinalizeAccountsMfaSignInRequest extends GoogleCloudIdentitytoolkitV2FinalizeMfaSignInRequest {}
+export interface FinalizeAccountsMfaSignInRequest extends GoogleCloudIdentitytoolkitV2FinalizeMfaSignInRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** FinalizeMfaSignIn response. */
 export interface GoogleCloudIdentitytoolkitV2FinalizeMfaSignInResponse {
   /** Extra phone auth info, including android verification proof. */
@@ -638,6 +672,8 @@ export interface GoogleCloudIdentitytoolkitV2FinalizeMfaSignInResponse {
   idToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetConfigProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config, for example: "projects/my-awesome-project/config" */
   name: string;
 }
@@ -899,6 +935,8 @@ export interface GoogleIamV1GetIamPolicyRequest {
   options?: GoogleIamV1GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyProjectsTenantsRequest extends GoogleIamV1GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -956,6 +994,8 @@ export interface GoogleIamV1Policy {
   bindings?: GoogleIamV1BindingList | undefined;
 }
 export interface GetPasswordPolicyV2Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of a tenant. */
   tenantId?: string | undefined;
 }
@@ -992,30 +1032,44 @@ export interface GoogleCloudIdentitytoolkitV2PasswordPolicy {
   allowedNonAlphanumericCharacters?: StringList | undefined;
 }
 export interface GetProjectsDefaultSupportedIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" */
   name: string;
 }
 export interface GetProjectsInboundSamlConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config, for example: 'projects/my-awesome-project/inboundSamlConfigs/my-config-id'. */
   name: string;
 }
 export interface GetProjectsOauthIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config, for example: 'projects/my-awesome-project/oauthIdpConfigs/oauth-config-id'. */
   name: string;
 }
 export interface GetProjectsTenantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the tenant to retrieve. */
   name: string;
 }
 export interface GetProjectsTenantsDefaultSupportedIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" */
   name: string;
 }
 export interface GetProjectsTenantsInboundSamlConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config, for example: 'projects/my-awesome-project/inboundSamlConfigs/my-config-id'. */
   name: string;
 }
 export interface GetProjectsTenantsOauthIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the config, for example: 'projects/my-awesome-project/oauthIdpConfigs/oauth-config-id'. */
   name: string;
 }
@@ -1028,6 +1082,8 @@ export type GetRecaptchaConfigV2VersionEnum =
   | "RECAPTCHA_VERSION_UNSPECIFIED"
   | "RECAPTCHA_ENTERPRISE";
 export interface GetRecaptchaConfigV2Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The id of a tenant. */
   tenantId?: string | undefined;
   /** reCAPTCHA Enterprise uses separate site keys for different client types. Specify the client type to get the corresponding key. */
@@ -1070,6 +1126,8 @@ export interface GoogleCloudIdentitytoolkitV2RecaptchaConfig {
 export type GoogleCloudIdentitytoolkitAdminV2InitializeIdentityPlatformRequest =
   GoogleCloudIdentitytoolkitV2FinalizeMfaTotpEnrollmentResponseInfo;
 export interface InitializeAuthProjectsIdentityPlatformRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the target project the developer wants to enable Identity Platform for. */
   project: string;
   /** Request body */
@@ -1078,6 +1136,8 @@ export interface InitializeAuthProjectsIdentityPlatformRequest {
 /** Response for InitializeIdentityPlatform. Empty for now. */
 export interface GoogleCloudIdentitytoolkitAdminV2InitializeIdentityPlatformResponse {}
 export interface ListDefaultSupportedIdpsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
@@ -1100,6 +1160,8 @@ export interface GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpsRespon
   defaultSupportedIdps?: GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpList | undefined;
 }
 export interface ListProjectsDefaultSupportedIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** The maximum number of items to return. */
@@ -1119,6 +1181,8 @@ export interface GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpConfigs
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsInboundSamlConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** The parent resource name, for example, "projects/my-awesome-project". */
@@ -1136,6 +1200,8 @@ export interface GoogleCloudIdentitytoolkitAdminV2ListInboundSamlConfigsResponse
   inboundSamlConfigs?: GoogleCloudIdentitytoolkitAdminV2InboundSamlConfigList | undefined;
 }
 export interface ListProjectsOauthIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** The parent resource name, for example, "projects/my-awesome-project". */
@@ -1153,6 +1219,8 @@ export interface GoogleCloudIdentitytoolkitAdminV2ListOAuthIdpConfigsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsTenantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The pagination token from the response of a previous request. */
   pageToken?: string | undefined;
   /** The maximum number of results to return, capped at 1000. If not specified, the default value is 20. */
@@ -1170,6 +1238,8 @@ export interface GoogleCloudIdentitytoolkitAdminV2ListTenantsResponse {
   tenants?: GoogleCloudIdentitytoolkitAdminV2TenantList | undefined;
 }
 export interface ListProjectsTenantsDefaultSupportedIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
   /** The parent resource name, for example, "projects/my-awesome-project". */
@@ -1178,6 +1248,8 @@ export interface ListProjectsTenantsDefaultSupportedIdpConfigsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsTenantsInboundSamlConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** The parent resource name, for example, "projects/my-awesome-project". */
@@ -1186,6 +1258,8 @@ export interface ListProjectsTenantsInboundSamlConfigsRequest {
   pageSize?: number | undefined;
 }
 export interface ListProjectsTenantsOauthIdpConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** The parent resource name, for example, "projects/my-awesome-project". */
@@ -1197,6 +1271,8 @@ export interface PatchProjectsDefaultSupportedIdpConfigsRequest extends Omit<
   GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the DefaultSupportedIdpConfig resource, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" */
   name: string;
   /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
@@ -1206,6 +1282,8 @@ export interface PatchProjectsInboundSamlConfigsRequest extends Omit<
   GoogleCloudIdentitytoolkitAdminV2InboundSamlConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the InboundSamlConfig resource, for example: 'projects/my-awesome-project/inboundSamlConfigs/my-config-id'. Ignored during create requests. */
   name: string;
   /** The update mask applies to the resource. Empty update mask will result in updating nothing. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
@@ -1215,6 +1293,8 @@ export interface PatchProjectsOauthIdpConfigsRequest extends Omit<
   GoogleCloudIdentitytoolkitAdminV2OAuthIdpConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask applies to the resource. Empty update mask will result in updating nothing. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
   /** The name of the OAuthIdpConfig resource, for example: 'projects/my-awesome-project/oauthIdpConfigs/oauth-config-id'. Ignored during create requests. */
@@ -1224,6 +1304,8 @@ export interface PatchProjectsTenantsRequest extends Omit<
   GoogleCloudIdentitytoolkitAdminV2Tenant,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If provided, only update fields set in the update mask. Otherwise, all settable fields will be updated. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
   /** Output only. Resource name of a tenant. For example: "projects/{project-id}/tenants/{tenant-id}" */
@@ -1233,6 +1315,8 @@ export interface PatchProjectsTenantsDefaultSupportedIdpConfigsRequest extends O
   GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the DefaultSupportedIdpConfig resource, for example: "projects/my-awesome-project/defaultSupportedIdpConfigs/google.com" */
   name: string;
   /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
@@ -1242,6 +1326,8 @@ export interface PatchProjectsTenantsInboundSamlConfigsRequest extends Omit<
   GoogleCloudIdentitytoolkitAdminV2InboundSamlConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the InboundSamlConfig resource, for example: 'projects/my-awesome-project/inboundSamlConfigs/my-config-id'. Ignored during create requests. */
   name: string;
   /** The update mask applies to the resource. Empty update mask will result in updating nothing. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
@@ -1251,6 +1337,8 @@ export interface PatchProjectsTenantsOauthIdpConfigsRequest extends Omit<
   GoogleCloudIdentitytoolkitAdminV2OAuthIdpConfig,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask applies to the resource. Empty update mask will result in updating nothing. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
   /** The name of the OAuthIdpConfig resource, for example: 'projects/my-awesome-project/oauthIdpConfigs/oauth-config-id'. Ignored during create requests. */
@@ -1279,7 +1367,10 @@ export interface GoogleCloudIdentitytoolkitV2RevokeTokenRequest {
   /** Required. The idp provider for the token. Currently only supports Apple Idp. The format should be "apple.com". */
   providerId?: string | undefined;
 }
-export interface RevokeTokenAccountsRequest extends GoogleCloudIdentitytoolkitV2RevokeTokenRequest {}
+export interface RevokeTokenAccountsRequest extends GoogleCloudIdentitytoolkitV2RevokeTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response message for RevokeToken. Empty for now. */
 export interface GoogleCloudIdentitytoolkitV2RevokeTokenResponse {}
 /** Request message for `SetIamPolicy` method. */
@@ -1290,6 +1381,8 @@ export interface GoogleIamV1SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsTenantsRequest extends GoogleIamV1SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1351,7 +1444,10 @@ export interface GoogleCloudIdentitytoolkitV2StartMfaEnrollmentRequest {
   /** Verification info to authorize sending an SMS for phone verification. */
   phoneEnrollmentInfo?: GoogleCloudIdentitytoolkitV2StartMfaPhoneRequestInfo | undefined;
 }
-export interface StartAccountsMfaEnrollmentRequest extends GoogleCloudIdentitytoolkitV2StartMfaEnrollmentRequest {}
+export interface StartAccountsMfaEnrollmentRequest extends GoogleCloudIdentitytoolkitV2StartMfaEnrollmentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Mfa response info specific to TOTP auth for StartMfa. */
 export interface GoogleCloudIdentitytoolkitV2StartMfaTotpEnrollmentResponseInfo {
   /** A base 32 encoded string that represents the shared TOTP secret. The base 32 encoding is the one specified by [RFC4648#section-6](https://datatracker.ietf.org/doc/html/rfc4648#section-6). (This is the same as the base 32 encoding from [RFC3548#section-5](https://datatracker.ietf.org/doc/html/rfc3548#section-5).) */
@@ -1390,7 +1486,10 @@ export interface GoogleCloudIdentitytoolkitV2StartMfaSignInRequest {
   /** The ID of the Identity Platform tenant the user is signing in to. If not set, the user will sign in to the default Identity Platform project. */
   tenantId?: string | undefined;
 }
-export interface StartAccountsMfaSignInRequest extends GoogleCloudIdentitytoolkitV2StartMfaSignInRequest {}
+export interface StartAccountsMfaSignInRequest extends GoogleCloudIdentitytoolkitV2StartMfaSignInRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** StartMfaSignIn response. */
 export interface GoogleCloudIdentitytoolkitV2StartMfaSignInResponse {
   /** MultiFactor sign-in session information specific to SMS-type second factors. Along with the one-time code retrieved from the sent SMS, the contents of this session information should be passed to FinalizeMfaSignIn to complete the sign in. */
@@ -1402,6 +1501,8 @@ export interface GoogleIamV1TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsTenantsRequest extends GoogleIamV1TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1414,6 +1515,8 @@ export interface UpdateConfigProjectsRequest extends Omit<
   GoogleCloudIdentitytoolkitAdminV2Config,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask applies to the resource. Fields set in the config but not included in this update mask will be ignored. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
   /** Output only. The name of the Config resource. Example: "projects/my-awesome-project/config" */
@@ -1428,7 +1531,10 @@ export interface GoogleCloudIdentitytoolkitV2WithdrawMfaRequest {
   /** Required. User's ID token. */
   idToken?: string | Redacted.Redacted<string> | undefined;
 }
-export interface WithdrawAccountsMfaEnrollmentRequest extends GoogleCloudIdentitytoolkitV2WithdrawMfaRequest {}
+export interface WithdrawAccountsMfaEnrollmentRequest extends GoogleCloudIdentitytoolkitV2WithdrawMfaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Withdraws MultiFactorAuth response. */
 export interface GoogleCloudIdentitytoolkitV2WithdrawMfaResponse {
   /** ID token updated to reflect removal of the second factor. */
@@ -2606,6 +2712,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1857, __c58, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             oauthIdpConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2624,6 +2731,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2646,6 +2754,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2662,6 +2771,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2678,6 +2788,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2694,6 +2805,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2710,6 +2822,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2726,6 +2839,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2760,7 +2874,12 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV2FinalizeMfaEnrollmentRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(289, __c9, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(289, __c9, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/accounts/mfaEnrollment:finalize",
@@ -2820,7 +2939,12 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV2FinalizeMfaSignInRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(353, __c11, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(353, __c11, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/accounts/mfaSignIn:finalize",
@@ -2843,6 +2967,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3045,6 +3170,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(449, __c14, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3112,6 +3238,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tenantId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3149,6 +3276,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3165,6 +3293,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3181,6 +3310,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3197,6 +3327,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3213,6 +3344,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3229,6 +3361,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3245,6 +3378,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3261,6 +3395,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tenantId: S.optional(S.String.pipe(T.Query())),
           clientType: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
@@ -3297,6 +3432,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           body: S.optional(__S(64, __c2, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3314,6 +3450,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3349,6 +3486,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3382,6 +3520,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3413,6 +3552,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3444,6 +3584,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3471,6 +3612,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3489,6 +3631,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3507,6 +3650,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3527,6 +3671,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(1250, __c39, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             idpId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -3582,6 +3727,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1250, __c39, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3602,6 +3748,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1670, __c52, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3622,6 +3769,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(1857, __c58, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3642,6 +3790,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(1954, __c61, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3662,6 +3811,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1250, __c39, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3682,6 +3832,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(1670, __c52, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3702,6 +3853,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(1857, __c58, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3730,7 +3882,12 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV2RevokeTokenRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1504, __c47, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1504, __c47, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/accounts:revokeToken",
@@ -3754,6 +3911,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(1536, __c48, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3779,7 +3937,12 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV2StartMfaEnrollmentRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1568, __c49, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1568, __c49, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/accounts/mfaEnrollment:start",
@@ -3845,6 +4008,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1670, __c52, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             inboundSamlConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3919,7 +4083,12 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV2StartMfaSignInRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1696, __c53, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1696, __c53, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/accounts/mfaSignIn:start",
@@ -3948,6 +4117,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(1728, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3967,6 +4137,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(434, __c13, 18),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3992,7 +4163,12 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV2WithdrawMfaRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1792, __c56, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1792, __c56, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v2/accounts/mfaEnrollment:withdraw",
@@ -4016,6 +4192,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(1857, __c58, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             oauthIdpConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4060,6 +4237,7 @@ function __c59(j: number): any {
         S.Extend(
           __S(1954, __c61, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4278,6 +4456,7 @@ function __c62(j: number): any {
         S.Extend(
           __S(1250, __c39, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             idpId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4298,6 +4477,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(1670, __c52, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             inboundSamlConfigId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),

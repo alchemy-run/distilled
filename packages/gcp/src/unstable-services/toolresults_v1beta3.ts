@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface AccessibilityClustersProjectsHistoriesExecutionsStepsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The accepted format is the canonical Unicode format with hyphen as a delimiter. Language must be lowercase, Language Script - Capitalized, Region - UPPERCASE. See http://www.unicode.org/reports/tr35/#Unicode_locale_identifier for details. Required. */
   locale?: string | undefined;
   /** A full resource name of the step. For example, projects/my-project/histories/bh.1234567890abcdef/executions/ 1234567890123456789/steps/bs.1234567890abcdef Required. */
@@ -171,6 +173,8 @@ export interface BatchCreatePerfSamplesRequest {
   perfSamples?: PerfSampleList | undefined;
 }
 export interface BatchCreateProjectsHistoriesExecutionsStepsPerfSampleSeriesSamplesRequest extends BatchCreatePerfSamplesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A tool results history ID. */
   historyId: string;
   /** A sample series id */
@@ -198,6 +202,8 @@ export interface History {
   displayName?: string | undefined;
 }
 export interface CreateProjectsHistoriesRequest extends History {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Project id. Required. */
   projectId: string;
   /** A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended. */
@@ -386,6 +392,8 @@ export interface Execution {
   specification?: Specification | undefined;
 }
 export interface CreateProjectsHistoriesExecutionsRequest extends Execution {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Project id. Required. */
   projectId: string;
   /** A History id. Required. */
@@ -628,6 +636,8 @@ export interface Step {
   deviceUsageDuration?: Duration | undefined;
 }
 export interface CreateProjectsHistoriesExecutionsStepsRequest extends Step {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A Project id. */
   projectId: string;
   /** Required. A History id. */
@@ -729,6 +739,8 @@ export interface CreateProjectsHistoriesExecutionsStepsPerfMetricsSummaryRequest
   PerfMetricsSummary,
   "historyId" | "stepId" | "projectId" | "executionId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The cloud project */
   projectId: string;
   /** A tool results history ID. */
@@ -790,6 +802,8 @@ export interface CreateProjectsHistoriesExecutionsStepsPerfSampleSeriesRequest e
   PerfSampleSeries,
   "historyId" | "executionId" | "stepId" | "projectId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A tool results step ID. */
   stepId: string;
   /** A tool results execution ID. */
@@ -800,6 +814,8 @@ export interface CreateProjectsHistoriesExecutionsStepsPerfSampleSeriesRequest e
   historyId: string;
 }
 export interface GetPerfMetricsSummaryProjectsHistoriesExecutionsStepsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A tool results execution ID. */
   executionId: string;
   /** A tool results step ID. */
@@ -810,12 +826,16 @@ export interface GetPerfMetricsSummaryProjectsHistoriesExecutionsStepsRequest {
   historyId: string;
 }
 export interface GetProjectsHistoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Project id. Required. */
   projectId: string;
   /** A History id. Required. */
   historyId: string;
 }
 export interface GetProjectsHistoriesExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Project id. Required. */
   projectId: string;
   /** A History id. Required. */
@@ -824,6 +844,8 @@ export interface GetProjectsHistoriesExecutionsRequest {
   executionId: string;
 }
 export interface GetProjectsHistoriesExecutionsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** An Execution id. Required. */
   executionId: string;
   /** A Cluster id Required. */
@@ -855,6 +877,8 @@ export interface ScreenshotCluster {
   activity?: string | undefined;
 }
 export interface GetProjectsHistoriesExecutionsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. An Environment id. */
   environmentId: string;
   /** Required. An Execution id. */
@@ -923,6 +947,8 @@ export interface Environment {
   projectId?: string | undefined;
 }
 export interface GetProjectsHistoriesExecutionsStepsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Execution id. Required. */
   executionId: string;
   /** A Project id. Required. */
@@ -933,6 +959,8 @@ export interface GetProjectsHistoriesExecutionsStepsRequest {
   stepId: string;
 }
 export interface GetProjectsHistoriesExecutionsStepsPerfSampleSeriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A tool results step ID. */
   stepId: string;
   /** The cloud project */
@@ -945,6 +973,8 @@ export interface GetProjectsHistoriesExecutionsStepsPerfSampleSeriesRequest {
   executionId: string;
 }
 export interface GetProjectsHistoriesExecutionsStepsTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Test Case id. Required. */
   testCaseId: string;
   /** A Step id. Note: This step must include a TestExecutionStep. Required. */
@@ -979,6 +1009,8 @@ export interface TestCase {
   skippedMessage?: string | undefined;
 }
 export interface GetSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Project id. Required. */
   projectId: string;
 }
@@ -990,10 +1022,14 @@ export interface ProjectSettings {
   name?: string | undefined;
 }
 export interface InitializeSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Project id. Required. */
   projectId: string;
 }
 export interface ListProjectsHistoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set, only return histories with the given name. Optional. */
   filterByName?: string | undefined;
   /** A Project id. Required. */
@@ -1012,6 +1048,8 @@ export interface ListHistoriesResponse {
   histories?: HistoryList | undefined;
 }
 export interface ListProjectsHistoriesExecutionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Project id. Required. */
   projectId: string;
   /** A History id. Required. */
@@ -1029,6 +1067,8 @@ export interface ListExecutionsResponse {
   executions?: ExecutionList | undefined;
 }
 export interface ListProjectsHistoriesExecutionsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** An Execution id. Required. */
   executionId: string;
   /** A Project id. Required. */
@@ -1042,6 +1082,8 @@ export interface ListScreenshotClustersResponse {
   clusters?: ScreenshotClusterList | undefined;
 }
 export interface ListProjectsHistoriesExecutionsEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A Project id. */
   projectId: string;
   /** Required. An Execution id. */
@@ -1068,6 +1110,8 @@ export interface ListEnvironmentsResponse {
   environments?: EnvironmentList | undefined;
 }
 export interface ListProjectsHistoriesExecutionsStepsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of Steps to fetch. Default value: 25. The server will use this default if the field is not set or has a value of 0. Optional. */
   pageSize?: number | undefined;
   /** A Project id. Required. */
@@ -1097,6 +1141,8 @@ export type ListProjectsHistoriesExecutionsStepsPerfSampleSeriesFilterEnumList =
   ListProjectsHistoriesExecutionsStepsPerfSampleSeriesFilterEnum | (string & {})
 >;
 export interface ListProjectsHistoriesExecutionsStepsPerfSampleSeriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A tool results step ID. */
   stepId: string;
   /** The cloud project */
@@ -1114,6 +1160,8 @@ export interface ListPerfSampleSeriesResponse {
   perfSampleSeries?: PerfSampleSeriesList | undefined;
 }
 export interface ListProjectsHistoriesExecutionsStepsPerfSampleSeriesSamplesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A tool results history ID. */
   historyId: string;
   /** A tool results step ID. */
@@ -1135,6 +1183,8 @@ export interface ListPerfSamplesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsHistoriesExecutionsStepsTestCasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Execution id Required. */
   executionId: string;
   /** A History id. Required. */
@@ -1156,6 +1206,8 @@ export interface ListTestCasesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsHistoriesExecutionsStepsThumbnailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of thumbnails to fetch. Default value: 50. The server will use this default if the field is not set or has a value of 0. Optional. */
   pageSize?: number | undefined;
   /** An Execution id. Required. */
@@ -1211,6 +1263,8 @@ export interface ListStepThumbnailsResponse {
   nextPageToken?: string | undefined;
 }
 export interface PatchProjectsHistoriesExecutionsRequest extends Omit<Execution, "executionId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. */
   executionId: string;
   /** A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended. */
@@ -1221,6 +1275,8 @@ export interface PatchProjectsHistoriesExecutionsRequest extends Omit<Execution,
   historyId: string;
 }
 export interface PatchProjectsHistoriesExecutionsStepsRequest extends Omit<Step, "stepId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Project id. Required. */
   projectId: string;
   /** A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended. */
@@ -1238,6 +1294,8 @@ export interface PublishXunitXmlFilesRequest {
   xunitXmlFiles?: FileReferenceList | undefined;
 }
 export interface PublishXunitXmlFilesProjectsHistoriesExecutionsStepsRequest extends PublishXunitXmlFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A Project id. Required. */
   projectId: string;
   /** A History id. Required. */
@@ -1900,6 +1958,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(17, __c1, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             stepId: S.String.pipe(T.Label()),
             executionId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -1943,6 +2002,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           executionId: S.String.pipe(T.Label()),
           stepId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -1962,6 +2022,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1979,6 +2040,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
           executionId: S.String.pipe(T.Label()),
@@ -1997,6 +2059,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           executionId: S.String.pipe(T.Label()),
           clusterId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -2040,6 +2103,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           environmentId: S.String.pipe(T.Label()),
           executionId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -2112,6 +2176,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           executionId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
@@ -2131,6 +2196,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           stepId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
@@ -2151,6 +2217,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           testCaseId: S.String.pipe(T.Label()),
           stepId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
@@ -2191,6 +2258,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2218,6 +2286,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2234,6 +2303,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filterByName: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2262,6 +2332,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2290,6 +2361,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           executionId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
@@ -2316,6 +2388,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           executionId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
@@ -2348,6 +2421,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
@@ -2377,6 +2451,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           stepId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           filter: S.optional(__S(752, __c47, 0).pipe(T.Query())),
@@ -2405,6 +2480,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           historyId: S.String.pipe(T.Label()),
           stepId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2436,6 +2512,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           executionId: S.String.pipe(T.Label()),
           historyId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2466,6 +2543,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           executionId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -2528,6 +2606,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(585, __c36, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             executionId: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
@@ -2550,6 +2629,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(719, __c44, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             executionId: S.String.pipe(T.Label()),
@@ -2579,6 +2659,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(432, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             historyId: S.String.pipe(T.Label()),
             executionId: S.String.pipe(T.Label()),
@@ -2599,6 +2680,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -2672,6 +2754,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(464, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             historyId: S.String.pipe(T.Label()),
             sampleSeriesId: S.String.pipe(T.Label()),
             executionId: S.String.pipe(T.Label()),
@@ -2721,6 +2804,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(528, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2754,6 +2838,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(585, __c36, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             historyId: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -2929,6 +3014,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(719, __c44, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             historyId: S.String.pipe(T.Label()),
             executionId: S.String.pipe(T.Label()),
@@ -3129,6 +3215,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(743, __c46, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             historyId: S.String.pipe(T.Label()),
             executionId: S.String.pipe(T.Label()),

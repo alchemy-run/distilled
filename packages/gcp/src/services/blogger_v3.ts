@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface ApproveCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   blogId: string;
   postId: string;
   commentId: string;
@@ -140,12 +142,16 @@ export interface Comment {
   content?: string | undefined;
 }
 export interface DeleteCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   blogId: string;
   postId: string;
   commentId: string;
 }
 export interface DeleteCommentsResponse {}
 export interface DeletePagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   blogId: string;
   pageId: string;
   /** Move to Trash if possible */
@@ -153,6 +159,8 @@ export interface DeletePagesRequest {
 }
 export interface DeletePagesResponse {}
 export interface DeletePostsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Move to Trash if possible */
   useTrash?: boolean | undefined;
   blogId: string;
@@ -161,6 +169,8 @@ export interface DeletePostsRequest {
 export interface DeletePostsResponse {}
 export type GetBlogsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetBlogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   maxPosts?: number | undefined;
   /** Unspecified is interpreted as READER. */
   view?: GetBlogsViewEnum | (string & {}) | undefined;
@@ -305,6 +315,8 @@ export interface Blog {
   url?: string | undefined;
 }
 export interface GetBlogUserInfosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   maxPosts?: number | undefined;
   blogId: string;
   userId: string;
@@ -334,6 +346,8 @@ export interface BlogUserInfo {
 }
 export type GetByPathPostsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetByPathPostsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   view?: GetByPathPostsViewEnum | (string & {}) | undefined;
   path: string;
   blogId: string;
@@ -341,12 +355,16 @@ export interface GetByPathPostsRequest {
 }
 export type GetByUrlBlogsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetByUrlBlogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   url: string;
   /** Unspecified is interpreted as READER. */
   view?: GetByUrlBlogsViewEnum | (string & {}) | undefined;
 }
 export type GetCommentsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   commentId: string;
   view?: GetCommentsViewEnum | (string & {}) | undefined;
   blogId: string;
@@ -354,6 +372,8 @@ export interface GetCommentsRequest {
 }
 export type GetPagesViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   view?: GetPagesViewEnum | (string & {}) | undefined;
   blogId: string;
   pageId: string;
@@ -405,6 +425,8 @@ export interface Page {
 export type GetPageViewsRangeEnum = "all" | "30DAYS" | "7DAYS";
 export type GetPageViewsRangeEnumList = Array<GetPageViewsRangeEnum | (string & {})>;
 export interface GetPageViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   range?: GetPageViewsRangeEnumList | undefined;
   blogId: string;
 }
@@ -426,6 +448,8 @@ export interface Pageviews {
 }
 export type GetPostsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetPostsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   blogId: string;
   fetchBody?: boolean | undefined;
   maxComments?: number | undefined;
@@ -434,6 +458,8 @@ export interface GetPostsRequest {
   view?: GetPostsViewEnum | (string & {}) | undefined;
 }
 export interface GetPostUserInfosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   maxComments?: number | undefined;
   blogId: string;
   postId: string;
@@ -460,6 +486,8 @@ export interface PostUserInfo {
   kind?: string | undefined;
 }
 export interface GetUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   userId: string;
 }
 export interface UserLocale {
@@ -495,10 +523,14 @@ export interface User {
   blogs?: UserBlogs | undefined;
 }
 export interface InsertPagesRequest extends Page {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   blogId: string;
   isDraft?: boolean | undefined;
 }
 export interface InsertPostsRequest extends Post {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   isDraft?: boolean | undefined;
   fetchImages?: boolean | undefined;
   fetchBody?: boolean | undefined;
@@ -507,6 +539,8 @@ export interface InsertPostsRequest extends Post {
 export type ListByBlogCommentsStatusEnum = "LIVE" | "EMPTIED" | "PENDING" | "SPAM";
 export type ListByBlogCommentsStatusEnumList = Array<ListByBlogCommentsStatusEnum | (string & {})>;
 export interface ListByBlogCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   fetchBodies?: boolean | undefined;
   status?: ListByBlogCommentsStatusEnumList | undefined;
   maxResults?: number | undefined;
@@ -533,6 +567,8 @@ export type ListByUserBlogsRoleEnumList = Array<ListByUserBlogsRoleEnum | (strin
 export type ListByUserBlogsStatusEnum = "LIVE" | "DELETED";
 export type ListByUserBlogsStatusEnumList = Array<ListByUserBlogsStatusEnum | (string & {})>;
 export interface ListByUserBlogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   userId: string;
   /** Unspecified is interpreted as the user's role on the blog. */
   view?: ListByUserBlogsViewEnum | (string & {}) | undefined;
@@ -554,6 +590,8 @@ export interface BlogList {
 export type ListCommentsStatusEnum = "LIVE" | "EMPTIED" | "PENDING" | "SPAM";
 export type ListCommentsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface ListCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   endDate?: string | undefined;
   pageToken?: string | undefined;
   status?: ListCommentsStatusEnum | (string & {}) | undefined;
@@ -568,6 +606,8 @@ export type ListPagesViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | 
 export type ListPagesStatusEnum = "LIVE" | "DRAFT" | "SOFT_TRASHED";
 export type ListPagesStatusEnumList = Array<ListPagesStatusEnum | (string & {})>;
 export interface ListPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   blogId: string;
   maxResults?: number | undefined;
   pageToken?: string | undefined;
@@ -592,6 +632,8 @@ export type ListPostsOrderByEnum = "ORDER_BY_UNSPECIFIED" | "PUBLISHED" | "UPDAT
 export type ListPostsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export type ListPostsSortOptionEnum = "SORT_OPTION_UNSPECIFIED" | "DESCENDING" | "ASCENDING";
 export interface ListPostsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   status?: ListPostsStatusEnumList | undefined;
   orderBy?: ListPostsOrderByEnum | (string & {}) | undefined;
   endDate?: string | undefined;
@@ -623,6 +665,8 @@ export type ListPostUserInfosStatusEnum = "LIVE" | "DRAFT" | "SCHEDULED" | "SOFT
 export type ListPostUserInfosStatusEnumList = Array<ListPostUserInfosStatusEnum | (string & {})>;
 export type ListPostUserInfosViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface ListPostUserInfosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   fetchBodies?: boolean | undefined;
   endDate?: string | undefined;
   orderBy?: ListPostUserInfosOrderByEnum | (string & {}) | undefined;
@@ -645,17 +689,23 @@ export interface PostUserInfosList {
   items: PostUserInfoList;
 }
 export interface MarkAsSpamCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   blogId: string;
   postId: string;
   commentId: string;
 }
 export interface PatchPagesRequest extends Page {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   publish?: boolean | undefined;
   blogId: string;
   pageId: string;
   revert?: boolean | undefined;
 }
 export interface PatchPostsRequest extends Post {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   publish?: boolean | undefined;
   blogId: string;
   fetchBody?: boolean | undefined;
@@ -665,41 +715,57 @@ export interface PatchPostsRequest extends Post {
   postId: string;
 }
 export interface PublishPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageId: string;
   blogId: string;
 }
 export interface PublishPostsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   blogId: string;
   postId: string;
   publishDate?: string | undefined;
 }
 export interface RemoveContentCommentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   commentId: string;
   blogId: string;
   postId: string;
 }
 export interface RevertPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageId: string;
   blogId: string;
 }
 export interface RevertPostsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   postId: string;
   blogId: string;
 }
 export type SearchPostsOrderByEnum = "ORDER_BY_UNSPECIFIED" | "PUBLISHED" | "UPDATED";
 export interface SearchPostsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   orderBy?: SearchPostsOrderByEnum | (string & {}) | undefined;
   fetchBodies?: boolean | undefined;
   blogId: string;
   q: string;
 }
 export interface UpdatePagesRequest extends Page {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   revert?: boolean | undefined;
   blogId: string;
   pageId: string;
   publish?: boolean | undefined;
 }
 export interface UpdatePostsRequest extends Post {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   maxComments?: number | undefined;
   revert?: boolean | undefined;
   fetchImages?: boolean | undefined;
@@ -1302,6 +1368,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Query()),
           blogId: S.String.pipe(T.Label()),
@@ -1321,6 +1388,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           url: S.String.pipe(T.Query()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1338,6 +1406,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           commentId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
@@ -1357,6 +1426,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           pageId: S.String.pipe(T.Label()),
@@ -1406,6 +1476,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           range: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1446,6 +1517,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           fetchBody: S.optional(S.Boolean.pipe(T.Query())),
           maxComments: S.optional(S.Number.pipe(T.Query())),
@@ -1467,6 +1539,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxComments: S.optional(S.Number.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
@@ -1508,6 +1581,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1554,6 +1628,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(33, __c4, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             blogId: S.String.pipe(T.Label()),
             isDraft: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -1574,6 +1649,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(333, __c41, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             isDraft: S.optional(S.Boolean.pipe(T.Query())),
             fetchImages: S.optional(S.Boolean.pipe(T.Query())),
             fetchBody: S.optional(S.Boolean.pipe(T.Query())),
@@ -1594,6 +1670,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
           status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -1630,6 +1707,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           fetchUserInfo: S.optional(S.Boolean.pipe(T.Query())),
@@ -1662,6 +1740,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           endDate: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
@@ -1686,6 +1765,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1718,6 +1798,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           endDate: S.optional(S.String.pipe(T.Query())),
@@ -1759,6 +1840,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
           endDate: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -1795,6 +1877,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
@@ -1815,6 +1898,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(33, __c4, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             publish: S.optional(S.Boolean.pipe(T.Query())),
             blogId: S.String.pipe(T.Label()),
             pageId: S.String.pipe(T.Label()),
@@ -1837,6 +1921,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(333, __c41, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             publish: S.optional(S.Boolean.pipe(T.Query())),
             blogId: S.String.pipe(T.Label()),
             fetchBody: S.optional(S.Boolean.pipe(T.Query())),
@@ -1860,6 +1945,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageId: S.String.pipe(T.Label()),
           blogId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1877,6 +1963,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           publishDate: S.optional(S.String.pipe(T.Query())),
@@ -1895,6 +1982,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           commentId: S.String.pipe(T.Label()),
           blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
@@ -1913,6 +2001,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageId: S.String.pipe(T.Label()),
           blogId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1930,6 +2019,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           postId: S.String.pipe(T.Label()),
           blogId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1947,6 +2037,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
@@ -1968,6 +2059,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(33, __c4, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             revert: S.optional(S.Boolean.pipe(T.Query())),
             blogId: S.String.pipe(T.Label()),
             pageId: S.String.pipe(T.Label()),
@@ -1990,6 +2082,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(333, __c41, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             maxComments: S.optional(S.Number.pipe(T.Query())),
             revert: S.optional(S.Boolean.pipe(T.Query())),
             fetchImages: S.optional(S.Boolean.pipe(T.Query())),
@@ -2013,6 +2106,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
@@ -2076,6 +2170,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
@@ -2100,6 +2195,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           pageId: S.String.pipe(T.Label()),
           useTrash: S.optional(S.Boolean.pipe(T.Query())),
@@ -2118,6 +2214,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           useTrash: S.optional(S.Boolean.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
@@ -2136,6 +2233,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxPosts: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
@@ -2270,6 +2368,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxPosts: S.optional(S.Number.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),

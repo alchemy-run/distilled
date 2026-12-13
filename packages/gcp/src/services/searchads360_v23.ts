@@ -10018,6 +10018,8 @@ export interface GoogleAdsSearchads360V23Services__AddBatchJobOperationsRequest 
   sequenceToken?: string | undefined;
 }
 export interface AddOperationsCustomersBatchJobsRequest extends GoogleAdsSearchads360V23Services__AddBatchJobOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the batch job. */
   resourceName: string;
 }
@@ -10043,6 +10045,8 @@ export interface GoogleAdsSearchads360V23Services__AppendLeadConversationRequest
   conversations?: GoogleAdsSearchads360V23Services__ConversationList | undefined;
 }
 export interface AppendLeadConversationCustomersLocalServicesRequest extends GoogleAdsSearchads360V23Services__AppendLeadConversationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Id of the customer which owns the leads onto which the conversations will be appended. */
   customerId: string;
 }
@@ -10121,6 +10125,8 @@ export interface GoogleAdsSearchads360V23Services__ConfigureCampaignLifecycleGoa
   operation?: GoogleAdsSearchads360V23Services__CampaignLifecycleGoalOperation | undefined;
 }
 export interface ConfigureCampaignLifecycleGoalsCustomersCampaignLifecycleGoalRequest extends GoogleAdsSearchads360V23Services__ConfigureCampaignLifecycleGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer performing the upload. */
   customerId: string;
 }
@@ -10161,6 +10167,8 @@ export interface GoogleAdsSearchads360V23Services__ConfigureCustomerLifecycleGoa
   operation?: GoogleAdsSearchads360V23Services__CustomerLifecycleGoalOperation | undefined;
 }
 export interface ConfigureCustomerLifecycleGoalsCustomersCustomerLifecycleGoalRequest extends GoogleAdsSearchads360V23Services__ConfigureCustomerLifecycleGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer performing the upload. */
   customerId: string;
 }
@@ -10194,6 +10202,8 @@ export interface GoogleAdsSearchads360V23Services__CreateCustomerClientRequest {
   validateOnly?: boolean | undefined;
 }
 export interface CreateCustomerClientCustomersRequest extends GoogleAdsSearchads360V23Services__CreateCustomerClientRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Manager under whom client customer is being created. */
   customerId: string;
 }
@@ -10238,6 +10248,8 @@ export interface GoogleAdsSearchads360V23Services__EnablePMaxBrandGuidelinesRequ
   operations?: GoogleAdsSearchads360V23Services__EnableOperationList | undefined;
 }
 export interface EnablePMaxBrandGuidelinesCustomersCampaignsRequest extends GoogleAdsSearchads360V23Services__EnablePMaxBrandGuidelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaigns are being enabled. */
   customerId: string;
 }
@@ -10261,12 +10273,16 @@ export interface GoogleAdsSearchads360V23Services__EndExperimentRequest {
   validateOnly?: boolean | undefined;
 }
 export interface EndExperimentCustomersExperimentsRequest extends GoogleAdsSearchads360V23Services__EndExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the campaign experiment to end. */
   experiment: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobuf__Empty {}
 export interface GetCustomersCustomColumnsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the custom column to fetch. */
   resourceName: string;
 }
@@ -10311,6 +10327,8 @@ export interface GoogleAdsSearchads360V23Resources__CustomColumn {
   name?: string | undefined;
 }
 export interface GetCustomersOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -10328,6 +10346,8 @@ export interface GoogleLongrunning__Operation {
   done?: boolean | undefined;
 }
 export interface GetSearchAds360FieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the field to get. */
   resourceName: string;
 }
@@ -10400,16 +10420,23 @@ export interface GoogleAdsSearchads360V23Services__GraduateExperimentRequest {
   campaignBudgetMappings?: GoogleAdsSearchads360V23Services__CampaignBudgetMappingList | undefined;
 }
 export interface GraduateExperimentCustomersExperimentsRequest extends GoogleAdsSearchads360V23Services__GraduateExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The experiment to be graduated. */
   experiment: string;
 }
-export interface ListAccessibleCustomersCustomersRequest {}
+export interface ListAccessibleCustomersCustomersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response message for CustomerService.ListAccessibleCustomers. */
 export interface GoogleAdsSearchads360V23Services__ListAccessibleCustomersResponse {
   /** Resource name of customers directly accessible by the user authenticating the call. */
   resourceNames?: StringList | undefined;
 }
 export interface ListAsyncErrorsCustomersCampaignDraftsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the campaign draft from which to retrieve the async errors. */
   resourceName: string;
   /** Token of the page to retrieve. If not specified, the first page of results will be returned. Use the value obtained from `next_page_token` in the previous response in order to request the next page of results. */
@@ -10426,6 +10453,8 @@ export interface GoogleAdsSearchads360V23Services__ListCampaignDraftAsyncErrorsR
   errors?: GoogleRpc__StatusList | undefined;
 }
 export interface ListCustomersCustomColumnsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer to apply the CustomColumn list operation to. */
   customerId: string;
 }
@@ -10437,6 +10466,8 @@ export interface GoogleAdsSearchads360V23Services__ListCustomColumnsResponse {
   customColumns?: GoogleAdsSearchads360V23Resources__CustomColumnList | undefined;
 }
 export interface ListExperimentAsyncErrorsCustomersExperimentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token of the page to retrieve. If not specified, the first page of results will be returned. Use the value obtained from `next_page_token` in the previous response in order to request the next page of results. */
   pageToken?: string | undefined;
   /** Required. The name of the experiment from which to retrieve the async errors. */
@@ -10456,6 +10487,8 @@ export type ListResultsCustomersBatchJobsResponseContentTypeEnum =
   | "RESOURCE_NAME_ONLY"
   | "MUTABLE_RESOURCE";
 export interface ListResultsCustomersBatchJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the batch job whose results are being listed. */
   resourceName: string;
   /** The response content type setting. Determines whether the mutable resource or just the resource name should be returned. */
@@ -11069,6 +11102,8 @@ export interface GoogleAdsSearchads360V23Services__MoveManagerLinkRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MoveManagerLinkCustomersCustomerManagerLinksRequest extends GoogleAdsSearchads360V23Services__MoveManagerLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the client customer that is being moved. */
   customerId: string;
 }
@@ -11094,6 +11129,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerRequest {
   operation?: GoogleAdsSearchads360V23Services__CustomerOperation | undefined;
 }
 export interface MutateCustomersRequest extends GoogleAdsSearchads360V23Services__MutateCustomerRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being modified. */
   customerId: string;
 }
@@ -11114,6 +11151,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupAdLabelsRequest 
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupAdLabelsRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupAdLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose ad group ad labels are being modified. */
   customerId: string;
 }
@@ -11147,6 +11186,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupAdsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupAdsRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ads are being modified. */
   customerId: string;
 }
@@ -11180,6 +11221,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupAssetsRequest {
   operations?: GoogleAdsSearchads360V23Services__AdGroupAssetOperationList | undefined;
 }
 export interface MutateCustomersAdGroupAssetsRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad group assets are being modified. */
   customerId: string;
 }
@@ -11236,6 +11279,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupAssetSetsRequest
   operations?: GoogleAdsSearchads360V23Services__AdGroupAssetSetOperationList | undefined;
 }
 export interface MutateCustomersAdGroupAssetSetsRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupAssetSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad group asset sets are being modified. */
   customerId: string;
 }
@@ -11276,6 +11321,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupBidModifiersRequ
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupBidModifiersRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupBidModifiersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose ad group bid modifiers are being modified. */
   customerId: string;
 }
@@ -11309,6 +11356,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupCriteriaRequest 
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupCriteriaRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupCriteriaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose criteria are being modified. */
   customerId: string;
 }
@@ -11344,6 +11393,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupCriterionCustomi
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupCriterionCustomizersRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupCriterionCustomizersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad group criterion customizers are being modified. */
   customerId: string;
 }
@@ -11370,6 +11421,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupCriterionLabelsR
   operations?: GoogleAdsSearchads360V23Services__AdGroupCriterionLabelOperationList | undefined;
 }
 export interface MutateCustomersAdGroupCriterionLabelsRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupCriterionLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose ad group criterion labels are being modified. */
   customerId: string;
 }
@@ -11403,6 +11456,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupCustomizersReque
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupCustomizersRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupCustomizersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad group customizers are being modified. */
   customerId: string;
 }
@@ -11427,6 +11482,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupLabelsRequest {
   operations?: GoogleAdsSearchads360V23Services__AdGroupLabelOperationList | undefined;
 }
 export interface MutateCustomersAdGroupLabelsRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose ad group labels are being modified. */
   customerId: string;
 }
@@ -11460,6 +11517,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdGroupsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAdGroupsRequest extends GoogleAdsSearchads360V23Services__MutateAdGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad groups are being modified. */
   customerId: string;
 }
@@ -11493,6 +11552,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdParametersRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAdParametersRequest extends GoogleAdsSearchads360V23Services__MutateAdParametersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ad parameters are being modified. */
   customerId: string;
 }
@@ -11526,6 +11587,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAdsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAdsRequest extends GoogleAdsSearchads360V23Services__MutateAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose ads are being modified. */
   customerId: string;
 }
@@ -11550,6 +11613,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAssetGroupAssetsRequest
   operations?: GoogleAdsSearchads360V23Services__AssetGroupAssetOperationList | undefined;
 }
 export interface MutateCustomersAssetGroupAssetsRequest extends GoogleAdsSearchads360V23Services__MutateAssetGroupAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset group assets are being modified. */
   customerId: string;
 }
@@ -11583,6 +11648,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAssetGroupListingGroupF
     | undefined;
 }
 export interface MutateCustomersAssetGroupListingGroupFiltersRequest extends GoogleAdsSearchads360V23Services__MutateAssetGroupListingGroupFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset group listing group filters are being modified. */
   customerId: string;
 }
@@ -11605,6 +11672,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAssetGroupsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAssetGroupsRequest extends GoogleAdsSearchads360V23Services__MutateAssetGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset groups are being modified. */
   customerId: string;
 }
@@ -11638,6 +11707,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAssetGroupSignalsReques
   operations?: GoogleAdsSearchads360V23Services__AssetGroupSignalOperationList | undefined;
 }
 export interface MutateCustomersAssetGroupSignalsRequest extends GoogleAdsSearchads360V23Services__MutateAssetGroupSignalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset group signals are being modified. */
   customerId: string;
 }
@@ -11671,6 +11742,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAssetsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAssetsRequest extends GoogleAdsSearchads360V23Services__MutateAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose assets are being modified. */
   customerId: string;
 }
@@ -11704,6 +11777,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAssetSetAssetsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersAssetSetAssetsRequest extends GoogleAdsSearchads360V23Services__MutateAssetSetAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset set assets are being modified. */
   customerId: string;
 }
@@ -11737,6 +11812,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAssetSetsRequest {
     | undefined;
 }
 export interface MutateCustomersAssetSetsRequest extends GoogleAdsSearchads360V23Services__MutateAssetSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose asset sets are being modified. */
   customerId: string;
 }
@@ -11770,6 +11847,8 @@ export interface GoogleAdsSearchads360V23Services__MutateAudiencesRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersAudiencesRequest extends GoogleAdsSearchads360V23Services__MutateAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose audiences are being modified. */
   customerId: string;
 }
@@ -11833,6 +11912,8 @@ export interface GoogleAdsSearchads360V23Services__MutateBatchJobRequest {
   operation?: GoogleAdsSearchads360V23Services__BatchJobOperation | undefined;
 }
 export interface MutateCustomersBatchJobsRequest extends GoogleAdsSearchads360V23Services__MutateBatchJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer for which to create a batch job. */
   customerId: string;
 }
@@ -11867,6 +11948,8 @@ export interface GoogleAdsSearchads360V23Services__MutateBiddingDataExclusionsRe
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersBiddingDataExclusionsRequest extends GoogleAdsSearchads360V23Services__MutateBiddingDataExclusionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose data exclusions are being modified. */
   customerId: string;
 }
@@ -11902,6 +11985,8 @@ export interface GoogleAdsSearchads360V23Services__MutateBiddingSeasonalityAdjus
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersBiddingSeasonalityAdjustmentsRequest extends GoogleAdsSearchads360V23Services__MutateBiddingSeasonalityAdjustmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose seasonality adjustments are being modified. */
   customerId: string;
 }
@@ -11937,6 +12022,8 @@ export interface GoogleAdsSearchads360V23Services__MutateBiddingStrategiesReques
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersBiddingStrategiesRequest extends GoogleAdsSearchads360V23Services__MutateBiddingStrategiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose bidding strategies are being modified. */
   customerId: string;
 }
@@ -11970,6 +12057,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignAssetsRequest {
     | undefined;
 }
 export interface MutateCustomersCampaignAssetsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign assets are being modified. */
   customerId: string;
 }
@@ -12003,6 +12092,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignAssetSetsReques
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCampaignAssetSetsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignAssetSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign asset sets are being modified. */
   customerId: string;
 }
@@ -12036,6 +12127,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignBidModifiersReq
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCampaignBidModifiersRequest extends GoogleAdsSearchads360V23Services__MutateCampaignBidModifiersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose campaign bid modifiers are being modified. */
   customerId: string;
 }
@@ -12069,6 +12162,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignBudgetsRequest 
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersCampaignBudgetsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignBudgetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign budgets are being modified. */
   customerId: string;
 }
@@ -12091,6 +12186,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignConversionGoals
   operations?: GoogleAdsSearchads360V23Services__CampaignConversionGoalOperationList | undefined;
 }
 export interface MutateCustomersCampaignConversionGoalsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignConversionGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign conversion goals are being modified. */
   customerId: string;
 }
@@ -12122,6 +12219,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignCriteriaRequest
     | undefined;
 }
 export interface MutateCustomersCampaignCriteriaRequest extends GoogleAdsSearchads360V23Services__MutateCampaignCriteriaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose criteria are being modified. */
   customerId: string;
 }
@@ -12155,6 +12254,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignCustomizersRequ
   operations?: GoogleAdsSearchads360V23Services__CampaignCustomizerOperationList | undefined;
 }
 export interface MutateCustomersCampaignCustomizersRequest extends GoogleAdsSearchads360V23Services__MutateCampaignCustomizersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign customizers are being modified. */
   customerId: string;
 }
@@ -12188,6 +12289,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignDraftsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersCampaignDraftsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignDraftsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign drafts are being modified. */
   customerId: string;
 }
@@ -12212,6 +12315,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignGoalConfigsRequ
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCampaignGoalConfigsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignGoalConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign goal configs are being modified. */
   customerId: string;
 }
@@ -12245,6 +12350,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignGroupsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCampaignGroupsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign groups are being modified. */
   customerId: string;
 }
@@ -12269,6 +12376,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignLabelsRequest {
   operations?: GoogleAdsSearchads360V23Services__CampaignLabelOperationList | undefined;
 }
 export interface MutateCustomersCampaignLabelsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose campaign-label relationships are being modified. */
   customerId: string;
 }
@@ -12302,6 +12411,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignsRequest {
   operations?: GoogleAdsSearchads360V23Services__CampaignOperationList | undefined;
 }
 export interface MutateCustomersCampaignsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaigns are being modified. */
   customerId: string;
 }
@@ -12335,6 +12446,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCampaignSharedSetsReque
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCampaignSharedSetsRequest extends GoogleAdsSearchads360V23Services__MutateCampaignSharedSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose campaign shared sets are being modified. */
   customerId: string;
 }
@@ -12368,6 +12481,8 @@ export interface GoogleAdsSearchads360V23Services__MutateConversionActionsReques
     | undefined;
 }
 export interface MutateCustomersConversionActionsRequest extends GoogleAdsSearchads360V23Services__MutateConversionActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose conversion actions are being modified. */
   customerId: string;
 }
@@ -12401,6 +12516,8 @@ export interface GoogleAdsSearchads360V23Services__MutateConversionCustomVariabl
     | undefined;
 }
 export interface MutateCustomersConversionCustomVariablesRequest extends GoogleAdsSearchads360V23Services__MutateConversionCustomVariablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose conversion custom variables are being modified. */
   customerId: string;
 }
@@ -12434,6 +12551,8 @@ export interface GoogleAdsSearchads360V23Services__MutateConversionGoalCampaignC
     | undefined;
 }
 export interface MutateCustomersConversionGoalCampaignConfigsRequest extends GoogleAdsSearchads360V23Services__MutateConversionGoalCampaignConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose custom conversion goals are being modified. */
   customerId: string;
 }
@@ -12467,6 +12586,8 @@ export interface GoogleAdsSearchads360V23Services__MutateConversionValueRulesReq
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersConversionValueRulesRequest extends GoogleAdsSearchads360V23Services__MutateConversionValueRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose conversion value rules are being modified. */
   customerId: string;
 }
@@ -12500,6 +12621,8 @@ export interface GoogleAdsSearchads360V23Services__MutateConversionValueRuleSets
   operations?: GoogleAdsSearchads360V23Services__ConversionValueRuleSetOperationList | undefined;
 }
 export interface MutateCustomersConversionValueRuleSetsRequest extends GoogleAdsSearchads360V23Services__MutateConversionValueRuleSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose conversion value rule sets are being modified. */
   customerId: string;
 }
@@ -12587,6 +12710,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomAudiencesRequest 
   operations?: GoogleAdsSearchads360V23Services__CustomAudienceOperationList | undefined;
 }
 export interface MutateCustomersCustomAudiencesRequest extends GoogleAdsSearchads360V23Services__MutateCustomAudiencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose custom audiences are being modified. */
   customerId: string;
 }
@@ -12619,6 +12744,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomConversionGoalsRe
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCustomConversionGoalsRequest extends GoogleAdsSearchads360V23Services__MutateCustomConversionGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose custom conversion goals are being modified. */
   customerId: string;
 }
@@ -12650,6 +12777,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerAssetsRequest {
     | undefined;
 }
 export interface MutateCustomersCustomerAssetsRequest extends GoogleAdsSearchads360V23Services__MutateCustomerAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer assets are being modified. */
   customerId: string;
 }
@@ -12709,6 +12838,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerAssetSetsReques
     | undefined;
 }
 export interface MutateCustomersCustomerAssetSetsRequest extends GoogleAdsSearchads360V23Services__MutateCustomerAssetSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer asset sets are being modified. */
   customerId: string;
 }
@@ -12769,6 +12900,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerClientLinkReque
   operation?: GoogleAdsSearchads360V23Services__CustomerClientLinkOperation | undefined;
 }
 export interface MutateCustomersCustomerClientLinksRequest extends GoogleAdsSearchads360V23Services__MutateCustomerClientLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer link are being modified. */
   customerId: string;
 }
@@ -12790,6 +12923,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerConversionGoals
   operations?: GoogleAdsSearchads360V23Services__CustomerConversionGoalOperationList | undefined;
 }
 export interface MutateCustomersCustomerConversionGoalsRequest extends GoogleAdsSearchads360V23Services__MutateCustomerConversionGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer conversion goals are being modified. */
   customerId: string;
 }
@@ -12821,6 +12956,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerCustomizersRequ
   operations?: GoogleAdsSearchads360V23Services__CustomerCustomizerOperationList | undefined;
 }
 export interface MutateCustomersCustomerCustomizersRequest extends GoogleAdsSearchads360V23Services__MutateCustomerCustomizersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer customizers are being modified. */
   customerId: string;
 }
@@ -12845,6 +12982,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerLabelsRequest {
   operations?: GoogleAdsSearchads360V23Services__CustomerLabelOperationList | undefined;
 }
 export interface MutateCustomersCustomerLabelsRequest extends GoogleAdsSearchads360V23Services__MutateCustomerLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose customer-label relationships are being modified. */
   customerId: string;
 }
@@ -12898,6 +13037,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerManagerLinkRequ
   operations?: GoogleAdsSearchads360V23Services__CustomerManagerLinkOperationList | undefined;
 }
 export interface MutateCustomersCustomerManagerLinksRequest extends GoogleAdsSearchads360V23Services__MutateCustomerManagerLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customer manager links are being modified. */
   customerId: string;
 }
@@ -12932,6 +13073,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerNegativeCriteri
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersCustomerNegativeCriteriaRequest extends GoogleAdsSearchads360V23Services__MutateCustomerNegativeCriteriaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose criteria are being modified. */
   customerId: string;
 }
@@ -13085,6 +13228,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomerSkAdNetworkConv
     | undefined;
 }
 export interface MutateCustomersCustomerSkAdNetworkConversionValueSchemasRequest extends GoogleAdsSearchads360V23Services__MutateCustomerSkAdNetworkConversionValueSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the customer whose shared sets are being modified. */
   customerId: string;
 }
@@ -13167,6 +13312,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomInterestsRequest 
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersCustomInterestsRequest extends GoogleAdsSearchads360V23Services__MutateCustomInterestsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose custom interests are being modified. */
   customerId: string;
 }
@@ -13201,6 +13348,8 @@ export interface GoogleAdsSearchads360V23Services__MutateCustomizerAttributesReq
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersCustomizerAttributesRequest extends GoogleAdsSearchads360V23Services__MutateCustomizerAttributesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose customizer attributes are being modified. */
   customerId: string;
 }
@@ -13234,6 +13383,8 @@ export interface GoogleAdsSearchads360V23Services__MutateExperimentArmsRequest {
     | undefined;
 }
 export interface MutateCustomersExperimentArmsRequest extends GoogleAdsSearchads360V23Services__MutateExperimentArmsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose experiments are being modified. */
   customerId: string;
 }
@@ -13258,6 +13409,8 @@ export interface GoogleAdsSearchads360V23Services__MutateExperimentsRequest {
   operations?: GoogleAdsSearchads360V23Services__ExperimentOperationList | undefined;
 }
 export interface MutateCustomersExperimentsRequest extends GoogleAdsSearchads360V23Services__MutateExperimentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose experiments are being modified. */
   customerId: string;
 }
@@ -13327,6 +13480,8 @@ export interface GoogleAdsSearchads360V23Services__MutateGoalsRequest {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersGoalsRequest extends GoogleAdsSearchads360V23Services__MutateGoalsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose goals are being modified. */
   customerId: string;
 }
@@ -13363,6 +13518,8 @@ export interface GoogleAdsSearchads360V23Services__MutateLabelsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersLabelsRequest extends GoogleAdsSearchads360V23Services__MutateLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the customer whose labels are being modified. */
   customerId: string;
 }
@@ -13387,6 +13544,8 @@ export interface GoogleAdsSearchads360V23Services__MutateRemarketingActionsReque
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersRemarketingActionsRequest extends GoogleAdsSearchads360V23Services__MutateRemarketingActionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose remarketing actions are being modified. */
   customerId: string;
 }
@@ -13417,6 +13576,8 @@ export interface GoogleAdsSearchads360V23Services__MutateSearchAds360Request {
   partialFailure?: boolean | undefined;
 }
 export interface MutateCustomersSearchAds360Request extends GoogleAdsSearchads360V23Services__MutateSearchAds360Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose resources are being modified. */
   customerId: string;
 }
@@ -13452,6 +13613,8 @@ export interface GoogleAdsSearchads360V23Services__MutateSearchAds360CampaignsRe
   operations?: GoogleAdsSearchads360V23Services__SearchAds360CampaignOperationList | undefined;
 }
 export interface MutateCustomersSearchAds360CampaignsRequest extends GoogleAdsSearchads360V23Services__MutateSearchAds360CampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose Search Ads 360 campaigns are being modified. */
   customerId: string;
 }
@@ -13483,6 +13646,8 @@ export interface GoogleAdsSearchads360V23Services__MutateSharedCriteriaRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersSharedCriteriaRequest extends GoogleAdsSearchads360V23Services__MutateSharedCriteriaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose shared criteria are being modified. */
   customerId: string;
 }
@@ -13516,6 +13681,8 @@ export interface GoogleAdsSearchads360V23Services__MutateSharedSetsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersSharedSetsRequest extends GoogleAdsSearchads360V23Services__MutateSharedSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose shared sets are being modified. */
   customerId: string;
 }
@@ -13578,6 +13745,8 @@ export interface GoogleAdsSearchads360V23Services__MutateUserListCustomerTypesRe
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersUserListCustomerTypesRequest extends GoogleAdsSearchads360V23Services__MutateUserListCustomerTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose user list customer types are being modified. */
   customerId: string;
 }
@@ -13605,6 +13774,8 @@ export interface GoogleAdsSearchads360V23Services__MutateUserListsRequest {
   validateOnly?: boolean | undefined;
 }
 export interface MutateCustomersUserListsRequest extends GoogleAdsSearchads360V23Services__MutateUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose user lists are being modified. */
   customerId: string;
 }
@@ -13640,6 +13811,8 @@ export interface GoogleAdsSearchads360V23Services__MutateRecommendationSubscript
   validateOnly?: boolean | undefined;
 }
 export interface MutateRecommendationSubscriptionCustomersRecommendationSubscriptionsRequest extends GoogleAdsSearchads360V23Services__MutateRecommendationSubscriptionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the subscribing customer. */
   customerId: string;
 }
@@ -13660,6 +13833,8 @@ export interface GoogleAdsSearchads360V23Services__PromoteCampaignDraftRequest {
   validateOnly?: boolean | undefined;
 }
 export interface PromoteCustomersCampaignDraftsRequest extends GoogleAdsSearchads360V23Services__PromoteCampaignDraftRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the campaign draft to promote. */
   campaignDraft: string;
 }
@@ -13667,6 +13842,8 @@ export interface PromoteCustomersCampaignDraftsRequest extends GoogleAdsSearchad
 export type GoogleAdsSearchads360V23Services__PromoteExperimentRequest =
   GoogleAdsSearchads360V23Services__EndExperimentRequest;
 export interface PromoteExperimentCustomersExperimentsRequest extends GoogleAdsSearchads360V23Services__EndExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the experiment to promote. */
   resourceName: string;
 }
@@ -13729,6 +13906,8 @@ export interface GoogleAdsSearchads360V23Services__ProvideLeadFeedbackRequest {
   surveySatisfied?: GoogleAdsSearchads360V23Services__SurveySatisfied | undefined;
 }
 export interface ProvideLeadFeedbackCustomersLocalServicesLeadsRequest extends GoogleAdsSearchads360V23Services__ProvideLeadFeedbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the local services lead that for which the feedback is being provided. */
   resourceName: string;
 }
@@ -13800,6 +13979,8 @@ export interface GoogleAdsSearchads360V23Services__RemoveAutomaticallyCreatedAss
   assetsWithFieldType?: GoogleAdsSearchads360V23Services__AssetsWithFieldTypeList | undefined;
 }
 export interface RemoveAutomaticallyCreatedAssetsCustomersAdGroupAdsRequest extends GoogleAdsSearchads360V23Services__RemoveAutomaticallyCreatedAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the AdGroupAd from which to remove automatically created assets. */
   adGroupAd: string;
 }
@@ -13863,6 +14044,8 @@ export interface GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCr
     | undefined;
 }
 export interface RemoveCampaignAutomaticallyCreatedAssetCustomersRequest extends GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCreatedAssetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer whose assets are being removed. */
   customerId: string;
 }
@@ -13875,6 +14058,8 @@ export interface GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCr
 export type GoogleAdsSearchads360V23Services__RunBatchJobRequest =
   GoogleAdsSearchads360V23Common__EnhancedCpc;
 export interface RunCustomersBatchJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the BatchJob to run. */
   resourceName: string;
   /** Request body */
@@ -13884,6 +14069,8 @@ export interface RunCustomersBatchJobsRequest {
 export type GoogleAdsSearchads360V23Services__ScheduleExperimentRequest =
   GoogleAdsSearchads360V23Services__EndExperimentRequest;
 export interface ScheduleExperimentCustomersExperimentsRequest extends GoogleAdsSearchads360V23Services__EndExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The scheduled experiment. */
   resourceName: string;
 }
@@ -13910,6 +14097,8 @@ export interface GoogleAdsSearchads360V23Services__SearchSearchAds360Request {
   query?: string | undefined;
 }
 export interface SearchCustomersSearchAds360Request extends GoogleAdsSearchads360V23Services__SearchSearchAds360Request {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer being queried. */
   customerId: string;
 }
@@ -19816,7 +20005,10 @@ export interface GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsReque
   /** Required. The query string. */
   query?: string | undefined;
 }
-export interface SearchSearchAds360FieldsRequest extends GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsRequest {}
+export interface SearchSearchAds360FieldsRequest extends GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleAdsSearchads360V23Resources__SearchAds360FieldList =
   Array<GoogleAdsSearchads360V23Resources__SearchAds360Field>;
 /** Response message for SearchAds360FieldService.SearchSearchAds360Fields. */
@@ -19853,7 +20045,10 @@ export interface GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsRequ
     | GoogleAdsSearchads360V23Services_SuggestGeoTargetConstantsRequest_GeoTargets
     | undefined;
 }
-export interface SuggestGeoTargetConstantsRequest extends GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsRequest {}
+export interface SuggestGeoTargetConstantsRequest extends GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleAdsSearchads360V23Resources__GeoTargetConstantList =
   Array<GoogleAdsSearchads360V23Resources__GeoTargetConstant>;
 /** A geo target constant suggestion. */
@@ -19886,6 +20081,8 @@ export interface GoogleAdsSearchads360V23Services__SuggestTravelAssetsRequest {
   placeIds?: StringList | undefined;
 }
 export interface SuggestTravelAssetsCustomersRequest extends GoogleAdsSearchads360V23Services__SuggestTravelAssetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer. */
   customerId: string;
 }
@@ -20069,6 +20266,8 @@ export interface GoogleAdsSearchads360V23Services__UploadCallConversionsRequest 
   conversions?: GoogleAdsSearchads360V23Services__CallConversionList | undefined;
 }
 export interface UploadCallConversionsCustomersRequest extends GoogleAdsSearchads360V23Services__UploadCallConversionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer performing the upload. */
   customerId: string;
 }
@@ -20250,6 +20449,8 @@ export interface GoogleAdsSearchads360V23Services__UploadClickConversionsRequest
   partialFailure?: boolean | undefined;
 }
 export interface UploadClickConversionsCustomersRequest extends GoogleAdsSearchads360V23Services__UploadClickConversionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer performing the upload. */
   customerId: string;
 }
@@ -20335,6 +20536,8 @@ export interface GoogleAdsSearchads360V23Services__UploadConversionAdjustmentsRe
   jobId?: number | undefined;
 }
 export interface UploadConversionAdjustmentsCustomersRequest extends GoogleAdsSearchads360V23Services__UploadConversionAdjustmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the customer performing the upload. */
   customerId: string;
 }
@@ -23034,6 +23237,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             experiment: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23070,6 +23274,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(64, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23150,6 +23355,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(98, __c3, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23278,6 +23484,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(169, __c5, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23389,6 +23596,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(228, __c7, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23428,6 +23636,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23463,6 +23672,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23493,6 +23703,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23550,6 +23761,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(450, __c14, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             experiment: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -23566,7 +23778,9 @@ function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v23/customers:listAccessibleCustomers",
@@ -23589,6 +23803,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -23622,6 +23837,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -23646,6 +23862,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -23664,6 +23881,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           responseContentType: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -24316,6 +24534,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(2144, __c67, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24343,6 +24562,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(2176, __c68, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24378,6 +24598,7 @@ function __c69(j: number): any {
         S.Extend(
           __S(2209, __c69, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24425,6 +24646,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(2305, __c72, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24464,6 +24686,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(2337, __c73, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24510,6 +24733,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(2370, __c74, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24573,6 +24797,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2433, __c76, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24614,6 +24839,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(2465, __c77, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24655,6 +24881,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2497, __c78, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24697,6 +24924,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(2529, __c79, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24729,6 +24957,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(2561, __c80, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24769,6 +24998,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(2593, __c81, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24799,6 +25029,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(2625, __c82, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24838,6 +25069,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(2657, __c83, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24877,6 +25109,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(2689, __c84, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24915,6 +25148,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(2721, __c85, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24946,6 +25180,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(2753, __c86, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -24984,6 +25219,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(2785, __c87, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -25027,6 +25263,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(2849, __c89, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -25068,6 +25305,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2881, __c90, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -25103,6 +25341,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(2912, __c91, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30055,6 +30294,7 @@ function __c242(j: number): any {
         S.Extend(
           __S(7745, __c242, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30094,6 +30334,7 @@ function __c243(j: number): any {
         S.Extend(
           __S(7777, __c243, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30133,6 +30374,7 @@ function __c244(j: number): any {
         S.Extend(
           __S(7809, __c244, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30174,6 +30416,7 @@ function __c245(j: number): any {
         S.Extend(
           __S(7841, __c245, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30233,6 +30476,7 @@ function __c247(j: number): any {
         S.Extend(
           __S(7905, __c247, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30276,6 +30520,7 @@ function __c248(j: number): any {
         S.Extend(
           __S(7937, __c248, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30319,6 +30564,7 @@ function __c249(j: number): any {
         S.Extend(
           __S(7969, __c249, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30360,6 +30606,7 @@ function __c250(j: number): any {
         S.Extend(
           __S(8001, __c250, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30401,6 +30648,7 @@ function __c251(j: number): any {
         S.Extend(
           __S(8033, __c251, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30444,6 +30692,7 @@ function __c252(j: number): any {
         S.Extend(
           __S(8065, __c252, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30489,6 +30738,7 @@ function __c253(j: number): any {
         S.Extend(
           __S(8098, __c253, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30552,6 +30802,7 @@ function __c255(j: number): any {
         S.Extend(
           __S(8161, __c255, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30591,6 +30842,7 @@ function __c256(j: number): any {
         S.Extend(
           __S(8193, __c256, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30633,6 +30885,7 @@ function __c258(j: number): any {
         S.Extend(
           __S(8257, __c258, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30676,6 +30929,7 @@ function __c259(j: number): any {
         S.Extend(
           __S(8289, __c259, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30717,6 +30971,7 @@ function __c260(j: number): any {
         S.Extend(
           __S(8321, __c260, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30757,6 +31012,7 @@ function __c261(j: number): any {
         S.Extend(
           __S(8353, __c261, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30787,6 +31043,7 @@ function __c262(j: number): any {
         S.Extend(
           __S(8385, __c262, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30825,6 +31082,7 @@ function __c263(j: number): any {
         S.Extend(
           __S(8417, __c263, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30855,6 +31113,7 @@ function __c264(j: number): any {
         S.Extend(
           __S(8449, __c264, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30896,6 +31155,7 @@ function __c265(j: number): any {
         S.Extend(
           __S(8481, __c265, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -30945,6 +31205,7 @@ function __c266(j: number): any {
         S.Extend(
           __S(8513, __c266, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31035,6 +31296,7 @@ function __c271(j: number): any {
         S.Extend(
           __S(8673, __c271, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31078,6 +31340,7 @@ function __c272(j: number): any {
         S.Extend(
           __S(8705, __c272, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31120,6 +31383,7 @@ function __c273(j: number): any {
         S.Extend(
           __S(8737, __c273, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31162,6 +31426,7 @@ function __c274(j: number): any {
         S.Extend(
           __S(8769, __c274, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31205,6 +31470,7 @@ function __c275(j: number): any {
         S.Extend(
           __S(8801, __c275, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31253,6 +31519,7 @@ function __c276(j: number): any {
         S.Extend(
           __S(8834, __c276, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31312,6 +31579,7 @@ function __c278(j: number): any {
         S.Extend(
           __S(8897, __c278, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31352,6 +31620,7 @@ function __c279(j: number): any {
         S.Extend(
           __S(8929, __c279, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31400,6 +31669,7 @@ function __c280(j: number): any {
         S.Extend(
           __S(8962, __c280, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31467,6 +31737,7 @@ function __c282(j: number): any {
         S.Extend(
           __S(9025, __c282, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31519,6 +31790,7 @@ function __c284(j: number): any {
         S.Extend(
           __S(9089, __c284, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31563,6 +31835,7 @@ function __c286(j: number): any {
         S.Extend(
           __S(9153, __c286, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31595,6 +31868,7 @@ function __c287(j: number): any {
         S.Extend(
           __S(9185, __c287, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31635,6 +31909,7 @@ function __c288(j: number): any {
         S.Extend(
           __S(9217, __c288, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31672,6 +31947,7 @@ function __c289(j: number): any {
         S.Extend(
           __S(9250, __c289, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31718,6 +31994,7 @@ function __c291(j: number): any {
         S.Extend(
           __S(9313, __c291, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31874,6 +32151,7 @@ function __c292(j: number): any {
         S.Extend(
           __S(9357, __c292, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31930,6 +32208,7 @@ function __c293(j: number): any {
         S.Extend(
           __S(9378, __c293, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -31987,6 +32266,7 @@ function __c295(j: number): any {
         S.Extend(
           __S(9441, __c295, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32028,6 +32308,7 @@ function __c296(j: number): any {
         S.Extend(
           __S(9473, __c296, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32066,6 +32347,7 @@ function __c297(j: number): any {
         S.Extend(
           __S(9505, __c297, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32094,6 +32376,7 @@ function __c298(j: number): any {
         S.Extend(
           __S(9536, __c298, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32138,6 +32421,7 @@ function __c299(j: number): any {
         S.Extend(
           __S(9570, __c299, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32189,6 +32473,7 @@ function __c301(j: number): any {
         S.Extend(
           __S(9633, __c301, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32229,6 +32514,7 @@ function __c302(j: number): any {
         S.Extend(
           __S(9665, __c302, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32257,6 +32543,7 @@ function __c303(j: number): any {
         S.Extend(
           __S(9696, __c303, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32298,6 +32585,7 @@ function __c304(j: number): any {
         S.Extend(
           __S(9729, __c304, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32338,6 +32626,7 @@ function __c305(j: number): any {
         S.Extend(
           __S(9761, __c305, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32377,6 +32666,7 @@ function __c306(j: number): any {
         S.Extend(
           __S(9793, __c306, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32424,6 +32714,7 @@ function __c307(j: number): any {
         S.Extend(
           __S(9826, __c307, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32465,6 +32756,7 @@ function __c309(j: number): any {
         S.Extend(
           __S(9889, __c309, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32497,6 +32789,7 @@ function __c310(j: number): any {
         S.Extend(
           __S(9921, __c310, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32559,6 +32852,7 @@ function __c311(j: number): any {
         S.Extend(
           __S(9955, __c311, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32595,6 +32889,7 @@ function __c312(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             campaignDraft: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32614,6 +32909,7 @@ function __c313(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32655,6 +32951,7 @@ function __c314(j: number): any {
         S.Extend(
           __S(10050, __c314, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32697,6 +32994,7 @@ function __c315(j: number): any {
         S.Extend(
           __S(10082, __c315, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             adGroupAd: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32739,6 +33037,7 @@ function __c316(j: number): any {
         S.Extend(
           __S(10114, __c316, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32765,6 +33064,7 @@ function __c317(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           body: S.optional(__S(2944, __c92, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -32784,6 +33084,7 @@ function __c318(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -32821,6 +33122,7 @@ function __c319(j: number): any {
         S.Extend(
           __S(10209, __c319, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -35602,7 +35904,12 @@ function __c329(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(10528, __c329, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(10528, __c329, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v23/searchAds360Fields:search",
@@ -35656,7 +35963,12 @@ function __c330(j: number): any {
       });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(10562, __c330, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(10562, __c330, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v23/geoTargetConstants:suggest",

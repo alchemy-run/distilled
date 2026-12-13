@@ -89,7 +89,10 @@ export interface BatchDeletePhotosRequest {
   /** Required. IDs of the Photos. HTTP GET requests require the following syntax for the URL query parameter: `photoIds=&photoIds=&...`. */
   photoIds?: StringList | undefined;
 }
-export interface BatchDeletePhotosRequest_ extends BatchDeletePhotosRequest {}
+export interface BatchDeletePhotosRequest_ extends BatchDeletePhotosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
@@ -109,6 +112,8 @@ export interface BatchDeletePhotosResponse {
 }
 export type BatchGetPhotosViewEnum = "BASIC" | "INCLUDE_DOWNLOAD_URL";
 export interface BatchGetPhotosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Specifies if a download URL for the photo bytes should be returned in the Photo response. */
   view?: BatchGetPhotosViewEnum | (string & {}) | undefined;
   /** Required. IDs of the Photos. For HTTP GET requests, the URL query parameter should be `photoIds=&photoIds=&...`. */
@@ -243,13 +248,19 @@ export interface BatchUpdatePhotosRequest {
   /** Required. List of UpdatePhotoRequests. */
   updatePhotoRequests?: UpdatePhotoRequestList | undefined;
 }
-export interface BatchUpdatePhotosRequest_ extends BatchUpdatePhotosRequest {}
+export interface BatchUpdatePhotosRequest_ extends BatchUpdatePhotosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response to batch update of metadata of one or more Photos. */
 export interface BatchUpdatePhotosResponse {
   /** List of results for each individual Photo updated, in the same order as the request. */
   results?: PhotoResponseList | undefined;
 }
-export interface CreatePhotoRequest extends Photo {}
+export interface CreatePhotoRequest extends Photo {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type CreatePhotoSequenceInputTypeEnum = "INPUT_TYPE_UNSPECIFIED" | "VIDEO" | "XDM";
 /** A rectangle in geographical coordinates. */
 export interface LatLngBounds {
@@ -396,6 +407,8 @@ export interface PhotoSequence {
   uploadTime?: string | undefined;
 }
 export interface CreatePhotoSequenceRequest extends PhotoSequence {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The input form of PhotoSequence. */
   inputType?: CreatePhotoSequenceInputTypeEnum | (string & {}) | undefined;
 }
@@ -413,17 +426,23 @@ export interface Operation {
   name?: string | undefined;
 }
 export interface DeletePhotoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the Photo. */
   photoId: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeletePhotoSequenceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the PhotoSequence. */
   sequenceId: string;
 }
 export type GetPhotoViewEnum = "BASIC" | "INCLUDE_DOWNLOAD_URL";
 export interface GetPhotoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the Photo. */
   photoId: string;
   /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. If language_code is unspecified, the user's language preference for Google services is used. */
@@ -433,6 +452,8 @@ export interface GetPhotoRequest {
 }
 export type GetPhotoSequenceViewEnum = "BASIC" | "INCLUDE_DOWNLOAD_URL";
 export interface GetPhotoSequenceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the photo sequence. */
   sequenceId: string;
   /** Optional. The filter expression. For example: `published_status=PUBLISHED`. The filters supported are: `published_status`. See https://google.aip.dev/160 for more information. */
@@ -442,6 +463,8 @@ export interface GetPhotoSequenceRequest {
 }
 export type ListPhotosViewEnum = "BASIC" | "INCLUDE_DOWNLOAD_URL";
 export interface ListPhotosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. If language_code is unspecified, the user's language preference for Google services is used. */
   languageCode?: string | undefined;
   /** Optional. The maximum number of photos to return. `pageSize` must be non-negative. If `pageSize` is zero or is not provided, the default page size of 100 is used. The number of photos returned in the response may be less than `pageSize` if the number of photos that belong to the user is less than `pageSize`. */
@@ -461,6 +484,8 @@ export interface ListPhotosResponse {
   photos?: PhotoList | undefined;
 }
 export interface ListPhotoSequencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of photo sequences to return. `pageSize` must be non-negative. If `pageSize` is zero or is not provided, the default page size of 100 is used. The number of photo sequences returned in the response may be less than `pageSize` if the number of matches is less than `pageSize`. This is currently unimplemented but is in process. */
   pageSize?: number | undefined;
   /** Optional. The filter expression. For example: `imagery_type=SPHERICAL`. The filters supported are: `imagery_type`, `processing_state`, `min_latitude`, `max_latitude`, `min_longitude`, `max_longitude`, `filename_query`, `min_capture_time_seconds`, `max_capture_time_seconds. See https://google.aip.dev/160 for more information. Filename queries should sent as a Phrase in order to support multiple words and special characters by adding escaped quotes. Ex: filename_query="example of a phrase.mp4" */
@@ -477,14 +502,20 @@ export interface ListPhotoSequencesResponse {
   nextPageToken?: string | undefined;
 }
 export interface StartUploadPhotoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Request body */
   body?: Empty | undefined;
 }
 export interface StartUploadPhotoSequenceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Request body */
   body?: Empty | undefined;
 }
 export interface UpdatePhotoRequest_ extends Photo {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Mask that identifies fields on the photo metadata to update. If not present, the old Photo metadata is entirely replaced with the new Photo metadata in this request. The update fails if invalid fields are specified. Multiple fields can be specified in a comma-delimited list. The following fields are valid: * `pose.heading` * `pose.lat_lng_pair` * `pose.pitch` * `pose.roll` * `pose.level` * `pose.altitude` * `connections` * `places` > Note: When updateMask contains repeated fields, the entire set of repeated values get replaced with the new contents. For example, if updateMask contains `connections` and `UpdatePhotoRequest.photo.connections` is empty, all connections are removed. */
   updateMask?: string | undefined;
   /** A unique identifier for a photo. */
@@ -753,6 +784,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sequenceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -769,6 +801,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           photoId: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -787,6 +820,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sequenceId: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -805,6 +839,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -832,6 +867,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -859,6 +895,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           body: S.optional(__S(336, __c21, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -875,6 +912,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           body: S.optional(__S(336, __c21, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -893,6 +931,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(232, __c14, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
           }),
@@ -916,7 +955,12 @@ function __c8(j: number): any {
       ).annotate({ identifier: "BatchDeletePhotosRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(128, __c8, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(128, __c8, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/photos:batchDelete",
@@ -961,6 +1005,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           photoIds: S.optional(__S(144, __c9, 0).pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
@@ -1095,7 +1140,12 @@ function __c15(j: number): any {
       ).annotate({ identifier: "BatchUpdatePhotosRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(242, __c15, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(242, __c15, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/photos:batchUpdate",
@@ -1109,7 +1159,12 @@ function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(232, __c14, 8), S.Struct({})).pipe(
+        S.Extend(
+          __S(232, __c14, 8),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/photo",
@@ -1219,6 +1274,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(283, __c17, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             inputType: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -1256,6 +1312,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           photoId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

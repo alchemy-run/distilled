@@ -86,6 +86,8 @@ export class NotFound
 /** Request message for AccessControl.AcceptInvitation. */
 export interface AcceptInvitationRequest {}
 export interface AcceptAccountsInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the invitation that is being accepted. `accounts/{account_id}/invitations/{invitation_id}` */
   name: string;
   /** Request body */
@@ -177,7 +179,10 @@ export interface Account {
   /** Output only. Indicates whether the account is vetted by Google. A vetted account is able to verify locations via the VETTED_PARTNER method. */
   vettedState?: AccountVettedStateEnum | (string & {}) | undefined;
 }
-export interface CreateAccountsRequest extends Account {}
+export interface CreateAccountsRequest extends Account {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type AdminRoleEnum =
   | "ADMIN_ROLE_UNSPECIFIED"
   | "PRIMARY_OWNER"
@@ -198,34 +203,48 @@ export interface Admin {
   name?: string | undefined;
 }
 export interface CreateAccountsAdminsRequest extends Admin {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account this admin is created for. `accounts/{account_id}`. */
   parent: string;
 }
 export interface CreateLocationsAdminsRequest extends Admin {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the location this admin is created for. `locations/{location_id}/admins`. */
   parent: string;
 }
 /** Request message for AccessControl.DeclineInvitation. */
 export type DeclineInvitationRequest = AcceptInvitationRequest;
 export interface DeclineAccountsInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account invitation that is being declined. `accounts/{account_id}/invitations/{invitation_id}` */
   name: string;
   /** Request body */
   body?: AcceptInvitationRequest | undefined;
 }
 export interface DeleteAccountsAdminsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the admin to remove from the account. `accounts/{account_id}/admins/{admin_id}`. */
   name: string;
 }
 export interface DeleteLocationsAdminsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the admin to remove from the location. */
   name: string;
 }
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account to fetch. */
   name: string;
 }
 export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A filter constraining the accounts to return. The response includes only entries that match the filter. If `filter` is empty, then no constraints are applied and all accounts (paginated) are retrieved for the requested account. For example, a request with the filter `type=USER_GROUP` will only return user groups. The `type` field is the only supported filter. */
   filter?: string | undefined;
   /** Optional. The resource name of the account for which the list of directly accessible accounts is to be retrieved. This only makes sense for Organizations and User Groups. If empty, will return `ListAccounts` for the authenticated user. `accounts/{account_id}`. */
@@ -244,6 +263,8 @@ export interface ListAccountsResponse {
   accounts?: AccountList | undefined;
 }
 export interface ListAccountsAdminsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account from which to retrieve a list of admins. `accounts/{account_id}/admins`. */
   parent: string;
 }
@@ -254,6 +275,8 @@ export interface ListAccountAdminsResponse {
   accountAdmins?: AdminList | undefined;
 }
 export interface ListAccountsInvitationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filtering the response is supported via the Invitation.target_type field. */
   filter?: string | undefined;
   /** Required. The name of the account from which the list of invitations is being retrieved. `accounts/{account_id}/invitations` */
@@ -298,6 +321,8 @@ export interface ListInvitationsResponse {
   invitations?: InvitationList | undefined;
 }
 export interface ListLocationsAdminsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the location to list admins of. `locations/{location_id}/admins`. */
   parent: string;
 }
@@ -307,6 +332,8 @@ export interface ListLocationAdminsResponse {
   admins?: AdminList | undefined;
 }
 export interface PatchAccountsRequest extends Omit<Account, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The specific fields that should be updated. The only editable field is `accountName`. */
   updateMask?: string | undefined;
   /** Optional. If true, the request is validated without actually updating the account. */
@@ -315,12 +342,16 @@ export interface PatchAccountsRequest extends Omit<Account, "name"> {
   name: string;
 }
 export interface PatchAccountsAdminsRequest extends Omit<Admin, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The specific fields that should be updated. The only editable field is role. */
   updateMask?: string | undefined;
   /** Immutable. The resource name. For account admins, this is in the form: `accounts/{account_id}/admins/{admin_id}` For location admins, this is in the form: `locations/{location_id}/admins/{admin_id}` This field will be ignored if set during admin creation. */
   name: string;
 }
 export interface PatchLocationsAdminsRequest extends Omit<Admin, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The specific fields that should be updated. The only editable field is role. */
   updateMask?: string | undefined;
   /** Immutable. The resource name. For account admins, this is in the form: `accounts/{account_id}/admins/{admin_id}` For location admins, this is in the form: `locations/{location_id}/admins/{admin_id}` This field will be ignored if set during admin creation. */
@@ -332,6 +363,8 @@ export interface TransferLocationRequest {
   destinationAccount?: string | undefined;
 }
 export interface TransferLocationsRequest extends TransferLocationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the location to transfer. `locations/{location_id}`. */
   name: string;
 }
@@ -641,6 +674,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -657,6 +691,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -673,6 +708,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parentAccount: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -701,6 +737,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -729,6 +766,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -772,6 +810,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -796,6 +835,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(115, __c14, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -817,6 +857,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(128, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -837,6 +878,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(128, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -863,6 +905,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(80, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -880,6 +923,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(96, __c12, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -902,7 +946,12 @@ function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(115, __c14, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(115, __c14, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/accounts",
@@ -964,6 +1013,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(128, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -997,6 +1047,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(128, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1014,6 +1065,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(96, __c12, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1031,6 +1083,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

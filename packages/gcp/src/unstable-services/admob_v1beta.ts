@@ -112,6 +112,8 @@ export interface BatchCreateAdUnitMappingsRequest {
   requests?: CreateAdUnitMappingRequestList | undefined;
 }
 export interface BatchCreateAccountsAdUnitMappingsRequest extends BatchCreateAdUnitMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The AdMob account which owns this collection of ad unit mappings. Format: accounts/{publisher_id} See https://support.google.com/admob/answer/2784578 for instructions on how to find your AdMob publisher ID. */
   parent: string;
 }
@@ -147,10 +149,14 @@ export interface AdUnit {
   rewardSettings?: AdUnitRewardSettings | undefined;
 }
 export interface CreateAccountsAdUnitsRequest extends AdUnit {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the account to create the specified ad unit for. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
 export interface CreateAccountsAdUnitsAdUnitMappingsRequest extends AdUnitMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent which owns the ad unit mapping. Format: accounts/{publisher_id}/adUnits/{ad_unit_id} */
   parent: string;
 }
@@ -200,6 +206,8 @@ export interface App {
   linkedAppInfo?: AppLinkedAppInfo | undefined;
 }
 export interface CreateAccountsAppsRequest extends App {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the account for which the app is being created. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
@@ -289,6 +297,8 @@ export interface MediationGroup {
   mediationGroupId?: string | undefined;
 }
 export interface CreateAccountsMediationGroupsRequest extends MediationGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent which owns the mediation group. Format: accounts/{publisher_id} */
   parent: string;
 }
@@ -337,6 +347,8 @@ export interface MediationAbExperiment {
   startTime?: string | undefined;
 }
 export interface CreateAccountsMediationGroupsMediationAbExperimentsRequest extends MediationAbExperiment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent which owns the mediation group. Format: accounts/{publisher_id}/mediationGroups/{mediation_group_id} */
   parent: string;
 }
@@ -400,6 +412,8 @@ export interface GenerateCampaignReportRequest {
   reportSpec?: CampaignReportSpec | undefined;
 }
 export interface GenerateAccountsCampaignReportRequest extends GenerateCampaignReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the account to generate the report for. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
@@ -572,6 +586,8 @@ export interface GenerateMediationReportRequest {
   reportSpec?: MediationReportSpec | undefined;
 }
 export interface GenerateAccountsMediationReportRequest extends GenerateMediationReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the account to generate the report for. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
@@ -734,6 +750,8 @@ export interface GenerateNetworkReportRequest {
   reportSpec?: NetworkReportSpec | undefined;
 }
 export interface GenerateAccountsNetworkReportRequest extends GenerateNetworkReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the account to generate the report for. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
@@ -747,6 +765,8 @@ export interface GenerateNetworkReportResponse {
   header?: ReportHeader | undefined;
 }
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the publisher account to retrieve. Example: accounts/pub-9876543210987654 */
   name: string;
 }
@@ -762,6 +782,8 @@ export interface PublisherAccount {
   publisherId?: string | undefined;
 }
 export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of accounts to return. */
   pageSize?: number | undefined;
   /** The value returned by the last `ListPublisherAccountsResponse`; indicates that this is a continuation of a prior `ListPublisherAccounts` call, and that the system should return the next page of data. */
@@ -776,6 +798,8 @@ export interface ListPublisherAccountsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsAdSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of ad sources to return. If unspecified or 0, at most 10,000 ad sources will be returned. The maximum value is 20,000; values above 10,000 will be coerced to 20,000. */
   pageSize?: number | undefined;
   /** Required. The parent which owns this collection of ad sources. Format: accounts/{publisher_id} */
@@ -801,6 +825,8 @@ export interface ListAdSourcesResponse {
   adSources?: AdSourceList | undefined;
 }
 export interface ListAccountsAdSourcesAdaptersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListAdapters` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of adapters to return. If unspecified or 0, at most 10,000 adapters will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
@@ -842,6 +868,8 @@ export interface ListAdaptersResponse {
   adapters?: AdapterList | undefined;
 }
 export interface ListAccountsAdUnitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The value returned by the last `ListAdUnitsResponse`; indicates that this is a continuation of a prior `ListAdUnits` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
   /** Required. Resource name of the account to list ad units for. Example: accounts/pub-9876543210987654 */
@@ -858,6 +886,8 @@ export interface ListAdUnitsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsAdUnitsAdUnitMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListAdUnitMappings` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of ad unit mappings to return. If unspecified or 0, at most 10,000 ad unit mappings will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
@@ -875,6 +905,8 @@ export interface ListAdUnitMappingsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The value returned by the last `ListAppsResponse`; indicates that this is a continuation of a prior `ListApps` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
   /** Required. Resource name of the account to list apps for. Example: accounts/pub-9876543210987654 */
@@ -891,6 +923,8 @@ export interface ListAppsResponse {
   apps?: AppList | undefined;
 }
 export interface ListAccountsMediationGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The value returned by the last `ListMediationGroupsResponse`; indicates that this is a continuation of a prior `ListMediationGroups` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
   /** Required. Resource name of the account to list mediation groups for. Example: accounts/pub-9876543210987654 */
@@ -909,6 +943,8 @@ export interface ListMediationGroupsResponse {
   mediationGroups?: MediationGroupList | undefined;
 }
 export interface PatchAccountsMediationGroupsRequest extends Omit<MediationGroup, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for this mediation group. Format is: accounts/{publisher_id}/mediationGroups/{mediation_group_id} Example: accounts/pub-9876543210987654/mediationGroups/0123456789 */
   name: string;
   /** List of mediation group fields to be updated. Updates to repeated fields such as items in a list will fully replace the existing value(s) with the new value(s). Updates to individual values in a map can be done by indexing by the key. The following field masks are supported for mediation group updates: - "mediation_group_lines[\"{mediation_group_line_id}\"]" clang-format off - "mediation_group_lines[\"{mediation_group_line_id}\"].ad_unit_mappings[\"{ad_unit_id}\"]" clang-format on - "mediation_group_lines[\"{mediation_group_line_id}\"].cpm_micros" - "mediation_group_lines[\"{mediation_group_line_id}\"].cpm_mode" - "mediation_group_lines[\"{mediation_group_line_id}\"].state" - "mediation_group_lines[\"{mediation_group_line_id}\"].display_name" - "targeting.ad_unit_ids" To update a mediation group with a new mediation group line, use a distinct negative number for the "mediation_group_line_id". For Example: update_mask { paths: "mediation_group_lines[\"123456789012345\"].cpm_micros" } */
@@ -924,6 +960,8 @@ export interface StopMediationAbExperimentRequest {
   variantChoice?: StopMediationAbExperimentRequestVariantChoiceEnum | (string & {}) | undefined;
 }
 export interface StopAccountsMediationGroupsMediationAbExperimentsRequest extends StopMediationAbExperimentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Name of the mediation group, the experiment for which to choose a variant for. Example: accounts/pub-9876543210987654/mediationGroups/0123456789/ mediationAbExperiments */
   name: string;
 }
@@ -1359,6 +1397,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1, __c0, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1460,6 +1499,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(19, __c2, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1566,6 +1606,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(35, __c4, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1591,6 +1632,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1620,6 +1662,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1646,6 +1689,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1681,6 +1725,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1729,6 +1774,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1756,6 +1802,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1782,6 +1829,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1809,6 +1857,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1839,6 +1888,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(226, __c28, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1865,6 +1915,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(120, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1899,6 +1950,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(130, __c16, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1950,6 +2002,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(169, __c21, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1998,6 +2051,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(144, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2017,6 +2071,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(210, __c26, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2071,6 +2126,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(226, __c28, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2136,6 +2192,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(250, __c31, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

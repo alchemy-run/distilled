@@ -75,6 +75,8 @@ export type FetchMultiDailyMetricsTimeSeriesLocationsDailyMetricsEnumList = Arra
   FetchMultiDailyMetricsTimeSeriesLocationsDailyMetricsEnum | (string & {})
 >;
 export interface FetchMultiDailyMetricsTimeSeriesLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "dailyRange.startDate.year"?: number | undefined;
   /** Required. The location for which the time series should be fetched. Format: locations/{location_id} where location_id is an unobfuscated listing id. */
@@ -200,6 +202,8 @@ export type GetDailyMetricsTimeSeriesLocationsDailySubEntityType_dayOfWeekEnum =
   | "SATURDAY"
   | "SUNDAY";
 export interface GetDailyMetricsTimeSeriesLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   "dailyRange.endDate.month"?: number | undefined;
   /** Required. The metric to retrieve time series. */
@@ -236,6 +240,8 @@ export interface GetDailyMetricsTimeSeriesResponse {
   timeSeries?: TimeSeries | undefined;
 }
 export interface ListLocationsSearchkeywordsImpressionsMonthlyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   "monthlyRange.startMonth.month"?: number | undefined;
   /** Optional. The number of results requested. The default page size is 100. Page size can be set to a maximum of 100. */
@@ -341,6 +347,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "dailyRange.startDate.year": S.optional(S.Number.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           "dailyRange.endDate.year": S.optional(S.Number.pipe(T.Query())),
@@ -431,6 +438,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "dailyRange.endDate.month": S.optional(S.Number.pipe(T.Query())),
           dailyMetric: S.optional(S.String.pipe(T.Query())),
           "dailyRange.startDate.month": S.optional(S.Number.pipe(T.Query())),
@@ -465,6 +473,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "monthlyRange.startMonth.month": S.optional(S.Number.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "monthlyRange.endMonth.day": S.optional(S.Number.pipe(T.Query())),

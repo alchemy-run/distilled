@@ -86,6 +86,8 @@ export class NotFound
 /** The request object for cancelling a Device Session. */
 export interface CancelDeviceSessionRequest {}
 export interface CancelProjectsDeviceSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the DeviceSession, e.g. "projects/{project_id}/deviceSessions/{session_id}" */
   name: string;
   /** Request body */
@@ -94,6 +96,8 @@ export interface CancelProjectsDeviceSessionsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface CancelProjectsTestMatricesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud project that owns the test. */
   projectId: string;
   /** Test matrix that will be canceled. */
@@ -179,6 +183,8 @@ export interface DeviceSession {
   createTime?: string | undefined;
 }
 export interface CreateProjectsDeviceSessionsRequest extends DeviceSession {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Compute Engine project under which this device will be allocated. "projects/{project_id}" */
   parent: string;
 }
@@ -746,12 +752,16 @@ export interface TestMatrix {
   flakyTestAttempts?: number | undefined;
 }
 export interface CreateProjectsTestMatricesRequest extends Omit<TestMatrix, "projectId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GCE project under which this job will run. */
   projectId: string;
   /** A string id used to detect duplicated requests. Ids are automatically scoped to a project, so users should ensure the ID is unique per-project. A UUID is recommended. Optional, but strongly recommended. */
   requestId?: string | undefined;
 }
 export interface GetApkDetailsApplicationDetailServiceRequest extends FileReference {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A path to a file in Google Cloud Storage. Example: gs://build-app-1414623860166/app%40debug-unaligned.apk These paths are expected to be url encoded (percent encoding) */
   "bundleLocation.gcsPath"?: string | undefined;
 }
@@ -834,10 +844,14 @@ export interface GetApkDetailsResponse {
   apkDetail?: ApkDetail | undefined;
 }
 export interface GetProjectsDeviceSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the DeviceSession, e.g. "projects/{project_id}/deviceSessions/{session_id}" */
   name: string;
 }
 export interface GetProjectsTestMatricesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud project that owns the test matrix. */
   projectId: string;
   /** Unique test matrix id which was assigned by the service. */
@@ -851,6 +865,8 @@ export type GetTestEnvironmentCatalogEnvironmentTypeEnum =
   | "PROVIDED_SOFTWARE"
   | "DEVICE_IP_BLOCKS";
 export interface GetTestEnvironmentCatalogRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Whether to include viewable only models in the response. This is only applicable for Android models. */
   includeViewableModels?: boolean | undefined;
   /** For authorization, the cloud project requesting the TestEnvironmentCatalog. */
@@ -1161,6 +1177,8 @@ export interface TestEnvironmentCatalog {
   deviceIpBlockCatalog?: DeviceIpBlockCatalog | undefined;
 }
 export interface ListProjectsDeviceSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of DeviceSessions to return. */
   pageSize?: number | undefined;
   /** Optional. A continuation token for paging. */
@@ -1179,6 +1197,8 @@ export interface ListDeviceSessionsResponse {
   deviceSessions?: DeviceSessionList | undefined;
 }
 export interface PatchProjectsDeviceSessionsRequest extends Omit<DeviceSession, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
   /** Optional. Name of the DeviceSession, e.g. "projects/{project_id}/deviceSessions/{session_id}" */
@@ -1402,6 +1422,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           testMatrixId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1419,6 +1440,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeViewableModels: S.optional(S.Boolean.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           environmentType: S.String.pipe(T.Label()),
@@ -1673,6 +1695,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -1703,6 +1726,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(322, __c10, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -1721,6 +1745,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(192, __c6, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1744,6 +1769,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           testMatrixId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1769,6 +1795,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(322, __c10, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1830,6 +1857,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(441, __c13, 25),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2281,6 +2309,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(448, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             "bundleLocation.gcsPath": S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -2374,6 +2403,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://testing.googleapis.com/" }),

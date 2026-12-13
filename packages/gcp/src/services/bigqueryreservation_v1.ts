@@ -201,6 +201,8 @@ export interface CapacityCommitment {
   plan?: CapacityCommitmentPlanEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsCapacityCommitmentsRequest extends CapacityCommitment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The optional capacity commitment ID. Capacity commitment name will be generated automatically if this field is empty. This field must only contain lower case alphanumeric characters or dashes. The first and last character cannot be a dash. Max length is 64 characters. NOTE: this ID won't be kept if the capacity commitment is split or merged. */
   capacityCommitmentId?: string | undefined;
   /** Required. Resource name of the parent reservation. E.g., `projects/myproject/locations/US` */
@@ -220,6 +222,8 @@ export interface ReservationGroup {
   creationTime?: string | undefined;
 }
 export interface CreateProjectsLocationsReservationGroupsRequest extends ReservationGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The reservation group ID. It must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters. */
   reservationGroupId?: string | undefined;
   /** Required. Project, location. E.g., `projects/myproject/locations/US` */
@@ -326,6 +330,8 @@ export interface Reservation {
   ignoreIdleSlots?: boolean | undefined;
 }
 export interface CreateProjectsLocationsReservationsRequest extends Reservation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The reservation ID. It must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters. */
   reservationId?: string | undefined;
   /** Required. Project, location. E.g., `projects/myproject/locations/US` */
@@ -376,12 +382,16 @@ export interface Assignment {
   jobType?: AssignmentJobTypeEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsReservationsAssignmentsRequest extends Assignment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name of the assignment E.g. `projects/myproject/locations/US/reservations/team1-prod` */
   parent: string;
   /** The optional assignment ID. Assignment name will be generated automatically if this field is empty. This field must only contain lower case alphanumeric characters or dashes. Max length is 64 characters. */
   assignmentId?: string | undefined;
 }
 export interface DeleteProjectsLocationsCapacityCommitmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Can be used to force delete commitments even if assignments exist. Deleting commitments with assignments may cause queries to fail if they no longer have access to slots. */
   force?: boolean | undefined;
   /** Required. Resource name of the capacity commitment to delete. E.g., `projects/myproject/locations/US/capacityCommitments/123` */
@@ -390,14 +400,20 @@ export interface DeleteProjectsLocationsCapacityCommitmentsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsLocationsReservationGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the reservation group to retrieve. E.g., `projects/myproject/locations/US/reservationGroups/team1-prod` */
   name: string;
 }
 export interface DeleteProjectsLocationsReservationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the reservation to retrieve. E.g., `projects/myproject/locations/US/reservations/team1-prod` */
   name: string;
 }
 export interface DeleteProjectsLocationsReservationsAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource, e.g. `projects/myproject/locations/US/reservations/team1-prod/assignments/123` */
   name: string;
 }
@@ -411,10 +427,14 @@ export interface FailoverReservationRequest {
   failoverMode?: FailoverReservationRequestFailoverModeEnum | (string & {}) | undefined;
 }
 export interface FailoverReservationProjectsLocationsReservationsRequest extends FailoverReservationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the reservation to failover. E.g., `projects/myproject/locations/US/reservations/team1-prod` */
   name: string;
 }
 export interface GetBiReservationProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the requested reservation, for example: `projects/{project_id}/locations/{location_id}/biReservation` */
   name: string;
 }
@@ -440,6 +460,8 @@ export interface BiReservation {
   preferredTables?: TableReferenceList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsReservationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -488,24 +510,34 @@ export interface Policy {
   auditConfigs?: AuditConfigList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsReservationsAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetProjectsLocationsCapacityCommitmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the capacity commitment to retrieve. E.g., `projects/myproject/locations/US/capacityCommitments/123` */
   name: string;
 }
 export interface GetProjectsLocationsReservationGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the reservation group to retrieve. E.g., `projects/myproject/locations/US/reservationGroups/team1-prod` */
   name: string;
 }
 export interface GetProjectsLocationsReservationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the reservation to retrieve. E.g., `projects/myproject/locations/US/reservations/team1-prod` */
   name: string;
 }
 export interface ListProjectsLocationsCapacityCommitmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the parent reservation. E.g., `projects/myproject/locations/US` */
   parent: string;
   /** The next_page_token value returned from a previous List request, if any. */
@@ -522,6 +554,8 @@ export interface ListCapacityCommitmentsResponse {
   capacityCommitments?: CapacityCommitmentList | undefined;
 }
 export interface ListProjectsLocationsReservationGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name containing project and location, e.g.: `projects/myproject/locations/US` */
   parent: string;
   /** The maximum number of items to return per page. */
@@ -538,6 +572,8 @@ export interface ListReservationGroupsResponse {
   reservationGroups?: ReservationGroupList | undefined;
 }
 export interface ListProjectsLocationsReservationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The filter to apply to the list results. Only filtering by reservation group is supported. Examples: "reservation_group=my-group" */
   filter?: string | undefined;
   /** The maximum number of items to return per page. */
@@ -556,6 +592,8 @@ export interface ListReservationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsReservationsAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name e.g.: `projects/myproject/locations/US/reservations/team1-prod` Or: `projects/myproject/locations/US/reservations/-` */
   parent: string;
   /** The maximum number of items to return per page. */
@@ -579,6 +617,8 @@ export interface MergeCapacityCommitmentsRequest {
   capacityCommitmentIds?: StringList | undefined;
 }
 export interface MergeProjectsLocationsCapacityCommitmentsRequest extends MergeCapacityCommitmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Parent resource that identifies admin project and location e.g., `projects/myproject/locations/us` */
   parent: string;
 }
@@ -590,6 +630,8 @@ export interface MoveAssignmentRequest {
   assignmentId?: string | undefined;
 }
 export interface MoveProjectsLocationsReservationsAssignmentsRequest extends MoveAssignmentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the assignment, e.g. `projects/myproject/locations/US/reservations/team1-prod/assignments/123` */
   name: string;
 }
@@ -597,6 +639,8 @@ export interface PatchProjectsLocationsCapacityCommitmentsRequest extends Omit<
   CapacityCommitment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
   /** Output only. The resource name of the capacity commitment, e.g., `projects/myproject/locations/US/capacityCommitments/123` The commitment_id must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters. */
@@ -606,12 +650,16 @@ export interface PatchProjectsLocationsReservationGroupsRequest extends Omit<
   ReservationGroup,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the reservation group, e.g., `projects/*\/locations/*\/reservationGroups/team1-prod`. The reservation_group_id must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters. */
   name: string;
   /** Optional. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsReservationsRequest extends Omit<Reservation, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the reservation, e.g., `projects/*\/locations/*\/reservations/team1-prod`. The reservation_id must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters. */
@@ -621,12 +669,16 @@ export interface PatchProjectsLocationsReservationsAssignmentsRequest extends Om
   Assignment,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
   /** Output only. Name of the resource. E.g.: `projects/myproject/locations/US/reservations/team1-prod/assignments/123`. The assignment_id must only contain lower case alphanumeric characters or dashes and the max length is 64 characters. */
   name: string;
 }
 export interface SearchAllAssignmentsProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name with location (project name could be the wildcard '-'), e.g.: `projects/-/locations/US`. */
   parent: string;
   /** Please specify resource name as assignee in the query. Examples: * `assignee=projects/myproject` * `assignee=folders/123` * `assignee=organizations/456` */
@@ -644,6 +696,8 @@ export interface SearchAllAssignmentsResponse {
   assignments?: AssignmentList | undefined;
 }
 export interface SearchAssignmentsProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Please specify resource name as assignee in the query. Examples: * `assignee=projects/myproject` * `assignee=folders/123` * `assignee=organizations/456` */
   query?: string | undefined;
   /** The maximum number of items to return per page. */
@@ -668,10 +722,14 @@ export interface SetIamPolicyRequest {
   updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsReservationsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsReservationsAssignmentsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -681,6 +739,8 @@ export interface SplitCapacityCommitmentRequest {
   slotCount?: string | undefined;
 }
 export interface SplitProjectsLocationsCapacityCommitmentsRequest extends SplitCapacityCommitmentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name e.g.,: `projects/myproject/locations/US/capacityCommitments/123` */
   name: string;
 }
@@ -697,6 +757,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsReservationsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -706,10 +768,14 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsReservationsAssignmentsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface UpdateBiReservationProjectsLocationsRequest extends Omit<BiReservation, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A list of fields to be updated in this request. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the singleton BI reservation. Reservation names have the form `projects/{project_id}/locations/{location_id}/biReservation`. */
@@ -730,6 +796,8 @@ export interface UpgradeEditionRequest {
   capacityCommitments?: StringList | undefined;
 }
 export interface UpgradeEditionProjectsLocationsRequest extends UpgradeEditionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource name that identifies the admin project and location, in the format `projects/{project}/locations/{location}`. For example, `projects/myproject/locations/us-west1`. */
   parent: string;
 }
@@ -1522,6 +1590,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(16, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             assignmentId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1571,6 +1640,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1594,6 +1664,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1610,6 +1681,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1626,6 +1698,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1650,6 +1723,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(64, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1667,6 +1741,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1706,6 +1781,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1764,6 +1840,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1781,6 +1858,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1797,6 +1875,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1813,6 +1892,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1829,6 +1909,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1860,6 +1941,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1887,6 +1969,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1919,6 +2002,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1963,6 +2047,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(200, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1989,6 +2074,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(208, __c26, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2008,6 +2094,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(344, __c43, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2028,6 +2115,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(368, __c46, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2048,6 +2136,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(405, __c50, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2068,6 +2157,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(16, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2086,6 +2176,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2105,6 +2196,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2133,6 +2225,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(272, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2163,6 +2256,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(272, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2188,6 +2282,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(288, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2214,6 +2309,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(304, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2243,6 +2339,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(304, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2264,6 +2361,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(82, __c10, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2292,6 +2390,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(328, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2318,6 +2417,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(344, __c43, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             capacityCommitmentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             enforceSingleAdminProjectPerOrg: S.optional(S.Boolean.pipe(T.Query())),
@@ -2375,6 +2475,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(368, __c46, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             reservationGroupId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2408,6 +2509,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(405, __c50, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             reservationId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),

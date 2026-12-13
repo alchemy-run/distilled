@@ -67,6 +67,8 @@ export type ListWebfontsSortEnum =
   | "TRENDING";
 export type StringList = Array<string>;
 export interface ListWebfontsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Controls the font urls in `Webfont.files`, by default, static ttf fonts are sent. */
   capability?: ListWebfontsCapabilityEnumList | undefined;
   /** Enables sorting of the list. */
@@ -160,6 +162,7 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           capability: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
           subset: S.optional(S.String.pipe(T.Query())),

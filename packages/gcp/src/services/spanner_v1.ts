@@ -117,6 +117,8 @@ export interface AdapterSession {
   name?: string | undefined;
 }
 export interface AdapterProjectsInstancesDatabasesSessionsRequest extends AdapterSession {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database in which the new session is created. */
   parent: string;
 }
@@ -131,6 +133,8 @@ export interface AdaptMessageRequest {
   attachments?: StringMap | undefined;
 }
 export interface AdaptMessageProjectsInstancesDatabasesSessionsRequest extends AdaptMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database session in which the adapter request is processed. */
   name: string;
 }
@@ -170,6 +174,8 @@ export interface AddSplitPointsRequest {
   initiator?: string | undefined;
 }
 export interface AddSplitPointsProjectsInstancesDatabasesRequest extends AddSplitPointsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database on whose tables or indexes the split points are to be added. Values are of the form `projects//instances//databases/`. */
   database: string;
 }
@@ -198,6 +204,8 @@ export interface BatchCreateSessionsRequest {
   sessionCount?: number | undefined;
 }
 export interface BatchCreateProjectsInstancesDatabasesSessionsRequest extends BatchCreateSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database in which the new sessions are created. */
   database: string;
 }
@@ -322,6 +330,8 @@ export interface BatchWriteRequest {
   mutationGroups?: MutationGroupList | undefined;
 }
 export interface BatchWriteProjectsInstancesDatabasesSessionsRequest extends BatchWriteRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session in which the batch request is to be run. */
   session: string;
 }
@@ -397,6 +407,8 @@ export interface BeginTransactionRequest {
   requestOptions?: RequestOptions | undefined;
 }
 export interface BeginTransactionProjectsInstancesDatabasesSessionsRequest extends BeginTransactionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session in which the transaction runs. */
   session: string;
 }
@@ -417,28 +429,40 @@ export interface Transaction {
   id?: string | undefined;
 }
 export interface CancelProjectsInstanceConfigsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface CancelProjectsInstanceConfigsSsdCachesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 export interface CancelProjectsInstancesBackupsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 export interface CancelProjectsInstancesDatabasesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 export interface CancelProjectsInstancesInstancePartitionsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 export interface CancelProjectsInstancesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -469,6 +493,8 @@ export interface ChangequorumProjectsInstancesDatabasesRequest extends Omit<
   ChangeQuorumRequest,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the database in which to apply `ChangeQuorum`. Values are of the form `projects//instances//databases/`. */
   name: string;
 }
@@ -503,6 +529,8 @@ export interface CommitRequest {
   returnCommitStats?: boolean | undefined;
 }
 export interface CommitProjectsInstancesDatabasesSessionsRequest extends CommitRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session in which the transaction to be committed is running. */
   session: string;
 }
@@ -560,6 +588,8 @@ export interface CopyBackupRequest {
   sourceBackup?: string | undefined;
 }
 export interface CopyProjectsInstancesBackupsRequest extends CopyBackupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the destination instance that will contain the backup copy. Values are of the form: `projects/{project}/instances/{instance}`. */
   parent: string;
 }
@@ -639,6 +669,8 @@ export interface CreateInstanceConfigRequest {
   validateOnly?: boolean | undefined;
 }
 export interface CreateProjectsInstanceConfigsRequest extends CreateInstanceConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project in which to create the instance configuration. Values are of the form `projects/`. */
   parent: string;
 }
@@ -786,6 +818,8 @@ export interface CreateInstanceRequest {
   instance?: Instance | undefined;
 }
 export interface CreateProjectsInstancesRequest extends CreateInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project in which to create the instance. Values are of the form `projects/`. */
   parent: string;
 }
@@ -868,6 +902,8 @@ export interface Backup {
   encryptionInformation?: EncryptionInfoList | undefined;
 }
 export interface CreateProjectsInstancesBackupsRequest extends Backup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The encryption type of the backup. */
   "encryptionConfig.encryptionType"?:
     | CreateProjectsInstancesBackupsEncryptionConfig_encryptionTypeEnum
@@ -907,6 +943,8 @@ export interface CreateDatabaseRequest {
   createStatement?: string | undefined;
 }
 export interface CreateProjectsInstancesDatabasesRequest extends CreateDatabaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the instance that will serve the new database. Values are of the form `projects//instances/`. */
   parent: string;
 }
@@ -960,6 +998,8 @@ export interface BackupSchedule {
   incrementalBackupSpec?: PartitionedDml | undefined;
 }
 export interface CreateProjectsInstancesDatabasesBackupSchedulesRequest extends BackupSchedule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the database that this backup schedule applies to. */
   parent: string;
   /** Required. The Id to use for the backup schedule. The `backup_schedule_id` appended to `parent` forms the full backup schedule name of the form `projects//instances//databases//backupSchedules/`. */
@@ -971,6 +1011,8 @@ export interface CreateSessionRequest {
   session?: Session | undefined;
 }
 export interface CreateProjectsInstancesDatabasesSessionsRequest extends CreateSessionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database in which the new session is created. */
   database: string;
 }
@@ -1010,10 +1052,14 @@ export interface CreateInstancePartitionRequest {
   instancePartitionId?: string | undefined;
 }
 export interface CreateProjectsInstancesInstancePartitionsRequest extends CreateInstancePartitionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the instance in which to create the instance partition. Values are of the form `projects//instances/`. */
   parent: string;
 }
 export interface DeleteProjectsInstanceConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** An option to validate, but not actually execute, a request, and provide the same response. */
   validateOnly?: boolean | undefined;
   /** Required. The name of the instance configuration to be deleted. Values are of the form `projects//instanceConfigs/` */
@@ -1022,52 +1068,76 @@ export interface DeleteProjectsInstanceConfigsRequest {
   etag?: string | undefined;
 }
 export interface DeleteProjectsInstanceConfigsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsInstanceConfigsSsdCachesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the instance to be deleted. Values are of the form `projects//instances/` */
   name: string;
 }
 export interface DeleteProjectsInstancesBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the backup to delete. Values are of the form `projects/{project}/instances/{instance}/backups/{backup}`. */
   name: string;
 }
 export interface DeleteProjectsInstancesBackupsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsInstancesDatabasesBackupSchedulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the schedule to delete. Values are of the form `projects//instances//databases//backupSchedules/`. */
   name: string;
 }
 export interface DeleteProjectsInstancesDatabasesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsInstancesDatabasesSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the session to delete. */
   name: string;
 }
 export interface DeleteProjectsInstancesInstancePartitionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the instance partition to be deleted. Values are of the form `projects/{project}/instances/{instance}/instancePartitions/{instance_partition}` */
   name: string;
   /** Optional. If not empty, the API only deletes the instance partition when the etag provided matches the current status of the requested instance partition. Otherwise, deletes the instance partition without checking the current status of the requested instance partition. */
   etag?: string | undefined;
 }
 export interface DeleteProjectsInstancesInstancePartitionsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsInstancesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DropDatabaseProjectsInstancesDatabasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database to be dropped. */
   database: string;
 }
@@ -1154,6 +1224,8 @@ export interface ExecuteBatchDmlRequest {
   requestOptions?: RequestOptions | undefined;
 }
 export interface ExecuteBatchDmlProjectsInstancesDatabasesSessionsRequest extends ExecuteBatchDmlRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session in which the DML statements should be performed. */
   session: string;
 }
@@ -1326,10 +1398,14 @@ export interface ExecuteSqlRequest {
   sql?: string | undefined;
 }
 export interface ExecuteSqlProjectsInstancesDatabasesSessionsRequest extends ExecuteSqlRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session in which the SQL query should be performed. */
   session: string;
 }
 export interface ExecuteStreamingSqlProjectsInstancesDatabasesSessionsRequest extends ExecuteSqlRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session in which the SQL query should be performed. */
   session: string;
 }
@@ -1351,6 +1427,8 @@ export interface PartialResultSet {
   values?: DocumentList | undefined;
 }
 export interface GetDdlProjectsInstancesDatabasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database whose schema we wish to get. Values are of the form `projects//instances//databases/` */
   database: string;
 }
@@ -1372,6 +1450,8 @@ export interface GetIamPolicyRequest {
   options?: GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyProjectsInstancesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which the policy is being retrieved. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for database resources. */
   resource: string;
 }
@@ -1406,44 +1486,64 @@ export interface Policy {
   version?: number | undefined;
 }
 export interface GetIamPolicyProjectsInstancesBackupsRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which the policy is being retrieved. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for database resources. */
   resource: string;
 }
 export interface GetIamPolicyProjectsInstancesDatabasesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which the policy is being retrieved. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for database resources. */
   resource: string;
 }
 export interface GetIamPolicyProjectsInstancesDatabasesBackupSchedulesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which the policy is being retrieved. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for database resources. */
   resource: string;
 }
 export interface GetProjectsInstanceConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the requested instance configuration. Values are of the form `projects//instanceConfigs/`. */
   name: string;
 }
 export interface GetProjectsInstanceConfigsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsInstanceConfigsSsdCachesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If field_mask is present, specifies the subset of Instance fields that should be returned. If absent, all Instance fields are returned. */
   fieldMask?: string | undefined;
   /** Required. The name of the requested instance. Values are of the form `projects//instances/`. */
   name: string;
 }
 export interface GetProjectsInstancesBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the backup. Values are of the form `projects/{project}/instances/{instance}/backups/{backup}`. */
   name: string;
 }
 export interface GetProjectsInstancesBackupsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsInstancesDatabasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the requested database. Values are of the form `projects//instances//databases/`. */
   name: string;
 }
@@ -1525,31 +1625,45 @@ export interface Database {
   earliestVersionTime?: string | undefined;
 }
 export interface GetProjectsInstancesDatabasesBackupSchedulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the schedule to retrieve. Values are of the form `projects//instances//databases//backupSchedules/`. */
   name: string;
 }
 export interface GetProjectsInstancesDatabasesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsInstancesDatabasesSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the session to retrieve. */
   name: string;
 }
 export interface GetProjectsInstancesInstancePartitionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the requested instance partition. Values are of the form `projects/{project}/instances/{instance}/instancePartitions/{instance_partition}`. */
   name: string;
 }
 export interface GetProjectsInstancesInstancePartitionsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsInstancesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export type GetScansProjectsInstancesDatabasesViewEnum = "VIEW_UNSPECIFIED" | "SUMMARY" | "FULL";
 export interface GetScansProjectsInstancesDatabasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The upper bound for the time range to retrieve Scan data for. */
   endTime?: string | undefined;
   /** Required. The unique name of the scan containing the requested information, specific to the Database service implementing this interface. */
@@ -1756,6 +1870,8 @@ export interface Scan {
   startTime?: string | undefined;
 }
 export interface ListProjectsInstanceConfigOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If non-empty, `page_token` should contain a next_page_token from a previous ListInstanceConfigOperationsResponse to the same `parent` and with the same `filter`. */
   pageToken?: string | undefined;
   /** Required. The project of the instance configuration operations. Values are of the form `projects/`. */
@@ -1774,6 +1890,8 @@ export interface ListInstanceConfigOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsInstanceConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If non-empty, `page_token` should contain a next_page_token from a previous ListInstanceConfigsResponse. */
   pageToken?: string | undefined;
   /** Required. The name of the project for which a list of supported instance configurations is requested. Values are of the form `projects/`. */
@@ -1790,6 +1908,8 @@ export interface ListInstanceConfigsResponse {
   instanceConfigs?: InstanceConfigList | undefined;
 }
 export interface ListProjectsInstanceConfigsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list filter. */
@@ -1811,6 +1931,8 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsInstanceConfigsSsdCachesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -1823,6 +1945,8 @@ export interface ListProjectsInstanceConfigsSsdCachesOperationsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `display_name` * `labels.key` where key is the name of a label Some examples of using filters are: * `name:*` --> The instance has a name. * `name:Howl` --> The instance's name contains the string "howl". * `name:HOWL` --> Equivalent to above. * `NAME:howl` --> Equivalent to above. * `labels.env:*` --> The instance has the label "env". * `labels.env:dev` --> The instance has the label "env" and the value of the label contains the string "dev". * `name:howl labels.env:dev` --> The instance's name contains "howl" and it has the label "env" with its value containing "dev". */
   filter?: string | undefined;
   /** Deadline used while retrieving metadata for instances. Instances whose metadata cannot be retrieved within this deadline will be added to unreachable in ListInstancesResponse. */
@@ -1845,6 +1969,8 @@ export interface ListInstancesResponse {
   instances?: InstanceList | undefined;
 }
 export interface ListProjectsInstancesBackupOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Number of operations to be returned in the response. If 0 or less, defaults to the server's maximum allowed page size. */
   pageSize?: number | undefined;
   /** Required. The instance of the backup operations. Values are of the form `projects/{project}/instances/{instance}`. */
@@ -1862,6 +1988,8 @@ export interface ListBackupOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsInstancesBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If non-empty, `page_token` should contain a next_page_token from a previous ListBackupsResponse to the same `parent` and with the same `filter`. */
   pageToken?: string | undefined;
   /** Required. The instance to list backups from. Values are of the form `projects/{project}/instances/{instance}`. */
@@ -1880,6 +2008,8 @@ export interface ListBackupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsInstancesBackupsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list page size. */
@@ -1892,6 +2022,8 @@ export interface ListProjectsInstancesBackupsOperationsRequest {
   filter?: string | undefined;
 }
 export interface ListProjectsInstancesDatabaseOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The instance of the database operations. Values are of the form `projects//instances/`. */
   parent: string;
   /** If non-empty, `page_token` should contain a next_page_token from a previous ListDatabaseOperationsResponse to the same `parent` and with the same `filter`. */
@@ -1909,6 +2041,8 @@ export interface ListDatabaseOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsInstancesDatabasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Number of databases to be returned in the response. If 0 or less, defaults to the server's maximum allowed page size. */
   pageSize?: number | undefined;
   /** If non-empty, `page_token` should contain a next_page_token from a previous ListDatabasesResponse. */
@@ -1925,6 +2059,8 @@ export interface ListDatabasesResponse {
   databases?: DatabaseList | undefined;
 }
 export interface ListProjectsInstancesDatabasesBackupSchedulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Number of backup schedules to be returned in the response. If 0 or less, defaults to the server's maximum allowed page size. */
   pageSize?: number | undefined;
   /** Optional. If non-empty, `page_token` should contain a next_page_token from a previous ListBackupSchedulesResponse to the same `parent`. */
@@ -1941,6 +2077,8 @@ export interface ListBackupSchedulesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsInstancesDatabasesDatabaseRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Number of database roles to be returned in the response. If 0 or less, defaults to the server's maximum allowed page size. */
   pageSize?: number | undefined;
   /** If non-empty, `page_token` should contain a next_page_token from a previous ListDatabaseRolesResponse. */
@@ -1962,6 +2100,8 @@ export interface ListDatabaseRolesResponse {
   databaseRoles?: DatabaseRoleList | undefined;
 }
 export interface ListProjectsInstancesDatabasesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
@@ -1974,6 +2114,8 @@ export interface ListProjectsInstancesDatabasesOperationsRequest {
   filter?: string | undefined;
 }
 export interface ListProjectsInstancesDatabasesSessionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `labels.key` where key is the name of a label Some examples of using filters are: * `labels.env:*` --> The session has the label "env". * `labels.env:dev` --> The session has the label "env" and the value of the label contains the string "dev". */
   filter?: string | undefined;
   /** Number of sessions to be returned in the response. If 0 or less, defaults to the server's maximum allowed page size. */
@@ -1991,6 +2133,8 @@ export interface ListSessionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsInstancesInstancePartitionOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If non-empty, `page_token` should contain a next_page_token from a previous ListInstancePartitionOperationsResponse to the same `parent` and with the same `filter`. */
   pageToken?: string | undefined;
   /** Required. The parent instance of the instance partition operations. Values are of the form `projects//instances/`. */
@@ -2012,6 +2156,8 @@ export interface ListInstancePartitionOperationsResponse {
   unreachableInstancePartitions?: StringList | undefined;
 }
 export interface ListProjectsInstancesInstancePartitionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If non-empty, `page_token` should contain a next_page_token from a previous ListInstancePartitionsResponse. */
   pageToken?: string | undefined;
   /** Optional. Deadline used while retrieving metadata for instance partitions. Instance partitions whose metadata cannot be retrieved within this deadline will be added to unreachable in ListInstancePartitionsResponse. */
@@ -2032,6 +2178,8 @@ export interface ListInstancePartitionsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsInstancesInstancePartitionsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
@@ -2044,6 +2192,8 @@ export interface ListProjectsInstancesInstancePartitionsOperationsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsInstancesOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list page size. */
@@ -2057,6 +2207,8 @@ export interface ListProjectsInstancesOperationsRequest {
 }
 export type ListScansViewEnum = "VIEW_UNSPECIFIED" | "SUMMARY" | "FULL";
 export interface ListScansRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** A filter expression to restrict the results based on information present in the available Scan collection. The filter applies to all fields within the Scan message except for `data`. */
@@ -2099,6 +2251,8 @@ export interface MoveInstanceRequest {
   targetConfig?: string | undefined;
 }
 export interface MoveProjectsInstancesRequest extends MoveInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The instance to move. Values are of the form `projects//instances/`. */
   name: string;
 }
@@ -2123,6 +2277,8 @@ export interface PartitionQueryRequest {
   sql?: string | undefined;
 }
 export interface PartitionQueryProjectsInstancesDatabasesSessionsRequest extends PartitionQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session used to create the partitions. */
   session: string;
 }
@@ -2155,6 +2311,8 @@ export interface PartitionReadRequest {
   table?: string | undefined;
 }
 export interface PartitionReadProjectsInstancesDatabasesSessionsRequest extends PartitionReadRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session used to create the partitions. */
   session: string;
 }
@@ -2168,6 +2326,8 @@ export interface UpdateInstanceConfigRequest {
   updateMask?: string | undefined;
 }
 export interface PatchProjectsInstanceConfigsRequest extends UpdateInstanceConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A unique identifier for the instance configuration. Values are of the form `projects//instanceConfigs/a-z*`. User instance configuration must start with `custom-`. */
   name: string;
 }
@@ -2179,16 +2339,22 @@ export interface UpdateInstanceRequest {
   fieldMask?: string | undefined;
 }
 export interface PatchProjectsInstancesRequest extends UpdateInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A unique identifier for the instance, which cannot be changed after the instance is created. Values are of the form `projects//instances/a-z*[a-z0-9]`. The final segment of the name must be between 2 and 64 characters in length. */
   name: string;
 }
 export interface PatchProjectsInstancesBackupsRequest extends Omit<Backup, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A mask specifying which fields (for example, `expire_time`) in the backup resource should be updated. This mask is relative to the backup resource, not to the request message. The field mask must always be specified; this prevents any future fields from being erased accidentally by clients that do not know about them. */
   updateMask?: string | undefined;
   /** Output only for the CreateBackup operation. Required for the UpdateBackup operation. A globally unique identifier for the backup which cannot be changed. Values are of the form `projects/{project}/instances/{instance}/backups/a-z*[a-z0-9]` The final segment of the name must be between 2 and 60 characters in length. The backup is stored in the location(s) specified in the instance configuration of the instance containing the backup, identified by the prefix of the backup name of the form `projects/{project}/instances/{instance}`. */
   name: string;
 }
 export interface PatchProjectsInstancesDatabasesRequest extends Omit<Database, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the database. Values are of the form `projects//instances//databases/`, where `` is as specified in the `CREATE DATABASE` statement. This name can be passed to other API methods to identify the database. */
   name: string;
   /** Required. The list of fields to update. Currently, only `enable_drop_protection` field can be updated. */
@@ -2198,6 +2364,8 @@ export interface PatchProjectsInstancesDatabasesBackupSchedulesRequest extends O
   BackupSchedule,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A mask specifying which fields in the BackupSchedule resource should be updated. This mask is relative to the BackupSchedule resource, not to the request message. The field mask must always be specified; this prevents any future fields from being erased accidentally. */
   updateMask?: string | undefined;
   /** Identifier. Output only for the CreateBackupSchedule operation. Required for the UpdateBackupSchedule operation. A globally unique identifier for the backup schedule which cannot be changed. Values are of the form `projects//instances//databases//backupSchedules/a-z*[a-z0-9]` The final segment of the name must be between 2 and 60 characters in length. */
@@ -2211,6 +2379,8 @@ export interface UpdateInstancePartitionRequest {
   fieldMask?: string | undefined;
 }
 export interface PatchProjectsInstancesInstancePartitionsRequest extends UpdateInstancePartitionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A unique identifier for the instance partition. Values are of the form `projects//instances//instancePartitions/a-z*[a-z0-9]`. The final segment of the name must be between 2 and 64 characters in length. An instance partition's name cannot be changed after the instance partition is created. */
   name: string;
 }
@@ -2252,6 +2422,8 @@ export interface ReadRequest {
   keySet?: KeySet | undefined;
 }
 export interface ReadProjectsInstancesDatabasesSessionsRequest extends ReadRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session in which the read should be performed. */
   session: string;
 }
@@ -2279,6 +2451,8 @@ export interface RestoreDatabaseRequest {
   databaseId?: string | undefined;
 }
 export interface RestoreProjectsInstancesDatabasesRequest extends RestoreDatabaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the instance in which to create the restored database. This instance must be in the same project and have the same instance configuration as the instance containing the source backup. Values are of the form `projects//instances/`. */
   parent: string;
 }
@@ -2288,6 +2462,8 @@ export interface RollbackRequest {
   transactionId?: string | undefined;
 }
 export interface RollbackProjectsInstancesDatabasesSessionsRequest extends RollbackRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session in which the transaction to roll back is running. */
   session: string;
 }
@@ -2297,22 +2473,32 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsInstancesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which the policy is being set. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for databases resources. */
   resource: string;
 }
 export interface SetIamPolicyProjectsInstancesBackupsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which the policy is being set. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for databases resources. */
   resource: string;
 }
 export interface SetIamPolicyProjectsInstancesDatabasesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which the policy is being set. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for databases resources. */
   resource: string;
 }
 export interface SetIamPolicyProjectsInstancesDatabasesBackupSchedulesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which the policy is being set. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for databases resources. */
   resource: string;
 }
 export interface StreamingReadProjectsInstancesDatabasesSessionsRequest extends ReadRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The session in which the read should be performed. */
   session: string;
 }
@@ -2322,6 +2508,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsInstancesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which permissions are being tested. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for database resources. */
   resource: string;
 }
@@ -2331,18 +2519,26 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsInstancesBackupsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which permissions are being tested. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for database resources. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsInstancesDatabasesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which permissions are being tested. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for database resources. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsInstancesDatabasesBackupSchedulesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which permissions are being tested. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for database resources. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsInstancesDatabasesDatabaseRolesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The Cloud Spanner resource for which permissions are being tested. The format is `projects//instances/` for instance resources and `projects//instances//databases/` for database resources. */
   resource: string;
 }
@@ -2356,6 +2552,8 @@ export interface UpdateDatabaseDdlRequest {
   protoDescriptors?: string | undefined;
 }
 export interface UpdateDdlProjectsInstancesDatabasesRequest extends UpdateDatabaseDdlRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The database to update. */
   database: string;
 }
@@ -4716,6 +4914,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2, __c0, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4877,6 +5076,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(4640, __c145, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4896,6 +5096,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(4640, __c145, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4915,6 +5116,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(4640, __c145, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4936,6 +5138,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(4640, __c145, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4965,6 +5168,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(448, __c14, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4992,6 +5196,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5060,6 +5265,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5076,6 +5282,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5092,6 +5299,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5108,6 +5316,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5124,6 +5333,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5140,6 +5350,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5166,6 +5377,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(768, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5228,6 +5440,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(864, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5281,6 +5494,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(897, __c28, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5308,6 +5522,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(928, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5378,6 +5593,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(992, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5496,6 +5712,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1154, __c36, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             "encryptionConfig.encryptionType": S.optional(S.String.pipe(T.Query())),
             "encryptionConfig.kmsKeyName": S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5580,6 +5797,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(1184, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5610,6 +5828,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             backupScheduleId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5674,6 +5893,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1312, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5700,6 +5920,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(1344, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5738,6 +5959,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
@@ -5756,6 +5978,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5772,6 +5995,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5788,6 +6012,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5804,6 +6029,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5820,6 +6046,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5836,6 +6063,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5852,6 +6080,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5868,6 +6097,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5884,6 +6114,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5901,6 +6132,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5917,6 +6149,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5933,6 +6166,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           database: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5971,6 +6205,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(1826, __c57, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6140,6 +6375,7 @@ function __c64(j: number): any {
         S.Extend(
           __S(2081, __c65, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6221,6 +6457,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(2081, __c65, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6254,6 +6491,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           database: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6279,6 +6517,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(2273, __c71, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6345,6 +6584,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(2273, __c71, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6364,6 +6604,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(2273, __c71, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6383,6 +6624,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(2273, __c71, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6400,6 +6642,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6412,6 +6655,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6424,6 +6668,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6436,6 +6681,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fieldMask: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -6449,6 +6695,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6461,6 +6708,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6473,6 +6721,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6534,6 +6783,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6546,6 +6796,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6558,6 +6809,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6570,6 +6822,7 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6584,6 +6837,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(2848, __c89, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6611,6 +6865,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6623,6 +6878,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://spanner.googleapis.com/" }),
@@ -6635,6 +6891,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           startTime: S.optional(S.String.pipe(T.Query())),
@@ -6815,6 +7072,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -6851,6 +7109,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6878,6 +7137,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6906,6 +7166,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -6922,6 +7183,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           instanceDeadline: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6952,6 +7214,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6971,6 +7234,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7009,6 +7273,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7040,6 +7305,7 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -7056,6 +7322,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7075,6 +7342,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7102,6 +7370,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7129,6 +7398,7 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7156,6 +7426,7 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7172,6 +7443,7 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7198,6 +7470,7 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           instancePartitionDeadline: S.optional(S.String.pipe(T.Query())),
@@ -7226,6 +7499,7 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           instancePartitionDeadline: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -7255,6 +7529,7 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
@@ -7299,6 +7574,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(3716, __c116, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7328,6 +7604,7 @@ function __c119(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -7344,6 +7621,7 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -7391,6 +7669,7 @@ function __c121(j: number): any {
         S.Extend(
           __S(3874, __c121, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7420,6 +7699,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(3904, __c122, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7476,6 +7756,7 @@ function __c124(j: number): any {
         S.Extend(
           __S(3968, __c124, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7503,6 +7784,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(4000, __c125, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7529,6 +7811,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(4032, __c126, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7548,6 +7831,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(1154, __c36, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7568,6 +7852,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(2659, __c83, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7588,6 +7873,7 @@ function __c129(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -7615,6 +7901,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(4160, __c130, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             database: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7668,6 +7955,7 @@ function __c133(j: number): any {
         S.Extend(
           __S(4256, __c133, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7687,6 +7975,7 @@ function __c134(j: number): any {
         S.Extend(
           __S(4320, __c135, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7744,6 +8033,7 @@ function __c136(j: number): any {
         S.Extend(
           __S(4353, __c136, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7769,6 +8059,7 @@ function __c137(j: number): any {
         S.Extend(
           __S(4384, __c137, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7788,6 +8079,7 @@ function __c138(j: number): any {
         S.Extend(
           __S(4448, __c139, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7817,6 +8109,7 @@ function __c140(j: number): any {
         S.Extend(
           __S(4448, __c139, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7836,6 +8129,7 @@ function __c141(j: number): any {
         S.Extend(
           __S(4448, __c139, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7855,6 +8149,7 @@ function __c142(j: number): any {
         S.Extend(
           __S(4448, __c139, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7874,6 +8169,7 @@ function __c143(j: number): any {
         S.Extend(
           __S(4320, __c135, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7893,6 +8189,7 @@ function __c144(j: number): any {
         S.Extend(
           __S(4640, __c145, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(

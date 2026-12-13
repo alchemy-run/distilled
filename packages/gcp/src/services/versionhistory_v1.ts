@@ -58,6 +58,8 @@ export class NotFound
   ) {}
 
 export interface ListPlatformsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Optional limit on the number of channels to include in the response. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Required. The product, which owns this collection of platforms. Format: {product} */
@@ -98,6 +100,8 @@ export interface ListPlatformsResponse {
   platforms?: PlatformList | undefined;
 }
 export interface ListPlatformsChannelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The platform, which owns this collection of channels. Format: {product}/platforms/{platform} */
   parent: string;
   /** Optional. A page token, received from a previous `ListChannels` call. Provide this to retrieve the subsequent page. */
@@ -132,6 +136,8 @@ export interface ListChannelsResponse {
   channels?: ChannelList | undefined;
 }
 export interface ListPlatformsChannelsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The channel, which owns this collection of versions. Format: {product}/platforms/{platform}/channels/{channel} */
   parent: string;
   /** Optional. Ordering string. Valid order_by strings are "version", "name", "platform", and "channel". Optionally, you can append " desc" or " asc" to specify the sorting order. Multiple order_by strings can be used in a comma separated list. Ordering by channel will sort by distance from the stable channel (not alphabetically). A list of channels sorted in this order is: stable, beta, dev, canary, and canary_asan. Sorting by name may cause unexpected behaviour as it is a naive string sort. For example, 1.0.0.8 will be before 1.0.0.10 in descending order. If order_by is not specified the response will be sorted by version in descending order. Ex) "...?order_by=version asc" Ex) "...?order_by=platform desc, channel, version" */
@@ -159,6 +165,8 @@ export interface ListVersionsResponse {
   versions?: VersionList | undefined;
 }
 export interface ListPlatformsChannelsVersionsReleasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The version, which owns this collection of releases. Format: {product}/platforms/{platform}/channels/{channel}/versions/{version} */
   parent: string;
   /** Optional. Optional limit on the number of releases to include in the response. If unspecified, the server will pick an appropriate default. */
@@ -297,6 +305,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -331,6 +340,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -365,6 +375,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -401,6 +412,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),

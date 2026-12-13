@@ -232,6 +232,8 @@ export interface Container {
   accountId?: string | undefined;
 }
 export interface CreateAccountsContainersRequest extends Omit<Container, "accountId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
 }
@@ -266,6 +268,8 @@ export interface CreateAccountsContainersEnvironmentsRequest extends Omit<
   Environment,
   "accountId" | "containerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -288,6 +292,8 @@ export interface CreateAccountsContainersFoldersRequest extends Omit<
   Folder,
   "accountId" | "containerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM Container ID. */
@@ -375,6 +381,8 @@ export interface CreateAccountsContainersTagsRequest extends Omit<
   Tag,
   "containerId" | "accountId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -483,6 +491,8 @@ export interface CreateAccountsContainersTriggersRequest extends Omit<
   Trigger,
   "containerId" | "accountId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -521,6 +531,8 @@ export interface CreateAccountsContainersVariablesRequest extends Omit<
   Variable,
   "accountId" | "containerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -536,6 +548,8 @@ export interface CreateContainerVersionRequestVersionOptions {
   name?: string | undefined;
 }
 export interface CreateAccountsContainersVersionsRequest extends CreateContainerVersionRequestVersionOptions {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -626,10 +640,14 @@ export interface UserAccess {
   containerAccess?: ContainerAccessList | undefined;
 }
 export interface CreateAccountsPermissionsRequest extends Omit<UserAccess, "accountId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
 }
 export interface DeleteAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM Container ID. */
@@ -637,6 +655,8 @@ export interface DeleteAccountsContainersRequest {
 }
 export interface DeleteAccountsContainersResponse {}
 export interface DeleteAccountsContainersEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM Environment ID. */
@@ -646,6 +666,8 @@ export interface DeleteAccountsContainersEnvironmentsRequest {
 }
 export interface DeleteAccountsContainersEnvironmentsResponse {}
 export interface DeleteAccountsContainersFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Folder ID. */
   folderId: string;
   /** The GTM Container ID. */
@@ -655,6 +677,8 @@ export interface DeleteAccountsContainersFoldersRequest {
 }
 export interface DeleteAccountsContainersFoldersResponse {}
 export interface DeleteAccountsContainersTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM Tag ID. */
@@ -664,6 +688,8 @@ export interface DeleteAccountsContainersTagsRequest {
 }
 export interface DeleteAccountsContainersTagsResponse {}
 export interface DeleteAccountsContainersTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -673,6 +699,8 @@ export interface DeleteAccountsContainersTriggersRequest {
 }
 export interface DeleteAccountsContainersTriggersResponse {}
 export interface DeleteAccountsContainersVariablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Variable ID. */
@@ -682,6 +710,8 @@ export interface DeleteAccountsContainersVariablesRequest {
 }
 export interface DeleteAccountsContainersVariablesResponse {}
 export interface DeleteAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -691,6 +721,8 @@ export interface DeleteAccountsContainersVersionsRequest {
 }
 export interface DeleteAccountsContainersVersionsResponse {}
 export interface DeleteAccountsPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM User ID. */
@@ -698,6 +730,8 @@ export interface DeleteAccountsPermissionsRequest {
 }
 export interface DeleteAccountsPermissionsResponse {}
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
 }
@@ -713,12 +747,16 @@ export interface Account {
   accountId?: string | undefined;
 }
 export interface GetAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
   accountId: string;
 }
 export interface GetAccountsContainersEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Environment ID. */
   environmentId: string;
   /** The GTM Account ID. */
@@ -727,6 +765,8 @@ export interface GetAccountsContainersEnvironmentsRequest {
   containerId: string;
 }
 export interface GetAccountsContainersFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Folder ID. */
   folderId: string;
   /** The GTM Container ID. */
@@ -735,6 +775,8 @@ export interface GetAccountsContainersFoldersRequest {
   accountId: string;
 }
 export interface GetAccountsContainersTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Tag ID. */
   tagId: string;
   /** The GTM Account ID. */
@@ -743,6 +785,8 @@ export interface GetAccountsContainersTagsRequest {
   containerId: string;
 }
 export interface GetAccountsContainersTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -751,6 +795,8 @@ export interface GetAccountsContainersTriggersRequest {
   triggerId: string;
 }
 export interface GetAccountsContainersVariablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -759,6 +805,8 @@ export interface GetAccountsContainersVariablesRequest {
   variableId: string;
 }
 export interface GetAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container Version ID. Specify published to retrieve the currently published version. */
   containerVersionId: string;
   /** The GTM Container ID. */
@@ -767,12 +815,17 @@ export interface GetAccountsContainersVersionsRequest {
   accountId: string;
 }
 export interface GetAccountsPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM User ID. */
   permissionId: string;
 }
-export interface ListAccountsRequest {}
+export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type AccountList = Array<Account>;
 /** List Accounts Response. */
 export interface ListAccountsResponse {
@@ -780,6 +833,8 @@ export interface ListAccountsResponse {
   accounts?: AccountList | undefined;
 }
 export interface ListAccountsContainersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
 }
@@ -790,6 +845,8 @@ export interface ListContainersResponse {
   containers?: ContainerList | undefined;
 }
 export interface ListAccountsContainersEnvironmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -802,6 +859,8 @@ export interface ListEnvironmentsResponse {
   environments?: EnvironmentList | undefined;
 }
 export interface ListAccountsContainersFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -813,6 +872,8 @@ export interface ListFoldersResponse {
   folders?: FolderList | undefined;
 }
 export interface ListAccountsContainersFoldersEntitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -830,6 +891,8 @@ export interface FolderEntities {
   variable?: VariableList | undefined;
 }
 export interface ListAccountsContainersTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -841,6 +904,8 @@ export interface ListTagsResponse {
   tags?: TagList | undefined;
 }
 export interface ListAccountsContainersTriggersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM Container ID. */
@@ -852,6 +917,8 @@ export interface ListTriggersResponse {
   triggers?: TriggerList | undefined;
 }
 export interface ListAccountsContainersVariablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM Container ID. */
@@ -863,6 +930,8 @@ export interface ListVariablesResponse {
   variables?: VariableList | undefined;
 }
 export interface ListAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** Retrieve headers only when true. */
@@ -901,6 +970,8 @@ export interface ListContainerVersionsResponse {
   containerVersion?: ContainerVersionList | undefined;
 }
 export interface ListAccountsPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
 }
@@ -911,6 +982,8 @@ export interface ListAccountUsersResponse {
   userAccess?: UserAccessList | undefined;
 }
 export interface PublishAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** When provided, this fingerprint must match the fingerprint of the container version in storage. */
@@ -928,6 +1001,8 @@ export interface PublishContainerVersionResponse {
   containerVersion?: ContainerVersion | undefined;
 }
 export interface RestoreAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM Container Version ID. */
@@ -936,6 +1011,8 @@ export interface RestoreAccountsContainersVersionsRequest {
   containerId: string;
 }
 export interface UndeleteAccountsContainersVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The GTM Account ID. */
@@ -944,6 +1021,8 @@ export interface UndeleteAccountsContainersVersionsRequest {
   containerVersionId: string;
 }
 export interface UpdateAccountsRequest extends Omit<Account, "fingerprint" | "accountId"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the account in storage. */
   fingerprint?: string | undefined;
   /** The GTM Account ID. */
@@ -953,6 +1032,8 @@ export interface UpdateAccountsContainersRequest extends Omit<
   Container,
   "fingerprint" | "containerId" | "accountId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** When provided, this fingerprint must match the fingerprint of the container in storage. */
@@ -964,6 +1045,8 @@ export interface UpdateAccountsContainersEnvironmentsRequest extends Omit<
   Environment,
   "accountId" | "fingerprint" | "environmentId" | "containerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Environment ID. */
   environmentId: string;
   /** The GTM Container ID. */
@@ -977,6 +1060,8 @@ export interface UpdateAccountsContainersFoldersRequest extends Omit<
   Folder,
   "fingerprint" | "folderId" | "accountId" | "containerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Folder ID. */
   folderId: string;
   /** When provided, this fingerprint must match the fingerprint of the folder in storage. */
@@ -990,6 +1075,8 @@ export interface UpdateAccountsContainersMove_foldersRequest extends Omit<
   Folder,
   "folderId" | "accountId" | "containerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** The triggers to be moved to the folder. */
@@ -1008,6 +1095,8 @@ export interface UpdateAccountsContainersReauthorize_environmentsRequest extends
   Environment,
   "accountId" | "environmentId" | "containerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Account ID. */
   accountId: string;
   /** The GTM Container ID. */
@@ -1019,6 +1108,8 @@ export interface UpdateAccountsContainersTagsRequest extends Omit<
   Tag,
   "containerId" | "tagId" | "accountId" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container ID. */
   containerId: string;
   /** When provided, this fingerprint must match the fingerprint of the tag in storage. */
@@ -1032,6 +1123,8 @@ export interface UpdateAccountsContainersTriggersRequest extends Omit<
   Trigger,
   "fingerprint" | "containerId" | "triggerId" | "accountId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** When provided, this fingerprint must match the fingerprint of the trigger in storage. */
   fingerprint?: string | undefined;
   /** The GTM Container ID. */
@@ -1045,6 +1138,8 @@ export interface UpdateAccountsContainersVariablesRequest extends Omit<
   Variable,
   "accountId" | "fingerprint" | "variableId" | "containerId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Variable ID. */
   variableId: string;
   /** The GTM Container ID. */
@@ -1058,6 +1153,8 @@ export interface UpdateAccountsContainersVersionsRequest extends Omit<
   ContainerVersion,
   "accountId" | "containerVersionId" | "containerId" | "fingerprint"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM Container Version ID. */
   containerVersionId: string;
   /** The GTM Container ID. */
@@ -1071,6 +1168,8 @@ export interface UpdateAccountsPermissionsRequest extends Omit<
   UserAccess,
   "accountId" | "permissionId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The GTM User ID. */
   permissionId: string;
   /** The GTM Account ID. */
@@ -2123,6 +2222,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -2199,6 +2299,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(67, __c8, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2245,6 +2346,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2270,6 +2372,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           environmentId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
@@ -2288,6 +2391,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           folderId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
@@ -2306,6 +2410,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           tagId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
@@ -2324,6 +2429,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           triggerId: S.String.pipe(T.Label()),
@@ -2342,6 +2448,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           variableId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
@@ -2360,6 +2467,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           containerVersionId: S.String.pipe(T.Label()),
@@ -2378,6 +2486,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           permissionId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2395,6 +2504,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2424,6 +2534,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2441,6 +2552,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           environmentId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
@@ -2459,6 +2571,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           folderId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
@@ -2477,6 +2590,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tagId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
@@ -2495,6 +2609,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           triggerId: S.String.pipe(T.Label()),
@@ -2513,6 +2628,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           variableId: S.String.pipe(T.Label()),
@@ -2531,6 +2647,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerVersionId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
@@ -2549,6 +2666,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           permissionId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2565,7 +2683,9 @@ function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "tagmanager/v1/accounts",
@@ -2588,6 +2708,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2612,6 +2733,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2637,6 +2759,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2660,6 +2783,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
@@ -2686,6 +2810,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2709,6 +2834,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2732,6 +2858,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2755,6 +2882,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           headers: S.optional(S.Boolean.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
@@ -2798,6 +2926,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2822,6 +2951,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
@@ -2843,6 +2973,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(328, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2892,6 +3023,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           containerVersionId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
@@ -2910,6 +3042,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           containerId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           containerVersionId: S.String.pipe(T.Label()),
@@ -2930,6 +3063,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(152, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -2950,6 +3084,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(328, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
@@ -2971,6 +3106,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(432, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             environmentId: S.String.pipe(T.Label()),
             containerId: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
@@ -2993,6 +3129,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(472, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             folderId: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
@@ -3015,6 +3152,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(472, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
             triggerId: S.optional(__S(336, __c42, 0).pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
@@ -3039,6 +3177,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(432, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             containerId: S.String.pipe(T.Label()),
             environmentId: S.String.pipe(T.Label()),
@@ -3060,6 +3199,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(492, __c61, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             tagId: S.String.pipe(T.Label()),
@@ -3082,6 +3222,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(514, __c64, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             fingerprint: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
             triggerId: S.String.pipe(T.Label()),
@@ -3104,6 +3245,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(432, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -3145,6 +3287,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(528, __c66, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             variableId: S.String.pipe(T.Label()),
             containerId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
@@ -3167,6 +3310,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(40, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             containerVersionId: S.String.pipe(T.Label()),
             containerId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
@@ -3189,6 +3333,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(67, __c8, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             permissionId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -3209,6 +3354,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(472, __c59, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
             containerId: S.String.pipe(T.Label()),
           }),
@@ -3243,6 +3389,7 @@ function __c60(j: number): any {
         S.Extend(
           __S(492, __c61, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -3325,6 +3472,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(514, __c64, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),
@@ -3391,6 +3539,7 @@ function __c65(j: number): any {
         S.Extend(
           __S(528, __c66, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             containerId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
           }),

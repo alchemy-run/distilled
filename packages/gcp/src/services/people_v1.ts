@@ -735,7 +735,10 @@ export interface BatchCreateContactsRequest {
   /** Required. A field mask to restrict which fields on each person are returned in the response. Multiple fields can be specified by separating them with commas. If read mask is left empty, the post-mutate-get is skipped and no data will be returned in the response. Valid values are: * addresses * ageRanges * biographies * birthdays * calendarUrls * clientData * coverPhotos * emailAddresses * events * externalIds * genders * imClients * interests * locales * locations * memberships * metadata * miscKeywords * names * nicknames * occupations * organizations * phoneNumbers * photos * relations * sipAddresses * skills * urls * userDefined */
   readMask?: string | undefined;
 }
-export interface BatchCreateContactsPeopleRequest extends BatchCreateContactsRequest {}
+export interface BatchCreateContactsPeopleRequest extends BatchCreateContactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
@@ -769,10 +772,15 @@ export interface BatchDeleteContactsRequest {
   /** Required. The resource names of the contact to delete. It's repeatable. Allows up to 500 resource names in a single request. */
   resourceNames?: StringList | undefined;
 }
-export interface BatchDeleteContactsPeopleRequest extends BatchDeleteContactsRequest {}
+export interface BatchDeleteContactsPeopleRequest extends BatchDeleteContactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface BatchGetContactGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A field mask to restrict which fields on the group are returned. Defaults to `metadata`, `groupType`, `memberCount`, and `name` if not set or set to empty. Valid fields are: * clientData * groupType * memberCount * metadata * name */
   groupFields?: string | undefined;
   /** Required. The resource names of the contact groups to get. There is a maximum of 200 resource names. */
@@ -856,7 +864,10 @@ export interface BatchUpdateContactsRequest {
   /** Required. A field mask to restrict which fields on each person are returned. Multiple fields can be specified by separating them with commas. If read mask is left empty, the post-mutate-get is skipped and no data will be returned in the response. Valid values are: * addresses * ageRanges * biographies * birthdays * calendarUrls * clientData * coverPhotos * emailAddresses * events * externalIds * genders * imClients * interests * locales * locations * memberships * metadata * miscKeywords * names * nicknames * occupations * organizations * phoneNumbers * photos * relations * sipAddresses * skills * urls * userDefined */
   readMask?: string | undefined;
 }
-export interface BatchUpdateContactsPeopleRequest extends BatchUpdateContactsRequest {}
+export interface BatchUpdateContactsPeopleRequest extends BatchUpdateContactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type PersonResponseMap = { [key: string]: PersonResponse | undefined };
 /** If not successful, returns BatchUpdateContactsErrorDetails, a list of errors corresponding to each contact. The response to a request to update a batch of contacts. */
 export interface BatchUpdateContactsResponse {
@@ -882,6 +893,8 @@ export interface CopyOtherContactToMyContactsGroupRequest {
   readMask?: string | undefined;
 }
 export interface CopyOtherContactToMyContactsGroupOtherContactsRequest extends CopyOtherContactToMyContactsGroupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the "Other contact" to copy. */
   resourceName: string;
 }
@@ -892,7 +905,10 @@ export interface CreateContactGroupRequest {
   /** Optional. A field mask to restrict which fields on the group are returned. Defaults to `metadata`, `groupType`, and `name` if not set or set to empty. Valid fields are: * clientData * groupType * metadata * name */
   readGroupFields?: string | undefined;
 }
-export interface CreateContactGroupsRequest extends CreateContactGroupRequest {}
+export interface CreateContactGroupsRequest extends CreateContactGroupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type CreateContactPeopleSourcesEnum =
   | "READ_SOURCE_TYPE_UNSPECIFIED"
   | "READ_SOURCE_TYPE_PROFILE"
@@ -903,18 +919,24 @@ export type CreateContactPeopleSourcesEnumList = Array<
   CreateContactPeopleSourcesEnum | (string & {})
 >;
 export interface CreateContactPeopleRequest extends Person {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A field mask to restrict which fields on each person are returned. Multiple fields can be specified by separating them with commas. Defaults to all fields if not set. Valid values are: * addresses * ageRanges * biographies * birthdays * calendarUrls * clientData * coverPhotos * emailAddresses * events * externalIds * genders * imClients * interests * locales * locations * memberships * metadata * miscKeywords * names * nicknames * occupations * organizations * phoneNumbers * photos * relations * sipAddresses * skills * urls * userDefined */
   personFields?: string | undefined;
   /** Optional. A mask of what source types to return. Defaults to READ_SOURCE_TYPE_CONTACT and READ_SOURCE_TYPE_PROFILE if not set. */
   sources?: CreateContactPeopleSourcesEnumList | undefined;
 }
 export interface DeleteContactGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Set to true to also delete the contacts in the specified group. */
   deleteContacts?: boolean | undefined;
   /** Required. The resource name of the contact group to delete. */
   resourceName: string;
 }
 export interface DeleteContactPeopleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the contact to delete. */
   resourceName: string;
 }
@@ -928,6 +950,8 @@ export type DeleteContactPhotoPeopleSourcesEnumList = Array<
   DeleteContactPhotoPeopleSourcesEnum | (string & {})
 >;
 export interface DeleteContactPhotoPeopleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A mask of what source types to return. Defaults to READ_SOURCE_TYPE_CONTACT and READ_SOURCE_TYPE_PROFILE if not set. */
   sources?: DeleteContactPhotoPeopleSourcesEnumList | undefined;
   /** Required. The resource name of the contact whose photo will be deleted. */
@@ -948,6 +972,8 @@ export type GetBatchGetPeopleSourcesEnum =
   | "READ_SOURCE_TYPE_OTHER_CONTACT";
 export type GetBatchGetPeopleSourcesEnumList = Array<GetBatchGetPeopleSourcesEnum | (string & {})>;
 export interface GetBatchGetPeopleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Comma-separated list of person fields to be included in the response. Each path should start with `person.`: for example, `person.names` or `person.photos`. */
   "requestMask.includeField"?: string | undefined;
   /** Optional. A mask of what source types to return. Defaults to READ_SOURCE_TYPE_CONTACT and READ_SOURCE_TYPE_PROFILE if not set. */
@@ -963,6 +989,8 @@ export interface GetPeopleResponse {
   responses?: PersonResponseList | undefined;
 }
 export interface GetContactGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Specifies the maximum number of members to return. Defaults to 0 if not set, which will return zero members. */
   maxMembers?: number | undefined;
   /** Optional. A field mask to restrict which fields on the group are returned. Defaults to `metadata`, `groupType`, `memberCount`, and `name` if not set or set to empty. Valid fields are: * clientData * groupType * memberCount * metadata * name */
@@ -978,6 +1006,8 @@ export type GetPeopleSourcesEnum =
   | "READ_SOURCE_TYPE_OTHER_CONTACT";
 export type GetPeopleSourcesEnumList = Array<GetPeopleSourcesEnum | (string & {})>;
 export interface GetPeopleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Comma-separated list of person fields to be included in the response. Each path should start with `person.`: for example, `person.names` or `person.photos`. */
   "requestMask.includeField"?: string | undefined;
   /** Optional. A mask of what source types to return. Defaults to READ_SOURCE_TYPE_PROFILE and READ_SOURCE_TYPE_CONTACT if not set. */
@@ -988,6 +1018,8 @@ export interface GetPeopleRequest {
   resourceName: string;
 }
 export interface ListContactGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A sync token, returned by a previous call to `contactgroups.list`. Only resources changed since the sync token was created will be returned. */
   syncToken?: string | undefined;
   /** Optional. The maximum number of resources to return. Valid values are between 1 and 1000, inclusive. Defaults to 30 if not set or set to 0. */
@@ -1023,6 +1055,8 @@ export type ListDirectoryPeoplePeopleMergeSourcesEnumList = Array<
   ListDirectoryPeoplePeopleMergeSourcesEnum | (string & {})
 >;
 export interface ListDirectoryPeoplePeopleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Whether the response should return `next_sync_token`. It can be used to get incremental changes since the last request by setting it on the request `sync_token`. More details about sync behavior at `people.listDirectoryPeople`. */
   requestSyncToken?: boolean | undefined;
   /** Required. Directory sources to return. */
@@ -1056,6 +1090,8 @@ export type ListOtherContactsSourcesEnum =
   | "READ_SOURCE_TYPE_OTHER_CONTACT";
 export type ListOtherContactsSourcesEnumList = Array<ListOtherContactsSourcesEnum | (string & {})>;
 export interface ListOtherContactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Whether the response should return `next_sync_token` on the last page of results. It can be used to get incremental changes since the last request by setting it on the request `sync_token`. More details about sync behavior at `otherContacts.list`. */
   requestSyncToken?: boolean | undefined;
   /** Required. A field mask to restrict which fields on each person are returned. Multiple fields can be specified by separating them with commas. What values are valid depend on what ReadSourceType is used. If READ_SOURCE_TYPE_CONTACT is used, valid values are: * emailAddresses * metadata * names * phoneNumbers * photos If READ_SOURCE_TYPE_PROFILE is used, valid values are: * addresses * ageRanges * biographies * birthdays * calendarUrls * clientData * coverPhotos * emailAddresses * events * externalIds * genders * imClients * interests * locales * locations * memberships * metadata * miscKeywords * names * nicknames * occupations * organizations * phoneNumbers * photos * relations * sipAddresses * skills * urls * userDefined */
@@ -1095,6 +1131,8 @@ export type ListPeopleConnectionsSortOrderEnum =
   | "FIRST_NAME_ASCENDING"
   | "LAST_NAME_ASCENDING";
 export interface ListPeopleConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A sync token, received from a previous response `next_sync_token` Provide this to retrieve only the resources changed since the last request. When syncing, all other parameters provided to `people.connections.list` must match the first call that provided the sync token. More details about sync behavior at `people.connections.list`. */
   syncToken?: string | undefined;
   /** Required. A field mask to restrict which fields on each person are returned. Multiple fields can be specified by separating them with commas. Valid values are: * addresses * ageRanges * biographies * birthdays * calendarUrls * clientData * coverPhotos * emailAddresses * events * externalIds * genders * imClients * interests * locales * locations * memberships * metadata * miscKeywords * names * nicknames * occupations * organizations * phoneNumbers * photos * relations * sipAddresses * skills * urls * userDefined */
@@ -1135,6 +1173,8 @@ export interface ModifyContactGroupMembersRequest {
   resourceNamesToAdd?: StringList | undefined;
 }
 export interface ModifyContactGroupsMembersRequest extends ModifyContactGroupMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the contact group to modify. */
   resourceName: string;
 }
@@ -1155,6 +1195,8 @@ export type SearchContactsPeopleSourcesEnumList = Array<
   SearchContactsPeopleSourcesEnum | (string & {})
 >;
 export interface SearchContactsPeopleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A field mask to restrict which fields on each person are returned. Multiple fields can be specified by separating them with commas. Valid values are: * addresses * ageRanges * biographies * birthdays * calendarUrls * clientData * coverPhotos * emailAddresses * events * externalIds * genders * imClients * interests * locales * locations * memberships * metadata * miscKeywords * names * nicknames * occupations * organizations * phoneNumbers * photos * relations * sipAddresses * skills * urls * userDefined */
   readMask?: string | undefined;
   /** Required. The plain-text query for the request. The query is used to match prefix phrases of the fields on a person. For example, a person with name "foo name" matches queries such as "f", "fo", "foo", "foo n", "nam", etc., but not "oo n". */
@@ -1189,6 +1231,8 @@ export type SearchDirectoryPeoplePeopleMergeSourcesEnumList = Array<
   SearchDirectoryPeoplePeopleMergeSourcesEnum | (string & {})
 >;
 export interface SearchDirectoryPeoplePeopleRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A field mask to restrict which fields on each person are returned. Multiple fields can be specified by separating them with commas. Valid values are: * addresses * ageRanges * biographies * birthdays * calendarUrls * clientData * coverPhotos * emailAddresses * events * externalIds * genders * imClients * interests * locales * locations * memberships * metadata * miscKeywords * names * nicknames * occupations * organizations * phoneNumbers * photos * relations * sipAddresses * skills * urls * userDefined */
   readMask?: string | undefined;
   /** Optional. A page token, received from a previous response `next_page_token`. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchDirectoryPeople` must match the first call that provided the page token. */
@@ -1212,6 +1256,8 @@ export interface SearchDirectoryPeopleResponse {
   nextPageToken?: string | undefined;
 }
 export interface SearchOtherContactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A field mask to restrict which fields on each person are returned. Multiple fields can be specified by separating them with commas. Valid values are: * emailAddresses * metadata * names * phoneNumbers */
   readMask?: string | undefined;
   /** Required. The plain-text query for the request. The query is used to match prefix phrases of the fields on a person. For example, a person with name "foo name" matches queries such as "f", "fo", "foo", "foo n", "nam", etc., but not "oo n". */
@@ -1229,6 +1275,8 @@ export interface UpdateContactGroupRequest {
   readGroupFields?: string | undefined;
 }
 export interface UpdateContactGroupsRequest extends UpdateContactGroupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name for the contact group, assigned by the server. An ASCII string, in the form of `contactGroups/{contact_group_id}`. */
   resourceName: string;
 }
@@ -1242,6 +1290,8 @@ export type UpdateContactPeopleSourcesEnumList = Array<
   UpdateContactPeopleSourcesEnum | (string & {})
 >;
 export interface UpdateContactPeopleRequest extends Omit<Person, "resourceName"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A field mask to restrict which fields on each person are returned. Multiple fields can be specified by separating them with commas. Defaults to all fields if not set. Valid values are: * addresses * ageRanges * biographies * birthdays * calendarUrls * clientData * coverPhotos * emailAddresses * events * externalIds * genders * imClients * interests * locales * locations * memberships * metadata * miscKeywords * names * nicknames * occupations * organizations * phoneNumbers * photos * relations * sipAddresses * skills * urls * userDefined */
   personFields?: string | undefined;
   /** The resource name for the person, assigned by the server. An ASCII string in the form of `people/{person_id}`. */
@@ -1270,6 +1320,8 @@ export interface UpdateContactPhotoRequest {
   personFields?: string | undefined;
 }
 export interface UpdateContactPhotoPeopleRequest extends UpdateContactPhotoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Person resource name */
   resourceName: string;
 }
@@ -1767,6 +1819,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(897, __c28, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             personFields: S.optional(S.String.pipe(T.Query())),
             sources: S.optional(__S(832, __c26, 0).pipe(T.Query())),
           }),
@@ -1785,6 +1838,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deleteContacts: S.optional(S.Boolean.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
         }).pipe(
@@ -1802,6 +1856,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1818,6 +1873,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sources: S.optional(__S(832, __c26, 0).pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
           personFields: S.optional(S.String.pipe(T.Query())),
@@ -1846,6 +1902,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "requestMask.includeField": S.optional(S.String.pipe(T.Query())),
           sources: S.optional(__S(832, __c26, 0).pipe(T.Query())),
           resourceNames: S.optional(__S(736, __c23, 0).pipe(T.Query())),
@@ -1871,6 +1928,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxMembers: S.optional(S.Number.pipe(T.Query())),
           groupFields: S.optional(S.String.pipe(T.Query())),
           resourceName: S.String.pipe(T.Label()),
@@ -1889,6 +1947,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "requestMask.includeField": S.optional(S.String.pipe(T.Query())),
           sources: S.optional(__S(832, __c26, 0).pipe(T.Query())),
           personFields: S.optional(S.String.pipe(T.Query())),
@@ -1908,6 +1967,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           syncToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1938,6 +1998,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestSyncToken: S.optional(S.Boolean.pipe(T.Query())),
           sources: S.optional(__S(832, __c26, 0).pipe(T.Query())),
           mergeSources: S.optional(__S(832, __c26, 0).pipe(T.Query())),
@@ -1974,6 +2035,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestSyncToken: S.optional(S.Boolean.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2004,6 +2066,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           syncToken: S.optional(S.String.pipe(T.Query())),
           personFields: S.optional(S.String.pipe(T.Query())),
           requestSyncToken: S.optional(S.Boolean.pipe(T.Query())),
@@ -2047,6 +2110,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2071,6 +2135,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2102,6 +2167,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sources: S.optional(__S(832, __c26, 0).pipe(T.Query())),
@@ -2131,6 +2197,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2159,6 +2226,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(576, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2178,6 +2246,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(897, __c28, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             personFields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
             updatePersonFields: S.optional(S.String.pipe(T.Query())),
@@ -2208,6 +2277,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(640, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2240,7 +2310,12 @@ function __c21(j: number): any {
       ).annotate({ identifier: "BatchCreateContactsRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(674, __c21, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(674, __c21, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/people:batchCreateContacts",
@@ -2753,7 +2828,12 @@ function __c29(j: number): any {
       ).annotate({ identifier: "BatchDeleteContactsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(928, __c29, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(928, __c29, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/people:batchDeleteContacts",
@@ -2774,6 +2854,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupFields: S.optional(S.String.pipe(T.Query())),
           resourceNames: S.optional(__S(736, __c23, 0).pipe(T.Query())),
           maxMembers: S.optional(S.Number.pipe(T.Query())),
@@ -2852,7 +2933,12 @@ function __c33(j: number): any {
       ).annotate({ identifier: "BatchUpdateContactsRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(1057, __c33, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(1057, __c33, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/people:batchUpdateContacts",
@@ -2885,6 +2971,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2908,7 +2995,12 @@ function __c35(j: number): any {
       ).annotate({ identifier: "CreateContactGroupRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1120, __c35, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1120, __c35, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/contactGroups",

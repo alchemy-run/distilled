@@ -121,6 +121,8 @@ export interface AcknowledgeRequest {
   ackIds?: StringList | undefined;
 }
 export interface AcknowledgeProjectsSubscriptionsRequest extends AcknowledgeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The subscription whose message is being acknowledged. Format is `projects/{project}/subscriptions/{sub}`. */
   subscription: string;
 }
@@ -155,10 +157,14 @@ export interface CommitSchemaRequest {
   schema?: Pubsub_Schema | undefined;
 }
 export interface CommitProjectsSchemasRequest extends CommitSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the schema we are revising. Format is `projects/{project}/schemas/{schema}`. */
   name: string;
 }
 export interface CreateProjectsSchemasRequest extends Pubsub_Schema {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID to use for the schema, which will become the final component of the schema's resource name. See https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names for resource name constraints. */
   schemaId?: string | undefined;
   /** Required. The name of the project in which to create the schema. Format is `projects/{project-id}`. */
@@ -175,6 +181,8 @@ export interface CreateSnapshotRequest {
   tags?: StringMap | undefined;
 }
 export interface CreateProjectsSnapshotsRequest extends CreateSnapshotRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. User-provided name for this snapshot. If the name is not provided in the request, the server will assign a random name for this snapshot on the same project as the subscription. Note that for REST API requests, you must specify a name. See the [resource name rules](https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names). Format is `projects/{project}/snapshots/{snap}`. */
   name: string;
 }
@@ -449,6 +457,8 @@ export interface Subscription {
   ackDeadlineSeconds?: number | undefined;
 }
 export interface CreateProjectsSubscriptionsRequest extends Omit<Subscription, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier. The name of the subscription. It must have the format `"projects/{project}/subscriptions/{subscription}"`. `{subscription}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
   name: string;
 }
@@ -654,38 +664,54 @@ export interface Topic {
   state?: TopicStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsTopicsRequest extends Omit<Topic, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier. The name of the topic. It must have the format `"projects/{project}/topics/{topic}"`. `{topic}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
   name: string;
 }
 export interface DeleteProjectsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the schema to delete. Format is `projects/{project}/schemas/{schema}`. */
   name: string;
 }
 export interface DeleteProjectsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the snapshot to delete. Format is `projects/{project}/snapshots/{snap}`. */
   snapshot: string;
 }
 export interface DeleteProjectsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The subscription to delete. Format is `projects/{project}/subscriptions/{sub}`. */
   subscription: string;
 }
 export interface DeleteProjectsTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the topic to delete. Format is `projects/{project}/topics/{topic}`. */
   topic: string;
 }
 export interface DeleteRevisionProjectsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. This field is deprecated and should not be used for specifying the revision ID. The revision ID should be specified via the `name` parameter. */
   revisionId?: string | undefined;
   /** Required. The name of the schema revision to be deleted, with a revision ID explicitly included. Example: `projects/123/schemas/my-schema@c7cfa2a8` */
   name: string;
 }
 export interface DetachProjectsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The subscription to detach. Format is `projects/{project}/subscriptions/{subscription}`. */
   subscription: string;
 }
 /** Response for the DetachSubscription method. Reserved for future use. */
 export interface DetachSubscriptionResponse {}
 export interface GetIamPolicyProjectsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -722,18 +748,24 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetIamPolicyProjectsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -741,25 +773,35 @@ export interface GetIamPolicyProjectsTopicsRequest {
 }
 export type GetProjectsSchemasViewEnum = "SCHEMA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface GetProjectsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The set of fields to return in the response. If not set, returns a Schema with all fields filled out. Set to `BASIC` to omit the `definition`. */
   view?: GetProjectsSchemasViewEnum | (string & {}) | undefined;
   /** Required. The name of the schema to get. Format is `projects/{project}/schemas/{schema}`. */
   name: string;
 }
 export interface GetProjectsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the snapshot to get. Format is `projects/{project}/snapshots/{snap}`. */
   snapshot: string;
 }
 export interface GetProjectsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription to get. Format is `projects/{project}/subscriptions/{sub}`. */
   subscription: string;
 }
 export interface GetProjectsTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the topic to get. Format is `projects/{project}/topics/{topic}`. */
   topic: string;
 }
 export type ListProjectsSchemasViewEnum = "SCHEMA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListProjectsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project in which to list schemas. Format is `projects/{project-id}`. */
   parent: string;
   /** The set of Schema fields to return in the response. If not set, returns Schemas with `name` and `type`, but not `definition`. Set to `FULL` to retrieve all fields. */
@@ -778,6 +820,8 @@ export interface ListSchemasResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of snapshots to return. */
   pageSize?: number | undefined;
   /** Required. The name of the project in which to list snapshots. Format is `projects/{project-id}`. */
@@ -794,6 +838,8 @@ export interface ListSnapshotsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project in which to list subscriptions. Format is `projects/{project-id}`. */
   project: string;
   /** Optional. Maximum number of subscriptions to return. */
@@ -810,6 +856,8 @@ export interface ListSubscriptionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project in which to list topics. Format is `projects/{project-id}`. */
   project: string;
   /** Optional. The value returned by the last `ListTopicsResponse`; indicates that this is a continuation of a prior `ListTopics` call, and that the system should return the next page of data. */
@@ -826,6 +874,8 @@ export interface ListTopicsResponse {
   topics?: TopicList | undefined;
 }
 export interface ListProjectsTopicsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of snapshot names to return. */
   pageSize?: number | undefined;
   /** Optional. The value returned by the last `ListTopicSnapshotsResponse`; indicates that this is a continuation of a prior `ListTopicSnapshots` call, and that the system should return the next page of data. */
@@ -841,6 +891,8 @@ export interface ListTopicSnapshotsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsTopicsSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of subscription names to return. */
   pageSize?: number | undefined;
   /** Optional. The value returned by the last `ListTopicSubscriptionsResponse`; indicates that this is a continuation of a prior `ListTopicSubscriptions` call, and that the system should return the next page of data. */
@@ -857,6 +909,8 @@ export interface ListTopicSubscriptionsResponse {
 }
 export type ListRevisionsProjectsSchemasViewEnum = "SCHEMA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListRevisionsProjectsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of revisions to return per page. */
   pageSize?: number | undefined;
   /** The page token, received from a previous ListSchemaRevisions call. Provide this to retrieve the subsequent page. */
@@ -881,6 +935,8 @@ export interface ModifyAckDeadlineRequest {
   ackIds?: StringList | undefined;
 }
 export interface ModifyAckDeadlineProjectsSubscriptionsRequest extends ModifyAckDeadlineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription. Format is `projects/{project}/subscriptions/{sub}`. */
   subscription: string;
 }
@@ -890,6 +946,8 @@ export interface ModifyPushConfigRequest {
   pushConfig?: PushConfig | undefined;
 }
 export interface ModifyPushConfigProjectsSubscriptionsRequest extends ModifyPushConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription. Format is `projects/{project}/subscriptions/{sub}`. */
   subscription: string;
 }
@@ -901,6 +959,8 @@ export interface UpdateSnapshotRequest {
   snapshot?: Snapshot | undefined;
 }
 export interface PatchProjectsSnapshotsRequest extends UpdateSnapshotRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The name of the snapshot. */
   name: string;
 }
@@ -912,6 +972,8 @@ export interface UpdateSubscriptionRequest {
   subscription?: Subscription | undefined;
 }
 export interface PatchProjectsSubscriptionsRequest extends UpdateSubscriptionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier. The name of the subscription. It must have the format `"projects/{project}/subscriptions/{subscription}"`. `{subscription}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
   name: string;
 }
@@ -923,6 +985,8 @@ export interface UpdateTopicRequest {
   topic?: Topic | undefined;
 }
 export interface PatchProjectsTopicsRequest extends UpdateTopicRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier. The name of the topic. It must have the format `"projects/{project}/topics/{topic}"`. `{topic}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
   name: string;
 }
@@ -946,6 +1010,8 @@ export interface PublishRequest {
   messages?: PubsubMessageList | undefined;
 }
 export interface PublishProjectsTopicsRequest extends PublishRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The messages in the request will be published on this topic. Format is `projects/{project}/topics/{topic}`. */
   topic: string;
 }
@@ -962,6 +1028,8 @@ export interface PullRequest {
   maxMessages?: number | undefined;
 }
 export interface PullProjectsSubscriptionsRequest extends PullRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The subscription from which messages should be pulled. Format is `projects/{project}/subscriptions/{sub}`. */
   subscription: string;
 }
@@ -986,6 +1054,8 @@ export interface RollbackSchemaRequest {
   revisionId?: string | undefined;
 }
 export interface RollbackProjectsSchemasRequest extends RollbackSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The schema being rolled back with revision id. */
   name: string;
 }
@@ -997,6 +1067,8 @@ export interface SeekRequest {
   time?: string | undefined;
 }
 export interface SeekProjectsSubscriptionsRequest extends SeekRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The subscription to affect. */
   subscription: string;
 }
@@ -1008,18 +1080,26 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsSchemasRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsSnapshotsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsSubscriptionsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsTopicsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1029,6 +1109,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsSchemasRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1038,14 +1120,20 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsSnapshotsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsSubscriptionsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsTopicsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1062,6 +1150,8 @@ export interface ValidateMessageRequest {
   message?: string | undefined;
 }
 export interface ValidateMessageProjectsSchemasRequest extends ValidateMessageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project in which to validate schemas. Format is `projects/{project-id}`. */
   parent: string;
 }
@@ -1073,6 +1163,8 @@ export interface ValidateSchemaRequest {
   schema?: Pubsub_Schema | undefined;
 }
 export interface ValidateProjectsSchemasRequest extends ValidateSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the project in which to validate schemas. Format is `projects/{project-id}`. */
   parent: string;
 }
@@ -2047,6 +2139,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(58, __c3, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2253,6 +2346,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(90, __c5, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2381,6 +2475,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2397,6 +2492,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           snapshot: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2413,6 +2509,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subscription: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2429,6 +2526,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           topic: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2445,6 +2543,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           revisionId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -2462,6 +2561,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subscription: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2478,6 +2578,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -2526,6 +2627,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -2543,6 +2645,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -2560,6 +2663,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -2577,6 +2681,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -2590,6 +2695,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           snapshot: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2606,6 +2712,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subscription: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2622,6 +2729,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           topic: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+topic}", baseUrl: "https://pubsub.googleapis.com/" }),
@@ -2634,6 +2742,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2666,6 +2775,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2693,6 +2803,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2720,6 +2831,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2747,6 +2859,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           topic: S.String.pipe(T.Label()),
@@ -2772,6 +2885,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           topic: S.String.pipe(T.Label()),
@@ -2797,6 +2911,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -2825,6 +2940,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(464, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscription: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2850,6 +2966,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(480, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscription: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2876,6 +2993,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(496, __c31, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2898,6 +3016,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(512, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2920,6 +3039,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(528, __c33, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2943,6 +3063,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(545, __c34, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             topic: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2989,6 +3110,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(576, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscription: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3030,6 +3152,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(592, __c37, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3056,6 +3179,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(608, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscription: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3075,6 +3199,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(640, __c40, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3104,6 +3229,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(640, __c40, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3123,6 +3249,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(640, __c40, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3142,6 +3269,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(640, __c40, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3161,6 +3289,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(720, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3190,6 +3319,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(720, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3209,6 +3339,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(720, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3228,6 +3359,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(720, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3256,6 +3388,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(784, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3275,6 +3408,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(880, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3300,6 +3434,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(816, __c51, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscription: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3331,6 +3466,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(880, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3382,6 +3518,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(897, __c56, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             schemaId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -3410,6 +3547,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(928, __c58, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

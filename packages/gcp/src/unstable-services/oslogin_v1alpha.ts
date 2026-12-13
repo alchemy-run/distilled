@@ -96,6 +96,8 @@ export interface SshPublicKey {
   key?: string | undefined;
 }
 export interface CreateUsersSshPublicKeysRequest extends SshPublicKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The unique ID for the user in format `users/{user}`. */
   parent: string;
 }
@@ -104,6 +106,8 @@ export type DeleteUsersProjectsOperatingSystemTypeEnum =
   | "LINUX"
   | "WINDOWS";
 export interface DeleteUsersProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A reference to the POSIX account to update. POSIX accounts are identified by the project ID they are associated with. A reference to the POSIX account is in format `users/{user}/projects/{project}`. */
   name: string;
   /** Optional. The type of operating system associated with the account. */
@@ -112,6 +116,8 @@ export interface DeleteUsersProjectsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteUsersSshPublicKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fingerprint of the public key to update. Public keys are identified by their SHA-256 fingerprint. The fingerprint of the public key is in format `users/{user}/sshPublicKeys/{fingerprint}`. */
   name: string;
 }
@@ -124,6 +130,8 @@ export type GetLoginProfileUsersViewEnum =
   | "BASIC"
   | "SECURITY_KEY";
 export interface GetLoginProfileUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project ID of the Google Cloud Platform project. */
   projectId?: string | undefined;
   /** Required. The unique ID for the user in format `users/{user}`. */
@@ -202,6 +210,8 @@ export interface LoginProfile {
   name?: string | undefined;
 }
 export interface GetUsersSshPublicKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fingerprint of the public key to retrieve. Public keys are identified by their SHA-256 fingerprint. The fingerprint of the public key is in format `users/{user}/sshPublicKeys/{fingerprint}`. */
   name: string;
 }
@@ -211,6 +221,8 @@ export type ImportSshPublicKeyUsersViewEnum =
   | "SECURITY_KEY";
 export type StringList = Array<string>;
 export interface ImportSshPublicKeyUsersRequest extends SshPublicKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The view configures whether to retrieve security keys information. */
   view?: ImportSshPublicKeyUsersViewEnum | (string & {}) | undefined;
   /** The unique ID for the user in format `users/{user}`. */
@@ -228,6 +240,8 @@ export interface ImportSshPublicKeyResponse {
   details?: string | undefined;
 }
 export interface PatchUsersSshPublicKeysRequest extends Omit<SshPublicKey, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Mask to control which fields get updated. Updates all if not present. */
   updateMask?: string | undefined;
   /** Required. The fingerprint of the public key to update. Public keys are identified by their SHA-256 fingerprint. The fingerprint of the public key is in format `users/{user}/sshPublicKeys/{fingerprint}`. */
@@ -239,6 +253,8 @@ export interface ProvisionPosixAccountRequest {
   regions?: StringList | undefined;
 }
 export interface ProvisionPosixAccountUsersProjectsRequest extends ProvisionPosixAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The unique ID for the user in format `users/{user}/projects/{project}`. */
   name: string;
 }
@@ -256,6 +272,8 @@ export interface GoogleCloudOsloginControlplaneRegionalV1alphaSignSshPublicKeyRe
   computeInstance?: string | undefined;
 }
 export interface SignSshPublicKeyProjectsLocationsRequest extends GoogleCloudOsloginControlplaneRegionalV1alphaSignSshPublicKeyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent for the signing request. Format: projects/{project}/locations/{location} */
   parent: string;
 }
@@ -269,6 +287,8 @@ export interface SignSshPublicKeyRequest {
   sshPublicKey?: string | undefined;
 }
 export interface SignSshPublicKeyUsersProjectsLocationsRequest extends SignSshPublicKeyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project and region for the signing request. */
   parent: string;
 }
@@ -277,6 +297,8 @@ export interface SignSshPublicKeyResponse {
   signedSshPublicKey?: string | undefined;
 }
 export interface SignSshPublicKeyUsersProjectsZonesRequest extends SignSshPublicKeyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project and region for the signing request. */
   parent: string;
 }
@@ -530,6 +552,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(64, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -556,6 +579,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(8, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -587,6 +611,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(16, __c2, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -618,6 +643,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(40, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -647,6 +673,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(40, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -666,6 +693,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(64, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -696,6 +724,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           operatingSystemType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -719,6 +748,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -735,6 +765,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           operatingSystemType: S.optional(S.String.pipe(T.Query())),
@@ -816,6 +847,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -834,6 +866,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(64, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             view: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             projectId: S.optional(S.String.pipe(T.Query())),

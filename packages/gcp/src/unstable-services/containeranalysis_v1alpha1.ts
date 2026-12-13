@@ -915,6 +915,8 @@ export interface Note {
   relatedUrl?: RelatedUrlList | undefined;
 }
 export interface CreateProjectsNotesRequest extends Omit<Note, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This field contains the project Id for example: "projects/{project_id} */
   parent: string;
   /** The ID to use for this note. */
@@ -2125,6 +2127,8 @@ export interface Occurrence {
   vulnerabilityDetails?: VulnerabilityDetails | undefined;
 }
 export interface CreateProjectsOccurrencesRequest extends Omit<Occurrence, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This field contains the project Id for example: "projects/{project_id}" */
   parent: string;
   /** The name of the project. Should be of the form "projects/{project_id}". @Deprecated */
@@ -2138,10 +2142,14 @@ export interface CreateOperationRequest {
   operation?: Operation | undefined;
 }
 export interface CreateProjectsOperationsRequest extends CreateOperationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project Id that this operation should be created under. */
   parent: string;
 }
 export interface CreateProvidersNotesRequest extends Omit<Note, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the project. Should be of the form "providers/{provider_id}". @Deprecated */
   name: string;
   /** This field contains the project Id for example: "projects/{project_id} */
@@ -2150,16 +2158,22 @@ export interface CreateProvidersNotesRequest extends Omit<Note, "name"> {
   noteId?: string | undefined;
 }
 export interface DeleteProjectsNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the note in the form of "providers/{provider_id}/notes/{NOTE_ID}" */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsOccurrencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the occurrence in the form of "projects/{project_id}/occurrences/{OCCURRENCE_ID}" */
   name: string;
 }
 export interface DeleteProvidersNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the note in the form of "providers/{provider_id}/notes/{NOTE_ID}" */
   name: string;
 }
@@ -2174,6 +2188,8 @@ export interface GetIamPolicyRequest {
   options?: GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyProjectsNotesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2208,26 +2224,38 @@ export interface Policy {
   etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsOccurrencesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetIamPolicyProvidersNotesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetNotesProjectsOccurrencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the occurrence in the form "projects/{project_id}/occurrences/{OCCURRENCE_ID}" */
   name: string;
 }
 export interface GetProjectsNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the note in the form of "providers/{provider_id}/notes/{NOTE_ID}" */
   name: string;
 }
 export interface GetProjectsOccurrencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the occurrence of the form "projects/{project_id}/occurrences/{OCCURRENCE_ID}" */
   name: string;
 }
 export interface GetProjectsScanConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the ScanConfig in the form projects/{project_id}/scanConfigs/{scan_config_id} */
   name: string;
 }
@@ -2245,10 +2273,14 @@ export interface ScanConfig {
   enabled?: boolean | undefined;
 }
 export interface GetProvidersNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the note in the form of "providers/{provider_id}/notes/{NOTE_ID}" */
   name: string;
 }
 export interface GetVulnerabilitySummaryProjectsOccurrencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** This contains the project Id for example: projects/{project_id} */
   parent: string;
   /** The filter expression. */
@@ -2275,6 +2307,8 @@ export interface GetVulnzOccurrencesSummaryResponse {
   counts?: SeverityCountList | undefined;
 }
 export interface ListProjectsNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token to provide to skip to a particular spot in the list. */
   pageToken?: string | undefined;
   /** The filter expression. */
@@ -2295,6 +2329,8 @@ export interface ListNotesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsNotesOccurrencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Number of notes to return in the list. */
   pageSize?: number | undefined;
   /** The name field will contain the note name for example: "provider/{provider_id}/notes/{note_id}" */
@@ -2333,6 +2369,8 @@ export type ListProjectsOccurrencesKindEnum =
   | "SECRET"
   | "AI_SKILL_ANALYSIS";
 export interface ListProjectsOccurrencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Token to provide to skip to a particular spot in the list. */
   pageToken?: string | undefined;
   /** The kind of occurrences to filter on. */
@@ -2354,6 +2392,8 @@ export interface ListOccurrencesResponse {
   occurrences?: OccurrenceList | undefined;
 }
 export interface ListProjectsScanConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The page token to use for the next request. */
   pageToken?: string | undefined;
   /** The number of items to return. */
@@ -2372,6 +2412,8 @@ export interface ListScanConfigsResponse {
   scanConfigs?: ScanConfigList | undefined;
 }
 export interface ListProvidersNotesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Number of notes to return in the list. */
   pageSize?: number | undefined;
   /** This field contains the project Id for example: "projects/{PROJECT_ID}". */
@@ -2384,6 +2426,8 @@ export interface ListProvidersNotesRequest {
   filter?: string | undefined;
 }
 export interface ListProvidersNotesOccurrencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Number of notes to return in the list. */
   pageSize?: number | undefined;
   /** The name field will contain the note name for example: "provider/{provider_id}/notes/{note_id}" */
@@ -2394,12 +2438,16 @@ export interface ListProvidersNotesOccurrencesRequest {
   pageToken?: string | undefined;
 }
 export interface PatchProjectsNotesRequest extends Omit<Note, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The fields to update. */
   updateMask?: string | undefined;
   /** The name of the note. Should be of the form "projects/{provider_id}/notes/{note_id}". */
   name: string;
 }
 export interface PatchProjectsOccurrencesRequest extends Omit<Occurrence, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The fields to update. */
   updateMask?: string | undefined;
   /** The name of the occurrence. Should be of the form "projects/{project_id}/occurrences/{OCCURRENCE_ID}". */
@@ -2413,16 +2461,22 @@ export interface UpdateOperationRequest {
   updateMask?: string | undefined;
 }
 export interface PatchProjectsOperationsRequest extends UpdateOperationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the Operation. Should be of the form "projects/{provider_id}/operations/{operation_id}". */
   name: string;
 }
 export interface PatchProjectsScanConfigsRequest extends Omit<ScanConfig, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The scan config to update of the form projects/{project_id}/scanConfigs/{scan_config_id}. */
   name: string;
   /** The fields to update. */
   updateMask?: string | undefined;
 }
 export interface PatchProvidersNotesRequest extends Omit<Note, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the note. Should be of the form "projects/{provider_id}/notes/{note_id}". */
   name: string;
   /** The fields to update. */
@@ -2434,14 +2488,20 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsNotesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsOccurrencesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProvidersNotesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2451,6 +2511,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsNotesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2460,10 +2522,14 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsOccurrencesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProvidersNotesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -3154,6 +3220,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3172,6 +3239,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(65, __c2, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3238,6 +3306,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(65, __c2, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3257,6 +3326,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(65, __c2, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3274,6 +3344,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3290,6 +3361,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3306,6 +3378,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3322,6 +3395,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3352,6 +3426,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3368,6 +3443,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3400,6 +3476,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
@@ -3433,6 +3510,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3469,6 +3547,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3497,6 +3576,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3525,6 +3605,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -3545,6 +3626,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3566,6 +3648,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(1250, __c39, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3586,6 +3669,7 @@ function __c23(j: number): any {
         S.Extend(
           __S(1446, __c45, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3613,6 +3697,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(768, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3632,6 +3717,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(320, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3652,6 +3738,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(1250, __c39, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -3672,6 +3759,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3701,6 +3789,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3720,6 +3809,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(896, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3739,6 +3829,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(1024, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3768,6 +3859,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(1024, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3787,6 +3879,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1024, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3806,6 +3899,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1250, __c39, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             noteId: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
@@ -4292,6 +4386,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(1446, __c45, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             name: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5182,6 +5277,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(1504, __c47, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5201,6 +5297,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(1250, __c39, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             parent: S.optional(S.String.pipe(T.Query())),
             noteId: S.optional(S.String.pipe(T.Query())),
@@ -5220,6 +5317,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5236,6 +5334,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

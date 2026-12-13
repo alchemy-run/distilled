@@ -92,6 +92,8 @@ export interface GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandRequest {
   command?: string | undefined;
 }
 export interface ExecuteCommandEnterprisesDevicesRequest extends GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the device requested. For example: "enterprises/XYZ/devices/123" */
   name: string;
 }
@@ -101,6 +103,8 @@ export interface GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandResponse {
   results?: DocumentMap | undefined;
 }
 export interface GetEnterprisesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the device requested. For example: "enterprises/XYZ/devices/123" */
   name: string;
 }
@@ -125,6 +129,8 @@ export interface GoogleHomeEnterpriseSdmV1Device {
   traits?: DocumentMap | undefined;
 }
 export interface GetEnterprisesStructuresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the structure requested. For example: "enterprises/XYZ/structures/ABC". */
   name: string;
 }
@@ -136,6 +142,8 @@ export interface GoogleHomeEnterpriseSdmV1Structure {
   name?: string | undefined;
 }
 export interface GetEnterprisesStructuresRoomsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the room requested. For example: "enterprises/XYZ/structures/ABC/rooms/123". */
   name: string;
 }
@@ -147,6 +155,8 @@ export interface GoogleHomeEnterpriseSdmV1Room {
   name?: string | undefined;
 }
 export interface ListEnterprisesDevicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional filter to list devices. Filters can be done on: Device custom name (substring match): 'customName=wing' */
   filter?: string | undefined;
   /** The parent enterprise to list devices under. E.g. "enterprises/XYZ". */
@@ -159,6 +169,8 @@ export interface GoogleHomeEnterpriseSdmV1ListDevicesResponse {
   devices?: GoogleHomeEnterpriseSdmV1DeviceList | undefined;
 }
 export interface ListEnterprisesStructuresRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent enterprise to list structures under. E.g. "enterprises/XYZ". */
   parent: string;
   /** Optional filter to list structures. */
@@ -171,6 +183,8 @@ export interface GoogleHomeEnterpriseSdmV1ListStructuresResponse {
   structures?: GoogleHomeEnterpriseSdmV1StructureList | undefined;
 }
 export interface ListEnterprisesStructuresRoomsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The parent resource name of the rooms requested. For example: "enterprises/XYZ/structures/ABC". */
   parent: string;
 }
@@ -318,6 +332,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -349,6 +364,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(4, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -378,6 +394,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -416,6 +433,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -443,6 +461,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -459,6 +478,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -484,6 +504,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

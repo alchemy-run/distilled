@@ -85,6 +85,8 @@ export class NotFound
   ) {}
 
 export interface DeletePublicationsReadersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reader. Format: publications/{publication_id}/readers/{ppid} */
   name: string;
   /** If set to true, any entitlements under the reader will also be purged. */
@@ -93,6 +95,8 @@ export interface DeletePublicationsReadersRequest {
 /** Response to deleting a reader of a publication. */
 export interface DeleteReaderResponse {}
 export interface GetEntitlementsPublicationsReadersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the reader entitlements to retrieve. Format: publications/{publication_id}/readers/{reader_id}/entitlements */
   name: string;
 }
@@ -116,6 +120,8 @@ export interface ReaderEntitlements {
   name?: string | undefined;
 }
 export interface GetPublicationsReadersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reader. Format: publications/{publication_id}/readers/{ppid} */
   name: string;
 }
@@ -136,6 +142,8 @@ export interface UpdateEntitlementsPublicationsReadersRequest extends Omit<
   ReaderEntitlements,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Output only. The resource name of the singleton. */
   name: string;
   /** Optional. The list of fields to update. Defaults to all fields. */
@@ -229,6 +237,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -248,6 +257,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -286,6 +296,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -314,6 +325,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(10, __c2, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),

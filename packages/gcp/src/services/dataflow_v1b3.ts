@@ -90,6 +90,8 @@ export type AggregatedProjectsJobsViewEnum =
   | "JOB_VIEW_DESCRIPTION";
 export type AggregatedProjectsJobsFilterEnum = "UNKNOWN" | "ALL" | "TERMINATED" | "ACTIVE";
 export interface AggregatedProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Deprecated. `ListJobs` always returns summaries now. Use `GetJob` for other `JobView`s. */
   view?: AggregatedProjectsJobsViewEnum | (string & {}) | undefined;
   /** If there are many jobs, limit response to at most this many. The actual number of jobs returned will be the lesser of max_responses and an unspecified server-defined limit. */
@@ -814,12 +816,16 @@ export interface ConfigStoreSetting {
   value?: ConfigStoreSettingValue | undefined;
 }
 export interface CreateFoldersLocationsConfigStoreSettingsRequest extends ConfigStoreSetting {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this setting will be created. */
   parent: string;
   /** Required. The ID to use for the setting. */
   configStoreSettingId?: string | undefined;
 }
 export interface CreateOrganizationsLocationsConfigStoreSettingsRequest extends ConfigStoreSetting {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this setting will be created. */
   parent: string;
   /** Required. The ID to use for the setting. */
@@ -834,6 +840,8 @@ export interface CreateProjectsJobsRequest extends Omit<
   Job,
   "projectId" | "location" | "replaceJobId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The level of information requested in response. */
   view?: CreateProjectsJobsViewEnum | (string & {}) | undefined;
   /** Deprecated. This field is now in the Job message. */
@@ -844,6 +852,8 @@ export interface CreateProjectsJobsRequest extends Omit<
   projectId: string;
 }
 export interface CreateProjectsLocationsConfigStoreSettingsRequest extends ConfigStoreSetting {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the setting. */
   configStoreSettingId?: string | undefined;
   /** Required. The parent resource where this setting will be created. */
@@ -858,6 +868,8 @@ export interface CreateProjectsLocationsJobsRequest extends Omit<
   Job,
   "projectId" | "location" | "replaceJobId"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the Cloud Platform project that the job belongs to. */
   projectId: string;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains this job. */
@@ -933,30 +945,42 @@ export interface CreateProjectsLocationsTemplatesRequest extends Omit<
   CreateJobFromTemplateRequest,
   "location"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) to which to direct the request. */
   location: string;
   /** Required. The ID of the Cloud Platform project that the job belongs to. */
   projectId: string;
 }
 export interface CreateProjectsTemplatesRequest extends CreateJobFromTemplateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Cloud Platform project that the job belongs to. */
   projectId: string;
 }
 export interface DeleteFoldersLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ConfigStoreSetting to delete. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteOrganizationsLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ConfigStoreSetting to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ConfigStoreSetting to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the Cloud Platform project that the snapshot belongs to. */
   projectId: string;
   /** The location that contains this snapshot. */
@@ -967,6 +991,8 @@ export interface DeleteProjectsLocationsSnapshotsRequest {
 /** Response from deleting a snapshot. */
 export interface DeleteSnapshotResponse {}
 export interface DeleteSnapshotsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The location that contains this snapshot. */
   location?: string | undefined;
   /** The ID of the snapshot. */
@@ -984,6 +1010,8 @@ export interface GetDebugConfigRequest {
   location?: string | undefined;
 }
 export interface GetConfigProjectsJobsDebugRequest extends GetDebugConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The job id. */
   jobId: string;
   /** The project id. */
@@ -998,6 +1026,8 @@ export interface GetConfigProjectsLocationsJobsDebugRequest extends Omit<
   GetDebugConfigRequest,
   "location"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The job id. */
   jobId: string;
   /** The project id. */
@@ -1006,6 +1036,8 @@ export interface GetConfigProjectsLocationsJobsDebugRequest extends Omit<
   location: string;
 }
 export interface GetExecutionDetailsProjectsLocationsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If supplied, this should be the value of next_page_token returned by an earlier call. This will cause the next page of results to be returned. */
   pageToken?: string | undefined;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains the job specified by job_id. */
@@ -1162,6 +1194,8 @@ export interface JobExecutionDetails {
   stages?: StageSummaryList | undefined;
 }
 export interface GetExecutionDetailsProjectsLocationsJobsStagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If supplied, this should be the value of next_page_token returned by an earlier call. This will cause the next page of results to be returned. */
   pageToken?: string | undefined;
   /** The job to get execution details for. */
@@ -1222,10 +1256,14 @@ export interface StageExecutionDetails {
   nextPageToken?: string | undefined;
 }
 export interface GetFoldersLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ConfigStoreSetting to retrieve. */
   name: string;
 }
 export interface GetMetricsProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The job to get metrics for. */
   jobId: string;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains the job specified by job_id. */
@@ -1243,6 +1281,8 @@ export interface JobMetrics {
   metrics?: MetricUpdateList | undefined;
 }
 export interface GetMetricsProjectsLocationsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains the job specified by job_id. */
   location: string;
   /** The job to get metrics for. */
@@ -1253,6 +1293,8 @@ export interface GetMetricsProjectsLocationsJobsRequest {
   startTime?: string | undefined;
 }
 export interface GetOrganizationsLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ConfigStoreSetting to retrieve. */
   name: string;
 }
@@ -1262,6 +1304,8 @@ export type GetProjectsJobsViewEnum =
   | "JOB_VIEW_ALL"
   | "JOB_VIEW_DESCRIPTION";
 export interface GetProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The job ID. */
   jobId: string;
   /** The level of information requested in response. */
@@ -1272,6 +1316,8 @@ export interface GetProjectsJobsRequest {
   location?: string | undefined;
 }
 export interface GetProjectsLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ConfigStoreSetting to retrieve. */
   name: string;
 }
@@ -1281,6 +1327,8 @@ export type GetProjectsLocationsJobsViewEnum =
   | "JOB_VIEW_ALL"
   | "JOB_VIEW_DESCRIPTION";
 export interface GetProjectsLocationsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The job ID. */
   jobId: string;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains this job. */
@@ -1291,6 +1339,8 @@ export interface GetProjectsLocationsJobsRequest {
   view?: GetProjectsLocationsJobsViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the snapshot. */
   snapshotId: string;
   /** The ID of the Cloud Platform project that the snapshot belongs to. */
@@ -1340,6 +1390,8 @@ export interface Snapshot {
 }
 export type GetProjectsLocationsTemplatesViewEnum = "METADATA_ONLY";
 export interface GetProjectsLocationsTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Cloud Platform project that the job belongs to. */
   projectId: string;
   /** Required. A Cloud Storage path to the template from which to create the job. Must be valid Cloud Storage URL, beginning with 'gs://'. */
@@ -1470,6 +1522,8 @@ export interface GetTemplateResponse {
   status?: Status | undefined;
 }
 export interface GetProjectsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The location that contains this snapshot. */
   location?: string | undefined;
   /** The ID of the Cloud Platform project that the snapshot belongs to. */
@@ -1479,6 +1533,8 @@ export interface GetProjectsSnapshotsRequest {
 }
 export type GetProjectsTemplatesViewEnum = "METADATA_ONLY";
 export interface GetProjectsTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Cloud Platform project that the job belongs to. */
   projectId: string;
   /** The view to retrieve. Defaults to METADATA_ONLY. */
@@ -1496,6 +1552,8 @@ export interface GetWorkerStacktracesRequest {
   endTime?: string | undefined;
 }
 export interface GetWorkerStacktracesProjectsLocationsJobsDebugRequest extends GetWorkerStacktracesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains the job specified by job_id. */
   location: string;
   /** The project id. */
@@ -1648,6 +1706,8 @@ export interface LaunchFlexTemplateRequest {
   launchParameter?: LaunchFlexTemplateParameter | undefined;
 }
 export interface LaunchProjectsLocationsFlexTemplatesRequest extends LaunchFlexTemplateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) to which to direct the request. E.g., us-central1, us-west1. */
   location: string;
   /** Required. The ID of the Cloud Platform project that the job belongs to. */
@@ -1672,6 +1732,8 @@ export interface LaunchTemplateParameters {
   update?: boolean | undefined;
 }
 export interface LaunchProjectsLocationsTemplatesRequest extends LaunchTemplateParameters {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Cloud Storage path for staging dependencies. Must be a valid Cloud Storage URL, beginning with `gs://`. */
   "dynamicTemplate.stagingLocation"?: string | undefined;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) to which to direct the request. */
@@ -1691,6 +1753,8 @@ export interface LaunchTemplateResponse {
   job?: Job | undefined;
 }
 export interface LaunchProjectsTemplatesRequest extends LaunchTemplateParameters {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID of the Cloud Platform project that the job belongs to. */
   projectId: string;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) to which to direct the request. */
@@ -1724,6 +1788,8 @@ export interface LeaseWorkItemRequest {
   location?: string | undefined;
 }
 export interface LeaseProjectsJobsWorkItemsRequest extends LeaseWorkItemRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the workflow job this worker belongs to. */
   jobId: string;
   /** Identifies the project this worker belongs to. */
@@ -2208,6 +2274,8 @@ export interface LeaseProjectsLocationsJobsWorkItemsRequest extends Omit<
   LeaseWorkItemRequest,
   "location"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifies the project this worker belongs to. */
   projectId: string;
   /** Identifies the workflow job this worker belongs to. */
@@ -2216,6 +2284,8 @@ export interface LeaseProjectsLocationsJobsWorkItemsRequest extends Omit<
   location: string;
 }
 export interface ListFoldersLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource whose settings are being listed. */
   parent: string;
   /** Optional. The maximum number of settings to return. */
@@ -2232,6 +2302,8 @@ export interface ListConfigStoreSettingsResponse {
   configStoreSettings?: ConfigStoreSettingList | undefined;
 }
 export interface ListOrganizationsLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of settings to return. */
   pageSize?: number | undefined;
   /** Required. The parent resource whose settings are being listed. */
@@ -2246,6 +2318,8 @@ export type ListProjectsJobsViewEnum =
   | "JOB_VIEW_DESCRIPTION";
 export type ListProjectsJobsFilterEnum = "UNKNOWN" | "ALL" | "TERMINATED" | "ACTIVE";
 export interface ListProjectsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
   "terminationTimeRange.endTime"?: string | undefined;
   /** Deprecated. `ListJobs` always returns summaries now. Use `GetJob` for other `JobView`s. */
@@ -2281,6 +2355,8 @@ export type ListProjectsJobsMessagesMinimumImportanceEnum =
   | "JOB_MESSAGE_WARNING"
   | "JOB_MESSAGE_ERROR";
 export interface ListProjectsJobsMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The job to get messages about. */
   jobId: string;
   /** If specified, return only messages with timestamps >= start_time. The default is the job creation time (i.e. beginning of messages). */
@@ -2366,6 +2442,8 @@ export interface ListJobMessagesResponse {
   autoscalingEvents?: AutoscalingEventList | undefined;
 }
 export interface ListProjectsLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource whose settings are being listed. */
   parent: string;
   /** Optional. The maximum number of settings to return. */
@@ -2380,6 +2458,8 @@ export type ListProjectsLocationsJobsViewEnum =
   | "JOB_VIEW_DESCRIPTION";
 export type ListProjectsLocationsJobsFilterEnum = "UNKNOWN" | "ALL" | "TERMINATED" | "ACTIVE";
 export interface ListProjectsLocationsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Set this to the 'next_page_token' field of a previous response to request additional results in a long list. */
   pageToken?: string | undefined;
   /** Deprecated. `ListJobs` always returns summaries now. Use `GetJob` for other `JobView`s. */
@@ -2415,6 +2495,8 @@ export type ListProjectsLocationsJobsMessagesMinimumImportanceEnum =
   | "JOB_MESSAGE_WARNING"
   | "JOB_MESSAGE_ERROR";
 export interface ListProjectsLocationsJobsMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains the job specified by job_id. */
   location: string;
   /** The job to get messages about. */
@@ -2436,6 +2518,8 @@ export interface ListProjectsLocationsJobsMessagesRequest {
   pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsJobsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID to list snapshots for. */
   projectId: string;
   /** The location to list snapshots in. */
@@ -2450,6 +2534,8 @@ export interface ListSnapshotsResponse {
   snapshots?: SnapshotList | undefined;
 }
 export interface ListProjectsLocationsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project ID to list snapshots for. */
   projectId: string;
   /** The location to list snapshots in. */
@@ -2458,6 +2544,8 @@ export interface ListProjectsLocationsSnapshotsRequest {
   jobId?: string | undefined;
 }
 export interface ListProjectsSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The location to list snapshots in. */
   location?: string | undefined;
   /** If specified, list snapshots created from this job. */
@@ -2833,6 +2921,8 @@ export interface ReportWorkItemStatusRequest {
   workerId?: string | undefined;
 }
 export interface ReportStatusProjectsJobsWorkItemsRequest extends ReportWorkItemStatusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The job which the WorkItem is part of. */
   jobId: string;
   /** The project which owns the WorkItem's job. */
@@ -2899,6 +2989,8 @@ export interface ReportStatusProjectsLocationsJobsWorkItemsRequest extends Omit<
   ReportWorkItemStatusRequest,
   "location"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains the WorkItem's job. */
   location: string;
   /** The job which the WorkItem is part of. */
@@ -2909,6 +3001,8 @@ export interface ReportStatusProjectsLocationsJobsWorkItemsRequest extends Omit<
 /** Request message for ResolveConfigStoreSetting. */
 export interface ResolveConfigStoreSettingRequest {}
 export interface ResolveFoldersLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the setting to resolve. */
   name: string;
   /** Request body */
@@ -2922,12 +3016,16 @@ export interface ResolveConfigStoreSettingResponse {
   choices?: ConfigStoreSettingList | undefined;
 }
 export interface ResolveOrganizationsLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the setting to resolve. */
   name: string;
   /** Request body */
   body?: ResolveConfigStoreSettingRequest | undefined;
 }
 export interface ResolveProjectsLocationsConfigStoreSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the setting to resolve. */
   name: string;
   /** Request body */
@@ -2953,6 +3051,8 @@ export interface SendDebugCaptureRequest {
   dataFormat?: SendDebugCaptureRequestDataFormatEnum | (string & {}) | undefined;
 }
 export interface SendCaptureProjectsJobsDebugRequest extends SendDebugCaptureRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project id. */
   projectId: string;
   /** The job id. */
@@ -2964,6 +3064,8 @@ export interface SendCaptureProjectsLocationsJobsDebugRequest extends Omit<
   SendDebugCaptureRequest,
   "location"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The job id. */
   jobId: string;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains the job specified by job_id. */
@@ -2983,12 +3085,16 @@ export interface SnapshotJobRequest {
   ttl?: string | undefined;
 }
 export interface SnapshotProjectsJobsRequest extends SnapshotJobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The job to be snapshotted. */
   jobId: string;
   /** The project which owns the job to be snapshotted. */
   projectId: string;
 }
 export interface SnapshotProjectsLocationsJobsRequest extends Omit<SnapshotJobRequest, "location"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The location that contains this job. */
   location: string;
   /** The project which owns the job to be snapshotted. */
@@ -2997,6 +3103,8 @@ export interface SnapshotProjectsLocationsJobsRequest extends Omit<SnapshotJobRe
   jobId: string;
 }
 export interface UpdateProjectsJobsRequest extends Omit<Job, "projectId" | "location"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to update relative to Job. If empty, only RequestedJobState will be considered for update. If the FieldMask is not empty and RequestedJobState is none/empty, The fields specified in the update mask will be the only ones considered for update. If both RequestedJobState and update_mask are specified, an error will be returned as we cannot update both state and mask. */
   updateMask?: string | undefined;
   /** The ID of the Cloud Platform project that the job belongs to. */
@@ -3007,6 +3115,8 @@ export interface UpdateProjectsJobsRequest extends Omit<Job, "projectId" | "loca
   jobId: string;
 }
 export interface UpdateProjectsLocationsJobsRequest extends Omit<Job, "projectId" | "location"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to update relative to Job. If empty, only RequestedJobState will be considered for update. If the FieldMask is not empty and RequestedJobState is none/empty, The fields specified in the update mask will be the only ones considered for update. If both RequestedJobState and update_mask are specified, an error will be returned as we cannot update both state and mask. */
   updateMask?: string | undefined;
   /** The job ID. */
@@ -3267,6 +3377,8 @@ export interface SendWorkerMessagesRequest {
   workerMessages?: WorkerMessageList | undefined;
 }
 export interface WorkerMessagesProjectsRequest extends SendWorkerMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The project to send the WorkerMessages to. */
   projectId: string;
 }
@@ -3312,6 +3424,8 @@ export interface WorkerMessagesProjectsLocationsRequest extends Omit<
   SendWorkerMessagesRequest,
   "location"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains the job. */
   location: string;
   /** The project to send the WorkerMessages to. */
@@ -4540,6 +4654,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -4602,6 +4717,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4619,6 +4735,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4641,6 +4758,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4657,6 +4775,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4673,6 +4792,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
           snapshotId: S.String.pipe(T.Label()),
@@ -4691,6 +4811,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           snapshotId: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
@@ -4711,6 +4832,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -4749,6 +4871,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             location: S.String.pipe(T.Label()),
@@ -4768,6 +4891,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4919,6 +5043,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
@@ -4973,6 +5098,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4989,6 +5115,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
@@ -5019,6 +5146,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           jobId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -5038,6 +5166,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5054,6 +5183,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
@@ -5073,6 +5203,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5089,6 +5220,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -5108,6 +5240,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           snapshotId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
@@ -5155,6 +5288,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           gcsPath: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -5266,6 +5400,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           snapshotId: S.String.pipe(T.Label()),
@@ -5284,6 +5419,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
@@ -5312,6 +5448,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             jobId: S.String.pipe(T.Label()),
@@ -5423,6 +5560,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1123, __c35, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -5453,6 +5591,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(1216, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             "dynamicTemplate.stagingLocation": S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -5491,6 +5630,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(1216, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             gcsPath: S.optional(S.String.pipe(T.Query())),
@@ -5515,6 +5655,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1312, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -5962,6 +6103,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(1312, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             jobId: S.String.pipe(T.Label()),
             location: S.String.pipe(T.Label()),
@@ -5981,6 +6123,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6016,6 +6159,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6034,6 +6178,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
@@ -6540,6 +6685,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "terminationTimeRange.endTime": S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           "terminationTimeRange.startTime": S.optional(S.String.pipe(T.Query())),
@@ -6568,6 +6714,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           startTime: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
@@ -6644,6 +6791,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6662,6 +6810,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           regionalFanoutRequested: S.optional(S.Boolean.pipe(T.Query())),
@@ -6690,6 +6839,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           jobId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -6713,6 +6863,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
           jobId: S.String.pipe(T.Label()),
@@ -6743,6 +6894,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
           jobId: S.optional(S.String.pipe(T.Query())),
@@ -6761,6 +6913,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           jobId: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
@@ -6781,6 +6934,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(2179, __c68, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -7129,6 +7283,7 @@ function __c69(j: number): any {
         S.Extend(
           __S(2179, __c68, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             jobId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -7150,6 +7305,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(2273, __c71, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             configStoreSettingId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7186,6 +7342,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(160, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7214,6 +7371,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(160, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7231,6 +7389,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(160, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -7250,6 +7409,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2464, __c77, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             jobId: S.String.pipe(T.Label()),
           }),
@@ -7284,6 +7444,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(2464, __c77, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
             location: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -7305,6 +7466,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -7338,6 +7500,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             jobId: S.String.pipe(T.Label()),
@@ -7359,6 +7522,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(1782, __c55, 22),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
@@ -7381,6 +7545,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(1782, __c55, 22),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
             location: S.String.pipe(T.Label()),
@@ -7403,6 +7568,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(2749, __c85, 29),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7682,6 +7848,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(2273, __c71, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             configStoreSettingId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7702,6 +7869,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(2749, __c85, 29),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -7722,6 +7890,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(1782, __c55, 22),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             view: S.optional(S.String.pipe(T.Query())),
             replaceJobId: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
@@ -7744,6 +7913,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2273, __c71, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             configStoreSettingId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -7764,6 +7934,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(1782, __c55, 22),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             location: S.String.pipe(T.Label()),
             replaceJobId: S.optional(S.String.pipe(T.Query())),

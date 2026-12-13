@@ -93,6 +93,8 @@ export interface BatchDeleteRowAccessPoliciesRequest {
   policyIds?: StringList | undefined;
 }
 export interface BatchDeleteRowAccessPoliciesRequest_ extends BatchDeleteRowAccessPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the table to delete the row access policies. */
   datasetId: string;
   /** Required. Project ID of the table to delete the row access policies. */
@@ -102,6 +104,8 @@ export interface BatchDeleteRowAccessPoliciesRequest_ extends BatchDeleteRowAcce
 }
 export interface BatchDeleteRowAccessPoliciesResponse {}
 export interface CancelJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Job ID of the job to cancel */
   jobId: string;
   /** Required. Project ID of the job to cancel */
@@ -2728,6 +2732,8 @@ export interface JobCancelResponse {
   job?: Job | undefined;
 }
 export interface DeleteDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If True, delete all the tables in the dataset. If False and the dataset contains tables, the request will fail. Default is False */
   deleteContents?: boolean | undefined;
   /** Required. Dataset ID of dataset being deleted */
@@ -2737,6 +2743,8 @@ export interface DeleteDatasetsRequest {
 }
 export interface DeleteDatasetsResponse {}
 export interface DeleteJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The geographic location of the job. Required. For more information, see how to [specify locations](https://cloud.google.com/bigquery/docs/locations#specify_locations). */
   location?: string | undefined;
   /** Required. Job ID of the job for which metadata is to be deleted. If this is a parent job which has child jobs, the metadata from all child jobs will be deleted as well. Direct deletion of the metadata of child jobs is not allowed. */
@@ -2746,6 +2754,8 @@ export interface DeleteJobsRequest {
 }
 export interface DeleteJobsResponse {}
 export interface DeleteModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the model to delete. */
   datasetId: string;
   /** Required. Project ID of the model to delete. */
@@ -2755,6 +2765,8 @@ export interface DeleteModelsRequest {
 }
 export interface DeleteModelsResponse {}
 export interface DeleteRoutinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Routine ID of the routine to delete */
   routineId: string;
   /** Required. Dataset ID of the routine to delete */
@@ -2764,6 +2776,8 @@ export interface DeleteRoutinesRequest {
 }
 export interface DeleteRoutinesResponse {}
 export interface DeleteRowAccessPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the table to delete the row access policy. */
   projectId: string;
   /** Required. Policy ID of the row access policy. */
@@ -2777,6 +2791,8 @@ export interface DeleteRowAccessPoliciesRequest {
 }
 export interface DeleteRowAccessPoliciesResponse {}
 export interface DeleteTablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Table ID of the table to delete */
   tableId: string;
   /** Required. Dataset ID of the table to delete */
@@ -2793,6 +2809,8 @@ export type GetDatasetsDatasetViewEnum =
   | "BASIC"
   | "BASIC_REPLICA_METADATA_VIEW";
 export interface GetDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The version of the access policy schema to fetch. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for conditional access policy binding in datasets must specify version 3. Dataset with no conditional role bindings in access policy may specify any valid value or leave the field unset. This field will be mapped to [IAM Policy version] (https://cloud.google.com/iam/docs/policies#versions) and will be used to fetch policy from IAM. If unset or if 0 or 1 value is used for dataset with conditional bindings, access entry with condition will have role string appended by 'withcond' string followed by a hash value. For example : { "access": [ { "role": "roles/bigquery.dataViewer_with_conditionalbinding_7a34awqsda", "userByEmail": "user@example.com", } ] } Please refer https://cloud.google.com/iam/docs/troubleshooting-withcond for more details. */
   accessPolicyVersion?: number | undefined;
   /** Optional. Specifies the view that determines which dataset information is returned. By default, metadata and ACL information are returned. */
@@ -3009,6 +3027,8 @@ export interface GetIamPolicyRequest {
   options?: GetPolicyOptions | undefined;
 }
 export interface GetIamPolicyRoutinesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -3055,14 +3075,20 @@ export interface Policy {
   bindings?: BindingList | undefined;
 }
 export interface GetIamPolicyRowAccessPoliciesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetIamPolicyTablesRequest extends GetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface GetJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Job ID of the requested job. */
   jobId: string;
   /** The geographic location of the job. You must specify the location to run the job for the following scenarios: * If the location to run a job is not in the `us` or the `eu` multi-regional location * If the job's location is in a single region (for example, `us-central1`) For more information, see how to [specify locations](https://cloud.google.com/bigquery/docs/locations#specify_locations). */
@@ -3071,6 +3097,8 @@ export interface GetJobsRequest {
   projectId: string;
 }
 export interface GetModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Model ID of the requested model. */
   modelId: string;
   /** Required. Dataset ID of the requested model. */
@@ -3336,6 +3364,8 @@ export type GetQueryResultsJobsFormatOptions_timestampOutputFormatEnum =
   | "INT64"
   | "ISO8601_STRING";
 export interface GetQueryResultsJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Job ID of the query job. */
   jobId: string;
   /** Maximum number of results to read. */
@@ -3395,6 +3425,8 @@ export interface GetQueryResultsResponse {
   schema?: TableSchema | undefined;
 }
 export interface GetRoutinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the requested routine */
   datasetId: string;
   /** Required. Project ID of the requested routine */
@@ -3597,6 +3629,8 @@ export interface Routine {
   description?: string | undefined;
 }
 export interface GetRowAccessPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the table to get the row access policy. */
   datasetId: string;
   /** Required. Project ID of the table to get the row access policy. */
@@ -3622,6 +3656,8 @@ export interface RowAccessPolicy {
   filterPredicate?: string | undefined;
 }
 export interface GetServiceAccountProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ID of the project. */
   projectId: string;
 }
@@ -3638,6 +3674,8 @@ export type GetTablesViewEnum =
   | "STORAGE_STATS"
   | "FULL";
 export interface GetTablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the requested table */
   datasetId: string;
   /** List of table schema fields to return (comma-separated). If unspecified, all fields are returned. A fieldMask cannot be used here because the fields will automatically be converted from camelCase to snake_case and the conversion will fail if there are underscores. Since these are fields in BigQuery table schemas, underscores are allowed. */
@@ -4067,6 +4105,8 @@ export interface TableDataInsertAllRequest {
   templateSuffix?: string | undefined;
 }
 export interface InsertAllTabledataRequest extends TableDataInsertAllRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Table ID of the destination. */
   tableId: string;
   /** Required. Dataset ID of the destination. */
@@ -4090,12 +4130,16 @@ export interface TableDataInsertAllResponse {
   kind?: string | undefined;
 }
 export interface InsertDatasetsRequest extends Dataset {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the new dataset */
   projectId: string;
   /** Optional. The version of the provided access policy schema. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. This version refers to the schema version of the access policy and not the version of access policy. This field's value can be equal or more than the access policy schema provided in the request. For example, * Requests with conditional access policy binding in datasets must specify version 3. * But dataset with no conditional role bindings in access policy may specify any valid value or leave the field unset. If unset or if 0 or 1 value is used for dataset with conditional bindings, request will be rejected. This field will be mapped to IAM Policy version (https://cloud.google.com/iam/docs/policies#versions) and will be used to set policy in IAM. */
   accessPolicyVersion?: number | undefined;
 }
 export interface InsertJobsRequest extends Job {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Project ID of project that will be billed for the job. */
   projectId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. The other members of the input are its metadata. */
@@ -4104,12 +4148,16 @@ export interface InsertJobsRequest extends Job {
   mediaContentType?: string | undefined;
 }
 export interface InsertRoutinesRequest extends Routine {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the new routine */
   datasetId: string;
   /** Required. Project ID of the new routine */
   projectId: string;
 }
 export interface InsertRowAccessPoliciesRequest extends RowAccessPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the table to get the row access policy. */
   datasetId: string;
   /** Required. Project ID of the table to get the row access policy. */
@@ -4118,12 +4166,16 @@ export interface InsertRowAccessPoliciesRequest extends RowAccessPolicy {
   tableId: string;
 }
 export interface InsertTablesRequest extends Table {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the new table */
   datasetId: string;
   /** Required. Project ID of the new table */
   projectId: string;
 }
 export interface ListDatasetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** An expression for filtering the results of the request by label. The syntax is `labels.[:]`. Multiple filters can be AND-ed together by connecting with a space. Example: `labels.department:receiving labels.active`. See [Filtering datasets using labels](https://cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels) for details. */
   filter?: string | undefined;
   /** Whether to list all datasets, including hidden ones */
@@ -4173,6 +4225,8 @@ export type ListJobsStateFilterEnum = "done" | "pending" | "running";
 export type ListJobsStateFilterEnumList = Array<ListJobsStateFilterEnum | (string & {})>;
 export type ListJobsProjectionEnum = "full" | "minimal";
 export interface ListJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether to display jobs owned by all users in the project. Default False. */
   allUsers?: boolean | undefined;
   /** Max value for job creation time, in milliseconds since the POSIX epoch. If set, only jobs created before or at this timestamp are returned. */
@@ -4229,6 +4283,8 @@ export interface JobList {
   etag?: string | undefined;
 }
 export interface ListModelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
   maxResults?: number | undefined;
   /** Required. Dataset ID of the models to list. */
@@ -4247,6 +4303,8 @@ export interface ListModelsResponse {
   models?: ModelList | undefined;
 }
 export interface ListProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** `maxResults` unset returns all results, up to 50 per page. Additionally, the number of projects in a page may be fewer than `maxResults` because projects are retrieved and then filtered to only projects with the BigQuery API enabled. */
   maxResults?: number | undefined;
   /** Page token, returned by a previous call, to request the next page of results. If not present, no further pages are present. */
@@ -4284,6 +4342,8 @@ export interface ProjectList {
   nextPageToken?: string | undefined;
 }
 export interface ListRoutinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the routines to list */
   datasetId: string;
   /** If set, then only the Routine fields in the field mask, as well as project_id, dataset_id and routine_id, are returned in the response. If unset, then the following Routine fields are returned: etag, project_id, dataset_id, routine_id, routine_type, creation_time, last_modified_time, and language. */
@@ -4306,6 +4366,8 @@ export interface ListRoutinesResponse {
   routines?: RoutineList | undefined;
 }
 export interface ListRowAccessPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of row access policies to list. */
   datasetId: string;
   /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
@@ -4331,6 +4393,8 @@ export type ListTabledataFormatOptions_timestampOutputFormatEnum =
   | "INT64"
   | "ISO8601_STRING";
 export interface ListTabledataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset id of the table to list. */
   datasetId: string;
   /** Subset of fields to return, supports select into sub fields. Example: selected_fields = "a,e.d.f"; */
@@ -4366,6 +4430,8 @@ export interface TableDataList {
   kind?: string | undefined;
 }
 export interface ListTablesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
   maxResults?: number | undefined;
   /** Required. Dataset ID of the tables to list */
@@ -4429,6 +4495,8 @@ export type PatchDatasetsUpdateModeEnum =
   | "UPDATE_ACL"
   | "UPDATE_FULL";
 export interface PatchDatasetsRequest extends Dataset {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of the dataset being updated */
   datasetId: string;
   /** Required. Project ID of the dataset being updated */
@@ -4439,6 +4507,8 @@ export interface PatchDatasetsRequest extends Dataset {
   updateMode?: PatchDatasetsUpdateModeEnum | (string & {}) | undefined;
 }
 export interface PatchModelsRequest extends Model {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Model ID of the model to patch. */
   modelId: string;
   /** Required. Dataset ID of the model to patch. */
@@ -4447,6 +4517,8 @@ export interface PatchModelsRequest extends Model {
   projectId: string;
 }
 export interface PatchTablesRequest extends Table {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. When true will autodetect schema, else will keep original schema */
   autodetect_schema?: boolean | undefined;
   /** Required. Table ID of the table to update */
@@ -4555,6 +4627,8 @@ export interface QueryRequest {
   kind?: string | undefined;
 }
 export interface QueryJobsRequest extends QueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project ID of the query request. */
   projectId: string;
 }
@@ -4628,10 +4702,14 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyRoutinesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyTablesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -4641,6 +4719,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsRoutinesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -4650,10 +4730,14 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsRowAccessPoliciesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsTablesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -4663,6 +4747,8 @@ export interface UndeleteDatasetRequest {
   deletionTime?: string | undefined;
 }
 export interface UndeleteDatasetsRequest extends UndeleteDatasetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dataset ID of dataset being deleted */
   datasetId: string;
   /** Required. Project ID of the dataset to be undeleted */
@@ -4674,6 +4760,8 @@ export type UpdateDatasetsUpdateModeEnum =
   | "UPDATE_ACL"
   | "UPDATE_FULL";
 export interface UpdateDatasetsRequest extends Dataset {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The version of the provided access policy schema. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. This version refers to the schema version of the access policy and not the version of access policy. This field's value can be equal or more than the access policy schema provided in the request. For example, * Operations updating conditional access policy binding in datasets must specify version 3. Some of the operations are : - Adding a new access policy entry with condition. - Removing an access policy entry with condition. - Updating an access policy entry with condition. * But dataset with no conditional role bindings in access policy may specify any valid value or leave the field unset. If unset or if 0 or 1 value is used for dataset with conditional bindings, request will be rejected. This field will be mapped to IAM Policy version (https://cloud.google.com/iam/docs/policies#versions) and will be used to set policy in IAM. */
   accessPolicyVersion?: number | undefined;
   /** Required. Dataset ID of the dataset being updated */
@@ -4684,6 +4772,8 @@ export interface UpdateDatasetsRequest extends Dataset {
   updateMode?: UpdateDatasetsUpdateModeEnum | (string & {}) | undefined;
 }
 export interface UpdateRoutinesRequest extends Routine {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Routine ID of the routine to update */
   routineId: string;
   /** Required. Dataset ID of the routine to update */
@@ -4692,6 +4782,8 @@ export interface UpdateRoutinesRequest extends Routine {
   projectId: string;
 }
 export interface UpdateRowAccessPoliciesRequest extends RowAccessPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Table ID of the table to get the row access policy. */
   tableId: string;
   /** Required. Policy ID of the row access policy. */
@@ -4702,6 +4794,8 @@ export interface UpdateRowAccessPoliciesRequest extends RowAccessPolicy {
   projectId: string;
 }
 export interface UpdateTablesRequest extends Table {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Table ID of the table to update */
   tableId: string;
   /** Optional. When true will autodetect schema, else will keep original schema */
@@ -5605,6 +5699,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           policyId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
@@ -5625,6 +5720,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tableId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -5643,6 +5739,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accessPolicyVersion: S.optional(S.Number.pipe(T.Query())),
           datasetView: S.optional(S.String.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
@@ -5814,6 +5911,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(257, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5890,6 +5988,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(257, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5909,6 +6008,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(257, __c8, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5926,6 +6026,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
@@ -5944,6 +6045,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           modelId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -6137,6 +6239,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6198,6 +6301,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           routineId: S.String.pipe(T.Label()),
@@ -6341,6 +6445,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           tableId: S.String.pipe(T.Label()),
@@ -6375,6 +6480,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6398,6 +6504,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           selectedFields: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
@@ -6762,6 +6869,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(803, __c25, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tableId: S.String.pipe(T.Label()),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -6799,6 +6907,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(203, __c6, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             accessPolicyVersion: S.optional(S.Number.pipe(T.Query())),
           }),
@@ -6819,6 +6928,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(2400, __c75, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -6845,6 +6955,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(588, __c18, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -6865,6 +6976,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(640, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             tableId: S.String.pipe(T.Label()),
@@ -6886,6 +6998,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(799, __c24, 31),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -6904,6 +7017,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           all: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6950,6 +7064,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           allUsers: S.optional(S.Boolean.pipe(T.Query())),
           maxCreationTime: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -7001,6 +7116,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7029,6 +7145,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7074,6 +7191,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           readMask: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -7104,6 +7222,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7133,6 +7252,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           selectedFields: S.optional(S.String.pipe(T.Query())),
           "formatOptions.useInt64Timestamp": S.optional(S.Boolean.pipe(T.Query())),
@@ -7167,6 +7287,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -7225,6 +7346,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(203, __c6, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             accessPolicyVersion: S.optional(S.Number.pipe(T.Query())),
@@ -7247,6 +7369,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(468, __c14, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             modelId: S.String.pipe(T.Label()),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -7268,6 +7391,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(799, __c24, 31),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             autodetect_schema: S.optional(S.Boolean.pipe(T.Query())),
             tableId: S.String.pipe(T.Label()),
             datasetId: S.String.pipe(T.Label()),
@@ -7297,6 +7421,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(1344, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             tableId: S.String.pipe(T.Label()),
@@ -7379,6 +7504,7 @@ function __c45(j: number): any {
         S.Extend(
           __S(1442, __c45, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7440,6 +7566,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(1504, __c47, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7470,6 +7597,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(1504, __c47, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7489,6 +7617,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(1600, __c50, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7518,6 +7647,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1600, __c50, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7537,6 +7667,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1600, __c50, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7562,6 +7693,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
@@ -7582,6 +7714,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(203, __c6, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             accessPolicyVersion: S.optional(S.Number.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -7604,6 +7737,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(588, __c18, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             routineId: S.String.pipe(T.Label()),
             datasetId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
@@ -7625,6 +7759,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(640, __c20, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tableId: S.String.pipe(T.Label()),
             policyId: S.String.pipe(T.Label()),
             datasetId: S.String.pipe(T.Label()),
@@ -7645,6 +7780,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
@@ -9407,6 +9543,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(799, __c24, 31),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tableId: S.String.pipe(T.Label()),
             autodetect_schema: S.optional(S.Boolean.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
@@ -9427,6 +9564,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deleteContents: S.optional(S.Boolean.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -9445,6 +9583,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
@@ -9463,6 +9602,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           datasetId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           modelId: S.String.pipe(T.Label()),
@@ -9481,6 +9621,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           routineId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),

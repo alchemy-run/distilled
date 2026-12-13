@@ -105,6 +105,8 @@ export interface CancelSubscriptionRequest {
   cancelImmediately?: boolean | undefined;
 }
 export interface CancelPartnersSubscriptionsRequest extends CancelSubscriptionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription resource to be cancelled. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}" */
   name: string;
 }
@@ -405,6 +407,8 @@ export interface CancelSubscriptionResponse {
   subscription?: Subscription | undefined;
 }
 export interface CreatePartnersSubscriptionsRequest extends Subscription {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, which is the identifier of the partner. It will have the format of "partners/{partner_id}". */
   parent: string;
   /** Required. Identifies the subscription resource on the Partner side. The value is restricted to 63 ASCII characters at the maximum. If a subscription with the same ID already exists, the creation fails with an `ALREADY_EXISTS` error. */
@@ -425,6 +429,8 @@ export interface EntitleSubscriptionRequest {
   lineItemEntitlementDetails?: EntitleSubscriptionRequestLineItemEntitlementDetailsList | undefined;
 }
 export interface EntitlePartnersSubscriptionsRequest extends EntitleSubscriptionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription resource that is entitled to the current end user. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}" */
   name: string;
 }
@@ -448,6 +454,8 @@ export interface ExtendSubscriptionRequest {
   requestId?: string | undefined;
 }
 export interface ExtendPartnersSubscriptionsRequest extends ExtendSubscriptionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription resource to be extended. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}". */
   name: string;
 }
@@ -470,6 +478,8 @@ export interface FindEligiblePromotionsRequest {
   pageToken?: string | undefined;
 }
 export interface FindEligiblePartnersPromotionsRequest extends FindEligiblePromotionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, the partner that can resell. Format: partners/{partner} */
   parent: string;
 }
@@ -555,6 +565,8 @@ export interface GenerateUserSessionRequest {
   intentPayload?: IntentPayload | undefined;
 }
 export interface GeneratePartnersUserSessionsRequest extends GenerateUserSessionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, the partner that can resell. Format: partners/{partner} */
   parent: string;
 }
@@ -571,10 +583,14 @@ export interface GenerateUserSessionResponse {
   userSession?: UserSession | undefined;
 }
 export interface GetPartnersSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription resource to retrieve. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}" */
   name: string;
 }
 export interface ListPartnersProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, the partner that can resell. Format: partners/{partner} */
   parent: string;
   /** Optional. Specifies the filters for the product results. The syntax is defined in https://google.aip.dev/160 with the following caveats: 1. Only the following features are supported: - Logical operator `AND` - Comparison operator `=` (no wildcards `*`) - Traversal operator `.` - Has operator `:` (no wildcards `*`) 2. Only the following fields are supported: - `regionCodes` - `youtubePayload.partnerEligibilityId` - `youtubePayload.postalCode` 3. Unless explicitly mentioned above, other features are not supported. Example: `regionCodes:US AND youtubePayload.postalCode=94043 AND youtubePayload.partnerEligibilityId=eligibility-id` */
@@ -641,6 +657,8 @@ export interface ListProductsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPartnersPromotionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, the partner that can resell. Format: partners/{partner} */
   parent: string;
   /** Optional. Specifies the filters for the promotion results. The syntax is defined in https://google.aip.dev/160 with the following caveats: 1. Only the following features are supported: - Logical operator `AND` - Comparison operator `=` (no wildcards `*`) - Traversal operator `.` - Has operator `:` (no wildcards `*`) 2. Only the following fields are supported: - `applicableProducts` - `regionCodes` - `youtubePayload.partnerEligibilityId` - `youtubePayload.postalCode` 3. Unless explicitly mentioned above, other features are not supported. Example: `applicableProducts:partners/partner1/products/product1 AND regionCodes:US AND youtubePayload.postalCode=94043 AND youtubePayload.partnerEligibilityId=eligibility-id` */
@@ -661,6 +679,8 @@ export interface PatchPartnersSubscriptionsLineItemsRequest extends Omit<
   SubscriptionLineItem,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An idempotency ID for the request. A random UUID is recommended. Restricted to 36 ASCII characters. */
   requestId?: string | undefined;
   /** Identifier. Resource name of the line item. Format: partners/{partner}/subscriptions/{subscription}/lineItems/{lineItem} */
@@ -674,6 +694,8 @@ export type ProvisionPartnersSubscriptionsCycleOptions_initialCycleDuration_unit
   | "DAY"
   | "HOUR";
 export interface ProvisionPartnersSubscriptionsRequest extends Subscription {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifies the subscription resource on the Partner side. The value is restricted to 63 ASCII characters at the maximum. If a subscription with the same ID already exists, the creation fails with an `ALREADY_EXISTS` error. */
   subscriptionId?: string | undefined;
   /** Required. The parent resource name, which is the identifier of the partner. It will have the format of "partners/{partner_id}". */
@@ -699,6 +721,8 @@ export interface ResumeSubscriptionRequest {
   cycleOptions?: CycleOptions | undefined;
 }
 export interface ResumePartnersSubscriptionsRequest extends ResumeSubscriptionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription resource to be resumed. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}" */
   name: string;
 }
@@ -717,6 +741,8 @@ export interface SuspendSubscriptionRequest {
   suspendMode?: SuspendSubscriptionRequestSuspendModeEnum | (string & {}) | undefined;
 }
 export interface SuspendPartnersSubscriptionsRequest extends SuspendSubscriptionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription resource to be suspended. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}" */
   name: string;
 }
@@ -728,6 +754,8 @@ export interface SuspendSubscriptionResponse {
 /** Request to revoke a cancellation request. */
 export interface UndoCancelSubscriptionRequest {}
 export interface UndoCancelPartnersSubscriptionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription resource whose pending cancellation needs to be undone. It will have the format of "partners/{partner_id}/subscriptions/{subscription_id}" */
   name: string;
   /** Request body */
@@ -1055,6 +1083,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1071,6 +1100,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1136,6 +1166,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1157,6 +1188,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(219, __c13, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -1178,6 +1210,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(229, __c14, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             subscriptionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             "cycleOptions.initialCycleDuration.count": S.optional(S.Number.pipe(T.Query())),
@@ -1207,6 +1240,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(80, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1232,6 +1266,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(96, __c6, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1253,6 +1288,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(112, __c7, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1279,6 +1315,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(128, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1516,6 +1553,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(229, __c14, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             subscriptionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1551,6 +1589,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(274, __c17, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1584,6 +1623,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(289, __c18, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1619,6 +1659,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(304, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1713,6 +1754,7 @@ function __c22(j: number): any {
         S.Extend(
           __S(356, __c22, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

@@ -87,7 +87,10 @@ export interface GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyEr
   /** This identifier is returned in the `ErrorInfo.metadata` with key 'error_info_id' when an access requests is denied by the IAM service. */
   errorInfoId?: string | undefined;
 }
-export interface TroubleshootErrorIamRequest extends GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyErrorRequest {}
+export interface TroubleshootErrorIamRequest extends GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyErrorRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyErrorResponseOverallAccessStateEnum =
   | "OVERALL_ACCESS_STATE_UNSPECIFIED"
   | "OVERALL_ACCESS_STATE_CAN_ACCESS"
@@ -926,7 +929,10 @@ export interface GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyRe
   /** The information to use for checking whether a principal has a permission for a resource. */
   accessTuple?: GoogleCloudPolicytroubleshooterIamV3betaAccessTuple | undefined;
 }
-export interface TroubleshootIamRequest extends GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyRequest {}
+export interface TroubleshootIamRequest extends GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyResponseOverallAccessStateEnum =
   | "OVERALL_ACCESS_STATE_UNSPECIFIED"
   | "CAN_ACCESS"
@@ -1007,7 +1013,12 @@ function __c0(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(0, __c0, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(0, __c0, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v3beta/iam:troubleshootError",
@@ -1494,7 +1505,12 @@ function __c3(j: number): any {
       });
     case 8:
       return S.suspend(() =>
-        S.Extend(__S(103, __c3, 7), S.Struct({})).pipe(
+        S.Extend(
+          __S(103, __c3, 7),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v3beta/iam:troubleshoot",

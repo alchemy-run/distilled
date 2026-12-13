@@ -341,6 +341,8 @@ export interface CreativeAssetMetadata {
   counterCustomEvents?: CreativeCustomEventList | undefined;
 }
 export interface UploadMediaRequest extends CreativeAssetMetadata {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Advertiser ID of this creative. This is a required field. */
@@ -478,6 +480,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(11, __c0, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),

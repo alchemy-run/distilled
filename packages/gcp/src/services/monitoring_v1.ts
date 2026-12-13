@@ -93,6 +93,8 @@ export interface MonitoredProject {
   name?: string | undefined;
 }
 export interface CreateLocationsGlobalMetricsScopesProjectsRequest extends MonitoredProject {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the existing Metrics Scope that will monitor this project. Example: locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER} */
   parent: string;
 }
@@ -949,20 +951,28 @@ export interface Dashboard {
   etag?: string | undefined;
 }
 export interface CreateProjectsDashboardsRequest extends Dashboard {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** If set, validate the request and preview the review, but do not actually save it. */
   validateOnly?: boolean | undefined;
   /** Required. The project on which to execute the request. The format is: projects/[PROJECT_ID_OR_NUMBER] The [PROJECT_ID_OR_NUMBER] must match the dashboard resource name. */
   parent: string;
 }
 export interface DeleteLocationsGlobalMetricsScopesProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the MonitoredProject. Example: locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER}/projects/{MONITORED_PROJECT_ID_OR_NUMBER}Authorization requires the following Google IAM (https://cloud.google.com/iam) permissions on both the Metrics Scope and on the MonitoredProject: monitoring.metricsScopes.link */
   name: string;
 }
 export interface DeleteProjectsDashboardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Dashboard. The format is: projects/[PROJECT_ID_OR_NUMBER]/dashboards/[DASHBOARD_ID] */
   name: string;
 }
 export interface GetLocationsGlobalMetricsScopesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Metrics Scope. Example: locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER} */
   name: string;
 }
@@ -979,10 +989,14 @@ export interface MetricsScope {
   createTime?: string | undefined;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsDashboardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Dashboard. The format is one of: dashboards/[DASHBOARD_ID] (for system dashboards) projects/[PROJECT_ID_OR_NUMBER]/dashboards/[DASHBOARD_ID] (for custom dashboards). */
   name: string;
 }
@@ -996,6 +1010,8 @@ export interface QueryLabelsRequest {
   end?: string | undefined;
 }
 export interface LabelsProjectsLocationPrometheusApiV1Request extends QueryLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Location of the resource information. Has to be "global" now. */
   location: string;
   /** Required. The workspace on which to execute the request. It is not part of the open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. The format is: projects/PROJECT_ID_OR_NUMBER. */
@@ -1011,6 +1027,8 @@ export interface HttpBody {
   data?: string | undefined;
 }
 export interface ListMetricsScopesByMonitoredProjectLocationsGlobalMetricsScopesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Monitored Project being requested. Example: projects/{MONITORED_PROJECT_ID_OR_NUMBER} */
   monitoredResourceContainer?: string | undefined;
 }
@@ -1021,6 +1039,8 @@ export interface ListMetricsScopesByMonitoredProjectResponse {
   metricsScopes?: MetricsScopeList | undefined;
 }
 export interface ListProjectsDashboardsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A positive number that is the maximum number of results to return. If unspecified, a default of 1000 is used. */
   pageSize?: number | undefined;
   /** Required. The scope of the dashboards to list. The format is: projects/[PROJECT_ID_OR_NUMBER] */
@@ -1037,6 +1057,8 @@ export interface ListDashboardsResponse {
   dashboards?: DashboardList | undefined;
 }
 export interface ListProjectsLocationPrometheusApiV1MetadataRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of metrics to return. */
   limit?: string | undefined;
   /** The metric name for which to query metadata. If unset, all metric metadata is returned. */
@@ -1047,6 +1069,8 @@ export interface ListProjectsLocationPrometheusApiV1MetadataRequest {
   location: string;
 }
 export interface PatchProjectsDashboardsRequest extends Omit<Dashboard, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the dashboard. */
   name: string;
   /** If set, validate the request and preview the review, but do not actually save it. */
@@ -1062,6 +1086,8 @@ export interface QueryExemplarsRequest {
   start?: string | undefined;
 }
 export interface Query_exemplarsProjectsLocationPrometheusApiV1Request extends QueryExemplarsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project on which to execute the request. Data associcated with the project's workspace stored under the The format is: projects/PROJECT_ID_OR_NUMBER. Open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. */
   name: string;
   /** Location of the resource information. Has to be "global" now. */
@@ -1081,6 +1107,8 @@ export interface QueryRangeRequest {
   end?: string | undefined;
 }
 export interface Query_rangeProjectsLocationPrometheusApiV1Request extends QueryRangeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Location of the resource information. Has to be "global" now. */
   location: string;
   /** Required. The project on which to execute the request. Data associcated with the project's workspace stored under the The format is: projects/PROJECT_ID_OR_NUMBER. Open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. */
@@ -1096,6 +1124,8 @@ export interface QueryInstantRequest {
   query?: string | undefined;
 }
 export interface QueryProjectsLocationPrometheusApiV1Request extends QueryInstantRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project on which to execute the request. Data associcated with the project's workspace stored under the The format is: projects/PROJECT_ID_OR_NUMBER. Open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. */
   name: string;
   /** Location of the resource information. Has to be "global" now. */
@@ -1109,12 +1139,16 @@ export interface QuerySeriesRequest {
   start?: string | undefined;
 }
 export interface SeriesProjectsLocationPrometheusApiV1Request extends QuerySeriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Location of the resource information. Has to be "global" for now. */
   location: string;
   /** Required. The workspace on which to execute the request. It is not part of the open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. The format is: projects/PROJECT_ID_OR_NUMBER. */
   name: string;
 }
 export interface ValuesProjectsLocationPrometheusApiV1LabelRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The label name for which values are queried. */
   label: string;
   /** The start time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
@@ -1506,6 +1540,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1532,6 +1567,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
           }),
@@ -1562,6 +1598,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           monitoredResourceContainer: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1588,6 +1625,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -1615,6 +1653,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
           metric: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1636,6 +1675,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(623, __c19, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -1664,6 +1704,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             location: S.String.pipe(T.Label()),
           }),
@@ -1694,6 +1735,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(256, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
           }),
@@ -1722,6 +1764,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             location: S.String.pipe(T.Label()),
           }),
@@ -1749,6 +1792,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(320, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
           }),
@@ -1767,6 +1811,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           label: S.String.pipe(T.Label()),
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
@@ -1790,6 +1835,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1851,6 +1897,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(623, __c19, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2450,6 +2497,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2466,6 +2514,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2482,6 +2531,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2513,6 +2563,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

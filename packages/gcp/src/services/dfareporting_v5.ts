@@ -343,6 +343,8 @@ export interface ConversionsBatchInsertRequest {
   kind?: string | undefined;
 }
 export interface BatchinsertConversionsRequest extends ConversionsBatchInsertRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -390,6 +392,8 @@ export interface ConversionsBatchUpdateRequest {
   conversions?: ConversionList | undefined;
 }
 export interface BatchupdateConversionsRequest extends ConversionsBatchUpdateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -403,6 +407,8 @@ export interface ConversionsBatchUpdateResponse {
   hasFailures?: boolean | undefined;
 }
 export interface DeleteAdvertiserGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Advertiser group ID. */
@@ -410,6 +416,8 @@ export interface DeleteAdvertiserGroupsRequest {
 }
 export interface DeleteAdvertiserGroupsResponse {}
 export interface DeleteContentCategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Content category ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -417,6 +425,8 @@ export interface DeleteContentCategoriesRequest {
 }
 export interface DeleteContentCategoriesResponse {}
 export interface DeleteCreativeFieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Creative Field ID */
   id: string;
   /** User profile ID associated with this request. */
@@ -424,6 +434,8 @@ export interface DeleteCreativeFieldsRequest {
 }
 export interface DeleteCreativeFieldsResponse {}
 export interface DeleteCreativeFieldValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Creative field ID for this creative field value. */
   creativeFieldId: string;
   /** Creative Field Value ID */
@@ -438,6 +450,8 @@ export type DeleteDynamicTargetingKeysObjectTypeEnum =
   | "OBJECT_CREATIVE"
   | "OBJECT_PLACEMENT";
 export interface DeleteDynamicTargetingKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of this dynamic targeting key. This is a required field. Must be less than 256 characters long and cannot contain commas. All characters are converted to lowercase. */
   name: string;
   /** Required. Type of the object of this dynamic targeting key. This is a required field. */
@@ -449,6 +463,8 @@ export interface DeleteDynamicTargetingKeysRequest {
 }
 export interface DeleteDynamicTargetingKeysResponse {}
 export interface DeleteEventTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Event tag ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -456,6 +472,8 @@ export interface DeleteEventTagsRequest {
 }
 export interface DeleteEventTagsResponse {}
 export interface DeleteFloodlightActivitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Floodlight activity ID. */
@@ -463,6 +481,8 @@ export interface DeleteFloodlightActivitiesRequest {
 }
 export interface DeleteFloodlightActivitiesResponse {}
 export interface DeletePlacementStrategiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Placement strategy ID. */
@@ -470,6 +490,8 @@ export interface DeletePlacementStrategiesRequest {
 }
 export interface DeletePlacementStrategiesResponse {}
 export interface DeleteReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the report. */
   reportId: string;
   /** The Campaign Manager 360 user profile ID. */
@@ -477,6 +499,8 @@ export interface DeleteReportsRequest {
 }
 export interface DeleteReportsResponse {}
 export interface DeleteUserRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** User role ID. */
@@ -484,6 +508,8 @@ export interface DeleteUserRolesRequest {
 }
 export interface DeleteUserRolesResponse {}
 export interface GenerateCodeDynamicProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic profile ID. */
   dynamicProfileId: string;
 }
@@ -493,6 +519,8 @@ export interface DynamicProfileGenerateCodeResponse {
   code?: string | undefined;
 }
 export interface GeneratetagFloodlightActivitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Floodlight activity ID for which we want to generate a tag. */
@@ -532,6 +560,8 @@ export type GeneratetagsPlacementsTagFormatsEnumList = Array<
   GeneratetagsPlacementsTagFormatsEnum | (string & {})
 >;
 export interface GeneratetagsPlacementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Indicates whether to include the TCF macro in the generated tags. Default true. [Learn more](https://support.google.com/campaignmanager/answer/10031693) about this macro. */
   "tagProperties.tcfGdprMacrosIncluded"?: boolean | undefined;
   /** Generate tags for these placements. */
@@ -598,6 +628,8 @@ export interface PlacementsGenerateTagsResponse {
   kind?: string | undefined;
 }
 export interface GetAccountActiveAdSummariesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Account ID. */
@@ -626,6 +658,8 @@ export interface AccountActiveAdSummary {
   activeAds?: string | undefined;
 }
 export interface GetAccountPermissionGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account permission group ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -641,6 +675,8 @@ export interface AccountPermissionGroup {
   kind?: string | undefined;
 }
 export interface GetAccountPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account permission ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -668,6 +704,8 @@ export interface AccountPermission {
   permissionGroupId?: string | undefined;
 }
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Account ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -741,6 +779,8 @@ export interface Account {
   reportsConfiguration?: ReportsConfiguration | undefined;
 }
 export interface GetAccountUserProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -801,6 +841,8 @@ export interface AccountUserProfile {
   traffickerType?: AccountUserProfileTraffickerTypeEnum | (string & {}) | undefined;
 }
 export interface GetAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Ad ID. */
@@ -1367,6 +1409,8 @@ export interface Ad {
   languageTargeting?: LanguageTargeting | undefined;
 }
 export interface GetAdvertiserGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Advertiser group ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -1384,6 +1428,8 @@ export interface AdvertiserGroup {
   id?: string | undefined;
 }
 export interface GetAdvertiserLandingPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Landing page ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -1446,6 +1492,8 @@ export interface LandingPage {
   name?: string | undefined;
 }
 export interface GetAdvertisersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Advertiser ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -1518,6 +1566,8 @@ export interface Advertiser {
   name?: string | undefined;
 }
 export interface GetBillingProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Billing Profile ID. */
@@ -1558,6 +1608,8 @@ export interface BillingProfile {
   id?: string | undefined;
 }
 export interface GetCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Campaign ID. */
@@ -1705,6 +1757,8 @@ export interface Campaign {
   idDimensionValue?: DimensionValue | undefined;
 }
 export interface GetChangeLogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Change log ID. */
@@ -1741,12 +1795,16 @@ export interface ChangeLog {
   newValue?: string | undefined;
 }
 export interface GetConnectionTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Connection type ID. */
   id: string;
 }
 export interface GetContentCategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Content category ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -1763,12 +1821,16 @@ export interface ContentCategory {
   id?: string | undefined;
 }
 export interface GetCountriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Country DART ID. */
   dartId: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface GetCreativeFieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Creative Field ID */
@@ -1792,6 +1854,8 @@ export interface CreativeField {
   accountId?: string | undefined;
 }
 export interface GetCreativeFieldValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Creative Field Value ID */
@@ -1809,6 +1873,8 @@ export interface CreativeFieldValue {
   value?: string | undefined;
 }
 export interface GetCreativeGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Creative group ID. */
@@ -1834,6 +1900,8 @@ export interface CreativeGroup {
   subaccountId?: string | undefined;
 }
 export interface GetCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Creative ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -2552,6 +2620,8 @@ export interface Creative {
   type?: CreativeTypeEnum | (string & {}) | undefined;
 }
 export interface GetDirectorySitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Directory site ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -2618,6 +2688,8 @@ export interface DirectorySite {
   kind?: string | undefined;
 }
 export interface GetDynamicFeedsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic feed ID. */
   dynamicFeedId: string;
 }
@@ -2869,6 +2941,8 @@ export interface DynamicFeed {
   hasPublished?: boolean | undefined;
 }
 export interface GetDynamicProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic profile ID. */
   dynamicProfileId: string;
 }
@@ -3046,6 +3120,8 @@ export interface DynamicProfile {
   draft?: DynamicProfileVersion | undefined;
 }
 export interface GetEventTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Event tag ID. */
@@ -3097,6 +3173,8 @@ export interface EventTag {
   kind?: string | undefined;
 }
 export interface GetFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the report file. */
   fileId: string;
   /** The ID of the report. */
@@ -3161,6 +3239,8 @@ export interface File {
   urls?: FileUrls | undefined;
 }
 export interface GetFloodlightActivitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Floodlight activity ID. */
@@ -3402,6 +3482,8 @@ export interface FloodlightActivity {
   accountId?: string | undefined;
 }
 export interface GetFloodlightActivityGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Floodlight activity Group ID. */
@@ -3436,6 +3518,8 @@ export interface FloodlightActivityGroup {
   id?: string | undefined;
 }
 export interface GetFloodlightConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Floodlight configuration ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -3642,30 +3726,40 @@ export interface FloodlightConfiguration {
     | undefined;
 }
 export interface GetMobileAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Mobile app ID. */
   id: string;
 }
 export interface GetMobileCarriersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Mobile carrier ID. */
   id: string;
 }
 export interface GetOperatingSystemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Operating system DART ID. */
   dartId: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface GetOperatingSystemVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Operating system version ID. */
   id: string;
 }
 export interface GetPlacementGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Placement group ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -3773,6 +3867,8 @@ export interface PlacementGroup {
   siteIdDimensionValue?: DimensionValue | undefined;
 }
 export interface GetPlacementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Placement ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -4086,6 +4182,8 @@ export interface Placement {
   keyName?: string | undefined;
 }
 export interface GetPlacementStrategiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Placement strategy ID. */
@@ -4103,18 +4201,24 @@ export interface PlacementStrategy {
   id?: string | undefined;
 }
 export interface GetPlatformTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Platform type ID. */
   id: string;
 }
 export interface GetPostalCodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Postal code ID. */
   code: string;
 }
 export interface GetRemarketingListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Remarketing list ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -4209,6 +4313,8 @@ export interface RemarketingList {
   lifeSpan?: string | undefined;
 }
 export interface GetRemarketingListSharesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Remarketing list ID. */
@@ -4226,6 +4332,8 @@ export interface RemarketingListShare {
   remarketingListId?: string | undefined;
 }
 export interface GetReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the report. */
   reportId: string;
   /** The Campaign Manager 360 user profile ID. */
@@ -4460,6 +4568,8 @@ export interface Report {
   ownerProfileId?: string | undefined;
 }
 export interface GetReportsFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the report. */
   reportId: string;
   /** The ID of the report file. */
@@ -4468,6 +4578,8 @@ export interface GetReportsFilesRequest {
   profileId: string;
 }
 export interface GetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Site ID. */
@@ -4594,12 +4706,16 @@ export interface Site {
   idDimensionValue?: DimensionValue | undefined;
 }
 export interface GetSizesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Size ID. */
   id: string;
 }
 export interface GetStudioCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Studio creative ID. */
   studioCreativeId: string;
 }
@@ -4653,6 +4769,8 @@ export interface StudioCreative {
   dimension?: StudioCreativeDimension | undefined;
 }
 export interface GetSubaccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Subaccount ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -4672,6 +4790,8 @@ export interface Subaccount {
   id?: string | undefined;
 }
 export interface GetTargetableRemarketingListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Remarketing list ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -4717,6 +4837,8 @@ export interface TargetableRemarketingList {
   listSource?: TargetableRemarketingListListSourceEnum | undefined;
 }
 export interface GetTargetingTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Targeting template ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -4765,6 +4887,8 @@ export type GetTvCampaignDetailsTvDataProviderEnum =
   | "COMSCORE_CA"
   | "SAMBA_AU";
 export interface GetTvCampaignDetailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. TV data provider. If not specified, defaults to `COMSCORE_NATIONAL_US`. */
   tvDataProvider?: GetTvCampaignDetailsTvDataProviderEnum | (string & {}) | undefined;
   /** Required. User profile ID associated with this request. */
@@ -4803,6 +4927,8 @@ export interface TvCampaignDetail {
   kind?: string | undefined;
 }
 export interface GetUserProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user profile ID. */
   profileId: string;
 }
@@ -4826,6 +4952,8 @@ export interface UserProfile {
   kind?: string | undefined;
 }
 export interface GetUserRolePermissionGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** User role permission group ID. */
@@ -4841,6 +4969,8 @@ export interface UserRolePermissionGroup {
   id?: string | undefined;
 }
 export interface GetUserRolePermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** User role permission ID. */
@@ -4867,6 +4997,8 @@ export interface UserRolePermission {
   kind?: string | undefined;
 }
 export interface GetUserRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User role ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -4893,6 +5025,8 @@ export interface UserRole {
   subaccountId?: string | undefined;
 }
 export interface GetVideoFormatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Video format ID. */
   id: number;
   /** User profile ID associated with this request. */
@@ -4913,22 +5047,32 @@ export interface VideoFormat {
   targetBitRate?: number | undefined;
 }
 export interface InsertAccountUserProfilesRequest extends AccountUserProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertAdsRequest extends Ad {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertAdvertiserGroupsRequest extends AdvertiserGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertAdvertiserLandingPagesRequest extends LandingPage {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertAdvertisersRequest extends Advertiser {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -4946,6 +5090,8 @@ export interface BillingAssignment {
   campaignId?: string | undefined;
 }
 export interface InsertBillingAssignmentsRequest extends BillingAssignment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Billing profile ID of this billing assignment. */
   billingProfileId: string;
   /** User profile ID associated with this request. */
@@ -4959,16 +5105,22 @@ export interface CampaignCreativeAssociation {
   creativeId?: string | undefined;
 }
 export interface InsertCampaignCreativeAssociationsRequest extends CampaignCreativeAssociation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Campaign ID in this association. */
   campaignId: string;
 }
 export interface InsertCampaignsRequest extends Campaign {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertContentCategoriesRequest extends ContentCategory {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5098,6 +5250,8 @@ export interface CreativeAssetMetadata {
   warnedValidationRules?: CreativeAssetMetadataWarnedValidationRulesItemEnumList | undefined;
 }
 export interface InsertCreativeAssetsRequest extends CreativeAssetMetadata {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Advertiser ID of this creative. This is a required field. */
@@ -5108,24 +5262,34 @@ export interface InsertCreativeAssetsRequest extends CreativeAssetMetadata {
   mediaContentType?: string | undefined;
 }
 export interface InsertCreativeFieldsRequest extends CreativeField {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertCreativeFieldValuesRequest extends CreativeFieldValue {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Creative field ID for this creative field value. */
   creativeFieldId: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertCreativeGroupsRequest extends CreativeGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertCreativesRequest extends Creative {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertDirectorySitesRequest extends DirectorySite {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5136,8 +5300,14 @@ export interface DynamicFeedsInsertRequest {
   /** Required. Dynamic feed to insert. */
   dynamicFeed?: DynamicFeed | undefined;
 }
-export interface InsertDynamicFeedsRequest extends DynamicFeedsInsertRequest {}
-export interface InsertDynamicProfilesRequest extends DynamicProfile {}
+export interface InsertDynamicFeedsRequest extends DynamicFeedsInsertRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertDynamicProfilesRequest extends DynamicProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DynamicTargetingKeyObjectTypeEnum =
   | "OBJECT_ADVERTISER"
   | "OBJECT_AD"
@@ -5155,46 +5325,68 @@ export interface DynamicTargetingKey {
   objectId?: string | undefined;
 }
 export interface InsertDynamicTargetingKeysRequest extends DynamicTargetingKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertEventTagsRequest extends EventTag {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertFloodlightActivitiesRequest extends FloodlightActivity {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertFloodlightActivityGroupsRequest extends FloodlightActivityGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertPlacementGroupsRequest extends PlacementGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertPlacementsRequest extends Placement {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertPlacementStrategiesRequest extends PlacementStrategy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertRemarketingListsRequest extends RemarketingList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertReportsRequest extends Report {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
 }
 export interface InsertSitesRequest extends Site {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertSizesRequest extends Size {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5208,6 +5400,8 @@ export interface DfareportingStudioCreativeAssetsInsertRequest {
   studioAdvertiserId?: string | undefined;
 }
 export interface InsertStudioCreativeAssetsRequest extends DfareportingStudioCreativeAssetsInsertRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 1073741824 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -5255,20 +5449,31 @@ export interface StudioCreativeAssetsResponse {
   /** The list of studio creative assets. */
   assets?: StudioCreativeAssetList | undefined;
 }
-export interface InsertStudioCreativesRequest extends StudioCreative {}
+export interface InsertStudioCreativesRequest extends StudioCreative {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface InsertSubaccountsRequest extends Subaccount {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertTargetingTemplatesRequest extends TargetingTemplate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertUserRolesRequest extends UserRole {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface ListAccountPermissionGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5281,6 +5486,8 @@ export interface AccountPermissionGroupsListResponse {
   kind?: string | undefined;
 }
 export interface ListAccountPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5295,6 +5502,8 @@ export interface AccountPermissionsListResponse {
 export type ListAccountsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListAccountsSortFieldEnum = "ID" | "NAME";
 export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Select only accounts with these IDs. */
@@ -5325,6 +5534,8 @@ export interface AccountsListResponse {
 export type ListAccountUserProfilesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListAccountUserProfilesSortFieldEnum = "ID" | "NAME";
 export interface ListAccountUserProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListAccountUserProfilesSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
@@ -5373,6 +5584,8 @@ export type ListAdsTypeEnum =
   | "AD_SERVING_BRAND_SAFE_AD";
 export type ListAdsTypeEnumList = Array<ListAdsTypeEnum | (string & {})>;
 export interface ListAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. */
   sortField?: ListAdsSortFieldEnum | (string & {}) | undefined;
   /** Value of the nextPageToken from the previous result page. */
@@ -5435,6 +5648,8 @@ export interface AdsListResponse {
 export type ListAdvertiserGroupsSortFieldEnum = "ID" | "NAME";
 export type ListAdvertiserGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListAdvertiserGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Maximum number of results to return. */
@@ -5461,6 +5676,8 @@ export interface AdvertiserGroupsListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAdvertiserInvoicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Advertiser ID of this invoice. */
   advertiserId: string;
   /** User profile ID associated with this request. */
@@ -5542,6 +5759,8 @@ export interface AdvertiserInvoicesListResponse {
 export type ListAdvertiserLandingPagesSortFieldEnum = "ID" | "NAME";
 export type ListAdvertiserLandingPagesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListAdvertiserLandingPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. */
   sortField?: ListAdvertiserLandingPagesSortFieldEnum | (string & {}) | undefined;
   /** Maximum number of results to return. */
@@ -5579,6 +5798,8 @@ export type ListAdvertisersSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListAdvertisersSortFieldEnum = "ID" | "NAME";
 export type ListAdvertisersStatusEnum = "APPROVED" | "ON_HOLD";
 export interface ListAdvertisersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only advertisers with these advertiser group IDs. */
   advertiserGroupIds?: StringList | undefined;
   /** Maximum number of results to return. */
@@ -5617,6 +5838,8 @@ export interface AdvertisersListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBillingAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Billing profile ID of this billing assignment. */
   billingProfileId: string;
   /** User profile ID associated with this request. */
@@ -5637,6 +5860,8 @@ export type ListBillingProfilesStatusEnumList = Array<
 >;
 export type ListBillingProfilesSortFieldEnum = "ID" | "NAME";
 export interface ListBillingProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Select only billing profile which is suggested for the currency_code & subaccount_id using the Billing Suggestion API. */
@@ -5671,6 +5896,8 @@ export interface BillingProfilesListResponse {
   kind?: string | undefined;
 }
 export interface ListBillingRatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Billing profile ID of this billing rate. */
@@ -5750,6 +5977,8 @@ export interface BillingRatesListResponse {
   kind?: string | undefined;
 }
 export interface ListBrowsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5762,6 +5991,8 @@ export interface BrowsersListResponse {
 }
 export type ListCampaignCreativeAssociationsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListCampaignCreativeAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Campaign ID in this association. */
@@ -5786,6 +6017,8 @@ export interface CampaignCreativeAssociationsListResponse {
 export type ListCampaignsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListCampaignsSortFieldEnum = "ID" | "NAME";
 export interface ListCampaignsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Select only campaigns that have overridden this event tag ID. */
@@ -5888,6 +6121,8 @@ export type ListChangeLogsObjectTypeEnum =
   | "OBJECT_CONVERSION_DOMAIN"
   | "OBJECT_ACCOUNT_CONVERSION_DOMAIN";
 export interface ListChangeLogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only change logs whose change time is after the specified minChangeTime.The time should be formatted as an RFC3339 date/time string. For example, for 10:54 PM on July 18th, 2015, in the America/New York time zone, the format is "2015-07-18T22:54:00-04:00". In other words, the year, month, day, the letter T, the hour (24-hour clock system), minute, second, and then the time zone offset. */
   minChangeTime?: string | undefined;
   /** Maximum number of results to return. */
@@ -5922,6 +6157,8 @@ export interface ChangeLogsListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only cities from these countries. */
   countryDartIds?: StringList | undefined;
   /** Select only cities with names starting with this prefix. */
@@ -5941,6 +6178,8 @@ export interface CitiesListResponse {
   cities?: CityList | undefined;
 }
 export interface ListConnectionTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5954,6 +6193,8 @@ export interface ConnectionTypesListResponse {
 export type ListContentCategoriesSortFieldEnum = "ID" | "NAME";
 export type ListContentCategoriesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListContentCategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only content categories with these IDs. */
   ids?: StringList | undefined;
   /** Maximum number of results to return. */
@@ -5980,6 +6221,8 @@ export interface ContentCategoriesListResponse {
   contentCategories?: ContentCategoryList | undefined;
 }
 export interface ListCountriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5993,6 +6236,8 @@ export interface CountriesListResponse {
 export type ListCreativeFieldsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListCreativeFieldsSortFieldEnum = "ID" | "NAME";
 export interface ListCreativeFieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListCreativeFieldsSortOrderEnum | (string & {}) | undefined;
   /** Select only creative fields that belong to these advertisers. */
@@ -6023,6 +6268,8 @@ export interface CreativeFieldsListResponse {
 export type ListCreativeFieldValuesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListCreativeFieldValuesSortFieldEnum = "ID" | "VALUE";
 export interface ListCreativeFieldValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListCreativeFieldValuesSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
@@ -6053,6 +6300,8 @@ export interface CreativeFieldValuesListResponse {
 export type ListCreativeGroupsSortFieldEnum = "ID" | "NAME";
 export type ListCreativeGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListCreativeGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only creative groups that belong to this subgroup. */
   groupNumber?: number | undefined;
   /** Select only creative groups with these IDs. */
@@ -6112,6 +6361,8 @@ export type ListCreativesTypesEnum =
   | "INSTREAM_AUDIO";
 export type ListCreativesTypesEnumList = Array<ListCreativesTypesEnum | (string & {})>;
 export interface ListCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Select only creatives with these IDs. */
@@ -6160,6 +6411,8 @@ export interface CreativesListResponse {
 export type ListDirectorySitesSortFieldEnum = "ID" | "NAME";
 export type ListDirectorySitesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListDirectorySitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only directory sites with these IDs. */
   ids?: StringList | undefined;
   /** Value of the nextPageToken from the previous result page. */
@@ -6201,6 +6454,8 @@ export type ListDynamicTargetingKeysObjectTypeEnum =
   | "OBJECT_CREATIVE"
   | "OBJECT_PLACEMENT";
 export interface ListDynamicTargetingKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Select only dynamic targeting keys with this object type. */
@@ -6230,6 +6485,8 @@ export type ListEventTagsEventTagTypesEnumList = Array<
   ListEventTagsEventTagTypesEnum | (string & {})
 >;
 export interface ListEventTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only event tags that belong to this advertiser. */
   advertiserId?: string | undefined;
   /** Order of sorted results. */
@@ -6265,6 +6522,8 @@ export type ListFilesSortFieldEnum = "ID" | "LAST_MODIFIED_TIME";
 export type ListFilesScopeEnum = "ALL" | "MINE" | "SHARED_WITH_ME";
 export type ListFilesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The field by which to sort the list. */
   sortField?: ListFilesSortFieldEnum | (string & {}) | undefined;
   /** The value of the nextToken from the previous result page. */
@@ -6294,6 +6553,8 @@ export type ListFloodlightActivitiesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListFloodlightActivitiesFloodlightActivityGroupTypeEnum = "COUNTER" | "SALE";
 export type ListFloodlightActivitiesSortFieldEnum = "ID" | "NAME";
 export interface ListFloodlightActivitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListFloodlightActivitiesSortOrderEnum | (string & {}) | undefined;
   /** Select only floodlight activities with the specified floodlight activity group type. */
@@ -6340,6 +6601,8 @@ export type ListFloodlightActivityGroupsTypeEnum = "COUNTER" | "SALE";
 export type ListFloodlightActivityGroupsSortFieldEnum = "ID" | "NAME";
 export type ListFloodlightActivityGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListFloodlightActivityGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "floodlightactivitygroup*2015" will return objects with names like "floodlightactivitygroup June 2015", "floodlightactivitygroup April 2015", or simply "floodlightactivitygroup 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "floodlightactivitygroup" will match objects with name "my floodlightactivitygroup activity", "floodlightactivitygroup 2015", or simply "floodlightactivitygroup". */
   searchString?: string | undefined;
   /** Select only floodlight activity groups with the specified floodlight activity group type. */
@@ -6372,6 +6635,8 @@ export interface FloodlightActivityGroupsListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListFloodlightConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Set of IDs of floodlight configurations to retrieve. Required field; otherwise an empty list will be returned. */
@@ -6386,6 +6651,8 @@ export interface FloodlightConfigurationsListResponse {
   kind?: string | undefined;
 }
 export interface ListLanguagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6397,6 +6664,8 @@ export interface LanguagesListResponse {
   kind?: string | undefined;
 }
 export interface ListMetrosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6423,6 +6692,8 @@ export type ListMobileAppsDirectoriesEnumList = Array<
   ListMobileAppsDirectoriesEnum | (string & {})
 >;
 export interface ListMobileAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** User profile ID associated with this request. */
@@ -6447,6 +6718,8 @@ export interface MobileAppsListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListMobileCarriersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6458,6 +6731,8 @@ export interface MobileCarriersListResponse {
   mobileCarriers?: MobileCarrierList | undefined;
 }
 export interface ListOperatingSystemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6469,6 +6744,8 @@ export interface OperatingSystemsListResponse {
   operatingSystems?: OperatingSystemList | undefined;
 }
 export interface ListOperatingSystemVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6502,6 +6779,8 @@ export type ListPlacementGroupsActiveStatusEnumList = Array<
 export type ListPlacementGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListPlacementGroupsSortFieldEnum = "ID" | "NAME";
 export interface ListPlacementGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only placement groups that are associated with these content categories. */
   contentCategoryIds?: StringList | undefined;
   /** Select only placement groups belonging with this group type. A package is a simple group of placements that acts as a single pricing point for a group of tags. A roadblock is a group of placements that not only acts as a single pricing point but also assumes that all the tags in it will be served at the same time. A roadblock requires one of its assigned placements to be marked as primary for reporting. */
@@ -6586,6 +6865,8 @@ export type ListPlacementsPricingTypesEnumList = Array<
   ListPlacementsPricingTypesEnum | (string & {})
 >;
 export interface ListPlacementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListPlacementsSortOrderEnum | (string & {}) | undefined;
   /** Select only placements or placement groups whose start date is on or after the specified minStartDate. The date should be formatted as "yyyy-MM-dd". */
@@ -6646,6 +6927,8 @@ export interface PlacementsListResponse {
 export type ListPlacementStrategiesSortFieldEnum = "ID" | "NAME";
 export type ListPlacementStrategiesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListPlacementStrategiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "placementstrategy*2015" will return objects with names like "placementstrategy June 2015", "placementstrategy April 2015", or simply "placementstrategy 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "placementstrategy" will match objects with name "my placementstrategy", "placementstrategy 2015", or simply "placementstrategy". */
@@ -6672,6 +6955,8 @@ export interface PlacementStrategiesListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListPlatformTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6683,6 +6968,8 @@ export interface PlatformTypesListResponse {
   kind?: string | undefined;
 }
 export interface ListPostalCodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6694,6 +6981,8 @@ export interface PostalCodesListResponse {
   kind?: string | undefined;
 }
 export interface ListRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6707,6 +6996,8 @@ export interface RegionsListResponse {
 export type ListRemarketingListsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListRemarketingListsSortFieldEnum = "ID" | "NAME";
 export interface ListRemarketingListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only active or only inactive remarketing lists. */
   active?: boolean | undefined;
   /** Required. Select only remarketing lists owned by this advertiser. */
@@ -6740,6 +7031,8 @@ export type ListReportsSortFieldEnum = "ID" | "LAST_MODIFIED_TIME" | "NAME";
 export type ListReportsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListReportsScopeEnum = "ALL" | "MINE";
 export interface ListReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The value of the nextToken from the previous result page. */
   pageToken?: string | undefined;
   /** The field by which to sort the list. */
@@ -6768,6 +7061,8 @@ export interface ReportList {
 export type ListReportsFilesSortFieldEnum = "ID" | "LAST_MODIFIED_TIME";
 export type ListReportsFilesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListReportsFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The value of the nextToken from the previous result page. */
   pageToken?: string | undefined;
   /** The field by which to sort the list. */
@@ -6784,6 +7079,8 @@ export interface ListReportsFilesRequest {
 export type ListSitesSortFieldEnum = "ID" | "NAME";
 export type ListSitesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows searching for objects by name, ID or keyName. Wildcards (*) are allowed. For example, "site*2015" will return objects with names like "site June 2015", "site April 2015", or simply "site 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "site" will match objects with name "my site", "site 2015", or simply "site". */
   searchString?: string | undefined;
   /** Select only sites that accept publisher paid placements. */
@@ -6828,6 +7125,8 @@ export interface SitesListResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSizesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only IAB standard sizes. */
   iabStandard?: boolean | undefined;
   /** Select only sizes with these IDs. */
@@ -6849,6 +7148,8 @@ export interface SizesListResponse {
 export type ListSubaccountsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListSubaccountsSortFieldEnum = "ID" | "NAME";
 export interface ListSubaccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListSubaccountsSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
@@ -6877,6 +7178,8 @@ export interface SubaccountsListResponse {
 export type ListTargetableRemarketingListsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListTargetableRemarketingListsSortFieldEnum = "ID" | "NAME";
 export interface ListTargetableRemarketingListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Select only targetable remarketing lists targetable by these advertisers. */
   advertiserId: string;
   /** User profile ID associated with this request. */
@@ -6907,6 +7210,8 @@ export interface TargetableRemarketingListsListResponse {
 export type ListTargetingTemplatesSortFieldEnum = "ID" | "NAME";
 export type ListTargetingTemplatesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListTargetingTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "template*2015" will return objects with names like "template June 2015", "template April 2015", or simply "template 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "template" will match objects with name "my template", "template 2015", or simply "template". */
@@ -6946,6 +7251,8 @@ export type ListTvCampaignSummariesTvDataProviderEnum =
   | "COMSCORE_CA"
   | "SAMBA_AU";
 export interface ListTvCampaignSummariesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. User profile ID associated with this request. */
   profileId: string;
   /** Required. Account ID associated with this request. */
@@ -6992,7 +7299,10 @@ export interface TvCampaignSummariesListResponse {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#tvCampaignSummariesListResponse". */
   kind?: string | undefined;
 }
-export interface ListUserProfilesRequest {}
+export interface ListUserProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type UserProfileList_ = Array<UserProfile>;
 /** Represents the list of user profiles. */
 export interface UserProfileList {
@@ -7004,6 +7314,8 @@ export interface UserProfileList {
   etag?: string | undefined;
 }
 export interface ListUserRolePermissionGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -7016,6 +7328,8 @@ export interface UserRolePermissionGroupsListResponse {
   kind?: string | undefined;
 }
 export interface ListUserRolePermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only user role permissions with these IDs. */
   ids?: StringList | undefined;
   /** User profile ID associated with this request. */
@@ -7031,6 +7345,8 @@ export interface UserRolePermissionsListResponse {
 export type ListUserRolesSortFieldEnum = "ID" | "NAME";
 export type ListUserRolesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListUserRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. */
   sortField?: ListUserRolesSortFieldEnum | (string & {}) | undefined;
   /** Value of the nextPageToken from the previous result page. */
@@ -7061,6 +7377,8 @@ export interface UserRolesListResponse {
   kind?: string | undefined;
 }
 export interface ListVideoFormatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -7073,60 +7391,80 @@ export interface VideoFormatsListResponse {
   kind?: string | undefined;
 }
 export interface PatchAccountsRequest extends Omit<Account, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. Account ID. */
   id: string;
 }
 export interface PatchAccountUserProfilesRequest extends Omit<AccountUserProfile, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. AccountUserProfile ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchAdsRequest extends Omit<Ad, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. RemarketingList ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchAdvertiserGroupsRequest extends Omit<AdvertiserGroup, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Advertiser Group ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchAdvertiserLandingPagesRequest extends Omit<LandingPage, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Landing Page ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchAdvertisersRequest extends Omit<Advertiser, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Advertiser ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchCampaignsRequest extends Omit<Campaign, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. Campaign ID. */
   id: string;
 }
 export interface PatchContentCategoriesRequest extends Omit<ContentCategory, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ContentCategory ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchCreativeFieldsRequest extends Omit<CreativeField, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** CreativeField ID. */
   id: string;
 }
 export interface PatchCreativeFieldValuesRequest extends Omit<CreativeFieldValue, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** CreativeFieldValue ID. */
@@ -7135,101 +7473,135 @@ export interface PatchCreativeFieldValuesRequest extends Omit<CreativeFieldValue
   creativeFieldId: string;
 }
 export interface PatchCreativeGroupsRequest extends Omit<CreativeGroup, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. Creative Group ID. */
   id: string;
 }
 export interface PatchCreativesRequest extends Omit<Creative, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Creative ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchEventTagsRequest extends Omit<EventTag, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. EventTag ID. */
   id: string;
 }
 export interface PatchFloodlightActivitiesRequest extends Omit<FloodlightActivity, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. EventTag ID. */
   id: string;
 }
 export interface PatchFloodlightActivityGroupsRequest extends Omit<FloodlightActivityGroup, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. EventTag ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchFloodlightConfigurationsRequest extends Omit<FloodlightConfiguration, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. EventTag ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchPlacementGroupsRequest extends Omit<PlacementGroup, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Placement ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchPlacementsRequest extends Omit<Placement, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. Placement ID. */
   id: string;
 }
 export interface PatchPlacementStrategiesRequest extends Omit<PlacementStrategy, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. PlacementStrategy ID. */
   id: string;
 }
 export interface PatchRemarketingListsRequest extends Omit<RemarketingList, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. RemarketingList ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchRemarketingListSharesRequest extends RemarketingListShare {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. RemarketingList ID. */
   id: string;
 }
 export interface PatchSitesRequest extends Omit<Site, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. Site ID. */
   id: string;
 }
 export interface PatchSubaccountsRequest extends Omit<Subaccount, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Subaccount ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchTargetingTemplatesRequest extends Omit<TargetingTemplate, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. RemarketingList ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchUserRolesRequest extends Omit<UserRole, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. UserRole ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PublishDynamicProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic profile ID. */
   dynamicProfileId: string;
 }
 export interface PublishDynamicProfilesResponse {}
 export interface PublishStudioCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Studio creative ID. */
   studioCreativeId: string;
 }
@@ -7256,6 +7628,8 @@ export interface DimensionValueRequest {
   dimensionName?: string | undefined;
 }
 export interface QueryDimensionValuesRequest extends DimensionValueRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** The Campaign Manager 360 user profile ID. */
@@ -7301,6 +7675,8 @@ export interface ReportDataQueryRequest {
   pageToken?: string | undefined;
 }
 export interface QueryReportDataRequest extends ReportDataQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Campaign Manager 360 user profile ID. */
   profileId: string;
 }
@@ -7331,6 +7707,8 @@ export interface ReportDataResponse {
   totalRow?: ReportDataRow | undefined;
 }
 export interface QueryReportsCompatibleFieldsRequest extends Report {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
 }
@@ -7444,10 +7822,14 @@ export interface CompatibleFields {
   kind?: string | undefined;
 }
 export interface RetransformDynamicFeedsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic feed ID. */
   dynamicFeedId: string;
 }
 export interface RunReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the report. */
   reportId: string;
   /** The Campaign Manager 360 user profile ID. */
@@ -7456,116 +7838,176 @@ export interface RunReportsRequest {
   synchronous?: boolean | undefined;
 }
 export interface UpdateAccountsRequest extends Account {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAccountUserProfilesRequest extends AccountUserProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAdsRequest extends Ad {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAdvertiserGroupsRequest extends AdvertiserGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAdvertiserLandingPagesRequest extends LandingPage {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAdvertisersRequest extends Advertiser {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateBillingProfilesRequest extends BillingProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateCampaignsRequest extends Campaign {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateContentCategoriesRequest extends ContentCategory {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateCreativeFieldsRequest extends CreativeField {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateCreativeFieldValuesRequest extends CreativeFieldValue {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Creative field ID for this creative field value. */
   creativeFieldId: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateCreativeGroupsRequest extends CreativeGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateCreativesRequest extends Creative {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
-export interface UpdateDynamicFeedsRequest extends DynamicFeed {}
-export interface UpdateDynamicProfilesRequest extends DynamicProfile {}
+export interface UpdateDynamicFeedsRequest extends DynamicFeed {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface UpdateDynamicProfilesRequest extends DynamicProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface UpdateEventTagsRequest extends EventTag {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateFloodlightActivitiesRequest extends FloodlightActivity {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateFloodlightActivityGroupsRequest extends FloodlightActivityGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateFloodlightConfigurationsRequest extends FloodlightConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdatePlacementGroupsRequest extends PlacementGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdatePlacementsRequest extends Placement {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdatePlacementStrategiesRequest extends PlacementStrategy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateRemarketingListsRequest extends RemarketingList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateRemarketingListSharesRequest extends RemarketingListShare {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateReportsRequest extends Report {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
   /** The ID of the report. */
   reportId: string;
 }
 export interface UpdateSitesRequest extends Site {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateSubaccountsRequest extends Subaccount {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateTargetingTemplatesRequest extends TargetingTemplate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateUserRolesRequest extends UserRole {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -12249,6 +12691,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           creativeFieldId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
@@ -12277,6 +12720,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
           }),
@@ -12329,7 +12773,12 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(7937, __c248, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(7937, __c248, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "studio/creatives",
@@ -12346,6 +12795,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(8000, __c250, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12365,6 +12815,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(8128, __c254, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12384,6 +12835,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(8480, __c265, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12401,6 +12853,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12426,6 +12879,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12451,6 +12905,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
@@ -12484,6 +12939,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           searchString: S.optional(S.String.pipe(T.Query())),
@@ -12519,6 +12975,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
@@ -12568,6 +13025,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Query()),
           objectType: S.String.pipe(T.Query()),
           objectId: S.String.pipe(T.Label()),
@@ -12587,6 +13045,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
@@ -12619,6 +13078,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -12684,6 +13144,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
@@ -12720,6 +13181,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserGroupIds: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
@@ -12758,6 +13220,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           billingProfileId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -12784,6 +13247,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           onlySuggestion: S.optional(S.Boolean.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
@@ -12820,6 +13284,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           billingProfileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -12871,6 +13336,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12894,6 +13360,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           campaignId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -12924,6 +13391,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           overriddenEventTagId: S.optional(S.String.pipe(T.Query())),
           advertiserIds: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
@@ -12963,6 +13431,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -12980,6 +13449,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           minChangeTime: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
@@ -13016,6 +13486,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           countryDartIds: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           namePrefix: S.optional(S.String.pipe(T.Query())),
           dartIds: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
@@ -13043,6 +13514,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13066,6 +13538,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -13098,6 +13571,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13121,6 +13595,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           advertiserIds: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
@@ -13154,6 +13629,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           searchString: S.optional(S.String.pipe(T.Query())),
@@ -13187,6 +13663,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupNumber: S.optional(S.Number.pipe(T.Query())),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -13221,6 +13698,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
@@ -13263,6 +13741,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
@@ -13300,6 +13779,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -13317,6 +13797,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           objectType: S.optional(S.String.pipe(T.Query())),
           objectId: S.optional(S.String.pipe(T.Query())),
@@ -13346,6 +13827,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           definitionsOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -13381,6 +13863,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           scope: S.optional(S.String.pipe(T.Query())),
@@ -13417,6 +13900,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           floodlightActivityGroupType: S.optional(S.String.pipe(T.Query())),
           floodlightActivityGroupName: S.optional(S.String.pipe(T.Query())),
@@ -13456,6 +13940,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -13491,6 +13976,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
         }).pipe(
@@ -13517,6 +14003,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13540,6 +14027,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13563,6 +14051,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
@@ -13594,6 +14083,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13617,6 +14107,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -13634,6 +14125,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13657,6 +14149,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13680,6 +14173,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           contentCategoryIds: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           placementGroupType: S.optional(S.String.pipe(T.Query())),
           pricingTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
@@ -13725,6 +14219,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           minStartDate: S.optional(S.String.pipe(T.Query())),
           placementStrategyIds: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
@@ -13773,6 +14268,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
@@ -13805,6 +14301,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13828,6 +14325,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13851,6 +14349,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13874,6 +14373,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Query()),
           sortOrder: S.optional(S.String.pipe(T.Query())),
@@ -13908,6 +14408,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
@@ -13940,6 +14441,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -13957,6 +14459,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
@@ -13978,6 +14481,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           acceptsPublisherPaidPlacements: S.optional(S.Boolean.pipe(T.Query())),
           acceptsInterstitialPlacements: S.optional(S.Boolean.pipe(T.Query())),
@@ -14019,6 +14523,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           iabStandard: S.optional(S.Boolean.pipe(T.Query())),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           width: S.optional(S.Number.pipe(T.Query())),
@@ -14046,6 +14551,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           searchString: S.optional(S.String.pipe(T.Query())),
@@ -14078,6 +14584,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Query()),
           profileId: S.String.pipe(T.Label()),
           active: S.optional(S.Boolean.pipe(T.Query())),
@@ -14111,6 +14618,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
@@ -14144,6 +14652,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           accountId: S.optional(S.String.pipe(T.Query())),
           tvDataProvider: S.optional(S.String.pipe(T.Query())),
@@ -14186,7 +14695,9 @@ function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "userprofiles",
@@ -14211,6 +14722,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14234,6 +14746,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -14258,6 +14771,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -14275,6 +14789,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -14309,6 +14824,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14336,6 +14852,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(4513, __c141, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14356,6 +14873,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(4609, __c144, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14376,6 +14894,7 @@ function __c72(j: number): any {
         S.Extend(
           __S(5486, __c171, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14396,6 +14915,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(5536, __c173, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14416,6 +14936,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(5634, __c176, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14436,6 +14957,7 @@ function __c75(j: number): any {
         S.Extend(
           __S(5697, __c178, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14456,6 +14978,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(5834, __c182, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14476,6 +14999,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(5984, __c187, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14494,6 +15018,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicProfileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14518,6 +15043,7 @@ function __c79(j: number): any {
         S.Extend(
           __S(6080, __c190, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14538,6 +15064,7 @@ function __c80(j: number): any {
         S.Extend(
           __S(6144, __c192, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
             creativeFieldId: S.String.pipe(T.Label()),
@@ -14559,6 +15086,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(6208, __c194, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14579,6 +15107,7 @@ function __c82(j: number): any {
         S.Extend(
           __S(6410, __c200, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14599,6 +15128,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(6656, __c208, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14619,6 +15149,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(6820, __c213, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14639,6 +15170,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(6880, __c215, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14659,6 +15191,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(6952, __c217, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14679,6 +15212,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(7264, __c227, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14699,6 +15233,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(7368, __c230, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14717,6 +15252,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           floodlightActivityId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -14744,6 +15280,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(7424, __c232, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14764,6 +15301,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(7557, __c236, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14784,6 +15322,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(7616, __c238, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14804,6 +15343,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(7846, __c245, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14824,6 +15364,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(8000, __c250, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14844,6 +15385,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(8128, __c254, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14864,6 +15406,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(8480, __c265, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14882,6 +15425,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicProfileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14898,6 +15442,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           studioCreativeId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14936,6 +15481,7 @@ function __c99(j: number): any {
         S.Extend(
           __S(3170, __c99, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             maxResults: S.optional(S.Number.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             pageToken: S.optional(S.String.pipe(T.Query())),
@@ -14964,6 +15510,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "tagProperties.tcfGdprMacrosIncluded": S.optional(S.Boolean.pipe(T.Query())),
           placementIds: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
           tagFormats: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
@@ -15043,6 +15590,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3266, __c102, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15081,6 +15629,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(7727, __c241, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15187,6 +15736,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicFeedId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15203,6 +15753,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
           synchronous: S.optional(S.Boolean.pipe(T.Query())),
@@ -15223,6 +15774,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(4513, __c141, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15242,6 +15794,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(4609, __c144, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15261,6 +15814,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(5486, __c171, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15280,6 +15834,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(5536, __c173, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15299,6 +15854,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(5634, __c176, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15318,6 +15874,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(5697, __c178, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15335,6 +15892,7 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           summaryAccountId: S.String.pipe(T.Label()),
         }).pipe(
@@ -15364,6 +15922,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(5760, __c180, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15383,6 +15942,7 @@ function __c114(j: number): any {
         S.Extend(
           __S(5834, __c182, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15402,6 +15962,7 @@ function __c115(j: number): any {
         S.Extend(
           __S(5984, __c187, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15421,6 +15982,7 @@ function __c116(j: number): any {
         S.Extend(
           __S(6080, __c190, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15440,6 +16002,7 @@ function __c117(j: number): any {
         S.Extend(
           __S(6144, __c192, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             creativeFieldId: S.String.pipe(T.Label()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -15460,6 +16023,7 @@ function __c118(j: number): any {
         S.Extend(
           __S(6208, __c194, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15479,6 +16043,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(6410, __c200, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15495,7 +16060,12 @@ function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(6540, __c204, 12), S.Struct({})).pipe(
+        S.Extend(
+          __S(6540, __c204, 12),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "PUT",
             uri: "studio/dynamicFeeds",
@@ -15509,7 +16079,12 @@ function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(6609, __c206, 17), S.Struct({})).pipe(
+        S.Extend(
+          __S(6609, __c206, 17),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "PUT",
             uri: "studio/dynamicProfiles",
@@ -15526,6 +16101,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(6656, __c208, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15543,6 +16119,7 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -15574,6 +16151,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(6820, __c213, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15593,6 +16171,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(6880, __c215, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15612,6 +16191,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(6952, __c217, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15631,6 +16211,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(7264, __c227, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15650,6 +16231,7 @@ function __c129(j: number): any {
         S.Extend(
           __S(7368, __c230, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15669,6 +16251,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(7424, __c232, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15688,6 +16271,7 @@ function __c131(j: number): any {
         S.Extend(
           __S(7557, __c236, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15707,6 +16291,7 @@ function __c132(j: number): any {
         S.Extend(
           __S(7616, __c238, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15726,6 +16311,7 @@ function __c133(j: number): any {
         S.Extend(
           __S(7727, __c241, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             reportId: S.String.pipe(T.Label()),
           }),
@@ -15746,6 +16332,7 @@ function __c134(j: number): any {
         S.Extend(
           __S(7846, __c245, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15763,6 +16350,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -15797,6 +16385,7 @@ function __c137(j: number): any {
         S.Extend(
           __S(8000, __c250, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15816,6 +16405,7 @@ function __c138(j: number): any {
         S.Extend(
           __S(8128, __c254, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15835,6 +16425,7 @@ function __c139(j: number): any {
         S.Extend(
           __S(8480, __c265, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15852,6 +16443,7 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -15916,6 +16508,7 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -15966,6 +16559,7 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16482,6 +17076,7 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -16512,6 +17107,7 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -16571,6 +17167,7 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -16622,6 +17219,7 @@ function __c179(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16661,6 +17259,7 @@ function __c181(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16770,6 +17369,7 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16810,6 +17410,7 @@ function __c185(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16827,6 +17428,7 @@ function __c186(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -16857,6 +17459,7 @@ function __c188(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dartId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -16874,6 +17477,7 @@ function __c189(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16907,6 +17511,7 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           creativeFieldId: S.String.pipe(T.Label()),
@@ -16937,6 +17542,7 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16971,6 +17577,7 @@ function __c195(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17274,6 +17881,7 @@ function __c201(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17328,6 +17936,7 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicFeedId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17464,6 +18073,7 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicProfileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17605,6 +18215,7 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -17649,6 +18260,7 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           reportId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17705,6 +18317,7 @@ function __c212(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -17784,6 +18397,7 @@ function __c214(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -17822,6 +18436,7 @@ function __c216(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17916,6 +18531,7 @@ function __c218(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -17933,6 +18549,7 @@ function __c219(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -17950,6 +18567,7 @@ function __c220(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dartId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17977,6 +18595,7 @@ function __c221(j: number): any {
         S.Extend(
           __S(7072, __c221, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18122,6 +18741,7 @@ function __c224(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -18139,6 +18759,7 @@ function __c225(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18220,6 +18841,7 @@ function __c228(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18382,6 +19004,7 @@ function __c231(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -18412,6 +19035,7 @@ function __c233(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -18429,6 +19053,7 @@ function __c234(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           code: S.String.pipe(T.Label()),
         }).pipe(
@@ -18446,6 +19071,7 @@ function __c235(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18516,6 +19142,7 @@ function __c237(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           remarketingListId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18546,6 +19173,7 @@ function __c239(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18733,6 +19361,7 @@ function __c242(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
           fileId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
@@ -18761,6 +19390,7 @@ function __c243(j: number): any {
         S.Extend(
           __S(7776, __c243, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18786,6 +19416,7 @@ function __c244(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -18883,6 +19514,7 @@ function __c246(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -18900,6 +19532,7 @@ function __c247(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           studioCreativeId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -18945,6 +19578,7 @@ function __c249(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18976,6 +19610,7 @@ function __c251(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19014,6 +19649,7 @@ function __c253(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19054,6 +19690,7 @@ function __c255(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tvDataProvider: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           accountId: S.optional(S.String.pipe(T.Query())),
@@ -19092,6 +19729,7 @@ function __c256(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -19125,6 +19763,7 @@ function __c258(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -19142,6 +19781,7 @@ function __c259(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -19173,6 +19813,7 @@ function __c261(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -19198,6 +19839,7 @@ function __c263(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19238,6 +19880,7 @@ function __c266(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.Number.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19271,6 +19914,7 @@ function __c268(j: number): any {
         S.Extend(
           __S(4609, __c144, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19290,6 +19934,7 @@ function __c269(j: number): any {
         S.Extend(
           __S(5486, __c171, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19309,6 +19954,7 @@ function __c270(j: number): any {
         S.Extend(
           __S(5536, __c173, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19328,6 +19974,7 @@ function __c271(j: number): any {
         S.Extend(
           __S(5634, __c176, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19347,6 +19994,7 @@ function __c272(j: number): any {
         S.Extend(
           __S(5697, __c178, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19366,6 +20014,7 @@ function __c273(j: number): any {
         S.Extend(
           __S(8768, __c274, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             billingProfileId: S.String.pipe(T.Label()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -19400,6 +20049,7 @@ function __c275(j: number): any {
         S.Extend(
           __S(8832, __c276, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             campaignId: S.String.pipe(T.Label()),
           }),
@@ -19431,6 +20081,7 @@ function __c277(j: number): any {
         S.Extend(
           __S(5834, __c182, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19448,6 +20099,7 @@ function __c278(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19467,6 +20119,7 @@ function __c279(j: number): any {
         S.Extend(
           __S(5984, __c187, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19502,6 +20155,7 @@ function __c280(j: number): any {
         S.Extend(
           __S(8960, __c280, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             advertiserId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
@@ -19529,6 +20183,7 @@ function __c281(j: number): any {
         S.Extend(
           __S(6080, __c190, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19548,6 +20203,7 @@ function __c282(j: number): any {
         S.Extend(
           __S(6144, __c192, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             creativeFieldId: S.String.pipe(T.Label()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -19568,6 +20224,7 @@ function __c283(j: number): any {
         S.Extend(
           __S(6208, __c194, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19587,6 +20244,7 @@ function __c284(j: number): any {
         S.Extend(
           __S(6410, __c200, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19606,6 +20264,7 @@ function __c285(j: number): any {
         S.Extend(
           __S(6466, __c202, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19629,7 +20288,12 @@ function __c286(j: number): any {
       ).annotate({ identifier: "DynamicFeedsInsertRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(9152, __c286, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(9152, __c286, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "studio/dynamicFeeds",
@@ -19643,7 +20307,12 @@ function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(6609, __c206, 17), S.Struct({})).pipe(
+        S.Extend(
+          __S(6609, __c206, 17),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "studio/dynamicProfiles",
@@ -19660,6 +20329,7 @@ function __c288(j: number): any {
         S.Extend(
           __S(9248, __c289, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19690,6 +20360,7 @@ function __c290(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19709,6 +20380,7 @@ function __c291(j: number): any {
         S.Extend(
           __S(6656, __c208, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19728,6 +20400,7 @@ function __c292(j: number): any {
         S.Extend(
           __S(6820, __c213, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19747,6 +20420,7 @@ function __c293(j: number): any {
         S.Extend(
           __S(6880, __c215, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19766,6 +20440,7 @@ function __c294(j: number): any {
         S.Extend(
           __S(7264, __c227, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19785,6 +20460,7 @@ function __c295(j: number): any {
         S.Extend(
           __S(7368, __c230, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19804,6 +20480,7 @@ function __c296(j: number): any {
         S.Extend(
           __S(7424, __c232, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19823,6 +20500,7 @@ function __c297(j: number): any {
         S.Extend(
           __S(7557, __c236, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19842,6 +20520,7 @@ function __c298(j: number): any {
         S.Extend(
           __S(7727, __c241, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19861,6 +20540,7 @@ function __c299(j: number): any {
         S.Extend(
           __S(7846, __c245, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19880,6 +20560,7 @@ function __c300(j: number): any {
         S.Extend(
           __S(4832, __c151, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(

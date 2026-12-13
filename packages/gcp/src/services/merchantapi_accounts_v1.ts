@@ -84,6 +84,8 @@ export class NotFound
   ) {}
 
 export interface AcceptTermsOfServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Region code as defined by [CLDR](https://cldr.unicode.org/). This is either a country when the ToS applies specifically to that country or 001 when it applies globally. */
   regionCode?: string | undefined;
   /** Required. The account for which to accept the ToS. Format: `accounts/{account}` */
@@ -140,6 +142,8 @@ export interface AcceptTermsOfServiceResponse {
 /** Request to approve an account service. */
 export interface ApproveAccountServiceRequest {}
 export interface ApproveAccountsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account service to approve. Format: `accounts/{account}/services/{service}` */
   name: string;
   /** Request body */
@@ -272,6 +276,8 @@ export interface BatchCreateRegionsRequest {
   requests?: CreateRegionRequestList | undefined;
 }
 export interface BatchCreateAccountsRegionsRequest extends BatchCreateRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to create one or more regions for. Format: `accounts/{account}` */
   parent: string;
 }
@@ -293,6 +299,8 @@ export interface BatchDeleteRegionsRequest {
   requests?: DeleteRegionRequestList | undefined;
 }
 export interface BatchDeleteAccountsRegionsRequest extends BatchDeleteRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to delete one or more regions from. Format: `accounts/{account}` */
   parent: string;
 }
@@ -312,6 +320,8 @@ export interface BatchUpdateRegionsRequest {
   requests?: UpdateRegionRequestList | undefined;
 }
 export interface BatchUpdateAccountsRegionsRequest extends BatchUpdateRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to update one or more regions for. Format: `accounts/{account}` */
   parent: string;
 }
@@ -326,6 +336,8 @@ export interface ClaimHomepageRequest {
   overwrite?: boolean | undefined;
 }
 export interface ClaimAccountsHomepageRequest extends ClaimHomepageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the homepage to claim. Format: `accounts/{account}/homepage` */
   name: string;
 }
@@ -456,6 +468,8 @@ export interface OmnichannelSetting {
   regionCode?: string | undefined;
 }
 export interface CreateAccountsOmnichannelSettingsRequest extends OmnichannelSetting {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this omnichannel setting will be created. Format: `accounts/{account}` */
   parent: string;
 }
@@ -560,6 +574,8 @@ export interface OnlineReturnPolicy {
   restockingFee?: RestockingFee | undefined;
 }
 export interface CreateAccountsOnlineReturnPoliciesRequest extends OnlineReturnPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Merchant Center account for which the return policy will be created. Format: `accounts/{account}` */
   parent: string;
 }
@@ -631,6 +647,8 @@ export interface CheckoutSettings {
   effectiveReviewState?: CheckoutSettingsEffectiveReviewStateEnum | (string & {}) | undefined;
 }
 export interface CreateAccountsProgramsCheckoutSettingsRequest extends CheckoutSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The merchant account for which the `CheckoutSettings` will be created. */
   parent: string;
 }
@@ -857,10 +875,14 @@ export interface CreateLoyaltyProgramRequest {
   programLabel?: string | undefined;
 }
 export interface CreateAccountsProgramsLoyaltyProgramsRequest extends CreateLoyaltyProgramRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account and program which owns the `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}`. */
   parent: string;
 }
 export interface CreateAccountsRegionsRequest extends Region {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to create a region for. Format: `accounts/{account}` */
   parent: string;
   /** Required. The identifier for the region, unique over all regions of the same account. */
@@ -885,6 +907,8 @@ export interface User {
   name?: string | undefined;
 }
 export interface CreateAccountsUsersRequest extends User {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account for which a user will be created. Format: `accounts/{account}` */
   parent: string;
   /** Required. The email address of the user (for example, `john.doe@gmail.com`). */
@@ -975,40 +999,59 @@ export interface CreateAndConfigureAccountRequest {
   /** Optional. Users to be added to the account. */
   user?: AddUserList | undefined;
 }
-export interface CreateAndConfigureAccountsRequest extends CreateAndConfigureAccountRequest {}
+export interface CreateAndConfigureAccountsRequest extends CreateAndConfigureAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface CreateTestAccountAccountsRequest extends Account {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account resource name to create the test account under. Format: accounts/{account} */
   parent: string;
 }
 export interface DeleteAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to `true`, the account is deleted even if it provides services to other accounts or has processed offers. */
   force?: boolean | undefined;
   /** Required. The name of the account to delete. Format: `accounts/{account}` */
   name: string;
 }
 export interface DeleteAccountsOnlineReturnPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the return policy to delete. Format: `accounts/{account}/onlineReturnPolicies/{return_policy}` */
   name: string;
 }
 export interface DeleteAccountsProgramsLoyaltyProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `LoyaltyProgram` to delete. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` */
   name: string;
 }
 export interface DeleteAccountsRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the region to delete. Format: `accounts/{account}/regions/{region}` */
   name: string;
 }
 export interface DeleteAccountsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user to delete. Format: `accounts/{account}/users/{email}` It is also possible to delete the user corresponding to the caller by using `me` rather than an email address as in `accounts/{account}/users/me`. */
   name: string;
 }
 export interface DeleteCheckoutSettingsAccountsProgramsCheckoutSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name/identifier of the merchant account. Format: `accounts/{account}/programs/{program}/checkoutSettings` */
   name: string;
 }
 /** Request message for the DisableProgram method. */
 export type DisableProgramRequest = ApproveAccountServiceRequest;
 export interface DisableAccountsProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the program for which to disable participation for the given account. Format: `accounts/{account}/programs/{program}`. For example, `accounts/123456/programs/free-listings`. */
   name: string;
   /** Request body */
@@ -1041,12 +1084,16 @@ export interface Program {
 /** Request message for the EnableProgram method. */
 export type EnableProgramRequest = ApproveAccountServiceRequest;
 export interface EnableAccountsProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the program for which to enable participation for the given account. Format: `accounts/{account}/programs/{program}`. For example, `accounts/123456/programs/free-listings`. */
   name: string;
   /** Request body */
   body?: ApproveAccountServiceRequest | undefined;
 }
 export interface FindAccountsOmnichannelSettingsLfpProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of `LfpProvider` resources to return. The service returns fewer than this value if the number of lfp providers is less that than the `pageSize`. The default value is 50. The maximum value is 1000; If a value higher than the maximum is specified, then the `pageSize` will default to the maximum. */
   pageSize?: number | undefined;
   /** Required. The name of the parent resource under which the LFP providers are found. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}`. */
@@ -1071,37 +1118,54 @@ export interface FindLfpProvidersResponse {
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
 }
-export interface GetAccountForGcpRegistrationAccountsDeveloperRegistrationRequest {}
+export interface GetAccountForGcpRegistrationAccountsDeveloperRegistrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response message for the GetAccountForGcpRegistration method. */
 export interface GetAccountForGcpRegistrationResponse {
   /** The name of the merchant account id that the GCP is registered with. */
   name?: string | undefined;
 }
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account to retrieve. Format: `accounts/{account}` */
   name: string;
 }
 export interface GetAccountsOmnichannelSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the omnichannel setting to retrieve. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}` */
   name: string;
 }
 export interface GetAccountsOnlineReturnPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the return policy to retrieve. Format: `accounts/{account}/onlineReturnPolicies/{return_policy}` */
   name: string;
 }
 export interface GetAccountsProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the program to retrieve. Format: `accounts/{account}/programs/{program}`. For example, `accounts/123456/programs/free-listings`. */
   name: string;
 }
 export interface GetAccountsProgramsLoyaltyProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `LoyaltyProgram` to be retrieved. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}`. */
   name: string;
 }
 export interface GetAccountsRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the region to retrieve. Format: `accounts/{account}/regions/{region}` */
   name: string;
 }
 export interface GetAccountsRelationshipsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account relationship to get. Format: `accounts/{account}/relationships/{relationship}`. For example, `accounts/123456/relationships/567890`. */
   name: string;
 }
@@ -1117,18 +1181,26 @@ export interface AccountRelationship {
   accountIdAlias?: string | undefined;
 }
 export interface GetAccountsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account service to get. Format: `accounts/{account}/services/{service}` */
   name: string;
 }
 export interface GetAccountsTermsOfServiceAgreementStatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the terms of service version. Format: `accounts/{account}/termsOfServiceAgreementStates/{identifier}` The identifier format is: `{TermsOfServiceKind}-{country}` */
   name: string;
 }
 export interface GetAccountsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user to retrieve. Format: `accounts/{account}/users/{email}` It is also possible to retrieve the user corresponding to the caller by using `me` rather than an email address as in `accounts/{account}/users/me`. */
   name: string;
 }
 export interface GetAutofeedSettingsAccountsAutofeedSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the autofeed settings. Format: `accounts/{account}/autofeedSettings` */
   name: string;
 }
@@ -1142,6 +1214,8 @@ export interface AutofeedSettings {
   eligible?: boolean | undefined;
 }
 export interface GetAutomaticImprovementsAccountsAutomaticImprovementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the automatic improvements. Format: `accounts/{account}/automaticImprovements` */
   name: string;
 }
@@ -1198,6 +1272,8 @@ export interface AutomaticImprovements {
   imageImprovements?: AutomaticImageImprovements | undefined;
 }
 export interface GetBusinessIdentityAccountsBusinessIdentityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the business identity. Format: `accounts/{account}/businessIdentity`. For example, `accounts/123456/businessIdentity`. */
   name: string;
 }
@@ -1232,6 +1308,8 @@ export interface BusinessIdentity {
   promotionsConsent?: BusinessIdentityPromotionsConsentEnum | (string & {}) | undefined;
 }
 export interface GetBusinessInfoAccountsBusinessInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the business info. Format: `accounts/{account}/businessInfo`. For example, `accounts/123456/businessInfo`. */
   name: string;
 }
@@ -1305,10 +1383,14 @@ export interface BusinessInfo {
   address?: PostalAddress | undefined;
 }
 export interface GetCheckoutSettingsAccountsProgramsCheckoutSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name/identifier of the merchant account. Format: `accounts/{account}/programs/{program}/checkoutSettings` */
   name: string;
 }
 export interface GetDeveloperRegistrationAccountsDeveloperRegistrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `name` (ID) of the developer registration. */
   name: string;
 }
@@ -1320,6 +1402,8 @@ export interface DeveloperRegistration {
   name?: string | undefined;
 }
 export interface GetEmailPreferencesAccountsEmailPreferencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `EmailPreferences` resource. Format: `accounts/{account}/users/{email}/emailPreferences` */
   name: string;
 }
@@ -1336,10 +1420,14 @@ export interface EmailPreferences {
   name?: string | undefined;
 }
 export interface GetForApplicationAccountsTermsOfServiceAgreementStatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account for which to get a TermsOfServiceAgreementState Format: `accounts/{account}` */
   parent: string;
 }
 export interface GetHomepageAccountsHomepageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the homepage to retrieve. Format: `accounts/{account}/homepage` */
   name: string;
 }
@@ -1347,6 +1435,8 @@ export type RetrieveLatestTermsOfServiceKindEnum =
   | "TERMS_OF_SERVICE_KIND_UNSPECIFIED"
   | "MERCHANT_CENTER";
 export interface GetLatestTermsOfServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Kind this terms of service version applies to. */
   kind?: RetrieveLatestTermsOfServiceKindEnum | (string & {}) | undefined;
   /** Required. Region code as defined by [CLDR](https://cldr.unicode.org/). This is either a country when the ToS applies specifically to that country or 001 when it applies globally. */
@@ -1367,6 +1457,8 @@ export interface TermsOfService {
   regionCode?: string | undefined;
 }
 export interface GetShippingSettingsAccountsShippingSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the shipping setting to retrieve. Format: `accounts/{account}/shippingsettings` */
   name: string;
 }
@@ -1686,10 +1778,14 @@ export interface ShippingSettings {
   etag?: string | undefined;
 }
 export interface GetTermsOfServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the terms of service version. Format: `termsOfService/{version}` */
   name: string;
 }
 export interface InsertAccountsShippingSettingsRequest extends ShippingSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account for which this shipping setting will be inserted. If you are using an advanced account, you must specify the unique identifier of the sub-account for which you want to insert the shipping setting. Format: `accounts/{ACCOUNT_ID}` */
   parent: string;
 }
@@ -1699,6 +1795,8 @@ export interface LinkGbpAccountRequest {
   gbpEmail?: string | undefined;
 }
 export interface LinkGbpAccountAccountsGbpAccountsRequest extends LinkGbpAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource to which the GBP account is linked. Format: `accounts/{account}`. */
   parent: string;
 }
@@ -1713,6 +1811,8 @@ export interface LinkLfpProviderRequest {
   externalAccountId?: string | undefined;
 }
 export interface LinkLfpProviderAccountsOmnichannelSettingsLfpProvidersRequest extends LinkLfpProviderRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the LFP provider resource to link. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}/lfpProviders/{lfp_provider}`. The `lfp_provider` is the LFP provider ID. */
   name: string;
 }
@@ -1722,6 +1822,8 @@ export interface LinkLfpProviderResponse {
   response?: Empty | undefined;
 }
 export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Returns only accounts that match the [filter](https://developers.google.com/merchant/api/guides/accounts/filter). For more details, see the [filter syntax reference](https://developers.google.com/merchant/api/guides/accounts/filter-syntax). */
   filter?: string | undefined;
   /** Optional. A page token, received from a previous `accounts.list` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided in the `accounts.list` request must match the call that provided the page token. */
@@ -1738,6 +1840,8 @@ export interface ListAccountsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsGbpAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListGbpAccounts` call. Provide the page token to retrieve the subsequent page. When paginating, all other parameters provided to `ListGbpAccounts` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of `GbpAccount` resources to return. The service returns fewer than this value if the number of gbp accounts is less that than the `pageSize`. The default value is 50. The maximum value is 1000; If a value higher than the maximum is specified, then the `pageSize` will default to the maximum. */
@@ -1768,6 +1872,8 @@ export interface ListGbpAccountsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsIssuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of issues to return. The service may return fewer than this value. If unspecified, at most 50 issues will be returned. The maximum value is 100; values above 100 will be coerced to 100 */
   pageSize?: number | undefined;
   /** Optional. The issues in the response will have human-readable fields in the given language. The format is [BCP-47](https://tools.ietf.org/html/bcp47), such as `en-US` or `sr-Latn`. If not value is provided, `en-US` will be used. */
@@ -1843,6 +1949,8 @@ export interface ListAccountIssuesResponse {
   accountIssues?: AccountIssueList | undefined;
 }
 export interface ListAccountsOmnichannelSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of omnichannel settings. Format: `accounts/{account}` */
   parent: string;
   /** Optional. The maximum number of omnichannel settings to return. The service may return fewer than this value. If unspecified, at most 50 omnichannel settings will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -1859,6 +1967,8 @@ export interface ListOmnichannelSettingsResponse {
   omnichannelSettings?: OmnichannelSettingList | undefined;
 }
 export interface ListAccountsOnlineReturnPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Merchant Center account for which to list return policies. Format: `accounts/{account}` */
   parent: string;
   /** Optional. A page token, received from a previous `ListOnlineReturnPolicies` call. Provide the page token to retrieve the subsequent page. When paginating, all other parameters provided to `ListOnlineReturnPolicies` must match the call that provided the page token. The token returned as nextPageToken in the response to the previous request. */
@@ -1875,6 +1985,8 @@ export interface ListOnlineReturnPoliciesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A continuation token, received from a previous `ListPrograms` call. Provide this to retrieve the next page. */
   pageToken?: string | undefined;
   /** Required. The name of the account for which to retrieve all programs. Format: `accounts/{account}` */
@@ -1891,6 +2003,8 @@ export interface ListProgramsResponse {
   programs?: ProgramList | undefined;
 }
 export interface ListAccountsProgramsLoyaltyProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account and program which owns the list of `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}`. */
   parent: string;
   /** Optional. A page token, received from a previous `ListLoyaltyPrograms` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLoyaltyPrograms` must match the call that provided the page token. */
@@ -1907,6 +2021,8 @@ export interface ListLoyaltyProgramsResponse {
   loyaltyPrograms?: AccountLoyaltyProgramList | undefined;
 }
 export interface ListAccountsRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to list regions for. Format: `accounts/{account}` */
   parent: string;
   /** Optional. The maximum number of regions to return. The service may return fewer than this value. If unspecified, at most 50 regions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -1922,6 +2038,8 @@ export interface ListRegionsResponse {
   regions?: RegionList | undefined;
 }
 export interface ListAccountsRelationshipsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of elements to return in the response. Use for paging. If no `page_size` is specified, `100` is used as the default value. The maximum allowed value is `1000`. */
   pageSize?: number | undefined;
   /** Required. The parent account of the account relationship to filter by. Format: `accounts/{account}` */
@@ -1938,6 +2056,8 @@ export interface ListAccountRelationshipsResponse {
   accountRelationships?: AccountRelationshipList | undefined;
 }
 export interface ListAccountsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of elements to return in the response. Use for paging. If no `page_size` is specified, `100` is used as the default value. The maximum allowed value is `1000`. */
   pageSize?: number | undefined;
   /** Required. The parent account of the account service to filter by. Format: `accounts/{account}` */
@@ -1954,6 +2074,8 @@ export interface ListAccountServicesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListUsers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListUsers` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of users. Format: `accounts/{account}` */
@@ -1970,6 +2092,8 @@ export interface ListUsersResponse {
   users?: UserList | undefined;
 }
 export interface ListSubaccountsAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The aggregation service provider. Format: `accounts/{accountId}` */
   provider: string;
   /** Optional. The maximum number of accounts to return. The service may return fewer than this value. If unspecified, at most 250 accounts are returned. The maximum value is 500; values above 500 are coerced to 500. */
@@ -1985,12 +2109,16 @@ export interface ListSubAccountsResponse {
   accounts?: AccountList | undefined;
 }
 export interface PatchAccountsRequest extends Omit<Account, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the account. Format: `accounts/{account}` */
   name: string;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `account_name` - `adult_content` - `language_code` - `time_zone` */
   updateMask?: string | undefined;
 }
 export interface PatchAccountsOmnichannelSettingsRequest extends Omit<OmnichannelSetting, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the omnichannel setting. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}` */
   name: string;
   /** Required. The list of fields to be updated. The following fields are supported in snake_case only: - `lsf_type` - `in_stock` - `pickup` - `odo` - `about` - `inventory_verification` Full replacement with wildcard `*`is supported, while empty/implied update mask is not. */
@@ -2000,24 +2128,32 @@ export interface PatchAccountsProgramsLoyaltyProgramsRequest extends Omit<
   AccountLoyaltyProgram,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` For example, `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`. */
   name: string;
   /** Optional. The comma-separated field mask indicating the fields to update. If unset, a full replacement will be performed. Otherwise, a partial update will be performed. For example, an `update_mask` of `"program_name,signup_url"` would only update the `program_name` and `signup_url` fields of the `LoyaltyProgram`. Both snake_case and camelCase are supported. For repeated fields that need to be updated, the entire repeated field will be replaced. It is recommended to do a GET request on the `LoyaltyProgram` first to get the current values of the repeated fields. */
   updateMask?: string | undefined;
 }
 export interface PatchAccountsRegionsRequest extends Omit<Region, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the region. Format: `accounts/{account}/regions/{region}` */
   name: string;
   /** Optional. The comma-separated field mask indicating the fields to update. Example: `"displayName,postalCodeArea.regionCode"`. */
   updateMask?: string | undefined;
 }
 export interface PatchAccountsRelationshipsRequest extends Omit<AccountRelationship, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the account relationship. Format: `accounts/{account}/relationships/{relationship}`. For example, `accounts/123456/relationships/567890`. */
   name: string;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `account_id_alias` */
   updateMask?: string | undefined;
 }
 export interface PatchAccountsUsersRequest extends Omit<User, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `access_rights` */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the user. Format: `accounts/{account}/user/{email}` Use `me` to refer to your own email address, for example `accounts/{account}/users/me`. */
@@ -2031,6 +2167,8 @@ export interface ProposeAccountServiceRequest {
   accountService?: AccountService | undefined;
 }
 export interface ProposeAccountsServicesRequest extends ProposeAccountServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the parent account for the service. Format: `accounts/{account}` */
   parent: string;
 }
@@ -2040,12 +2178,16 @@ export interface RegisterGcpRequest {
   developerEmail?: string | undefined;
 }
 export interface RegisterGcpAccountsDeveloperRegistrationRequest extends RegisterGcpRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the developer registration to be created for the merchant account that the GCP will be registered with. Format: `accounts/{account}/developerRegistration` The {account} used must be the same account where user calling this API method is directly added to. Note: The account used must be a production account (can't be a [test account](https://developers.google.com/merchant/api/guides/accounts/test-accounts)) and must have a [verified website](https://support.google.com/merchants/answer/11586344) in Merchant Center. */
   name: string;
 }
 /** Request to reject an account service. */
 export type RejectAccountServiceRequest = ApproveAccountServiceRequest;
 export interface RejectAccountsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account service to reject. Format: `accounts/{account}/services/{service}` */
   name: string;
   /** Request body */
@@ -2054,6 +2196,8 @@ export interface RejectAccountsServicesRequest {
 /** Request message for the RequestInventoryVerification method. */
 export type RequestInventoryVerificationRequest = ApproveAccountServiceRequest;
 export interface RequestInventoryVerificationAccountsOmnichannelSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the omnichannel setting to request inventory verification. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}` */
   name: string;
   /** Request body */
@@ -2067,6 +2211,8 @@ export interface RequestInventoryVerificationResponse {
 /** Request message for the `UnclaimHomepage` method. */
 export type UnclaimHomepageRequest = ApproveAccountServiceRequest;
 export interface UnclaimAccountsHomepageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the homepage to unclaim. Format: `accounts/{account}/homepage` */
   name: string;
   /** Request body */
@@ -2075,6 +2221,8 @@ export interface UnclaimAccountsHomepageRequest {
 /** Request message for the UnregisterGCP method. */
 export type UnregisterGcpRequest = ApproveAccountServiceRequest;
 export interface UnregisterGcpAccountsDeveloperRegistrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the developer registration to be created for the merchant account that the GCP will be registered with. Format: `accounts/{account}/developerRegistration` */
   name: string;
   /** Request body */
@@ -2084,6 +2232,8 @@ export interface UpdateAutofeedSettingsAccountsAutofeedSettingsRequest extends O
   AutofeedSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. List of fields being updated. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the autofeed settings. Format: `accounts/{account}/autofeedSettings`. */
@@ -2093,6 +2243,8 @@ export interface UpdateAutomaticImprovementsAccountsAutomaticImprovementsRequest
   AutomaticImprovements,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `item_updates` - `item_updates.account_level_settings` - `image_improvements` - `image_improvements.account_level_settings` - `shipping_improvements` - `shipping_improvements.allow_shipping_improvements` */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the automatic improvements. Format: `accounts/{account}/automaticImprovements`. */
@@ -2102,12 +2254,16 @@ export interface UpdateBusinessIdentityAccountsBusinessIdentityRequest extends O
   BusinessIdentity,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the business identity. Format: `accounts/{account}/businessIdentity` */
   name: string;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `black_owned` - `latino_owned` - `promotions_consent` - `small_business` - `veteran_owned` - `women_owned` */
   updateMask?: string | undefined;
 }
 export interface UpdateBusinessInfoAccountsBusinessInfoRequest extends Omit<BusinessInfo, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the business info. Format: `accounts/{account}/businessInfo` */
   name: string;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `address` - `customer_service` - `korean_business_registration_number` */
@@ -2117,6 +2273,8 @@ export interface UpdateCheckoutSettingsAccountsProgramsCheckoutSettingsRequest e
   CheckoutSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `eligible_destinations` - `uri_settings` */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the program configuration settings. Format: `accounts/{account}/programs/{program}/checkoutSettings` */
@@ -2126,12 +2284,16 @@ export interface UpdateEmailPreferencesAccountsEmailPreferencesRequest extends O
   EmailPreferences,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `news_and_tips` */
   updateMask?: string | undefined;
   /** Identifier. The name of the EmailPreferences. The endpoint is only supported for the authenticated user. */
   name: string;
 }
 export interface UpdateHomepageAccountsHomepageRequest extends Omit<Homepage, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the store's homepage. Format: `accounts/{account}/homepage` */
   name: string;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `uri` */
@@ -2140,6 +2302,8 @@ export interface UpdateHomepageAccountsHomepageRequest extends Omit<Homepage, "n
 /** Request message for the `VerifySelf` method. */
 export type VerifySelfRequest = ApproveAccountServiceRequest;
 export interface VerifySelfAccountsUsersMeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account under which the caller is a user. Format: `accounts/{account}` */
   account: string;
   /** Request body */
@@ -3869,6 +4033,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(36, __c1, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3937,6 +4102,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(165, __c5, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4030,6 +4196,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(225, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4080,6 +4247,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(256, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4250,6 +4418,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(2566, __c80, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             regionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4270,6 +4439,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             userId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4347,7 +4517,12 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateAndConfigureAccountRequest" });
     case 8:
       return S.suspend(() =>
-        S.Extend(__S(423, __c13, 7), S.Struct({})).pipe(
+        S.Extend(
+          __S(423, __c13, 7),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "accounts/v1/accounts:createAndConfigure",
@@ -4388,6 +4563,7 @@ function __c15(j: number): any {
         S.Extend(
           __S(449, __c14, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4405,6 +4581,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -4422,6 +4599,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4438,6 +4616,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4454,6 +4633,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4470,6 +4650,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4486,6 +4667,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4502,6 +4684,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -4543,6 +4726,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -4560,6 +4744,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -4594,7 +4779,9 @@ function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "accounts/v1/accounts:getAccountForGcpRegistration",
@@ -4611,6 +4798,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4627,6 +4815,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4643,6 +4832,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4659,6 +4849,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4675,6 +4866,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4691,6 +4883,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4707,6 +4900,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4736,6 +4930,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4752,6 +4947,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4768,6 +4964,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4784,6 +4981,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4812,6 +5010,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4879,6 +5078,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           regionCode: S.optional(S.String.pipe(T.Query())),
           account: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -4944,6 +5144,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4982,6 +5183,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5052,6 +5254,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5068,6 +5271,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5095,6 +5299,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5122,6 +5327,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5138,6 +5344,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5154,6 +5361,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
           regionCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5185,6 +5393,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5477,6 +5686,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5493,6 +5703,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5546,6 +5757,7 @@ function __c65(j: number): any {
         S.Extend(
           __S(1931, __c60, 11),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5571,6 +5783,7 @@ function __c66(j: number): any {
         S.Extend(
           __S(2112, __c66, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5606,6 +5819,7 @@ function __c68(j: number): any {
         S.Extend(
           __S(2176, __c68, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5623,6 +5837,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5654,6 +5869,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5691,6 +5907,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           timeZone: S.optional(S.String.pipe(T.Query())),
@@ -5749,6 +5966,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5776,6 +5994,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5803,6 +6022,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5830,6 +6050,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5875,6 +6096,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(2466, __c77, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5968,6 +6190,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5993,6 +6216,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6020,6 +6244,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6047,6 +6272,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -6074,6 +6300,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           provider: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -6101,6 +6328,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(449, __c14, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6121,6 +6349,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(36, __c1, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6141,6 +6370,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(307, __c9, 19),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6161,6 +6391,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(2566, __c80, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6181,6 +6412,7 @@ function __c91(j: number): any {
         S.Extend(
           __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6209,6 +6441,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(2945, __c92, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6238,6 +6471,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6265,6 +6499,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(3040, __c95, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6290,6 +6525,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(3072, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6307,6 +6543,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6324,6 +6561,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6347,6 +6585,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6364,6 +6603,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6383,6 +6623,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(1248, __c39, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6403,6 +6644,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(1317, __c41, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6423,6 +6665,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(1473, __c46, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6458,6 +6701,7 @@ function __c104(j: number): any {
         S.Extend(
           __S(3330, __c104, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6477,6 +6721,7 @@ function __c105(j: number): any {
         S.Extend(
           __S(1540, __c48, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6497,6 +6742,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(225, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6517,6 +6763,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6537,6 +6784,7 @@ function __c108(j: number): any {
         S.Extend(
           __S(3552, __c111, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6555,6 +6803,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           account: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -6580,6 +6829,7 @@ function __c110(j: number): any {
         S.Extend(
           __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

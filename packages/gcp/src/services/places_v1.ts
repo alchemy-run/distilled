@@ -148,7 +148,10 @@ export interface GoogleMapsPlacesV1AutocompletePlacesRequest {
   /** Optional. Only include results in the specified regions, specified as up to 15 CLDR two-character region codes. An empty set will not restrict the results. If both `location_restriction` and `included_region_codes` are set, the results will be located in the area of intersection. */
   includedRegionCodes?: StringList | undefined;
 }
-export interface AutocompletePlacesRequest extends GoogleMapsPlacesV1AutocompletePlacesRequest {}
+export interface AutocompletePlacesRequest extends GoogleMapsPlacesV1AutocompletePlacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Identifies a substring within a given text. */
 export interface GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStringRange {
   /** Zero-based offset of the first Unicode character of the string (inclusive). */
@@ -217,6 +220,8 @@ export interface GoogleMapsPlacesV1AutocompletePlacesResponse {
   suggestions?: GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionList | undefined;
 }
 export interface GetMediaPlacesPhotosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set, skip the default HTTP redirect behavior and render a text format (for example, in JSON format for HTTP use case) response. If not set, an HTTP redirect will be issued to redirect the call to the image media. This option is ignored for non-HTTP requests. */
   skipHttpRedirect?: boolean | undefined;
   /** Required. The resource name of a photo media in the format: `places/{place_id}/photos/{photo_reference}/media`. The resource name of a photo as returned in a Place object's `photos.name` field comes with the format `places/{place_id}/photos/{photo_reference}`. You need to append `/media` at the end of the photo resource to get the photo media resource name. */
@@ -234,6 +239,8 @@ export interface GoogleMapsPlacesV1PhotoMedia {
   name?: string | undefined;
 }
 export interface GetPlacesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of a place, in the `places/{place_id}` format. */
   name: string;
   /** Optional. Place details will be displayed with the preferred language if available. Current list of supported languages: https://developers.google.com/maps/faq#languagesupport. */
@@ -1104,7 +1111,10 @@ export interface GoogleMapsPlacesV1SearchNearbyRequest {
   /** Required. The region to search. */
   locationRestriction?: GoogleMapsPlacesV1SearchNearbyRequestLocationRestriction | undefined;
 }
-export interface SearchNearbyPlacesRequest extends GoogleMapsPlacesV1SearchNearbyRequest {}
+export interface SearchNearbyPlacesRequest extends GoogleMapsPlacesV1SearchNearbyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A leg is a single portion of a journey from one location to another. */
 export interface GoogleMapsPlacesV1RoutingSummaryLeg {
   /** The time it takes to complete this leg of the trip. */
@@ -1235,7 +1245,10 @@ export interface GoogleMapsPlacesV1SearchTextRequest {
   /** Optional. Set the searchable EV options of a place search request. */
   evOptions?: GoogleMapsPlacesV1SearchTextRequestEVOptions | undefined;
 }
-export interface SearchTextPlacesRequest extends GoogleMapsPlacesV1SearchTextRequest {}
+export interface SearchTextPlacesRequest extends GoogleMapsPlacesV1SearchTextRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** BusinessAvailabilityAttributes justifications. This shows some attributes a business has that could interest an end user. */
 export interface GoogleMapsPlacesV1ContextualContentJustificationBusinessAvailabilityAttributesJustification {
   /** If a place provides takeout. */
@@ -1422,7 +1435,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GoogleMapsPlacesV1AutocompletePlacesRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(1, __c0, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(1, __c0, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/places:autocomplete",
@@ -1545,6 +1563,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           skipHttpRedirect: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           maxHeightPx: S.optional(S.Number.pipe(T.Query())),
@@ -1567,6 +1586,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
           sessionToken: S.optional(S.String.pipe(T.Query())),
@@ -2134,7 +2154,12 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GoogleMapsPlacesV1SearchNearbyRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(289, __c9, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(289, __c9, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/places:searchNearby",
@@ -2246,7 +2271,12 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GoogleMapsPlacesV1SearchTextRequest" });
     case 5:
       return S.suspend(() =>
-        S.Extend(__S(356, __c11, 4), S.Struct({})).pipe(
+        S.Extend(
+          __S(356, __c11, 4),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/places:searchText",

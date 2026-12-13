@@ -238,6 +238,8 @@ export interface GenerateMediationReportRequest {
   reportSpec?: MediationReportSpec | undefined;
 }
 export interface GenerateAccountsMediationReportRequest extends GenerateMediationReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the account to generate the report for. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
@@ -425,6 +427,8 @@ export interface GenerateNetworkReportRequest {
   reportSpec?: NetworkReportSpec | undefined;
 }
 export interface GenerateAccountsNetworkReportRequest extends GenerateNetworkReportRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the account to generate the report for. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
@@ -438,6 +442,8 @@ export interface GenerateNetworkReportResponse {
   row?: ReportRow | undefined;
 }
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name of the publisher account to retrieve. Example: accounts/pub-9876543210987654 */
   name: string;
 }
@@ -453,6 +459,8 @@ export interface PublisherAccount {
   reportingTimeZone?: string | undefined;
 }
 export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of accounts to return. */
   pageSize?: number | undefined;
   /** The value returned by the last `ListPublisherAccountsResponse`; indicates that this is a continuation of a prior `ListPublisherAccounts` call, and that the system should return the next page of data. */
@@ -467,6 +475,8 @@ export interface ListPublisherAccountsResponse {
   account?: PublisherAccountList | undefined;
 }
 export interface ListAccountsAdUnitsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the account to list ad units for. Example: accounts/pub-9876543210987654 */
   parent: string;
   /** The maximum number of ad units to return. If unspecified or 0, at most 10,000 ad units will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
@@ -498,6 +508,8 @@ export interface ListAdUnitsResponse {
   adUnits?: AdUnitList | undefined;
 }
 export interface ListAccountsAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of apps to return. If unspecified or 0, at most 10,000 apps will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
   pageSize?: number | undefined;
   /** Required. Resource name of the account to list apps for. Example: accounts/pub-9876543210987654 */
@@ -715,6 +727,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(5, __c0, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -870,6 +883,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(53, __c3, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -887,6 +901,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://admob.googleapis.com/" }),
@@ -912,6 +927,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -934,6 +950,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -972,6 +989,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),

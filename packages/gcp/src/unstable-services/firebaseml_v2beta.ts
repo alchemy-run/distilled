@@ -1334,6 +1334,8 @@ export interface GoogleCloudAiplatformV1beta1CountTokensRequest {
   contents?: GoogleCloudAiplatformV1beta1ContentList | undefined;
 }
 export interface CountTokensProjectsLocationsPublishersModelsRequest extends GoogleCloudAiplatformV1beta1CountTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Endpoint requested to perform token counting. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` */
   endpoint: string;
 }
@@ -1473,6 +1475,8 @@ export interface GoogleCloudAiplatformV1beta1GenerateContentRequest {
   cachedContent?: string | undefined;
 }
 export interface GenerateContentProjectsLocationsPublishersModelsRequest extends GoogleCloudAiplatformV1beta1GenerateContentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*\/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}` */
   model: string;
 }
@@ -1895,6 +1899,8 @@ export interface GoogleCloudAiplatformV1beta1GenerateContentResponse {
   responseId?: string | undefined;
 }
 export interface StreamGenerateContentProjectsLocationsPublishersModelsRequest extends GoogleCloudAiplatformV1beta1GenerateContentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified name of the publisher model or tuned model endpoint to use. Publisher model format: `projects/{project}/locations/{location}/publishers/*\/models/*` Tuned model endpoint format: `projects/{project}/locations/{location}/endpoints/{endpoint}` */
   model: string;
 }
@@ -2004,6 +2010,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1, __c0, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             endpoint: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2787,6 +2794,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(169, __c5, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             model: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3174,6 +3182,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(169, __c5, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             model: S.String.pipe(T.Label()),
           }),
         ).pipe(
