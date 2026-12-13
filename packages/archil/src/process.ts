@@ -144,6 +144,24 @@ const parseOutput = (data: ArrayBuffer): ProcessOutput | ProcessError => {
   };
 };
 
+/**
+ * A text frame as an event, or the error for a frame that is none: text that
+ * is not JSON, or JSON with no `type` to read (`null`, a number, an array).
+ */
+const parseEvent = (data: unknown): Event | ProcessError => {
+  const text = String(data);
+  const invalid = () =>
+    new ProcessError({ message: `Invalid process event frame: ${text.slice(0, 200)}` });
+  try {
+    const event: unknown = JSON.parse(text);
+    return typeof (event as { readonly type?: unknown } | null)?.type === "string"
+      ? (event as Event)
+      : invalid();
+  } catch {
+    return invalid();
+  }
+};
+
 const connect = Effect.fn(function* (sid: string, request: Record<string, unknown>) {
   const url = yield* connectionUrl(sid);
   const socket = yield* openSocket(url);
@@ -177,12 +195,11 @@ const connect = Effect.fn(function* (sid: string, request: Record<string, unknow
         });
         return;
       }
-      let event: Event;
-      try {
-        event = JSON.parse(message.data) as Event;
-      } catch {
-        // Not JSON: nothing more can be read from this connection. Closing
-        // it fails the process through the `close` listener below.
+      const event = parseEvent(message.data);
+      if (event instanceof ProcessError) {
+        // Nothing more can be read from this connection.
+        settle(Effect.fail(event));
+        Queue.failCauseUnsafe(output, Cause.fail(event));
         socket.close();
         return;
       }
@@ -289,16 +306,10 @@ const control = Effect.fn(function* (
         socket.addEventListener(
           "message",
           (message) => {
-            let event: Event;
-            try {
-              event = JSON.parse(String(message.data)) as Event;
-            } catch {
-              // Not JSON: closing the connection fails the call through the
-              // `close` listener below.
-              socket.close();
-              return;
-            }
-            if (event.type === "error") {
+            const event = parseEvent(message.data);
+            if (event instanceof ProcessError) {
+              resume(Effect.fail(event));
+            } else if (event.type === "error") {
               resume(Effect.fail(new ProcessError({ message: event.message, error: event.error })));
             } else if (event.type !== expected) {
               resume(
