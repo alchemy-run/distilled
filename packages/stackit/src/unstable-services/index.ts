@@ -8,4 +8,5 @@ export * as lbIpLists from "./lb_ip_lists.ts";
 export * as mailout from "./mailout.ts";
 export * as pubsub from "./pubsub.ts";
 export * as sca from "./sca.ts";
+export * as supportBooking from "./support_booking.ts";
 export * as workflows from "./workflows.ts";
