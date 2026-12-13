@@ -1110,6 +1110,8 @@ export interface Account {
   card_present_readiness: AccountCardPresentReadinessList | null;
   /** Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review. */
   cards: AccountCards | null;
+  /** The maximum total price, in USD, a buyer can pay in a single checkout for this account. A subaccount inherits its parent platform's limit when the platform has a higher one. Bank wire and ACH push payments can exceed this limit on a one-time USD purchase. */
+  checkout_limit_usd: number;
   /** The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase. */
   collect_vat_id: boolean;
   /** Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable. */
@@ -6269,6 +6271,7 @@ function __c26(j: number): any {
           capabilities: S.NullOr(__S(776, __c24, 8)),
           card_present_readiness: S.NullOr(__S(778, __c24, 10)),
           cards: S.NullOr(__S(779, __c24, 11)),
+          checkout_limit_usd: S.Number,
           collect_vat_id: S.Boolean,
           company_formation: __S(784, __c24, 16),
           country: S.NullOr(S.String),
